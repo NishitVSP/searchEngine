@@ -1,0 +1,18 @@
+{
+  "docs": 1000000,
+  "index_seconds": 38.705287339,
+  "merge_seconds": 12.66604039,
+  "docs_per_second": 25836.263434540782,
+  "total_bytes": 447966388,
+  "bytes_per_doc": 447.966388,
+  "components": {
+    "fast": 1.119896,
+    "fieldnorm": 2.000113,
+    "idx": 397.096378,
+    "json": 0.000968,
+    "other": 0.000258,
+    "pos": 0.000111,
+    "store": 8.096766,
+    "term": 39.651898
+  }
+}

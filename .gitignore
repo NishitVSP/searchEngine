@@ -1,0 +1,9 @@
+/target/
+__pycache__/
+*.pyc
+.venv/
+# Benchmark outputs: keep the summaries, not the bulky run files
+runs/**/*.trec
+runs/**/*.log
+# Data never lives in the repo; it is under ~/se-data inside WSL
+data/

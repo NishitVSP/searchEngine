@@ -1,0 +1,327 @@
+# A web-scale search engine for under $30k/month
+
+Plan for building a search engine with learned components, deriving its scaling laws, and showing it can serve 100 billion web pages on less than $30,000/month of infrastructure.
+
+Design choices are final (see [DECISIONS.md](DECISIONS.md)). Evidence: 189 peer-reviewed papers in [LITERATURE.md](LITERATURE.md); paper IDs such as `B08` below refer to it.
+
+## Summary
+
+- **Base estimate: $21,578/month** for 100B pages at 100 queries/s, including the AI layer and 20% contingency, at Hetzner list prices read on 17 Dec 2026. Computed by [`cost_model.py`](cost_model.py).
+- **AI is part of the structure, not a chatbot on top.** Models assign term weights, judge page quality, compress meaning into 24-byte codes, decide which shards a query visits, and, for navigational queries, *are* the index: model weights map a query straight to one of ~200M page IDs.
+- **The AI layer costs ~$1.9k/month and is aimed at the biggest risk.** On today's guesses the claim holds with 55% probability. If the learned router halves how much of the index each query scans, that rises to 83%; with static pruning and compressed text, to 94%.
+- **Risk-first order.** After ~5 weeks a 1B-page index runs on a rented server against predictions committed in advance. That is the minimum credible result.
+- **Phase 0 measured the top risk early ([RESULTS.md](RESULTS.md)).** On a stock baseline engine, question-style queries cost 3.45 ns per page visited, not the 0.2 ns assumed. At that speed the claim holds only if queries visit ~1% of the index; Phases 2 and 5 must bring the product of the two down.
+
+## 1. The claim
+
+| Parameter | Target |
+|---|---|
+| Corpus | 100B deduplicated HTML pages, text search |
+| Load | 100 queries/s sustained (~260M/month); cost also reported for 300 and 1,000 |
+| Latency | p99 < 500 ms, server side |
+| Freshness | all pages re-crawled every 180 days; best 5B pages every 30 days |
+| Availability | every shard on 2 servers; losing any one server fails no queries |
+| Quality | beats our own BM25 baseline; sharded search keeps ≥ 95% of exhaustive recall@10; navigational hit@1 reported |
+| Cost | < $30k/month recurring, public list prices, excl. VAT, setup fees, salaries and the one-time initial crawl |
+
+## 2. Cost model
+
+Prices: Hetzner's live USD price feed and configurator, Backblaze's pricing page, 17 Dec 2026. Server lines include one IPv4 ($1.90).
+
+### Base case
+
+| Line | Hardware | Count | $/month |
+|---|---|---:|---:|
+| Search index, 2 replicas (storage-bound) | AX102: 16 cores, 128 GB, 2x1.92 TB NVMe, $304 | 22 | 6,730 |
+| Page text, 2 copies | SX135: 8x22 TB HDD, $529 | 5 | 2,654 |
+| URL frontier, seen-set, link graph | SX135 | 1 | 531 |
+| Crawlers | AX42: 8 cores, 1 Gbit, $119 | 10 | 1,209 |
+| **Page encoder** (term weights, quality, code, shard) | GEX45: RTX PRO 4000 Blackwell, $249 | 4 | 1,004 |
+| **Generative navigational index**, serving | GEX45 | 2 | 502 |
+| **Model retraining**, hourly rented GPUs | e.g. GEX131 at $2.72/h | - | 600 |
+| Index builders (+1 spare) | AX102 | 4 | 1,224 |
+| Query routers, learned router, ranker | AX102 | 3 | 918 |
+| Staging | AX102 | 1 | 306 |
+| Off-site copy of page text | Backblaze B2, $6.95/TB | - | 2,154 |
+| Monitoring, failover IPs | cloud | - | 150 |
+| Subtotal | | | 17,981 |
+| Contingency 20% | | | 3,596 |
+| **Total** | | | **21,578** |
+
+Derived: 62 TB of index across both replicas; 8,359 new pages/s to fetch (3.7 Gbit/s); 200 CPU cores needed for queries out of 352 in the index fleet. AX162 servers (cheaper NVMe per TB) lose at $12.7k for the index: too few cores per TB.
+
+### How far each input can move before the claim breaks
+
+| Input | Base guess | Break-even | Measured in |
+|---|---:|---:|---|
+| Index bytes per page | 300 | 768 | Phase 2 |
+| Page text bytes per page | 3,100 | 7,850 | Phase 1 |
+| CPU time per query | 1.0 core-s | 3.5 core-s | Phases 2, 3, 5 |
+| Queries per second | 100 | 352 | design choice |
+| Hardware price multiplier | 1.0 | 1.39 | market |
+| Pages | 100B | 158B | - |
+
+CPU time per query = fraction of the corpus a query scores (base 5%) × pages × time per scored page (base 0.2 ns with block-max skipping). The learned router (AI-2) attacks the first factor; the work budget (decision 1 below) caps the product.
+
+### Where the uncertainty is
+
+| Input | Range | Swing in total |
+|---|---|---:|
+| Time per scored page | 0.1 to 0.8 ns | $10.3k |
+| Hardware prices | 0.95x to 1.4x | $9.7k |
+| Index bytes per page | 200 to 500 | $7.3k |
+| Fraction of corpus scored per query | 2% to 15% | $5.9k |
+| Page text bytes | 2.5 to 4.5 KB | $3.6k |
+| Page encoder throughput | 1,250 to 5,000 pages/s per GPU | $1.5k |
+| Retraining spend | $300 to $1,500 | $1.4k |
+| Everything else | | < $1.4k each |
+
+Sampling all ranges together (my priors, not data):
+
+| Scenario | P(under $30k) | Median | 90th percentile |
+|---|---:|---:|---:|
+| Today's guesses | 55% | $29.1k | $41.9k |
+| Learned router halves the fraction scored | 83% | $26.2k | $31.7k |
+| ...plus static pruning (234 B/page) and RLZ text (2 KB/page) | 94% | $22.5k | $28.2k |
+
+With those two storage levers the base drops to **$17,918**, survives a 1.67x price rise and stretches to 205B pages. Hetzner's prices roughly doubled during 2026, so the price row is a real risk.
+
+### Cost by corpus size and load
+
+| Pages | 100 QPS | 300 QPS | 1,000 QPS |
+|---|---:|---:|---:|
+| 10B | $7.2k | $7.2k | $11.6k |
+| 30B | $10.4k | $11.8k | $22.1k |
+| 100B | **$21.6k** | $27.5k | $60.5k |
+| 200B | $37.7k | $49.5k | $114.8k |
+
+## 3. Index byte budget
+
+Grounded on ClueWeb09 (50M web pages, A02, A13): ~300 postings per page; doc ids take 4.34 bits each with Partitioned Elias-Fano after recursive graph bisection.
+
+| Component | Unpruned | Target | Basis |
+|---|---:|---:|---|
+| Doc ids | 163 | 98 | 300 × 4.34 bits, measured. Target keeps the terms carrying 90% of each page's score (C02, R05); assumed 40% fewer postings |
+| Impacts | 94 | 56 | ~2.5 bits each, estimate; values come from learned term weights (AI-1) |
+| Anchor text field | 15 | 15 | estimate |
+| Semantic code, tail pages | 40 | 24 | ranking-trained binary code (G09); 0 if law X3 says it does not pay |
+| Per-page data | 16 | 16 | quality score, length, host, date, language, SimHash, text pointer |
+| Skip, block-max, dictionaries | 25 | 25 | estimate |
+| **Total** | **353** | **234** | |
+| Design budget | 300 | | |
+| Break-even | 768 | | |
+
+Head-tier pages get +200 bytes for int8 vectors and extra fields.
+
+## 4. Architecture
+
+```
+                                   query
+                                     |
+                         [ query understanding ]   intent, spelling
+                          |                   |
+             navigational |                   | all queries
+                          v                   v
+     [ AI-3 generative navigational   [ AI-2 learned router ]  query -> top shards
+       index: model weights map              |
+       query -> ~200M page IDs ]   +---------+-----------+--------------+
+                          |        v                     v              v
+                          |   [ head tier, 5B ]     [ shard i ]    [ shard j ] ...
+                          |   BM25F + learned term weights, block-max, fixed work budget;
+                          |   head tier also has int8 vectors in an SSD list layout
+                          +------------>[ fusion ]<--------------------+
+                                            |
+                          [ LambdaMART ranker on top ~200, trained on LLM labels (AI-5) ]
+                                            |
+                          [ text store (RLZ) ] -> snippets for top 10
+
+offline: crawl -> extract -> dedupe -> link graph + anchors
+         -> [ AI-1 page encoder: term weights, quality, 24 B code, shard ID ]
+         -> build immutable segments -> ship to index servers
+```
+
+### Structure (decisions 1-9)
+
+1. **Hard work budget per query.** Pages in each shard are grouped into topical ranges; a query visits the most promising ranges first and stops at a fixed budget (B08). CPU per query becomes a design constant.
+2. **Doc-ordered inverted index**, recursive graph bisection order (A13), Partitioned Elias-Fano on the tail and SIMD-BP128 on the head (A03, A05), block-max metadata (B02).
+3. **Document-partitioned topical shards plus a head tier**; only routed shards are searched (D04, D06). Hedged requests (D02), selective parallelism for slow queries (D09), posting and result caches (D11).
+4. **BM25F over body, title, URL and anchor text** as the floor (M06); learned term weights replace hand-tuned ones where they test better (F03).
+5. **Dense vectors only where they help.** Dense loses its edge as the index grows (G06). Head tier: int8 vectors, centroids in RAM, lists on SSD (I08). Tail: 24 B codes only if X3 says so.
+6. **Ranking:** convex score fusion (J11), LambdaMART in LightGBM (J02) scored QuickScorer-style (J04); small cross-encoder only on head queries (J09).
+7. **Crawler** on IRLbot principles (K03), Poisson refresh scheduling (K05), 64-bit SimHash dedupe (L03), link-based spam demotion (L06). Bootstrap from Common Crawl.
+8. **Storage:** RLZ text store (N01), WebGraph-compressed link graph, ~0.6-1.9 TB for 5T links (M01), in-memory fresh tier at ~2 bytes per posting (E03, O04), immutable checksummed segments.
+9. **Evaluation:** MS MARCO and TREC DL (P01, P02), BEIR (P03), LLM labels on our own crawl (P05), PISA as efficiency baseline (A17).
+
+### AI layer (decision 13)
+
+Rule: use models where they shrink or replace a data structure, or decide where work is spent. No large-model call per query over 100B pages.
+
+| | Component | What the model replaces | Evidence | Runs on |
+|---|---|---|---|---|
+| AI-1 | **Page encoder**: one small multitask model per fetched page outputs term weights, a quality score, a 24 B semantic code and a shard ID | Hand-tuned weights, quality heuristics, a separate embedder and clustering pass | F03, R05, P08, G09, R06 | 4 GPUs at build time |
+| AI-2 | **Learned router**: query → ranked shards. The model is a map of the corpus's topics | Statistical shard selection | D17; baselines D04, D08; semantic IDs R09 | router CPUs |
+| AI-3 | **Generative navigational index**: model weights hold ~200M page IDs; constrained decoding emits only valid IDs | A URL lookup for "brand name → homepage" queries | Q01, R08, R09; limits in Q02. A 2026 preprint (Octen-WebGR) put 201M pages in a 4B model of 9.7 GiB vs 412 GB of fp16 vectors, trained on clicks | 2 GPUs |
+| AI-4 | **Learned data structures**: learned index for URL → doc id and doc id → text offset; learned Bloom filter for the URL-seen set; learned posting compression as a codec candidate | B-trees, hash maps, plain Bloom filters | R01, R02, R03, R04, A19 | CPU |
+| AI-5 | **Ranker trained on LLM relevance labels** and LLM-written training queries | Human labels we do not have | P05, R06, R07, J02 | retraining budget |
+
+How each is trained without click logs: AI-1 on MS MARCO plus LLM-written queries over our own crawl (R06) and LLM labels (P05); AI-2 on which shards held the exhaustive top-10 for a large sample of queries; AI-3 on anchor text → target URL pairs from the link graph, page titles, URL tokens and LLM-written queries (synthetic queries are what made generative retrieval scale furthest in Q02). AI-3 is the most experimental part: it only answers when confident, and the lexical anchor-text field is always the fallback.
+
+## 5. Language and tools
+
+- **Rust** for the engine, crawler, servers and model inference. No GC pauses on the p99 path; SIMD and mmap control; recent state-of-the-art IR code is being written in it (B11).
+- **Python** for training (PyTorch, Hugging Face), experiments and fitting the laws.
+- Models trained in Python, exported to ONNX, run in Rust through ONNX Runtime (`ort`). AI-3's constrained decoding starts as a small Python service and moves to Rust if it ships.
+- Libraries and tools are listed in [DECISIONS.md](DECISIONS.md) sections 11-12.
+
+## 6. Scaling laws
+
+The system is a set of identical shards. Laws that depend only on **shard size n** are measured on one server; laws that depend on **total corpus N** are where extrapolation happens.
+
+### Per shard (measured up to full size)
+
+| Law | Question | Expected form |
+|---|---|---|
+| S1 | Index bytes/page, per component | a + c·log n |
+| S2 | Quality vs. work budget per query | saturating curve; find the knee |
+| S3 | Per-shard latency distribution vs. n and load | measured histogram |
+| S4 | Build throughput, pages/s/core | ~constant in n, plus reorder cost |
+
+### Across shards (partly extrapolated)
+
+| Law | Question | Why it matters |
+|---|---|---|
+| X1 | Recall@10 vs. pages scored per query, as N grows | **The crux**: does work per query grow slower than N? |
+| X2 | p99 latency vs. fan-out | order statistics over S3, with and without hedging |
+| X3 | Quality vs. N for BM25, learned weights, dense, hybrid | whether tail codes are worth 24 B/page |
+| X4 | Share of queries the head tier answers vs. head size | how often the tail is searched |
+| X5 | Learned vs. statistical routing: recall vs. fraction of shards probed, as N grows | the AI layer's main payoff |
+
+### AI components
+
+| Law | Question |
+|---|---|
+| G1 | Generative navigational hit@1 vs. number of page IDs and model size: does the model need to grow as fast as the ID set? |
+| E1 | Page encoder throughput (pages/s per GPU) vs. model size and quality of its outputs |
+
+### Crawl
+
+| Law | Question |
+|---|---|
+| C1 | Pages/s per crawler server (IRLbot reached 1,789 on one server, K03) |
+| C2 | Politeness bound: refresh time ≥ max over hosts of (pages on host ÷ allowed rate); at 1 request/s a host yields at most 15.5M pages per 180 days |
+| C3 | URLs discovered per page fetched (IRLbot: 41B URLs from 6.3B pages) and duplicate fraction |
+
+### Cost law
+
+$/month = α·N + β·Q·W(N) + γ·N/T + δ + AI
+
+N pages, Q queries/s, W(N) work per query, T refresh period, AI the model serving and training cost (~flat in N for AI-2 and AI-5, ~linear in pages/s for AI-1, in navigational ID count for AI-3). If X1 and X5 show W(N) grows sublinearly, cost is linear in N.
+
+## 7. How we show it
+
+1. **Measure** per-shard laws from 10K to 100M pages on the laptop, then 1B and ~10B on rented servers. A production server holds ~9.6B pages, so the 10B run is one server at full size.
+2. **Fit** each law with bootstrap confidence intervals against competing forms.
+3. **Pre-register** predicted bytes/page, latency, throughput and router recall in git before each rented run.
+4. **Compose** measured numbers in `cost_model.py` for 100B pages.
+
+The claim is **false** if, at measured values, the model exceeds $30k: for example index above 768 bytes/page, more than 3.5 core-seconds per query at 100 QPS, or a full server missing p99 at its share of the load. Fan-out across ~22 servers (X2) and quality at 100B (X3) are extrapolated, and labeled as such.
+
+## 8. Phases
+
+One person full time.
+
+### Phase 0: Setup (2-3 days)
+- Move WSL Ubuntu from C: to D:; Rust toolchain, Cargo workspace, CI; Python env with PyTorch and Hugging Face.
+- Data: first 1M pages of FineWeb `sample-10BT`, MS MARCO v1 passages + TREC DL 2019/2020 judgments, Tranco top sites. MS MARCO v2.1 documents and Common Crawl link data come in later phases.
+- Harness: bytes/page by component, p50/p99, throughput, nDCG@10, MRR@10, recall@1000, navigational hit@1; Tantivy as the first baseline (PISA joins in Phase 1); `cost_model.py` in CI.
+- **Exit:** one command indexes 1M pages and prints every metric.
+
+### Phase 1: Lexical engine (1-2 weeks)
+- Tokenizer, external-memory indexer within 16 GB RAM (O01), segments, BM25F, block-max MaxScore, CLI and web UI.
+- Text store bake-off: per-page gzip vs zstd with dictionary vs RLZ.
+- **Exit:** nDCG@10 within 1 point of PISA/Anserini on TREC DL; demo over 10M pages on the laptop.
+
+### Phase 2: Small index, bounded work, per-shard laws (1-2 weeks)
+- Codec bake-off: PEF vs SIMD-BP128 vs interpolative vs learned compression (A19); URL order vs bisection; pruning at 80/90/95% of score mass; topical ranges as the work budget.
+- Ladder 10K → 100M pages (last rung streamed). Fit S1-S4.
+- **Exit:** ≤ 300 bytes/page measured; quality-vs-budget curve; cost model rerun.
+
+### Phase 3: 1B pages on a real server (~1 week, ~$230)
+- Commit predictions; rent one AX102 hourly; stream ~1B Common Crawl pages; build; load test.
+- **Exit:** measured vs. predicted within ±15% or explained. **Interim report: minimum credible result.**
+
+### Phase 4: AI-1 page encoder and ranking (2-3 weeks)
+- Generate training queries with an LLM over our corpus (R06); label with an LLM, hand-check a sample (P05).
+- Train one small multitask encoder: term weights, quality score, 24 B code, cluster ID. Measure E1 on the laptop GPU and a rented GEX45.
+- Learned weights vs BM25 on the tail; quality score for pruning and head-tier selection; LambdaMART on LLM labels (AI-5). Fit X3.
+- **Exit:** learned stack beats BM25 on TREC DL and our LLM-judged set at equal bytes/page; encoder ≥ 1,250 pages/s per GPU.
+
+### Phase 5: Distribution and AI-2 learned router (2 weeks)
+- Shards from encoder cluster IDs; coordinator, replicas, hedging, partial results.
+- Train the router on exhaustive-search results for a large query sample; compare with statistical selection (D08). Fit X1, X2, X4, X5.
+- **Exit:** ≥ 95% of exhaustive recall@10 inside the cost model's budget; learned router probes less than the statistical one at equal recall, or the report says it does not.
+
+### Phase 6: Crawler (1-2 weeks)
+- IRLbot-style frontier and URL-seen set (learned Bloom filter as an experiment, R04), politeness, DNS cache, extraction, SimHash, fresh tier; encoder quality score sets crawl priority.
+- **Exit:** sustained pages/s per server measured (C1, C3); a new page searchable within minutes.
+
+### Phase 7: AI-3 generative navigational index (2-3 weeks, ~$300-600 of hourly GPUs)
+- Build anchor-text → URL, title and synthetic-query training pairs from the link graph.
+- Train small models at 1M, 10M and 100M page IDs; constrained decoding over valid IDs; fit G1.
+- **Exit:** on the Tranco navigational set, generative + lexical beats lexical alone at hit@1, or AI-3 is dropped and its $502/month line removed.
+
+### Phase 8: One full production server (~1 month, ~$460)
+- Commit predictions; ~10B Common Crawl pages on one AX102, with the encoder's real outputs on a sample.
+- **Exit:** final measured inputs in the cost model; 100B total still < $30k, or the report says by how much it is not.
+
+### Phase 9: Ship (~1 week)
+- Paper-style report, interactive cost calculator, public demo with a `/search` endpoint for AI agents, README with reproduce commands, 2-minute video.
+- **Exit:** someone new reproduces the 1M-page numbers from the README.
+
+Total: about 15-20 weeks. Rented hardware about $700, plus $300-600 of hourly GPUs for training.
+
+## 9. Risks
+
+| Risk | Mitigation |
+|---|---|
+| CPU per query higher than guessed (largest swing) | Hard work budget; learned router; measured from Phase 2 |
+| Hardware prices rise again (break-even 1.39x at base) | Storage levers raise it to 1.67x; second provider priced in the report |
+| Router misses relevant shards | Head tier always searched; probe more when router confidence is low |
+| Generative navigational index fails without click data | Answers only when confident; lexical anchor field is the fallback; dropped at Phase 7 exit if it does not beat lexical |
+| Page encoder slower than 2,500 pages/s per GPU | $1.5k swing at worst; smaller model or CPU for quality and weights |
+| LLM labels biased | Hand-check samples; report agreement; keep TREC human judgments as ground truth |
+| Dense degrades at scale (G06) | Tail codes off unless X3 says otherwise; lexical is the floor |
+| Static pruning hurts BM25 on web pages more than in published tests | Measured in Phase 2; unpruned 353 B/page still under break-even |
+| Silent memory errors in non-ECC builders | Verify segments by replaying queries against brute force, or ECC builders (~$900/month) |
+| Crawling draws abuse reports | Bootstrap from Common Crawl; strict politeness; crawlers can sit at another provider |
+
+## 10. What this will not claim
+
+- Google-level relevance, which depends on click data and years of spam fighting.
+- Generative retrieval over all 100B pages: unsolved beyond millions of passages in peer-reviewed work (Q02). AI-3 covers navigational queries only.
+- JavaScript-rendered pages, images or video.
+- That we ran 100B pages: one full production server is run and the fleet is modeled, with every number labeled measured or extrapolated.
+
+## 11. References
+
+All 189 papers, with venues and citation counts: [LITERATURE.md](LITERATURE.md). Most cited here:
+
+- A02 Pibiri & Venturini, Techniques for Inverted Index Compression, ACM CSUR 2020
+- A13 Dhulipala et al., Compressing Graphs and Indexes with Recursive Graph Bisection, KDD 2016
+- B08 Mackenzie, Petri & Moffat, Anytime Ranking on Document-Ordered Indexes, ACM TOIS 2021
+- D04 Kulkarni & Callan, Selective Search, ACM TOIS 2015
+- D17 Learning to Rank Resources, SIGIR 2017
+- F03 Mallia et al., Learning Passage Impacts for Inverted Indexes, SIGIR 2021
+- G06 Reimers & Gurevych, The Curse of Dense Low-Dimensional IR for Large Index Sizes, ACL 2021
+- I08 Chen et al., SPANN, NeurIPS 2021
+- K03 Lee et al., IRLbot: Scaling to 6 Billion Pages and Beyond, WWW 2008
+- N01 Hoobin, Puglisi & Zobel, Relative Lempel-Ziv Factorization, PVLDB 2011
+- P05 Thomas et al., Large Language Models can Accurately Predict Searcher Preferences, SIGIR 2024
+- Q01 Tay et al., Transformer Memory as a Differentiable Search Index, NeurIPS 2022
+- Q02 Pradeep et al., How Does Generative Retrieval Scale to Millions of Passages?, EMNLP 2023
+- R01 Kraska et al., The Case for Learned Index Structures, SIGMOD 2018
+- R05 Chang et al., Neural Passage Quality Estimation for Static Pruning, SIGIR 2024
+- R06 Bonifacio et al., InPars, SIGIR 2022
+- R08 Zeng et al., Scalable and Effective Generative Information Retrieval, WWW 2024
+- Preprint, not peer-reviewed: Xu et al., [Octen-WebGR: Scaling Generative Retrieval to 200 Million Web Pages](https://arxiv.org/abs/2610.35256), 2026
+- Prices: [Hetzner AX](https://www.hetzner.com/dedicated-rootserver/matrix-ax/), [Hetzner SX](https://www.hetzner.com/dedicated-rootserver/matrix-sx/), [Hetzner GPU](https://www.hetzner.com/dedicated-rootserver/gex45/), [Backblaze B2](https://www.backblaze.com/cloud-storage/pricing)

@@ -1,0 +1,185 @@
+"""Monthly infrastructure cost of a web search engine serving N pages.
+
+Every input is either a public price or an assumption that a phase of PLAN.md
+replaces with a measurement. Run: python cost_model.py
+Prices: Hetzner live USD price feed and configurator, 17 Dec 2026, excl. VAT.
+"""
+import math
+import random
+from dataclasses import dataclass, replace
+
+BUDGET = 30_000
+
+# USD/month, including one IPv4 at $1.90.
+PRICE = {
+    "AX42": 119 + 1.9,      # 8 cores, 64 GB, 2x0.5 TB NVMe          (crawler)
+    "AX102": 304 + 1.9,     # 16 cores, 128 GB non-ECC, 2x1.92 TB NVMe (index, builder, router)
+    "AX162-4": 2121.0,      # 48 cores, 256 GB ECC, 2x1.92 + 2x15.36 TB NVMe
+                            # (EUR 1,799 at Hetzner's own AX162 USD/EUR ratio, 724/614)
+    "SX135": 529 + 1.9,     # 12 cores, 128 GB, 8x22 TB HDD           (text, frontier)
+    "GEX45": 249 + 1.9,     # RTX PRO 4000 Blackwell SFF               (embeddings)
+}
+B2_PER_TB = 6.95            # Backblaze B2, off-site copy of page text
+INDEX_HW = {"AX102": (3.84, 16), "AX162-4": (34.56, 48)}   # raw NVMe TB, cores
+SX135_TB = 176
+
+
+@dataclass(frozen=True)
+class Inputs:
+    pages: float = 100e9
+    index_bytes: float = 300        # NVMe bytes/page: postings + vectors + doc data
+    head_pages: float = 5e9         # head tier: refreshed faster, richer index
+    head_extra_bytes: float = 200
+    text_bytes: float = 3100        # compressed text + URL + title, on HDD
+    replicas: int = 2
+    nvme_fill: float = 0.75
+    hdd_fill: float = 0.80
+    refresh_days: float = 180
+    head_refresh_days: float = 30
+    fetch_overhead: float = 1.3     # robots.txt, redirects, errors, duplicates
+    fetch_bytes: float = 43_000     # compressed HTML + headers per fetch
+    crawler_gbps: float = 0.4       # sustained per 1 Gbit crawler
+    qps: float = 100
+    probe_frac: float = 0.05        # fraction of corpus a routed query scores
+    ns_per_doc: float = 0.2         # core-ns per probed doc (with block-max skipping)
+    cpu_util: float = 0.5           # headroom so one replica can carry its twin's load
+    gpu_docs_s: float = 2500        # pages/s per GEX45 through the multitask page encoder
+    gr_gpus: int = 2                # GEX45s serving the generative navigational index
+    training_usd: float = 600       # rented GPU hours for retraining models, per month
+    builder_docs_s: float = 4000    # pages/s per AX102 index builder
+    price_mult: float = 1.0
+    contingency: float = 0.20
+
+
+def bill(p: Inputs):
+    m = p.price_mult
+    lines = []
+
+    # Index fleet: max of storage need and compute need, cheapest hardware wins.
+    index_tb = p.replicas * (p.pages * p.index_bytes + p.head_pages * p.head_extra_bytes) / 1e12
+    cores = p.qps * p.probe_frac * p.pages * p.ns_per_doc * 1e-9 / p.cpu_util
+    options = []
+    for hw, (tb, c) in INDEX_HW.items():
+        by_disk = math.ceil(index_tb / (tb * p.nvme_fill))
+        by_cpu = math.ceil(cores / c)
+        n = max(by_disk, by_cpu)
+        n += (-n) % p.replicas
+        options.append((n * PRICE[hw] * m, hw, n, "storage" if by_disk >= by_cpu else "compute"))
+    cost, hw, n, bound = min(options)
+    lines.append((f"Search index, {p.replicas} replicas ({bound}-bound)", hw, n, cost))
+
+    text_tb = p.pages * p.text_bytes / 1e12
+    n = math.ceil(2 * text_tb / (SX135_TB * p.hdd_fill))
+    lines.append(("Page text, 2 copies", "SX135", n, n * PRICE["SX135"] * m))
+    lines.append(("URL frontier + seen-set", "SX135", 1, PRICE["SX135"] * m))
+
+    new_pages_s = p.pages / (p.refresh_days * 86400) + p.head_pages / (p.head_refresh_days * 86400)
+    gbps = new_pages_s * p.fetch_overhead * p.fetch_bytes * 8 / 1e9
+    n = math.ceil(gbps / p.crawler_gbps)
+    lines.append(("Crawlers", "AX42", n, n * PRICE["AX42"] * m))
+
+    n = math.ceil(new_pages_s / p.gpu_docs_s)
+    lines.append(("Page encoder GPUs (weights, quality, codes, shard)", "GEX45", n, n * PRICE["GEX45"] * m))
+    lines.append(("Generative navigational index, serving", "GEX45", p.gr_gpus, p.gr_gpus * PRICE["GEX45"] * m))
+    lines.append(("Model retraining, rented GPU hours", "GPU", "-", p.training_usd * m))
+    n = math.ceil(new_pages_s / p.builder_docs_s) + 1
+    lines.append(("Index builders (+1 spare)", "AX102", n, n * PRICE["AX102"] * m))
+    n = math.ceil(p.qps * 0.020 / (16 * p.cpu_util)) + 2   # 20 core-ms/query: merge, rerank, snippets
+    lines.append(("Query routers + reranker", "AX102", n, n * PRICE["AX102"] * m))
+    lines.append(("Staging", "AX102", 1, PRICE["AX102"] * m))
+    lines.append(("Off-site copy of page text", "B2", "-", text_tb * B2_PER_TB * m))
+    lines.append(("Monitoring, failover IPs", "cloud", "-", 150 * m))
+
+    sub = sum(l[3] for l in lines)
+    info = {"index_tb": index_tb, "cores_needed": cores, "pages_per_s": new_pages_s,
+            "crawl_gbps": gbps, "subtotal": sub, "options": options}
+    return lines, sub * (1 + p.contingency), info
+
+
+def total(p):
+    return bill(p)[1]
+
+
+def break_even(p, field, hi):
+    """Largest value of `field` that keeps the total under BUDGET (others fixed)."""
+    lo = getattr(p, field)
+    if total(p) >= BUDGET:
+        return None
+    if total(replace(p, **{field: hi})) < BUDGET:
+        return math.inf
+    for _ in range(60):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if total(replace(p, **{field: mid})) < BUDGET else (lo, mid)
+    return lo
+
+
+# Prior ranges (low, high) for uncertain inputs. Subjective until measured.
+RANGES = {
+    "index_bytes": (200, 500),
+    "head_extra_bytes": (100, 400),
+    "text_bytes": (2500, 4500),
+    "fetch_overhead": (1.1, 1.8),
+    "fetch_bytes": (30_000, 70_000),
+    "crawler_gbps": (0.6, 0.25),       # (cheap end, expensive end)
+    "probe_frac": (0.02, 0.15),
+    "ns_per_doc": (0.1, 0.8),
+    "gpu_docs_s": (5000, 1250),
+    "training_usd": (300, 1500),
+    "builder_docs_s": (8000, 2000),
+    "price_mult": (0.95, 1.4),
+}
+
+
+def main():
+    base = Inputs()
+    lines, tot, info = bill(base)
+    print("## Bill of materials, base case\n")
+    print("| Line | Hardware | Count | $/month |\n|---|---|---:|---:|")
+    for name, hw, n, c in lines:
+        print(f"| {name} | {hw} | {n} | {c:,.0f} |")
+    print(f"| Subtotal | | | {info['subtotal']:,.0f} |")
+    print(f"| Contingency {base.contingency:.0%} | | | {tot - info['subtotal']:,.0f} |")
+    print(f"| **Total** | | | **{tot:,.0f}** |\n")
+    print(f"index {info['index_tb']:.1f} TB, cores needed {info['cores_needed']:.0f}, "
+          f"fetch {info['pages_per_s']:,.0f} new pages/s, crawl {info['crawl_gbps']:.2f} Gbit/s")
+    for c, hw, n, b in sorted(info["options"]):
+        print(f"  index option {hw}: {n} servers, ${c:,.0f}, {b}-bound")
+
+    print("\n## Break-even (one input moved, others at base)\n")
+    print("| Input | Base | Break-even |\n|---|---:|---:|")
+    for f, hi in [("index_bytes", 5000), ("text_bytes", 50_000), ("ns_per_doc", 20),
+                  ("probe_frac", 1.0), ("qps", 100_000), ("price_mult", 5), ("pages", 1e12)]:
+        be = break_even(base, f, hi)
+        print(f"| {f} | {getattr(base, f):g} | {be:,.3g} |")
+
+    print("\n## Tornado (total $/month at each end of the prior range)\n")
+    print("| Input | Range | Low end | High end | Swing |\n|---|---|---:|---:|---:|")
+    rows = []
+    for f, (a, b) in RANGES.items():
+        ta, tb = total(replace(base, **{f: a})), total(replace(base, **{f: b}))
+        rows.append((abs(tb - ta), f, a, b, ta, tb))
+    for sw, f, a, b, ta, tb in sorted(rows, reverse=True):
+        print(f"| {f} | {a:g} to {b:g} | {ta:,.0f} | {tb:,.0f} | {sw:,.0f} |")
+
+    worst = replace(base, **{f: b for f, (a, b) in RANGES.items()})
+    best = replace(base, **{f: a for f, (a, b) in RANGES.items()})
+    print(f"\nAll inputs at cheap end: ${total(best):,.0f}   all at expensive end: ${total(worst):,.0f}")
+
+    random.seed(7)
+    samples = sorted(
+        total(replace(base, **{f: random.triangular(min(a, b), max(a, b), getattr(base, f))
+                               for f, (a, b) in RANGES.items()}))
+        for _ in range(20_000))
+    p = sum(s < BUDGET for s in samples) / len(samples)
+    print(f"Monte Carlo over the priors: P(total < $30k) = {p:.0%}, "
+          f"median ${samples[len(samples) // 2]:,.0f}, p90 ${samples[int(len(samples) * .9)]:,.0f}")
+
+    print("\n## Cost vs. corpus size and load\n")
+    print("| Pages | 100 QPS | 300 QPS | 1000 QPS |\n|---|---:|---:|---:|")
+    for n in (10e9, 30e9, 100e9, 200e9):
+        r = [total(replace(base, pages=n, head_pages=n * 0.05, qps=q)) for q in (100, 300, 1000)]
+        print(f"| {n / 1e9:g}B | " + " | ".join(f"{x:,.0f}" for x in r) + " |")
+
+
+if __name__ == "__main__":
+    main()

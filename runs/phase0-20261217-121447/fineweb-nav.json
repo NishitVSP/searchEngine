@@ -1,0 +1,12 @@
+{
+  "queries": 249,
+  "latency_k": 10,
+  "p50_ms": 0.018207,
+  "p95_ms": 0.116633,
+  "p99_ms": 0.360687,
+  "mean_ms": 0.03424637349397592,
+  "max_ms": 0.424396,
+  "threads": 12,
+  "throughput_qps": 67250.8396902032,
+  "run_file": "runs/phase0-20261217-121447/fineweb-nav.trec"
+}
