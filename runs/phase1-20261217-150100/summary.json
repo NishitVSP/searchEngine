@@ -1,0 +1,419 @@
+{
+ "fineweb-dev": {
+  "engine": "se",
+  "algo": "bmm",
+  "docs": 1000000,
+  "queries": 6980,
+  "latency_k": 10,
+  "p50_ms": 0.326161,
+  "p95_ms": 2.041979,
+  "p99_ms": 3.914786,
+  "mean_ms": 0.6005909932664768,
+  "max_ms": 11.506442999999999,
+  "ns_per_doc": 0.6005909932664768,
+  "mean_terms": 4.429942693409743,
+  "mean_postings": 586321.1912607449,
+  "mean_evaluated": 22096.961031518626,
+  "threads": 12,
+  "throughput_qps": 8633.658323157399,
+  "run_file": null
+ },
+ "fineweb-index": {
+  "version": 1,
+  "docs": 1000000,
+  "terms": 2964058,
+  "postings": 199167274,
+  "fields": [
+   {
+    "name": "text",
+    "weight": 1.0,
+    "b": 0.4
+   },
+   {
+    "name": "url",
+    "weight": 10.0,
+    "b": 0.75
+   }
+  ],
+  "avg_field_len": [
+   365.450466,
+   9.131069
+  ],
+  "k1": 0.9,
+  "impact_bits": 8,
+  "score_unit": 0.052588417450414156,
+  "bytes": {
+   "doc_ids": 197167720,
+   "impacts": 152106908,
+   "list_meta": 32886203,
+   "dictionary": 24799603,
+   "doc_table": 8000000
+  },
+  "bytes_per_doc": 414.960434,
+  "build": {
+   "threads": 12,
+   "runs": 2,
+   "invert_seconds": 96.365078686,
+   "merge_seconds": 9.512720015,
+   "docs_per_second": 9444.850688896644
+  }
+ },
+ "fineweb-nav": {
+  "engine": "se",
+  "algo": "bmm",
+  "docs": 1000000,
+  "queries": 249,
+  "latency_k": 10,
+  "p50_ms": 0.007046,
+  "p95_ms": 0.13203600000000001,
+  "p99_ms": 0.431109,
+  "mean_ms": 0.03010850200803214,
+  "max_ms": 1.691277,
+  "ns_per_doc": 0.03010850200803214,
+  "mean_terms": 1.0562248995983936,
+  "mean_postings": 5734.626506024097,
+  "mean_evaluated": 2906.8112449799196,
+  "threads": 12,
+  "throughput_qps": 78875.94492748482,
+  "run_file": "runs/phase1-20261217-150100/fineweb-nav.trec"
+ },
+ "fineweb-nav.quality": {
+  "targets": 249,
+  "hit@1": 0.8875502008032129
+ },
+ "msmarco-dev-exhaustive-latency": {
+  "engine": "se",
+  "algo": "exhaustive",
+  "docs": 8841823,
+  "queries": 6980,
+  "latency_k": 10,
+  "p50_ms": 7.571695,
+  "p95_ms": 40.82236,
+  "p99_ms": 68.610381,
+  "mean_ms": 12.336284914326704,
+  "max_ms": 132.547309,
+  "ns_per_doc": 1.3952196186608468,
+  "mean_terms": 4.442836676217765,
+  "mean_postings": 1052545.9128939828,
+  "mean_evaluated": 950758.5127507163,
+  "threads": 12,
+  "throughput_qps": 396.18901668571,
+  "run_file": null
+ },
+ "msmarco-dev-maxscore-latency": {
+  "engine": "se",
+  "algo": "maxscore",
+  "docs": 8841823,
+  "queries": 6980,
+  "latency_k": 10,
+  "p50_ms": 0.858683,
+  "p95_ms": 6.591641,
+  "p99_ms": 12.606295,
+  "mean_ms": 1.812791484527222,
+  "max_ms": 30.864338,
+  "ns_per_doc": 0.20502462948276864,
+  "mean_terms": 4.442836676217765,
+  "mean_postings": 1052545.9128939828,
+  "mean_evaluated": 102246.0446991404,
+  "threads": 12,
+  "throughput_qps": 2599.0073105726588,
+  "run_file": null
+ },
+ "msmarco-dev": {
+  "engine": "se",
+  "algo": "bmm",
+  "docs": 8841823,
+  "queries": 6980,
+  "latency_k": 10,
+  "p50_ms": 0.9593200000000001,
+  "p95_ms": 7.216436,
+  "p99_ms": 13.24104,
+  "mean_ms": 1.9410794326647525,
+  "max_ms": 36.948477,
+  "ns_per_doc": 0.21953384869440978,
+  "mean_terms": 4.442836676217765,
+  "mean_postings": 1052545.9128939828,
+  "mean_evaluated": 102246.0446991404,
+  "threads": 12,
+  "throughput_qps": 2391.629680150783,
+  "run_file": "runs/phase1-20261217-150100/msmarco-dev.trec"
+ },
+ "msmarco-dev.quality": {
+  "nDCG@10": 0.23054369363873975,
+  "MRR@10": 0.18424154045572386,
+  "R@1000": 0.857234957020057
+ },
+ "msmarco-dl19": {
+  "engine": "se",
+  "algo": "bmm",
+  "docs": 8841823,
+  "queries": 43,
+  "latency_k": 10,
+  "p50_ms": 0.39867,
+  "p95_ms": 3.3402649999999996,
+  "p99_ms": 3.4132350000000002,
+  "mean_ms": 0.8866064418604656,
+  "max_ms": 3.4132350000000002,
+  "ns_per_doc": 0.10027416765303553,
+  "mean_terms": 3.9302325581395348,
+  "mean_postings": 876459.6976744186,
+  "mean_evaluated": 61284.13953488372,
+  "threads": 12,
+  "throughput_qps": 3559.467695678425,
+  "run_file": "runs/phase1-20261217-150100/msmarco-dl19.trec"
+ },
+ "msmarco-dl19.quality": {
+  "nDCG@10": 0.5057175193373465,
+  "MRR@10": 0.7140457733480989,
+  "R@1000": 0.7633894032125544
+ },
+ "msmarco-dl20": {
+  "engine": "se",
+  "algo": "bmm",
+  "docs": 8841823,
+  "queries": 54,
+  "latency_k": 10,
+  "p50_ms": 1.1276840000000001,
+  "p95_ms": 7.032614000000001,
+  "p99_ms": 8.435113,
+  "mean_ms": 2.003894555555556,
+  "max_ms": 10.028659000000001,
+  "ns_per_doc": 0.22663816676216614,
+  "mean_terms": 4.777777777777778,
+  "mean_postings": 1088462.7407407407,
+  "mean_evaluated": 100549.77777777778,
+  "threads": 12,
+  "throughput_qps": 2552.974577053666,
+  "run_file": "runs/phase1-20261217-150100/msmarco-dl20.trec"
+ },
+ "msmarco-dl20.quality": {
+  "nDCG@10": 0.4769214315103816,
+  "MRR@10": 0.6514109347442681,
+  "R@1000": 0.7866991140615117
+ },
+ "msmarco-index": {
+  "version": 1,
+  "docs": 8841823,
+  "terms": 1383730,
+  "postings": 265351175,
+  "fields": [
+   {
+    "name": "text",
+    "weight": 1.0,
+    "b": 0.4
+   }
+  ],
+  "avg_field_len": [
+   39.942215988716356
+  ],
+  "k1": 0.9,
+  "impact_bits": 8,
+  "score_unit": 0.06113544564730661,
+  "bytes": {
+   "doc_ids": 350262039,
+   "impacts": 212128155,
+   "list_meta": 31383702,
+   "dictionary": 11121387,
+   "doc_table": 70734584
+  },
+  "bytes_per_doc": 76.4129599744306,
+  "build": {
+   "threads": 12,
+   "runs": 2,
+   "invert_seconds": 90.963805959,
+   "merge_seconds": 18.294684422,
+   "docs_per_second": 80925.72915081745
+  }
+ },
+ "pisa-msmarco-dev-block_max_maxscore-latency": {
+  "engine": "pisa",
+  "queries": 6980,
+  "mean_ms": 3.293746418338109,
+  "p50_ms": 2.114,
+  "p95_ms": 10.192,
+  "p99_ms": 17.125,
+  "ns_per_doc": 0.3725189271870868
+ },
+ "pisa-msmarco-dev-block_max_wand-latency": {
+  "engine": "pisa",
+  "queries": 6980,
+  "mean_ms": 2.7280783667621775,
+  "p50_ms": 1.35,
+  "p95_ms": 10.139,
+  "p99_ms": 20.128,
+  "ns_per_doc": 0.3085425219168239
+ },
+ "pisa-msmarco-dev-maxscore-latency": {
+  "engine": "pisa",
+  "queries": 6980,
+  "mean_ms": 2.3909551575931234,
+  "p50_ms": 1.529,
+  "p95_ms": 7.19,
+  "p99_ms": 11.72,
+  "ns_per_doc": 0.2704142751549226
+ },
+ "pisa-msmarco-dev.quality": {
+  "nDCG@10": 0.23029427362203908,
+  "MRR@10": 0.1855692568335835,
+  "R@1000": 0.8604465138490924
+ },
+ "pisa-msmarco-dl19.quality": {
+  "nDCG@10": 0.504996911127734,
+  "MRR@10": 0.7024178663713547,
+  "R@1000": 0.7647495695089547
+ },
+ "pisa-msmarco-dl20.quality": {
+  "nDCG@10": 0.4850857213293342,
+  "MRR@10": 0.6799603174603176,
+  "R@1000": 0.7895728530093508
+ },
+ "pisa-msmarco-index": {
+  "docs": 8841823,
+  "build_seconds": 1124.7633826732635,
+  "bytes": {
+   "postings": 452019840,
+   "wand": 105323596,
+   "terms": 21603626,
+   "docs": 131516251
+  },
+  "bytes_per_doc": 80.35258260655071,
+  "postings_bytes_per_doc": 51.12292340617992
+ },
+ "store-bench": {
+  "corpus_pages": 1000000,
+  "corpus_raw_bytes": 3148044121,
+  "rows": [
+   {
+    "codec": "gzip",
+    "level": 6,
+    "dict_bytes": 0,
+    "test_pages": 50000,
+    "raw_bytes_per_page": 3116.92536,
+    "bytes_per_page": 1470.98904,
+    "ratio": 2.1189317358883923,
+    "dict_seconds": 4.82e-07,
+    "compress_mb_s_per_core": 22.744559274927138,
+    "decode_us_per_page": 19.698775899999962,
+    "decode_mb_s": 158.50846853890073
+   },
+   {
+    "codec": "zstd",
+    "level": 3,
+    "dict_bytes": 0,
+    "test_pages": 50000,
+    "raw_bytes_per_page": 3116.92536,
+    "bytes_per_page": 1495.9788,
+    "ratio": 2.0835357827263326,
+    "dict_seconds": 5.31e-07,
+    "compress_mb_s_per_core": 73.35889230897214,
+    "decode_us_per_page": 6.085416100000003,
+    "decode_mb_s": 513.0993096757999
+   },
+   {
+    "codec": "zstd",
+    "level": 19,
+    "dict_bytes": 0,
+    "test_pages": 50000,
+    "raw_bytes_per_page": 3116.92536,
+    "bytes_per_page": 1436.0409,
+    "ratio": 2.1704990157313766,
+    "dict_seconds": 4.94e-07,
+    "compress_mb_s_per_core": 2.734720233000428,
+    "decode_us_per_page": 6.000226199999974,
+    "decode_mb_s": 520.3841815163591
+   },
+   {
+    "codec": "zstd-dict",
+    "level": 3,
+    "dict_bytes": 1048576,
+    "test_pages": 50000,
+    "raw_bytes_per_page": 3116.92536,
+    "bytes_per_page": 1235.09876,
+    "ratio": 2.523624394214435,
+    "dict_seconds": 4.1605926239999995,
+    "compress_mb_s_per_core": 63.27418568611588,
+    "decode_us_per_page": 6.8594276499999705,
+    "decode_mb_s": 455.20165228362947
+   },
+   {
+    "codec": "zstd-dict",
+    "level": 9,
+    "dict_bytes": 1048576,
+    "test_pages": 50000,
+    "raw_bytes_per_page": 3116.92536,
+    "bytes_per_page": 1098.76458,
+    "ratio": 2.836754493851631,
+    "dict_seconds": 4.1731601629999995,
+    "compress_mb_s_per_core": 8.702898810412476,
+    "decode_us_per_page": 5.930625149999978,
+    "decode_mb_s": 526.4913429910524
+   },
+   {
+    "codec": "zstd-dict",
+    "level": 19,
+    "dict_bytes": 1048576,
+    "test_pages": 50000,
+    "raw_bytes_per_page": 3116.92536,
+    "bytes_per_page": 1025.3048,
+    "ratio": 3.0399987984060934,
+    "dict_seconds": 4.386455037999999,
+    "compress_mb_s_per_core": 0.5783695635492963,
+    "decode_us_per_page": 5.1715329500000085,
+    "decode_mb_s": 603.771228026304
+   },
+   {
+    "codec": "zstd-raw",
+    "level": 9,
+    "dict_bytes": 14646911,
+    "test_pages": 50000,
+    "raw_bytes_per_page": 3116.92536,
+    "bytes_per_page": 1129.6919,
+    "ratio": 2.759093306767978,
+    "dict_seconds": 0.102940436,
+    "compress_mb_s_per_core": 4.27974251200808,
+    "decode_us_per_page": 12.291414350000046,
+    "decode_mb_s": 254.03283227531813
+   },
+   {
+    "codec": "rlz",
+    "level": 0,
+    "dict_bytes": 14646911,
+    "test_pages": 50000,
+    "raw_bytes_per_page": 3116.92536,
+    "bytes_per_page": 1295.15344,
+    "ratio": 2.4066070194740785,
+    "dict_seconds": 1.358106351,
+    "compress_mb_s_per_core": 0.1778118522974249,
+    "decode_us_per_page": 37.1980051500001,
+    "decode_mb_s": 83.94059808876582
+   },
+   {
+    "codec": "zstd-raw",
+    "level": 9,
+    "dict_bytes": 58521644,
+    "test_pages": 50000,
+    "raw_bytes_per_page": 3116.92536,
+    "bytes_per_page": 1128.46056,
+    "ratio": 2.7621039409653805,
+    "dict_seconds": 1.173176383,
+    "compress_mb_s_per_core": 3.195311678871989,
+    "decode_us_per_page": 16.014021999999983,
+    "decode_mb_s": 194.98054892143918
+   },
+   {
+    "codec": "rlz",
+    "level": 0,
+    "dict_bytes": 58521644,
+    "test_pages": 50000,
+    "raw_bytes_per_page": 3116.92536,
+    "bytes_per_page": 1186.06426,
+    "ratio": 2.6279565661981925,
+    "dict_seconds": 8.754346769,
+    "compress_mb_s_per_core": 0.11821043473768633,
+    "decode_us_per_page": 16.228143649999954,
+    "decode_mb_s": 192.4078851742238
+   }
+  ]
+ },
+ "created": "2026-12-17 15:15:27"
+}

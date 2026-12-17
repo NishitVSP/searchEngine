@@ -6,11 +6,17 @@ Design choices are final (see [DECISIONS.md](DECISIONS.md)). Evidence: 189 peer-
 
 ## Summary
 
-- **Base estimate: $21,578/month** for 100B pages at 100 queries/s, including the AI layer and 20% contingency, at Hetzner list prices read on 17 Dec 2026. Computed by [`cost_model.py`](cost_model.py).
+- **Base estimate: $23,884/month** for 100B pages at 100 queries/s, including the AI layer and 20% contingency, at Hetzner list prices read on 17 Dec 2026. Computed by [`cost_model.py`](cost_model.py). Text size, time per page and index size are now Phase 1 measurements, not guesses.
 - **AI is part of the structure, not a chatbot on top.** Models assign term weights, judge page quality, compress meaning into 24-byte codes, decide which shards a query visits, and, for navigational queries, *are* the index: model weights map a query straight to one of ~200M page IDs.
-- **The AI layer costs ~$1.9k/month and is aimed at the biggest risk.** On today's guesses the claim holds with 55% probability. If the learned router halves how much of the index each query scans, that rises to 83%; with static pruning and compressed text, to 94%.
+- **The AI layer costs ~$1.9k/month and is aimed at the biggest risk.** On Phase 1's measured inputs the claim holds with 29% probability across the uncertainty ranges. If the learned router halves how much of the index each query scans, that rises to 78%; if time per page also halves, to 98%.
 - **Risk-first order.** After ~5 weeks a 1B-page index runs on a rented server against predictions committed in advance. That is the minimum credible result.
-- **Phase 0 measured the top risk early ([RESULTS.md](RESULTS.md)).** On a stock baseline engine, question-style queries cost 3.45 ns per page visited, not the 0.2 ns assumed. At that speed the claim holds only if queries visit ~1% of the index; Phases 2 and 5 must bring the product of the two down.
+- **Phase 0 measured the top risk early ([RESULTS.md](RESULTS.md)).** On a stock baseline engine, question-style queries cost 3.45 ns per page visited, not the 0.2 ns assumed.
+- **Phase 1 built our own engine ([RESULTS.md](RESULTS.md)).**
+  - It matches Anserini and PISA on TREC DL quality.
+  - On 1M web pages it costs 0.60 ns per page, 5.7x faster than the baseline. On MS MARCO it is ~20% faster than PISA.
+  - Page text compresses to 1.1 KB per page, against 3.1 KB assumed.
+  - With these numbers the index fleet is CPU-bound and the break-even is 0.86 ns per page at 5% of the index scored. CPU per query now decides the claim.
+  - Three levers lower it: larger shards, doc-id reordering (Phase 2), and the learned router (Phase 5).
 
 ## 1. The claim
 
@@ -32,8 +38,8 @@ Prices: Hetzner's live USD price feed and configurator, Backblaze's pricing page
 
 | Line | Hardware | Count | $/month |
 |---|---|---:|---:|
-| Search index, 2 replicas (storage-bound) | AX102: 16 cores, 128 GB, 2x1.92 TB NVMe, $304 | 22 | 6,730 |
-| Page text, 2 copies | SX135: 8x22 TB HDD, $529 | 5 | 2,654 |
+| Search index, 2 replicas (compute-bound) | AX102: 16 cores, 128 GB, 2x1.92 TB NVMe, $304 | 38 | 11,624 |
+| Page text, 2 copies | SX135: 8x22 TB HDD, $529 | 2 | 1,062 |
 | URL frontier, seen-set, link graph | SX135 | 1 | 531 |
 | Crawlers | AX42: 8 cores, 1 Gbit, $119 | 10 | 1,209 |
 | **Page encoder** (term weights, quality, code, shard) | GEX45: RTX PRO 4000 Blackwell, $249 | 4 | 1,004 |
@@ -42,58 +48,68 @@ Prices: Hetzner's live USD price feed and configurator, Backblaze's pricing page
 | Index builders (+1 spare) | AX102 | 4 | 1,224 |
 | Query routers, learned router, ranker | AX102 | 3 | 918 |
 | Staging | AX102 | 1 | 306 |
-| Off-site copy of page text | Backblaze B2, $6.95/TB | - | 2,154 |
+| Off-site copy of page text | Backblaze B2, $6.95/TB | - | 775 |
 | Monitoring, failover IPs | cloud | - | 150 |
-| Subtotal | | | 17,981 |
-| Contingency 20% | | | 3,596 |
-| **Total** | | | **21,578** |
+| Subtotal | | | 19,903 |
+| Contingency 20% | | | 3,981 |
+| **Total** | | | **23,884** |
 
-Derived: 62 TB of index across both replicas; 8,359 new pages/s to fetch (3.7 Gbit/s); 200 CPU cores needed for queries out of 352 in the index fleet. AX162 servers (cheaper NVMe per TB) lose at $12.7k for the index: too few cores per TB.
+Derived:
+- 85 TB of index across both replicas.
+- 8,359 new pages/s to fetch (3.7 Gbit/s).
+- 600 CPU cores needed for queries, out of 608 in the index fleet.
+- AX162 servers lose at $29.7k for the index: they have too few cores per dollar.
+
+Measured in Phase 1 ([RESULTS.md](RESULTS.md)):
+- **Text, 1,115 bytes per page.** zstd with a 1 MB trained dictionary; 3,100 had been assumed.
+- **Time per scored page, 0.60 ns.** Our engine, 1M FineWeb pages, question-style queries, one laptop core; 0.2 had been assumed.
+- **Index, 415 bytes per page,** before reordering and pruning.
 
 ### How far each input can move before the claim breaks
 
-| Input | Base guess | Break-even | Measured in |
+| Input | Base | Break-even | Measured in |
 |---|---:|---:|---|
-| Index bytes per page | 300 | 768 | Phase 2 |
-| Page text bytes per page | 3,100 | 7,850 | Phase 1 |
-| CPU time per query | 1.0 core-s | 3.5 core-s | Phases 2, 3, 5 |
-| Queries per second | 100 | 352 | design choice |
-| Hardware price multiplier | 1.0 | 1.39 | market |
-| Pages | 100B | 158B | - |
+| Index bytes per page | 415 (unpruned) | 768 | Phase 1; Phase 2 reduces |
+| Page text bytes per page | 1,115 | 4,630 | Phase 1 |
+| Time per scored page | 0.60 ns | 0.86 ns | Phase 1 at 1M pages; Phases 2, 3 at larger shards and on server CPUs |
+| Fraction of corpus scored per query | 5% | 7.2% | Phases 2, 5 |
+| Queries per second | 100 | 144 | design choice |
+| Hardware price multiplier | 1.0 | 1.26 | market |
+| Pages | 100B | 133B | - |
 
-CPU time per query = fraction of the corpus a query scores (base 5%) × pages × time per scored page (base 0.2 ns with block-max skipping). The learned router (AI-2) attacks the first factor; the work budget (decision 1 below) caps the product.
+CPU time per query is the fraction of the corpus a query scores × pages × time per scored page. That is 3.0 core-s at base, and the claim breaks at 4.3. The learned router (AI-2) attacks the first factor. Shard size, doc-id reordering and server CPUs attack the third. The work budget (decision 1 below) caps the product.
 
 ### Where the uncertainty is
 
 | Input | Range | Swing in total |
 |---|---|---:|
-| Time per scored page | 0.1 to 0.8 ns | $10.3k |
-| Hardware prices | 0.95x to 1.4x | $9.7k |
-| Index bytes per page | 200 to 500 | $7.3k |
-| Fraction of corpus scored per query | 2% to 15% | $5.9k |
-| Page text bytes | 2.5 to 4.5 KB | $3.6k |
+| Fraction of corpus scored per query | 2% to 15% | $30.8k |
+| Time per scored page | 0.3 to 1.2 ns | $16.9k |
+| Hardware prices | 0.95x to 1.4x | $10.7k |
+| Page text bytes | 0.9 to 2.0 KB | $1.6k |
 | Page encoder throughput | 1,250 to 5,000 pages/s per GPU | $1.5k |
 | Retraining spend | $300 to $1,500 | $1.4k |
+| Index bytes per page | 234 to 500 | $0 while compute-bound |
 | Everything else | | < $1.4k each |
 
-Sampling all ranges together (my priors, not data):
+Sampling all ranges together (my priors, centred on the Phase 1 measurements):
 
 | Scenario | P(under $30k) | Median | 90th percentile |
 |---|---:|---:|---:|
-| Today's guesses | 55% | $29.1k | $41.9k |
-| Learned router halves the fraction scored | 83% | $26.2k | $31.7k |
-| ...plus static pruning (234 B/page) and RLZ text (2 KB/page) | 94% | $22.5k | $28.2k |
+| Phase 1 as measured | 29% | $36.0k | $56.2k |
+| Learned router halves the fraction scored | 78% | $25.5k | $34.4k |
+| ...and time per page halves (larger shards, reordering, server CPU) | 98% | $23.0k | $27.1k |
 
-With those two storage levers the base drops to **$17,918**, survives a 1.67x price rise and stretches to 205B pages. Hetzner's prices roughly doubled during 2026, so the price row is a real risk.
+Index bytes stop mattering while the fleet is CPU-bound. Pruning and reordering still matter because they cut time per page. Hetzner's prices roughly doubled during 2026, so the price row is a real risk.
 
 ### Cost by corpus size and load
 
 | Pages | 100 QPS | 300 QPS | 1,000 QPS |
 |---|---:|---:|---:|
-| 10B | $7.2k | $7.2k | $11.6k |
-| 30B | $10.4k | $11.8k | $22.1k |
-| 100B | **$21.6k** | $27.5k | $60.5k |
-| 200B | $37.7k | $49.5k | $114.8k |
+| 10B | $7.0k | $9.9k | $20.2k |
+| 30B | $10.7k | $18.8k | $48.9k |
+| 100B | **$23.9k** | $51.8k | $148.7k |
+| 200B | $43.0k | $98.0k | $291.1k |
 
 ## 3. Index byte budget
 
@@ -112,6 +128,19 @@ Grounded on ClueWeb09 (50M web pages, A02, A13): ~300 postings per page; doc ids
 | Break-even | 768 | | |
 
 Head-tier pages get +200 bytes for int8 vectors and extra fields.
+
+Measured in Phase 1 on 1M FineWeb pages, before reordering and pruning: 199 postings per page.
+
+| Component | Bytes per page | Bits per posting |
+|---|---:|---:|
+| Doc ids | 197 | 7.9 |
+| Impacts (8-bit BM25F) | 152 | 6.1 |
+| Block tables | 33 | |
+| Term dictionary | 25 | |
+| Doc table | 8 | |
+| **Total** | **415** | |
+
+Phase 2 must bring doc ids to about 4.3 bits per posting (by reordering) and impacts to about 2.5 bits (by quantization and learned weights).
 
 ## 4. Architecture
 
@@ -133,7 +162,7 @@ Head-tier pages get +200 bytes for int8 vectors and extra fields.
                                             |
                           [ LambdaMART ranker on top ~200, trained on LLM labels (AI-5) ]
                                             |
-                          [ text store (RLZ) ] -> snippets for top 10
+                          [ text store (zstd + trained dictionary) ] -> snippets for top 10
 
 offline: crawl -> extract -> dedupe -> link graph + anchors
          -> [ AI-1 page encoder: term weights, quality, 24 B code, shard ID ]
@@ -149,7 +178,7 @@ offline: crawl -> extract -> dedupe -> link graph + anchors
 5. **Dense vectors only where they help.** Dense loses its edge as the index grows (G06). Head tier: int8 vectors, centroids in RAM, lists on SSD (I08). Tail: 24 B codes only if X3 says so.
 6. **Ranking:** convex score fusion (J11), LambdaMART in LightGBM (J02) scored QuickScorer-style (J04); small cross-encoder only on head queries (J09).
 7. **Crawler** on IRLbot principles (K03), Poisson refresh scheduling (K05), 64-bit SimHash dedupe (L03), link-based spam demotion (L06). Bootstrap from Common Crawl.
-8. **Storage:** RLZ text store (N01), WebGraph-compressed link graph, ~0.6-1.9 TB for 5T links (M01), in-memory fresh tier at ~2 bytes per posting (E03, O04), immutable checksummed segments.
+8. **Storage:** text store with per-page zstd and a 1 MB trained dictionary (beat RLZ, N01, in the Phase 1 bake-off), WebGraph-compressed link graph, ~0.6-1.9 TB for 5T links (M01), in-memory fresh tier at ~2 bytes per posting (E03, O04), immutable checksummed segments.
 9. **Evaluation:** MS MARCO and TREC DL (P01, P02), BEIR (P03), LLM labels on our own crawl (P05), PISA as efficiency baseline (A17).
 
 ### AI layer (decision 13)
@@ -236,10 +265,15 @@ One person full time.
 - Harness: bytes/page by component, p50/p99, throughput, nDCG@10, MRR@10, recall@1000, navigational hit@1; Tantivy as the first baseline (PISA joins in Phase 1); `cost_model.py` in CI.
 - **Exit:** one command indexes 1M pages and prints every metric.
 
-### Phase 1: Lexical engine (1-2 weeks)
+### Phase 1: Lexical engine (1-2 weeks) — done 17 Dec 2026
 - Tokenizer, external-memory indexer within 16 GB RAM (O01), segments, BM25F, block-max MaxScore, CLI and web UI.
 - Text store bake-off: per-page gzip vs zstd with dictionary vs RLZ.
 - **Exit:** nDCG@10 within 1 point of PISA/Anserini on TREC DL; demo over 10M pages on the laptop.
+- **Result ([RESULTS.md](RESULTS.md)):**
+  - nDCG@10 is 0.506 on DL19 and 0.477 on DL20, within 1 point of both baselines.
+  - 0.60 ns per page on 1M web pages.
+  - Page text is 1,115 bytes per page with zstd and a trained dictionary; RLZ was dropped.
+  - The demo has run at 6M pages: 0.45 ns per page, 2.7 ms mean latency, a working web UI. 10M is waiting on the download; `bash scripts/demo.sh` runs it.
 
 ### Phase 2: Small index, bounded work, per-shard laws (1-2 weeks)
 - Codec bake-off: PEF vs SIMD-BP128 vs interpolative vs learned compression (A19); URL order vs bisection; pruning at 80/90/95% of score mass; topical ranges as the work budget.
@@ -284,14 +318,14 @@ Total: about 15-20 weeks. Rented hardware about $700, plus $300-600 of hourly GP
 
 | Risk | Mitigation |
 |---|---|
-| CPU per query higher than guessed (largest swing) | Hard work budget; learned router; measured from Phase 2 |
-| Hardware prices rise again (break-even 1.39x at base) | Storage levers raise it to 1.67x; second provider priced in the report |
+| CPU per query higher than guessed (largest swing; Phase 1 measured 3x the assumed time per page) | Hard work budget; learned router; doc-id reordering; per-shard laws (Phase 2) show how time per page changes with shard size |
+| Hardware prices rise again (break-even 1.26x at base) | Lowering CPU per query raises it; second provider priced in the report |
 | Router misses relevant shards | Head tier always searched; probe more when router confidence is low |
 | Generative navigational index fails without click data | Answers only when confident; lexical anchor field is the fallback; dropped at Phase 7 exit if it does not beat lexical |
 | Page encoder slower than 2,500 pages/s per GPU | $1.5k swing at worst; smaller model or CPU for quality and weights |
 | LLM labels biased | Hand-check samples; report agreement; keep TREC human judgments as ground truth |
 | Dense degrades at scale (G06) | Tail codes off unless X3 says otherwise; lexical is the floor |
-| Static pruning hurts BM25 on web pages more than in published tests | Measured in Phase 2; unpruned 353 B/page still under break-even |
+| Static pruning hurts BM25 on web pages more than in published tests | Measured in Phase 2; the unpruned index (415 B/page measured) is under the 768 B break-even |
 | Silent memory errors in non-ECC builders | Verify segments by replaying queries against brute force, or ECC builders (~$900/month) |
 | Crawling draws abuse reports | Bootstrap from Common Crawl; strict politeness; crawlers can sit at another provider |
 

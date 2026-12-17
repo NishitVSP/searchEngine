@@ -1,0 +1,9 @@
+{
+  "codec": "zstd-dict",
+  "level": 9,
+  "docs": 6000000,
+  "raw_bytes": 18947657917,
+  "record_bytes": 6662919142,
+  "dict_bytes": 1048576,
+  "offset_bytes": 48000008
+}

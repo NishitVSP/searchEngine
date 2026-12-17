@@ -1,0 +1,1 @@
+verified 1000 queries at k=100: 0 mismatches

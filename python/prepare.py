@@ -18,34 +18,73 @@ def zst_writer(path: Path):
     return proc
 
 
-def fineweb(data: Path, n: int):
+def convert_part(job):
+    """Rows [0, limit) of one parquet file -> part files, ids starting at `first`."""
+    local, first, limit, out, urls = job
+    import pyarrow.parquet as pq
+    proc = zst_writer(Path(out))
+    i = first
+    with open(urls, "w", encoding="utf-8") as uf:
+        for batch in pq.ParquetFile(local).iter_batches(batch_size=20_000, columns=["url", "text"]):
+            for url, text in zip(batch.column("url").to_pylist(), batch.column("text").to_pylist()):
+                if i - first >= limit:
+                    break
+                proc.stdin.write((json.dumps({"id": i, "url": url, "text": text}, ensure_ascii=False) + "\n").encode())
+                uf.write(f"{i}\t{url}\n")
+                i += 1
+    proc.stdin.close(); proc.wait()
+    return i - first
+
+
+def fineweb(data: Path, n: int, workers: int = 2):
+    """First n pages of FineWeb sample-10BT, ids 0..n-1 in file order. Files are downloaded and
+    converted in parallel; zstd frames and URL lists are concatenated in order. Each converter
+    holds a ~1 GB parquet row group (~1.8 GB RSS), so 2 workers fit in 8 GB of RAM."""
     out = data / "fineweb" / f"fineweb-{n}.jsonl.zst"
     urls = data / "fineweb" / f"urls-{n}.tsv"
     if out.exists() and urls.exists():
         print(f"fineweb: {out} exists"); return
+    from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
     import pyarrow.parquet as pq
     from huggingface_hub import HfApi, hf_hub_download
     files = sorted(f.path for f in HfApi().list_repo_tree("HuggingFaceFW/fineweb", path_in_repo="sample/10BT", repo_type="dataset")
                    if f.path.endswith(".parquet"))
-    proc = zst_writer(out)
-    i = 0
-    with open(urls, "w", encoding="utf-8") as uf:
-        for name in files:
-            local = hf_hub_download("HuggingFaceFW/fineweb", name, repo_type="dataset", local_dir=data / "fineweb" / "parquet")
-            print(f"fineweb: reading {name}")
-            for batch in pq.ParquetFile(local).iter_batches(batch_size=20_000, columns=["url", "text"]):
-                for url, text in zip(batch.column("url").to_pylist(), batch.column("text").to_pylist()):
-                    proc.stdin.write((json.dumps({"id": i, "url": url, "text": text}, ensure_ascii=False) + "\n").encode())
-                    uf.write(f"{i}\t{url}\n")
-                    i += 1
-                    if i >= n:
-                        break
-                if i >= n:
-                    break
-            if i >= n:
-                break
-    proc.stdin.close(); proc.wait()
-    print(f"fineweb: wrote {i} pages to {out}")
+    get = lambda name: hf_hub_download("HuggingFaceFW/fineweb", name, repo_type="dataset", local_dir=data / "fineweb" / "parquet")
+    # About 1M pages per file: fetch that many in parallel, then more one at a time if short.
+    est = min(len(files), max(1, -(-n // 1_000_000)))
+    with ThreadPoolExecutor(workers) as ex:
+        local = list(ex.map(get, files[:est]))
+    count = lambda p: pq.ParquetFile(p).metadata.num_rows
+    have = sum(count(p) for p in local)
+    while have < n and est < len(files):
+        local.append(get(files[est]))
+        have += count(local[-1])
+        est += 1
+    jobs, first = [], 0
+    for k, path in enumerate(local):
+        if first >= n:
+            break
+        rows = min(pq.ParquetFile(path).metadata.num_rows, n - first)
+        part = out.with_name(f"{out.name}.part{k:03d}")
+        jobs.append((path, first, rows, str(part), str(part) + ".urls"))
+        first += rows
+    if first < n:
+        raise SystemExit(f"fineweb: only {first} pages in the first {est} files")
+    print(f"fineweb: converting {len(jobs)} files with {workers} workers")
+    with ProcessPoolExecutor(workers) as ex:
+        done = sum(ex.map(convert_part, jobs))
+    # Write to temporary names and rename at the end, so an interrupted run leaves no partial corpus.
+    tmp_out, tmp_urls = out.with_name(out.name + ".tmp"), urls.with_name(urls.name + ".tmp")
+    with open(tmp_out, "wb") as fo, open(tmp_urls, "w", encoding="utf-8") as fu:
+        for _, _, _, part, purls in jobs:
+            with open(part, "rb") as f:
+                while chunk := f.read(1 << 24):
+                    fo.write(chunk)
+            fu.write(Path(purls).read_text(encoding="utf-8"))
+            os.remove(part); os.remove(purls)
+    os.replace(tmp_urls, urls)
+    os.replace(tmp_out, out)
+    print(f"fineweb: wrote {done} pages to {out}")
 
 
 def msmarco(data: Path):

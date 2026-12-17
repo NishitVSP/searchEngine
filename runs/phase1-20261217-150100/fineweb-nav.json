@@ -1,0 +1,19 @@
+{
+  "engine": "se",
+  "algo": "bmm",
+  "docs": 1000000,
+  "queries": 249,
+  "latency_k": 10,
+  "p50_ms": 0.007046,
+  "p95_ms": 0.13203600000000001,
+  "p99_ms": 0.431109,
+  "mean_ms": 0.03010850200803214,
+  "max_ms": 1.691277,
+  "ns_per_doc": 0.03010850200803214,
+  "mean_terms": 1.0562248995983936,
+  "mean_postings": 5734.626506024097,
+  "mean_evaluated": 2906.8112449799196,
+  "threads": 12,
+  "throughput_qps": 78875.94492748482,
+  "run_file": "runs/phase1-20261217-150100/fineweb-nav.trec"
+}

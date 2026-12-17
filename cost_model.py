@@ -27,10 +27,13 @@ SX135_TB = 176
 @dataclass(frozen=True)
 class Inputs:
     pages: float = 100e9
-    index_bytes: float = 300        # NVMe bytes/page: postings + vectors + doc data
+    index_bytes: float = 415        # NVMe bytes/page: postings + vectors + doc data
+                                    # Phase 1: 415 measured on 1M FineWeb pages, before reordering
+                                    # and pruning (Phase 2 target <= 300)
     head_pages: float = 5e9         # head tier: refreshed faster, richer index
     head_extra_bytes: float = 200
-    text_bytes: float = 3100        # compressed text + URL + title, on HDD
+    text_bytes: float = 1115        # compressed text + URL, on HDD
+                                    # Phase 1: zstd + 1 MB trained dictionary, 1M FineWeb pages
     replicas: int = 2
     nvme_fill: float = 0.75
     hdd_fill: float = 0.80
@@ -41,7 +44,9 @@ class Inputs:
     crawler_gbps: float = 0.4       # sustained per 1 Gbit crawler
     qps: float = 100
     probe_frac: float = 0.05        # fraction of corpus a routed query scores
-    ns_per_doc: float = 0.2         # core-ns per probed doc (with block-max skipping)
+    ns_per_doc: float = 0.60        # core-ns per probed doc (with block-max skipping)
+                                    # Phase 1: our engine, 1M FineWeb pages, MS MARCO dev questions,
+                                    # one laptop core (was 0.2 assumed; Tantivy baseline 3.45)
     cpu_util: float = 0.5           # headroom so one replica can carry its twin's load
     gpu_docs_s: float = 2500        # pages/s per GEX45 through the multitask page encoder
     gr_gpus: int = 2                # GEX45s serving the generative navigational index
@@ -115,14 +120,14 @@ def break_even(p, field, hi):
 
 # Prior ranges (low, high) for uncertain inputs. Subjective until measured.
 RANGES = {
-    "index_bytes": (200, 500),
+    "index_bytes": (234, 500),         # pruning target .. above today's unpruned 415
     "head_extra_bytes": (100, 400),
-    "text_bytes": (2500, 4500),
+    "text_bytes": (900, 2000),         # measured 1,115 on FineWeb; other languages and longer pages
+    "ns_per_doc": (0.3, 1.2),          # measured 0.60 at 1M pages; expected to fall with shard size
     "fetch_overhead": (1.1, 1.8),
     "fetch_bytes": (30_000, 70_000),
     "crawler_gbps": (0.6, 0.25),       # (cheap end, expensive end)
     "probe_frac": (0.02, 0.15),
-    "ns_per_doc": (0.1, 0.8),
     "gpu_docs_s": (5000, 1250),
     "training_usd": (300, 1500),
     "builder_docs_s": (8000, 2000),

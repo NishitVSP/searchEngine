@@ -1,0 +1,19 @@
+{
+  "engine": "se",
+  "algo": "bmm",
+  "docs": 6000000,
+  "queries": 1000,
+  "latency_k": 10,
+  "p50_ms": 0.013199,
+  "p95_ms": 1.0228679999999999,
+  "p99_ms": 2.1254310000000003,
+  "mean_ms": 0.16646923299999994,
+  "max_ms": 4.986136,
+  "ns_per_doc": 0.02774487216666666,
+  "mean_terms": 1.046,
+  "mean_postings": 26660.117,
+  "mean_evaluated": 5830.57,
+  "threads": 12,
+  "throughput_qps": 86189.03461730861,
+  "run_file": "runs/demo-6000000-20261217-154659/nav.trec"
+}

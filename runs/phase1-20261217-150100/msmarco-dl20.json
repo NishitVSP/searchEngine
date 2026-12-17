@@ -1,0 +1,19 @@
+{
+  "engine": "se",
+  "algo": "bmm",
+  "docs": 8841823,
+  "queries": 54,
+  "latency_k": 10,
+  "p50_ms": 1.1276840000000001,
+  "p95_ms": 7.032614000000001,
+  "p99_ms": 8.435113,
+  "mean_ms": 2.003894555555556,
+  "max_ms": 10.028659000000001,
+  "ns_per_doc": 0.22663816676216614,
+  "mean_terms": 4.777777777777778,
+  "mean_postings": 1088462.7407407407,
+  "mean_evaluated": 100549.77777777778,
+  "threads": 12,
+  "throughput_qps": 2552.974577053666,
+  "run_file": "runs/phase1-20261217-150100/msmarco-dl20.trec"
+}

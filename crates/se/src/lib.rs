@@ -1,0 +1,21 @@
+//! Search engine library (Phase 1).
+//!
+//! - [`analysis`]: tokenizer, English stopwords, Porter2 stemming. Same pipeline for pages and queries.
+//! - [`build`]: external-memory indexer. Inverts batches in memory, spills sorted runs, merges them
+//!   into one immutable segment with quantized BM25F impacts.
+//! - [`postings`]: on-disk posting lists (SIMD-BP128 blocks of 128, block-max metadata) and cursors.
+//! - [`query`]: exhaustive OR, MaxScore and block-max MaxScore top-k.
+//! - [`index`]: opens a segment and runs queries.
+//! - [`store`]: compressed page text (gzip, zstd, zstd with dictionary, RLZ) for snippets.
+
+pub mod analysis;
+pub mod build;
+pub mod codec;
+pub mod format;
+pub mod index;
+pub mod postings;
+pub mod query;
+pub mod server;
+pub mod store;
+pub mod store_bench;
+pub mod util;

@@ -75,7 +75,7 @@ Dedupe: 64-bit SimHash (L03). Spam: link-based demotion (L06) plus content featu
 
 | Data | Pick | Evidence |
 |---|---|---|
-| Page text | Relative Lempel-Ziv against a shared dictionary | N01, N05 |
+| Page text | **zstd per page with a 1 MB dictionary trained on sample pages, level 9.** Changed from RLZ by the Phase 1 bake-off on 1M FineWeb pages ([RESULTS.md](RESULTS.md)): 1,099 bytes/page vs 1,186 for RLZ with a 55 MB dictionary and 1,471 for gzip; 6.3 MB/s/core to compress, ~8 µs to decode one page | N01, N05 (RLZ, tested and dropped) |
 | Snippets | Compressed document cache in RAM for hot pages | N02 |
 | Link graph | WebGraph-style compression with reordering | M01, M02 |
 | Fresh pages | In-memory index, single writer and many readers, merged later | E03, O04 |
@@ -115,7 +115,7 @@ Python for experiments, model training and fitting the scaling laws.
 | Data parallelism in builders | rayon |
 | Integer codecs | bitpacking (SIMD-BP128); own PEF implementation, checked against PISA |
 | Term dictionary | fst |
-| Compression | zstd (and own RLZ) |
+| Compression | zstd with trained dictionaries (RLZ tested in Phase 1, dropped) |
 | Model inference (embeddings, term weights, rerankers) | ort (ONNX Runtime) or candle |
 | Ranker training | LightGBM (Python), model exported for Rust scoring |
 | Benchmarks | criterion |
@@ -149,6 +149,6 @@ Rule: use models where they shrink or replace a data structure, or decide where 
 | No | LLM-written answer per query | - | - | far over budget at 100 QPS | | Not now |
 | No | Generative retrieval over all 100B pages | - | Q02 | - | Unsolved beyond millions of passages | No |
 
-Effect on the claim (cost_model.py): the AI layer adds ~$1.9k/month with contingency, base $21,578. If the learned router halves the share of the index each query scans, P(under $30k) goes from 55% to 83%.
+Effect on the claim (cost_model.py): the AI layer adds ~$1.9k/month with contingency. With Phase 1's measured inputs the base is $23,884. If the learned router halves the share of the index each query scans, P(under $30k) goes from 29% to 78%.
 
 Papers to read in full next: mark them in the `your_pick` column of [literature.csv](literature.csv).
