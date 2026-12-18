@@ -4,8 +4,11 @@
 # encoded corpora and pre-encoded queries), indexed with impacts linear in the learned weights.
 # Every job also builds BM25 on the same machine, so latency ratios compare like with like.
 #   bash scripts/lsr.sh MODEL OUT_DIR
-#   MODEL: unicoil-noexp | unicoil | deepimpact | splade-pp-ed
-#   env: WORK (scratch, default ~/se-data/lsr-work), THREADS, LIMIT (documents, 0 = all; smoke test)
+#   MODEL: unicoil-noexp | unicoil | deepimpact | splade-pp-ed (Anserini's encodings, any machine)
+#          os-doc-v2-mini | os-doc-v3-distill (encoded here on a GPU by python/lsr_encode.py, E4c)
+#   env: WORK (scratch, default ~/se-data/lsr-work), THREADS, LIMIT (documents, 0 = all; smoke test),
+#        PASSAGES (MS MARCO passages JSONL[.zst] for BM25 and local encoding; default: ir_datasets),
+#        LSR_CORPUS (glob of already encoded *.jsonl.zst for an os-* model)
 # Outputs in OUT_DIR: machine.txt, per layout L in {built, bp, bp-p0.95, bp-p0.95-q6, bp-p0.8}
 # and for bm25-built: L-index.json, and per query set S in {dev, dl19, dl20}: L-S.json (latency)
 # and L-S.quality.json (nDCG@10, MRR@10, R@1000).
@@ -24,6 +27,8 @@ case "$MODEL" in
   unicoil)       URL=$RGW/JIMMYLIN-bucket0/data/msmarco-passage-unicoil.tar       Q=unicoil       DLQ=unicoil.0shot ;;
   deepimpact)    URL=$RGW/JIMMYLIN-bucket0/data/msmarco-passage-deepimpact.tar    Q=deepimpact    DLQ= ;;
   splade-pp-ed)  URL=$RGW/pyserini/data/msmarco-passage-splade-pp-ed.tar          Q=splade-pp-ed  DLQ=splade-pp-ed ;;
+  os-doc-v2-mini)    HF=opensearch-project/opensearch-neural-sparse-encoding-doc-v2-mini ;;
+  os-doc-v3-distill) HF=opensearch-project/opensearch-neural-sparse-encoding-doc-v3-distill ;;
   *) echo "unknown model $MODEL"; exit 1 ;;
 esac
 mkdir -p "$OUT" "$WORK/q"
@@ -32,6 +37,7 @@ cargo build --release -q -p se
 SE="$CARGO_TARGET_DIR/release/se"
 { lscpu | grep -E "Model name|^CPU\(s\)"; free -g | head -2; } > "$OUT/machine.txt"
 LIM=(); if [ "$LIMIT" != 0 ]; then LIM=(--limit "$LIMIT"); fi
+HF="${HF:-}" URL="${URL:-}" Q="${Q:-}" DLQ="${DLQ:-}" PASSAGES="${PASSAGES:-}"
 
 # Queries and judgments: plain text for BM25, the model's own encoding for the learned index.
 # Encoded queries repeat a term once per unit of weight, which our engine counts.
@@ -43,9 +49,15 @@ fetch qrels/qrels.dl20-passage.txt "$q/dl20.qrels"
 fetch topics/topics.msmarco-passage.dev-subset.txt "$q/dev.tsv"
 fetch topics/topics.dl19-passage.txt "$q/dl19.tsv"
 fetch topics/topics.dl20.txt "$q/dl20.tsv"
-fetch "topics/topics.msmarco-passage.dev-subset.$Q.tsv.gz" "$q/dev.$Q.tsv.gz"
-zcat "$q/dev.$Q.tsv.gz" > "$q/dev.lsr.tsv"
-if [ -n "$DLQ" ]; then
+if [ -n "$HF" ]; then  # inference-free: a query is its distinct tokens (idf folded into the docs)
+  for s in dev dl19 dl20; do python -I python/lsr_encode.py queries "$HF" "$q/$s.tsv" > "$q/$s.lsr.tsv"; done
+else
+  fetch "topics/topics.msmarco-passage.dev-subset.$Q.tsv.gz" "$q/dev.$Q.tsv.gz"
+  zcat "$q/dev.$Q.tsv.gz" > "$q/dev.lsr.tsv"
+fi
+if [ -n "$HF" ]; then
+  :
+elif [ -n "$DLQ" ]; then
   fetch "topics/topics.dl19-passage.$DLQ.tsv.gz" "$q/dl19.$Q.tsv.gz"
   fetch "topics/topics.dl20.$DLQ.tsv.gz" "$q/dl20.$Q.tsv.gz"
   zcat "$q/dl19.$Q.tsv.gz" > "$q/dl19.lsr.tsv"
@@ -77,22 +89,37 @@ measure() {  # name, index dir, query suffix ("" for text, ".lsr" for encoded)
 }
 
 # 1. BM25 on the same machine (text from ir_datasets), the built layout.
-python -I -c '
+bm25_corpus() {
+  if [ -n "$PASSAGES" ]; then
+    if [[ "$PASSAGES" == *.zst ]]; then zstd -dcq "$PASSAGES"; else cat "$PASSAGES"; fi
+  else
+    python -I -c '
 import json, sys, ir_datasets
-lim = int(sys.argv[1])
-for i, d in enumerate(ir_datasets.load("msmarco-passage").docs_iter()):
-    if lim and i >= lim:
-        break
+for d in ir_datasets.load("msmarco-passage").docs_iter():
     sys.stdout.write(json.dumps({"id": int(d.doc_id), "text": d.text}) + "\n")
-' "$LIMIT" | "$SE" index --corpus /dev/stdin --out "$WORK/bm25" --threads "$THREADS" --field text:1:0.4 \
-  > "$OUT/bm25-built-index.json" 2> "$OUT/bm25-built-index.log"
+'
+  fi
+}
+set +o pipefail
+bm25_corpus | "$SE" index --corpus /dev/stdin --out "$WORK/bm25" --threads "$THREADS" --field text:1:0.4 \
+  "${LIM[@]}" > "$OUT/bm25-built-index.json" 2> "$OUT/bm25-built-index.log"
+set -o pipefail
 measure bm25-built "$WORK/bm25" ""
 rm -rf "$WORK/bm25"
 
 # 2. The learned index, streamed from the encoded corpus (never stored).
 set +o pipefail
-curl -sfL --retry 5 "$URL" | tar -xO --wildcards '*.json*' \
-  | gzip -dcf | "$SE" index --corpus /dev/stdin --out "$WORK/built" --threads "$THREADS" --vectors "${LIM[@]}" \
+lsr_corpus() {
+  if [ -n "$HF" ] && [ -n "${LSR_CORPUS:-}" ]; then  # encoded elsewhere (lsrenc workflow)
+    # shellcheck disable=SC2086
+    zstd -dcq $LSR_CORPUS
+  elif [ -n "$HF" ]; then
+    python -I python/lsr_encode.py docs "$HF" "$PASSAGES" --limit "$LIMIT"
+  else
+    curl -sfL --retry 5 "$URL" | tar -xO --wildcards '*.json*' | gzip -dcf
+  fi
+}
+lsr_corpus | "$SE" index --corpus /dev/stdin --out "$WORK/built" --threads "$THREADS" --vectors "${LIM[@]}" \
   > "$OUT/built-index.json" 2> "$OUT/built-index.log"
 set -o pipefail
 test -f "$WORK/built/meta.json"

@@ -1,0 +1,95 @@
+name: lsrenc
+
+# Phase 4, E4c (LEARNED.md): encode the 8.8M MS MARCO passages with an inference-free learned
+# sparse model on CPU, 20 free runners in parallel (python/lsr_encode.py), then index and score
+# the result like E4a (scripts/lsr.sh), with BM25 timed on the same machine. Started by hand:
+#   gh workflow run lsrenc
+#   gh workflow run lsrenc -f limit=2000      (smoke test: 2,000 passages per slice)
+on:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: os-doc-v2-mini or os-doc-v3-distill
+        default: os-doc-v2-mini
+      limit:
+        description: passages per slice (0 = all)
+        default: "0"
+
+permissions:
+  contents: read
+
+jobs:
+  encode:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    strategy:
+      fail-fast: true
+      matrix:
+        slice: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu && pip install transformers ir_datasets huggingface_hub
+      - uses: actions/cache@v4
+        with:
+          path: ~/.ir_datasets
+          key: irds-msmarco-passage-v1
+      - name: Encode one slice
+        run: |
+          case "${{ inputs.model }}" in
+            os-doc-v2-mini) HF=opensearch-project/opensearch-neural-sparse-encoding-doc-v2-mini ;;
+            os-doc-v3-distill) HF=opensearch-project/opensearch-neural-sparse-encoding-doc-v3-distill ;;
+            *) echo "unknown model"; exit 1 ;;
+          esac
+          mkdir -p enc
+          lscpu | grep "Model name" > enc/machine-${{ matrix.slice }}.txt
+          python python/lsr_encode.py docs "$HF" irds --device cpu --shard ${{ matrix.slice }}/20 \
+            --limit ${{ inputs.limit }} --batch-tokens 4096 2> enc/encode-${{ matrix.slice }}.log \
+            | zstd -q -o enc/vectors-${{ matrix.slice }}.jsonl.zst
+          tail -2 enc/encode-${{ matrix.slice }}.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: enc-${{ matrix.slice }}
+          path: enc
+          retention-days: 7
+
+  index:
+    needs: encode
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h /
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install ir_datasets ir_measures transformers huggingface_hub
+      - uses: Swatinem/rust-cache@v2
+      - uses: actions/cache@v4
+        with:
+          path: ~/.ir_datasets
+          key: irds-msmarco-passage-v1
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: enc-*
+          path: enc
+      - name: Index and score
+        run: |
+          ls enc | head; du -sh enc
+          export CARGO_TARGET_DIR="$PWD/target" WORK="$HOME/work" LSR_CORPUS="$PWD/enc/*/vectors-*.jsonl.zst" LIMIT=$(( ${{ inputs.limit }} * 20 ))
+          bash scripts/lsr.sh ${{ inputs.model }} "results/lsr-${{ inputs.model }}"
+          cat enc/*/encode-*.log | grep passages_per_s > "results/lsr-${{ inputs.model }}/encode.jsonl"
+          cp enc/*/machine-*.txt "results/lsr-${{ inputs.model }}/" 2>/dev/null || true
+          python python/lsr_report.py results "results/report"
+          cat results/report/summary.md >> "$GITHUB_STEP_SUMMARY"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lsr-${{ inputs.model }}
+          path: results
+          retention-days: 30
