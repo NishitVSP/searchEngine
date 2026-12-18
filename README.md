@@ -9,7 +9,12 @@ Status: **Phase 3 (GitHub part) done: 105M pages on 20 free runners.** Numbers i
 - **Phase 3:** 105M pages as 20 shards on free GitHub runners, in 43 minutes. The laws hold on server CPUs, and waiting for the slowest shard raises p99 only 1.19x. Navigational search broke at this scale (hit@1 0.13).
 - **Navigation fixed at scale:** a separately scored homepage field with site popularity puts the homepage first for 97% of site-name queries over 105M pages. On real Bing queries, link text is what works (MRR@10 2.4x, ordinary queries unharmed). See [NAVIGATION.md](NAVIGATION.md).
 
-With these measurements the modeled bill for 100B pages is **$19,971/month**, with a 67% chance of staying under $30k across the uncertainty ranges. Next: two short follow-up runs on navigation (E1b, E2c), then the largest shard the laptop holds. Development costs $0: laptop, free GitHub runners, free Colab GPUs. Phase 5's learned router has a first experiment done. See [PLAN.md](PLAN.md).
+With these measurements the modeled bill for 100B pages is **$20,573/month**, with a 61% chance of staying under $30k across the uncertainty ranges. Phase 4 has started ([LEARNED.md](LEARNED.md)):
+- Published learned sparse models (E4a) run in our engine.
+- Encoder throughput (E4b) is measured: web-page-length pages need 6 encoder GPUs, not 4.
+- An inference-free encoder (E4c) encodes on free runners.
+
+The 40M-page laptop shard is running. Development costs $0: laptop, free GitHub runners, free Colab GPUs. See [PLAN.md](PLAN.md).
 
 ## Documents
 

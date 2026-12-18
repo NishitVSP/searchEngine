@@ -47,27 +47,28 @@ Prices: Hetzner's live USD price feed and configurator, Backblaze's pricing page
 
 | Line | Hardware | Count | $/month |
 |---|---|---:|---:|
-| Search index, 2 replicas (storage-bound) | AX102: 16 cores, 128 GB, 2x1.92 TB NVMe, $304 | 26 | 7,953 |
-| Page text, 2 copies | SX135: 8x22 TB HDD, $529 | 2 | 1,062 |
-| URL frontier, seen-set, link graph | SX135 | 1 | 531 |
+| Search index, 2 replicas (storage-bound) | AX102: 16 cores, 128 GB, 2x1.92 TB NVMe, $304 | 28 | 8,565 |
+| Page text + link text, 2 copies | SX135: 8x22 TB HDD, $529 | 2 | 1,062 |
+| URL frontier, seen-set | SX135 | 1 | 531 |
 | Crawlers | AX42: 8 cores, 1 Gbit, $119 | 10 | 1,209 |
-| **Page encoder** (term weights, quality, code, shard) | GEX45: RTX PRO 4000 Blackwell, $249 | 4 | 1,004 |
+| **Page encoder** (term weights, quality, code, shard) | GEX45: RTX PRO 4000 Blackwell, $249 | 6 | 1,505 |
 | **Generative navigational index**, serving | GEX45 | 2 | 502 |
 | **Model retraining**, hourly rented GPUs | e.g. GEX131 at $2.72/h | - | 600 |
-| Index builders (+1 spare) | AX102 | 4 | 1,224 |
+| Index builders (+1 spare) | AX102 | 2 | 612 |
+| Link text: outlinks sorted to their targets | AX102 | 1 | 306 |
 | Query routers, learned router, ranker | AX102 | 3 | 918 |
 | Staging | AX102 | 1 | 306 |
-| Off-site copy of page text | Backblaze B2, $6.95/TB | - | 775 |
+| Off-site copy of page text + link text | Backblaze B2, $6.95/TB | - | 879 |
 | Monitoring, failover IPs | cloud | - | 150 |
-| Subtotal | | | 16,233 |
-| Contingency 20% | | | 3,247 |
-| **Total** | | | **19,479** |
+| Subtotal | | | 17,145 |
+| Contingency 20% | | | 3,429 |
+| **Total** | | | **20,573** |
 
 Derived:
-- 71 TB of index across both replicas.
+- 76 TB of index across both replicas.
 - 8,359 new pages/s to fetch (3.7 Gbit/s).
-- 337 CPU cores needed for queries, out of 416 in the index fleet.
-- AX162 servers lose at $17.0k for the index.
+- 388 CPU cores needed for queries, out of 448 in the index fleet.
+- AX162 servers lose at $21.2k for the index.
 
 Measured in Phases 1-2 ([RESULTS.md](RESULTS.md)):
 - **Text, 1,115 bytes per page.** zstd with a 1 MB trained dictionary; 3,100 had been assumed.
