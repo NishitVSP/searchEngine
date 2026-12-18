@@ -80,3 +80,30 @@ Published references (Anserini, unquantized weights): BM25 dev MRR@10 0.184, DL1
   - Measure bytes and latency on web pages.
   - Measure quality on LLM-written, LLM-judged queries, with a hand-checked sample.
 - **E4d, our own multitask encoder:** term weights, quality score, 24-byte code and shard id from one model (Phase 4 in [PLAN.md](PLAN.md)). It only goes ahead if E4a–E4c leave a gap that the off-the-shelf models do not close.
+
+## 7. E4b result: encoder throughput (measured 19 Dec 2026)
+
+[python/encoder_bench.py](python/encoder_bench.py) on the laptop's RTX 3050 (4 GB, fp16), [runs/phase4-e4b/rtx3050-laptop.jsonl](runs/phase4-e4b/rtx3050-laptop.jsonl).
+- Each page is a masked-LM forward pass with SPLADE max pooling, and its non-zero terms are copied to the CPU.
+- Inputs are filled to exactly 128 or 512 tokens. A web page cut at 512 tokens costs the same as any other 512 tokens.
+
+| Encoder | Parameters | Pages/s, 128 tokens | Pages/s, 512 tokens | Terms per page at 512 | Server GPU, 512 tokens (computed) |
+|---|---:|---:|---:|---:|---:|
+| OpenSearch doc-v2-mini (inference-free, Apache-2.0) | 23M | 915 | 247 | 289 | 1,100–2,150 |
+| OpenSearch doc-v3-distill (inference-free, Apache-2.0) | 67M | 512 | 154 | 242 | 680–1,340 |
+| SPLADE++ EnsembleDistil (BERT-base) | 110M | 352 | 92 | 235 | 400–800 |
+
+- **Server column:** the cost model's GEX45 has an RTX PRO 4000 Blackwell SFF.
+  - By spec sheet it has 4.4x the laptop GPU's FP32 throughput and about 8.7x its FP16 tensor throughput.
+  - These numbers are computed from that range, not measured.
+- **The cost model's 2,500 pages/s per GPU is not reached at web-page length** by any of the three.
+  - The smallest model gives ~1,500 at the midpoint.
+  - The cost model now uses 1,500 (range 570–2,200). That is 6 encoder GPUs instead of 4: +$602/month with contingency, base **$20,573**, P(< $30k) 61%.
+  - It still passes Phase 4's exit bar of ≥ 1,250 pages/s.
+- **Ways to win the rest back, not yet measured:**
+  - Encode the first 256 tokens (~2x).
+  - FP8 inference on Blackwell (~2x).
+  - Distill a smaller encoder (E4d).
+  - Skip pages the quality score drops anyway.
+- **Which model to pick depends on quality,** and E4a has no encoding for the inference-free models. Next (E4c) encodes MS MARCO with doc-v2-mini on the laptop GPU (~3 hours, streamed into `se index --vectors`) and scores it the same way.
+

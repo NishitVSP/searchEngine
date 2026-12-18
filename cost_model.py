@@ -59,7 +59,9 @@ class Inputs:
                                     # shard size (law S3, latency ~ N^0.69).
                                     # Phase 1 was 0.60 at 1M; Tantivy 3.45.
     cpu_util: float = 0.5           # headroom so one replica can carry its twin's load
-    gpu_docs_s: float = 2500        # pages/s per GEX45 through the multitask page encoder
+    gpu_docs_s: float = 1500        # pages/s per GEX45 through the page encoder: E4b measured 247 for a
+                                    # 23M-param sparse encoder at 512 tokens on an RTX 3050 laptop; x6 to the
+                                    # RTX PRO 4000 Blackwell by spec (FP32 4.4x .. FP16 tensor 8.7x), computed
     gr_gpus: int = 2                # GEX45s serving the generative navigational index
     training_usd: float = 600       # rented GPU hours for retraining models, per month
     builder_docs_s: float = 12000   # pages/s per AX102 index builder: Phase 3 measured ~3,100
@@ -145,7 +147,7 @@ RANGES = {
     "fetch_bytes": (30_000, 70_000),
     "crawler_gbps": (0.6, 0.25),       # (cheap end, expensive end)
     "probe_frac": (0.02, 0.15),
-    "gpu_docs_s": (5000, 1250),
+    "gpu_docs_s": (2200, 570),        # mini at the top of the scaling range .. BERT-base (SPLADE++) at 4.4x..8.7x
     "training_usd": (300, 1500),
     "builder_docs_s": (24000, 6000),    # Phase 3 measured ~3,100 per 4-vCPU runner; x8 .. x2 for an AX102
     "price_mult": (0.95, 1.4),
