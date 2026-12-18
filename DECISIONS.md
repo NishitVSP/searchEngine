@@ -46,7 +46,7 @@ Each decision lists the options the literature supports, the evidence (IDs from 
 *Picks:*
 - **The hybrid codec is the production default.** At Phase 2's measured time per page the index fleet is storage-bound ([RESULTS.md](RESULTS.md)), so 9% fewer bytes beat 15% more CPU.
 - **SIMD-BP128 for CPU-bound shards,** such as the head tier.
-- Optimally partitioned EF stays a Phase 8 candidate for the NVMe-bound tail.
+- Optimally partitioned EF stays a later candidate for the NVMe-bound tail.
 
 **Impacts:** 8-bit stays. 6-bit loses nothing when every page is scored (MS MARCO dev MRR −0.3 pts), but under a work budget its coarser bounds order ranges worse: −3 pts DL19 at 16 of 64 ranges.
 
@@ -162,7 +162,8 @@ Python for experiments, model training and fitting the scaling laws.
 | Provisioning | Ansible |
 | Monitoring | Prometheus + Grafana |
 | Model training | PyTorch + Hugging Face; export to ONNX for Rust inference |
-| GPU hours for training | Hetzner GEX131 hourly ($2.72/h, RTX PRO 6000 96 GB) |
+| GPU hours for training (development) | Laptop RTX 3050 and free Google Colab T4s, $0. The production cost model keeps hourly Hetzner GPUs for retraining. |
+| Scale experiments (Phase 3) | Free GitHub Actions runners (20 in parallel) and the laptop; no paid servers |
 
 ## 13. AI in the structure
 

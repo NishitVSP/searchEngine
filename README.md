@@ -7,7 +7,7 @@ Status: **Phase 2 done.** Numbers in [RESULTS.md](RESULTS.md):
 - **Phase 2 index work:** graph bisection, static pruning and a hybrid Elias-Fano/SIMD codec. Anytime ranking caps the work per query.
 - **Per-shard laws:** measured from 10K to 14M pages. Latency grows as n^0.69, so time per page falls to 0.29 ns at 14M pages.
 
-With these measurements the modeled bill for 100B pages is **$19,479/month**, with a 71% chance of staying under $30k across the uncertainty ranges. Next: Phase 3 (1B pages on a rented server, needs a budget decision) and Phase 5 (learned router; a first local experiment is under way). See [PLAN.md](PLAN.md).
+With these measurements the modeled bill for 100B pages is **$19,479/month**, with a 71% chance of staying under $30k across the uncertainty ranges. Next: Phase 3, 100M pages across 20 free GitHub runners plus the largest shard the laptop holds. Development costs $0: laptop, free GitHub runners, free Colab GPUs. Phase 5's learned router has a first experiment done. See [PLAN.md](PLAN.md).
 
 ## Documents
 

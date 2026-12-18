@@ -9,7 +9,11 @@ Design choices are final (see [DECISIONS.md](DECISIONS.md)). Evidence: 189 peer-
 - **Base estimate: $19,479/month** for 100B pages at 100 queries/s, including the AI layer and 20% contingency, at Hetzner list prices read on 17 Dec 2026. Computed by [`cost_model.py`](cost_model.py). Text size, time per page and index size are now measurements from Phases 1-2, not guesses.
 - **AI is part of the structure, not a chatbot on top.** Models assign term weights, judge page quality, compress meaning into 24-byte codes, decide which shards a query visits, and, for navigational queries, *are* the index: model weights map a query straight to one of ~200M page IDs.
 - **The AI layer costs ~$1.9k/month and is aimed at the biggest risk.** On Phase 2's measured inputs the claim holds with 71% probability across the uncertainty ranges. If the learned router halves how much of the index each query scans, that rises to 98%.
-- **Risk-first order.** After ~5 weeks a 1B-page index runs on a rented server against predictions committed in advance. That is the minimum credible result.
+- **$0, free tiers only.** Development runs on the laptop, free GitHub Actions runners and free Google Colab GPUs. No paid server is ever rented (section 8).
+- **Measured vs. extrapolated.** Production keeps shards at sizes we measure, with hundreds of them on each server.
+  - Per-shard behaviour is measured directly.
+  - How those shards share one server's cores, SSD and RAM is computed from spec sheets, and the report labels that step as unmeasured.
+- **Risk-first order.** Phase 3 runs 100M pages across 20 free GitHub runners, plus the largest single shard the laptop can hold, against predictions committed in advance. That is the minimum credible result.
 - **Phase 0 measured the top risk early ([RESULTS.md](RESULTS.md)).** On a stock baseline engine, question-style queries cost 3.45 ns per page visited, not the 0.2 ns assumed.
 - **Phase 1 built our own engine ([RESULTS.md](RESULTS.md)).**
   - It matches Anserini and PISA on TREC DL quality.
@@ -74,9 +78,9 @@ Measured in Phases 1-2 ([RESULTS.md](RESULTS.md)):
 
 | Input | Base | Break-even | Measured in |
 |---|---:|---:|---|
-| Index bytes per page | 347 | 768 | Phase 2 (1M pages); Phase 3 at 1B |
+| Index bytes per page | 347 | 768 | Phase 2 (1M pages); Phase 3 (20 shards of 5M, largest laptop shard) |
 | Page text bytes per page | 1,115 | 7,040 | Phase 1 |
-| Time per scored page | 0.337 ns | 0.86 ns | Phase 2 up to 14M pages; Phase 3 on a server CPU |
+| Time per scored page | 0.337 ns | 0.86 ns | Phase 2 up to 14M pages; Phase 3 on GitHub's server CPUs, and cold from SSD |
 | Fraction of corpus scored per query | 5% | 12.8% | Phases 2 (in-shard budget), 5 (router) |
 | Queries per second | 100 | 256 | design choice |
 | Hardware price multiplier | 1.0 | 1.54 | market |
@@ -258,16 +262,34 @@ N pages, Q queries/s, W(N) work per query, T refresh period, AI the model servin
 
 ## 7. How we show it
 
-1. **Measure** per-shard laws from 10K to 100M pages on the laptop, then 1B and ~10B on rented servers. A production server holds ~9.6B pages, so the 10B run is one server at full size.
+1. **Measure** per-shard laws from 10K to 14M pages on the laptop (done), then up to ~40M pages on the laptop and 100M pages across 20 free GitHub runners.
+   - A production server holds ~7.7B pages (100B pages × 2 replicas over 26 servers), as hundreds of shards of measured size.
+   - How those shards share one server's cores, SSD and RAM is computed from spec sheets, not measured.
 2. **Fit** each law with bootstrap confidence intervals against competing forms.
-3. **Pre-register** predicted bytes/page, latency, throughput and router recall in git before each rented run.
+3. **Pre-register** predicted bytes/page, latency, throughput and router recall in git before each large run.
 4. **Compose** measured numbers in `cost_model.py` for 100B pages.
 
-The claim is **false** if, at measured values, the model exceeds $30k: for example index above 768 bytes/page, more than 3.5 core-seconds per query at 100 QPS, or a full server missing p99 at its share of the load. Fan-out across ~22 servers (X2) and quality at 100B (X3) are extrapolated, and labeled as such.
+The claim is **false** if, at measured values, the model exceeds $30k: for example index above 768 bytes/page, more than 3.5 core-seconds per query at 100 QPS, or a server built from measured shards missing p99 at its share of the load. Extrapolated, and labeled as such:
+- a full server's cores, SSD and RAM shared by its shards;
+- network time in the fan-out across the 13 servers of one replica set (X2); Phase 3 measures the per-shard part;
+- quality at 100B (X3).
 
 ## 8. Phases
 
 One person full time.
+
+### Development budget: $0, free tiers only (decided 18 Dec 2026)
+
+Nothing is paid, and no cloud account with a card is used. Compute comes from:
+- **The laptop:** i5-12450H, 7.7 GB RAM for WSL, RTX 3050 (4 GB). The host disk is the tight limit: D: has 15 GB free and holds the WSL disk.
+- **GitHub Actions:**
+  - Free and unlimited on public repositories: 4 vCPU, 16 GB RAM and 14 GB SSD per runner, up to 20 jobs at once, 6 hours per job.
+  - Private repositories get 2 vCPU and a monthly allowance, so Phase 3 needs the repository public.
+  - Runners only build and benchmark this repository's own code, as GitHub's terms allow.
+- **Google Colab, free:** a T4 GPU when one is available, for model training and encoder throughput. Sessions are time-limited and can disconnect, so jobs save checkpoints to the Hugging Face Hub and resume.
+- **Free data:** FineWeb on the Hugging Face Hub, MS MARCO and TREC judgments, Common Crawl.
+
+**What $0 cannot show:** one machine holding a production server's ~2.7 TB of index. The report measures shards at the sizes production uses. It then computes a full server from spec sheets (cores, SSD reads per second, RAM) and labels that step as unmeasured.
 
 ### Phase 0: Setup (2-3 days)
 - Move WSL Ubuntu from C: to D:; Rust toolchain, Cargo workspace, CI; Python env with PyTorch and Hugging Face.
@@ -293,16 +315,28 @@ One person full time.
   - **Size:** 286 bytes/page at 6M pages with the compact setting. The production setting keeps 8-bit impacts and is larger (~360 bytes at 6M); it stays under break-even.
   - **Work budget:** graph bisection makes topical ranges work. Visiting 16 of 64 ranges is 2.7x faster at −0 to −2 pts nDCG@10 on TREC DL.
   - **Latency:** grows as N^0.68 per shard, so time per page falls with shard size.
-  - **Ladder size:** 14M pages on the laptop (all of FineWeb sample-10BT). 100M pages moves to the rented server in Phase 3.
+  - **Ladder size:** 14M pages on the laptop (all of FineWeb sample-10BT). Larger shards come in Phase 3 (laptop and GitHub runners).
   - **Codecs:** learned compression (A19) was not tested. Elias-Fano and the hybrid codec stand in for PEF.
 
-### Phase 3: 1B pages on a real server (~1 week, ~$230)
-- Commit predictions; rent one AX102 hourly; stream ~1B Common Crawl pages; build; load test.
+### Phase 3: 100M pages on free machines (~1-2 weeks, $0)
+- Commit predictions from the Phase 2 laws first: bytes/page, time per page, build rate, fan-out tail.
+- **20 GitHub runners in parallel.**
+  - Each runner streams its own 5M FineWeb pages (sample-100BT), builds a reordered, pruned, hybrid-coded shard, and runs the same query sets.
+  - Merging their results gives:
+    - the exact top 10 over 100M pages;
+    - per-shard latency on server CPUs;
+    - the fan-out tail: the slowest of 20 shards per query.
+- **The largest shard the laptop holds** (target 40M pages):
+  - It extends the per-shard laws past 14M.
+  - It brackets SSD behaviour between fully cached and evicted before each query, against production's ~5% of the index in RAM.
+  - It needs ~50 GB freed on D:, by turning on WSL's sparse disk and deleting data the scripts can rebuild.
 - **Exit:** measured vs. predicted within ±15% or explained. **Interim report: minimum credible result.**
 
 ### Phase 4: AI-1 page encoder and ranking (2-3 weeks)
 - Generate training queries with an LLM over our corpus (R06); label with an LLM, hand-check a sample (P05).
-- Train one small multitask encoder: term weights, quality score, 24 B code, cluster ID. Measure E1 on the laptop GPU and a rented GEX45.
+  - The LLM is a small open model on a free Colab T4 or the laptop GPU.
+  - TREC human judgments stay the ground truth.
+- Train one small multitask encoder: term weights, quality score, 24 B code, cluster ID. Develop on the laptop GPU; train and measure E1 on a free Colab T4.
 - Learned weights vs BM25 on the tail; quality score for pruning and head-tier selection; LambdaMART on LLM labels (AI-5). Fit X3.
 - **Exit:** learned stack beats BM25 on TREC DL and our LLM-judged set at equal bytes/page; encoder ≥ 1,250 pages/s per GPU.
 
@@ -317,28 +351,32 @@ One person full time.
 
 ### Phase 6: Crawler (1-2 weeks)
 - IRLbot-style frontier and URL-seen set (learned Bloom filter as an experiment, R04), politeness, DNS cache, extraction, SimHash, fresh tier; encoder quality score sets crawl priority.
-- **Exit:** sustained pages/s per server measured (C1, C3); a new page searchable within minutes.
+- Throughput without a big crawl: replay Common Crawl WARC files (free) through parse, extract and dedup on the laptop and a GitHub runner. Network fetch rate comes from IRLbot's published numbers (C1). A small, polite live crawl runs only with your go-ahead.
+- **Exit:** pages/s per core measured (C1, C3); a new page searchable within minutes.
 
-### Phase 7: AI-3 generative navigational index (2-3 weeks, ~$300-600 of hourly GPUs)
-- Build anchor-text → URL, title and synthetic-query training pairs from the link graph.
-- Train small models at 1M, 10M and 100M page IDs; constrained decoding over valid IDs; fit G1.
+### Phase 7: AI-3 generative navigational index (2-3 weeks, $0)
+- Build anchor-text → URL, title and synthetic-query training pairs from the link graph (Common Crawl link data, free).
+- On a free Colab T4, train small models at 100K, 1M and 10M page IDs; constrained decoding over valid IDs; fit G1. The 100M point needs paid GPUs and is dropped.
 - **Exit:** on the Tranco navigational set, generative + lexical beats lexical alone at hit@1, or AI-3 is dropped and its $502/month line removed.
 
-### Phase 8: One full production server (~1 month, ~$460)
-- Commit predictions; ~10B Common Crawl pages on one AX102, with the encoder's real outputs on a sample.
-- **Exit:** final measured inputs in the cost model; 100B total still < $30k, or the report says by how much it is not.
+### Phase 8: Close the cost model (~1 week, $0)
+- Put the final measured inputs from Phases 3-7 into `cost_model.py`.
+- A full server is computed from measured shards and spec sheets, and labeled as unmeasured. The full-size server run is dropped, because no free tier holds a production server's ~2.7 TB of index.
+- **Exit:** 100B total still < $30k, or the report says by how much it is not.
 
 ### Phase 9: Ship (~1 week)
-- Paper-style report, interactive cost calculator, public demo with a `/search` endpoint for AI agents, README with reproduce commands, 2-minute video.
+- Paper-style report, interactive cost calculator, public demo with a `/search` endpoint for AI agents on a free Hugging Face CPU Space (~10M pages; no card needed), README with reproduce commands, 2-minute video.
 - **Exit:** someone new reproduces the 1M-page numbers from the README.
 
-Total: about 15-20 weeks. Rented hardware about $700, plus $300-600 of hourly GPUs for training.
+Total: about 14-18 weeks, $0: the laptop, free GitHub runners and free Colab GPUs.
 
 ## 9. Risks
 
 | Risk | Mitigation |
 |---|---|
 | CPU per query higher than guessed (largest swing; Phase 1 measured 3x the assumed time per page) | Hard work budget; learned router; doc-id reordering; per-shard laws (Phase 2) show how time per page changes with shard size |
+| No full-size server is ever measured | Production uses shards of measured size; a server is composed from spec sheets and labeled as extrapolation; SSD reads bracketed between cached and cold |
+| Free tiers change or throttle (no Colab GPU, runner limits) | Every job checkpoints and resumes; the laptop is the fallback for each step |
 | Hardware prices rise again (break-even 1.54x at base) | Smaller index (hybrid codec, pruning) and less CPU per query raise it; second provider priced in the report |
 | Router misses relevant shards | Head tier always searched; probe more when router confidence is low |
 | Generative navigational index fails without click data | Answers only when confident; lexical anchor field is the fallback; dropped at Phase 7 exit if it does not beat lexical |
