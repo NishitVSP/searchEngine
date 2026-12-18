@@ -1,0 +1,21 @@
+{
+  "engine": "se",
+  "algo": "bmm",
+  "docs": 1000000,
+  "queries": 6980,
+  "latency_k": 10,
+  "p50_ms": 0.31259000000000003,
+  "p95_ms": 2.164529,
+  "p99_ms": 4.339581,
+  "mean_ms": 0.6171492916905439,
+  "max_ms": 14.956487,
+  "ns_per_doc": 0.6171492916905439,
+  "mean_terms": 4.429942693409743,
+  "mean_postings": 249980.5829512894,
+  "mean_evaluated": 24811.531948424068,
+  "mean_ranges": 0.0,
+  "budget_hit_share": 0.0,
+  "threads": 12,
+  "throughput_qps": 7686.995211103303,
+  "run_file": "/tmp/prod.trec"
+}

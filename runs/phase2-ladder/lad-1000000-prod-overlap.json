@@ -1,0 +1,27 @@
+{
+ "prod": {
+  "queries": 6980,
+  "recall_of_top10": 0.8189111747851003,
+  "identical_top10": 0.2671919770773639
+ },
+ "prod-b0": {
+  "queries": 6980,
+  "recall_of_top10": 0.8185243553008597,
+  "identical_top10": 0.2667621776504298
+ },
+ "prod-b16": {
+  "queries": 6980,
+  "recall_of_top10": 0.5693409742120343,
+  "identical_top10": 0.05888252148997135
+ },
+ "prod-b32": {
+  "queries": 6980,
+  "recall_of_top10": 0.7098424068767908,
+  "identical_top10": 0.12020057306590258
+ },
+ "prod-b8": {
+  "queries": 6980,
+  "recall_of_top10": 0.4120630372492836,
+  "identical_top10": 0.01833810888252149
+ }
+}

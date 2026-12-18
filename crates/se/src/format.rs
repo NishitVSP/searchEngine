@@ -21,7 +21,36 @@ pub const META: &str = "meta.json";
 pub const TERMS: &str = "terms.fst";
 pub const POSTINGS: &str = "postings.bin";
 pub const DOCS: &str = "docs.bin";
+/// Present after reordering: for each doc id, its doc id in the source segment (u32 LE), so
+/// text stores built in corpus order still line up.
+pub const ORIGIN: &str = "origin.bin";
 pub const TABLE_ENTRY: usize = 12;
+
+/// How doc ids of multi-block lists are coded. Single-block lists (df <= 128) are always
+/// scalar bit-packed gaps.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "kebab-case")]
+pub enum DocCodec {
+    /// SIMD-BP128 deltas (scalar for the final partial block); `bits_doc` is the bit width.
+    #[default]
+    Bp128,
+    /// Elias-Fano per block; `bits_doc` is `0x80 | low bits`.
+    EliasFano,
+    /// Per block, whichever of SIMD-BP128 and Elias-Fano is smaller (flagged as above).
+    Hybrid,
+}
+
+impl std::str::FromStr for DocCodec {
+    type Err = String;
+    fn from_str(s: &str) -> Result<Self, String> {
+        match s {
+            "bp128" => Ok(Self::Bp128),
+            "ef" | "elias-fano" => Ok(Self::EliasFano),
+            "hybrid" => Ok(Self::Hybrid),
+            _ => Err(format!("unknown doc codec {s:?}: bp128, ef or hybrid")),
+        }
+    }
+}
 
 /// A field indexed into BM25F: JSON key, weight, and length-normalization `b`.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -87,4 +116,12 @@ pub struct Meta {
     pub bytes: Bytes,
     pub bytes_per_doc: f64,
     pub build: BuildStats,
+    #[serde(default)]
+    pub doc_codec: DocCodec,
+    /// Whether `origin.bin` maps doc ids back to the source segment's.
+    #[serde(default)]
+    pub origin: bool,
+    /// How this segment was derived from another (order, pruning), if it was.
+    #[serde(default)]
+    pub rewrite: Option<serde_json::Value>,
 }

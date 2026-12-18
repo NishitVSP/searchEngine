@@ -1,0 +1,21 @@
+{
+  "engine": "se",
+  "algo": "bmm",
+  "docs": 8841823,
+  "queries": 54,
+  "latency_k": 10,
+  "p50_ms": 1.12199,
+  "p95_ms": 7.250419999999999,
+  "p99_ms": 7.940683000000001,
+  "mean_ms": 2.1393094629629625,
+  "max_ms": 10.421229,
+  "ns_per_doc": 0.24195343686058438,
+  "mean_terms": 4.777777777777778,
+  "mean_postings": 493335.037037037,
+  "mean_evaluated": 111530.46296296296,
+  "mean_ranges": 0.0,
+  "budget_hit_share": 0.0,
+  "threads": 12,
+  "throughput_qps": 1960.5893938358633,
+  "run_file": "/mnt/d/searchEngine/runs/phase2-msmarco/mm-bp-p0.9-q6-hybrid-dl20.trec"
+}

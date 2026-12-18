@@ -11,7 +11,7 @@
 use std::cmp::Reverse;
 use std::collections::BinaryHeap;
 
-use crate::postings::{Cursor, END};
+use crate::postings::{Cursor, PostingList, END};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Hit {
@@ -27,6 +27,10 @@ pub struct QueryStats {
     pub postings: u64,
     /// Candidate documents scored.
     pub evaluated: u64,
+    /// Doc-id ranges visited (anytime ranking).
+    pub ranges: u32,
+    /// Whether the work budget stopped the query before it was safe to stop.
+    pub budget_hit: bool,
 }
 
 pub struct TopK {
@@ -106,8 +110,21 @@ pub fn maxscore(
     st: &mut QueryStats,
 ) -> Vec<Hit> {
     let mut top = TopK::new(k);
+    maxscore_into(cursors, &mut top, END, block_max, st);
+    top.into_sorted()
+}
+
+/// MaxScore over the docs below `hi` (cursors already positioned at the range start), adding to
+/// an existing top-k.
+pub fn maxscore_into(
+    cursors: &mut [Cursor],
+    top: &mut TopK,
+    hi: u32,
+    block_max: bool,
+    st: &mut QueryStats,
+) {
     if cursors.is_empty() {
-        return Vec::new();
+        return;
     }
     cursors.sort_by_key(|c| c.max_score());
     let n = cursors.len();
@@ -118,10 +135,17 @@ pub fn maxscore(
         ub.push(acc);
     }
     let mut bm = vec![0u32; n];
+    let mut theta = top.threshold();
     let mut ne = 0usize; // lists [0, ne) are non-essential
-    let mut theta = 0u32;
-    let mut cur = cursors.iter().map(|c| c.doc).min().unwrap();
-    while ne < n && cur != END {
+    while ne < n && ub[ne] <= theta {
+        ne += 1;
+    }
+    let mut cur = cursors[ne.min(n - 1)..]
+        .iter()
+        .map(|c| c.doc)
+        .min()
+        .unwrap_or(END);
+    while ne < n && cur < hi {
         let mut score = 0u32;
         let mut next = END;
         for c in cursors[ne..].iter_mut() {
@@ -169,6 +193,113 @@ pub fn maxscore(
             }
         }
         cur = next;
+    }
+}
+
+/// Anytime ranking over doc-id ranges (Mackenzie, Petri and Moffat, TOIS 2021; B08). The shard
+/// is cut into `nranges` equal ranges of doc ids; after graph bisection these are topical
+/// clusters. Each range gets an upper bound from per-range maxima of the query's lists, and
+/// ranges are visited from the highest bound down. Stops when the next bound cannot beat the
+/// current k-th score (safe: same scores as exhaustive) or after `budget` ranges (0: no
+/// budget), which caps the work per query.
+pub fn anytime(
+    lists: &[(PostingList<'_>, u32)],
+    ndocs: u32,
+    nranges: u32,
+    budget: u32,
+    k: usize,
+    st: &mut QueryStats,
+) -> Vec<Hit> {
+    anytime_ordered(lists, ndocs, nranges, budget, k, None, st)
+}
+
+/// Per-range upper bounds of a query (sum over its lists of weight x range maximum).
+pub fn range_bounds(lists: &[(PostingList<'_>, u32)], ndocs: u32, nranges: u32) -> Vec<u32> {
+    let rl = ndocs.div_ceil(nranges.max(1));
+    let nr = ndocs.div_ceil(rl) as usize;
+    let mut ub = vec![0u32; nr];
+    let mut tmp = vec![0u32; nr];
+    for (l, w) in lists {
+        tmp.fill(0);
+        l.range_max(rl, &mut tmp);
+        for (u, t) in ub.iter_mut().zip(&tmp) {
+            *u += t * w;
+        }
+    }
+    ub
+}
+
+/// Per-range impact mass of a query: sum over its lists of weight x impacts of the postings in
+/// each range (what a statistical router such as ReDDE or CORI estimates from term statistics).
+pub fn range_mass(lists: &[(PostingList<'_>, u32)], ndocs: u32, nranges: u32) -> Vec<u64> {
+    let rl = ndocs.div_ceil(nranges.max(1));
+    let nr = ndocs.div_ceil(rl) as usize;
+    let mut mass = vec![0u64; nr];
+    for (l, w) in lists {
+        let (docs, imps) = l.decode_all();
+        for (d, q) in docs.into_iter().zip(imps) {
+            mass[(d / rl) as usize] += (q * w) as u64;
+        }
+    }
+    mass
+}
+
+/// [`anytime`] with an optional visiting order from a router. With an order, ranges whose bound
+/// cannot beat the current k-th score are skipped (not counted against the budget) instead of
+/// ending the query, since a router's order is not sorted by bound.
+pub fn anytime_ordered(
+    lists: &[(PostingList<'_>, u32)],
+    ndocs: u32,
+    nranges: u32,
+    budget: u32,
+    k: usize,
+    route: Option<&[u32]>,
+    st: &mut QueryStats,
+) -> Vec<Hit> {
+    let mut top = TopK::new(k);
+    if lists.is_empty() || ndocs == 0 {
+        return Vec::new();
+    }
+    let rl = ndocs.div_ceil(nranges.max(1));
+    let ub = range_bounds(lists, ndocs, nranges);
+    let nr = ub.len();
+    let order: Vec<usize> = match route {
+        Some(o) => o
+            .iter()
+            .map(|&r| r as usize)
+            .filter(|&r| r < nr && ub[r] > 0)
+            .collect(),
+        None => {
+            let mut o: Vec<usize> = (0..nr).filter(|&r| ub[r] > 0).collect();
+            o.sort_by_key(|&r| (std::cmp::Reverse(ub[r]), r));
+            o
+        }
+    };
+    let mut visited = 0u32;
+    for &r in &order {
+        if budget > 0 && visited >= budget {
+            st.budget_hit = true;
+            break;
+        }
+        if ub[r] <= top.threshold() {
+            if route.is_some() {
+                continue;
+            }
+            break;
+        }
+        visited += 1;
+        st.ranges += 1;
+        let lo = r as u32 * rl;
+        let hi = (lo + rl).min(ndocs);
+        let mut cursors: Vec<Cursor> = lists
+            .iter()
+            .map(|(l, w)| {
+                let mut c = Cursor::new(*l, *w);
+                c.next_geq(lo);
+                c
+            })
+            .collect();
+        maxscore_into(&mut cursors, &mut top, hi, true, st);
     }
     top.into_sorted()
 }

@@ -10,6 +10,14 @@ Each decision lists the options the literature supports, the evidence (IDs from 
 |---|---|---|---|
 | **A. Doc-ordered inverted index, BP doc-id reordering, block-max metadata** | A02, A03, A05, A13, B02, B10 | Standard in research and practice; supports pruning, updates, anytime stops | **Pick** |
 | B. Impact-ordered, score-at-a-time | B06, B08 (comparison) | Predictable latency; lost to option A + topical ranges under time limits in B08 | Fallback |
+
+**Phase 2 measurements:**
+- **Graph bisection,** our implementation of A13, takes 5–10 minutes per 1M pages on the laptop. It runs on 1M-page chunks so memory stays at 1.4 GB.
+- **Ordering does not change results;** it shrinks doc ids.
+- **The anytime work budget (B08) needs it.** On MS MARCO with 16 of 64 doc-id ranges:
+  - Bisected order: DL19 nDCG@10 0.505, against 0.425 in crawl order.
+  - That is 2.7x faster than scoring every candidate.
+  - Ranking ranges by bound is 28% faster than plain block-max MaxScore even with no budget.
 | C. Bit-sliced signatures (BitFunnel) | E02 | Bing's production choice for cost; best when held in RAM; needs a separate ranking pass | Fresh tier candidate |
 | D. Forward index + Block-Max Pruning | B11 | Fastest for learned sparse (SPLADE) models | Only if decision 3 picks SPLADE |
 
@@ -21,6 +29,28 @@ Each decision lists the options the literature supports, the evidence (IDs from 
 | **SIMD-BP128** | A05 | Fastest decode; somewhat larger | **Pick for the head tier (CPU-bound)** |
 | Interpolative (BIC) | A02, A08 | Smallest, ~5x slower decode | Cold data only |
 | VByte family | A06, A15 | Fast, up to 2x larger | No |
+
+**Phase 2 measurements** ([RESULTS.md](RESULTS.md)):
+
+*Doc ids after graph bisection, bits per posting:*
+
+| Codec | MS MARCO | 1M FineWeb pages |
+|---|---:|---:|
+| SIMD-BP128 | 9.98 | 7.72 |
+| Hybrid (per block, the smaller of BP128 and Elias-Fano) | 7.88 | |
+| Elias-Fano per 128-posting block | | 6.38 |
+| Interpolative (estimate) | 6.73 | 5.77 |
+
+*Speed:* the hybrid codec's queries run ~15% slower than SIMD-BP128 with Elias-Fano's low bits on the SIMD unpacker, ~50% slower with a scalar unpacker.
+
+*Picks:*
+- **The hybrid codec is the production default.** At Phase 2's measured time per page the index fleet is storage-bound ([RESULTS.md](RESULTS.md)), so 9% fewer bytes beat 15% more CPU.
+- **SIMD-BP128 for CPU-bound shards,** such as the head tier.
+- Optimally partitioned EF stays a Phase 8 candidate for the NVMe-bound tail.
+
+**Impacts:** 8-bit stays. 6-bit loses nothing when every page is scored (MS MARCO dev MRR −0.3 pts), but under a work budget its coarser bounds order ranges worse: −3 pts DL19 at 16 of 64 ranges.
+
+**Static pruning:** keep 95% of each page's score mass. That cuts postings 9% (MS MARCO) to 14% (FineWeb) at −0.2 to −2 pts nDCG@10. 90% costs more on DL20 and dev; 80% is too lossy.
 
 ## 3. Term weighting for first-stage retrieval
 

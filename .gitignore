@@ -5,5 +5,12 @@ __pycache__/
 # Benchmark outputs: keep the summaries, not the bulky run files
 runs/**/*.trec
 runs/**/*.log
+runs/**/*.times
+# Router experiment: regenerable inputs and per-query routes (scripts/phase5-router.sh)
+runs/**/*.feat.jsonl
+runs/**/*.feat.ranges.tsv
+runs/**/*.route
+runs/**/*.lgb
+runs/phase5-router/*.tsv
 # Data never lives in the repo; it is under ~/se-data inside WSL
 data/

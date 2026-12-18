@@ -2,6 +2,204 @@
 
 Measured numbers, phase by phase. Each feeds [cost_model.py](cost_model.py) once our own engine produces it.
 
+## Phase 5, first experiment: a learned router (AI-2) over topical ranges (18 Dec 2026)
+
+**Question:** can a learned router pick which parts of an index to search better than the index's own score bounds can? This is law X5 at small scale. Distribution across servers, the rest of Phase 5, is not done.
+
+**Setup:**
+- **Shards:** the bisected MS MARCO index from Phase 2, cut into 64 doc-id ranges. Bisection makes them topical, so they stand in for 64 topical shards.
+- **Training data:** 100,000 MS MARCO training queries, each labelled with which ranges hold its exhaustive top 10.
+- **Features:** per range, the query's score upper bound and score mass. Both come from index statistics; a production router would keep the mass as a precomputed term × range table.
+- **Routers:**
+  - **bound** visits ranges by score upper bound, which is Phase 2's anytime ranking;
+  - **mass** visits by total score mass, a statistical router in the style of ReDDE and CORI (D08);
+  - **learned** is a LightGBM LambdaMART ranker over those features (D17), trained on 90,000 queries.
+- **Evaluation:** dev (6,980 queries), TREC DL19 and DL20, against judged quality.
+
+Run: [scripts/phase5-router.sh](scripts/phase5-router.sh) → [runs/phase5-router](runs/phase5-router).
+
+| Router | Ranges visited (of 64) | Recall of exhaustive top 10, dev | DL19 nDCG@10 | DL20 nDCG@10 | Dev MRR@10 | Dev mean ms |
+|---|---:|---:|---:|---:|---:|---:|
+| bound | 4 | 0.475 | 0.412 | 0.341 | 0.122 | 0.49 |
+| bound | 8 | 0.647 | 0.471 | 0.407 | 0.147 | 0.60 |
+| bound | 16 | 0.814 | 0.505 | 0.462 | 0.166 | 0.89 |
+| mass | 8 | 0.643 | 0.437 | 0.397 | 0.148 | 0.71 |
+| mass | 16 | 0.788 | 0.500 | 0.432 | 0.164 | 0.97 |
+| **learned** | 4 | **0.627** | 0.460 | 0.392 | 0.147 | 0.49 |
+| **learned** | 8 | **0.775** | 0.462 | 0.442 | 0.164 | 0.69 |
+| **learned** | 16 | **0.890** | 0.492 | 0.475 | 0.174 | 0.90 |
+
+Exhaustive scoring: DL19 0.506, DL20 0.477, dev 0.184.
+
+**Findings:**
+- **The learned router halves the ranges needed for the same recall.**
+  - 8 learned ranges recover 77.5% of the exhaustive top 10; bound order needs about 16 for that.
+  - On dev and DL20, judged quality at 8 learned ranges matches bound order at 16.
+  - At 16 ranges the learned router comes within 1 point of exhaustive on dev MRR and DL20.
+- **DL19 is the exception.** There the learned router is 1-2 points below bound order at 8 and 16 ranges. DL19 has only 43 queries.
+- **CPU falls less than the range count.** The learned router picks heavier ranges, so 8 learned ranges take 0.69 ms against 0.89 ms for 16 bound-order ranges: about 1.3x less CPU at equal quality, not 2x.
+- **The statistical router (mass) is no better than the bounds.**
+
+**What this means for the claim:** this is the first measurement of the AI-2 lever. The cost model's scenario "router halves the fraction scored" (P(under $30k) 71% → 98%) assumed 2x. This experiment shows 2x fewer ranges and 1.3x less CPU at equal quality, on passages and within one index.
+
+**Still to do in Phase 5:**
+- distribution across servers;
+- routers that use query text (embeddings);
+- the same experiment on web pages, with LLM-judged quality (needs Phase 4 labels).
+
+## Phase 2: smaller index, work budget, per-shard laws (18 Dec 2026)
+
+**Setup:** same laptop. The engine gained a `se rewrite` command:
+- graph bisection (A13), run on 1M-page chunks so memory stays at 1.4 GB;
+- URL ordering;
+- static pruning by share of each page's score (C02);
+- impact re-quantization;
+- a choice of doc-id codec: SIMD-BP128, Elias-Fano per block, or a per-block hybrid of the two.
+
+It also gained **anytime ranking** (B08): each shard is cut into 64 doc-id ranges, ranges are visited from the highest score bound down, and a budget caps how many get visited.
+
+Tests:
+- 21 tests pass.
+- Rewritten indexes return exactly the same results.
+- Anytime ranking with no budget returns exactly the same scores as scoring every page.
+
+Runs: [scripts/phase2.sh](scripts/phase2.sh) → [runs/phase2-msmarco](runs/phase2-msmarco), [runs/phase2-ladder](runs/phase2-ladder).
+
+**Measurement noise:** single-query latency on this laptop varies about ±15% between identical runs. The i5-12450H mixes fast and slow cores, and WSL cannot pin a process to a fast one. Differences below ~15% are not conclusions.
+
+### Exit criteria
+
+| Criterion | Result |
+|---|---|
+| ≤ 300 bytes per page measured | **Met with the compact setting:** 286 bytes per page at 6M FineWeb pages (bisection, 95% pruning, 6-bit impacts, hybrid codec). The production setting keeps 8-bit impacts (see work budget below): 347 bytes at 1M pages with the hybrid codec, about 310–320 at 6M by law S1. That is above 300, but far under the 768 break-even |
+| Quality-vs-budget curve | Done: judged on MS MARCO; on FineWeb as overlap with the exhaustive top 10 |
+| Cost model rerun | Done, below |
+
+### What each lever does (MS MARCO passages, 8.8M)
+
+| Index | Bytes/passage | Doc-id bits | DL19 nDCG@10 | DL20 nDCG@10 | Dev MRR@10 | Mean ms |
+|---|---:|---:|---:|---:|---:|---:|
+| Phase 1 (crawl order) | 76.4 | 10.56 | 0.5057 | 0.4769 | 0.1842 | 2.08 |
+| Graph bisection | 74.1 | 9.98 | 0.5057 | 0.4769 | 0.1842 | 2.09 |
+| + hybrid doc-id codec | 66.2 | 7.88 | 0.5057 | 0.4769 | 0.1842 | 2.14 |
+| Bisection, prune to 95% of score | 70.2 | 10.42 | 0.4864 | 0.4745 | 0.1832 | 1.85 |
+| Bisection, prune to 90% | 66.0 | 10.76 | 0.4882 | 0.4678 | 0.1782 | 1.70 |
+| Bisection, prune to 80% | 58.5 | 11.37 | 0.4873 | 0.4468 | 0.1705 | 1.35 |
+| Bisection, 6-bit impacts | 66.5 | 9.98 | 0.5069 | 0.4770 | 0.1815 | 1.75 |
+| Bisection, 5-bit impacts | 62.4 | 9.98 | 0.5000 | 0.4713 | 0.1749 | 1.58 |
+| Bisection, 4-bit impacts | 57.9 | 9.98 | 0.5063 | 0.4561 | 0.1633 | 1.69 |
+| Bisection, 95%, 6-bit, hybrid | 55.9 | 8.26 | 0.4947 | 0.4691 | 0.1801 | 2.03 |
+
+Doc ids under each codec, bits per posting:
+
+| Codec | Crawl order, 1M FineWeb | Bisection, 1M FineWeb | Bisection, MS MARCO |
+|---|---:|---:|---:|
+| SIMD-BP128 | 7.92 | 7.72 | 9.98 |
+| Elias-Fano per block | 7.05 | 6.38 | |
+| Hybrid, per block | | | 7.88 |
+| Interpolative, size estimate | 7.01 | 5.77 | 6.73 |
+
+**Codec findings:**
+- Bisection makes doc ids more compressible: 18% fewer bits under interpolative coding on web pages.
+- SIMD-BP128 sees only 3% of that gain, because each block of 128 pays for its largest gap.
+- Elias-Fano and the hybrid codec capture most of it, at about +15% query time.
+
+**Pick:** SIMD-BP128 while the fleet is CPU-bound, the hybrid codec where storage binds. See [DECISIONS.md](DECISIONS.md) decision 2.
+
+### Work budget: quality vs share of the shard visited (S2)
+
+Anytime ranking over 64 ranges, top 10, MS MARCO:
+
+| Order | Ranges visited | DL19 nDCG@10 | DL20 nDCG@10 | Dev MRR@10 | Mean ms |
+|---|---:|---:|---:|---:|---:|
+| Crawl order | 8 | 0.350 | 0.289 | 0.073 | 0.48 |
+| Crawl order | 16 | 0.425 | 0.352 | 0.103 | 0.71 |
+| Crawl order | 32 | 0.461 | 0.406 | 0.140 | 1.14 |
+| Bisection | 8 | 0.471 | 0.407 | 0.147 | 0.55 |
+| **Bisection** | **16** | **0.505** | **0.462** | **0.166** | **0.76** |
+| Bisection | 32 | 0.503 | 0.479 | 0.179 | 1.08 |
+| Bisection | until safe (58.5 on average) | 0.506 | 0.478 | 0.184 | 1.50 |
+| Bisection, 6-bit impacts | 16 | 0.472 | 0.435 | 0.164 | 0.84 |
+| Bisection, prune 95% | 16 | 0.486 | 0.462 | 0.166 | 0.99 |
+| Block-max MaxScore, no ranges | all | 0.506 | 0.477 | 0.184 | 2.09 |
+
+**Work-budget findings:**
+- **Bisection is what makes a work budget work.** Its doc-id ranges are topical, so the first quarter of them holds most of the answers.
+- **Visiting 16 of 64 ranges is 2.7x faster than scoring every candidate.** It loses nothing on DL19, 1.5 points on DL20 and 1.9 on dev.
+- **Ranking ranges by bound beats plain block-max MaxScore** (1.50 vs 2.09 ms) even with no budget, with identical results.
+- **6-bit impacts hurt under a budget.** They cost nothing when every page is scored, but their coarser bounds order ranges worse. Production keeps 8-bit.
+
+On FineWeb there are no judgments, so the same curve is measured as the share of the exhaustive top 10 recovered (pruned 6-bit index):
+
+| Pages | Pruning alone | 8/64 ranges | 16/64 | Until safe |
+|---:|---:|---:|---:|---:|
+| 1M | 0.79 | 0.33 | 0.51 | 0.79 |
+| 6M | 0.77 | 0.22 | 0.38 | 0.77 |
+
+**On web pages, top-10 overlap falls faster than judged quality does on MS MARCO.**
+- Pruning plus 6-bit impacts reorders near-ties, so overlap with the exact top 10 is a strict proxy.
+- At a fixed 64 ranges, larger shards recover less per range visited. The number of ranges per shard has to grow with shard size, and the Phase 5 router is meant to pick the ranges.
+- Recovering judged quality on web pages needs the LLM labels of Phase 4.
+
+### Shard-size ladder (S1, S3, S4)
+
+FineWeb, 10K to 14M pages. "Final" is bisection + 95% pruning + 6-bit impacts + SIMD-BP128 (up to 6M pages; bisecting 10M and 14M would take 2-3 hours on this laptop). Latency: MS MARCO dev questions, top 10, one thread. [laws.md](runs/phase2-ladder/laws.md), [laws.png](runs/phase2-ladder/laws.png).
+
+| Pages | Bytes/page: built → final (hybrid) | Postings/page | Mean ms: built → final | ns/page: built → final | Build pages/s | Bisection s per 1M pages |
+|---:|---|---:|---|---|---:|---:|
+| 10K | 522 → 458 (433) | 199 → 171 | 0.03 → 0.03 | 3.45 → 3.34 | 13,083 | 64 |
+| 30K | 486 → 418 (389) | 202 → 173 | 0.06 → 0.05 | 1.90 → 1.82 | 9,915 | 78 |
+| 100K | 453 → 382 (350) | 200 → 171 | 0.12 → 0.11 | 1.19 → 1.10 | 11,548 | 143 |
+| 300K | 432 → 357 (325) | 199 → 171 | 0.31 → 0.23 | 1.02 → 0.76 | 10,359 | 222 |
+| 1M | 415 → 336 (304) | 199 → 171 | 0.65 → 0.51 | 0.65 → 0.51 | 7,948 | 273 |
+| 3M | 404 → 325 (293) | 199 → 171 | 1.59 → 1.07 | 0.53 → 0.36 | 8,952 | 300 |
+| 6M | 397 → 319 (**286**) | 199 → 171 | 2.44 → 1.74 | 0.41 → **0.29** | 9,732 | 319 |
+| 14M | 391 | 200 | 4.11 | **0.293** | 7,278 | not run |
+
+Production setting at 1M pages (bisection, 95% pruning, **8-bit** impacts): **379 bytes/page with SIMD-BP128, 347 with the hybrid codec.**
+
+**Laws** (bootstrap 95% intervals):
+
+| Law | Fit | Data |
+|---|---|---|
+| **S1** index bytes per page | built: 666 − 17.5 ln n; final: 639 − 21.3 ln n | 10K–14M |
+| **S3** latency | built: ∝ n^0.69 [0.62, 0.75]; final: ∝ n^0.68 [0.67, 0.70] | 300K–14M and 300K–6M |
+| **S3** local slope, final, between consecutive sizes | 0.66, 0.67, 0.68, 0.70 | 100K–6M |
+| **S4** build | 7,300–11,500 pages/s on 12 laptop threads | peak memory 4.9 GB at 14M pages |
+| **S4** bisection | 5–6 minutes per 1M pages; cost per page grows slowly with chunk size | |
+
+**Two things to watch:**
+- **Time per page keeps falling as shards grow,** because latency grows slower than the shard: about n^0.7.
+- **The local slope creeps up** (0.66 → 0.70), so the fall slows. Extrapolated to 100M-page shards, as built, the fit gives 0.17 ns/page [0.14, 0.19]. That is 7x beyond the data; Phase 3 measures it on a real server.
+
+**Measurement notes:**
+- An index must be in memory to be timed. The first 10M-page measurement ran 3.5x slow because the index was still on disk, so it was discarded. The ladder now pre-reads each index and times a second, warm run.
+- The 10M point was not rebuilt.
+- These are laptop cores. Server cores are faster.
+
+### What this means for the cost claim
+
+Phase 2 replaces two inputs of [cost_model.py](cost_model.py):
+
+| Input | Phase 1 | Phase 2 | Basis |
+|---|---:|---:|---|
+| ns per page scored | 0.60 | **0.337** | 0.293 measured at 14M pages as built, +15% for the hybrid codec. Conservative: production shards are bigger and pruned |
+| Index bytes per page | 415 | **347** | production setting at 1M pages; bytes fall with shard size |
+
+**Base: $19,479/month** (Phase 1: $23,884). The index fleet is storage-bound again (26 AX102s), which is why the hybrid codec is the production pick.
+
+| | Phase 1 | Phase 2 |
+|---|---:|---:|
+| ns per page at break-even | 0.86 | 0.86 (2.6x headroom) |
+| Fraction of the corpus scored at break-even (base 5%) | 7.2% | 12.8% |
+| Queries/s at break-even | 144 | 256 |
+| Hardware price rise at break-even | 1.26x | 1.54x |
+| Pages at break-even | 133B | 180B |
+| P(under $30k), all ranges sampled | 29% | **71%** |
+| ...if the learned router halves the fraction scored | 78% | **98%** |
+
+The in-shard work budget is a further lever, and the base does not take it: 16 of 64 ranges cuts CPU per query 2.7x at −0 to −2 pts. While the fleet is storage-bound it would not lower the bill; it adds headroom against the CPU risk.
+
 ## Phase 1: our lexical engine (17 Dec 2026)
 
 **Setup:** same laptop as Phase 0 (Intel i5-12450H, 12 threads; WSL2 with 7.7 GB RAM). Our engine `se` ([crates/se](crates/se)):

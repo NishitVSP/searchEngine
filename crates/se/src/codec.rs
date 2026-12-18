@@ -93,6 +93,17 @@ impl Simd {
         bits
     }
 
+    /// Packs a block at a given bit width (values must fit).
+    pub fn pack_bits(&self, block: &[u32], bits: u8, out: &mut Vec<u8>) {
+        let at = out.len();
+        out.resize(at + 16 * bits as usize, 0);
+        self.0.compress(block, &mut out[at..], bits);
+    }
+
+    pub fn bits_sorted(&self, initial: u32, block: &[u32]) -> u8 {
+        self.0.num_bits_sorted(initial, block)
+    }
+
     pub fn unpack_sorted(&self, initial: u32, data: &[u8], bits: u8, out: &mut [u32]) -> usize {
         self.0.decompress_sorted(initial, data, out, bits)
     }
@@ -100,6 +111,118 @@ impl Simd {
     pub fn unpack(&self, data: &[u8], bits: u8, out: &mut [u32]) -> usize {
         self.0.decompress(data, out, bits)
     }
+}
+
+/// Elias-Fano code of a strictly increasing block, as offsets from `initial` (the previous
+/// block's last doc id). With universe `u = last - initial` and `n` values, each value keeps
+/// `l = floor(log2(u / n))` low bits (bit-packed), and its high part is written in unary in a
+/// bit vector of `(u >> l) + n` bits. About `n * (2 + l)` bits in total. Returns `l`.
+pub fn ef_encode(initial: u32, docs: &[u32], out: &mut Vec<u8>) -> u8 {
+    let n = docs.len();
+    let u = (*docs.last().unwrap() - initial) as u64;
+    let l = if u > n as u64 {
+        (63 - (u / n as u64).leading_zeros()) as u8
+    } else {
+        0
+    };
+    let mask = if l == 0 { 0 } else { (1u64 << l) - 1 };
+    let lows: Vec<u32> = docs
+        .iter()
+        .map(|&d| ((d - initial) as u64 & mask) as u32)
+        .collect();
+    if n == BLOCK {
+        // full blocks: SIMD layout for the low bits (same size, faster to decode)
+        Simd::default().pack_bits(&lows, l, out);
+    } else {
+        pack_scalar(&lows, l, out);
+    }
+    let nbits = (u >> l) as usize + n;
+    let at = out.len();
+    out.resize(at + nbits.div_ceil(8), 0);
+    for (i, &d) in docs.iter().enumerate() {
+        let pos = (((d - initial) as u64) >> l) as usize + i;
+        out[at + pos / 8] |= 1 << (pos % 8);
+    }
+    l
+}
+
+/// Decodes `out.len()` values written by [`ef_encode`]; returns bytes consumed. Reads the
+/// high-bit vector 64 bits at a time; bits past the last value (the next block's data) are never
+/// consumed because decoding stops at the n-th set bit.
+pub fn ef_decode(simd: &Simd, initial: u32, data: &[u8], l: u8, out: &mut [u32]) -> usize {
+    let n = out.len();
+    let used = if n == BLOCK {
+        simd.unpack(data, l, out)
+    } else {
+        unpack_scalar(data, l, out)
+    };
+    let hi = &data[used..];
+    let (mut i, mut base, mut last) = (0usize, 0usize, 0usize);
+    while i < n {
+        let byte = base / 8;
+        let mut w = if byte + 8 <= hi.len() {
+            u64::from_le_bytes(hi[byte..byte + 8].try_into().unwrap())
+        } else {
+            let mut b = [0u8; 8];
+            let k = hi.len() - byte;
+            b[..k].copy_from_slice(&hi[byte..]);
+            u64::from_le_bytes(b)
+        };
+        while w != 0 && i < n {
+            let pos = base + w.trailing_zeros() as usize;
+            out[i] = initial + ((((pos - i) as u32) << l) | out[i]);
+            last = pos;
+            i += 1;
+            w &= w - 1;
+        }
+        base += 64;
+    }
+    used + last / 8 + 1
+}
+
+/// Bytes [`ef_encode`] would write for this block.
+pub fn ef_len(initial: u32, docs: &[u32]) -> usize {
+    let n = docs.len();
+    let u = (*docs.last().unwrap() - initial) as u64;
+    let l = if u > n as u64 {
+        (63 - (u / n as u64).leading_zeros()) as u8
+    } else {
+        0
+    };
+    packed_len(n, l) + ((u >> l) as usize + n).div_ceil(8)
+}
+
+/// Flag in a block's `bits_doc` byte: the doc ids are Elias-Fano coded (low 7 bits: `l`).
+pub const EF_FLAG: u8 = 0x80;
+
+/// Bits that binary interpolative coding (Moffat and Stuiver) needs for a strictly increasing
+/// list in `[lo, hi]`: a size estimate for the codec bake-off (no decoder).
+pub fn interpolative_bits(docs: &[u32], lo: u32, hi: u32) -> u64 {
+    if docs.is_empty() {
+        return 0;
+    }
+    let m = docs.len() / 2;
+    let v = docs[m];
+    // v lies in [lo + m, hi - (n - 1 - m)]
+    let a = lo as u64 + m as u64;
+    let b = hi as u64 - (docs.len() - 1 - m) as u64;
+    let range = b - a + 1;
+    let bits = if range <= 1 {
+        0
+    } else {
+        64 - (range - 1).leading_zeros() as u64
+    };
+    let left = if m > 0 {
+        interpolative_bits(&docs[..m], lo, v - 1)
+    } else {
+        0
+    };
+    let right = if m + 1 < docs.len() {
+        interpolative_bits(&docs[m + 1..], v + 1, hi)
+    } else {
+        0
+    };
+    bits + left + right
 }
 
 pub fn put_varint(out: &mut Vec<u8>, mut v: u64) {
@@ -222,6 +345,45 @@ mod tests {
         let bits = simd.pack(&vals, &mut out);
         simd.unpack(&out, bits, &mut back);
         assert_eq!(&back[..], &vals[..]);
+    }
+
+    #[test]
+    fn elias_fano_roundtrip() {
+        let mut s = 5u64;
+        for &(n, max_gap) in &[
+            (1usize, 1u64),
+            (1, 1000),
+            (7, 3),
+            (128, 1),
+            (128, 2),
+            (128, 50),
+            (128, 100_000),
+            (100, 7),
+        ] {
+            for initial in [0u32, 17, 1_000_000] {
+                let mut d = initial;
+                let docs: Vec<u32> = (0..n)
+                    .map(|_| {
+                        d += 1 + (xorshift(&mut s) % max_gap) as u32;
+                        d
+                    })
+                    .collect();
+                let mut out = Vec::new();
+                let l = ef_encode(initial, &docs, &mut out);
+                out.extend_from_slice(&[0xAB, 0xCD]); // trailing data must not be consumed
+                let mut back = vec![0u32; n];
+                let used = ef_decode(&Simd::default(), initial, &out, l, &mut back);
+                assert_eq!(back, docs, "n {n} gap {max_gap} initial {initial}");
+                assert_eq!(used, out.len() - 2);
+            }
+        }
+    }
+
+    #[test]
+    fn interpolative_dense_list_is_free() {
+        let docs: Vec<u32> = (10..20).collect();
+        assert_eq!(interpolative_bits(&docs, 10, 19), 0);
+        assert!(interpolative_bits(&[5, 900], 0, 1000) > 0);
     }
 
     #[test]

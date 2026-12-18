@@ -1,0 +1,21 @@
+{
+  "engine": "se",
+  "algo": "anytime-r64-b2-routed",
+  "docs": 8841823,
+  "queries": 6980,
+  "latency_k": 10,
+  "p50_ms": 0.25361900000000004,
+  "p95_ms": 1.192866,
+  "p99_ms": 1.940353,
+  "mean_ms": 0.3961749432664743,
+  "max_ms": 5.082432,
+  "ns_per_doc": 0.044806929890642944,
+  "mean_terms": 4.442836676217765,
+  "mean_postings": 1052545.9128939828,
+  "mean_evaluated": 21982.455444126073,
+  "mean_ranges": 2.0,
+  "budget_hit_share": 1.0,
+  "threads": 12,
+  "throughput_qps": 11728.086459426495,
+  "run_file": "/mnt/d/searchEngine/runs/phase5-router/dev.mass.b2.trec"
+}

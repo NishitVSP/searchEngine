@@ -1,18 +1,20 @@
 //! `se`: build, query, inspect and serve an index.
 
+use std::collections::HashMap;
 use std::fs::File;
 use std::io::{BufRead, BufWriter, Write};
 use std::path::{Path, PathBuf};
 use std::time::Instant;
 
-use anyhow::Result;
+use anyhow::{Context, Result};
 use clap::{Parser, Subcommand};
 use rayon::prelude::*;
 use serde::Serialize;
 
 use se::build::{build, BuildConfig};
-use se::format::FieldSpec;
+use se::format::{DocCodec, FieldSpec};
 use se::index::{Algo, Index};
+use se::rewrite::{rewrite, BpConfig, OrderStep, RewriteConfig};
 use se::server::{serve, App};
 use se::store::{
     encode_parallel, page_bytes, ChunkSampler, Kind, Model, Store, StoreMeta, StoreWriter,
@@ -78,6 +80,67 @@ enum Cmd {
         algo: Algo,
         #[arg(long, default_value = "se")]
         tag: String,
+        /// Anytime ranking over this many doc-id ranges (0: off).
+        #[arg(long, default_value_t = 0)]
+        ranges: u32,
+        /// With --ranges: visit at most this many ranges per query (0: until safe).
+        #[arg(long, default_value_t = 0)]
+        budget: u32,
+        /// With --ranges: router output (qid<TAB>r1,r2,...) giving the order to visit ranges.
+        #[arg(long)]
+        route: Option<PathBuf>,
+    },
+    /// Router inputs: per query, per-range score bounds and impact mass (JSONL).
+    RouteFeatures {
+        #[arg(long)]
+        index: PathBuf,
+        #[arg(long)]
+        queries: PathBuf,
+        #[arg(long, default_value_t = 64)]
+        ranges: u32,
+        #[arg(long)]
+        out: PathBuf,
+        /// Also write, from a TREC run of this index, the range of each listed doc.
+        #[arg(long)]
+        run: Option<PathBuf>,
+        #[arg(long, default_value_t = default_threads())]
+        threads: usize,
+    },
+    /// Rewrite a segment: reorder doc ids, prune, re-quantize impacts, re-encode doc ids.
+    Rewrite {
+        #[arg(long)]
+        index: PathBuf,
+        #[arg(long)]
+        out: PathBuf,
+        /// Order steps, applied in sequence: random, url, bp (comma-separated).
+        #[arg(long, value_delimiter = ',')]
+        order: Vec<String>,
+        /// TSV of id<TAB>url, for --order url.
+        #[arg(long)]
+        urls: Option<PathBuf>,
+        #[arg(long, default_value_t = 1)]
+        seed: u64,
+        #[arg(long, default_value_t = 20)]
+        bp_iters: usize,
+        #[arg(long, default_value_t = 16)]
+        bp_leaf: usize,
+        #[arg(long, default_value_t = 40)]
+        bp_depth: usize,
+        /// Bisect consecutive chunks of this many docs (0: all at once).
+        #[arg(long, default_value_t = 0)]
+        bp_chunk: usize,
+        /// Keep, per page, the postings carrying this share of its impact (e.g. 0.9).
+        #[arg(long)]
+        prune: Option<f64>,
+        #[arg(long)]
+        impact_bits: Option<u8>,
+        #[arg(long, default_value = "bp128")]
+        codec: DocCodec,
+        /// Also estimate doc-id bytes under binary interpolative coding.
+        #[arg(long)]
+        interpolative: bool,
+        #[arg(long, default_value_t = default_threads())]
+        threads: usize,
     },
     /// Print index metadata.
     Info {
@@ -236,9 +299,70 @@ struct SearchReport {
     mean_terms: f64,
     mean_postings: f64,
     mean_evaluated: f64,
+    /// Anytime ranking: mean ranges visited, and share of queries the budget cut short.
+    mean_ranges: f64,
+    budget_hit_share: f64,
     threads: usize,
     throughput_qps: f64,
     run_file: Option<String>,
+}
+
+/// How queries are evaluated: an algorithm over the whole shard, or anytime ranking over
+/// `ranges` doc-id ranges with a budget of ranges.
+#[derive(Clone, Copy)]
+struct Mode<'a> {
+    algo: Algo,
+    ranges: u32,
+    budget: u32,
+    /// Router output: per query id, the ranges to visit in order.
+    routes: Option<&'a HashMap<String, Vec<u32>>>,
+}
+
+impl Mode<'_> {
+    fn run(
+        &self,
+        index: &Index,
+        qid: &str,
+        q: &str,
+        k: usize,
+    ) -> (Vec<se::query::Hit>, se::query::QueryStats) {
+        if self.ranges > 0 {
+            let route = self.routes.and_then(|r| r.get(qid)).map(|v| v.as_slice());
+            index.search_routed(q, k, self.ranges, self.budget, route)
+        } else {
+            index.search(q, k, self.algo)
+        }
+    }
+
+    fn name(&self) -> String {
+        if self.ranges > 0 {
+            format!(
+                "anytime-r{}-b{}{}",
+                self.ranges,
+                self.budget,
+                if self.routes.is_some() { "-routed" } else { "" }
+            )
+        } else {
+            self.algo.to_string()
+        }
+    }
+}
+
+/// Router output file: `qid<TAB>r1,r2,...` per line.
+fn read_routes(path: &Path) -> Result<HashMap<String, Vec<u32>>> {
+    let mut m = HashMap::new();
+    for line in open_lines(path)?.lines() {
+        let line = line?;
+        if let Some((qid, rs)) = line.split_once('\t') {
+            let v = rs
+                .split(',')
+                .filter(|s| !s.is_empty())
+                .map(|s| s.parse::<u32>())
+                .collect::<std::result::Result<Vec<_>, _>>()?;
+            m.insert(qid.to_string(), v);
+        }
+    }
+    Ok(m)
 }
 
 #[allow(clippy::too_many_arguments)]
@@ -249,21 +373,24 @@ fn search_cmd(
     run: Option<&Path>,
     latency_k: usize,
     threads: usize,
-    algo: Algo,
+    mode: Mode,
     tag: &str,
 ) -> Result<SearchReport> {
-    for (_, q) in queries.iter().take(100) {
-        index.search(q, latency_k, algo);
+    for (qid, q) in queries.iter().take(100) {
+        mode.run(index, qid, q, latency_k);
     }
     let mut lat = Vec::with_capacity(queries.len());
     let (mut terms, mut postings, mut evaluated) = (0u64, 0u64, 0u64);
-    for (_, q) in queries {
+    let (mut ranges, mut budget_hits) = (0u64, 0u64);
+    for (qid, q) in queries {
         let t = Instant::now();
-        let (_, st) = index.search(q, latency_k, algo);
+        let (_, st) = mode.run(index, qid, q, latency_k);
         lat.push(t.elapsed().as_secs_f64() * 1e3);
         terms += st.terms as u64;
         postings += st.postings;
         evaluated += st.evaluated;
+        ranges += st.ranges as u64;
+        budget_hits += st.budget_hit as u64;
     }
     let nq = queries.len().max(1) as f64;
     let mean_ms = lat.iter().sum::<f64>() / nq;
@@ -274,8 +401,8 @@ fn search_cmd(
         .build()?;
     let t = Instant::now();
     pool.install(|| {
-        queries.par_iter().for_each(|(_, q)| {
-            index.search(q, latency_k, algo);
+        queries.par_iter().for_each(|(qid, q)| {
+            mode.run(index, qid, q, latency_k);
         })
     });
     let throughput_qps = queries.len() as f64 / t.elapsed().as_secs_f64();
@@ -285,7 +412,7 @@ fn search_cmd(
             queries
                 .par_iter()
                 .map(|(qid, q)| {
-                    let (hits, _) = index.search(q, k, algo);
+                    let (hits, _) = mode.run(index, qid, q, k);
                     let mut s = String::new();
                     for (rank, h) in hits.iter().enumerate() {
                         s.push_str(&format!(
@@ -308,7 +435,7 @@ fn search_cmd(
 
     Ok(SearchReport {
         engine: "se",
-        algo: algo.to_string(),
+        algo: mode.name(),
         docs: index.meta.docs,
         queries: queries.len(),
         latency_k,
@@ -321,6 +448,8 @@ fn search_cmd(
         mean_terms: terms as f64 / nq,
         mean_postings: postings as f64 / nq,
         mean_evaluated: evaluated as f64 / nq,
+        mean_ranges: ranges as f64 / nq,
+        budget_hit_share: budget_hits as f64 / nq,
         threads,
         throughput_qps,
         run_file: run.map(|p| p.display().to_string()),
@@ -367,9 +496,19 @@ fn main() -> Result<()> {
             threads,
             algo,
             tag,
+            ranges,
+            budget,
+            route,
         } => {
             let index = Index::open(&index)?;
             let qs = read_queries(&queries)?;
+            let routes = route.as_deref().map(read_routes).transpose()?;
+            let mode = Mode {
+                algo,
+                ranges,
+                budget,
+                routes: routes.as_ref(),
+            };
             let report = search_cmd(
                 &index,
                 &qs,
@@ -377,10 +516,103 @@ fn main() -> Result<()> {
                 run.as_deref(),
                 latency_k,
                 threads,
-                algo,
+                mode,
                 &tag,
             )?;
             println!("{}", serde_json::to_string_pretty(&report)?);
+        }
+        Cmd::RouteFeatures {
+            index,
+            queries,
+            ranges,
+            out,
+            run,
+            threads,
+        } => {
+            let index = Index::open(&index)?;
+            let qs = read_queries(&queries)?;
+            let pool = rayon::ThreadPoolBuilder::new()
+                .num_threads(threads)
+                .build()?;
+            let rows: Vec<String> = pool.install(|| {
+                qs.par_iter()
+                    .map(|(qid, q)| {
+                        let (ub, mass) = index.range_features(q, ranges);
+                        serde_json::json!({"qid": qid, "ub": ub, "mass": mass}).to_string()
+                    })
+                    .collect()
+            });
+            let mut w = BufWriter::new(File::create(&out)?);
+            for r in rows {
+                writeln!(w, "{r}")?;
+            }
+            w.flush()?;
+            if let Some(run) = run {
+                // ext id -> internal doc -> range, for the docs a run lists
+                let mut by_ext = HashMap::with_capacity(index.meta.docs as usize);
+                for d in 0..index.meta.docs {
+                    by_ext.insert(index.ext_id(d), d);
+                }
+                let path = out.with_extension("ranges.tsv");
+                let mut w = BufWriter::new(File::create(&path)?);
+                for line in open_lines(&run)?.lines() {
+                    let line = line?;
+                    let f: Vec<&str> = line.split_whitespace().collect();
+                    if f.len() >= 4 {
+                        if let Some(&d) = f[2].parse::<u64>().ok().and_then(|e| by_ext.get(&e)) {
+                            writeln!(w, "{}\t{}\t{}", f[0], f[3], index.range_of(d, ranges))?;
+                        }
+                    }
+                }
+                w.flush()?;
+            }
+        }
+        Cmd::Rewrite {
+            index,
+            out,
+            order,
+            urls,
+            seed,
+            bp_iters,
+            bp_leaf,
+            bp_depth,
+            bp_chunk,
+            prune,
+            impact_bits,
+            codec,
+            interpolative,
+            threads,
+        } => {
+            rayon::ThreadPoolBuilder::new()
+                .num_threads(threads)
+                .build_global()?;
+            let mut steps = Vec::new();
+            for s in order.iter().filter(|s| !s.is_empty() && *s != "none") {
+                steps.push(match s.as_str() {
+                    "random" => OrderStep::Random { seed },
+                    "url" => OrderStep::Url {
+                        urls: urls.clone().context("--order url needs --urls")?,
+                    },
+                    "bp" => OrderStep::Bisection(BpConfig {
+                        iters: bp_iters,
+                        leaf: bp_leaf,
+                        max_depth: bp_depth,
+                        chunk: bp_chunk,
+                        ..BpConfig::default()
+                    }),
+                    other => anyhow::bail!("unknown order step {other:?}: random, url or bp"),
+                });
+            }
+            let cfg = RewriteConfig {
+                out,
+                order: steps,
+                prune_mass: prune,
+                impact_bits,
+                codec,
+                estimate_interpolative: interpolative,
+            };
+            let meta = rewrite(&index, &cfg)?;
+            println!("{}", serde_json::to_string_pretty(&meta)?);
         }
         Cmd::Info { index } => {
             let index = Index::open(&index)?;

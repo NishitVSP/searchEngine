@@ -1,0 +1,21 @@
+{
+  "engine": "se",
+  "algo": "bmm",
+  "docs": 300000,
+  "queries": 6980,
+  "latency_k": 10,
+  "p50_ms": 0.12674100000000002,
+  "p95_ms": 0.762569,
+  "p99_ms": 1.3811520000000002,
+  "mean_ms": 0.22669435845272237,
+  "max_ms": 5.423393,
+  "ns_per_doc": 0.7556478615090746,
+  "mean_terms": 4.413753581661891,
+  "mean_postings": 74714.55186246418,
+  "mean_evaluated": 9618.643839541548,
+  "mean_ranges": 0.0,
+  "budget_hit_share": 0.0,
+  "threads": 12,
+  "throughput_qps": 24505.295485520015,
+  "run_file": "/mnt/d/searchEngine/runs/phase2-ladder/lad-300000-final.trec"
+}

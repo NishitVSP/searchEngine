@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "docs": 300000,
+  "terms": 1213201,
+  "postings": 51312369,
+  "fields": [
+    {
+      "name": "text",
+      "weight": 1.0,
+      "b": 0.4
+    },
+    {
+      "name": "url",
+      "weight": 10.0,
+      "b": 0.75
+    }
+  ],
+  "avg_field_len": [
+    366.7185133333333,
+    9.2468
+  ],
+  "k1": 0.9,
+  "impact_bits": 6,
+  "score_unit": 0.19374723775965003,
+  "bytes": {
+    "doc_ids": 45988685,
+    "impacts": 28588421,
+    "list_meta": 10632697,
+    "dictionary": 10031612,
+    "doc_table": 2400000
+  },
+  "bytes_per_doc": 325.47138333333334,
+  "build": {
+    "threads": 12,
+    "runs": 1,
+    "invert_seconds": 25.902844585,
+    "merge_seconds": 3.058338505,
+    "docs_per_second": 10358.692843027777
+  },
+  "doc_codec": "hybrid",
+  "origin": true,
+  "rewrite": {
+    "codec": "hybrid",
+    "impact_bits": 6,
+    "interpolative_doc_id_bytes": null,
+    "order": [],
+    "order_seconds": [],
+    "postings_after": 51312369,
+    "postings_before": 51312369,
+    "prune_mass": null,
+    "prune_seconds": 2.08e-7,
+    "source": "/home/nishit/se-data/idx/lad-300000-final",
+    "write_seconds": 1.4282586099999999
+  }
+}

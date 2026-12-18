@@ -6,9 +6,9 @@ Design choices are final (see [DECISIONS.md](DECISIONS.md)). Evidence: 189 peer-
 
 ## Summary
 
-- **Base estimate: $23,884/month** for 100B pages at 100 queries/s, including the AI layer and 20% contingency, at Hetzner list prices read on 17 Dec 2026. Computed by [`cost_model.py`](cost_model.py). Text size, time per page and index size are now Phase 1 measurements, not guesses.
+- **Base estimate: $19,479/month** for 100B pages at 100 queries/s, including the AI layer and 20% contingency, at Hetzner list prices read on 17 Dec 2026. Computed by [`cost_model.py`](cost_model.py). Text size, time per page and index size are now measurements from Phases 1-2, not guesses.
 - **AI is part of the structure, not a chatbot on top.** Models assign term weights, judge page quality, compress meaning into 24-byte codes, decide which shards a query visits, and, for navigational queries, *are* the index: model weights map a query straight to one of ~200M page IDs.
-- **The AI layer costs ~$1.9k/month and is aimed at the biggest risk.** On Phase 1's measured inputs the claim holds with 29% probability across the uncertainty ranges. If the learned router halves how much of the index each query scans, that rises to 78%; if time per page also halves, to 98%.
+- **The AI layer costs ~$1.9k/month and is aimed at the biggest risk.** On Phase 2's measured inputs the claim holds with 71% probability across the uncertainty ranges. If the learned router halves how much of the index each query scans, that rises to 98%.
 - **Risk-first order.** After ~5 weeks a 1B-page index runs on a rented server against predictions committed in advance. That is the minimum credible result.
 - **Phase 0 measured the top risk early ([RESULTS.md](RESULTS.md)).** On a stock baseline engine, question-style queries cost 3.45 ns per page visited, not the 0.2 ns assumed.
 - **Phase 1 built our own engine ([RESULTS.md](RESULTS.md)).**
@@ -17,6 +17,11 @@ Design choices are final (see [DECISIONS.md](DECISIONS.md)). Evidence: 189 peer-
   - Page text compresses to 1.1 KB per page, against 3.1 KB assumed.
   - With these numbers the index fleet is CPU-bound and the break-even is 0.86 ns per page at 5% of the index scored. CPU per query now decides the claim.
   - Three levers lower it: larger shards, doc-id reordering (Phase 2), and the learned router (Phase 5).
+- **Phase 2 measured how a shard scales ([RESULTS.md](RESULTS.md)).**
+  - **Latency grows as n^0.69,** so time per page falls with shard size: 0.29 ns at 14M pages.
+  - **Size:** bisection, 95% pruning and a hybrid codec bring the index to 347 bytes/page (286 with 6-bit impacts).
+  - **Work budget:** topical doc-id ranges allow a hard per-query budget at 2.7x less CPU for −0 to −2 pts nDCG@10.
+  - **The fleet is storage-bound again.** The claim now breaks at 0.86 ns/page, at 12.8% of the index scored per query, or at a 1.54x price rise.
 
 ## 1. The claim
 
@@ -38,7 +43,7 @@ Prices: Hetzner's live USD price feed and configurator, Backblaze's pricing page
 
 | Line | Hardware | Count | $/month |
 |---|---|---:|---:|
-| Search index, 2 replicas (compute-bound) | AX102: 16 cores, 128 GB, 2x1.92 TB NVMe, $304 | 38 | 11,624 |
+| Search index, 2 replicas (storage-bound) | AX102: 16 cores, 128 GB, 2x1.92 TB NVMe, $304 | 26 | 7,953 |
 | Page text, 2 copies | SX135: 8x22 TB HDD, $529 | 2 | 1,062 |
 | URL frontier, seen-set, link graph | SX135 | 1 | 531 |
 | Crawlers | AX42: 8 cores, 1 Gbit, $119 | 10 | 1,209 |
@@ -50,66 +55,65 @@ Prices: Hetzner's live USD price feed and configurator, Backblaze's pricing page
 | Staging | AX102 | 1 | 306 |
 | Off-site copy of page text | Backblaze B2, $6.95/TB | - | 775 |
 | Monitoring, failover IPs | cloud | - | 150 |
-| Subtotal | | | 19,903 |
-| Contingency 20% | | | 3,981 |
-| **Total** | | | **23,884** |
+| Subtotal | | | 16,233 |
+| Contingency 20% | | | 3,247 |
+| **Total** | | | **19,479** |
 
 Derived:
-- 85 TB of index across both replicas.
+- 71 TB of index across both replicas.
 - 8,359 new pages/s to fetch (3.7 Gbit/s).
-- 600 CPU cores needed for queries, out of 608 in the index fleet.
-- AX162 servers lose at $29.7k for the index: they have too few cores per dollar.
+- 337 CPU cores needed for queries, out of 416 in the index fleet.
+- AX162 servers lose at $17.0k for the index.
 
-Measured in Phase 1 ([RESULTS.md](RESULTS.md)):
+Measured in Phases 1-2 ([RESULTS.md](RESULTS.md)):
 - **Text, 1,115 bytes per page.** zstd with a 1 MB trained dictionary; 3,100 had been assumed.
-- **Time per scored page, 0.60 ns.** Our engine, 1M FineWeb pages, question-style queries, one laptop core; 0.2 had been assumed.
-- **Index, 415 bytes per page,** before reordering and pruning.
+- **Time per scored page, 0.337 ns.** 0.293 measured at 14M FineWeb pages as built, +15% for the hybrid codec; 0.2 had been assumed, and Phase 1 measured 0.60 at 1M.
+- **Index, 347 bytes per page.** Bisection, 95% pruning, 8-bit impacts and the hybrid codec, measured at 1M pages; bytes fall with shard size.
 
 ### How far each input can move before the claim breaks
 
 | Input | Base | Break-even | Measured in |
 |---|---:|---:|---|
-| Index bytes per page | 415 (unpruned) | 768 | Phase 1; Phase 2 reduces |
-| Page text bytes per page | 1,115 | 4,630 | Phase 1 |
-| Time per scored page | 0.60 ns | 0.86 ns | Phase 1 at 1M pages; Phases 2, 3 at larger shards and on server CPUs |
-| Fraction of corpus scored per query | 5% | 7.2% | Phases 2, 5 |
-| Queries per second | 100 | 144 | design choice |
-| Hardware price multiplier | 1.0 | 1.26 | market |
-| Pages | 100B | 133B | - |
+| Index bytes per page | 347 | 768 | Phase 2 (1M pages); Phase 3 at 1B |
+| Page text bytes per page | 1,115 | 7,040 | Phase 1 |
+| Time per scored page | 0.337 ns | 0.86 ns | Phase 2 up to 14M pages; Phase 3 on a server CPU |
+| Fraction of corpus scored per query | 5% | 12.8% | Phases 2 (in-shard budget), 5 (router) |
+| Queries per second | 100 | 256 | design choice |
+| Hardware price multiplier | 1.0 | 1.54 | market |
+| Pages | 100B | 180B | - |
 
-CPU time per query is the fraction of the corpus a query scores × pages × time per scored page. That is 3.0 core-s at base, and the claim breaks at 4.3. The learned router (AI-2) attacks the first factor. Shard size, doc-id reordering and server CPUs attack the third. The work budget (decision 1 below) caps the product.
+CPU time per query is the fraction of the corpus a query scores × pages × time per scored page. That is 1.7 core-s at base, and the claim breaks at 4.3. The learned router (AI-2) attacks the first factor. Shard size, doc-id reordering and server CPUs attack the third. The work budget (decision 1 below) caps the product; Phase 2 measured 2.7x less CPU at 16 of 64 ranges.
 
 ### Where the uncertainty is
 
 | Input | Range | Swing in total |
 |---|---|---:|
-| Fraction of corpus scored per query | 2% to 15% | $30.8k |
-| Time per scored page | 0.3 to 1.2 ns | $16.9k |
-| Hardware prices | 0.95x to 1.4x | $10.7k |
+| Fraction of corpus scored per query | 2% to 15% | $13.9k |
+| Hardware prices | 0.95x to 1.4x | $8.8k |
+| Time per scored page | 0.15 to 0.7 ns | $6.6k |
+| Index bytes per page | 286 to 420 | $2.9k |
 | Page text bytes | 0.9 to 2.0 KB | $1.6k |
 | Page encoder throughput | 1,250 to 5,000 pages/s per GPU | $1.5k |
 | Retraining spend | $300 to $1,500 | $1.4k |
-| Index bytes per page | 234 to 500 | $0 while compute-bound |
 | Everything else | | < $1.4k each |
 
-Sampling all ranges together (my priors, centred on the Phase 1 measurements):
+Sampling all ranges together (my priors, centred on the Phase 2 measurements):
 
 | Scenario | P(under $30k) | Median | 90th percentile |
 |---|---:|---:|---:|
-| Phase 1 as measured | 29% | $36.0k | $56.2k |
-| Learned router halves the fraction scored | 78% | $25.5k | $34.4k |
-| ...and time per page halves (larger shards, reordering, server CPU) | 98% | $23.0k | $27.1k |
+| Phase 2 as measured | 71% | $26.0k | $37.6k |
+| Learned router halves the fraction scored | 98% | $22.5k | $26.7k |
 
-Index bytes stop mattering while the fleet is CPU-bound. Pruning and reordering still matter because they cut time per page. Hetzner's prices roughly doubled during 2026, so the price row is a real risk.
+The fleet is storage-bound at base, so index bytes matter again. CPU becomes binding once a query scores more than ~6% of the corpus. Hetzner's prices roughly doubled during 2026, so the price row is a real risk.
 
 ### Cost by corpus size and load
 
 | Pages | 100 QPS | 300 QPS | 1,000 QPS |
 |---|---:|---:|---:|
-| 10B | $7.0k | $9.9k | $20.2k |
-| 30B | $10.7k | $18.8k | $48.9k |
-| 100B | **$23.9k** | $51.8k | $148.7k |
-| 200B | $43.0k | $98.0k | $291.1k |
+| 10B | $7.0k | $8.5k | $14.3k |
+| 30B | $9.2k | $13.6k | $30.5k |
+| 100B | **$19.5k** | $33.4k | $88.5k |
+| 200B | $33.4k | $62.1k | $170.7k |
 
 ## 3. Index byte budget
 
@@ -141,6 +145,12 @@ Measured in Phase 1 on 1M FineWeb pages, before reordering and pruning: 199 post
 | **Total** | **415** | |
 
 Phase 2 must bring doc ids to about 4.3 bits per posting (by reordering) and impacts to about 2.5 bits (by quantization and learned weights).
+
+**Phase 2 result:**
+- With bisection, 95% pruning (171 postings per page) and the hybrid codec, doc ids reached about 6.5 bits per posting (interpolative coding would need 6.5).
+- The 4.3 bits of ClueWeb09 were not reached. FineWeb is a sparse random sample of the web: pages of a site are rarely neighbours, so the papers' dense crawls compress better.
+- Total: 347 bytes/page at 1M pages (8-bit impacts), 286 at 6M (6-bit impacts).
+- Impacts to ~2.5 bits wait for learned term weights (Phase 4).
 
 ## 4. Architecture
 
@@ -275,10 +285,16 @@ One person full time.
   - Page text is 1,115 bytes per page with zstd and a trained dictionary; RLZ was dropped.
   - The demo has run at 6M pages: 0.45 ns per page, 2.7 ms mean latency, a working web UI. 10M is waiting on the download; `bash scripts/demo.sh` runs it.
 
-### Phase 2: Small index, bounded work, per-shard laws (1-2 weeks)
+### Phase 2: Small index, bounded work, per-shard laws (1-2 weeks) — done 18 Dec 2026
 - Codec bake-off: PEF vs SIMD-BP128 vs interpolative vs learned compression (A19); URL order vs bisection; pruning at 80/90/95% of score mass; topical ranges as the work budget.
 - Ladder 10K → 100M pages (last rung streamed). Fit S1-S4.
 - **Exit:** ≤ 300 bytes/page measured; quality-vs-budget curve; cost model rerun.
+- **Result ([RESULTS.md](RESULTS.md)):**
+  - **Size:** 286 bytes/page at 6M pages with the compact setting. The production setting keeps 8-bit impacts and is larger (~360 bytes at 6M); it stays under break-even.
+  - **Work budget:** graph bisection makes topical ranges work. Visiting 16 of 64 ranges is 2.7x faster at −0 to −2 pts nDCG@10 on TREC DL.
+  - **Latency:** grows as N^0.68 per shard, so time per page falls with shard size.
+  - **Ladder size:** 14M pages on the laptop (all of FineWeb sample-10BT). 100M pages moves to the rented server in Phase 3.
+  - **Codecs:** learned compression (A19) was not tested. Elias-Fano and the hybrid codec stand in for PEF.
 
 ### Phase 3: 1B pages on a real server (~1 week, ~$230)
 - Commit predictions; rent one AX102 hourly; stream ~1B Common Crawl pages; build; load test.
@@ -294,6 +310,10 @@ One person full time.
 - Shards from encoder cluster IDs; coordinator, replicas, hedging, partial results.
 - Train the router on exhaustive-search results for a large query sample; compare with statistical selection (D08). Fit X1, X2, X4, X5.
 - **Exit:** ≥ 95% of exhaustive recall@10 inside the cost model's budget; learned router probes less than the statistical one at equal recall, or the report says it does not.
+- **First experiment done, 18 Dec 2026 ([RESULTS.md](RESULTS.md)).** A LightGBM router over 64 topical ranges of MS MARCO, trained on 90K queries:
+  - It needs half the ranges of score-bound order or a statistical router for the same recall of the exhaustive top 10. At 8 ranges it recovers 77.5%, against 64.7% for bound order.
+  - At equal judged quality that is ~1.3x less CPU.
+  - Not done yet: distribution across servers, text features, web-page evaluation.
 
 ### Phase 6: Crawler (1-2 weeks)
 - IRLbot-style frontier and URL-seen set (learned Bloom filter as an experiment, R04), politeness, DNS cache, extraction, SimHash, fresh tier; encoder quality score sets crawl priority.
@@ -319,7 +339,7 @@ Total: about 15-20 weeks. Rented hardware about $700, plus $300-600 of hourly GP
 | Risk | Mitigation |
 |---|---|
 | CPU per query higher than guessed (largest swing; Phase 1 measured 3x the assumed time per page) | Hard work budget; learned router; doc-id reordering; per-shard laws (Phase 2) show how time per page changes with shard size |
-| Hardware prices rise again (break-even 1.26x at base) | Lowering CPU per query raises it; second provider priced in the report |
+| Hardware prices rise again (break-even 1.54x at base) | Smaller index (hybrid codec, pruning) and less CPU per query raise it; second provider priced in the report |
 | Router misses relevant shards | Head tier always searched; probe more when router confidence is low |
 | Generative navigational index fails without click data | Answers only when confident; lexical anchor field is the fallback; dropped at Phase 7 exit if it does not beat lexical |
 | Page encoder slower than 2,500 pages/s per GPU | $1.5k swing at worst; smaller model or CPU for quality and weights |

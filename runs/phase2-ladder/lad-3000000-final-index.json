@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "docs": 3000000,
+  "terms": 6699025,
+  "postings": 513370012,
+  "fields": [
+    {
+      "name": "text",
+      "weight": 1.0,
+      "b": 0.4
+    },
+    {
+      "name": "url",
+      "weight": 10.0,
+      "b": 0.75
+    }
+  ],
+  "avg_field_len": [
+    366.05053933333335,
+    9.189275
+  ],
+  "k1": 0.9,
+  "impact_bits": 6,
+  "score_unit": 0.2302961598707539,
+  "bytes": {
+    "doc_ids": 547163482,
+    "impacts": 267965384,
+    "list_meta": 80181735,
+    "dictionary": 56314501,
+    "doc_table": 24000000
+  },
+  "bytes_per_doc": 325.20836733333334,
+  "build": {
+    "threads": 12,
+    "runs": 5,
+    "invert_seconds": 277.572396832,
+    "merge_seconds": 57.558119666,
+    "docs_per_second": 8951.73627083854
+  },
+  "doc_codec": "bp128",
+  "origin": true,
+  "rewrite": {
+    "codec": "bp128",
+    "impact_bits": 6,
+    "interpolative_doc_id_bytes": 416430413,
+    "order": [
+      {
+        "chunk": 1000000,
+        "iters": 20,
+        "leaf": 16,
+        "max_depth": 40,
+        "min_df": 2,
+        "step": "bisection"
+      }
+    ],
+    "order_seconds": [
+      901.449582549
+    ],
+    "postings_after": 513370012,
+    "postings_before": 598288011,
+    "prune_mass": 0.95,
+    "prune_seconds": 29.617159914,
+    "source": "/home/nishit/se-data/idx/lad-3000000",
+    "write_seconds": 25.021185715
+  }
+}

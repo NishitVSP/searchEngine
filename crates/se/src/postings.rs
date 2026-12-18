@@ -1,7 +1,7 @@
 //! Reading posting lists: block decoding, skipping and block-max lookups.
 
-use crate::codec::{get_varint, unpack_scalar, Simd, BLOCK};
-use crate::format::TABLE_ENTRY;
+use crate::codec::{ef_decode, get_varint, unpack_scalar, Simd, BLOCK, EF_FLAG};
+use crate::format::{DocCodec, TABLE_ENTRY};
 
 /// Doc id of an exhausted cursor.
 pub const END: u32 = u32::MAX;
@@ -17,7 +17,9 @@ pub struct PostingList<'a> {
 }
 
 impl<'a> PostingList<'a> {
-    pub fn parse(buf: &'a [u8], offset: usize) -> Self {
+    /// Each block says how its doc ids are coded (see [`EF_FLAG`]), so any [`DocCodec`] reads
+    /// the same way.
+    pub fn parse(buf: &'a [u8], offset: usize, _codec: DocCodec) -> Self {
         let mut p = offset;
         let df = get_varint(buf, &mut p) as u32;
         let max = u16::from_le_bytes([buf[p], buf[p + 1]]) as u32;
@@ -39,6 +41,41 @@ impl<'a> PostingList<'a> {
                 data: &buf[p + t..],
                 single_bits: (0, 0),
             }
+        }
+    }
+
+    /// Every posting: (doc ids, impacts).
+    pub fn decode_all(&self) -> (Vec<u32>, Vec<u32>) {
+        let mut docs = Vec::with_capacity(self.df as usize);
+        let mut imps = Vec::with_capacity(self.df as usize);
+        let mut c = Cursor::new(*self, 1);
+        while c.doc != END {
+            docs.push(c.doc);
+            imps.push(c.score());
+            c.next();
+        }
+        (docs, imps)
+    }
+
+    /// Largest impact of this list in each of `ranges` equal ranges of `range_len` doc ids,
+    /// from block metadata where it exists (no decoding of multi-block lists).
+    pub fn range_max(&self, range_len: u32, out: &mut [u32]) {
+        if self.single() {
+            let c = Cursor::new(*self, 1);
+            for &d in &c.docs[..c.len] {
+                let r = (d / range_len) as usize;
+                out[r] = out[r].max(self.max);
+            }
+            return;
+        }
+        let mut first = 0u32;
+        for b in 0..self.blocks() {
+            let last = self.block_last(b);
+            let m = self.block_max(b);
+            for slot in &mut out[(first / range_len) as usize..=(last / range_len) as usize] {
+                *slot = (*slot).max(m);
+            }
+            first = last + 1;
         }
     }
 
@@ -145,7 +182,20 @@ impl<'a> Cursor<'a> {
             bd = e[10];
             bi = e[11];
         }
-        if n == BLOCK && !self.list.single() {
+        if bd & EF_FLAG != 0 && !self.list.single() {
+            let used = ef_decode(
+                &self.simd,
+                initial,
+                data,
+                bd & !EF_FLAG,
+                &mut self.docs[..n],
+            );
+            if n == BLOCK {
+                self.simd.unpack(&data[used..], bi, &mut self.imps);
+            } else {
+                unpack_scalar(&data[used..], bi, &mut self.imps[..n]);
+            }
+        } else if n == BLOCK && !self.list.single() {
             let used = self.simd.unpack_sorted(initial, data, bd, &mut self.docs);
             self.simd.unpack(&data[used..], bi, &mut self.imps);
         } else {

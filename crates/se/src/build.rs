@@ -30,8 +30,11 @@ use rayon::prelude::*;
 use serde::Deserialize;
 
 use crate::analysis::{url_text, Analyzer, StemCache};
-use crate::codec::{bits_for, pack_scalar, put_varint, read_varint, write_varint, Simd, BLOCK};
-use crate::format::{self, BuildStats, Bytes, FieldSpec, Meta, TABLE_ENTRY};
+use crate::codec::{
+    bits_for, ef_encode, ef_len, pack_scalar, packed_len, put_varint, read_varint, write_varint,
+    Simd, BLOCK, EF_FLAG,
+};
+use crate::format::{self, BuildStats, Bytes, DocCodec, FieldSpec, Meta, TABLE_ENTRY};
 
 #[derive(Clone, Debug)]
 pub struct BuildConfig {
@@ -231,14 +234,28 @@ impl RunReader {
 
 /// Block-encodes one posting list (layout in [`crate::format`]).
 #[derive(Default)]
-struct Encoder {
+pub(crate) struct Encoder {
     simd: Simd,
     tmp: Vec<u32>,
     gaps: Vec<u32>,
+    pub(crate) codec: DocCodec,
 }
 
 impl Encoder {
-    fn encode(&mut self, docs: &[u32], imps: &[u32], out: &mut Vec<u8>, bytes: &mut Bytes) {
+    pub(crate) fn new(codec: DocCodec) -> Self {
+        Self {
+            codec,
+            ..Self::default()
+        }
+    }
+
+    pub(crate) fn encode(
+        &mut self,
+        docs: &[u32],
+        imps: &[u32],
+        out: &mut Vec<u8>,
+        bytes: &mut Bytes,
+    ) {
         debug_assert!(out.is_empty() && !docs.is_empty() && docs.len() == imps.len());
         let df = docs.len();
         put_varint(out, df as u64);
@@ -282,7 +299,35 @@ impl Encoder {
             self.tmp.extend(ic.iter().map(|&q| q - 1));
             let s0 = out.len();
             let (bd, bi, s1);
-            if dc.len() == BLOCK {
+            let use_ef = match self.codec {
+                DocCodec::Bp128 => false,
+                DocCodec::EliasFano => true,
+                DocCodec::Hybrid => {
+                    let bp_len = if dc.len() == BLOCK {
+                        16 * self.simd.bits_sorted(initial, dc) as usize
+                    } else {
+                        let mut prev = initial;
+                        let mut max_gap = 0;
+                        for &d in dc {
+                            max_gap = max_gap.max(d - prev);
+                            prev = d;
+                        }
+                        packed_len(dc.len(), bits_for(max_gap))
+                    };
+                    ef_len(initial, dc) < bp_len
+                }
+            };
+            if use_ef {
+                bd = ef_encode(initial, dc, out) | EF_FLAG;
+                s1 = out.len();
+                bi = if dc.len() == BLOCK {
+                    self.simd.pack(&self.tmp, out)
+                } else {
+                    let b = bits_for(*self.tmp.iter().max().unwrap());
+                    pack_scalar(&self.tmp, b, out);
+                    b
+                };
+            } else if dc.len() == BLOCK {
                 bd = self.simd.pack_sorted(initial, dc, out);
                 s1 = out.len();
                 bi = self.simd.pack(&self.tmp, out);
@@ -563,6 +608,9 @@ where
             merge_seconds,
             docs_per_second: n / (invert_seconds + merge_seconds),
         },
+        doc_codec: format::DocCodec::Bp128,
+        origin: false,
+        rewrite: None,
     };
     fs::write(
         cfg.out.join(format::META),

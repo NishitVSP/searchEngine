@@ -1,0 +1,21 @@
+{
+  "engine": "se",
+  "algo": "anytime-r64-b4",
+  "docs": 8841823,
+  "queries": 6980,
+  "latency_k": 10,
+  "p50_ms": 0.205803,
+  "p95_ms": 0.9334,
+  "p99_ms": 1.5517230000000002,
+  "mean_ms": 0.3177723501432645,
+  "max_ms": 14.084288,
+  "ns_per_doc": 0.0359396868884691,
+  "mean_terms": 4.442836676217765,
+  "mean_postings": 1052545.9128939828,
+  "mean_evaluated": 11724.354441260744,
+  "mean_ranges": 3.9876790830945557,
+  "budget_hit_share": 0.9929799426934097,
+  "threads": 12,
+  "throughput_qps": 20650.59479985124,
+  "run_file": "/mnt/d/searchEngine/runs/phase2-msmarco/mm-orig-any-b4-dev.trec"
+}

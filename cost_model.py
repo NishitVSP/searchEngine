@@ -27,9 +27,10 @@ SX135_TB = 176
 @dataclass(frozen=True)
 class Inputs:
     pages: float = 100e9
-    index_bytes: float = 415        # NVMe bytes/page: postings + vectors + doc data
-                                    # Phase 1: 415 measured on 1M FineWeb pages, before reordering
-                                    # and pruning (Phase 2 target <= 300)
+    index_bytes: float = 347        # NVMe bytes/page: postings + vectors + doc data
+                                    # Phase 2: 347 measured at 1M FineWeb pages with bisection, 95%
+                                    # pruning, 8-bit impacts, hybrid doc-id codec (falls with shard
+                                    # size: law S1). Phase 1 was 415.
     head_pages: float = 5e9         # head tier: refreshed faster, richer index
     head_extra_bytes: float = 200
     text_bytes: float = 1115        # compressed text + URL, on HDD
@@ -44,9 +45,11 @@ class Inputs:
     crawler_gbps: float = 0.4       # sustained per 1 Gbit crawler
     qps: float = 100
     probe_frac: float = 0.05        # fraction of corpus a routed query scores
-    ns_per_doc: float = 0.60        # core-ns per probed doc (with block-max skipping)
-                                    # Phase 1: our engine, 1M FineWeb pages, MS MARCO dev questions,
-                                    # one laptop core (was 0.2 assumed; Tantivy baseline 3.45)
+    ns_per_doc: float = 0.337       # core-ns per probed doc (with block-max skipping)
+                                    # Phase 2: 0.293 measured at 14M FineWeb pages (MS MARCO dev
+                                    # questions, one laptop core, index in RAM) x 1.15 for the hybrid
+                                    # codec. Falls with shard size (law S3, latency ~ N^0.69).
+                                    # Phase 1 was 0.60 at 1M; Tantivy 3.45.
     cpu_util: float = 0.5           # headroom so one replica can carry its twin's load
     gpu_docs_s: float = 2500        # pages/s per GEX45 through the multitask page encoder
     gr_gpus: int = 2                # GEX45s serving the generative navigational index
@@ -120,10 +123,10 @@ def break_even(p, field, hi):
 
 # Prior ranges (low, high) for uncertain inputs. Subjective until measured.
 RANGES = {
-    "index_bytes": (234, 500),         # pruning target .. above today's unpruned 415
+    "index_bytes": (286, 420),         # compact setting at 6M (6-bit) .. above the unpruned index
     "head_extra_bytes": (100, 400),
     "text_bytes": (900, 2000),         # measured 1,115 on FineWeb; other languages and longer pages
-    "ns_per_doc": (0.3, 1.2),          # measured 0.60 at 1M pages; expected to fall with shard size
+    "ns_per_doc": (0.15, 0.7),         # 0.17 extrapolated to 100M-page shards .. 2x today's measurement
     "fetch_overhead": (1.1, 1.8),
     "fetch_bytes": (30_000, 70_000),
     "crawler_gbps": (0.6, 0.25),       # (cheap end, expensive end)

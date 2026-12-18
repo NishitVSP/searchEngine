@@ -1,0 +1,21 @@
+{
+  "engine": "se",
+  "algo": "bmm",
+  "docs": 8841823,
+  "queries": 6980,
+  "latency_k": 10,
+  "p50_ms": 0.733043,
+  "p95_ms": 5.914865,
+  "p99_ms": 11.582228,
+  "mean_ms": 1.5764238239255006,
+  "max_ms": 33.993966,
+  "ns_per_doc": 0.178291719244493,
+  "mean_terms": 4.442836676217765,
+  "mean_postings": 1052545.9128939828,
+  "mean_evaluated": 101228.29097421204,
+  "mean_ranges": 0.0,
+  "budget_hit_share": 0.0,
+  "threads": 12,
+  "throughput_qps": 3015.47002436921,
+  "run_file": "/mnt/d/searchEngine/runs/phase2-msmarco/mm-bp-q5-dev.trec"
+}

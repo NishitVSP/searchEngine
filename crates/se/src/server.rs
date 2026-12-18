@@ -151,7 +151,7 @@ pub fn run_query(app: &App, q: &str, n: usize) -> Result<ApiResult> {
     for (rank, h) in hits.iter().enumerate() {
         let (url, title, snip) = match (&app.store, dec.as_mut()) {
             (Some(store), Some(d)) => {
-                let (url, text) = store.page(d, h.doc)?;
+                let (url, text) = store.page(d, app.index.origin(h.doc))?;
                 let title = title_of(&url, &text);
                 let snip = snippet(app.index.analyzer(), &text, &terms);
                 (url, title, snip)

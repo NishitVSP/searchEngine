@@ -1,0 +1,21 @@
+{
+  "engine": "se",
+  "algo": "bmm",
+  "docs": 8841823,
+  "queries": 54,
+  "latency_k": 10,
+  "p50_ms": 1.397511,
+  "p95_ms": 8.695176,
+  "p99_ms": 9.952596,
+  "mean_ms": 2.5111728518518515,
+  "max_ms": 14.124212,
+  "ns_per_doc": 0.28401075794571456,
+  "mean_terms": 4.777777777777778,
+  "mean_postings": 1088462.7407407407,
+  "mean_evaluated": 123994.85185185185,
+  "mean_ranges": 0.0,
+  "budget_hit_share": 0.0,
+  "threads": 12,
+  "throughput_qps": 1926.9388984089978,
+  "run_file": "/mnt/d/searchEngine/runs/phase2-msmarco/mm-bp-hybrid-dl20.trec"
+}

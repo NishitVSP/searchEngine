@@ -1,0 +1,21 @@
+{
+  "engine": "se",
+  "algo": "bmm",
+  "docs": 8841823,
+  "queries": 43,
+  "latency_k": 10,
+  "p50_ms": 0.598968,
+  "p95_ms": 2.4974979999999998,
+  "p99_ms": 3.4033990000000003,
+  "mean_ms": 0.9421919534883718,
+  "max_ms": 3.4033990000000003,
+  "ns_per_doc": 0.10656082501180716,
+  "mean_terms": 3.9302325581395348,
+  "mean_postings": 381322.4651162791,
+  "mean_evaluated": 65781.20930232559,
+  "mean_ranges": 0.0,
+  "budget_hit_share": 0.0,
+  "threads": 12,
+  "throughput_qps": 3928.8221683516745,
+  "run_file": "/mnt/d/searchEngine/runs/phase2-msmarco/mm-bp-p0.9-dl19.trec"
+}

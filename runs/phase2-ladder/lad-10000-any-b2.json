@@ -1,0 +1,21 @@
+{
+  "engine": "se",
+  "algo": "anytime-r64-b2",
+  "docs": 10000,
+  "queries": 6980,
+  "latency_k": 10,
+  "p50_ms": 0.009817,
+  "p95_ms": 0.024134999999999997,
+  "p99_ms": 0.043585,
+  "mean_ms": 0.011861063896848099,
+  "max_ms": 0.277171,
+  "ns_per_doc": 1.18610638968481,
+  "mean_terms": 4.287679083094556,
+  "mean_postings": 2494.2186246418337,
+  "mean_evaluated": 56.88352435530086,
+  "mean_ranges": 1.9982808022922636,
+  "budget_hit_share": 0.9987106017191977,
+  "threads": 12,
+  "throughput_qps": 539247.5657762283,
+  "run_file": "/mnt/d/searchEngine/runs/phase2-ladder/lad-10000-any-b2.trec"
+}

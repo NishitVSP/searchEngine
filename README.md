@@ -2,12 +2,12 @@
 
 A web search engine designed to serve **100 billion pages for under $30,000/month**, with the scaling laws that show it.
 
-Status: **Phase 1 done.** Numbers in [RESULTS.md](RESULTS.md):
-- Our own engine in Rust matches Anserini and PISA quality on TREC DL.
-- It searches 1M web pages at 0.60 ns per page, 5.7x faster than the Tantivy baseline.
-- It serves a web UI.
+Status: **Phase 2 done.** Numbers in [RESULTS.md](RESULTS.md):
+- **Phase 1:** our own engine in Rust matches Anserini and PISA quality on TREC DL, and serves a web UI.
+- **Phase 2 index work:** graph bisection, static pruning and a hybrid Elias-Fano/SIMD codec. Anytime ranking caps the work per query.
+- **Per-shard laws:** measured from 10K to 14M pages. Latency grows as n^0.69, so time per page falls to 0.29 ns at 14M pages.
 
-With these measurements the modeled bill for 100B pages is **$23,884/month**. Next: Phase 2, a smaller index, a bounded work budget per query, and the per-shard scaling laws. See [PLAN.md](PLAN.md).
+With these measurements the modeled bill for 100B pages is **$19,479/month**, with a 71% chance of staying under $30k across the uncertainty ranges. Next: Phase 3 (1B pages on a rented server, needs a budget decision) and Phase 5 (learned router; a first local experiment is under way). See [PLAN.md](PLAN.md).
 
 ## Documents
 
@@ -41,6 +41,9 @@ The `se` command:
 | `se store-build --corpus ... --out STORE --codec zstd-dict --level 9` | Compressed page text for snippets |
 | `se store-bench --corpus ...` | Text codec bake-off |
 | `se serve --index IDX --store STORE` | Web UI at http://localhost:8080 and `/api/search?q=` |
+| `se rewrite --index IDX --out NEW --order bp --prune 0.95 --codec hybrid` | Reorder (graph bisection, URL), prune, re-quantize, re-encode |
+| `se search ... --ranges 64 --budget 16` | Anytime ranking with a per-query work budget |
+| `se route-features --index IDX --queries q.tsv --out f.jsonl` | Per-range bounds and score mass, for routers |
 
 ## Quick start (Windows + WSL Ubuntu)
 
@@ -57,6 +60,8 @@ bash scripts/phase0.sh
 bash scripts/pisa-build.sh
 # Phase 1 benchmark: our engine on MS MARCO and FineWeb, PISA comparison, text store bake-off
 bash scripts/phase1.sh
+# Phase 2 (several hours): bisection, pruning, codecs, work budget, shard-size ladder to 14M pages
+bash scripts/phase2.sh
 # Demo: index the first 10M FineWeb pages (~20 GB download), then search at http://localhost:8080
 # (PAGES=6000000 for a smaller run; needs ~5 GB RAM)
 bash scripts/demo.sh

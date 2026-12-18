@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "docs": 8841823,
+  "terms": 1383730,
+  "postings": 265351175,
+  "fields": [
+    {
+      "name": "text",
+      "weight": 1.0,
+      "b": 0.4
+    }
+  ],
+  "avg_field_len": [
+    39.94221598871635
+  ],
+  "k1": 0.9,
+  "impact_bits": 8,
+  "score_unit": 0.06113544564730661,
+  "bytes": {
+    "doc_ids": 261279587,
+    "impacts": 211242003,
+    "list_meta": 31383702,
+    "dictionary": 11116591,
+    "doc_table": 70734584
+  },
+  "bytes_per_doc": 66.24838192304912,
+  "build": {
+    "threads": 12,
+    "runs": 2,
+    "invert_seconds": 90.963805959,
+    "merge_seconds": 18.294684422,
+    "docs_per_second": 80925.72915081745
+  },
+  "doc_codec": "hybrid",
+  "origin": true,
+  "rewrite": {
+    "codec": "hybrid",
+    "impact_bits": 8,
+    "interpolative_doc_id_bytes": null,
+    "order": [],
+    "order_seconds": [],
+    "postings_after": 265351175,
+    "postings_before": 265351175,
+    "prune_mass": null,
+    "prune_seconds": 3.69e-7,
+    "source": "/home/nishit/se-data/idx/p2-mm-bp",
+    "write_seconds": 7.250295368
+  }
+}

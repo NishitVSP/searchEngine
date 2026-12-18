@@ -1,0 +1,21 @@
+{
+  "engine": "se",
+  "algo": "anytime-r64-b0",
+  "docs": 8841823,
+  "queries": 54,
+  "latency_k": 10,
+  "p50_ms": 1.429428,
+  "p95_ms": 5.9904340000000005,
+  "p99_ms": 8.85559,
+  "mean_ms": 2.0861698703703704,
+  "max_ms": 10.376415,
+  "ns_per_doc": 0.23594341012824735,
+  "mean_terms": 4.777777777777778,
+  "mean_postings": 780347.5185185185,
+  "mean_evaluated": 91169.38888888889,
+  "mean_ranges": 57.2037037037037,
+  "budget_hit_share": 0.0,
+  "threads": 12,
+  "throughput_qps": 2034.2402566578328,
+  "run_file": "/mnt/d/searchEngine/runs/phase2-msmarco/mm-bp-p0.95-q6-hybrid-any-b0-dl20.trec"
+}

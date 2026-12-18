@@ -1,0 +1,21 @@
+{
+  "engine": "se",
+  "algo": "bmm",
+  "docs": 10000,
+  "queries": 6980,
+  "latency_k": 10,
+  "p50_ms": 0.025705,
+  "p95_ms": 0.08653300000000001,
+  "p99_ms": 0.148995,
+  "mean_ms": 0.03449625587392552,
+  "max_ms": 0.781324,
+  "ns_per_doc": 3.4496255873925517,
+  "mean_terms": 4.287679083094556,
+  "mean_postings": 5789.488538681949,
+  "mean_evaluated": 954.7050143266475,
+  "mean_ranges": 0.0,
+  "budget_hit_share": 0.0,
+  "threads": 12,
+  "throughput_qps": 161486.10526585137,
+  "run_file": "/mnt/d/searchEngine/runs/phase2-ladder/lad-10000-safe.trec"
+}

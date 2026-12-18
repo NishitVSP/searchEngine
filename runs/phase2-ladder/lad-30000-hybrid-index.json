@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "docs": 30000,
+  "terms": 236118,
+  "postings": 5184417,
+  "fields": [
+    {
+      "name": "text",
+      "weight": 1.0,
+      "b": 0.4
+    },
+    {
+      "name": "url",
+      "weight": 10.0,
+      "b": 0.75
+    }
+  ],
+  "avg_field_len": [
+    371.7952,
+    9.434933333333332
+  ],
+  "k1": 0.9,
+  "impact_bits": 6,
+  "score_unit": 0.15719874421133204,
+  "bytes": {
+    "doc_ids": 4812470,
+    "impacts": 3107269,
+    "list_meta": 1607539,
+    "dictionary": 1895275,
+    "doc_table": 240000
+  },
+  "bytes_per_doc": 388.75176666666664,
+  "build": {
+    "threads": 12,
+    "runs": 1,
+    "invert_seconds": 2.724274703,
+    "merge_seconds": 0.301370307,
+    "docs_per_second": 9915.241180259942
+  },
+  "doc_codec": "hybrid",
+  "origin": true,
+  "rewrite": {
+    "codec": "hybrid",
+    "impact_bits": 6,
+    "interpolative_doc_id_bytes": null,
+    "order": [],
+    "order_seconds": [],
+    "postings_after": 5184417,
+    "postings_before": 5184417,
+    "prune_mass": null,
+    "prune_seconds": 1.04e-7,
+    "source": "/home/nishit/se-data/idx/lad-30000-final",
+    "write_seconds": 0.213881096
+  }
+}

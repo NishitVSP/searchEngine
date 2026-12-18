@@ -54,6 +54,7 @@ pub struct Index {
     terms: fst::Map<Mmap>,
     postings: Mmap,
     docs: Mmap,
+    origin: Option<Mmap>,
     analyzer: Analyzer,
 }
 
@@ -70,9 +71,46 @@ impl Index {
             terms: fst::Map::new(map(&dir.join(format::TERMS))?)?,
             postings: map(&dir.join(format::POSTINGS))?,
             docs: map(&dir.join(format::DOCS))?,
+            origin: if meta.origin {
+                Some(map(&dir.join(format::ORIGIN))?)
+            } else {
+                None
+            },
             analyzer: Analyzer::english(),
             meta,
         })
+    }
+
+    /// Doc id of `doc` in the segment this one was rewritten from (itself if not rewritten).
+    /// Text stores are keyed by that id.
+    pub fn origin(&self, doc: u32) -> u32 {
+        match &self.origin {
+            Some(m) => {
+                let i = doc as usize * 4;
+                u32::from_le_bytes(m[i..i + 4].try_into().unwrap())
+            }
+            None => doc,
+        }
+    }
+
+    /// Calls `f(term, list)` for every term in byte order.
+    pub fn for_each_list(
+        &self,
+        mut f: impl FnMut(&[u8], PostingList<'_>) -> Result<()>,
+    ) -> Result<()> {
+        use fst::Streamer;
+        let mut s = self.terms.stream();
+        while let Some((t, off)) = s.next() {
+            f(
+                t,
+                PostingList::parse(&self.postings, off as usize, self.meta.doc_codec),
+            )?;
+        }
+        Ok(())
+    }
+
+    pub fn ext_ids(&self) -> Vec<u64> {
+        (0..self.meta.docs).map(|d| self.ext_id(d)).collect()
     }
 
     pub fn analyzer(&self) -> &Analyzer {
@@ -92,7 +130,11 @@ impl Index {
 
     pub fn list(&self, term: &str) -> Option<PostingList<'_>> {
         let off = self.terms.get(term)?;
-        Some(PostingList::parse(&self.postings, off as usize))
+        Some(PostingList::parse(
+            &self.postings,
+            off as usize,
+            self.meta.doc_codec,
+        ))
     }
 
     pub fn search(&self, q: &str, k: usize, algo: Algo) -> (Vec<Hit>, QueryStats) {
@@ -112,6 +154,70 @@ impl Index {
             Algo::BlockMaxScore => query::maxscore(&mut cursors, k, true, &mut st),
         };
         (hits, st)
+    }
+
+    fn query_lists(&self, q: &str, st: &mut QueryStats) -> Vec<(PostingList<'_>, u32)> {
+        let mut lists = Vec::new();
+        for (t, w) in self.query_terms(q) {
+            if let Some(l) = self.list(&t) {
+                st.postings += l.df as u64;
+                lists.push((l, w));
+            }
+        }
+        st.terms = lists.len();
+        lists
+    }
+
+    /// Anytime ranking over `nranges` doc-id ranges, visiting at most `budget` (0: no limit).
+    pub fn search_anytime(
+        &self,
+        q: &str,
+        k: usize,
+        nranges: u32,
+        budget: u32,
+    ) -> (Vec<Hit>, QueryStats) {
+        self.search_routed(q, k, nranges, budget, None)
+    }
+
+    /// Anytime ranking that visits ranges in a router's order (bound order if `route` is None).
+    pub fn search_routed(
+        &self,
+        q: &str,
+        k: usize,
+        nranges: u32,
+        budget: u32,
+        route: Option<&[u32]>,
+    ) -> (Vec<Hit>, QueryStats) {
+        let mut st = QueryStats::default();
+        let lists = self.query_lists(q, &mut st);
+        let hits = query::anytime_ordered(
+            &lists,
+            self.meta.docs,
+            nranges,
+            budget,
+            k.max(1),
+            route,
+            &mut st,
+        );
+        (hits, st)
+    }
+
+    /// Router inputs for a query: per-range score bounds and per-range impact mass.
+    pub fn range_features(&self, q: &str, nranges: u32) -> (Vec<u32>, Vec<u64>) {
+        let mut st = QueryStats::default();
+        let lists = self.query_lists(q, &mut st);
+        if lists.is_empty() {
+            return (Vec::new(), Vec::new());
+        }
+        (
+            query::range_bounds(&lists, self.meta.docs, nranges),
+            query::range_mass(&lists, self.meta.docs, nranges),
+        )
+    }
+
+    /// Range of `doc` when the segment is cut into `nranges` equal doc-id ranges.
+    pub fn range_of(&self, doc: u32, nranges: u32) -> u32 {
+        doc / self.meta.docs.div_ceil(nranges.max(1))
     }
 
     pub fn ext_id(&self, doc: u32) -> u64 {
