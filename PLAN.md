@@ -372,6 +372,7 @@ Nothing is paid, and no cloud account with a card is used. Compute comes from:
 - Train one small multitask encoder: term weights, quality score, 24 B code, cluster ID. Develop on the laptop GPU; train and measure E1 on a free Colab T4.
 - Learned weights vs BM25 on the tail; quality score for pruning and head-tier selection; LambdaMART on LLM labels (AI-5). Fit X3.
 - **Exit:** learned stack beats BM25 on TREC DL and our LLM-judged set at equal bytes/page; encoder ≥ 1,250 pages/s per GPU.
+- **First step, E4a ([LEARNED.md](LEARNED.md), predictions fixed 18 Dec 2026):** four published learned sparse models (uniCOIL with and without expansion, DeepImpact, SPLADE++) indexed by our engine from Anserini's public encodings of MS MARCO. It measures quality, bytes and latency against BM25 on the same machine, with no GPU. Encoder throughput (E4b), web pages (E4c) and our own encoder (E4d) follow.
 
 ### Phase 5: Distribution and AI-2 learned router (2 weeks)
 - Shards from encoder cluster IDs; coordinator, replicas, hedging, partial results.
