@@ -2,12 +2,13 @@
 
 A web search engine designed to serve **100 billion pages for under $30,000/month**, with the scaling laws that show it.
 
-Status: **Phase 2 done.** Numbers in [RESULTS.md](RESULTS.md):
+Status: **Phase 3 (GitHub part) done: 105M pages on 20 free runners.** Numbers in [RESULTS.md](RESULTS.md):
 - **Phase 1:** our own engine in Rust matches Anserini and PISA quality on TREC DL, and serves a web UI.
 - **Phase 2 index work:** graph bisection, static pruning and a hybrid Elias-Fano/SIMD codec. Anytime ranking caps the work per query.
 - **Per-shard laws:** measured from 10K to 14M pages. Latency grows as n^0.69, so time per page falls to 0.29 ns at 14M pages.
+- **Phase 3:** 105M pages as 20 shards on free GitHub runners, in 43 minutes. The laws hold on server CPUs, and waiting for the slowest shard raises p99 only 1.19x. Navigational search breaks at this scale (hit@1 0.13), which is the next fix.
 
-With these measurements the modeled bill for 100B pages is **$19,479/month**, with a 71% chance of staying under $30k across the uncertainty ranges. Next: Phase 3, 100M pages across 20 free GitHub runners plus the largest shard the laptop holds. Development costs $0: laptop, free GitHub runners, free Colab GPUs. Phase 5's learned router has a first experiment done. See [PLAN.md](PLAN.md).
+With these measurements the modeled bill for 100B pages is **$18,745/month**, with a 70% chance of staying under $30k across the uncertainty ranges. Next: navigational search at scale (a root-URL prior and anchor text), then the largest shard the laptop holds. Development costs $0: laptop, free GitHub runners, free Colab GPUs. Phase 5's learned router has a first experiment done. See [PLAN.md](PLAN.md).
 
 ## Documents
 

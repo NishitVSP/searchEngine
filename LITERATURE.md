@@ -1,4 +1,4 @@
-# Literature base: 189 peer-reviewed papers
+# Literature base: 190 peer-reviewed papers
 
 The evidence base for [DECISIONS.md](DECISIONS.md). Every paper below was checked against OpenAlex for its venue, year and citation count. The same list is in [literature.csv](literature.csv) with an empty `your_pick` column.
 
@@ -9,7 +9,8 @@ The evidence base for [DECISIONS.md](DECISIONS.md). Every paper below was checke
 | Candidates screened (24 topic searches + a curated list of known work) | ~750 |
 | Kept: verified venue, year and citations | 180 |
 | Added for the AI layer (learned and generative structures, section R) | 9 |
-| **Total** | **189** |
+| Added after Phase 3 showed navigational search failing at 105M pages (J14) | 1 |
+| **Total** | **190** |
 | Dropped: workshop-only or arXiv-only | 2 |
 | Abstracts read | 38 |
 | Full text read (result tables and method sections) | 8: A02, A13, B08, B11, G06, H02, I08, N01 |
@@ -227,7 +228,7 @@ The evidence base for [DECISIONS.md](DECISIONS.md). Every paper below was checke
 | I17 | [Iterative Quantization: A Procrustean Approach to Learning Binary Codes for Large-Scale Image Retrieval](https://doi.org/10.1109/tpami.2012.193) | IEEE TPAMI | 2012 | 1,981 | background | Binary codes (image retrieval) |
 | I18 | [A Survey on Learning to Hash](https://doi.org/10.1109/tpami.2017.2699960) | IEEE TPAMI | 2017 | 1,228 | background | Hashing survey |
 
-### J. Ranking, cascades, fusion (13)
+### J. Ranking, cascades, fusion (14)
 
 | ID | Paper | Venue | Year | Cites | Tier | Why it matters |
 |---|---|---|---:|---:|---|---|
@@ -244,6 +245,7 @@ The evidence base for [DECISIONS.md](DECISIONS.md). Every paper below was checke
 | J11 | [An Analysis of Fusion Functions for Hybrid Retrieval](https://doi.org/10.1145/3596512) | ACM TOIS | 2023 | 244 | core | Convex score fusion beats RRF |
 | J12 | [Assessing efficiency–effectiveness tradeoffs in multi-stage retrieval systems without using relevance judgments](https://doi.org/10.1007/s10791-016-9279-1) | Information Retrieval Journal | 2016 | 39 | useful | Measuring efficiency/effectiveness trade-offs without labels |
 | J13 | [Is ChatGPT Good at Search? Investigating Large Language Models as Re-Ranking Agents](https://doi.org/10.18653/v1/2023.emnlp-main.923) | EMNLP | 2023 | 1,279 | background | LLM reranking; too costly per query here |
+| J14 | [The Importance of Prior Probabilities for Entry Page Search](https://doi.org/10.1145/564376.564383) | SIGIR | 2002 | 302 | core | A root-URL prior fixes homepage finding; Phase 3 needs it |
 
 ### K. Crawling (11)
 

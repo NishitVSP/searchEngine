@@ -8,7 +8,10 @@ Writes OUT_DIR/summary.json and OUT_DIR/summary.md:
               latency (p50, p99, ns/page), CPU model
   fan-out     each query's latency is its slowest shard's (shards run in parallel), p50/p95/p99
   merged top 10   the corpus-wide top 10 of each query is the best 10 of the shards' top 10s;
-              final layout and work budgets compared with the built (exhaustive) index's
+              final layout and work budgets compared with the built (exhaustive) index's: recall
+              of the merged top 10, per shard alone, and within the shards' candidate lists (what
+              a second-stage ranker can recover), plus the share of queries with a score tie
+              between 10th and 11th place
   navigation  over the whole corpus: the top Tranco domains (at most 1,000) whose homepage is in
               the corpus; hit@1 = the first result is one of that domain's homepages
 """
@@ -134,7 +137,27 @@ def main(results: Path, queries: Path, out: Path):
 
     # Merged top 10 of each layout against the exhaustive top 10 of the built index.
     ref = merge_top10(complete, "base-dev")
-    quality = {c: overlap(ref, merge_top10(complete, c)) for c in CONFIGS[1:]}
+    quality = {}
+    for c in CONFIGS[1:]:
+        q = overlap(ref, merge_top10(complete, c))
+        per = [overlap(merge_top10([sd], "base-dev"), merge_top10([sd], c))["recall_of_top10"] for sd in complete]
+        q["per_shard_recall"] = sum(per) / max(1, len(per))
+        cand = defaultdict(set)
+        for sd in complete:
+            for qid, hits in read_trec(sd / f"{c}.trec").items():
+                cand[qid].update(d for _, d in hits)
+        rec = [len(set(v) & cand[qid]) / len(v) for qid, v in ref.items() if v]
+        q["candidate_recall"] = sum(rec) / max(1, len(rec))
+        quality[c] = q
+    ties = {}
+    for c in CONFIGS:
+        pool = defaultdict(dict)
+        for sd in complete:
+            for qid, hits in read_trec(sd / f"{c}.trec").items():
+                for sc, d in hits:
+                    pool[qid][d] = max(sc, pool[qid].get(d, sc))
+        cut = [sorted(h.values(), reverse=True) for h in pool.values() if len(h) > 10]
+        ties[c] = sum(v[9] == v[10] for v in cut) / max(1, len(cut))
 
     # Navigation over the whole corpus.
     homes = defaultdict(set)
@@ -154,30 +177,43 @@ def main(results: Path, queries: Path, out: Path):
         top = merge_top10(complete, name)
         hit1 = sum(1 for d in targets if top.get(d) and top[d][0] in homes[d])
         rr = sum(next((1 / (i + 1) for i, x in enumerate(top.get(d, [])) if x in homes[d]), 0) for d in targets)
-        nav[name] = {"targets": len(targets), "hit@1": hit1 / max(1, len(targets)), "MRR@10": rr / max(1, len(targets))}
+        # the same targets, each searched only in the shard(s) holding its homepage
+        local = n_local = 0
+        for sd in complete:
+            t = merge_top10([sd], name)
+            ids = {int(line.split("\t")[0]) for line in open(sd / "homepages.tsv", encoding="utf-8")}
+            for d in targets:
+                if homes[d] & ids:
+                    n_local += 1
+                    local += bool(t.get(d)) and t[d][0] in homes[d]
+        nav[name] = {"targets": len(targets), "hit@1": hit1 / max(1, len(targets)), "MRR@10": rr / max(1, len(targets)),
+                     "per_shard_hit@1": local / max(1, n_local), "per_shard_pairs": n_local}
 
     total = sum(r["pages"] or 0 for r in per_shard if r["shard"] in {s.name for s in complete})
     mean = lambda k: (sum(r[k] * r["pages"] for r in per_shard if r[k] and r["pages"])
                       / max(1, sum(r["pages"] for r in per_shard if r[k] and r["pages"])))
     summary = {"shards": len(shards), "complete_shards": len(complete), "pages": total,
                "bytes_per_page": {k: mean(f"bytes_per_page_{k}") for k in ("built", "final", "hybrid")},
-               "fanout": fanout, "merged_top10_vs_exhaustive": quality, "navigation": nav,
+               "fanout": fanout, "merged_top10_vs_exhaustive": quality, "tie_at_10th": ties, "navigation": nav,
                "per_shard": per_shard}
-    (out / "summary.json").write_text(json.dumps(summary, indent=1))
+    (out / "summary.json").write_text(json.dumps(summary, indent=1), encoding="utf-8")
 
     f = lambda x, n=2: "–" if x is None else f"{x:,.{n}f}"
     md = [f"## Phase 3: {total:,} pages in {len(complete)} of {len(shards)} shards", "",
           "| Bytes/page | built | final | hybrid |", "|---|---:|---:|---:|",
           "| weighted mean | " + " | ".join(f(summary['bytes_per_page'][k], 0) for k in ("built", "final", "hybrid")) + " |", "",
-          "| Layout | single shard p50 / p99 ms | fan-out p50 / p95 / p99 ms | merged top 10 recall vs exhaustive |",
-          "|---|---:|---:|---:|"]
+          "| Layout | single shard p50 / p99 ms | fan-out p50 / p95 / p99 ms | recall vs exhaustive: merged / per shard / candidates | ties at 10th |",
+          "|---|---:|---:|---:|---:|"]
     for c in CONFIGS:
         fo, q = fanout[c], quality.get(c)
         md.append(f"| {c} | {f(fo['single_shard_p50_ms'])} / {f(fo['single_shard_p99_ms'])} | "
                   f"{f(fo['p50_ms'])} / {f(fo['p95_ms'])} / {f(fo['p99_ms'])} | "
-                  + ("reference" if q is None else f"{q['recall_of_top10']:.3f}") + " |")
+                  + ("reference" if q is None else
+                     f"{q['recall_of_top10']:.3f} / {q['per_shard_recall']:.3f} / {q['candidate_recall']:.3f}")
+                  + f" | {ties[c]:.3f} |")
     md += ["", f"Navigation over the whole corpus ({len(targets)} domains): "
-           + ", ".join(f"{k} hit@1 {v['hit@1']:.3f}, MRR@10 {v['MRR@10']:.3f}" for k, v in nav.items()), "",
+           + ", ".join(f"{k} hit@1 {v['hit@1']:.3f} (per shard {v['per_shard_hit@1']:.3f}), MRR@10 {v['MRR@10']:.3f}"
+                       for k, v in nav.items()), "",
            "| Shard | CPU | pages | B/page built → final | build s (pages/s) | bisection s | peak GB | final p50 / p99 ms |",
            "|---|---|---:|---:|---:|---:|---:|---:|"]
     for r in per_shard:
@@ -186,7 +222,7 @@ def main(results: Path, queries: Path, out: Path):
                   f"{f(r['bytes_per_page_final'], 0)} | {f(r['build_s'], 0)} ({f(r['build_pages_per_s'], 0)}) | "
                   f"{f(r['bisection_s'], 0)} | {f(max(r['build_peak_gb'] or 0, r['bisection_peak_gb'] or 0), 1)} | "
                   f"{f(fl.get('p50_ms'))} / {f(fl.get('p99_ms'))} |")
-    (out / "summary.md").write_text("\n".join(md) + "\n")
+    (out / "summary.md").write_text("\n".join(md) + "\n", encoding="utf-8")
     print("\n".join(md))
 
 

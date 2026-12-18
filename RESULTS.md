@@ -2,6 +2,53 @@
 
 Measured numbers, phase by phase. Each feeds [cost_model.py](cost_model.py) once our own engine produces it.
 
+## Phase 3: 105M pages on 20 free GitHub runners (18 Dec 2026)
+
+**Question:** do the Phase 2 per-shard laws hold on server CPUs at 5M pages per shard, and what does a query cost when it must wait for 20 shards?
+
+**Setup:**
+- **Run:** [GitHub Actions run 50251348234](https://github.com/NishitVSP/searchEngine/actions/runs/50251348234), `gh workflow run phase3`. 20 runners (4 vCPU, 15 GB RAM each) in parallel; 43 minutes from start to merged result.
+- **Corpus:** FineWeb sample-100BT, files 0-99, streamed from Hugging Face into the indexer and never stored: **104,938,071 pages**, ~5.25M per shard.
+- **Layouts:** the index as built (8-bit impacts), and the production layout (graph bisection, pruning to 95% of each page's impact mass, 6-bit impacts), plus anytime ranking with a budget of 8 or 16 of 64 ranges.
+- **Queries:** 6,980 MS MARCO dev questions for latency and recall; 10,000 Tranco domain names (e.g. "github") for navigation.
+- **Scoring:** BM25F with each shard's own statistics; the corpus-wide top 10 is the best 10 of the shards' top 10s.
+- **Latency:** one query at a time on one core with the index in memory; a query's fan-out latency is its slowest shard's.
+- Results: [runs/phase3/summary.md](runs/phase3/summary.md); merge code [python/phase3_merge.py](python/phase3_merge.py).
+
+**Against the predictions written before the run** ([PLAN.md](PLAN.md), Phase 3):
+
+| Per 5.25M-page shard | Predicted | Measured | Verdict |
+|---|---|---|---|
+| Bytes/page: built → final → hybrid | 397 → 318 → 285, ±3% | 398 → 320 → 287 | Met |
+| Build, streaming included | 3,000-4,500 pages/s | 9,400-14,600 pages/s | Missed: 3x faster |
+| Peak memory | ≤ 5 GB | 3.4 GB | Met |
+| Bisection | 60-100 min | 17-27 min | Missed: 3-4x faster |
+| Final layout latency, one shard | mean 1.5-2.5 ms, p99 12-20 ms | mean 1.83 ms, p99 14.7 ms | Met |
+| Fan-out over 20 shards | p50 1.5-2.5 ms, p99 18-26 ms | p50 0.96 ms, p99 17.5 ms | p99 met (3% under the range); p50 missed |
+| Merged top-10 recall, final layout | 0.77 ± 0.03 | 0.697 | Missed, explained below |
+| Merged top-10 recall, budget 8 / 16 ranges | 0.22 / 0.38 | 0.229 / 0.375 | Met |
+| Navigational hit@1 | 0.78 ± 0.05 | **0.132** | Missed: a real problem, below |
+
+**Findings:**
+- **Index size (S1) holds:** 5.25M-page shards land on the Phase 2 curve within 1%, on every shard.
+- **Server cores are 1.15x slower per query than the laptop core.** The final layout costs 0.349 ns per page on the runners (0.27-0.40 across six CPU models) against the laptop's 0.303 at the same size. The cost model's CPU input rises from 0.337 to 0.388 core-ns per page.
+- **Builds are 3x faster than predicted.** The prediction treated a 4-vCPU runner as a third of the laptop's 12 threads; for building and bisection it matched or beat them. Build + bisection is ~3,100 pages/s per runner, so the cost model's builder rate rises from 4,000 to 12,000 pages/s per 16-core server.
+- **Fan-out barely hurts.** Waiting for the slowest of 20 shards raises p99 from 14.7 to 17.5 ms (1.19x) and the mean by 1.23x: a query that is slow is slow on every shard, so the tail does not compound. The p50 prediction assumed it would.
+- **Recall: the right candidates are found; the order among near-ties changes.**
+  - Within one shard the final layout keeps 0.771 of the exhaustive top 10, as predicted.
+  - Across 20 shards the merged top 10 keeps 0.697, because 6-bit scores tie more often: 16% of queries have a tie between 10th and 11th place, against 6% at 8 bits, and ties are broken by page id.
+  - 98.3% of the exhaustive top 10 is in the shards' candidate lists, so the second-stage ranker (AI-5) can restore the order.
+- **Navigation fails at scale: hit@1 0.13 over 105M pages, against 0.46 within one 5M-page shard.**
+  - Targets are the 484 domains among Tranco's top 10,000 whose homepage is in the corpus. These are popular brands, so the set is harder than Phase 1's (0.81 at 6M, targets ranked up to 1M).
+  - Pages that repeat a brand name in their URL and text outrank its homepage, and there are more of them as the corpus grows. For "yahoo" the first result is `mytechorbit.com/www-yahoomail-com-yahoomail-com-login-yahoo-mail-sign-in/`; for "github", a wiki page with "GitHub" in its URL.
+  - BM25F alone cannot do site finding at web scale. The peer-reviewed fixes are a prior for root URLs (Kraaij et al., SIGIR 2002; J14) and anchor text (Craswell et al., SIGIR 2001; M06); the plan has both, plus the AI-3 navigational model.
+  - Pruning costs navigation too: 0.35 per shard in the final layout against 0.46 as built.
+- **Throughput:** 1,363 queries/s per 4-vCPU runner per 5.25M-page shard (final layout, all 4 threads busy).
+
+**What this does not show:** a production server holds ~1,500 such shards (7.7B pages). How they share its cores, SSD and RAM is still computed from spec sheets (X2), and the larger laptop shard is not yet built.
+
+**Cost model after Phase 3:** base **$18,745/month** (was $19,479), P(< $30k) **70%** (was 71%). CPU time per page can rise to 0.90 core-ns, or the share of the corpus each query scores to 11.5%, before the budget breaks.
+
 ## Phase 5, first experiment: a learned router (AI-2) over topical ranges (18 Dec 2026)
 
 **Question:** can a learned router pick which parts of an index to search better than the index's own score bounds can? This is law X5 at small scale. Distribution across servers, the rest of Phase 5, is not done.

@@ -45,16 +45,19 @@ class Inputs:
     crawler_gbps: float = 0.4       # sustained per 1 Gbit crawler
     qps: float = 100
     probe_frac: float = 0.05        # fraction of corpus a routed query scores
-    ns_per_doc: float = 0.337       # core-ns per probed doc (with block-max skipping)
+    ns_per_doc: float = 0.388       # core-ns per probed doc (with block-max skipping)
                                     # Phase 2: 0.293 measured at 14M FineWeb pages (MS MARCO dev
                                     # questions, one laptop core, index in RAM) x 1.15 for the hybrid
-                                    # codec. Falls with shard size (law S3, latency ~ N^0.69).
+                                    # codec x 1.15 for server cores (Phase 3: 20 GitHub runners,
+                                    # 0.349 at 5.25M vs the laptop's 0.303 at that size). Falls with
+                                    # shard size (law S3, latency ~ N^0.69).
                                     # Phase 1 was 0.60 at 1M; Tantivy 3.45.
     cpu_util: float = 0.5           # headroom so one replica can carry its twin's load
     gpu_docs_s: float = 2500        # pages/s per GEX45 through the multitask page encoder
     gr_gpus: int = 2                # GEX45s serving the generative navigational index
     training_usd: float = 600       # rented GPU hours for retraining models, per month
-    builder_docs_s: float = 4000    # pages/s per AX102 index builder
+    builder_docs_s: float = 12000   # pages/s per AX102 index builder: Phase 3 measured ~3,100
+                                    # pages/s per 4-vCPU runner for build + bisection, x4 for 16 cores
     price_mult: float = 1.0
     contingency: float = 0.20
 
@@ -133,7 +136,7 @@ RANGES = {
     "probe_frac": (0.02, 0.15),
     "gpu_docs_s": (5000, 1250),
     "training_usd": (300, 1500),
-    "builder_docs_s": (8000, 2000),
+    "builder_docs_s": (24000, 6000),    # Phase 3 measured ~3,100 per 4-vCPU runner; x8 .. x2 for an AX102
     "price_mult": (0.95, 1.4),
 }
 
