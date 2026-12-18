@@ -49,6 +49,9 @@ pub struct BuildConfig {
     pub chunk_docs: usize,
     pub keep_runs: bool,
     pub quiet: bool,
+    /// Learned sparse input: each document gives `"vector": {term: weight}`, indexed verbatim
+    /// with impacts linear in the weight (no BM25); see [`Meta::vectors`].
+    pub vectors: bool,
 }
 
 impl BuildConfig {
@@ -66,12 +69,14 @@ impl BuildConfig {
             chunk_docs: 1024,
             keep_runs: false,
             quiet: false,
+            vectors: false,
         }
     }
 }
 
 #[derive(Deserialize)]
 struct RawDoc<'a> {
+    #[serde(deserialize_with = "num_or_str")]
     id: u64,
     #[serde(default, borrow)]
     url: Cow<'a, str>,
@@ -90,6 +95,23 @@ struct RawDoc<'a> {
     /// The site name's words on a site's root page (for per-term matching).
     #[serde(default, borrow)]
     homet: Cow<'a, str>,
+    /// Learned sparse vector, term -> weight (Anserini's JsonVectorCollection).
+    #[serde(default)]
+    vector: Option<std::collections::HashMap<String, f64>>,
+}
+
+/// A document id given as a number or as a numeric string ("id": "42").
+fn num_or_str<'de, D: serde::Deserializer<'de>>(d: D) -> std::result::Result<u64, D::Error> {
+    #[derive(Deserialize)]
+    #[serde(untagged)]
+    enum Id {
+        N(u64),
+        S(String),
+    }
+    match Id::deserialize(d)? {
+        Id::N(n) => Ok(n),
+        Id::S(s) => s.parse().map_err(serde::de::Error::custom),
+    }
 }
 
 impl RawDoc<'_> {
@@ -118,19 +140,73 @@ struct Chunk {
     terms: HashMap<String, Acc>,
     lens: Vec<u32>,
     ids: Vec<u64>,
+    /// Largest vector weight in the chunk (vector input only).
+    max_w: u16,
 }
 
-fn invert_chunk(lines: &[String], base: u32, fields: &[FieldSpec], an: &Analyzer) -> Result<Chunk> {
+fn invert_chunk(
+    lines: &[String],
+    base: u32,
+    fields: &[FieldSpec],
+    an: &Analyzer,
+    vectors: bool,
+) -> Result<Chunk> {
     let nf = fields.len();
     let mut terms: HashMap<String, Acc> = HashMap::new();
     let mut lens = Vec::with_capacity(lines.len() * nf);
     let mut ids = Vec::with_capacity(lines.len());
+    if vectors {
+        let max_w = invert_vectors(lines, base, &mut terms, &mut lens, &mut ids)?;
+        return Ok(Chunk {
+            terms,
+            lens,
+            ids,
+            max_w,
+        });
+    }
     STEMS.with_borrow_mut(|cache| -> Result<()> {
         invert_docs(
             lines, base, fields, an, cache, &mut terms, &mut lens, &mut ids,
         )
     })?;
-    Ok(Chunk { terms, lens, ids })
+    Ok(Chunk {
+        terms,
+        lens,
+        ids,
+        max_w: 0,
+    })
+}
+
+/// Vector input: terms verbatim, the rounded weight (saturating at u16) in place of a term
+/// frequency; weights below 0.5 are dropped. Returns the largest weight.
+fn invert_vectors(
+    lines: &[String],
+    base: u32,
+    terms: &mut HashMap<String, Acc>,
+    lens: &mut Vec<u32>,
+    ids: &mut Vec<u64>,
+) -> Result<u16> {
+    let mut max_w = 0u16;
+    for (i, line) in lines.iter().enumerate() {
+        let doc = base + i as u32;
+        let d: RawDoc = serde_json::from_str(line)
+            .with_context(|| format!("document {doc}: not a JSON object with an id"))?;
+        ids.push(d.id);
+        let mut len = 0u32;
+        for (t, w) in d.vector.iter().flatten() {
+            let w = w.round().clamp(0.0, u16::MAX as f64) as u16;
+            if w == 0 {
+                continue;
+            }
+            max_w = max_w.max(w);
+            len = len.saturating_add(w as u32);
+            let acc = terms.entry_ref(t.as_str()).or_default();
+            acc.docs.push(doc);
+            acc.tfs.push(w);
+        }
+        lens.push(len);
+    }
+    Ok(max_w)
 }
 
 thread_local! {
@@ -386,10 +462,20 @@ struct Scorer {
     avg: Vec<f64>,
     unit: f64,
     levels: u32,
+    /// Vector input: the impact is the given weight (in `tfs`) quantized, not BM25.
+    linear: bool,
 }
 
 impl Scorer {
     fn impacts(&self, docs: &[u32], tfs: &[u16], lens: &[u32], out: &mut Vec<u32>) {
+        if self.linear {
+            out.clear();
+            out.extend(
+                tfs.iter()
+                    .map(|&w| ((w as f64 / self.unit).round() as u32).clamp(1, self.levels)),
+            );
+            return;
+        }
         let df = docs.len() as f64;
         let idf = (1.0 + (self.n - df + 0.5) / (df + 0.5)).ln();
         out.clear();
@@ -468,6 +554,7 @@ where
     let mut run_postings = 0usize;
     let mut runs: Vec<PathBuf> = Vec::new();
     let mut next_report = 500_000usize;
+    let mut max_w = 0u16;
     for batch in rx {
         let batch = batch?;
         let base = u32::try_from(ids.len()).context("more than 2^32 documents in one segment")?;
@@ -476,10 +563,19 @@ where
             batch
                 .par_chunks(chunk_docs)
                 .enumerate()
-                .map(|(ci, ls)| invert_chunk(ls, base + (ci * chunk_docs) as u32, &cfg.fields, &an))
+                .map(|(ci, ls)| {
+                    invert_chunk(
+                        ls,
+                        base + (ci * chunk_docs) as u32,
+                        &cfg.fields,
+                        &an,
+                        cfg.vectors,
+                    )
+                })
                 .collect::<Result<_>>()
         })?;
         for c in chunks {
+            max_w = max_w.max(c.max_w);
             lens.extend_from_slice(&c.lens);
             ids.extend_from_slice(&c.ids);
             for (t, a) in c.terms {
@@ -542,8 +638,13 @@ where
         w: cfg.fields.iter().map(|f| f.weight as f64).collect(),
         b: cfg.fields.iter().map(|f| f.b as f64).collect(),
         avg: avg.clone(),
-        unit: max_idf / levels as f64,
+        unit: if cfg.vectors {
+            max_w.max(1) as f64 / levels as f64
+        } else {
+            max_idf / levels as f64
+        },
         levels,
+        linear: cfg.vectors,
     };
 
     // Pass 2: merge runs, score, encode.
@@ -630,6 +731,7 @@ where
         doc_codec: format::DocCodec::Bp128,
         origin: false,
         rewrite: None,
+        vectors: cfg.vectors,
     };
     fs::write(
         cfg.out.join(format::META),

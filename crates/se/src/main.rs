@@ -60,6 +60,10 @@ enum Cmd {
         chunk_docs: usize,
         #[arg(long)]
         keep_runs: bool,
+        /// Learned sparse input: documents carry "vector": {term: weight} (Anserini's
+        /// JsonVectorCollection); impacts are the weights quantized, queries are terms verbatim.
+        #[arg(long)]
+        vectors: bool,
     },
     /// Run queries (TSV: qid<TAB>text); report latency and throughput, write a TREC run.
     Search {
@@ -493,14 +497,20 @@ fn main() -> Result<()> {
             impact_bits,
             chunk_docs,
             keep_runs,
+            vectors,
         } => {
             let mut cfg = BuildConfig::new(out);
+            cfg.vectors = vectors;
             cfg.threads = threads;
             cfg.mem_mb = mem_mb;
-            cfg.fields = fields
-                .iter()
-                .map(|f| FieldSpec::parse(f))
-                .collect::<Result<_>>()?;
+            cfg.fields = if vectors {
+                vec![FieldSpec::parse("vector:1:0")?]
+            } else {
+                fields
+                    .iter()
+                    .map(|f| FieldSpec::parse(f))
+                    .collect::<Result<_>>()?
+            };
             cfg.k1 = k1;
             cfg.impact_bits = impact_bits;
             cfg.chunk_docs = chunk_docs;

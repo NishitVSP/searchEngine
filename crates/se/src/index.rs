@@ -165,6 +165,15 @@ impl Index {
     /// [`QueryOpts`], the words joined, and every term's variant in each separate field.
     pub fn query_terms(&self, q: &str) -> Vec<(String, u32)> {
         let mut v: Vec<(String, u32)> = Vec::new();
+        if self.meta.vectors {
+            for t in q.split_whitespace() {
+                match v.iter_mut().find(|(x, _)| x == t) {
+                    Some(e) => e.1 += 1,
+                    None => v.push((t.to_owned(), 1)),
+                }
+            }
+            return v;
+        }
         self.analyzer
             .terms(q, |t| match v.iter_mut().find(|(x, _)| x == t) {
                 Some(e) => e.1 += 1,

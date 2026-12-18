@@ -1,0 +1,75 @@
+name: lsr
+
+# Phase 4, E4a (LEARNED.md): learned term weights in our engine, from Anserini's pre-encoded
+# MS MARCO passage corpora; one runner per model, each also timing BM25 on the same machine.
+# Started by hand:
+#   gh workflow run lsr
+#   gh workflow run lsr -f models='["splade-pp-ed"]' -f limit=200000     (smoke test)
+on:
+  workflow_dispatch:
+    inputs:
+      models:
+        description: models (JSON list)
+        default: '["unicoil-noexp","unicoil","deepimpact","splade-pp-ed"]'
+      limit:
+        description: passages to index (0 = all 8.8M)
+        default: "0"
+
+permissions:
+  contents: read
+
+jobs:
+  model:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    strategy:
+      fail-fast: false
+      matrix:
+        model: ${{ fromJSON(inputs.models) }}
+    steps:
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h /
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install ir_datasets ir_measures
+      - uses: Swatinem/rust-cache@v2
+      - uses: actions/cache@v4
+        with:
+          path: ~/.ir_datasets
+          key: irds-msmarco-passage-v1
+      - name: Build and score
+        run: |
+          export CARGO_TARGET_DIR="$PWD/target" WORK="$HOME/work" LIMIT=${{ inputs.limit }}
+          bash scripts/lsr.sh ${{ matrix.model }} "results/lsr-${{ matrix.model }}"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lsr-${{ matrix.model }}
+          path: results/lsr-${{ matrix.model }}
+          retention-days: 14
+
+  report:
+    needs: model
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: lsr-*
+          path: results
+      - run: |
+          python python/lsr_report.py results lsr
+          cat lsr/summary.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lsr-results
+          path: lsr
+          retention-days: 30

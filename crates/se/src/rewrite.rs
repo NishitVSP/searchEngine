@@ -577,6 +577,7 @@ pub fn rewrite(src_dir: &Path, cfg: &RewriteConfig) -> Result<Meta> {
         doc_codec: cfg.codec,
         origin: true,
         rewrite: Some(serde_json::to_value(&info)?),
+        vectors: src.meta.vectors,
     };
     fs::write(
         cfg.out.join(format::META),

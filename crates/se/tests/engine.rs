@@ -422,3 +422,35 @@ fn separate_home_field_finds_the_homepage() {
     assert!(se::format::FieldSpec::parse("home:1:0:x").is_err());
     std::fs::remove_dir_all(out).unwrap();
 }
+
+#[test]
+fn vector_input_scores_by_given_weights() {
+    // learned sparse input: impacts linear in the given weights, queries verbatim with repeats
+    let out = tmp("vectors");
+    let docs = [
+        r###"{"id": "7", "vector": {"apple": 100, "##s": 40, "pie": 10}}"###,
+        r###"{"id": "8", "vector": {"apple": 10, "pie": 90}}"###,
+        r###"{"id": 9, "vector": {"Apple": 255, "tart": 3, "zero": 0.2}}"###,
+    ];
+    let lines: Vec<std::io::Result<String>> = docs.iter().map(|d| Ok(d.to_string())).collect();
+    let mut cfg = BuildConfig::new(&out);
+    cfg.vectors = true;
+    cfg.fields = vec![se::format::FieldSpec::parse("vector:1:0").unwrap()];
+    cfg.quiet = true;
+    let meta = build(&cfg, lines.into_iter()).unwrap();
+    assert!(meta.vectors);
+    assert_eq!(meta.postings, 7); // "zero" (weight 0.2) is dropped
+    let index = Index::open(&out).unwrap();
+    let ids = |hits: Vec<se::query::Hit>| -> Vec<u64> {
+        hits.iter().map(|h| index.ext_id(h.doc)).collect()
+    };
+    // "apple" is case-sensitive and not stemmed: doc 9's "Apple" does not match
+    let (hits, _) = index.search("apple", 10, Algo::Exhaustive);
+    assert_eq!(ids(hits), vec![7, 8]);
+    // one "apple" (100 vs 10) loses to five "pie" repeats (5 x 90 vs 5 x 10 + 100)
+    let (hits, _) = index.search("apple pie pie pie pie pie", 10, Algo::Exhaustive);
+    assert_eq!(ids(hits), vec![8, 7]);
+    let (hits, _) = index.search("##s", 10, Algo::BlockMaxScore);
+    assert_eq!(ids(hits), vec![7]);
+    std::fs::remove_dir_all(out).unwrap();
+}

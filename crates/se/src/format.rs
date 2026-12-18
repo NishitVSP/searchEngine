@@ -149,4 +149,9 @@ pub struct Meta {
     /// How this segment was derived from another (order, pruning), if it was.
     #[serde(default)]
     pub rewrite: Option<serde_json::Value>,
+    /// Built from given term weights (learned sparse vectors) instead of text: impacts are
+    /// the weights quantized, and a query is whitespace-separated terms taken verbatim, where a
+    /// repeated term counts once per repeat (Anserini's pre-encoded query format).
+    #[serde(default)]
+    pub vectors: bool,
 }
