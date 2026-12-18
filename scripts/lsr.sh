@@ -8,7 +8,8 @@
 #          os-doc-v2-mini | os-doc-v3-distill (encoded here on a GPU by python/lsr_encode.py, E4c)
 #   env: WORK (scratch, default ~/se-data/lsr-work), THREADS, LIMIT (documents, 0 = all; smoke test),
 #        PASSAGES (MS MARCO passages JSONL[.zst] for BM25 and local encoding; default: ir_datasets),
-#        LSR_CORPUS (glob of already encoded *.jsonl.zst for an os-* model)
+#        LSR_CORPUS (glob of already encoded *.jsonl.zst for an os-* model),
+#        BP_CHUNK (bisect chunks of this many pages; default 0 = all at once, needs more RAM)
 # Outputs in OUT_DIR: machine.txt, per layout L in {built, bp, bp-p0.95, bp-p0.95-q6, bp-p0.8}
 # and for bm25-built: L-index.json, and per query set S in {dev, dl19, dl20}: L-S.json (latency)
 # and L-S.quality.json (nDCG@10, MRR@10, R@1000).
@@ -131,7 +132,7 @@ if [ -z "$DLQ" ] && [ -z "$HF" ]; then  # DeepImpact: dev scored with our own qu
 fi
 
 # 3. Production layouts: bisection, then static pruning and fewer impact bits on top of it.
-"$SE" rewrite --index "$WORK/built" --out "$WORK/bp" --order bp --threads "$THREADS" > "$OUT/bp-index.json"
+"$SE" rewrite --index "$WORK/built" --out "$WORK/bp" --order bp --bp-chunk "${BP_CHUNK:-0}" --threads "$THREADS" > "$OUT/bp-index.json"
 rm -rf "$WORK/built"
 measure bp "$WORK/bp" .lsr
 for v in "bp-p0.95:--prune 0.95" "bp-p0.95-q6:--prune 0.95 --impact-bits 6" "bp-p0.8:--prune 0.8"; do
