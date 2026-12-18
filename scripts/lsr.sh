@@ -124,7 +124,7 @@ lsr_corpus | "$SE" index --corpus /dev/stdin --out "$WORK/built" --threads "$THR
 set -o pipefail
 test -f "$WORK/built/meta.json"
 measure built "$WORK/built" .lsr
-if [ -z "$DLQ" ]; then  # dev scored with our own query encoding too, to vouch for DL19/DL20
+if [ -z "$DLQ" ] && [ -z "$HF" ]; then  # DeepImpact: dev scored with our own query encoding too
   "$SE" search --index "$WORK/built" --queries "$q/devbasic.lsr.tsv" --threads "$THREADS" \
     --run "$WORK/devbasic.trec" > "$OUT/built-devbasic.json"
   python -I python/score.py "$WORK/devbasic.trec" "$q/dev.qrels" --rel 1 > "$OUT/built-devbasic.quality.json"
