@@ -33,6 +33,9 @@ on:
       nav_variants:
         description: more navigational runs, "name:flags;name:flags"
         default: ""
+      dev_variants:
+        description: the dev queries again with other flags, "name:flags;name:flags"
+        default: ""
 
 permissions:
   contents: read
@@ -98,7 +101,7 @@ jobs:
           fi
           first=$(( ${{ inputs.first_file }} + ${{ matrix.shard }} * ${{ inputs.files_per_shard }} ))
           export LIMIT=${{ inputs.limit }} CARGO_TARGET_DIR="$PWD/target"
-          export FIELDS="${{ inputs.fields }}" SEARCH_FLAGS="${{ inputs.search_flags }}" NAV_VARIANTS="${{ inputs.nav_variants }}"
+          export FIELDS="${{ inputs.fields }}" SEARCH_FLAGS="${{ inputs.search_flags }}" NAV_VARIANTS="${{ inputs.nav_variants }}" DEV_VARIANTS="${{ inputs.dev_variants }}"
           if [ "${{ inputs.site_fields }}" != 0 ]; then export SITE_FIELDS=1; fi
           if [ "${{ inputs.site_fields }}" = 2 ]; then export POP="$PWD/queries/pop.tsv"; fi
           bash scripts/phase3-shard.sh "results/shard-${{ matrix.shard }}" queries "$first" ${{ inputs.files_per_shard }}

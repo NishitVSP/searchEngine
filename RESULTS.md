@@ -2,6 +2,61 @@
 
 Measured numbers, phase by phase. Each feeds [cost_model.py](cost_model.py) once our own engine produces it.
 
+## Navigational search at scale (18 Dec 2026)
+
+**Question:** Phase 3 found that a site's homepage is first for its name only 13% of the time over 105M pages. Do the fixes from [NAVIGATION.md](NAVIGATION.md) (separately scored homepage fields, site popularity, link text) restore it without hurting ordinary queries?
+
+**Setup:**
+- **E1, real users:** MS MARCO documents (3.2M pages with URLs), on 6 free GitHub runners, [run 50267851583](https://github.com/NishitVSP/searchEngine/actions/runs/50267851583).
+  - Navigational test: ORCAS, real Bing queries whose clicked page is a site's homepage (5,000 dev, 5,000 test).
+  - Ordinary queries: TREC DL 2019 and 2020 (nDCG@10) and MS MARCO dev (MRR@100).
+  - Link text: from the public webis anchor-text set for MS MARCO.
+- **E2, scale:** FineWeb 105M pages, 20 runners, with popularity ([run 50268758206](https://github.com/NishitVSP/searchEngine/actions/runs/50268758206)) and without ([run 50268778458](https://github.com/NishitVSP/searchEngine/actions/runs/50268778458)). Queries are Tranco domain labels ("github"): 484 top-10k sites and 452 sites ranked 10k-1M.
+- Results: [runs/navexp/summary.md](runs/navexp/summary.md), [runs/phase3-nav-pop/summary.md](runs/phase3-nav-pop/summary.md), [runs/phase3-nav-nopop/summary.md](runs/phase3-nav-nopop/summary.md).
+
+**E2: homepage-first over 105M pages (hit@1, final layout)**
+
+| Query-time setting | Top sites, no popularity | Top sites, popularity | Less popular sites, popularity |
+|---|---:|---:|---:|
+| Off (Phase 3) | 0.124 | 0.124 | 0.308 |
+| Exact homepage field ("h2") | 0.837 | **0.971** | **0.971** |
+| Per-word homepage field ("t1") | 0.717 | 0.963 | 0.962 |
+
+**E1: real Bing queries vs ordinary queries**
+
+| Setting | ORCAS MRR@10, dev / test | TREC DL19 / DL20 nDCG@10 | Dev MRR@100 | Bytes/page |
+|---|---:|---:|---:|---:|
+| Base | 0.106 / 0.102 | 0.525 / 0.533 | 0.249 | 733 |
+| Exact homepage field | 0.130 / 0.128 | 0.525 / 0.533 | 0.249 | 739 |
+| Per-word homepage field | 0.250-0.282 | **0.451-0.478** / 0.503-0.507 | 0.204-0.216 | 739 |
+| **Link text, ordinary field (selected)** | **0.253 / 0.259** | **0.529 / 0.547** | **0.255** | 746 |
+| Link text, separately scored | 0.289-0.315 | 0.393-0.461 / 0.311-0.348 | 0.139-0.155 | 765 |
+| All of it together | 0.383 / 0.395 | 0.449 / 0.341 | 0.148 | 771 |
+
+**Findings:**
+- **At scale, the homepage problem is solved for queries that are a site's name:** hit@1 0.13 → 0.97, in the pruned production layout, on popular and less popular sites. Popularity matters for top brands (0.84 → 0.97), where country sites and copies share the name; it hardly matters below the top 10k (0.94 → 0.97).
+- **These FineWeb queries are the favourable case.** The query is the domain label, which is exactly what the homepage field holds. Real users often type more or other words.
+- **On real Bing queries, link text is the lever, not the URL.** Link text raises ORCAS MRR@10 2.4x (0.106 → 0.253) and slightly improves ordinary queries (DL20 +0.014). The exact homepage field adds only +0.024. This matches Craswell et al. (SIGIR 2001): for site finding, link text is twice as effective as content.
+- **Per-word homepage matching hurts ordinary queries badly** (DL19 −0.05 to −0.07): an informational query's words match the names of unrelated sites, whose homepages then rank high. It may only fire when a model says the query is navigational (AI-3, Phase 7).
+- **Cost:** the homepage fields add 9 bytes/page to the production layout at 105M pages (320 → 329, +2.8%); link text adds 13 (MS MARCO). Link text also needs the crawl's outlinks sorted to their targets. Cost model: base **$19,971/month** (was $18,745), P(< $30k) **67%** (was 70%).
+- **Adopted:** exact homepage field with popularity on every query; link text as an ordinary field once the crawl has links; per-word homepage field off until the intent model exists.
+
+**Against the predictions written before the runs** ([NAVIGATION.md](NAVIGATION.md), section 6):
+
+| Prediction | Predicted | Measured | Verdict |
+|---|---|---|---|
+| FineWeb top sites, no popularity | 0.45-0.75 | 0.837-0.845 | Missed: better |
+| FineWeb top sites, popularity | 0.60-0.85 | 0.971-0.979 | Missed: better (favourable queries, above) |
+| FineWeb less popular sites | 0.55-0.85 | 0.969-0.971 | Missed: better |
+| ORCAS MRR@10 | +0.10 or more | homepage field +0.024; link text +0.147 | Missed by the homepage field; met by link text |
+| Link text on top of the homepage field | a further +0.03 | not run: E1 had no such configuration | Open: E1b |
+| TREC DL within ±0.01 | | exact field 0.000; link text +0.004 / +0.014 | Met by the adopted settings |
+| MS MARCO dev within ±0.005 | | exact field 0.000; link text +0.006 | Met (link text slightly better) |
+| Bytes/page, final layout | +3% or less | +2.8% (hybrid codec +3.1%) | Met |
+| Latency per shard | +5% or less | not measured in the adopted setting | Open: E2c |
+
+**Not shown yet:** E2's ordinary-query latency was measured with the per-word field on (p50 +25%, p99 +2% per shard), not with the adopted setting. And E1 never combined link text with the exact homepage field. Both are the follow-up runs E1b and E2c in [NAVIGATION.md](NAVIGATION.md), section 9.
+
 ## Phase 3: 105M pages on 20 free GitHub runners (18 Dec 2026)
 
 **Question:** do the Phase 2 per-shard laws hold on server CPUs at 5M pages per shard, and what does a query cost when it must wait for 20 shards?

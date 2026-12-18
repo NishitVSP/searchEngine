@@ -5,6 +5,7 @@ name: navexp
 # and ORCAS navigational queries. Started by hand:
 #   gh workflow run navexp
 #   gh workflow run navexp -f configs='["base","nav"]'
+#   gh workflow run navexp -f configs='["nav","anchornav","anchornav10"]'   (E1b)
 on:
   workflow_dispatch:
     inputs:
@@ -81,7 +82,15 @@ jobs:
         with:
           pattern: navexp-*
           path: results
-      - run: python python/navexp_report.py results navexp && cat navexp/summary.md >> "$GITHUB_STEP_SUMMARY"
+      - run: pip install tldextract
+      - run: |
+          python python/navexp_report.py results navexp
+          if ls results/*/orcas-dev.tsv > /dev/null 2>&1; then
+            python python/navexp_analyze.py results orcas-dev > navexp/classes-dev.md
+            python python/navexp_analyze.py results orcas-test > navexp/classes-test.md
+            cat navexp/classes-dev.md >> navexp/summary.md
+          fi
+          cat navexp/summary.md >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with:
           name: navexp-results

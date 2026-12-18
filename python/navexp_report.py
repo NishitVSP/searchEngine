@@ -23,7 +23,8 @@ def main(res: Path, out: Path):
                          "orcas_dev_hit1": g("orcas-dev", "P@1"), "orcas_dev_mrr": g("orcas-dev", "RR@10"),
                          "orcas_test_hit1": g("orcas-test", "P@1"), "orcas_test_mrr": g("orcas-test", "RR@10"),
                          "dev_ms": g("dev", "mean_ms"), "orcas_ms": g("orcas-test", "mean_ms")})
-    base = next((r for r in rows if r["config"] == "base" and r["variant"] == "plain"), None)
+    base = next((r for r in rows if r["config"] == "base" and r["variant"] == "plain"), None) or \
+        next((r for r in rows if r["config"] == "nav" and r["variant"] == "off"), None)  # the same ranking
     ok = [r for r in rows if base and r["dl19"] is not None and r["orcas_dev_mrr"] is not None
           and r["dl19"] >= base["dl19"] - 0.01]
     best = max(ok, key=lambda r: r["orcas_dev_mrr"]) if ok else None

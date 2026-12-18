@@ -11,7 +11,8 @@ Writes OUT_DIR/summary.json and OUT_DIR/summary.md:
               final layout and work budgets compared with the built (exhaustive) index's: recall
               of the merged top 10, per shard alone, and within the shards' candidate lists (what
               a second-stage ranker can recover), plus the share of queries with a score tie
-              between 10th and 11th place
+              between 10th and 11th place; dev variants (DEV_VARIANTS) the same way, final-dev-NAME
+              against base-dev-NAME
   navigation  over the whole corpus, for two sets of Tranco domains whose homepage is in the
               corpus: "top", the 1,000 best ranked in the top 10,000, and "mid", up to 1,000
               of the sample ranked below 10,000; hit@1 = the first result is a homepage of
@@ -101,13 +102,17 @@ def main(results: Path, queries: Path, out: Path):
     out.mkdir(parents=True, exist_ok=True)
     shards = sorted((d for d in results.iterdir() if d.is_dir() and d.name.startswith("shard-")),
                     key=lambda d: int(d.name.split("-")[1]))
+    dev_names = sorted({p.stem[len("base-dev-"):] for sd in shards for p in sd.glob("base-dev-*.json")}
+                       - {"cold"})
+    configs = CONFIGS + [f"{l}-dev-{n}" for n in dev_names for l in ("base", "final")]
+    ref_of = {c: "base-dev" for c in CONFIGS[1:]} | {f"final-dev-{n}": f"base-dev-{n}" for n in dev_names}
     per_shard, complete = [], []
     for sd in shards:
         stream = read_json(sd / "stream.json") or {}
         bi, fi, hy = (read_json(sd / f"{n}-index.json") for n in ("base", "final", "hybrid"))
         b_wall, b_rss = time_log(sd / "base-index.log")
         f_wall, f_rss = time_log(sd / "final-index.log")
-        lat = {c: read_json(sd / f"{c}.json") for c in CONFIGS}
+        lat = {c: read_json(sd / f"{c}.json") for c in configs}
         cpu = ""
         if (m := sd / "machine.txt").exists() and (g := re.search(r"Model name:\s*(.+)", m.read_text())):
             cpu = g.group(1).strip()
@@ -127,7 +132,7 @@ def main(results: Path, queries: Path, out: Path):
 
     # Fan-out: shards answer in parallel, so a query takes as long as its slowest shard.
     fanout = {}
-    for c in CONFIGS:
+    for c in configs:
         times = [read_times(sd / f"{c}.times") for sd in complete]
         common = set.intersection(*(set(t) for t in times)) if times else set()
         worst = [max(t[q] for t in times) for q in common]
@@ -138,11 +143,11 @@ def main(results: Path, queries: Path, out: Path):
                      "single_shard_p50_ms": pct(one, 50), "single_shard_p99_ms": pct(one, 99)}
 
     # Merged top 10 of each layout against the exhaustive top 10 of the built index.
-    ref = merge_top10(complete, "base-dev")
     quality = {}
-    for c in CONFIGS[1:]:
+    for c, r in ref_of.items():
+        ref = merge_top10(complete, r)
         q = overlap(ref, merge_top10(complete, c))
-        per = [overlap(merge_top10([sd], "base-dev"), merge_top10([sd], c))["recall_of_top10"] for sd in complete]
+        per = [overlap(merge_top10([sd], r), merge_top10([sd], c))["recall_of_top10"] for sd in complete]
         q["per_shard_recall"] = sum(per) / max(1, len(per))
         cand = defaultdict(set)
         for sd in complete:
@@ -152,7 +157,7 @@ def main(results: Path, queries: Path, out: Path):
         q["candidate_recall"] = sum(rec) / max(1, len(rec))
         quality[c] = q
     ties = {}
-    for c in CONFIGS:
+    for c in configs:
         pool = defaultdict(dict)
         for sd in complete:
             for qid, hits in read_trec(sd / f"{c}.trec").items():
@@ -211,7 +216,7 @@ def main(results: Path, queries: Path, out: Path):
           "| weighted mean | " + " | ".join(f(summary['bytes_per_page'][k], 0) for k in ("built", "final", "hybrid")) + " |", "",
           "| Layout | single shard p50 / p99 ms | fan-out p50 / p95 / p99 ms | recall vs exhaustive: merged / per shard / candidates | ties at 10th |",
           "|---|---:|---:|---:|---:|"]
-    for c in CONFIGS:
+    for c in configs:
         fo, q = fanout[c], quality.get(c)
         md.append(f"| {c} | {f(fo['single_shard_p50_ms'])} / {f(fo['single_shard_p99_ms'])} | "
                   f"{f(fo['p50_ms'])} / {f(fo['p95_ms'])} / {f(fo['p99_ms'])} | "

@@ -348,6 +348,7 @@ Nothing is paid, and no cloud account with a card is used. Compute comes from:
   | Navigational hit@1 over 100M | 0.78 ± 0.05 (0.81 at 6M) |
 
 - **Result** ([RESULTS.md](RESULTS.md), Phase 3): 104.9M pages in 43 minutes. Size, latency, fan-out tail and work-budget recall met their predictions. Build and bisection were 3x faster than predicted. Merged recall (0.70 vs 0.77) is explained by score ties, with 98% of the exhaustive top 10 in the candidate lists. **Navigational hit@1 fell to 0.13**: brand-stuffed pages outrank homepages at scale, so a root-URL prior (J14) and anchor text (M06) move ahead of Phase 4. Design, scenarios and pre-registered predictions: [NAVIGATION.md](NAVIGATION.md). The laptop shard is still to do.
+- **Navigation result** ([RESULTS.md](RESULTS.md)): over 105M pages the exact homepage field with popularity brings hit@1 back to 0.97 (+2.8% bytes/page). On real Bing queries (ORCAS) link text is the lever: MRR@10 0.106 → 0.253 with ordinary queries unharmed, while the homepage field adds only +0.024. So Phase 6's crawler must keep link text, and sorting outlinks to their targets is now a cost line. Per-word homepage matching hurts ordinary queries and waits for AI-3's intent model. Follow-ups E1b and E2c are pre-registered in NAVIGATION.md, section 9.
 
 ### Phase 4: AI-1 page encoder and ranking (2-3 weeks)
 - Generate training queries with an LLM over our corpus (R06); label with an LLM, hand-check a sample (P05).

@@ -27,14 +27,20 @@ SX135_TB = 176
 @dataclass(frozen=True)
 class Inputs:
     pages: float = 100e9
-    index_bytes: float = 347        # NVMe bytes/page: postings + vectors + doc data
+    index_bytes: float = 369        # NVMe bytes/page: postings + vectors + doc data
                                     # Phase 2: 347 measured at 1M FineWeb pages with bisection, 95%
                                     # pruning, 8-bit impacts, hybrid doc-id codec (falls with shard
-                                    # size: law S1). Phase 1 was 415.
+                                    # size: law S1). Phase 1 was 415. Navigation (NAVIGATION.md)
+                                    # adds 22: site and homepage fields +9 (FineWeb 105M, final
+                                    # layout 329 vs 320), link text +13 (MS MARCO, 746 vs 733).
     head_pages: float = 5e9         # head tier: refreshed faster, richer index
     head_extra_bytes: float = 200
     text_bytes: float = 1115        # compressed text + URL, on HDD
                                     # Phase 1: zstd + 1 MB trained dictionary, 1M FineWeb pages
+    anchor_bytes: float = 150       # link text gathered per target page, compressed, on HDD
+                                    # (assumed; Phase 6's crawler measures it)
+    links_per_page: float = 80      # outlinks per fetched page (assumed; Phase 6 measures it)
+    link_sort_rate: float = 2e6     # link records/s one AX102 sorts by target (assumed)
     replicas: int = 2
     nvme_fill: float = 0.75
     hdd_fill: float = 0.80
@@ -79,9 +85,9 @@ def bill(p: Inputs):
     cost, hw, n, bound = min(options)
     lines.append((f"Search index, {p.replicas} replicas ({bound}-bound)", hw, n, cost))
 
-    text_tb = p.pages * p.text_bytes / 1e12
+    text_tb = p.pages * (p.text_bytes + p.anchor_bytes) / 1e12
     n = math.ceil(2 * text_tb / (SX135_TB * p.hdd_fill))
-    lines.append(("Page text, 2 copies", "SX135", n, n * PRICE["SX135"] * m))
+    lines.append(("Page text + link text, 2 copies", "SX135", n, n * PRICE["SX135"] * m))
     lines.append(("URL frontier + seen-set", "SX135", 1, PRICE["SX135"] * m))
 
     new_pages_s = p.pages / (p.refresh_days * 86400) + p.head_pages / (p.head_refresh_days * 86400)
@@ -95,10 +101,12 @@ def bill(p: Inputs):
     lines.append(("Model retraining, rented GPU hours", "GPU", "-", p.training_usd * m))
     n = math.ceil(new_pages_s / p.builder_docs_s) + 1
     lines.append(("Index builders (+1 spare)", "AX102", n, n * PRICE["AX102"] * m))
+    n = math.ceil(new_pages_s * p.links_per_page / p.link_sort_rate)
+    lines.append(("Link text: outlinks sorted to their targets", "AX102", n, n * PRICE["AX102"] * m))
     n = math.ceil(p.qps * 0.020 / (16 * p.cpu_util)) + 2   # 20 core-ms/query: merge, rerank, snippets
     lines.append(("Query routers + reranker", "AX102", n, n * PRICE["AX102"] * m))
     lines.append(("Staging", "AX102", 1, PRICE["AX102"] * m))
-    lines.append(("Off-site copy of page text", "B2", "-", text_tb * B2_PER_TB * m))
+    lines.append(("Off-site copy of page text + link text", "B2", "-", text_tb * B2_PER_TB * m))
     lines.append(("Monitoring, failover IPs", "cloud", "-", 150 * m))
 
     sub = sum(l[3] for l in lines)
@@ -126,7 +134,10 @@ def break_even(p, field, hi):
 
 # Prior ranges (low, high) for uncertain inputs. Subjective until measured.
 RANGES = {
-    "index_bytes": (286, 420),         # compact setting at 6M (6-bit) .. above the unpruned index
+    "index_bytes": (308, 442),         # compact setting at 6M (6-bit) .. above the unpruned index; +22 navigation
+    "anchor_bytes": (50, 400),
+    "links_per_page": (30, 150),
+    "link_sort_rate": (4e6, 5e5),      # (cheap end, expensive end)
     "head_extra_bytes": (100, 400),
     "text_bytes": (900, 2000),         # measured 1,115 on FineWeb; other languages and longer pages
     "ns_per_doc": (0.15, 0.7),         # 0.17 extrapolated to 100M-page shards .. 2x today's measurement

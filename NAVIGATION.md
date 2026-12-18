@@ -107,3 +107,33 @@ About 10-25% of web queries are navigational (P09, P10, P11), so this matters fo
 - **Anchor text for FineWeb:** needs Common Crawl's link data (WAT files) or our own crawler. Phase 6's crawler keeps links natively.
 - **Spam demotion:** AI-1's quality score (Phase 4), using L07's content features.
 - **Intent detection and learned site ranking:** AI-3 (Phase 7) and the AI-5 ranker; this step gives them the homepage, site and popularity signals as features.
+
+## 8. Results (18 Dec 2026)
+
+Full tables: [RESULTS.md](RESULTS.md), "Navigational search at scale".
+- **E2, FineWeb 105M:** the exact homepage field with popularity takes hit@1 from 0.13 to 0.97 on top sites and from 0.31 to 0.97 on less popular ones, in the pruned production layout. Without popularity, top sites reach 0.84. Bytes/page +2.8%.
+- **E1, real Bing queries (ORCAS):** link text as an ordinary BM25F field is selected by the rule fixed in advance: MRR@10 0.106 → 0.253 (test 0.259), and ordinary queries slightly improve. The exact homepage field alone gives +0.024 and leaves ordinary queries unchanged. The per-word homepage field and separately scored link text both reach higher ORCAS scores but cost TREC DL19 0.05-0.13 nDCG@10, so they are rejected.
+- **Why FineWeb and ORCAS disagree:** FineWeb's queries are domain labels, exactly what the homepage field holds; real queries often are not. E1b measures how often.
+
+**Adopted:**
+- Index: site, homepage and per-word homepage fields with popularity buckets; link text as an ordinary field (weight 3, b 0.6) wherever the crawl has links.
+- Query: exact homepage field at weight 2 and query concatenation on every query; per-word homepage field off until AI-3 can tell navigational queries apart; site field off.
+
+## 9. Follow-up experiments (predictions fixed before running)
+
+**E1b: link text and the homepage field together; which queries each one finds.** MS MARCO, configurations `anchornav` (link text weight 3 + homepage fields) and `anchornav10` (link text weight 10), plus `nav` again. The top 10 of every ORCAS run is kept, and [python/navexp_analyze.py](python/navexp_analyze.py) splits ORCAS queries into three classes:
+- **exact:** the query is a clicked site's name ("github", "bank of america");
+- **name+words:** it contains the name plus other words ("facebook login");
+- **other:** neither ("bofa").
+
+**E2c: latency of the adopted setting on the same machines.** FineWeb, 4 of the 20 shards, ordinary (dev) queries three times on each machine: homepage fields off, the adopted setting, and the per-word field on.
+
+| Prediction | Value |
+|---|---|
+| ORCAS dev MRR@10, link text + exact homepage field | 0.27-0.30 (link text alone 0.253) |
+| TREC DL19 nDCG@10, same | within 0.01 of link text alone (0.529) |
+| Link text weight 10 vs 3 | higher ORCAS MRR@10, lower DL19; the selection rule decides |
+| Share of ORCAS queries in the exact class | 5-20% (the exact field moved overall hit@1 only 0.073 → 0.097) |
+| Exact class hit@1 with the exact homepage field | 0.5 or more |
+| Per-shard latency, adopted setting vs fields off | mean +5% or less, p99 +5% or less |
+| Per-shard latency, per-word field on vs off | p50 +15% to +35% |

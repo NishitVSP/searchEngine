@@ -13,6 +13,8 @@
 #        SEARCH_FLAGS   extra search flags, e.g. "--concat --sep-weight home=2"
 #        NAV_VARIANTS   more navigational runs, "name:flags;name:flags" (flags override
 #                       SEARCH_FLAGS), each as base-nav-NAME and final-nav-NAME
+#        DEV_VARIANTS   the dev queries again with other flags, same format, each as
+#                       base-dev-NAME and final-dev-NAME (same machine, so latencies compare)
 #        THREADS, PRUNE, IMPACT_BITS, BP_CHUNK
 # Outputs in OUT_DIR: machine.txt, stream.json, homepages.tsv, {base,final}-index.{json,log},
 # hybrid-index.json, and per measurement NAME.json (latency report), NAME.times (per-query ms),
@@ -82,9 +84,19 @@ nav_variants() {  # index dir, prefix
     measure "$1" "$2-nav-$name" "$QDIR/nav.tsv" "${f[@]}"
   done
 }
+dev_variants() {  # index dir, prefix
+  local v name flags
+  IFS=';' read -r -a vs <<< "${DEV_VARIANTS:-}"
+  for v in "${vs[@]}"; do
+    name=${v%%:*} flags=${v#*:}
+    read -r -a f <<< "$flags"
+    measure "$1" "$2-dev-$name" "$QDIR/dev.tsv" "${f[@]}"
+  done
+}
 measure "$base" base-dev "$QDIR/dev.tsv"
 measure "$base" base-nav "$QDIR/nav.tsv"
 nav_variants "$base" base
+dev_variants "$base" base
 if [ "$FINAL" != 1 ]; then echo done; exit 0; fi
 
 # 3. Production layout: bisection order, pruning, 6-bit impacts; then the same measurements and
@@ -96,6 +108,7 @@ rm -rf "$base"
 measure "$final" final-dev "$QDIR/dev.tsv"
 measure "$final" final-nav "$QDIR/nav.tsv"
 nav_variants "$final" final
+dev_variants "$final" final
 for b in 8 16; do
   measure "$final" "any-b$b" "$QDIR/dev.tsv" --ranges 64 --budget "$b"
 done

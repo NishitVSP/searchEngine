@@ -6,9 +6,10 @@ Status: **Phase 3 (GitHub part) done: 105M pages on 20 free runners.** Numbers i
 - **Phase 1:** our own engine in Rust matches Anserini and PISA quality on TREC DL, and serves a web UI.
 - **Phase 2 index work:** graph bisection, static pruning and a hybrid Elias-Fano/SIMD codec. Anytime ranking caps the work per query.
 - **Per-shard laws:** measured from 10K to 14M pages. Latency grows as n^0.69, so time per page falls to 0.29 ns at 14M pages.
-- **Phase 3:** 105M pages as 20 shards on free GitHub runners, in 43 minutes. The laws hold on server CPUs, and waiting for the slowest shard raises p99 only 1.19x. Navigational search breaks at this scale (hit@1 0.13), which is the next fix.
+- **Phase 3:** 105M pages as 20 shards on free GitHub runners, in 43 minutes. The laws hold on server CPUs, and waiting for the slowest shard raises p99 only 1.19x. Navigational search broke at this scale (hit@1 0.13).
+- **Navigation fixed at scale:** a separately scored homepage field with site popularity puts the homepage first for 97% of site-name queries over 105M pages. On real Bing queries, link text is what works (MRR@10 2.4x, ordinary queries unharmed). See [NAVIGATION.md](NAVIGATION.md).
 
-With these measurements the modeled bill for 100B pages is **$18,745/month**, with a 70% chance of staying under $30k across the uncertainty ranges. Next: navigational search at scale (a root-URL prior and anchor text), then the largest shard the laptop holds. Development costs $0: laptop, free GitHub runners, free Colab GPUs. Phase 5's learned router has a first experiment done. See [PLAN.md](PLAN.md).
+With these measurements the modeled bill for 100B pages is **$19,971/month**, with a 67% chance of staying under $30k across the uncertainty ranges. Next: two short follow-up runs on navigation (E1b, E2c), then the largest shard the laptop holds. Development costs $0: laptop, free GitHub runners, free Colab GPUs. Phase 5's learned router has a first experiment done. See [PLAN.md](PLAN.md).
 
 ## Documents
 
@@ -70,7 +71,9 @@ bash scripts/phase2.sh
 #   gh workflow run phase3 -f shards=2 -f limit=50000    # smoke test first, ~15 minutes
 #   gh workflow run phase3                                # full run; results in the phase3-results artifact
 # Navigational search (NAVIGATION.md): MS MARCO documents + ORCAS clicks, one runner per configuration
-#   gh workflow run navexp
+#   gh workflow run navexp                                                  # E1
+#   gh workflow run navexp -f configs='["nav","anchornav","anchornav10"]'   # E1b
+#   gh workflow run phase3 -f shards=4 -f site_fields=2 -f fields=... -f dev_variants=...  # E2c (NAVIGATION.md, 9)
 # Demo: index the first 10M FineWeb pages (~20 GB download), then search at http://localhost:8080
 # (PAGES=6000000 for a smaller run; needs ~5 GB RAM)
 bash scripts/demo.sh

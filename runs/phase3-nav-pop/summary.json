@@ -1,0 +1,1329 @@
+{
+ "shards": 20,
+ "complete_shards": 20,
+ "pages": 104938071,
+ "bytes_per_page": {
+  "built": 407.054488308633,
+  "final": 328.66954777546846,
+  "hybrid": 295.5385342274874
+ },
+ "fanout": {
+  "base-dev": {
+   "queries": 6980,
+   "shards": 20,
+   "p50_ms": 2.1936,
+   "p95_ms": 10.871440000000002,
+   "p99_ms": 19.470794,
+   "mean_ms": 3.5283384097421204,
+   "single_shard_p50_ms": 1.1087,
+   "single_shard_p99_ms": 15.108204000000004
+  },
+  "final-dev": {
+   "queries": 6980,
+   "shards": 20,
+   "p50_ms": 1.8118,
+   "p95_ms": 9.933865,
+   "p99_ms": 19.222908000000004,
+   "mean_ms": 3.0846907020057306,
+   "single_shard_p50_ms": 0.9411,
+   "single_shard_p99_ms": 15.021803000000004
+  },
+  "any-b8": {
+   "queries": 6980,
+   "shards": 20,
+   "p50_ms": 0.5156000000000001,
+   "p95_ms": 2.3176300000000034,
+   "p99_ms": 4.190843,
+   "mean_ms": 0.780565458452722,
+   "single_shard_p50_ms": 0.3081,
+   "single_shard_p99_ms": 3.0402090000000084
+  },
+  "any-b16": {
+   "queries": 6980,
+   "shards": 20,
+   "p50_ms": 0.80265,
+   "p95_ms": 3.6320350000000023,
+   "p99_ms": 6.768378000000001,
+   "mean_ms": 1.2228981661891118,
+   "single_shard_p50_ms": 0.4654,
+   "single_shard_p99_ms": 5.107424000000022
+  }
+ },
+ "merged_top10_vs_exhaustive": {
+  "final-dev": {
+   "queries": 6980,
+   "recall_of_top10": 0.7915759312320917,
+   "identical_top10": 0.1340974212034384,
+   "per_shard_recall": 0.7981919770773639,
+   "candidate_recall": 0.9972922636103152
+  },
+  "any-b8": {
+   "queries": 6980,
+   "recall_of_top10": 0.4291833810888252,
+   "identical_top10": 0.028939828080229227,
+   "per_shard_recall": 0.23274212034383956,
+   "candidate_recall": 0.4580659025787966
+  },
+  "any-b16": {
+   "queries": 6980,
+   "recall_of_top10": 0.5503438395415473,
+   "identical_top10": 0.04856733524355301,
+   "per_shard_recall": 0.38516404011461314,
+   "candidate_recall": 0.6075214899713467
+  }
+ },
+ "tie_at_10th": {
+  "base-dev": 0.033954154727793694,
+  "final-dev": 0.11232091690544413,
+  "any-b8": 0.09785100286532951,
+  "any-b16": 0.10257879656160458
+ },
+ "navigation": {
+  "base-nav-top": {
+   "targets": 484,
+   "hit@1": 0.9772727272727273,
+   "MRR@10": 0.9853158205430933,
+   "per_shard_hit@1": 0.998661311914324,
+   "per_shard_pairs": 747
+  },
+  "base-nav-mid": {
+   "targets": 452,
+   "hit@1": 0.9690265486725663,
+   "MRR@10": 0.9841445427728613,
+   "per_shard_hit@1": 0.9960552268244576,
+   "per_shard_pairs": 507
+  },
+  "base-nav-h1-top": {
+   "targets": 484,
+   "hit@1": 0.9793388429752066,
+   "MRR@10": 0.986245572609209,
+   "per_shard_hit@1": 0.998661311914324,
+   "per_shard_pairs": 747
+  },
+  "base-nav-h1-mid": {
+   "targets": 452,
+   "hit@1": 0.9690265486725663,
+   "MRR@10": 0.9837758112094396,
+   "per_shard_hit@1": 0.9960552268244576,
+   "per_shard_pairs": 507
+  },
+  "base-nav-h2-top": {
+   "targets": 484,
+   "hit@1": 0.9793388429752066,
+   "MRR@10": 0.986245572609209,
+   "per_shard_hit@1": 0.998661311914324,
+   "per_shard_pairs": 747
+  },
+  "base-nav-h2-mid": {
+   "targets": 452,
+   "hit@1": 0.9690265486725663,
+   "MRR@10": 0.9837758112094396,
+   "per_shard_hit@1": 0.9960552268244576,
+   "per_shard_pairs": 507
+  },
+  "base-nav-h2s1-top": {
+   "targets": 484,
+   "hit@1": 0.9772727272727273,
+   "MRR@10": 0.9852125147579693,
+   "per_shard_hit@1": 0.998661311914324,
+   "per_shard_pairs": 747
+  },
+  "base-nav-h2s1-mid": {
+   "targets": 452,
+   "hit@1": 0.9690265486725663,
+   "MRR@10": 0.9834808259587021,
+   "per_shard_hit@1": 0.9960552268244576,
+   "per_shard_pairs": 507
+  },
+  "base-nav-h2t1c-top": {
+   "targets": 484,
+   "hit@1": 0.9772727272727273,
+   "MRR@10": 0.9853158205430933,
+   "per_shard_hit@1": 0.998661311914324,
+   "per_shard_pairs": 747
+  },
+  "base-nav-h2t1c-mid": {
+   "targets": 452,
+   "hit@1": 0.9668141592920354,
+   "MRR@10": 0.9830383480825958,
+   "per_shard_hit@1": 0.9960552268244576,
+   "per_shard_pairs": 507
+  },
+  "base-nav-h3-top": {
+   "targets": 484,
+   "hit@1": 0.9793388429752066,
+   "MRR@10": 0.986245572609209,
+   "per_shard_hit@1": 0.998661311914324,
+   "per_shard_pairs": 747
+  },
+  "base-nav-h3-mid": {
+   "targets": 452,
+   "hit@1": 0.9690265486725663,
+   "MRR@10": 0.9837758112094396,
+   "per_shard_hit@1": 0.9960552268244576,
+   "per_shard_pairs": 507
+  },
+  "base-nav-off-top": {
+   "targets": 484,
+   "hit@1": 0.1322314049586777,
+   "MRR@10": 0.19011707988980717,
+   "per_shard_hit@1": 0.46184738955823296,
+   "per_shard_pairs": 747
+  },
+  "base-nav-off-mid": {
+   "targets": 452,
+   "hit@1": 0.3075221238938053,
+   "MRR@10": 0.4127212389380531,
+   "per_shard_hit@1": 0.8757396449704142,
+   "per_shard_pairs": 507
+  },
+  "base-nav-t1-top": {
+   "targets": 484,
+   "hit@1": 0.9628099173553719,
+   "MRR@10": 0.9761732585596222,
+   "per_shard_hit@1": 0.9946452476572959,
+   "per_shard_pairs": 747
+  },
+  "base-nav-t1-mid": {
+   "targets": 452,
+   "hit@1": 0.9601769911504425,
+   "MRR@10": 0.9737340216322518,
+   "per_shard_hit@1": 0.9901380670611439,
+   "per_shard_pairs": 507
+  },
+  "final-nav-top": {
+   "targets": 484,
+   "hit@1": 0.9731404958677686,
+   "MRR@10": 0.9827331759149941,
+   "per_shard_hit@1": 0.998661311914324,
+   "per_shard_pairs": 747
+  },
+  "final-nav-mid": {
+   "targets": 452,
+   "hit@1": 0.9734513274336283,
+   "MRR@10": 0.9863569321533923,
+   "per_shard_hit@1": 0.9980276134122288,
+   "per_shard_pairs": 507
+  },
+  "final-nav-h1-top": {
+   "targets": 484,
+   "hit@1": 0.9710743801652892,
+   "MRR@10": 0.9815968122786305,
+   "per_shard_hit@1": 0.998661311914324,
+   "per_shard_pairs": 747
+  },
+  "final-nav-h1-mid": {
+   "targets": 452,
+   "hit@1": 0.9712389380530974,
+   "MRR@10": 0.9848293299620734,
+   "per_shard_hit@1": 0.9980276134122288,
+   "per_shard_pairs": 507
+  },
+  "final-nav-h2-top": {
+   "targets": 484,
+   "hit@1": 0.9710743801652892,
+   "MRR@10": 0.9815968122786305,
+   "per_shard_hit@1": 0.998661311914324,
+   "per_shard_pairs": 747
+  },
+  "final-nav-h2-mid": {
+   "targets": 452,
+   "hit@1": 0.9712389380530974,
+   "MRR@10": 0.9848293299620734,
+   "per_shard_hit@1": 0.9980276134122288,
+   "per_shard_pairs": 507
+  },
+  "final-nav-h2s1-top": {
+   "targets": 484,
+   "hit@1": 0.9731404958677686,
+   "MRR@10": 0.9826298701298701,
+   "per_shard_hit@1": 0.998661311914324,
+   "per_shard_pairs": 747
+  },
+  "final-nav-h2s1-mid": {
+   "targets": 452,
+   "hit@1": 0.9712389380530974,
+   "MRR@10": 0.9844605983986515,
+   "per_shard_hit@1": 0.9980276134122288,
+   "per_shard_pairs": 507
+  },
+  "final-nav-h2t1c-top": {
+   "targets": 484,
+   "hit@1": 0.9731404958677686,
+   "MRR@10": 0.9827331759149941,
+   "per_shard_hit@1": 0.998661311914324,
+   "per_shard_pairs": 747
+  },
+  "final-nav-h2t1c-mid": {
+   "targets": 452,
+   "hit@1": 0.9712389380530974,
+   "MRR@10": 0.9852507374631267,
+   "per_shard_hit@1": 0.9980276134122288,
+   "per_shard_pairs": 507
+  },
+  "final-nav-h3-top": {
+   "targets": 484,
+   "hit@1": 0.9710743801652892,
+   "MRR@10": 0.9815968122786305,
+   "per_shard_hit@1": 0.998661311914324,
+   "per_shard_pairs": 747
+  },
+  "final-nav-h3-mid": {
+   "targets": 452,
+   "hit@1": 0.9712389380530974,
+   "MRR@10": 0.9848293299620734,
+   "per_shard_hit@1": 0.9980276134122288,
+   "per_shard_pairs": 507
+  },
+  "final-nav-off-top": {
+   "targets": 484,
+   "hit@1": 0.12396694214876033,
+   "MRR@10": 0.17339384100747737,
+   "per_shard_hit@1": 0.34805890227576974,
+   "per_shard_pairs": 747
+  },
+  "final-nav-off-mid": {
+   "targets": 452,
+   "hit@1": 0.3075221238938053,
+   "MRR@10": 0.40372067706138504,
+   "per_shard_hit@1": 0.8067061143984221,
+   "per_shard_pairs": 507
+  },
+  "final-nav-t1-top": {
+   "targets": 484,
+   "hit@1": 0.9628099173553719,
+   "MRR@10": 0.9762593467138921,
+   "per_shard_hit@1": 0.9946452476572959,
+   "per_shard_pairs": 747
+  },
+  "final-nav-t1-mid": {
+   "targets": 452,
+   "hit@1": 0.9623893805309734,
+   "MRR@10": 0.974873577749684,
+   "per_shard_hit@1": 0.9921104536489151,
+   "per_shard_pairs": 507
+  }
+ },
+ "per_shard": [
+  {
+   "shard": "shard-0",
+   "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+   "pages": 5284054,
+   "bytes_per_page_built": 405.32620105699147,
+   "bytes_per_page_final": 327.0412151351973,
+   "bytes_per_page_hybrid": 294.1121474156017,
+   "build_s": 568.66,
+   "build_pages_per_s": 9292.114796187529,
+   "build_peak_gb": 2.7263755798339844,
+   "bisection_s": 1296.78,
+   "bisection_peak_gb": 3.404155731201172,
+   "latency": {
+    "base-dev": {
+     "p50_ms": 1.329296,
+     "p95_ms": 9.323081,
+     "p99_ms": 17.820441,
+     "mean_ms": 2.687516689684815,
+     "ns_per_doc": 0.5086088616211748,
+     "throughput_qps": 993.1214470708521,
+     "threads": 4
+    },
+    "final-dev": {
+     "p50_ms": 1.130388,
+     "p95_ms": 8.842875,
+     "p99_ms": 18.346316,
+     "mean_ms": 2.461252266045839,
+     "ns_per_doc": 0.46578862858817094,
+     "throughput_qps": 1061.1870641402088,
+     "threads": 4
+    },
+    "any-b8": {
+     "p50_ms": 0.367224,
+     "p95_ms": 1.884433,
+     "p99_ms": 3.4587440000000003,
+     "mean_ms": 0.5997599181948413,
+     "ns_per_doc": 0.11350374507808614,
+     "throughput_qps": 4438.217310459983,
+     "threads": 4
+    },
+    "any-b16": {
+     "p50_ms": 0.545802,
+     "p95_ms": 3.030068,
+     "p99_ms": 5.620031999999999,
+     "mean_ms": 0.9409944832378236,
+     "ns_per_doc": 0.17808192029033457,
+     "throughput_qps": 2800.0326822382035,
+     "threads": 4
+    }
+   }
+  },
+  {
+   "shard": "shard-1",
+   "cpu": "AMD EPYC 9V74 80-Core Processor",
+   "pages": 5277910,
+   "bytes_per_page_built": 405.6093663969261,
+   "bytes_per_page_final": 327.39134771149946,
+   "bytes_per_page_hybrid": 294.3938000079577,
+   "build_s": 488.29,
+   "build_pages_per_s": 10808.96598332958,
+   "build_peak_gb": 2.7362289428710938,
+   "bisection_s": 1306.46,
+   "bisection_peak_gb": 3.408611297607422,
+   "latency": {
+    "base-dev": {
+     "p50_ms": 1.158388,
+     "p95_ms": 7.424893,
+     "p99_ms": 14.494797,
+     "mean_ms": 2.2072583110315187,
+     "ns_per_doc": 0.4182068870123815,
+     "throughput_qps": 1149.5607748474545,
+     "threads": 4
+    },
+    "final-dev": {
+     "p50_ms": 0.967685,
+     "p95_ms": 7.129906,
+     "p99_ms": 14.770945000000001,
+     "mean_ms": 2.029098906303718,
+     "ns_per_doc": 0.38445121389029335,
+     "throughput_qps": 1200.9603921963621,
+     "threads": 4
+    },
+    "any-b8": {
+     "p50_ms": 0.30899600000000005,
+     "p95_ms": 1.557766,
+     "p99_ms": 2.86974,
+     "mean_ms": 0.5008072744985671,
+     "ns_per_doc": 0.09488742219904604,
+     "throughput_qps": 5129.876787370888,
+     "threads": 4
+    },
+    "any-b16": {
+     "p50_ms": 0.475781,
+     "p95_ms": 2.577809,
+     "p99_ms": 5.069832,
+     "mean_ms": 0.8056897060171909,
+     "ns_per_doc": 0.15265317256588137,
+     "throughput_qps": 3183.655187972496,
+     "threads": 4
+    }
+   }
+  },
+  {
+   "shard": "shard-2",
+   "cpu": "AMD EPYC 9V74 80-Core Processor",
+   "pages": 5262151,
+   "bytes_per_page_built": 407.2307913626956,
+   "bytes_per_page_final": 328.82614029890055,
+   "bytes_per_page_hybrid": 295.6828517463676,
+   "build_s": 553.32,
+   "build_pages_per_s": 9510.14060579773,
+   "build_peak_gb": 2.7500457763671875,
+   "bisection_s": 1438.13,
+   "bisection_peak_gb": 3.3984298706054688,
+   "latency": {
+    "base-dev": {
+     "p50_ms": 1.056949,
+     "p95_ms": 7.473331,
+     "p99_ms": 14.340184,
+     "mean_ms": 2.130833913610319,
+     "ns_per_doc": 0.4049359118752615,
+     "throughput_qps": 1187.244876511922,
+     "threads": 4
+    },
+    "final-dev": {
+     "p50_ms": 0.918508,
+     "p95_ms": 7.345537,
+     "p99_ms": 14.584764999999999,
+     "mean_ms": 2.0039144885386797,
+     "ns_per_doc": 0.3808166068474051,
+     "throughput_qps": 1226.0574319040518,
+     "threads": 4
+    },
+    "any-b8": {
+     "p50_ms": 0.307357,
+     "p95_ms": 1.635402,
+     "p99_ms": 3.0443990000000003,
+     "mean_ms": 0.5169743989971338,
+     "ns_per_doc": 0.09824393085586747,
+     "throughput_qps": 5118.092490389777,
+     "threads": 4
+    },
+    "any-b16": {
+     "p50_ms": 0.45719899999999997,
+     "p95_ms": 2.587164,
+     "p99_ms": 5.127927,
+     "mean_ms": 0.8068550992836692,
+     "ns_per_doc": 0.15333180277108527,
+     "throughput_qps": 3173.6652624787744,
+     "threads": 4
+    }
+   }
+  },
+  {
+   "shard": "shard-3",
+   "cpu": "AMD EPYC 7763 64-Core Processor",
+   "pages": 5264040,
+   "bytes_per_page_built": 406.7682337140295,
+   "bytes_per_page_final": 328.45969331540033,
+   "bytes_per_page_hybrid": 295.3305136359146,
+   "build_s": 617.63,
+   "build_pages_per_s": 8522.966824798019,
+   "build_peak_gb": 2.7050247192382812,
+   "bisection_s": 1639.02,
+   "bisection_peak_gb": 3.389141082763672,
+   "latency": {
+    "base-dev": {
+     "p50_ms": 1.2177550000000001,
+     "p95_ms": 8.605853999999999,
+     "p99_ms": 16.621344999999998,
+     "mean_ms": 2.4856364650429894,
+     "ns_per_doc": 0.4721917890143292,
+     "throughput_qps": 963.6089423153372,
+     "threads": 4
+    },
+    "final-dev": {
+     "p50_ms": 1.057007,
+     "p95_ms": 8.414043,
+     "p99_ms": 17.071351,
+     "mean_ms": 2.319139502722056,
+     "ns_per_doc": 0.4405626672141655,
+     "throughput_qps": 972.6179638007856,
+     "threads": 4
+    },
+    "any-b8": {
+     "p50_ms": 0.33422399999999997,
+     "p95_ms": 1.7583950000000002,
+     "p99_ms": 3.3642939999999997,
+     "mean_ms": 0.5575090563037275,
+     "ns_per_doc": 0.10590897035427684,
+     "throughput_qps": 4334.584153766976,
+     "threads": 4
+    },
+    "any-b16": {
+     "p50_ms": 0.5032599999999999,
+     "p95_ms": 2.876304,
+     "p99_ms": 5.49206,
+     "mean_ms": 0.8881944554441279,
+     "ns_per_doc": 0.1687286676096929,
+     "throughput_qps": 2661.98899316596,
+     "threads": 4
+    }
+   }
+  },
+  {
+   "shard": "shard-4",
+   "cpu": "AMD EPYC 9V45 96-Core Processor",
+   "pages": 5265134,
+   "bytes_per_page_built": 407.3580245061189,
+   "bytes_per_page_final": 329.1333153154317,
+   "bytes_per_page_hybrid": 295.8966387180269,
+   "build_s": 423.07,
+   "build_pages_per_s": 12445.065828349918,
+   "build_peak_gb": 2.7783470153808594,
+   "bisection_s": 960.87,
+   "bisection_peak_gb": 3.4266433715820312,
+   "latency": {
+    "base-dev": {
+     "p50_ms": 0.871699,
+     "p95_ms": 5.915708,
+     "p99_ms": 11.160010999999999,
+     "mean_ms": 1.7103142786532954,
+     "ns_per_doc": 0.3248377493627504,
+     "throughput_qps": 1501.9367852481744,
+     "threads": 4
+    },
+    "final-dev": {
+     "p50_ms": 0.722052,
+     "p95_ms": 5.493155000000001,
+     "p99_ms": 11.419956,
+     "mean_ms": 1.5379516126074477,
+     "ns_per_doc": 0.2921011341036045,
+     "throughput_qps": 1526.023445059012,
+     "threads": 4
+    },
+    "any-b8": {
+     "p50_ms": 0.237279,
+     "p95_ms": 1.231973,
+     "p99_ms": 2.244645,
+     "mean_ms": 0.3911225136103165,
+     "ns_per_doc": 0.07428538639478435,
+     "throughput_qps": 6737.752282826731,
+     "threads": 4
+    },
+    "any-b16": {
+     "p50_ms": 0.352163,
+     "p95_ms": 2.032304,
+     "p99_ms": 3.723819,
+     "mean_ms": 0.6161441588825226,
+     "ns_per_doc": 0.1170234525621803,
+     "throughput_qps": 4191.094674131497,
+     "threads": 4
+    }
+   }
+  },
+  {
+   "shard": "shard-5",
+   "cpu": "AMD EPYC 7763 64-Core Processor",
+   "pages": 5262097,
+   "bytes_per_page_built": 407.1449959968431,
+   "bytes_per_page_final": 328.8097741261706,
+   "bytes_per_page_hybrid": 295.6297172020964,
+   "build_s": 606.38,
+   "build_pages_per_s": 8677.886803654474,
+   "build_peak_gb": 2.70770263671875,
+   "bisection_s": 1483.65,
+   "bisection_peak_gb": 3.386688232421875,
+   "latency": {
+    "base-dev": {
+     "p50_ms": 1.259193,
+     "p95_ms": 8.893074,
+     "p99_ms": 16.441191,
+     "mean_ms": 2.548283847707735,
+     "ns_per_doc": 0.4842715456799324,
+     "throughput_qps": 931.629756442028,
+     "threads": 4
+    },
+    "final-dev": {
+     "p50_ms": 1.067563,
+     "p95_ms": 8.382739,
+     "p99_ms": 16.775047,
+     "mean_ms": 2.3218882968481394,
+     "ns_per_doc": 0.4412477187038056,
+     "throughput_qps": 990.805615592962,
+     "threads": 4
+    },
+    "any-b8": {
+     "p50_ms": 0.355601,
+     "p95_ms": 1.819759,
+     "p99_ms": 3.305228,
+     "mean_ms": 0.5786508459885394,
+     "ns_per_doc": 0.10996582654948006,
+     "throughput_qps": 4114.505601549231,
+     "threads": 4
+    },
+    "any-b16": {
+     "p50_ms": 0.5253789999999999,
+     "p95_ms": 2.9730350000000003,
+     "p99_ms": 5.6629000000000005,
+     "mean_ms": 0.9204220677650443,
+     "ns_per_doc": 0.17491545058273236,
+     "throughput_qps": 2550.3959341889095,
+     "threads": 4
+    }
+   }
+  },
+  {
+   "shard": "shard-6",
+   "cpu": "Intel(R) Xeon(R) 6975P-C",
+   "pages": 5261130,
+   "bytes_per_page_built": 407.2738987631935,
+   "bytes_per_page_final": 328.9417026380264,
+   "bytes_per_page_hybrid": 295.75043194142705,
+   "build_s": 455.68,
+   "build_pages_per_s": 11545.66801264045,
+   "build_peak_gb": 2.7530174255371094,
+   "bisection_s": 1070.65,
+   "bisection_peak_gb": 3.4022445678710938,
+   "latency": {
+    "base-dev": {
+     "p50_ms": 1.098592,
+     "p95_ms": 7.463028,
+     "p99_ms": 14.170195999999999,
+     "mean_ms": 2.176613855587395,
+     "ns_per_doc": 0.4137160373507963,
+     "throughput_qps": 1249.018189836625,
+     "threads": 4
+    },
+    "final-dev": {
+     "p50_ms": 0.910524,
+     "p95_ms": 7.0044640000000005,
+     "p99_ms": 14.07826,
+     "mean_ms": 1.9594977853868207,
+     "ns_per_doc": 0.372448083470057,
+     "throughput_qps": 1352.9913024380774,
+     "threads": 4
+    },
+    "any-b8": {
+     "p50_ms": 0.284433,
+     "p95_ms": 1.490016,
+     "p99_ms": 2.768566,
+     "mean_ms": 0.47692970974212046,
+     "ns_per_doc": 0.09065157290204205,
+     "throughput_qps": 5710.010302584678,
+     "threads": 4
+    },
+    "any-b16": {
+     "p50_ms": 0.429863,
+     "p95_ms": 2.4132,
+     "p99_ms": 4.738544,
+     "mean_ms": 0.7507309469914032,
+     "ns_per_doc": 0.14269385987257552,
+     "throughput_qps": 3592.088781403483,
+     "threads": 4
+    }
+   }
+  },
+  {
+   "shard": "shard-7",
+   "cpu": "Intel(R) Xeon(R) 6975P-C",
+   "pages": 5252080,
+   "bytes_per_page_built": 407.85265704254317,
+   "bytes_per_page_final": 329.4818504287825,
+   "bytes_per_page_hybrid": 296.1968663843658,
+   "build_s": 450.73,
+   "build_pages_per_s": 11652.386129168237,
+   "build_peak_gb": 2.739238739013672,
+   "bisection_s": 1053.5,
+   "bisection_peak_gb": 3.4180908203125,
+   "latency": {
+    "base-dev": {
+     "p50_ms": 1.056271,
+     "p95_ms": 7.4804640000000004,
+     "p99_ms": 14.096046,
+     "mean_ms": 2.1250894694842435,
+     "ns_per_doc": 0.40461864051656554,
+     "throughput_qps": 1283.6607900085976,
+     "threads": 4
+    },
+    "final-dev": {
+     "p50_ms": 0.8890760000000001,
+     "p95_ms": 7.048541,
+     "p99_ms": 14.658486,
+     "mean_ms": 1.9423187524355352,
+     "ns_per_doc": 0.36981895790535085,
+     "throughput_qps": 1369.9501270833844,
+     "threads": 4
+    },
+    "any-b8": {
+     "p50_ms": 0.284829,
+     "p95_ms": 1.518272,
+     "p99_ms": 2.8417429999999997,
+     "mean_ms": 0.4794452462750712,
+     "ns_per_doc": 0.09128673711654643,
+     "throughput_qps": 5693.8672453071495,
+     "threads": 4
+    },
+    "any-b16": {
+     "p50_ms": 0.434377,
+     "p95_ms": 2.49768,
+     "p99_ms": 4.860779,
+     "mean_ms": 0.7615245065902566,
+     "ns_per_doc": 0.1449948413943155,
+     "throughput_qps": 3587.415857893441,
+     "threads": 4
+    }
+   }
+  },
+  {
+   "shard": "shard-8",
+   "cpu": "AMD EPYC 9V45 96-Core Processor",
+   "pages": 5245081,
+   "bytes_per_page_built": 407.739588578327,
+   "bytes_per_page_final": 329.39026947343615,
+   "bytes_per_page_hybrid": 296.11933981572446,
+   "build_s": 393.17,
+   "build_pages_per_s": 13340.491390492662,
+   "build_peak_gb": 2.8021240234375,
+   "bisection_s": 894.25,
+   "bisection_peak_gb": 3.3909149169921875,
+   "latency": {
+    "base-dev": {
+     "p50_ms": 0.858313,
+     "p95_ms": 5.763313,
+     "p99_ms": 11.295518,
+     "mean_ms": 1.7037096660458448,
+     "ns_per_doc": 0.3248204681769156,
+     "throughput_qps": 1532.2116111641267,
+     "threads": 4
+    },
+    "final-dev": {
+     "p50_ms": 0.710122,
+     "p95_ms": 5.219303,
+     "p99_ms": 11.051457000000001,
+     "mean_ms": 1.5016235723495743,
+     "ns_per_doc": 0.2862917793547086,
+     "throughput_qps": 1641.5227655640679,
+     "threads": 4
+    },
+    "any-b8": {
+     "p50_ms": 0.260914,
+     "p95_ms": 1.354404,
+     "p99_ms": 2.636415,
+     "mean_ms": 0.42934946719197714,
+     "ns_per_doc": 0.08185754751775562,
+     "throughput_qps": 6114.221845569805,
+     "threads": 4
+    },
+    "any-b16": {
+     "p50_ms": 0.38760500000000003,
+     "p95_ms": 2.1512469999999997,
+     "p99_ms": 4.2401,
+     "mean_ms": 0.673826397421203,
+     "ns_per_doc": 0.12846825385941665,
+     "throughput_qps": 3812.43226514953,
+     "threads": 4
+    }
+   }
+  },
+  {
+   "shard": "shard-9",
+   "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+   "pages": 5238098,
+   "bytes_per_page_built": 408.005010979176,
+   "bytes_per_page_final": 329.6071465253227,
+   "bytes_per_page_hybrid": 296.32666017321554,
+   "build_s": 563.41,
+   "build_pages_per_s": 9297.133526206493,
+   "build_peak_gb": 2.7436676025390625,
+   "bisection_s": 1271.61,
+   "bisection_peak_gb": 3.3266944885253906,
+   "latency": {
+    "base-dev": {
+     "p50_ms": 1.600383,
+     "p95_ms": 9.76428,
+     "p99_ms": 17.877501,
+     "mean_ms": 2.9447222851002826,
+     "ns_per_doc": 0.5621739580092397,
+     "throughput_qps": 910.6190553619623,
+     "threads": 4
+    },
+    "final-dev": {
+     "p50_ms": 1.352547,
+     "p95_ms": 8.860592,
+     "p99_ms": 17.531318,
+     "mean_ms": 2.6087504845272194,
+     "ns_per_doc": 0.4980339208100382,
+     "throughput_qps": 996.3461542762494,
+     "threads": 4
+    },
+    "any-b8": {
+     "p50_ms": 0.396098,
+     "p95_ms": 1.872668,
+     "p99_ms": 3.4937980000000004,
+     "mean_ms": 0.6240937283667611,
+     "ns_per_doc": 0.11914510350259983,
+     "throughput_qps": 4190.85447647736,
+     "threads": 4
+    },
+    "any-b16": {
+     "p50_ms": 0.622526,
+     "p95_ms": 3.165429,
+     "p99_ms": 5.824195,
+     "mean_ms": 1.0161209091690526,
+     "ns_per_doc": 0.19398661673933032,
+     "throughput_qps": 2600.998322479797,
+     "threads": 4
+    }
+   }
+  },
+  {
+   "shard": "shard-10",
+   "cpu": "Intel(R) Xeon(R) 6975P-C",
+   "pages": 5254280,
+   "bytes_per_page_built": 406.820735666923,
+   "bytes_per_page_final": 328.6062899198368,
+   "bytes_per_page_hybrid": 295.39111448190806,
+   "build_s": 411.76,
+   "build_pages_per_s": 12760.54012045852,
+   "build_peak_gb": 2.7380142211914062,
+   "bisection_s": 979.38,
+   "bisection_peak_gb": 3.4389114379882812,
+   "latency": {
+    "base-dev": {
+     "p50_ms": 1.0415610000000002,
+     "p95_ms": 7.180114,
+     "p99_ms": 14.087538,
+     "mean_ms": 2.099207929369639,
+     "ns_per_doc": 0.3995234226896242,
+     "throughput_qps": 1303.062082538766,
+     "threads": 4
+    },
+    "final-dev": {
+     "p50_ms": 0.866984,
+     "p95_ms": 6.794051,
+     "p99_ms": 14.024478,
+     "mean_ms": 1.9019329186246452,
+     "ns_per_doc": 0.36197783875709805,
+     "throughput_qps": 1387.994760483634,
+     "threads": 4
+    },
+    "any-b8": {
+     "p50_ms": 0.287111,
+     "p95_ms": 1.590063,
+     "p99_ms": 2.8550289999999996,
+     "mean_ms": 0.4856055045845258,
+     "ns_per_doc": 0.09242094151520774,
+     "throughput_qps": 5556.266013762637,
+     "threads": 4
+    },
+    "any-b16": {
+     "p50_ms": 0.428065,
+     "p95_ms": 2.5021079999999998,
+     "p99_ms": 4.855095,
+     "mean_ms": 0.7597156957020066,
+     "ns_per_doc": 0.14458987638687062,
+     "throughput_qps": 3503.908825649867,
+     "threads": 4
+    }
+   }
+  },
+  {
+   "shard": "shard-11",
+   "cpu": "AMD EPYC 9V45 96-Core Processor",
+   "pages": 5253229,
+   "bytes_per_page_built": 406.7673023582258,
+   "bytes_per_page_final": 328.44838479342894,
+   "bytes_per_page_hybrid": 295.2885255906415,
+   "build_s": 448.94,
+   "build_pages_per_s": 11701.405533033367,
+   "build_peak_gb": 2.748432159423828,
+   "bisection_s": 1148.07,
+   "bisection_peak_gb": 3.37725830078125,
+   "latency": {
+    "base-dev": {
+     "p50_ms": 0.872324,
+     "p95_ms": 5.923793,
+     "p99_ms": 11.656608,
+     "mean_ms": 1.7348518875358245,
+     "ns_per_doc": 0.3302448622620153,
+     "throughput_qps": 1505.1411684796967,
+     "threads": 4
+    },
+    "final-dev": {
+     "p50_ms": 0.77055,
+     "p95_ms": 5.860475,
+     "p99_ms": 11.869493,
+     "mean_ms": 1.6534270967048668,
+     "ns_per_doc": 0.31474491150202416,
+     "throughput_qps": 1455.691564234017,
+     "threads": 4
+    },
+    "any-b8": {
+     "p50_ms": 0.25832,
+     "p95_ms": 1.310198,
+     "p99_ms": 2.4889650000000003,
+     "mean_ms": 0.42334560286533085,
+     "ns_per_doc": 0.08058769242028681,
+     "throughput_qps": 6205.71716256588,
+     "threads": 4
+    },
+    "any-b16": {
+     "p50_ms": 0.39387500000000003,
+     "p95_ms": 2.1426230000000004,
+     "p99_ms": 4.188619999999999,
+     "mean_ms": 0.674252804011459,
+     "ns_per_doc": 0.12835016406318075,
+     "throughput_qps": 3807.5472888154422,
+     "threads": 4
+    }
+   }
+  },
+  {
+   "shard": "shard-12",
+   "cpu": "Intel(R) Xeon(R) 6975P-C",
+   "pages": 5250230,
+   "bytes_per_page_built": 406.68767177818876,
+   "bytes_per_page_final": 328.4781049592113,
+   "bytes_per_page_hybrid": 295.3600739396179,
+   "build_s": 440.89,
+   "build_pages_per_s": 11908.253759441131,
+   "build_peak_gb": 2.7634925842285156,
+   "bisection_s": 1065.29,
+   "bisection_peak_gb": 3.407684326171875,
+   "latency": {
+    "base-dev": {
+     "p50_ms": 1.080283,
+     "p95_ms": 7.517786,
+     "p99_ms": 14.252559,
+     "mean_ms": 2.1776104971346735,
+     "ns_per_doc": 0.4147647811876191,
+     "throughput_qps": 1255.58935291694,
+     "threads": 4
+    },
+    "final-dev": {
+     "p50_ms": 0.9121819999999999,
+     "p95_ms": 7.062767,
+     "p99_ms": 13.867764,
+     "mean_ms": 1.962016056017195,
+     "ns_per_doc": 0.3737009723416298,
+     "throughput_qps": 1337.1410126063643,
+     "threads": 4
+    },
+    "any-b8": {
+     "p50_ms": 0.31015699999999996,
+     "p95_ms": 1.61394,
+     "p99_ms": 3.011868,
+     "mean_ms": 0.5153017342406877,
+     "ns_per_doc": 0.09814841144877227,
+     "throughput_qps": 5312.736170817212,
+     "threads": 4
+    },
+    "any-b16": {
+     "p50_ms": 0.469839,
+     "p95_ms": 2.6224439999999998,
+     "p99_ms": 5.082148,
+     "mean_ms": 0.8140919106017215,
+     "ns_per_doc": 0.1550583327971768,
+     "throughput_qps": 3328.538363998091,
+     "threads": 4
+    }
+   }
+  },
+  {
+   "shard": "shard-13",
+   "cpu": "AMD EPYC 7763 64-Core Processor",
+   "pages": 5245266,
+   "bytes_per_page_built": 406.84486296786474,
+   "bytes_per_page_final": 328.5534186445454,
+   "bytes_per_page_hybrid": 295.4027206627843,
+   "build_s": 604.7,
+   "build_pages_per_s": 8674.162394575822,
+   "build_peak_gb": 2.7294921875,
+   "bisection_s": 1743.2,
+   "bisection_peak_gb": 3.4014053344726562,
+   "latency": {
+    "base-dev": {
+     "p50_ms": 1.186987,
+     "p95_ms": 8.569067,
+     "p99_ms": 16.492224999999998,
+     "mean_ms": 2.4449740795129,
+     "ns_per_doc": 0.4661296642559024,
+     "throughput_qps": 968.1215316501733,
+     "threads": 4
+    },
+    "final-dev": {
+     "p50_ms": 1.030177,
+     "p95_ms": 8.041625999999999,
+     "p99_ms": 15.989658,
+     "mean_ms": 2.239342579512888,
+     "ns_per_doc": 0.42692640935900833,
+     "throughput_qps": 964.5570796721731,
+     "threads": 4
+    },
+    "any-b8": {
+     "p50_ms": 0.34967,
+     "p95_ms": 1.8846749999999999,
+     "p99_ms": 3.492535,
+     "mean_ms": 0.5924118530085933,
+     "ns_per_doc": 0.1129421945442983,
+     "throughput_qps": 4055.5087357982243,
+     "threads": 4
+    },
+    "any-b16": {
+     "p50_ms": 0.527131,
+     "p95_ms": 3.0374,
+     "p99_ms": 5.904795,
+     "mean_ms": 0.9378040810888261,
+     "ns_per_doc": 0.17879056678704686,
+     "throughput_qps": 2345.8866079168697,
+     "threads": 4
+    }
+   }
+  },
+  {
+   "shard": "shard-14",
+   "cpu": "Intel(R) Xeon(R) 6975P-C",
+   "pages": 5237220,
+   "bytes_per_page_built": 407.36357323159996,
+   "bytes_per_page_final": 328.965652197158,
+   "bytes_per_page_hybrid": 295.91411225803,
+   "build_s": 472.37,
+   "build_pages_per_s": 11087.11391493956,
+   "build_peak_gb": 2.7751502990722656,
+   "bisection_s": 990.7,
+   "bisection_peak_gb": 3.434917449951172,
+   "latency": {
+    "base-dev": {
+     "p50_ms": 1.0654130000000002,
+     "p95_ms": 7.573673,
+     "p99_ms": 14.307281999999999,
+     "mean_ms": 2.1726309714899674,
+     "ns_per_doc": 0.4148443203627053,
+     "throughput_qps": 1260.3714770318347,
+     "threads": 4
+    },
+    "final-dev": {
+     "p50_ms": 0.8866660000000001,
+     "p95_ms": 6.96112,
+     "p99_ms": 14.199634,
+     "mean_ms": 1.958711306446985,
+     "ns_per_doc": 0.3739982865808549,
+     "throughput_qps": 1349.4946591624087,
+     "threads": 4
+    },
+    "any-b8": {
+     "p50_ms": 0.290798,
+     "p95_ms": 1.576796,
+     "p99_ms": 2.990348,
+     "mean_ms": 0.4953635438395422,
+     "ns_per_doc": 0.09458520815232932,
+     "throughput_qps": 5482.383168337189,
+     "threads": 4
+    },
+    "any-b16": {
+     "p50_ms": 0.42251,
+     "p95_ms": 2.53886,
+     "p99_ms": 4.841462,
+     "mean_ms": 0.7702650766475668,
+     "ns_per_doc": 0.14707518046741724,
+     "throughput_qps": 3492.522928713244,
+     "threads": 4
+    }
+   }
+  },
+  {
+   "shard": "shard-15",
+   "cpu": "Intel(R) Xeon(R) 6975P-C",
+   "pages": 5235331,
+   "bytes_per_page_built": 407.3772403311271,
+   "bytes_per_page_final": 328.9703474336198,
+   "bytes_per_page_hybrid": 295.8215600885598,
+   "build_s": 425.13,
+   "build_pages_per_s": 12314.659045468445,
+   "build_peak_gb": 2.7703285217285156,
+   "bisection_s": 1020.06,
+   "bisection_peak_gb": 3.4462242126464844,
+   "latency": {
+    "base-dev": {
+     "p50_ms": 1.031719,
+     "p95_ms": 7.377223,
+     "p99_ms": 13.955718000000001,
+     "mean_ms": 2.099835436819486,
+     "ns_per_doc": 0.4010893364372732,
+     "throughput_qps": 1303.3418409482383,
+     "threads": 4
+    },
+    "final-dev": {
+     "p50_ms": 0.8864329999999999,
+     "p95_ms": 6.754791,
+     "p99_ms": 13.889989,
+     "mean_ms": 1.8961777565902602,
+     "ns_per_doc": 0.3621887052777103,
+     "throughput_qps": 1405.1369570202835,
+     "threads": 4
+    },
+    "any-b8": {
+     "p50_ms": 0.30129100000000003,
+     "p95_ms": 1.566429,
+     "p99_ms": 2.915161,
+     "mean_ms": 0.5000370743553014,
+     "ns_per_doc": 0.09551202671909406,
+     "throughput_qps": 5491.007888115249,
+     "threads": 4
+    },
+    "any-b16": {
+     "p50_ms": 0.44507599999999997,
+     "p95_ms": 2.529658,
+     "p99_ms": 4.772328,
+     "mean_ms": 0.779616972206303,
+     "ns_per_doc": 0.14891455233800938,
+     "throughput_qps": 3495.1280816299563,
+     "threads": 4
+    }
+   }
+  },
+  {
+   "shard": "shard-16",
+   "cpu": "AMD EPYC 7763 64-Core Processor",
+   "pages": 5210097,
+   "bytes_per_page_built": 407.5489456338337,
+   "bytes_per_page_final": 328.88758539428346,
+   "bytes_per_page_hybrid": 295.75506694021243,
+   "build_s": 594.98,
+   "build_pages_per_s": 8756.759891088775,
+   "build_peak_gb": 2.7196578979492188,
+   "bisection_s": 1427.25,
+   "bisection_peak_gb": 3.4056777954101562,
+   "latency": {
+    "base-dev": {
+     "p50_ms": 1.1722359999999998,
+     "p95_ms": 9.001583,
+     "p99_ms": 17.647821,
+     "mean_ms": 2.510754567765046,
+     "ns_per_doc": 0.4819016935318183,
+     "throughput_qps": 994.7569961520343,
+     "threads": 4
+    },
+    "final-dev": {
+     "p50_ms": 1.0259019999999999,
+     "p95_ms": 8.00642,
+     "p99_ms": 16.510024,
+     "mean_ms": 2.2514345137535843,
+     "ns_per_doc": 0.43212909735722466,
+     "throughput_qps": 1019.9856811224456,
+     "threads": 4
+    },
+    "any-b8": {
+     "p50_ms": 0.335854,
+     "p95_ms": 1.794247,
+     "p99_ms": 3.2690599999999996,
+     "mean_ms": 0.5617164187679087,
+     "ns_per_doc": 0.10781304431911895,
+     "throughput_qps": 4278.861668610006,
+     "threads": 4
+    },
+    "any-b16": {
+     "p50_ms": 0.500845,
+     "p95_ms": 2.8799569999999997,
+     "p99_ms": 5.4818489999999995,
+     "mean_ms": 0.8847619875358146,
+     "ns_per_doc": 0.16981679756361823,
+     "throughput_qps": 2645.511813008636,
+     "threads": 4
+    }
+   }
+  },
+  {
+   "shard": "shard-17",
+   "cpu": "AMD EPYC 7763 64-Core Processor",
+   "pages": 5208032,
+   "bytes_per_page_built": 407.7242186683953,
+   "bytes_per_page_final": 328.9009203476476,
+   "bytes_per_page_hybrid": 295.85252049142554,
+   "build_s": 649.39,
+   "build_pages_per_s": 8019.883275073531,
+   "build_peak_gb": 2.7361907958984375,
+   "bisection_s": 1564.84,
+   "bisection_peak_gb": 3.3951034545898438,
+   "latency": {
+    "base-dev": {
+     "p50_ms": 1.237715,
+     "p95_ms": 8.490425,
+     "p99_ms": 16.405039,
+     "mean_ms": 2.5165952300859513,
+     "ns_per_doc": 0.48321424101963106,
+     "throughput_qps": 944.7547479382787,
+     "threads": 4
+    },
+    "final-dev": {
+     "p50_ms": 1.0570130000000002,
+     "p95_ms": 8.395757,
+     "p99_ms": 16.685948,
+     "mean_ms": 2.347278038968484,
+     "ns_per_doc": 0.45070345938129497,
+     "throughput_qps": 931.7330550251147,
+     "threads": 4
+    },
+    "any-b8": {
+     "p50_ms": 0.337434,
+     "p95_ms": 1.885853,
+     "p99_ms": 3.548066,
+     "mean_ms": 0.5818626103151897,
+     "ns_per_doc": 0.11172408508918334,
+     "throughput_qps": 4112.4475561451045,
+     "threads": 4
+    },
+    "any-b16": {
+     "p50_ms": 0.5082249999999999,
+     "p95_ms": 2.963448,
+     "p99_ms": 5.830987,
+     "mean_ms": 0.9149974041547272,
+     "ns_per_doc": 0.17568966629904104,
+     "throughput_qps": 2266.912329639119,
+     "threads": 4
+    }
+   }
+  },
+  {
+   "shard": "shard-18",
+   "cpu": "AMD EPYC 9V45 96-Core Processor",
+   "pages": 5212318,
+   "bytes_per_page_built": 406.94662796859285,
+   "bytes_per_page_final": 328.4072694720468,
+   "bytes_per_page_hybrid": 295.4344591024569,
+   "build_s": 381.79,
+   "build_pages_per_s": 13652.316718614944,
+   "build_peak_gb": 2.8019332885742188,
+   "bisection_s": 886.8,
+   "bisection_peak_gb": 3.4506263732910156,
+   "latency": {
+    "base-dev": {
+     "p50_ms": 0.924683,
+     "p95_ms": 5.930162999999999,
+     "p99_ms": 11.036474,
+     "mean_ms": 1.7504228255014316,
+     "ns_per_doc": 0.33582425813264494,
+     "throughput_qps": 1467.9355473497164,
+     "threads": 4
+    },
+    "final-dev": {
+     "p50_ms": 0.766461,
+     "p95_ms": 5.364718,
+     "p99_ms": 10.60679,
+     "mean_ms": 1.5418108353868194,
+     "ns_per_doc": 0.29580137577692295,
+     "throughput_qps": 1574.913454308925,
+     "threads": 4
+    },
+    "any-b8": {
+     "p50_ms": 0.243267,
+     "p95_ms": 1.216693,
+     "p99_ms": 2.264793,
+     "mean_ms": 0.39153045171919765,
+     "ns_per_doc": 0.07511637849402082,
+     "throughput_qps": 6612.394970750318,
+     "threads": 4
+    },
+    "any-b16": {
+     "p50_ms": 0.381206,
+     "p95_ms": 1.9881339999999998,
+     "p99_ms": 3.902244,
+     "mean_ms": 0.6378178528653294,
+     "ns_per_doc": 0.12236740982904909,
+     "throughput_qps": 4107.275591558767,
+     "threads": 4
+    }
+   }
+  },
+  {
+   "shard": "shard-19",
+   "cpu": "AMD EPYC 7763 64-Core Processor",
+   "pages": 5220293,
+   "bytes_per_page_built": 406.7283422597161,
+   "bytes_per_page_final": 328.10842724728286,
+   "bytes_per_page_hybrid": 295.1304666232336,
+   "build_s": 607.07,
+   "build_pages_per_s": 8599.161546444397,
+   "build_peak_gb": 2.7437782287597656,
+   "bisection_s": 1495.07,
+   "bisection_peak_gb": 3.377666473388672,
+   "latency": {
+    "base-dev": {
+     "p50_ms": 1.374124,
+     "p95_ms": 8.851133,
+     "p99_ms": 16.438267999999997,
+     "mean_ms": 2.6520229825214936,
+     "ns_per_doc": 0.5080218643898903,
+     "throughput_qps": 902.5457978982324,
+     "threads": 4
+    },
+    "final-dev": {
+     "p50_ms": 1.178576,
+     "p95_ms": 8.403362,
+     "p99_ms": 16.540083,
+     "mean_ms": 2.423518542550142,
+     "ns_per_doc": 0.46424952441369527,
+     "throughput_qps": 946.1530972018272,
+     "threads": 4
+    },
+    "any-b8": {
+     "p50_ms": 0.365825,
+     "p95_ms": 1.785952,
+     "p99_ms": 3.114969,
+     "mean_ms": 0.5753284669054447,
+     "ns_per_doc": 0.11020999528291701,
+     "throughput_qps": 4200.727803655498,
+     "threads": 4
+    },
+    "any-b16": {
+     "p50_ms": 0.55555,
+     "p95_ms": 2.911117,
+     "p99_ms": 5.414882,
+     "mean_ms": 0.9251488345272249,
+     "ns_per_doc": 0.17722162999801447,
+     "throughput_qps": 2539.799747276608,
+     "threads": 4
+    }
+   }
+  }
+ ]
+}
