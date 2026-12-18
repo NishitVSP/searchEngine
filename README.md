@@ -44,6 +44,7 @@ The `se` command:
 | `se rewrite --index IDX --out NEW --order bp --prune 0.95 --codec hybrid` | Reorder (graph bisection, URL), prune, re-quantize, re-encode |
 | `se search ... --ranges 64 --budget 16` | Anytime ranking with a per-query work budget |
 | `se route-features --index IDX --queries q.tsv --out f.jsonl` | Per-range bounds and score mass, for routers |
+| `se search ... --times q.times` | Also write each query's latency, to compose shard fan-out |
 
 ## Quick start (Windows + WSL Ubuntu)
 
@@ -62,6 +63,9 @@ bash scripts/pisa-build.sh
 bash scripts/phase1.sh
 # Phase 2 (several hours): bisection, pruning, codecs, work budget, shard-size ladder to 14M pages
 bash scripts/phase2.sh
+# Phase 3 (on GitHub, not the laptop): 100M pages as 20 shards on free runners, ~3-4 hours
+#   gh workflow run phase3 -f shards=2 -f limit=50000    # smoke test first, ~15 minutes
+#   gh workflow run phase3                                # full run; results in the phase3-results artifact
 # Demo: index the first 10M FineWeb pages (~20 GB download), then search at http://localhost:8080
 # (PAGES=6000000 for a smaller run; needs ~5 GB RAM)
 bash scripts/demo.sh

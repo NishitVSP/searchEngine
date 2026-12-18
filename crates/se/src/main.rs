@@ -89,6 +89,9 @@ enum Cmd {
         /// With --ranges: router output (qid<TAB>r1,r2,...) giving the order to visit ranges.
         #[arg(long)]
         route: Option<PathBuf>,
+        /// Write each query's latency (qid<TAB>ms, query order), e.g. to compose shard fan-out.
+        #[arg(long)]
+        times: Option<PathBuf>,
     },
     /// Router inputs: per query, per-range score bounds and impact mass (JSONL).
     RouteFeatures {
@@ -371,6 +374,7 @@ fn search_cmd(
     queries: &[(String, String)],
     k: usize,
     run: Option<&Path>,
+    times: Option<&Path>,
     latency_k: usize,
     threads: usize,
     mode: Mode,
@@ -391,6 +395,13 @@ fn search_cmd(
         evaluated += st.evaluated;
         ranges += st.ranges as u64;
         budget_hits += st.budget_hit as u64;
+    }
+    if let Some(path) = times {
+        let mut w = BufWriter::new(File::create(path)?);
+        for ((qid, _), ms) in queries.iter().zip(&lat) {
+            writeln!(w, "{qid}\t{ms:.4}")?;
+        }
+        w.flush()?;
     }
     let nq = queries.len().max(1) as f64;
     let mean_ms = lat.iter().sum::<f64>() / nq;
@@ -499,6 +510,7 @@ fn main() -> Result<()> {
             ranges,
             budget,
             route,
+            times,
         } => {
             let index = Index::open(&index)?;
             let qs = read_queries(&queries)?;
@@ -514,6 +526,7 @@ fn main() -> Result<()> {
                 &qs,
                 k,
                 run.as_deref(),
+                times.as_deref(),
                 latency_k,
                 threads,
                 mode,

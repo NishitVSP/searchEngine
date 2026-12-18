@@ -331,6 +331,21 @@ Nothing is paid, and no cloud account with a card is used. Compute comes from:
   - It brackets SSD behaviour between fully cached and evicted before each query, against production's ~5% of the index in RAM.
   - It needs ~50 GB freed on D:, by turning on WSL's sparse disk and deleting data the scripts can rebuild.
 - **Exit:** measured vs. predicted within ±15% or explained. **Interim report: minimum credible result.**
+- **How it runs:** `gh workflow run phase3` ([.github/workflows/phase3.yml](.github/workflows/phase3.yml)).
+  - Runner *s* streams FineWeb sample-100BT files 5*s*…5*s*+4 (~5M pages) through [scripts/phase3-shard.sh](scripts/phase3-shard.sh); the corpus is never stored.
+  - A last job merges the 20 shards with [python/phase3_merge.py](python/phase3_merge.py).
+  - Page ids are global (file × 10M + row); scores are BM25 with each shard's own statistics, as in production.
+- **Pre-registered predictions** (written 18 Dec 2026, before the run; from the Phase 2 laws at 6M pages, scaled by n^0.68 and by ~1.3x slower runner cores):
+
+  | Per 5M-page shard on a 4-core runner | Prediction |
+  |---|---|
+  | Bytes/page: built → final → hybrid | 397 → 318 → 285, ±3% |
+  | Build, streaming included | 3,000–4,500 pages/s; peak memory ≤ 5 GB |
+  | Bisection | 60–100 minutes |
+  | Final layout latency, one shard | mean 1.5–2.5 ms, p99 12–20 ms |
+  | Fan-out over 20 shards (slowest shard per query) | p50 1.5–2.5 ms, p99 18–26 ms |
+  | Merged top 10 vs. exhaustive, recall | final 0.77 ± 0.03; budget 8 ranges 0.22 ± 0.03, 16 ranges 0.38 ± 0.04 |
+  | Navigational hit@1 over 100M | 0.78 ± 0.05 (0.81 at 6M) |
 
 ### Phase 4: AI-1 page encoder and ranking (2-3 weeks)
 - Generate training queries with an LLM over our corpus (R06); label with an LLM, hand-check a sample (P05).
