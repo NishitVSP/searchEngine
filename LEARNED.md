@@ -107,3 +107,56 @@ Published references (Anserini, unquantized weights): BM25 dev MRR@10 0.184, DL1
   - Skip pages the quality score drops anyway.
 - **Which model to pick depends on quality,** and E4a has no encoding for the inference-free models. Next (E4c) encodes MS MARCO with doc-v2-mini on the laptop GPU (~3 hours, streamed into `se index --vectors`) and scores it the same way.
 
+## 8. E4a result: published learned weights in our engine (measured 19 Dec 2026)
+
+[Run 50352252298](https://github.com/NishitVSP/searchEngine/actions/runs/50352252298); [runs/phase4-e4a/summary.md](runs/phase4-e4a/summary.md); dollars from [python/lsr_cost.py](python/lsr_cost.py) in [runs/phase4-e4a/cost.md](runs/phase4-e4a/cost.md).
+- The SPLADE++ job hit GitHub's 6-hour limit during its last layout (80% pruning). Its other four layouts are complete.
+
+| Model (MS MARCO passages, 8.8M) | Layout | Dev MRR@10 | DL19 / DL20 nDCG@10 | Bytes/page | Mean latency vs BM25, same machine | $/month at 100B pages |
+|---|---|---:|---:|---:|---:|---:|
+| BM25 | built | 0.184 | 0.506 / 0.477 | 76 | 1.00x | 20,573 (production layout) |
+| uniCOIL, no expansion | built | 0.315 | 0.645 / 0.654 | 107 | 3.53x | 46,269 |
+| uniCOIL, no expansion | bisection + 80% pruning | 0.311 | 0.651 / 0.653 | **73** | 2.07x | 31,586 |
+| DeepImpact (docT5query expansion) | built | 0.326 | 0.687* / 0.629* | 158 | 3.36x | 44,067 |
+| DeepImpact | bisection + 80% pruning | 0.317 | 0.622* / 0.589* | 108 | 1.32x | **25,713** |
+| uniCOIL (docT5query expansion) | built | 0.351 | 0.701 / 0.673 | 146 | 4.41x | 55,079 |
+| uniCOIL | bisection + 80% pruning | 0.345 | 0.686 / 0.677 | 102 | 4.06x | 51,408 |
+| SPLADE++ EnsembleDistil | built | 0.383 | 0.731 / 0.720 | 270 | 78.8x | ~799,000 |
+| SPLADE++ | bisection + 95% pruning + 6 bits | 0.382 | 0.729 / 0.714 | 162 | 66.1x | ~672,000 |
+
+\* DL19/DL20 with our own DeepImpact query encoding. It scores dev 0.312 against 0.326 with the published encoding, so these two are about 0.01-0.02 low.
+
+**Findings:**
+- **Our engine reproduces the published numbers.**
+  - BM25: 0.184 / 0.506 / 0.477 against 0.184 / 0.506 / 0.480.
+  - SPLADE++ with our 8-bit impacts: 0.383 / 0.731 / 0.720 against 0.383 / 0.732 / 0.720.
+- **Learned weights add a lot of quality:** +0.13 to +0.20 dev MRR@10 and +0.14 to +0.25 nDCG@10.
+  - At BM25's own index size (uniCOIL without expansion, pruned to 80%: 73 vs 76 bytes/page), DL19 is +0.145 and DL20 +0.176. That meets Phase 4's quality exit at equal bytes/page.
+- **CPU per query is the price.**
+  - Every model costs 1.3-4.4x BM25's query time, at equal pruning or more.
+  - SPLADE++'s 44-term weighted queries cost ~70-80x. Its "wacky weights" defeat block-max skipping, as the literature warned (B09), and an engine built for it (BMP, B11) would be needed.
+- **In dollars at 100B pages:** only DeepImpact pruned to 80% stays under $30k ($25.7k).
+  - That figure leaves out docT5query, a T5 model writing ~40 queries per page at indexing, which is far beyond the encoder budget of E4b.
+  - uniCOIL without expansion at BM25's size comes to $31.6k, just over.
+- **Bisection does not help learned indexes.** It saves 3-9% of bytes but makes queries 4-36% slower. Queries score 7-21% more pages after it, unlike BM25, where it was neutral at this size.
+- **So the AI-1 decision rests on E4c:** an inference-free encoder.
+  - Its query is one weight per token, as in DeepImpact, so there is no query expansion.
+  - Its document side is one encoder pass, with no generation.
+  - E4b measured that pass at ~1,500 pages/s per server GPU.
+
+**Against the predictions (section 5):**
+
+| Prediction | Predicted | Measured | Verdict |
+|---|---|---|---|
+| BM25 in our engine | 0.184 / 0.506 / 0.480, ± 0.005-0.01 | 0.184 / 0.506 / 0.477 | Met |
+| SPLADE++ as built | within 0.01 of 0.383 / 0.732 / 0.720 | 0.383 / 0.731 / 0.720 | Met |
+| uniCOIL with expansion, dev | 0.34-0.36 | 0.351 | Met |
+| uniCOIL without expansion, dev | 0.30-0.35 | 0.315 | Met |
+| DeepImpact, dev; our query encoding | 0.31-0.34; within 0.003 | 0.326; 0.312 (−0.014) | Met; missed |
+| Postings per page vs BM25 | noexp 1.0-1.6x; uniCOIL, DeepImpact 2-3.5x; SPLADE++ 3.5-7x | 1.50x; 2.21x, 2.37x; 3.96x | Met |
+| Bytes per page, same ratios ± 25% | | 1.41x; 1.92x, 2.08x; 3.55x | Met |
+| Mean latency vs BM25, as built | noexp 1-3x; DeepImpact 1.5-5x; uniCOIL 2-6x; SPLADE++ 8-50x | 3.53x; 3.36x; 4.41x; 78.8x | Met for 2, missed for 2 (slower) |
+| Bisection + 95% + 6 bits vs as built, dev | within 0.01 | −0.008, 0.000, −0.001, −0.001 | Met |
+| 80% pruning vs bisection | ≥ 1.5x faster, dev within 0.02 | DeepImpact 2.63x, noexp 1.92x, uniCOIL 1.47x; all within 0.01 | Met for 2 of 3 (SPLADE++ cut off) |
+| Best quality at ≤ 3x BM25's latency | no query expansion, not SPLADE++ | DeepImpact and uniCOIL without expansion, pruned | Met |
+

@@ -1,0 +1,21 @@
+{
+  "engine": "se",
+  "algo": "bmm",
+  "docs": 8841823,
+  "queries": 200,
+  "latency_k": 10,
+  "p50_ms": 139.39057799999998,
+  "p95_ms": 491.57839199999995,
+  "p99_ms": 643.227812,
+  "mean_ms": 185.72054946999998,
+  "max_ms": 769.06374,
+  "ns_per_doc": 21.00478028908744,
+  "mean_terms": 42.96,
+  "mean_postings": 15768360.055,
+  "mean_evaluated": 2433189.66,
+  "mean_ranges": 0.0,
+  "budget_hit_share": 0.0,
+  "threads": 4,
+  "throughput_qps": 10.978819604732523,
+  "run_file": "/home/runner/work/built-dl20.trec"
+}

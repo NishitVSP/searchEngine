@@ -1,0 +1,21 @@
+{
+  "engine": "se",
+  "algo": "bmm",
+  "docs": 8841823,
+  "queries": 6980,
+  "latency_k": 10,
+  "p50_ms": 126.61777299999999,
+  "p95_ms": 380.28065100000003,
+  "p99_ms": 528.979941,
+  "mean_ms": 155.12606393481357,
+  "max_ms": 987.96511,
+  "ns_per_doc": 17.54457920440316,
+  "mean_terms": 43.94713467048711,
+  "mean_postings": 11385310.912893983,
+  "mean_evaluated": 2151604.5286532952,
+  "mean_ranges": 0.0,
+  "budget_hit_share": 0.0,
+  "threads": 4,
+  "throughput_qps": 13.545235768140891,
+  "run_file": "/home/runner/work/bp-p0.95-dev.trec"
+}

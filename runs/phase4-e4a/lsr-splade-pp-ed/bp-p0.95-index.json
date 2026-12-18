@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "docs": 8841823,
+  "terms": 28660,
+  "postings": 749717742,
+  "fields": [
+    {
+      "name": "vector",
+      "weight": 1.0,
+      "b": 0.0,
+      "separate": false,
+      "exact": false
+    }
+  ],
+  "avg_field_len": [
+    5923.6948228889
+  ],
+  "k1": 0.9,
+  "impact_bits": 8,
+  "score_unit": 1.4039215686274509,
+  "bytes": {
+    "doc_ids": 797648964,
+    "impacts": 684849996,
+    "list_meta": 70567777,
+    "dictionary": 251729,
+    "doc_table": 70734584
+  },
+  "bytes_per_doc": 183.67852986878384,
+  "build": {
+    "threads": 4,
+    "runs": 6,
+    "invert_seconds": 175.63211756,
+    "merge_seconds": 19.142060861,
+    "docs_per_second": 45395.25244916499
+  },
+  "doc_codec": "bp128",
+  "origin": true,
+  "rewrite": {
+    "codec": "bp128",
+    "impact_bits": 8,
+    "interpolative_doc_id_bytes": null,
+    "order": [],
+    "order_seconds": [],
+    "postings_after": 749717742,
+    "postings_before": 1049282186,
+    "prune_mass": 0.95,
+    "prune_seconds": 24.036069072,
+    "source": "/home/runner/work/bp",
+    "write_seconds": 16.27059466
+  },
+  "vectors": true
+}
