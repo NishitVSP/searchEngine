@@ -48,7 +48,8 @@ enum Cmd {
         /// Memory budget for in-memory inversion before spilling a run, in MB.
         #[arg(long, default_value_t = 2048)]
         mem_mb: usize,
-        /// BM25F field as name:weight:b (repeatable).
+        /// BM25F field as name:weight:b, or name:weight:b:sep for a separately scored field
+        /// (repeatable). Fields: text (or body), url, title, anchor, site, home.
         #[arg(long = "field", default_values = ["text:1:0.4", "url:10:0.75"])]
         fields: Vec<String>,
         #[arg(long, default_value_t = 0.9)]
@@ -92,6 +93,12 @@ enum Cmd {
         /// Write each query's latency (qid<TAB>ms, query order), e.g. to compose shard fan-out.
         #[arg(long)]
         times: Option<PathBuf>,
+        /// Also look up a 2-4 word query's words joined ("home depot" -> "homedepot").
+        #[arg(long)]
+        concat: bool,
+        /// Query weight of a separate field, NAME=W (default 1 each; 0 skips it).
+        #[arg(long = "sep-weight")]
+        sep_weights: Vec<String>,
     },
     /// Router inputs: per query, per-range score bounds and impact mass (JSONL).
     RouteFeatures {
@@ -215,6 +222,12 @@ enum Cmd {
         addr: std::net::SocketAddr,
         #[arg(long, default_value = "bmm")]
         algo: Algo,
+        /// Also look up a 2-4 word query's words joined ("home depot" -> "homedepot").
+        #[arg(long)]
+        concat: bool,
+        /// Query weight of a separate field, NAME=W (default 1 each; 0 skips it).
+        #[arg(long = "sep-weight")]
+        sep_weights: Vec<String>,
     },
 }
 
@@ -511,8 +524,11 @@ fn main() -> Result<()> {
             budget,
             route,
             times,
+            concat,
+            sep_weights,
         } => {
-            let index = Index::open(&index)?;
+            let mut index = Index::open(&index)?;
+            index.opts.set(concat, &sep_weights)?;
             let qs = read_queries(&queries)?;
             let routes = route.as_deref().map(read_routes).transpose()?;
             let mode = Mode {
@@ -707,9 +723,13 @@ fn main() -> Result<()> {
             store,
             addr,
             algo,
+            concat,
+            sep_weights,
         } => {
+            let mut index = Index::open(&index)?;
+            index.opts.set(concat, &sep_weights)?;
             let app = App {
-                index: Index::open(&index)?,
+                index,
                 store: store.as_deref().map(Store::open).transpose()?,
                 algo,
             };

@@ -21,6 +21,15 @@ on:
       limit:
         description: pages per shard (0 = every page of its files)
         default: "0"
+      fields:
+        description: index fields (empty = text and url), e.g. "text:1:0.4 url:10:0.75 home:0.25:0:exact"
+        default: ""
+      site_fields:
+        description: add site/home/homet fields from URLs (0/1); 2 = also popularity ranks
+        default: "0"
+      search_flags:
+        description: extra search flags, e.g. "--concat --sep-weight home=2"
+        default: ""
 
 permissions:
   contents: read
@@ -42,7 +51,8 @@ jobs:
           path: ~/.ir_datasets
           key: irds-msmarco-dev-small-v1
       - run: pip install ir_datasets
-      - run: python python/phase3_setup.py queries
+      - run: pip install tldextract
+      - run: python python/phase3_setup.py queries $([ "${{ inputs.site_fields }}" = 2 ] && echo --pop)
       - uses: actions/upload-artifact@v4
         with:
           name: queries
@@ -68,7 +78,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install pyarrow huggingface_hub
+      - run: pip install pyarrow huggingface_hub tldextract
       - run: command -v /usr/bin/time || (sudo apt-get update && sudo apt-get install -y time)
       - uses: Swatinem/rust-cache@v2
       - uses: actions/download-artifact@v4
@@ -84,8 +94,11 @@ jobs:
             export WORK="$HOME/work"
           fi
           first=$(( ${{ inputs.first_file }} + ${{ matrix.shard }} * ${{ inputs.files_per_shard }} ))
-          LIMIT=${{ inputs.limit }} CARGO_TARGET_DIR="$PWD/target" \
-            bash scripts/phase3-shard.sh "results/shard-${{ matrix.shard }}" queries "$first" ${{ inputs.files_per_shard }}
+          export LIMIT=${{ inputs.limit }} CARGO_TARGET_DIR="$PWD/target"
+          export FIELDS="${{ inputs.fields }}" SEARCH_FLAGS="${{ inputs.search_flags }}"
+          if [ "${{ inputs.site_fields }}" != 0 ]; then export SITE_FIELDS=1; fi
+          if [ "${{ inputs.site_fields }}" = 2 ]; then export POP="$PWD/queries/pop.tsv"; fi
+          bash scripts/phase3-shard.sh "results/shard-${{ matrix.shard }}" queries "$first" ${{ inputs.files_per_shard }}
       - if: always()
         uses: actions/upload-artifact@v4
         with:

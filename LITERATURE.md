@@ -1,4 +1,4 @@
-# Literature base: 190 peer-reviewed papers
+# Literature base: 207 peer-reviewed papers
 
 The evidence base for [DECISIONS.md](DECISIONS.md). Every paper below was checked against OpenAlex for its venue, year and citation count. The same list is in [literature.csv](literature.csv) with an empty `your_pick` column.
 
@@ -9,8 +9,8 @@ The evidence base for [DECISIONS.md](DECISIONS.md). Every paper below was checke
 | Candidates screened (24 topic searches + a curated list of known work) | ~750 |
 | Kept: verified venue, year and citations | 180 |
 | Added for the AI layer (learned and generative structures, section R) | 9 |
-| Added after Phase 3 showed navigational search failing at 105M pages (J14) | 1 |
-| **Total** | **190** |
+| Added after Phase 3 showed navigational search failing at 105M pages (J14-J21, M09-M13, P09-P13) | 18 |
+| **Total** | **207** |
 | Dropped: workshop-only or arXiv-only | 2 |
 | Abstracts read | 38 |
 | Full text read (result tables and method sections) | 8: A02, A13, B08, B11, G06, H02, I08, N01 |
@@ -228,7 +228,7 @@ The evidence base for [DECISIONS.md](DECISIONS.md). Every paper below was checke
 | I17 | [Iterative Quantization: A Procrustean Approach to Learning Binary Codes for Large-Scale Image Retrieval](https://doi.org/10.1109/tpami.2012.193) | IEEE TPAMI | 2012 | 1,981 | background | Binary codes (image retrieval) |
 | I18 | [A Survey on Learning to Hash](https://doi.org/10.1109/tpami.2017.2699960) | IEEE TPAMI | 2017 | 1,228 | background | Hashing survey |
 
-### J. Ranking, cascades, fusion (14)
+### J. Ranking, cascades, fusion (21)
 
 | ID | Paper | Venue | Year | Cites | Tier | Why it matters |
 |---|---|---|---:|---:|---|---|
@@ -246,6 +246,13 @@ The evidence base for [DECISIONS.md](DECISIONS.md). Every paper below was checke
 | J12 | [Assessing efficiency–effectiveness tradeoffs in multi-stage retrieval systems without using relevance judgments](https://doi.org/10.1007/s10791-016-9279-1) | Information Retrieval Journal | 2016 | 39 | useful | Measuring efficiency/effectiveness trade-offs without labels |
 | J13 | [Is ChatGPT Good at Search? Investigating Large Language Models as Re-Ranking Agents](https://doi.org/10.18653/v1/2023.emnlp-main.923) | EMNLP | 2023 | 1,279 | background | LLM reranking; too costly per query here |
 | J14 | [The Importance of Prior Probabilities for Entry Page Search](https://doi.org/10.1145/564376.564383) | SIGIR | 2002 | 302 | core | A root-URL prior fixes homepage finding; Phase 3 needs it |
+| J15 | [Relevance weighting for query independent evidence](https://doi.org/10.1145/1076034.1076106) | International ACM SIGIR Conference on Research and Development in Information Retrieval (SIGIR) | 2005 | 174 | core | Sigmoid transforms add static evidence to BM25 outside its saturation |
+| J16 | [Query-independent evidence in home page finding](https://doi.org/10.1145/858476.858479) | ACM Transactions on Information Systems | 2003 | 78 | core | URL type is the only consistently helpful static signal for homepages |
+| J17 | [Combining document representations for known-item search](https://doi.org/10.1145/860435.860463) | International ACM SIGIR Conference on Research and Development in Information Retrieval (SIGIR) | 2003 | 286 | useful | Mixing field representations for known-item search |
+| J18 | [Query type classification for web document retrieval](https://doi.org/10.1145/860435.860449) | International ACM SIGIR Conference on Research and Development in Information Retrieval (SIGIR) | 2003 | 286 | useful | Different evidence per query type: content vs URL and links |
+| J19 | [Automatic identification of user goals in Web search](https://doi.org/10.1145/1060745.1060804) | International World Wide Web Conference (WWW) | 2005 | 460 | useful | Navigational intent detected automatically for 90% of queries |
+| J20 | [Web scale NLP: a case study on url word breaking](https://doi.org/10.1145/1963405.1963457) | International World Wide Web Conference (WWW) | 2011 | 52 | useful | Splitting domain names into words; why we match concatenated queries instead |
+| J21 | [Simple BM25 extension to multiple weighted fields](https://doi.org/10.1145/1031171.1031181) | ACM International Conference on Information and Knowledge Management (CIKM) | 2004 | 876 | core | BM25F: fields combine before saturation, which caps field boosts |
 
 ### K. Crawling (11)
 
@@ -276,7 +283,7 @@ The evidence base for [DECISIONS.md](DECISIONS.md). Every paper below was checke
 | L07 | [Detecting spam web pages through content analysis](https://doi.org/10.1145/1135777.1135794) | WWW | 2006 | 709 | useful | Content-based spam features |
 | L08 | [Deduplicating Training Data Makes Language Models Better](https://doi.org/10.18653/v1/2022.acl-long.577) | ACL | 2022 | 1,376 | useful | Web-scale dedupe with suffix arrays and MinHash |
 
-### M. Link analysis and graph compression (8)
+### M. Link analysis and graph compression (13)
 
 | ID | Paper | Venue | Year | Cites | Tier | Why it matters |
 |---|---|---|---:|---:|---|---|
@@ -288,6 +295,11 @@ The evidence base for [DECISIONS.md](DECISIONS.md). Every paper below was checke
 | M06 | [Effective site finding using link anchor information](https://doi.org/10.1145/383952.383999) | SIGIR | 2001 | 312 | core | Anchor text drives navigational search |
 | M07 | [Graph structure in the Web](https://doi.org/10.1016/s1389-1286(00)00083-9) | Computer Networks | 2000 | 3,397 | background | Bow-tie structure of the web |
 | M08 | [Inside PageRank](https://doi.org/10.1145/1052934.1052938) | ACM TOIT | 2005 | 663 | background | PageRank analysis |
+| M09 | [Analysis of anchor text for web search](https://doi.org/10.1145/860435.860550) | International ACM SIGIR Conference on Research and Development in Information Retrieval (SIGIR) | 2003 | 185 | useful | Anchor text behaves like user queries |
+| M10 | [Building enriched document representations using aggregated anchor text](https://doi.org/10.1145/1571941.1571981) | International ACM SIGIR Conference on Research and Development in Information Retrieval (SIGIR) | 2009 | 74 | useful | Aggregated anchors for pages with few inlinks |
+| M11 | [Using anchor texts with their hyperlink structure for web search](https://doi.org/10.1145/1571941.1571982) | International ACM SIGIR Conference on Research and Development in Information Retrieval (SIGIR) | 2009 | 46 | useful | Discount anchors from the same or related sites |
+| M12 | [The Power of Anchor Text in the Neural Retrieval Era](https://doi.org/10.1007/978-3-030-99736-6_38) | Lecture notes in computer science | 2022 | 7 | core | Anchor text for MS MARCO from Common Crawl; our anchor test data |
+| M13 | [Axioms for Centrality](https://doi.org/10.1080/15427951.2013.865686) | Internet Mathematics | 2014 | 583 | useful | Harmonic centrality, the measure behind Common Crawl's domain ranks |
 
 ### N. Text storage and snippets (7)
 
@@ -314,7 +326,7 @@ The evidence base for [DECISIONS.md](DECISIONS.md). Every paper below was checke
 | O07 | [Space/time trade-offs in hash coding with allowable errors](https://doi.org/10.1145/362686.362692) | CACM | 1970 | 8,792 | useful | Bloom filters for URL-seen tests |
 | O08 | [Cuckoo Filter: Practically Better Than Bloom](https://doi.org/10.1145/2674005.2674994) | CoNEXT | 2014 | 979 | useful | Deletable alternative to Bloom filters |
 
-### P. Evaluation, benchmarks, corpora (8)
+### P. Evaluation, benchmarks, corpora (13)
 
 | ID | Paper | Venue | Year | Cites | Tier | Why it matters |
 |---|---|---|---:|---:|---|---|
@@ -326,6 +338,11 @@ The evidence base for [DECISIONS.md](DECISIONS.md). Every paper below was checke
 | P06 | [ClueWeb22: 10 Billion Web Documents with Rich Information](https://doi.org/10.1145/3477495.3536321) | SIGIR | 2022 | 122 | useful | 10B-page research web corpus (licensed) |
 | P07 | [MS MARCO Web Search: A Large-scale Information-rich Web Dataset with Millions of Real Click Labels](https://doi.org/10.1145/3589335.3648327) | WWW | 2024 | 40 | useful | Real Bing click labels on ClueWeb22 |
 | P08 | [The FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale](https://doi.org/10.52202/079017-0970) | NeurIPS | 2024 | 2,097 | core | Open, cleaned Common Crawl text: dev corpus |
+| P09 | [A taxonomy of web search](https://doi.org/10.1145/792550.792552) | ACM SIGIR Forum | 2002 | 2,470 | core | Navigational, informational, transactional queries |
+| P10 | [Understanding user goals in web search](https://doi.org/10.1145/988672.988675) | International World Wide Web Conference (WWW) | 2004 | 1,109 | useful | Navigational queries are rarer than believed |
+| P11 | [Determining the informational, navigational, and transactional intent of Web queries](https://doi.org/10.1016/j.ipm.2007.07.015) | Information Processing & Management | 2007 | 572 | useful | About 10% of web queries are navigational |
+| P12 | [ORCAS: 18 Million Clicked Query-Document Pairs for Analyzing Search](https://doi.org/10.1145/3340531.3412779) | ACM International Conference on Information and Knowledge Management (CIKM) | 2020 | 97 | core | 18M real Bing clicks on MS MARCO documents; our navigational test |
+| P13 | [Tranco: A Research-Oriented Top Sites Ranking Hardened Against Manipulation](https://doi.org/10.14722/ndss.2019.23386) | Network and Distributed System Security Symposium | 2019 | 1,141 | useful | The site popularity list behind our FineWeb navigational test |
 
 ### Q. Generative retrieval (3)
 

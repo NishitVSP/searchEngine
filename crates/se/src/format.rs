@@ -53,26 +53,51 @@ impl std::str::FromStr for DocCodec {
 }
 
 /// A field indexed into BM25F: JSON key, weight, and length-normalization `b`.
+///
+/// A `separate` field is indexed as its own terms ([`sep_term`]), with their own idf and
+/// saturation, so its score adds on top of the content score instead of sharing BM25F's
+/// ceiling. Used for evidence like "this page is the homepage of a site with this name".
+/// Query terms are looked up in it one by one; an `exact` field is looked up only with the
+/// whole query joined into one token (in typed order and sorted), so it matches when the
+/// query *is* the field's value, e.g. "google maps" against the token `googlemaps`.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct FieldSpec {
     pub name: String,
     pub weight: f32,
     pub b: f32,
+    #[serde(default)]
+    pub separate: bool,
+    #[serde(default)]
+    pub exact: bool,
 }
 
 impl FieldSpec {
-    /// Parses `name:weight:b`, e.g. `text:1:0.4`.
+    /// Parses `name:weight:b[:sep|:exact]`, e.g. `text:1:0.4`, `home:0.25:0:exact`.
     pub fn parse(s: &str) -> Result<Self> {
         let p: Vec<&str> = s.split(':').collect();
-        if p.len() != 3 {
-            bail!("field spec {s:?} is not name:weight:b");
+        let (separate, exact) = match p.get(3) {
+            None => (false, false),
+            Some(&"sep") => (true, false),
+            Some(&"exact") => (true, true),
+            Some(x) => bail!("field spec {s:?}: unknown flag {x:?} (sep or exact)"),
+        };
+        if p.len() < 3 || p.len() > 4 {
+            bail!("field spec {s:?} is not name:weight:b[:sep]");
         }
         Ok(Self {
             name: p[0].to_string(),
             weight: p[1].parse().context("field weight")?,
             b: p[2].parse().context("field b")?,
+            separate,
+            exact,
         })
     }
+}
+
+/// The dictionary term for `term` in the separate field `field`: a prefix byte no token can
+/// contain keeps it apart from content terms.
+pub fn sep_term(field: &str, term: &str) -> String {
+    format!("\u{1}{field}:{term}")
 }
 
 /// Index bytes by component.

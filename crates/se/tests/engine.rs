@@ -298,3 +298,109 @@ fn bm25_prefers_rare_terms_and_url_matches() {
     assert!(found.contains(&0));
     std::fs::remove_dir_all(out).unwrap();
 }
+
+/// A site's homepage must beat pages that repeat the site's name until BM25F saturates: the
+/// separate `home` field scores outside that ceiling. Concatenation finds a two-word name.
+#[test]
+fn separate_home_field_finds_the_homepage() {
+    let out = tmp("home");
+    let mut lines = Vec::new();
+    for i in 0..200u64 {
+        let spam = "github ".repeat(20);
+        lines.push(serde_json::json!({"id": i, "url": format!("https://spam{i}.example/github-github-login/"),
+            "text": format!("{spam} sign in to github today"), "site": format!("spam{i}")}).to_string());
+    }
+    lines.push(serde_json::json!({"id": 900, "url": "https://github.com/", "text": "where the world builds software",
+        "site": "github", "home": "github", "homet": "github"}).to_string());
+    lines.push(serde_json::json!({"id": 901, "url": "https://www.homedepot.com/", "text": "tools and garden supplies",
+        "site": "homedepot", "home": "homedepot homedepot", "homet": "homedepot homedepot"}).to_string());
+    for i in 0..50u64 {
+        lines.push(serde_json::json!({"id": 1000 + i, "url": format!("https://blog{i}.example/home-depot-coupons"),
+            "text": "home depot coupons home depot deals home depot", "site": format!("blog{i}")}).to_string());
+    }
+    let mut cfg = BuildConfig::new(&out);
+    cfg.threads = 2;
+    cfg.quiet = true;
+    cfg.fields = [
+        "text:1:0.4",
+        "url:10:0.75",
+        "home:0.25:0:exact",
+        "homet:0.25:0:sep",
+    ]
+    .iter()
+    .map(|f| se::format::FieldSpec::parse(f).unwrap())
+    .collect();
+    build(&cfg, lines.into_iter().map(Ok)).unwrap();
+    let mut index = Index::open(&out).unwrap();
+    let top = |index: &Index, q: &str| {
+        let (hits, _) = index.search(q, 1, Algo::BlockMaxScore);
+        index.ext_id(hits[0].doc)
+    };
+    // the home fields off: some spam page scores at least as high as the homepage (saturation)
+    index
+        .opts
+        .set(false, &["home=0".to_string(), "homet=0".to_string()])
+        .unwrap();
+    let (hits, _) = index.search("github", 1000, Algo::Exhaustive);
+    let home = hits
+        .iter()
+        .find(|h| index.ext_id(h.doc) == 900)
+        .unwrap()
+        .score;
+    let spam = hits
+        .iter()
+        .filter(|h| index.ext_id(h.doc) != 900)
+        .map(|h| h.score)
+        .max()
+        .unwrap();
+    assert!(spam >= home, "spam {spam} home {home}");
+    // either home field on: the homepage is first, strictly
+    for on in [["home=1", "homet=0"], ["home=0", "homet=1"]] {
+        let on: Vec<String> = on.iter().map(|s| s.to_string()).collect();
+        index.opts.set(false, &on).unwrap();
+        let (hits, _) = index.search("github", 2, Algo::BlockMaxScore);
+        assert_eq!(index.ext_id(hits[0].doc), 900, "{on:?}");
+        assert!(hits[0].score > hits[1].score);
+    }
+    // a two-word name: the exact field joins the query (its query weight sets the boost's
+    // size, its field weight how term frequency saturates); per-term matching needs --concat
+    index
+        .opts
+        .set(false, &["home=3".to_string(), "homet=0".to_string()])
+        .unwrap();
+    assert_eq!(top(&index, "home depot"), 901);
+    index
+        .opts
+        .set(false, &["home=0".to_string(), "homet=1".to_string()])
+        .unwrap();
+    assert_ne!(top(&index, "home depot"), 901);
+    index
+        .opts
+        .set(true, &["home=0".to_string(), "homet=1".to_string()])
+        .unwrap();
+    assert_eq!(top(&index, "home depot"), 901);
+    // the exact field does not fire on a longer query that only contains the name
+    index
+        .opts
+        .set(false, &["home=1".to_string(), "homet=0".to_string()])
+        .unwrap();
+    let terms: Vec<String> = index
+        .query_terms("github login help")
+        .into_iter()
+        .map(|(t, _)| t)
+        .collect();
+    assert!(!terms.iter().any(|t| t.ends_with(":github")), "{terms:?}");
+    // exactness of block-max pruning is unaffected by the extra terms
+    for q in ["github", "home depot", "github login", "depot"] {
+        let (ex, _) = index.search(q, 10, Algo::Exhaustive);
+        let (bmm, _) = index.search(q, 10, Algo::BlockMaxScore);
+        assert_eq!(bmm, ex, "query {q:?}");
+    }
+    assert!(
+        se::format::FieldSpec::parse("home:1:0:sep")
+            .unwrap()
+            .separate
+    );
+    assert!(se::format::FieldSpec::parse("home:1:0:x").is_err());
+    std::fs::remove_dir_all(out).unwrap();
+}

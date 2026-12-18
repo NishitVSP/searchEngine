@@ -12,10 +12,12 @@ Writes OUT_DIR/summary.json and OUT_DIR/summary.md:
               of the merged top 10, per shard alone, and within the shards' candidate lists (what
               a second-stage ranker can recover), plus the share of queries with a score tie
               between 10th and 11th place
-  navigation  over the whole corpus: the top Tranco domains (at most 1,000) whose homepage is in
-              the corpus; hit@1 = the first result is one of that domain's homepages
+  navigation  over the whole corpus, for two sets of Tranco domains whose homepage is in the
+              corpus: "top", the 1,000 best ranked in the top 10,000, and "mid", up to 1,000
+              of the sample ranked below 10,000; hit@1 = the first result is a homepage of
+              that domain
 """
-import json, re, sys
+import hashlib, json, re, sys
 from collections import defaultdict
 from pathlib import Path
 
@@ -171,9 +173,11 @@ def main(results: Path, queries: Path, out: Path):
     for line in open(queries / "tranco.tsv", encoding="utf-8"):
         dom, r = line.rstrip("\n").split("\t")
         rank[dom] = int(r)
-    targets = sorted((d for d in rank if d in homes), key=rank.get)[:1000]
+    sets = {"top": sorted((d for d in rank if d in homes and rank[d] <= 10_000), key=rank.get)[:1000],
+            "mid": sorted((d for d in rank if d in homes and rank[d] > 10_000),
+                          key=lambda d: hashlib.md5(d.encode()).hexdigest())[:1000]}
     nav = {}
-    for name in ("base-nav", "final-nav"):
+    for (name, (set_name, targets)) in [(n, s) for n in ("base-nav", "final-nav") for s in sets.items()]:
         top = merge_top10(complete, name)
         hit1 = sum(1 for d in targets if top.get(d) and top[d][0] in homes[d])
         rr = sum(next((1 / (i + 1) for i, x in enumerate(top.get(d, [])) if x in homes[d]), 0) for d in targets)
@@ -186,8 +190,9 @@ def main(results: Path, queries: Path, out: Path):
                 if homes[d] & ids:
                     n_local += 1
                     local += bool(t.get(d)) and t[d][0] in homes[d]
-        nav[name] = {"targets": len(targets), "hit@1": hit1 / max(1, len(targets)), "MRR@10": rr / max(1, len(targets)),
-                     "per_shard_hit@1": local / max(1, n_local), "per_shard_pairs": n_local}
+        nav[f"{name}-{set_name}"] = {"targets": len(targets), "hit@1": hit1 / max(1, len(targets)),
+                                     "MRR@10": rr / max(1, len(targets)),
+                                     "per_shard_hit@1": local / max(1, n_local), "per_shard_pairs": n_local}
 
     total = sum(r["pages"] or 0 for r in per_shard if r["shard"] in {s.name for s in complete})
     mean = lambda k: (sum(r[k] * r["pages"] for r in per_shard if r[k] and r["pages"])
@@ -211,9 +216,9 @@ def main(results: Path, queries: Path, out: Path):
                   + ("reference" if q is None else
                      f"{q['recall_of_top10']:.3f} / {q['per_shard_recall']:.3f} / {q['candidate_recall']:.3f}")
                   + f" | {ties[c]:.3f} |")
-    md += ["", f"Navigation over the whole corpus ({len(targets)} domains): "
-           + ", ".join(f"{k} hit@1 {v['hit@1']:.3f} (per shard {v['per_shard_hit@1']:.3f}), MRR@10 {v['MRR@10']:.3f}"
-                       for k, v in nav.items()), "",
+    md += ["", "| Navigation | domains | hit@1 | per shard hit@1 | MRR@10 |", "|---|---:|---:|---:|---:|"]
+    md += [f"| {k} | {v['targets']} | {v['hit@1']:.3f} | {v['per_shard_hit@1']:.3f} | {v['MRR@10']:.3f} |" for k, v in nav.items()]
+    md += ["",
            "| Shard | CPU | pages | B/page built → final | build s (pages/s) | bisection s | peak GB | final p50 / p99 ms |",
            "|---|---|---:|---:|---:|---:|---:|---:|"]
     for r in per_shard:

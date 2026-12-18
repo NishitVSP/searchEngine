@@ -347,7 +347,7 @@ Nothing is paid, and no cloud account with a card is used. Compute comes from:
   | Merged top 10 vs. exhaustive, recall | final 0.77 ± 0.03; budget 8 ranges 0.22 ± 0.03, 16 ranges 0.38 ± 0.04 |
   | Navigational hit@1 over 100M | 0.78 ± 0.05 (0.81 at 6M) |
 
-- **Result** ([RESULTS.md](RESULTS.md), Phase 3): 104.9M pages in 43 minutes. Size, latency, fan-out tail and work-budget recall met their predictions. Build and bisection were 3x faster than predicted. Merged recall (0.70 vs 0.77) is explained by score ties, with 98% of the exhaustive top 10 in the candidate lists. **Navigational hit@1 fell to 0.13**: brand-stuffed pages outrank homepages at scale, so a root-URL prior (J14) and anchor text (M06) move ahead of Phase 4. The laptop shard is still to do.
+- **Result** ([RESULTS.md](RESULTS.md), Phase 3): 104.9M pages in 43 minutes. Size, latency, fan-out tail and work-budget recall met their predictions. Build and bisection were 3x faster than predicted. Merged recall (0.70 vs 0.77) is explained by score ties, with 98% of the exhaustive top 10 in the candidate lists. **Navigational hit@1 fell to 0.13**: brand-stuffed pages outrank homepages at scale, so a root-URL prior (J14) and anchor text (M06) move ahead of Phase 4. Design, scenarios and pre-registered predictions: [NAVIGATION.md](NAVIGATION.md). The laptop shard is still to do.
 
 ### Phase 4: AI-1 page encoder and ranking (2-3 weeks)
 - Generate training queries with an LLM over our corpus (R06); label with an LLM, hand-check a sample (P05).

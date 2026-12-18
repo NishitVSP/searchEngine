@@ -56,6 +56,49 @@ pub struct Index {
     docs: Mmap,
     origin: Option<Mmap>,
     analyzer: Analyzer,
+    pub opts: QueryOpts,
+}
+
+/// How a query string becomes weighted terms.
+#[derive(Clone, Debug, Default)]
+pub struct QueryOpts {
+    /// A query of 2-4 words also looks up its words joined ("home depot" -> "homedepot"),
+    /// to match a site name.
+    pub concat: bool,
+    /// Separate fields to look query terms up in, with a weight (0: skip the field) and
+    /// whether the field is exact (whole query as one token).
+    pub sep_fields: Vec<(String, u32, bool)>,
+}
+
+impl QueryOpts {
+    /// Defaults for an index: every separate field with weight 1, no concatenation.
+    pub fn for_meta(meta: &Meta) -> Self {
+        Self {
+            concat: false,
+            sep_fields: meta
+                .fields
+                .iter()
+                .filter(|f| f.separate)
+                .map(|f| (f.name.clone(), 1, f.exact))
+                .collect(),
+        }
+    }
+
+    /// Applies `--concat` and `--sep-weight NAME=W` settings.
+    pub fn set(&mut self, concat: bool, sep_weights: &[String]) -> Result<()> {
+        self.concat = concat;
+        for s in sep_weights {
+            let (name, w) = s
+                .split_once('=')
+                .with_context(|| format!("sep weight {s:?} is not NAME=W"))?;
+            let w: u32 = w.parse().with_context(|| format!("sep weight {s:?}"))?;
+            match self.sep_fields.iter_mut().find(|(n, _, _)| n == name) {
+                Some(e) => e.1 = w,
+                None => bail!("{name:?} is not a separate field of this index"),
+            }
+        }
+        Ok(())
+    }
 }
 
 impl Index {
@@ -77,6 +120,7 @@ impl Index {
                 None
             },
             analyzer: Analyzer::english(),
+            opts: QueryOpts::for_meta(&meta),
             meta,
         })
     }
@@ -117,7 +161,8 @@ impl Index {
         &self.analyzer
     }
 
-    /// Distinct query terms with their counts, in first-seen order.
+    /// Distinct query terms with their weights (counts), in first-seen order; then, per
+    /// [`QueryOpts`], the words joined, and every term's variant in each separate field.
     pub fn query_terms(&self, q: &str) -> Vec<(String, u32)> {
         let mut v: Vec<(String, u32)> = Vec::new();
         self.analyzer
@@ -125,6 +170,44 @@ impl Index {
                 Some(e) => e.1 += 1,
                 None => v.push((t.to_owned(), 1)),
             });
+        let mut words: Vec<String> = Vec::new();
+        crate::analysis::tokens(q, |t, _, _| words.push(t.to_owned()));
+        if self.opts.concat && (2..=4).contains(&words.len()) {
+            self.analyzer.terms(&words.concat(), |t| {
+                if !v.iter().any(|(x, _)| x == t) {
+                    v.push((t.to_owned(), 1));
+                }
+            });
+        }
+        // the whole query as one token, in typed and in sorted order (stopwords kept)
+        let mut whole: Vec<String> = Vec::new();
+        if (1..=4).contains(&words.len()) {
+            let mut sorted = words.clone();
+            sorted.sort();
+            for joined in [words.concat(), sorted.concat()] {
+                self.analyzer.terms(&joined, |t| {
+                    if !whole.iter().any(|x| x == t) {
+                        whole.push(t.to_owned());
+                    }
+                });
+            }
+        }
+        let base = v.len();
+        for (field, w, exact) in &self.opts.sep_fields {
+            if *w == 0 {
+                continue;
+            }
+            if *exact {
+                for t in &whole {
+                    v.push((format::sep_term(field, t), *w));
+                }
+            } else {
+                for i in 0..base {
+                    let (t, c) = (&v[i].0, v[i].1);
+                    v.push((format::sep_term(field, t), c * w));
+                }
+            }
+        }
         v
     }
 

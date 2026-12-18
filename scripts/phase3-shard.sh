@@ -8,6 +8,9 @@
 #        COLD      1: also measure with the index evicted from the page cache (index > RAM)
 #        FW_PATH   FineWeb folder (default sample/100BT); FW_TMP, FW_KEEP=1 to read parquet files
 #                  already on disk without deleting them
+#        FIELDS    index fields, e.g. "text:1:0.4 url:10:0.75 home:0.25:0:exact" (default: text, url)
+#        SITE_FIELDS=1  add the site/home/homet fields (NAVIGATION.md); POP=FILE popularity ranks
+#        SEARCH_FLAGS   extra search flags, e.g. "--concat --sep-weight home=2"
 #        THREADS, PRUNE, IMPACT_BITS, BP_CHUNK
 # Outputs in OUT_DIR: machine.txt, stream.json, homepages.tsv, {base,final}-index.{json,log},
 # hybrid-index.json, and per measurement NAME.json (latency report), NAME.times (per-query ms),
@@ -28,6 +31,10 @@ BP_CHUNK="${BP_CHUNK:-1000000}"
 FW_PATH="${FW_PATH:-sample/100BT}"
 FW_TMP="${FW_TMP:-$WORK/tmp}"
 KEEP_ARG=""; if [ "${FW_KEEP:-0}" = 1 ]; then KEEP_ARG=--keep; fi
+FIELD_ARGS=(); for f in ${FIELDS:-}; do FIELD_ARGS+=(--field "$f"); done
+SITE_ARGS=(); if [ "${SITE_FIELDS:-0}" = 1 ]; then SITE_ARGS+=(--site-fields); fi
+if [ -n "${POP:-}" ]; then SITE_ARGS+=(--pop "$POP"); fi
+read -r -a SFLAGS <<< "${SEARCH_FLAGS:-}"
 export CARGO_TARGET_DIR="${CARGO_TARGET_DIR:-$HOME/se-target}"
 mkdir -p "$OUT" "$WORK"
 cargo build --release -q -p se
@@ -42,8 +49,8 @@ measure() {  # index dir, name, queries file, extra search args...
   local idx=$1 name=$2 q=$3; shift 3
   cat "$idx"/* > /dev/null
   sleep 10
-  "$SE" search --index "$idx" --queries "$q" --threads "$THREADS" --k 10 "$@" > /dev/null
-  "$SE" search --index "$idx" --queries "$q" --threads "$THREADS" --k 10 \
+  "$SE" search --index "$idx" --queries "$q" --threads "$THREADS" --k 10 "${SFLAGS[@]}" "$@" > /dev/null
+  "$SE" search --index "$idx" --queries "$q" --threads "$THREADS" --k 10 "${SFLAGS[@]}" \
     --run "$OUT/$name.trec" --times "$OUT/$name.times" "$@" > "$OUT/$name.json"
 }
 measure_cold() {
@@ -51,14 +58,14 @@ measure_cold() {
   python -I -c 'import os, sys
 for p in sys.argv[1:]:
     fd = os.open(p, os.O_RDONLY); os.posix_fadvise(fd, 0, 0, os.POSIX_FADV_DONTNEED); os.close(fd)' "$idx"/*
-  "$SE" search --index "$idx" --queries "$q" --threads "$THREADS" --k 10 \
+  "$SE" search --index "$idx" --queries "$q" --threads "$THREADS" --k 10 "${SFLAGS[@]}" \
     --run "$OUT/$name.trec" --times "$OUT/$name.times" "$@" > "$OUT/$name.json"
 }
 
 # 1. Build (S4): FineWeb parquet -> JSONL -> indexer, through a pipe.
 python -I python/fineweb_stream.py --path "$FW_PATH" --first "$FIRST" --count "$COUNT" --limit "$LIMIT" \
-    --tmp "$FW_TMP" $KEEP_ARG --homepages "$OUT/homepages.tsv" --stats "$OUT/stream.json" \
-  | /usr/bin/time -v "$SE" index --corpus /dev/stdin --out "$base" --threads "$THREADS" \
+    --tmp "$FW_TMP" $KEEP_ARG "${SITE_ARGS[@]}" --homepages "$OUT/homepages.tsv" --stats "$OUT/stream.json" \
+  | /usr/bin/time -v "$SE" index --corpus /dev/stdin --out "$base" --threads "$THREADS" "${FIELD_ARGS[@]}" \
     > "$OUT/base-index.json" 2> "$OUT/base-index.log"
 rm -rf "$WORK/tmp"
 

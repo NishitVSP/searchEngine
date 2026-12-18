@@ -46,6 +46,8 @@ The `se` command:
 | `se search ... --ranges 64 --budget 16` | Anytime ranking with a per-query work budget |
 | `se route-features --index IDX --queries q.tsv --out f.jsonl` | Per-range bounds and score mass, for routers |
 | `se search ... --times q.times` | Also write each query's latency, to compose shard fan-out |
+| `se index ... --field home:0.25:0:exact --field homet:0.25:0:sep` | Separately scored fields: a site's name on its homepage ([NAVIGATION.md](NAVIGATION.md)) |
+| `se search ... --concat --sep-weight home=2` | Also match a query's words joined (`homedepot`); size of the homepage boost |
 
 ## Quick start (Windows + WSL Ubuntu)
 
@@ -67,6 +69,8 @@ bash scripts/phase2.sh
 # Phase 3 (on GitHub, not the laptop): 100M pages as 20 shards on free runners, ~3-4 hours
 #   gh workflow run phase3 -f shards=2 -f limit=50000    # smoke test first, ~15 minutes
 #   gh workflow run phase3                                # full run; results in the phase3-results artifact
+# Navigational search (NAVIGATION.md): MS MARCO documents + ORCAS clicks, one runner per configuration
+#   gh workflow run navexp
 # Demo: index the first 10M FineWeb pages (~20 GB download), then search at http://localhost:8080
 # (PAGES=6000000 for a smaller run; needs ~5 GB RAM)
 bash scripts/demo.sh

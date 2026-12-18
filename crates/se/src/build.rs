@@ -81,6 +81,15 @@ struct RawDoc<'a> {
     text: Cow<'a, str>,
     #[serde(default, borrow)]
     anchor: Cow<'a, str>,
+    /// Site name from the URL (registrable domain label, subdomain labels).
+    #[serde(default, borrow)]
+    site: Cow<'a, str>,
+    /// The site name on a site's root page, empty elsewhere.
+    #[serde(default, borrow)]
+    home: Cow<'a, str>,
+    /// The site name's words on a site's root page (for per-term matching).
+    #[serde(default, borrow)]
+    homet: Cow<'a, str>,
 }
 
 impl RawDoc<'_> {
@@ -90,6 +99,9 @@ impl RawDoc<'_> {
             "title" => &self.title,
             "text" | "body" => &self.text,
             "anchor" => &self.anchor,
+            "site" => &self.site,
+            "home" => &self.home,
+            "homet" => &self.homet,
             _ => "",
         }
     }
@@ -144,8 +156,15 @@ fn invert_docs(
         ids.push(d.id);
         for (fi, spec) in fields.iter().enumerate() {
             let mut len = 0u32;
+            let mut key = String::new();
             an.terms_cached(d.field(&spec.name), cache, |t| {
                 len += 1;
+                let t = if spec.separate {
+                    key = format::sep_term(&spec.name, t);
+                    key.as_str()
+                } else {
+                    t
+                };
                 let acc = terms.entry_ref(t).or_default();
                 if acc.docs.last() != Some(&doc) {
                     acc.docs.push(doc);
