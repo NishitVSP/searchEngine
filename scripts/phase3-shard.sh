@@ -11,6 +11,8 @@
 #        FIELDS    index fields, e.g. "text:1:0.4 url:10:0.75 home:0.25:0:exact" (default: text, url)
 #        SITE_FIELDS=1  add the site/home/homet fields (NAVIGATION.md); POP=FILE popularity ranks
 #        SEARCH_FLAGS   extra search flags, e.g. "--concat --sep-weight home=2"
+#        NAV_VARIANTS   more navigational runs, "name:flags;name:flags" (flags override
+#                       SEARCH_FLAGS), each as base-nav-NAME and final-nav-NAME
 #        THREADS, PRUNE, IMPACT_BITS, BP_CHUNK
 # Outputs in OUT_DIR: machine.txt, stream.json, homepages.tsv, {base,final}-index.{json,log},
 # hybrid-index.json, and per measurement NAME.json (latency report), NAME.times (per-query ms),
@@ -71,8 +73,18 @@ rm -rf "$WORK/tmp"
 
 # 2. The index as built (S1 bytes, S3 latency): the exhaustive reference top 10.
 if [ "$COLD" = 1 ]; then measure_cold "$base" base-dev-cold "$QDIR/dev.tsv"; fi
+nav_variants() {  # index dir, prefix
+  local v name flags
+  IFS=';' read -r -a vs <<< "${NAV_VARIANTS:-}"
+  for v in "${vs[@]}"; do
+    name=${v%%:*} flags=${v#*:}
+    read -r -a f <<< "$flags"
+    measure "$1" "$2-nav-$name" "$QDIR/nav.tsv" "${f[@]}"
+  done
+}
 measure "$base" base-dev "$QDIR/dev.tsv"
 measure "$base" base-nav "$QDIR/nav.tsv"
+nav_variants "$base" base
 if [ "$FINAL" != 1 ]; then echo done; exit 0; fi
 
 # 3. Production layout: bisection order, pruning, 6-bit impacts; then the same measurements and
@@ -83,6 +95,7 @@ if [ "$FINAL" != 1 ]; then echo done; exit 0; fi
 rm -rf "$base"
 measure "$final" final-dev "$QDIR/dev.tsv"
 measure "$final" final-nav "$QDIR/nav.tsv"
+nav_variants "$final" final
 for b in 8 16; do
   measure "$final" "any-b$b" "$QDIR/dev.tsv" --ranges 64 --budget "$b"
 done

@@ -177,7 +177,9 @@ def main(results: Path, queries: Path, out: Path):
             "mid": sorted((d for d in rank if d in homes and rank[d] > 10_000),
                           key=lambda d: hashlib.md5(d.encode()).hexdigest())[:1000]}
     nav = {}
-    for (name, (set_name, targets)) in [(n, s) for n in ("base-nav", "final-nav") for s in sets.items()]:
+    nav_names = sorted({p.stem for sd in complete for p in sd.glob("*-nav*.trec")},
+                       key=lambda n: (not n.startswith("base"), n))
+    for (name, (set_name, targets)) in [(n, s) for n in nav_names for s in sets.items()]:
         top = merge_top10(complete, name)
         hit1 = sum(1 for d in targets if top.get(d) and top[d][0] in homes[d])
         rr = sum(next((1 / (i + 1) for i, x in enumerate(top.get(d, [])) if x in homes[d]), 0) for d in targets)
