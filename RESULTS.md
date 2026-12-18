@@ -49,7 +49,7 @@ Measured numbers, phase by phase. Each feeds [cost_model.py](cost_model.py) once
 | FineWeb top sites, popularity | 0.60-0.85 | 0.971-0.979 | Missed: better (favourable queries, above) |
 | FineWeb less popular sites | 0.55-0.85 | 0.969-0.971 | Missed: better |
 | ORCAS MRR@10 | +0.10 or more | homepage field +0.024; link text +0.147 | Missed by the homepage field; met by link text |
-| Link text on top of the homepage field | a further +0.03 | not run: E1 had no such configuration | Open: E1b |
+| Link text on top of the homepage field | a further +0.03 | E1b: +0.010 over link text alone (0.253 → 0.263) | Missed |
 | TREC DL within ±0.01 | | exact field 0.000; link text +0.004 / +0.014 | Met by the adopted settings |
 | MS MARCO dev within ±0.005 | | exact field 0.000; link text +0.006 | Met (link text slightly better) |
 | Bytes/page, final layout | +3% or less | +2.8% (hybrid codec +3.1%) | Met |
@@ -64,7 +64,37 @@ Measured numbers, phase by phase. Each feeds [cost_model.py](cost_model.py) once
 
 - **The adopted setting costs nothing measurable.** Ordinary queries rarely hit a site name, so the extra lookups find nothing to score. Its top-10 overlap with exhaustive search is unchanged (0.743), and site-name queries over these 21M pages reach hit@1 0.99-1.00.
 - **The per-word field is the expensive one.** Its p50 rose 34-43% per shard in the final layout (37-52% as built), above the predicted 15-35%. That is a second reason, besides quality, to keep it off until the intent model can gate it.
-- **Still open: E1b** (link text and the exact homepage field together on real Bing queries).
+
+**E1b: link text and the homepage field together; which real queries each one finds** ([run 50345785438](https://github.com/NishitVSP/searchEngine/actions/runs/50345785438), [runs/navexp-e1b/summary.md](runs/navexp-e1b/summary.md)). The 5,000 ORCAS dev queries are split by how the query relates to the clicked site's name:
+- **exact (3.4%):** the query is the site's name ("tmz", "j. d. power");
+- **name+words (37%):** it contains the name with other words ("dodge rams", "tunein kostenlos");
+- **other (60%):** neither ("h20 american water" → amwater.com, typos, descriptions).
+
+| hit@1 on ORCAS dev | exact | name+words | other | all (MRR@10) | DL19 / DL20 nDCG@10 |
+|---|---:|---:|---:|---:|---:|
+| Fields off | 0.30 | 0.12 | 0.03 | 0.07 (0.106) | 0.525 / 0.533 |
+| Exact homepage field | **0.92** | 0.13 | 0.03 | 0.10 (0.130) | 0.525 / 0.533 |
+| Link text (weight 3) + exact field | 0.91 | 0.25 | 0.13 | 0.20 (0.263) | 0.529 / 0.547 |
+| **Link text (weight 10) + exact field, selected** | 0.91 | 0.26 | 0.15 | 0.21 (0.283) | 0.528 / 0.530 |
+| Same + per-word homepage field | 0.89 | **0.54** | 0.11 | 0.30 (0.367) | **0.449** / 0.495 |
+
+- **Each signal covers a different class.** The exact homepage field solves the exact class (0.30 → 0.92), but that is only 3.4% of real navigational queries. Link text is what moves the other 97%.
+- **The rule fixed in advance picks link text at weight 10** with the exact field: ORCAS dev MRR@10 0.283, test 0.286. Against the base, DL19 is +0.003, DL20 −0.003 and dev MRR@100 −0.004, all inside the limits.
+  - The rule chose weight 3 for the homepage field; weights 2 and 3 tie to the fourth decimal.
+  - Production keeps weight 2, the one measured at 105M pages and in E2c.
+- **The largest gap left is name+words (37%).** Matching single words against site names reaches 0.54 there, but costs DL19 0.08 on ordinary queries.
+  - With a perfect intent detector, ORCAS MRR@10 would rise from 0.283 to 0.367 at no cost to DL. That is the measured prize for AI-3's intent model (Phase 7).
+- **Against the predictions** ([NAVIGATION.md](NAVIGATION.md), section 9):
+
+| Prediction | Predicted | Measured | Verdict |
+|---|---|---|---|
+| ORCAS dev MRR@10, link text + exact field | 0.27–0.30 | 0.263 (weight 3); 0.283 (weight 10) | Missed at weight 3, met at weight 10 |
+| DL19 within 0.01 of link text alone (0.529) | | 0.529 / 0.528 | Met |
+| Link text weight 10 vs 3 | higher ORCAS, lower DL19 | ORCAS +0.020; DL19 −0.001, DL20 −0.017 | Met |
+| Exact class share of ORCAS | 5–20% | 3.4% | Missed: smaller |
+| Exact class hit@1 with the exact field | ≥ 0.5 | 0.92 | Met |
+| Adopted setting latency (E2c) | mean, p99 ≤ +5% | ≤ +1.1% | Met |
+| Per-word field latency (E2c) | p50 +15% to +35% | +34% to +43% | Missed: costlier |
 
 ## Phase 3: 105M pages on 20 free GitHub runners (18 Dec 2026)
 

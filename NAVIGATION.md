@@ -116,7 +116,7 @@ Full tables: [RESULTS.md](RESULTS.md), "Navigational search at scale".
 - **Why FineWeb and ORCAS disagree:** FineWeb's queries are domain labels, exactly what the homepage field holds; real queries often are not. E1b measures how often.
 
 **Adopted:**
-- Index: site, homepage and per-word homepage fields with popularity buckets; link text as an ordinary field (weight 3, b 0.6) wherever the crawl has links.
+- Index: site, homepage and per-word homepage fields with popularity buckets; link text as an ordinary field wherever the crawl has links (weight 10, b 0.6 after E1b; it was 3).
 - Query: exact homepage field at weight 2 and query concatenation on every query; per-word homepage field off until AI-3 can tell navigational queries apart; site field off.
 
 ## 9. Follow-up experiments (predictions fixed before running)
@@ -137,3 +137,11 @@ Full tables: [RESULTS.md](RESULTS.md), "Navigational search at scale".
 | Exact class hit@1 with the exact homepage field | 0.5 or more |
 | Per-shard latency, adopted setting vs fields off | mean +5% or less, p99 +5% or less |
 | Per-shard latency, per-word field on vs off | p50 +15% to +35% |
+
+**Results (19 Dec 2026), details in [RESULTS.md](RESULTS.md):**
+- **E1b:** link text plus the exact field reaches ORCAS dev MRR@10 0.263 at weight 3 and 0.283 at weight 10. The rule selects weight 10 with DL inside its limits.
+  - Exact-name queries are only 3.4% of ORCAS, and the exact field lifts them to 0.92 hit@1.
+  - Queries with the name plus other words (37%) are the gap left. Per-word matching would lift them to 0.54 but costs DL19 0.08, so it waits for the intent model (AI-3).
+- **E2c:** the adopted setting costs ≤ 1.1% latency. The per-word field adds 34-43% at p50.
+- Verdicts: 4 met, 3 missed. The exact class is smaller than predicted, link text at weight 3 fell short of the range, and the per-word field costs more latency than predicted.
+
