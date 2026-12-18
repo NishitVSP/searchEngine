@@ -75,6 +75,11 @@ def main():
 
     threading.Thread(target=fetch, daemon=True).start()
 
+    try:  # hand freed Arrow memory back to the OS at once (the laptop has 7.7 GB)
+        import pyarrow as pa
+        pa.jemalloc_set_decay_ms(0)
+    except Exception:
+        pass
     out = sys.stdout.buffer
     pages, text_bytes, homes, t0 = 0, 0, 0, time.time()
     done = False
@@ -87,7 +92,9 @@ def main():
                 raise item
             idx, name, local = item
             row = 0
-            for batch in pq.ParquetFile(local).iter_batches(batch_size=20_000, columns=["url", "text"]):
+            # stream column pages instead of whole row groups, so memory stays ~100s of MB
+            pf = pq.ParquetFile(local, pre_buffer=False, buffer_size=1 << 22)
+            for batch in pf.iter_batches(batch_size=4_000, columns=["url", "text"], use_threads=False):
                 for url, text in zip(batch.column("url").to_pylist(), batch.column("text").to_pylist()):
                     doc = idx * ID_STRIDE + row
                     row += 1
