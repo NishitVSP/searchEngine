@@ -2,6 +2,22 @@
 
 Measured numbers, phase by phase. Each feeds [cost_model.py](cost_model.py) once our own engine produces it.
 
+## Phase 4, first experiments: learned term weights (19 Dec 2026)
+
+Details, scenarios and predictions are in [LEARNED.md](LEARNED.md).
+
+- **E4a, published learned sparse models in our engine** ([runs/phase4-e4a](runs/phase4-e4a)):
+  - Our engine reproduces BM25 and SPLADE++ on MS MARCO to within 0.003.
+  - Learned weights add +0.14 to +0.25 nDCG@10 on TREC DL. At BM25's own index size, uniCOIL without expansion is +0.15.
+  - They cost 1.3-4.4x BM25's query time. SPLADE++ costs 79x, because its expanded queries defeat block-max skipping.
+  - Priced at 100B pages, only DeepImpact pruned to 80% stays under $30k ($25.7k). Its docT5query expansion at indexing is not affordable.
+- **E4b, encoder throughput** ([runs/phase4-e4b](runs/phase4-e4b)):
+  - A single-pass sparse encoder does 92-247 pages/s at 512 tokens on the laptop GPU, ~1,500 per server GPU by spec sheet.
+  - The cost model now has 6 encoder GPUs instead of 4: **$20,573/month**, P(< $30k) 61%.
+- **Next, E4c:** an inference-free encoder (OpenSearch doc-v2-mini, Apache-2.0).
+  - Its queries are one weight per token, with no query model and no expansion.
+  - All 8.8M MS MARCO passages are encoded (838/s on the laptop GPU). Indexing and scoring run after the 40M-page laptop shard.
+
 ## Navigational search at scale (18 Dec 2026)
 
 **Question:** Phase 3 found that a site's homepage is first for its name only 13% of the time over 105M pages. Do the fixes from [NAVIGATION.md](NAVIGATION.md) (separately scored homepage fields, site popularity, link text) restore it without hurting ordinary queries?
