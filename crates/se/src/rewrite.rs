@@ -349,55 +349,85 @@ fn bisection(src: &Index, cur: &[u32], cfg: &BpConfig) -> Result<Vec<u32>> {
 
 // ---------------------------------------------------------------- pruning
 
+/// Postings held in memory at once while computing pruning thresholds (1 byte each).
+pub const PRUNE_RANGE_POSTINGS: u64 = 1 << 30;
+
 /// Per page, the smallest impact it keeps so that kept impacts carry >= `mass` of its total.
-fn prune_thresholds(src: &Index, mass: f64) -> Result<Vec<u8>> {
+///
+/// Pages are taken in consecutive doc-id ranges holding at most `range_postings` postings, with
+/// one decode pass over the index per range, so memory stays bounded at any index size (a 40M-page
+/// shard has ~8B postings). The thresholds do not depend on the range size.
+pub fn prune_thresholds(src: &Index, mass: f64, range_postings: u64) -> Result<Vec<u8>> {
     if src.meta.impact_bits > 8 {
         bail!("pruning needs impacts of at most 8 bits");
     }
     let n = src.meta.docs as usize;
-    let mut off = vec![0u64; n + 1];
+    let mut count = vec![0u32; n];
     src.for_each_list(|_, l| {
         for d in l.decode_all().0 {
-            off[d as usize + 1] += 1;
+            count[d as usize] += 1;
         }
         Ok(())
     })?;
-    for i in 0..n {
-        off[i + 1] += off[i];
-    }
-    let mut fill: Vec<u64> = off[..n].to_vec();
-    let mut imps = vec![0u8; off[n] as usize];
-    src.for_each_list(|_, l| {
-        let (docs, q) = l.decode_all();
-        for (d, q) in docs.into_iter().zip(q) {
-            let f = &mut fill[d as usize];
-            imps[*f as usize] = q as u8;
-            *f += 1;
+    let mut thr = vec![0u8; n];
+    let mut lo = 0usize;
+    while lo < n {
+        let (mut hi, mut total) = (lo, 0u64);
+        while hi < n && (hi == lo || total + count[hi] as u64 <= range_postings) {
+            total += count[hi] as u64;
+            hi += 1;
         }
-        Ok(())
-    })?;
-    drop(fill);
-    Ok((0..n)
-        .into_par_iter()
-        .map(|d| {
-            let s = &imps[off[d] as usize..off[d + 1] as usize];
-            let mut hist = [0u32; 256];
-            let mut total = 0u64;
-            for &q in s {
-                hist[q as usize] += 1;
-                total += q as u64;
-            }
-            let target = mass * total as f64;
-            let mut kept = 0u64;
-            for q in (1..256).rev() {
-                kept += q as u64 * hist[q] as u64;
-                if kept as f64 >= target {
-                    return q as u8;
+        let m = hi - lo;
+        let mut off = vec![0u64; m + 1];
+        for i in 0..m {
+            off[i + 1] = off[i] + count[lo + i] as u64;
+        }
+        let mut fill: Vec<u64> = off[..m].to_vec();
+        let mut imps = vec![0u8; off[m] as usize];
+        src.for_each_list(|_, l| {
+            let (docs, q) = l.decode_all();
+            let a = docs.partition_point(|&d| (d as usize) < lo);
+            for (&d, &q) in docs[a..].iter().zip(&q[a..]) {
+                let d = d as usize;
+                if d >= hi {
+                    break;
                 }
+                let f = &mut fill[d - lo];
+                imps[*f as usize] = q as u8;
+                *f += 1;
             }
-            0
-        })
-        .collect())
+            Ok(())
+        })?;
+        drop(fill);
+        thr[lo..hi]
+            .par_iter_mut()
+            .enumerate()
+            .for_each(|(i, t)| *t = threshold(&imps[off[i] as usize..off[i + 1] as usize], mass));
+        if lo > 0 || hi < n {
+            eprintln!("  pruning thresholds for docs {lo}..{hi}");
+        }
+        lo = hi;
+    }
+    Ok(thr)
+}
+
+/// The smallest impact in `s` such that impacts at or above it carry >= `mass` of the total.
+fn threshold(s: &[u8], mass: f64) -> u8 {
+    let mut hist = [0u32; 256];
+    let mut total = 0u64;
+    for &q in s {
+        hist[q as usize] += 1;
+        total += q as u64;
+    }
+    let target = mass * total as f64;
+    let mut kept = 0u64;
+    for q in (1..256).rev() {
+        kept += q as u64 * hist[q] as u64;
+        if kept as f64 >= target {
+            return q as u8;
+        }
+    }
+    0
 }
 
 // ---------------------------------------------------------------- rewrite
@@ -435,7 +465,7 @@ pub fn rewrite(src_dir: &Path, cfg: &RewriteConfig) -> Result<Meta> {
 
     let t = Instant::now();
     let thr = match cfg.prune_mass {
-        Some(m) => Some(prune_thresholds(&src, m)?),
+        Some(m) => Some(prune_thresholds(&src, m, PRUNE_RANGE_POSTINGS)?),
         None => None,
     };
     let prune_seconds = t.elapsed().as_secs_f64();

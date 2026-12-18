@@ -16,6 +16,7 @@
 #        DEV_VARIANTS   the dev queries again with other flags, same format, each as
 #                       base-dev-NAME and final-dev-NAME (same machine, so latencies compare)
 #        THREADS, PRUNE, IMPACT_BITS, BP_CHUNK
+#        BUILD_THREADS, MEM_MB  indexer threads and inversion memory (less RAM on the laptop)
 # Outputs in OUT_DIR: machine.txt, stream.json, homepages.tsv, {base,final}-index.{json,log},
 # hybrid-index.json, and per measurement NAME.json (latency report), NAME.times (per-query ms),
 # NAME.trec (top 10 per query, global page ids).
@@ -32,6 +33,8 @@ THREADS="${THREADS:-$(nproc)}"
 PRUNE="${PRUNE:-0.95}"
 IMPACT_BITS="${IMPACT_BITS:-6}"
 BP_CHUNK="${BP_CHUNK:-1000000}"
+BUILD_THREADS="${BUILD_THREADS:-$THREADS}"
+MEM_MB="${MEM_MB:-2048}"
 FW_PATH="${FW_PATH:-sample/100BT}"
 FW_TMP="${FW_TMP:-$WORK/tmp}"
 KEEP_ARG=""; if [ "${FW_KEEP:-0}" = 1 ]; then KEEP_ARG=--keep; fi
@@ -69,7 +72,7 @@ for p in sys.argv[1:]:
 # 1. Build (S4): FineWeb parquet -> JSONL -> indexer, through a pipe.
 python -I python/fineweb_stream.py --path "$FW_PATH" --first "$FIRST" --count "$COUNT" --limit "$LIMIT" \
     --tmp "$FW_TMP" $KEEP_ARG "${SITE_ARGS[@]}" --homepages "$OUT/homepages.tsv" --stats "$OUT/stream.json" \
-  | /usr/bin/time -v "$SE" index --corpus /dev/stdin --out "$base" --threads "$THREADS" "${FIELD_ARGS[@]}" \
+  | /usr/bin/time -v "$SE" index --corpus /dev/stdin --out "$base" --threads "$BUILD_THREADS" --mem-mb "$MEM_MB" "${FIELD_ARGS[@]}" \
     > "$OUT/base-index.json" 2> "$OUT/base-index.log"
 rm -rf "$WORK/tmp"
 

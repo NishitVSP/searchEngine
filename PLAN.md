@@ -349,6 +349,21 @@ Nothing is paid, and no cloud account with a card is used. Compute comes from:
 
 - **Result** ([RESULTS.md](RESULTS.md), Phase 3): 104.9M pages in 43 minutes. Size, latency, fan-out tail and work-budget recall met their predictions. Build and bisection were 3x faster than predicted. Merged recall (0.70 vs 0.77) is explained by score ties, with 98% of the exhaustive top 10 in the candidate lists. **Navigational hit@1 fell to 0.13**: brand-stuffed pages outrank homepages at scale, so a root-URL prior (J14) and anchor text (M06) move ahead of Phase 4. Design, scenarios and pre-registered predictions: [NAVIGATION.md](NAVIGATION.md). The laptop shard is still to do.
 - **Navigation result** ([RESULTS.md](RESULTS.md)): over 105M pages the exact homepage field with popularity brings hit@1 back to 0.97 (+2.8% bytes/page). On real Bing queries (ORCAS) link text is the lever: MRR@10 0.106 → 0.253 with ordinary queries unharmed, while the homepage field adds only +0.024. So Phase 6's crawler must keep link text, and sorting outlinks to their targets is now a cost line. Per-word homepage matching hurts ordinary queries and waits for AI-3's intent model. Follow-ups E1b and E2c are pre-registered in NAVIGATION.md, section 9.
+- **Laptop shard, pre-registered predictions** (written 18 Dec 2026, before the run).
+  - Setup: 40M pages from FineWeb sample-100BT files 0–38, the same fields and queries as E2c, on the laptop (12 threads, 7.7 GB RAM).
+  - The final index (~12 GB) is larger than RAM, so this is the first shard that cannot be fully cached.
+  - Two memory fixes come first: pruning thresholds are computed over ranges of ≤ 1B postings (it held every posting before, ~8 GB here), and the indexer runs on 6 threads with 1.5 GB of inversion memory.
+
+  | 40M-page shard on the laptop | Prediction | Basis |
+  |---|---|---|
+  | Bytes/page: built → final → hybrid | 385 → 311 → 280, each ±12 | 5.3M runner shards 407 → 329 → 296; S1 slope at the top of the ladder |
+  | Build | 1,800–2,600 pages/s (limited by the ~4.5 MB/s download); indexer peak ≤ 5.5 GB | |
+  | Bisection | 1.25–3 hours | Each 1M-page chunk re-reads an index that no longer fits in RAM |
+  | Latency, built index | mean 7–9.5 ms, p99 55–80 ms | S3 from 14M (4.11 / 32.7 ms) |
+  | Latency, final index | mean 5.3–7.5 ms (0.13–0.19 ns/page), p99 40–60 ms | S3 from 6M (1.74 / 13.7 ms) |
+  | Built index, evicted from the page cache before the run | mean 2–6x the cached mean | |
+  | Adopted navigational setting vs fields off, mean latency | +5% or less | |
+  | Navigational hit@1, adopted setting, sites whose homepage is in the shard | ≥ 0.93 | |
 
 ### Phase 4: AI-1 page encoder and ranking (2-3 weeks)
 - Generate training queries with an LLM over our corpus (R06); label with an LLM, hand-check a sample (P05).

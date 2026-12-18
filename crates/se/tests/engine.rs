@@ -273,6 +273,24 @@ fn pruning_keeps_the_heaviest_postings() {
 }
 
 #[test]
+fn pruning_thresholds_do_not_depend_on_the_range_size() {
+    use se::rewrite::prune_thresholds;
+    let docs = corpus(3000, 37);
+    let (src, src_dir) = build_index("prune-ranges", &docs, 64);
+    let whole = prune_thresholds(&src, 0.9, u64::MAX).unwrap();
+    assert_eq!(whole.len(), docs.len());
+    assert!(whole.iter().any(|&t| t > 0));
+    for range in [1, 97, 5_000] {
+        assert_eq!(
+            prune_thresholds(&src, 0.9, range).unwrap(),
+            whole,
+            "range {range}"
+        );
+    }
+    std::fs::remove_dir_all(src_dir).unwrap();
+}
+
+#[test]
 fn bm25_prefers_rare_terms_and_url_matches() {
     let docs: Vec<Vec<String>> = vec![
         "common common common rare"
