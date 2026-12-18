@@ -53,9 +53,18 @@ Measured numbers, phase by phase. Each feeds [cost_model.py](cost_model.py) once
 | TREC DL within ±0.01 | | exact field 0.000; link text +0.004 / +0.014 | Met by the adopted settings |
 | MS MARCO dev within ±0.005 | | exact field 0.000; link text +0.006 | Met (link text slightly better) |
 | Bytes/page, final layout | +3% or less | +2.8% (hybrid codec +3.1%) | Met |
-| Latency per shard | +5% or less | not measured in the adopted setting | Open: E2c |
+| Latency per shard | +5% or less | E2c: mean −0.3% to +1.1%, p99 within ±1.1% | Met |
 
-**Not shown yet:** E2's ordinary-query latency was measured with the per-word field on (p50 +25%, p99 +2% per shard), not with the adopted setting. And E1 never combined link text with the exact homepage field. Both are the follow-up runs E1b and E2c in [NAVIGATION.md](NAVIGATION.md), section 9.
+**E2c: latency of the adopted setting** ([run 50338061638](https://github.com/NishitVSP/searchEngine/actions/runs/50338061638), [runs/phase3-nav-e2c/summary.md](runs/phase3-nav-e2c/summary.md)). The same 4 FineWeb shards (21M pages) each ran the 6,980 ordinary queries three ways on the same machine.
+
+| Ordinary queries, change vs fields off (final layout, 4 shards) | Mean | p50 | p99 | Fan-out mean / p99 |
+|---|---:|---:|---:|---:|
+| Adopted: exact homepage field + query joining | −0.2% to +1.1% | −0.1% to +1.4% | −0.5% to 0.0% | −0.3% / +0.7% |
+| Per-word homepage field on as well | +20% to +23% | +34% to +43% | +8% to +13% | +32% / +13% |
+
+- **The adopted setting costs nothing measurable.** Ordinary queries rarely hit a site name, so the extra lookups find nothing to score. Its top-10 overlap with exhaustive search is unchanged (0.743), and site-name queries over these 21M pages reach hit@1 0.99-1.00.
+- **The per-word field is the expensive one.** Its p50 rose 34-43% per shard in the final layout (37-52% as built), above the predicted 15-35%. That is a second reason, besides quality, to keep it off until the intent model can gate it.
+- **Still open: E1b** (link text and the exact homepage field together on real Bing queries).
 
 ## Phase 3: 105M pages on 20 free GitHub runners (18 Dec 2026)
 
