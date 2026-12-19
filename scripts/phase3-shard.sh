@@ -17,6 +17,7 @@
 #                       base-dev-NAME and final-dev-NAME (same machine, so latencies compare)
 #        THREADS, PRUNE, IMPACT_BITS, BP_CHUNK
 #        BUILD_THREADS, MEM_MB  indexer threads and inversion memory (less RAM on the laptop)
+#        RESUME=1  the built index and its measurements exist: go straight to the production layout
 # Outputs in OUT_DIR: machine.txt, stream.json, homepages.tsv, {base,final}-index.{json,log},
 # hybrid-index.json, and per measurement NAME.json (latency report), NAME.times (per-query ms),
 # NAME.trec (top 10 per query, global page ids).
@@ -47,8 +48,12 @@ mkdir -p "$OUT" "$WORK"
 cargo build --release -q -p se
 SE="$CARGO_TARGET_DIR/release/se"
 base="$WORK/base" final="$WORK/final"
-rm -rf "$base" "$final" "$final-hybrid" "$WORK/tmp"
-{ lscpu | grep -E "^Model name|^CPU\(s\)"; free -g | head -2; df -h "$WORK" | tail -1; } > "$OUT/machine.txt"
+if [ "${RESUME:-0}" = 1 ] && [ -f "$base/meta.json" ]; then
+  rm -rf "$final" "$final-hybrid" "$WORK/tmp"
+else
+  rm -rf "$base" "$final" "$final-hybrid" "$WORK/tmp"
+  { lscpu | grep -E "^Model name|^CPU\(s\)"; free -g | head -2; df -h "$WORK" | tail -1; } > "$OUT/machine.txt"
+fi
 
 # Latency with the index in the page cache: read it in, let the CPU settle, run the queries once
 # to warm up, then measure. With COLD=1 the index is evicted first instead (no warm-up run).
@@ -70,14 +75,18 @@ for p in sys.argv[1:]:
 }
 
 # 1. Build (S4): FineWeb parquet -> JSONL -> indexer, through a pipe.
+RESUME="${RESUME:-0}"
+if [ "$RESUME" = 1 ] && [ -f "$base/meta.json" ]; then
+  echo "resuming from $base"
+else
 python -I python/fineweb_stream.py --path "$FW_PATH" --first "$FIRST" --count "$COUNT" --limit "$LIMIT" \
     --tmp "$FW_TMP" $KEEP_ARG "${SITE_ARGS[@]}" --homepages "$OUT/homepages.tsv" --stats "$OUT/stream.json" \
   | /usr/bin/time -v "$SE" index --corpus /dev/stdin --out "$base" --threads "$BUILD_THREADS" --mem-mb "$MEM_MB" "${FIELD_ARGS[@]}" \
     > "$OUT/base-index.json" 2> "$OUT/base-index.log"
 rm -rf "$WORK/tmp"
+fi
 
 # 2. The index as built (S1 bytes, S3 latency): the exhaustive reference top 10.
-if [ "$COLD" = 1 ]; then measure_cold "$base" base-dev-cold "$QDIR/dev.tsv"; fi
 nav_variants() {  # index dir, prefix
   local v name flags
   IFS=';' read -r -a vs <<< "${NAV_VARIANTS:-}"
@@ -96,10 +105,13 @@ dev_variants() {  # index dir, prefix
     measure "$1" "$2-dev-$name" "$QDIR/dev.tsv" "${f[@]}"
   done
 }
-measure "$base" base-dev "$QDIR/dev.tsv"
-measure "$base" base-nav "$QDIR/nav.tsv"
-nav_variants "$base" base
-dev_variants "$base" base
+if [ "$RESUME" != 1 ]; then
+  if [ "$COLD" = 1 ]; then measure_cold "$base" base-dev-cold "$QDIR/dev.tsv"; fi
+  measure "$base" base-dev "$QDIR/dev.tsv"
+  measure "$base" base-nav "$QDIR/nav.tsv"
+  nav_variants "$base" base
+  dev_variants "$base" base
+fi
 if [ "$FINAL" != 1 ]; then echo done; exit 0; fi
 
 # 3. Production layout: bisection order, pruning, 6-bit impacts; then the same measurements and
