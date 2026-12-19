@@ -15,11 +15,17 @@ rounded, as in Anserini's encoded corpora. PASSAGES `irds` reads MS MARCO throug
 import argparse
 import json
 import os
+import queue
 import subprocess
 import sys
+import threading
 import time
 
 SCALE = 100
+# Only the first 512 tokens are encoded, but the tokenizer reads the whole text first. Cutting the
+# text to 12,000 characters left the first 512 tokens unchanged for all of 20,000 MS MARCO documents
+# (mean 6,825 characters) and made tokenizing 3.2x faster; no MS MARCO passage is this long.
+CHAR_CAP = 12_000
 
 
 def load(model_name):
@@ -105,8 +111,7 @@ def docs(a):
     out = sys.stdout
 
     @torch.inference_mode()
-    def encode(part):
-        enc = tok([t for _, t in part], max_length=512, truncation=True, padding=True, return_tensors="pt")
+    def encode(part, enc):
         ids, mask = enc["input_ids"].to(dev), enc["attention_mask"].to(dev)
         logits = model(input_ids=ids, attention_mask=mask).logits
         logits.masked_fill_(mask.unsqueeze(-1) == 0, 0)
@@ -121,31 +126,50 @@ def docs(a):
         for (pid, _), vec in zip(part, vecs):
             out.write(json.dumps({"id": pid, "vector": vec}, ensure_ascii=False) + "\n")
 
-    def flush(buf):
-        # sort by length and cap tokens per batch (the vocabulary logits are tokens x 30,522)
-        lens = [min(512, len(x)) for x in tok([t for _, t in buf], add_special_tokens=True)["input_ids"]]
-        order = sorted(range(len(buf)), key=lambda i: lens[i])
-        part, longest = [], 0
-        for i in order:
-            longest = max(longest, lens[i])
-            if part and longest * (len(part) + 1) > a.batch_tokens:
-                encode(part)
-                part, longest = [], lens[i]
-            part.append(buf[i])
-        if part:
-            encode(part)
+    def tokenize(part):
+        return tok([t for _, t in part], max_length=512, truncation=True, padding=True, return_tensors="pt")
 
-    buf, n, t0 = [], 0, time.time()
-    for pid, text in passages(a.input, a.limit, a.shard):
-        buf.append((pid, text))
-        if len(buf) == 8192:
-            flush(buf)
-            n += len(buf)
+    def produce(q):
+        # Reading and tokenizing run in this thread, ahead of the GPU (the tokenizer releases the GIL).
+        def split(buf):
+            # sort by length and cap tokens per batch (the vocabulary logits are tokens x 30,522)
+            lens = [min(512, len(x)) for x in tok([t for _, t in buf], add_special_tokens=True)["input_ids"]]
+            order = sorted(range(len(buf)), key=lambda i: lens[i])
+            part, longest = [], 0
+            for i in order:
+                longest = max(longest, lens[i])
+                if part and longest * (len(part) + 1) > a.batch_tokens:
+                    q.put((part, tokenize(part)))
+                    part, longest = [], lens[i]
+                part.append(buf[i])
+            if part:
+                q.put((part, tokenize(part)))
+            q.put(len(buf))
+
+        try:
             buf = []
+            for pid, text in passages(a.input, a.limit, a.shard):
+                buf.append((pid, text[:CHAR_CAP]))
+                if len(buf) == 8192:
+                    split(buf)
+                    buf = []
+            if buf:
+                split(buf)
+            q.put(None)
+        except BaseException as e:
+            q.put(e)
+
+    q = queue.Queue(maxsize=256)
+    threading.Thread(target=produce, args=(q,), daemon=True).start()
+    n, t0 = 0, time.time()
+    while (item := q.get()) is not None:
+        if isinstance(item, BaseException):
+            raise item
+        if isinstance(item, int):
+            n += item
             print(f"encoded {n} passages, {n / (time.time() - t0):.1f}/s", file=sys.stderr, flush=True)
-    if buf:
-        flush(buf)
-        n += len(buf)
+        else:
+            encode(*item)
     out.flush()
     dt = time.time() - t0
     print(json.dumps({"model": a.model, "device": a.device, "passages": n, "seconds": round(dt, 1),
