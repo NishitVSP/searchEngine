@@ -9,7 +9,8 @@
 #   env: WORK (scratch, default ~/se-data/lsr-work), THREADS, LIMIT (documents, 0 = all; smoke test),
 #        PASSAGES (MS MARCO passages JSONL[.zst] for BM25 and local encoding; default: ir_datasets),
 #        LSR_CORPUS (glob of already encoded *.jsonl.zst for an os-* model),
-#        BP_CHUNK (bisect chunks of this many pages; default 0 = all at once, needs more RAM)
+#        BP_CHUNK (bisect chunks of this many pages; default 0 = all at once, needs more RAM),
+#        LAYOUTS ("name:rewrite flags;..." on top of bisection; default 95%, 95% + 6 bits, 80% pruning)
 # Outputs in OUT_DIR: machine.txt, per layout L in {built, bp, bp-p0.95, bp-p0.95-q6, bp-p0.8}
 # and for bm25-built: L-index.json, and per query set S in {dev, dl19, dl20}: L-S.json (latency)
 # and L-S.quality.json (nDCG@10, MRR@10, R@1000).
@@ -135,7 +136,8 @@ fi
 "$SE" rewrite --index "$WORK/built" --out "$WORK/bp" --order bp --bp-chunk "${BP_CHUNK:-0}" --threads "$THREADS" > "$OUT/bp-index.json"
 rm -rf "$WORK/built"
 measure bp "$WORK/bp" .lsr
-for v in "bp-p0.95:--prune 0.95" "bp-p0.95-q6:--prune 0.95 --impact-bits 6" "bp-p0.8:--prune 0.8"; do
+IFS=';' read -r -a layouts <<< "${LAYOUTS:-bp-p0.95:--prune 0.95;bp-p0.95-q6:--prune 0.95 --impact-bits 6;bp-p0.8:--prune 0.8}"
+for v in "${layouts[@]}"; do
   name=${v%%:*} flags=${v#*:}
   read -r -a f <<< "$flags"
   "$SE" rewrite --index "$WORK/bp" --out "$WORK/$name" --threads "$THREADS" "${f[@]}" > "$OUT/$name-index.json"
