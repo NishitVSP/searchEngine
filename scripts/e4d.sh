@@ -70,11 +70,12 @@ if ! stage bm25; then
   mark bm25
 fi
 
-# A2. Encode the first 512 tokens of every document on the GPU, in resumable slices.
+# A2. Encode the first 512 tokens of every document on the GPU, in resumable slices. (The tokenizer
+# threads run 1.7x slower with MALLOC_ARENA_MAX=2, which the launcher may set for the index builds.)
 for ((i = 0; i < PARTS; i++)); do
   f="$WORK/enc/part-$i.jsonl.zst"
   if [ ! -f "$f" ]; then
-    python -I python/lsr_encode.py docs "$MODEL" irds-doc --shard "$i/$PARTS" --limit $(( LIMIT / PARTS )) \
+    env -u MALLOC_ARENA_MAX python -I python/lsr_encode.py docs "$MODEL" irds-doc --shard "$i/$PARTS" --limit $(( LIMIT / PARTS )) \
       2>> "$OUT/encode.log" | zstd -q -3 -T2 -o "$f.tmp" -f
     mv "$f.tmp" "$f"
     echo "$(date -u +%T) encoded part $i" >> "$OUT/stages.log"
@@ -118,7 +119,7 @@ hf_hub_download("HuggingFaceFW/fineweb", "sample/100BT/000_00000.parquet", repo_
   production "$WORK/fw-bm25" "$WORK/fw-bm25-prod" fw-bm25-prod --prune 0.95
   rm -rf "$WORK/fw-bm25"
   measure fw-bm25-prod "$WORK/fw-bm25-prod" "" fwdev
-  python -I python/lsr_encode.py docs "$MODEL" "$FW" --limit "$FW_PAGES" 2>> "$OUT/encode-fw.log" \
+  env -u MALLOC_ARENA_MAX python -I python/lsr_encode.py docs "$MODEL" "$FW" --limit "$FW_PAGES" 2>> "$OUT/encode-fw.log" \
     | "$SE" index --corpus /dev/stdin --out "$WORK/fw-lsr" --threads "$THREADS" --vectors \
     > "$OUT/fw-lsr-built-index.json" 2> "$OUT/fw-lsr-built-index.log"
   production "$WORK/fw-lsr" "$WORK/fw-lsr-bp" fw-lsr-bp
