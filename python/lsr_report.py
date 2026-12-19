@@ -28,7 +28,9 @@ def main(res: Path, out: Path):
         if m.exists():
             cpu = next((l.split(":", 1)[1].strip() for l in m.read_text().splitlines() if "Model name" in l), "")
         bm25 = load(mdir / "bm25-built-dev.json") or {}
-        for lay in LAYOUTS:
+        found = sorted(f.name[:-len("-index.json")] for f in mdir.glob("*-index.json"))
+        rest = sorted((x for x in found if x not in LAYOUTS), key=lambda x: (len(x), x))
+        for lay in [x for x in LAYOUTS if x in found] + rest:
             idx = load(mdir / f"{lay}-index.json")
             dev = load(mdir / f"{lay}-dev.json")
             if not idx or not dev:

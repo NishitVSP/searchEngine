@@ -1,0 +1,21 @@
+{
+  "engine": "se",
+  "algo": "bmm",
+  "docs": 8841823,
+  "queries": 6980,
+  "latency_k": 10,
+  "p50_ms": 0.810913,
+  "p95_ms": 6.244473,
+  "p99_ms": 11.710773000000001,
+  "mean_ms": 1.689201471346701,
+  "max_ms": 30.529715999999997,
+  "ns_per_doc": 0.19104674130512464,
+  "mean_terms": 4.442836676217765,
+  "mean_postings": 1052545.9128939828,
+  "mean_evaluated": 102246.0446991404,
+  "mean_ranges": 0.0,
+  "budget_hit_share": 0.0,
+  "threads": 12,
+  "throughput_qps": 3205.583030045377,
+  "run_file": "/home/nishit/se-data/lsr-work/bm25-built-dev.trec"
+}

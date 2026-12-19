@@ -1,0 +1,21 @@
+{
+  "engine": "se",
+  "algo": "bmm",
+  "docs": 8841823,
+  "queries": 43,
+  "latency_k": 10,
+  "p50_ms": 1.73916,
+  "p95_ms": 7.012505,
+  "p99_ms": 7.653297,
+  "mean_ms": 2.4132786046511625,
+  "max_ms": 7.653297,
+  "ns_per_doc": 0.27293903131188696,
+  "mean_terms": 5.651162790697675,
+  "mean_postings": 667014.023255814,
+  "mean_evaluated": 213616.27906976745,
+  "mean_ranges": 0.0,
+  "budget_hit_share": 0.0,
+  "threads": 12,
+  "throughput_qps": 1663.3246734719598,
+  "run_file": "/home/nishit/se-data/lsr-work/bp-p0.7-dl19.trec"
+}

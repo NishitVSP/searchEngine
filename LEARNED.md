@@ -192,3 +192,34 @@ Published references (Anserini, unquantized weights): BM25 dev MRR@10 0.184, DL1
   - It needs about an hour on the laptop: rebuild from the saved encodings, bisect, prune and score.
 - If no point fits under $30k at 100B pages with the work budget, term weights stay BM25 in the base case. The learned index would then serve only the head tier (the 5B most-visited pages), priced as a separate line.
 
+## 10. E4c-2 result: how far the inference-free index can be pruned (measured 19 Dec 2026)
+
+- **What was run:** the same doc-v2-mini index, bisected, then pruned to keep 70%, 60%, 50% and 40% of each page's total weight. Each was scored and timed against BM25 on the same laptop.
+- **Results:** [runs/phase4-e4c2](runs/phase4-e4c2), dollars in [runs/phase4-e4c2/cost.md](runs/phase4-e4c2/cost.md).
+
+| doc-v2-mini, bisection + pruning to | Postings/page | Bytes/page | Mean latency vs BM25 | Dev MRR@10 | DL19 / DL20 nDCG@10 | $/month at 100B |
+|---|---:|---:|---:|---:|---:|---:|
+| BM25, built | 30 | 76 | 1.00x | 0.184 | 0.506 / 0.477 | 20,573 (production layout) |
+| 80% (E4c) | 97 | 224 | 2.19x | 0.334 | 0.686 / 0.664 | 41,130 |
+| 70% | 74 | 176 | 1.87x | 0.329 | 0.685 / 0.652 | 34,523 |
+| 60% | 56 | 139 | 1.53x | 0.326 | 0.682 / 0.650 | 29,383 |
+| 60%, 6-bit impacts | 56 | 125 | 1.52x | 0.321 | 0.676 / 0.652 | 27,915 |
+| 50% | 42 | 108 | 1.22x | 0.316 | 0.666 / 0.653 | 25,713 |
+| **40%** | **30** | **82** | **0.93x** | **0.305** | **0.667 / 0.629** | **22,042** |
+
+**Findings:**
+- **Learned term weights at BM25's size and speed.**
+  - Pruned to 40%, the index has BM25's postings per page (30), 8% more bytes and 7% less query time.
+  - It still scores +0.12 dev MRR@10, +0.16 DL19 and +0.15 DL20 nDCG@10 over BM25.
+  - Phase 4's quality exit asks for a win at equal bytes per page. This meets it, and at equal CPU too.
+- **Quality falls slowly while cost falls fast.** From 80% to 40%, postings drop 3.2x and latency 2.4x, while DL19 loses 0.02.
+  - Expansion terms carry little weight each, so pruning removes them first.
+- **Adopted for the cost model:** term weights from doc-v2-mini pruned to 40%.
+  - That is 1.17x the bytes and 1.04x the time of BM25's production layout, as two multipliers on the measured web inputs.
+  - Base **$22,042/month** (BM25 alone: $20,573).
+- **The probability drops below one half.**
+  - The multipliers' ranges (bytes 1.0-1.6, time 0.9-1.5) run from falling back to BM25 up to costlier web pages.
+  - P(< $30k) is now **46%**, median $30.6k (BM25 alone: 61%).
+  - The base case is under $30k, but the uncertainty is wide. Its largest sources are time per page on real servers and the learned index's ratios on web pages.
+- **Not yet shown on web pages.** MS MARCO passages are short. Web pages are cut at 512 tokens for the encoder, while BM25 reads all of a page. E4d (FineWeb pages, LLM-judged queries) has to show the ratios and the quality gain carry over.
+

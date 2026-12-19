@@ -18,7 +18,11 @@ Details, scenarios and predictions are in [LEARNED.md](LEARNED.md).
   - Dev MRR@10 0.340, DL19 0.692, DL20 0.669: the best quality per unit of encoder cost so far.
   - Its documents expand to 218 terms (7.3x BM25).
   - Pruned to 80% of each page's weight, it keeps 0.334 / 0.686 / 0.664 at 2.2x BM25's query time. That is still $41k at 100B pages.
-  - Next is a pruning sweep (E4c-2) to find where it fits.
+- **E4c-2, pruning sweep** ([runs/phase4-e4c2](runs/phase4-e4c2)):
+  - Pruned to 40% of each page's weight, the learned index has BM25's postings per page, 1.08x its bytes and 0.93x its query time.
+  - It keeps dev MRR@10 0.305, DL19 0.667 and DL20 0.629: +0.12 / +0.16 / +0.15 over BM25.
+  - It is adopted in the cost model: **$22,042/month**, P(< $30k) **46%** (BM25 alone: $20,573, 61%).
+  - Web pages are the open check (E4d).
 
 ## Navigational search at scale (18 Dec 2026)
 

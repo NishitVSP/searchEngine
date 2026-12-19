@@ -47,7 +47,7 @@ Prices: Hetzner's live USD price feed and configurator, Backblaze's pricing page
 
 | Line | Hardware | Count | $/month |
 |---|---|---:|---:|
-| Search index, 2 replicas (storage-bound) | AX102: 16 cores, 128 GB, 2x1.92 TB NVMe, $304 | 28 | 8,565 |
+| Search index, 2 replicas (storage-bound), learned term weights | AX102: 16 cores, 128 GB, 2x1.92 TB NVMe, $304 | 32 | 9,789 |
 | Page text + link text, 2 copies | SX135: 8x22 TB HDD, $529 | 2 | 1,062 |
 | URL frontier, seen-set | SX135 | 1 | 531 |
 | Crawlers | AX42: 8 cores, 1 Gbit, $119 | 10 | 1,209 |
@@ -60,14 +60,14 @@ Prices: Hetzner's live USD price feed and configurator, Backblaze's pricing page
 | Staging | AX102 | 1 | 306 |
 | Off-site copy of page text + link text | Backblaze B2, $6.95/TB | - | 879 |
 | Monitoring, failover IPs | cloud | - | 150 |
-| Subtotal | | | 17,145 |
-| Contingency 20% | | | 3,429 |
-| **Total** | | | **20,573** |
+| Subtotal | | | 18,368 |
+| Contingency 20% | | | 3,674 |
+| **Total** | | | **22,042** |
 
 Derived:
-- 76 TB of index across both replicas.
+- 88 TB of index across both replicas (learned term weights: 1.17x BM25's bytes, E4c-2).
 - 8,359 new pages/s to fetch (3.7 Gbit/s).
-- 388 CPU cores needed for queries, out of 448 in the index fleet.
+- 404 CPU cores needed for queries, out of 512 in the index fleet.
 - AX162 servers lose at $21.2k for the index.
 
 Measured in Phases 1-2 ([RESULTS.md](RESULTS.md)):
