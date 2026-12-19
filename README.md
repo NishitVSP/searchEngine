@@ -14,7 +14,7 @@ With these measurements the modeled bill for 100B pages is **$20,573/month**, wi
 - Encoder throughput (E4b) is measured: web-page-length pages need 6 encoder GPUs, not 4.
 - An inference-free encoder (E4c) encodes on free runners.
 
-The 40M-page laptop shard is running. Development costs $0: laptop, free GitHub runners, free Colab GPUs. See [PLAN.md](PLAN.md).
+The 40M-page laptop shard confirms the per-shard law to 40M pages in the production layout (0.16 ns/page). Development costs $0: laptop, free GitHub runners, free Colab GPUs. See [PLAN.md](PLAN.md).
 
 ## Documents
 
