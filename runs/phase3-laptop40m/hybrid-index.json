@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "docs": 40000000,
+  "terms": 49840433,
+  "postings": 6893239085,
+  "fields": [
+    {
+      "name": "text",
+      "weight": 1.0,
+      "b": 0.4,
+      "separate": false,
+      "exact": false
+    },
+    {
+      "name": "url",
+      "weight": 10.0,
+      "b": 0.75,
+      "separate": false,
+      "exact": false
+    },
+    {
+      "name": "site",
+      "weight": 0.25,
+      "b": 0.0,
+      "separate": true,
+      "exact": true
+    },
+    {
+      "name": "home",
+      "weight": 0.25,
+      "b": 0.0,
+      "separate": true,
+      "exact": true
+    },
+    {
+      "name": "homet",
+      "weight": 0.25,
+      "b": 0.0,
+      "separate": true,
+      "exact": false
+    }
+  ],
+  "avg_field_len": [
+    366.1954128,
+    9.183727225,
+    0.999557675,
+    0.03617995,
+    0.0473016
+  ],
+  "k1": 0.9,
+  "impact_bits": 6,
+  "score_unit": 0.27141150680904835,
+  "bytes": {
+    "doc_ids": 6038097683,
+    "impacts": 3362271643,
+    "list_meta": 883113228,
+    "dictionary": 433237260,
+    "doc_table": 320000000
+  },
+  "bytes_per_doc": 275.91799535,
+  "build": {
+    "threads": 6,
+    "runs": 148,
+    "invert_seconds": 18732.046169711,
+    "merge_seconds": 642.622468199,
+    "docs_per_second": 2064.5514381460366
+  },
+  "doc_codec": "hybrid",
+  "origin": true,
+  "rewrite": {
+    "codec": "hybrid",
+    "impact_bits": 6,
+    "interpolative_doc_id_bytes": null,
+    "order": [],
+    "order_seconds": [],
+    "postings_after": 6893239085,
+    "postings_before": 6893239085,
+    "prune_mass": null,
+    "prune_seconds": 3.15e-7,
+    "source": "/home/nishit/se-data/phase3-work/final",
+    "write_seconds": 322.05474689
+  },
+  "vectors": false
+}

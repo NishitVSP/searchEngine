@@ -157,7 +157,38 @@ Details, scenarios and predictions are in [LEARNED.md](LEARNED.md).
   - Pruning costs navigation too: 0.35 per shard in the final layout against 0.46 as built.
 - **Throughput:** 1,363 queries/s per 4-vCPU runner per 5.25M-page shard (final layout, all 4 threads busy).
 
-**What this does not show:** a production server holds ~1,500 such shards (7.7B pages). How they share its cores, SSD and RAM is still computed from spec sheets (X2), and the larger laptop shard is not yet built.
+**What this does not show:** a production server holds ~1,500 such shards (7.7B pages). How they share its cores, SSD and RAM is still computed from spec sheets (X2).
+
+### The largest laptop shard: 40M pages (19 Dec 2026)
+
+[runs/phase3-laptop40m](runs/phase3-laptop40m)
+- **Setup:** one 40M-page shard (FineWeb sample-100BT files 0-38), with E2c's fields and queries, on the laptop (12 threads, 7.7 GB RAM).
+  - The indexes (15.6 GB built, 12.4 GB final) are larger than RAM.
+  - Bisection ran in 2M-page chunks rather than Phase 3's 1M. The resumed run inherited E4c's setting.
+- **Two interruptions:** the run was restarted once for memory fixes. Later the app session ended mid-bisection, and the bisection resumed from the saved built index (`RESUME=1`).
+
+| 40M-page shard | Predicted (PLAN.md, before the run) | Measured | Verdict |
+|---|---|---|---|
+| Bytes/page: built → final → hybrid | 385 → 311 → 280, ± 12 | 390 → 309 → 276 | Met |
+| Build | 1,800-2,600 pages/s; peak ≤ 5.5 GB | 2,187 pages/s (download-bound); 4.2 GB | Met |
+| Bisection | 1.25-3 hours | 5.1 hours | Missed: slower |
+| Latency, built index | mean 7-9.5 ms, p99 55-80 ms | 12.7 / 94.7 ms | Missed: slower |
+| Latency, final index | mean 5.3-7.5 ms (0.13-0.19 ns/page), p99 40-60 ms | **6.4 ms (0.160 ns/page), p99 54.7 ms** | Met |
+| Built index evicted from the page cache first | mean 2-6x the cached one | 1.10x | Missed |
+| Adopted navigational setting vs fields off | +5% or less | −0.1% (final), −1.3% (built) | Met |
+| Homepage hit@1, adopted setting | ≥ 0.93 | 0.978 top sites, 0.990 less popular | Met |
+
+- **The per-shard law holds to 40M pages in the production layout.**
+  - Final-layout latency grew as n^0.686 from 6M to 40M; the Phase 2 fit was n^0.68 [0.67, 0.70].
+  - Time per page keeps falling: 0.29 ns at 6M, 0.16 ns at 40M.
+- **The built layout's 40M point is 1.5x above its fit.** From 14M to 40M it grew as n^1.08.
+  - The index not fitting in RAM is the obvious suspect. But the final index does not fit either and follows the law, and evicting the built index first cost only 10%.
+  - This is unexplained, and flagged. The cost model uses the final layout.
+- **Bisection is slow at this size.** It re-reads the whole index twice per chunk, so its cost grows with shard size × number of chunks.
+  - It took 7.7 minutes per 1M pages here, against ~4 on runner shards of 5M.
+  - Production shards are ~5M pages, so the cost model is not affected. A single-pass forward index would fix it for larger shards.
+- **The work budget still works at 40M:** visiting 16 of 64 ranges gives a mean of 2.8 ms, 2.3x faster than the full final layout.
+  - The final layout's overlap with exhaustive top 10 keeps falling with shard size: 0.77 (5M), 0.74 (21M across 4 shards), 0.71 (40M). Ties and pruning cut deeper on bigger shards.
 
 **Cost model after Phase 3:** base **$18,745/month** (was $19,479), P(< $30k) **70%** (was 71%). CPU time per page can rise to 0.90 core-ns, or the share of the corpus each query scores to 11.5%, before the budget breaks.
 

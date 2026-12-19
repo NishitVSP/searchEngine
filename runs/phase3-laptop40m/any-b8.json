@@ -1,0 +1,21 @@
+{
+  "engine": "se",
+  "algo": "anytime-r64-b8",
+  "docs": 40000000,
+  "queries": 6980,
+  "latency_k": 10,
+  "p50_ms": 0.92398,
+  "p95_ms": 6.444445,
+  "p99_ms": 13.62689,
+  "mean_ms": 1.8381617151862473,
+  "max_ms": 61.099392,
+  "ns_per_doc": 0.04595404287965618,
+  "mean_terms": 4.44484240687679,
+  "mean_postings": 10088228.502292264,
+  "mean_evaluated": 85693.24068767908,
+  "mean_ranges": 7.960601719197708,
+  "budget_hit_share": 0.9905444126074499,
+  "threads": 12,
+  "throughput_qps": 3014.8518530392994,
+  "run_file": "/home/nishit/se-runs/phase3-laptop/any-b8.trec"
+}

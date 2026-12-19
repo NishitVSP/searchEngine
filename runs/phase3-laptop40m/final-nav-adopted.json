@@ -1,0 +1,21 @@
+{
+  "engine": "se",
+  "algo": "bmm",
+  "docs": 40000000,
+  "queries": 30000,
+  "latency_k": 10,
+  "p50_ms": 0.0068650000000000004,
+  "p95_ms": 0.220376,
+  "p99_ms": 1.977169,
+  "mean_ms": 0.09217533020000002,
+  "max_ms": 27.311759000000002,
+  "ns_per_doc": 0.0023043832550000004,
+  "mean_terms": 0.8602333333333333,
+  "mean_postings": 229926.59963333333,
+  "mean_evaluated": 13542.420533333334,
+  "mean_ranges": 0.0,
+  "budget_hit_share": 0.0,
+  "threads": 12,
+  "throughput_qps": 55971.70017106519,
+  "run_file": "/home/nishit/se-runs/phase3-laptop/final-nav-adopted.trec"
+}

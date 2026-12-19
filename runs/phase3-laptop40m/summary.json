@@ -1,0 +1,239 @@
+{
+ "shards": 1,
+ "complete_shards": 1,
+ "pages": 40000000,
+ "bytes_per_page": {
+  "built": 389.543633025,
+  "final": 308.8096669,
+  "hybrid": 275.91799535
+ },
+ "fanout": {
+  "base-dev": {
+   "queries": 6980,
+   "shards": 1,
+   "p50_ms": 5.93655,
+   "p95_ms": 44.57206000000002,
+   "p99_ms": 94.81062600000001,
+   "mean_ms": 12.73291893982808,
+   "single_shard_p50_ms": 5.93655,
+   "single_shard_p99_ms": 94.81062600000001
+  },
+  "final-dev": {
+   "queries": 6980,
+   "shards": 1,
+   "p50_ms": 2.2329999999999997,
+   "p95_ms": 26.218125,
+   "p99_ms": 54.764348000000005,
+   "mean_ms": 6.404838151862464,
+   "single_shard_p50_ms": 2.2329999999999997,
+   "single_shard_p99_ms": 54.764348000000005
+  },
+  "any-b8": {
+   "queries": 6980,
+   "shards": 1,
+   "p50_ms": 0.924,
+   "p95_ms": 6.44451,
+   "p99_ms": 13.647396000000002,
+   "mean_ms": 1.8381621203438396,
+   "single_shard_p50_ms": 0.924,
+   "single_shard_p99_ms": 13.647396000000002
+  },
+  "any-b16": {
+   "queries": 6980,
+   "shards": 1,
+   "p50_ms": 1.30605,
+   "p95_ms": 10.041680000000005,
+   "p99_ms": 21.087917000000004,
+   "mean_ms": 2.77391941260745,
+   "single_shard_p50_ms": 1.30605,
+   "single_shard_p99_ms": 21.087917000000004
+  },
+  "base-dev-adopted": {
+   "queries": 6980,
+   "shards": 1,
+   "p50_ms": 5.944,
+   "p95_ms": 44.726045000000006,
+   "p99_ms": 90.29805700000003,
+   "mean_ms": 12.569190974212033,
+   "single_shard_p50_ms": 5.944,
+   "single_shard_p99_ms": 90.29805700000003
+  },
+  "final-dev-adopted": {
+   "queries": 6980,
+   "shards": 1,
+   "p50_ms": 2.24,
+   "p95_ms": 26.360975000000007,
+   "p99_ms": 54.980090000000004,
+   "mean_ms": 6.396468595988539,
+   "single_shard_p50_ms": 2.24,
+   "single_shard_p99_ms": 54.980090000000004
+  }
+ },
+ "merged_top10_vs_exhaustive": {
+  "final-dev": {
+   "queries": 6980,
+   "recall_of_top10": 0.71121776504298,
+   "identical_top10": 0.08710601719197708,
+   "per_shard_recall": 0.71121776504298,
+   "candidate_recall": 0.71121776504298
+  },
+  "any-b8": {
+   "queries": 6980,
+   "recall_of_top10": 0.17322349570200574,
+   "identical_top10": 0.00014326647564469913,
+   "per_shard_recall": 0.17322349570200574,
+   "candidate_recall": 0.17322349570200574
+  },
+  "any-b16": {
+   "queries": 6980,
+   "recall_of_top10": 0.30255014326647567,
+   "identical_top10": 0.0027220630372492838,
+   "per_shard_recall": 0.30255014326647567,
+   "candidate_recall": 0.30255014326647567
+  },
+  "final-dev-adopted": {
+   "queries": 6980,
+   "recall_of_top10": 0.7115759312320917,
+   "identical_top10": 0.08739255014326648,
+   "per_shard_recall": 0.7115759312320917,
+   "candidate_recall": 0.7115759312320917
+  }
+ },
+ "tie_at_10th": {
+  "base-dev": 0.0,
+  "final-dev": 0.0,
+  "any-b8": 0.0,
+  "any-b16": 0.0,
+  "base-dev-adopted": 0.0,
+  "final-dev-adopted": 0.0
+ },
+ "navigation": {
+  "base-nav-top": {
+   "targets": 227,
+   "hit@1": 0.28634361233480177,
+   "MRR@10": 0.3574120690860779,
+   "per_shard_hit@1": 0.28634361233480177,
+   "per_shard_pairs": 227
+  },
+  "base-nav-mid": {
+   "targets": 199,
+   "hit@1": 0.7135678391959799,
+   "MRR@10": 0.7949868389566882,
+   "per_shard_hit@1": 0.7135678391959799,
+   "per_shard_pairs": 199
+  },
+  "base-nav-adopted-top": {
+   "targets": 227,
+   "hit@1": 0.9779735682819384,
+   "MRR@10": 0.9882525697503671,
+   "per_shard_hit@1": 0.9779735682819384,
+   "per_shard_pairs": 227
+  },
+  "base-nav-adopted-mid": {
+   "targets": 199,
+   "hit@1": 0.9949748743718593,
+   "MRR@10": 0.9974874371859297,
+   "per_shard_hit@1": 0.9949748743718593,
+   "per_shard_pairs": 199
+  },
+  "final-nav-top": {
+   "targets": 227,
+   "hit@1": 0.15859030837004406,
+   "MRR@10": 0.2139832878819663,
+   "per_shard_hit@1": 0.15859030837004406,
+   "per_shard_pairs": 227
+  },
+  "final-nav-mid": {
+   "targets": 199,
+   "hit@1": 0.592964824120603,
+   "MRR@10": 0.689564887931722,
+   "per_shard_hit@1": 0.592964824120603,
+   "per_shard_pairs": 199
+  },
+  "final-nav-adopted-top": {
+   "targets": 227,
+   "hit@1": 0.9779735682819384,
+   "MRR@10": 0.9882525697503671,
+   "per_shard_hit@1": 0.9779735682819384,
+   "per_shard_pairs": 227
+  },
+  "final-nav-adopted-mid": {
+   "targets": 199,
+   "hit@1": 0.9899497487437185,
+   "MRR@10": 0.9949748743718593,
+   "per_shard_hit@1": 0.9899497487437185,
+   "per_shard_pairs": 199
+  }
+ },
+ "per_shard": [
+  {
+   "shard": "shard-0",
+   "cpu": "12th Gen Intel(R) Core(TM) i5-12450H",
+   "pages": 40000000,
+   "bytes_per_page_built": 389.543633025,
+   "bytes_per_page_final": 308.8096669,
+   "bytes_per_page_hybrid": 275.91799535,
+   "build_s": 18289.0,
+   "build_pages_per_s": 2187.107004210181,
+   "build_peak_gb": 4.012351989746094,
+   "bisection_s": 19651.0,
+   "bisection_peak_gb": 7.135662078857422,
+   "latency": {
+    "base-dev": {
+     "p50_ms": 5.936785,
+     "p95_ms": 44.565707,
+     "p99_ms": 94.69285500000001,
+     "mean_ms": 12.732919199856733,
+     "ns_per_doc": 0.3183229799964183,
+     "throughput_qps": 399.63555527533987,
+     "threads": 12
+    },
+    "final-dev": {
+     "p50_ms": 2.233744,
+     "p95_ms": 26.217963,
+     "p99_ms": 54.733067000000005,
+     "mean_ms": 6.404838443123227,
+     "ns_per_doc": 0.1601209610780807,
+     "throughput_qps": 903.4704872032945,
+     "threads": 12
+    },
+    "any-b8": {
+     "p50_ms": 0.92398,
+     "p95_ms": 6.444445,
+     "p99_ms": 13.62689,
+     "mean_ms": 1.8381617151862473,
+     "ns_per_doc": 0.04595404287965618,
+     "throughput_qps": 3014.8518530392994,
+     "threads": 12
+    },
+    "any-b16": {
+     "p50_ms": 1.3062449999999999,
+     "p95_ms": 10.040825,
+     "p99_ms": 21.07576,
+     "mean_ms": 2.7739191624641952,
+     "ns_per_doc": 0.06934797906160488,
+     "throughput_qps": 2012.89799457127,
+     "threads": 12
+    },
+    "base-dev-adopted": {
+     "p50_ms": 5.948583,
+     "p95_ms": 44.725435,
+     "p99_ms": 90.104458,
+     "mean_ms": 12.56919059383955,
+     "ns_per_doc": 0.31422976484598875,
+     "throughput_qps": 366.4302872918263,
+     "threads": 12
+    },
+    "final-dev-adopted": {
+     "p50_ms": 2.24077,
+     "p95_ms": 26.359644000000003,
+     "p99_ms": 54.965614,
+     "mean_ms": 6.396468356590266,
+     "ns_per_doc": 0.15991170891475665,
+     "throughput_qps": 895.0995076127498,
+     "threads": 12
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+{
+  "engine": "se",
+  "algo": "bmm",
+  "docs": 40000000,
+  "queries": 6980,
+  "latency_k": 10,
+  "p50_ms": 2.24077,
+  "p95_ms": 26.359644000000003,
+  "p99_ms": 54.965614,
+  "mean_ms": 6.396468356590266,
+  "max_ms": 255.12367200000003,
+  "ns_per_doc": 0.15991170891475665,
+  "mean_terms": 4.449140401146132,
+  "mean_postings": 10088228.554727795,
+  "mean_evaluated": 396617.6606017192,
+  "mean_ranges": 0.0,
+  "budget_hit_share": 0.0,
+  "threads": 12,
+  "throughput_qps": 895.0995076127498,
+  "run_file": "/home/nishit/se-runs/phase3-laptop/final-dev-adopted.trec"
+}

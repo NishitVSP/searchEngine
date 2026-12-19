@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "docs": 40000000,
+  "terms": 49840433,
+  "postings": 6893239085,
+  "fields": [
+    {
+      "name": "text",
+      "weight": 1.0,
+      "b": 0.4,
+      "separate": false,
+      "exact": false
+    },
+    {
+      "name": "url",
+      "weight": 10.0,
+      "b": 0.75,
+      "separate": false,
+      "exact": false
+    },
+    {
+      "name": "site",
+      "weight": 0.25,
+      "b": 0.0,
+      "separate": true,
+      "exact": true
+    },
+    {
+      "name": "home",
+      "weight": 0.25,
+      "b": 0.0,
+      "separate": true,
+      "exact": true
+    },
+    {
+      "name": "homet",
+      "weight": 0.25,
+      "b": 0.0,
+      "separate": true,
+      "exact": false
+    }
+  ],
+  "avg_field_len": [
+    366.1954128,
+    9.183727225,
+    0.999557675,
+    0.03617995,
+    0.0473016
+  ],
+  "k1": 0.9,
+  "impact_bits": 6,
+  "score_unit": 0.27141150680904835,
+  "bytes": {
+    "doc_ids": 7353764740,
+    "impacts": 3362271643,
+    "list_meta": 883113228,
+    "dictionary": 433237065,
+    "doc_table": 320000000
+  },
+  "bytes_per_doc": 308.8096669,
+  "build": {
+    "threads": 6,
+    "runs": 148,
+    "invert_seconds": 18732.046169711,
+    "merge_seconds": 642.622468199,
+    "docs_per_second": 2064.5514381460366
+  },
+  "doc_codec": "bp128",
+  "origin": true,
+  "rewrite": {
+    "codec": "bp128",
+    "impact_bits": 6,
+    "interpolative_doc_id_bytes": 5619379625,
+    "order": [
+      {
+        "chunk": 2000000,
+        "iters": 20,
+        "leaf": 16,
+        "max_depth": 40,
+        "min_df": 2,
+        "step": "bisection"
+      }
+    ],
+    "order_seconds": [
+      18496.198588304
+    ],
+    "postings_after": 6893239085,
+    "postings_before": 8020962386,
+    "prune_mass": 0.95,
+    "prune_seconds": 686.851138887,
+    "source": "/home/nishit/se-data/phase3-work/base",
+    "write_seconds": 466.320343399
+  },
+  "vectors": false
+}

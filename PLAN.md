@@ -365,6 +365,9 @@ Nothing is paid, and no cloud account with a card is used. Compute comes from:
   | Built index, evicted from the page cache before the run | mean 2–6x the cached mean | |
   | Adopted navigational setting vs fields off, mean latency | +5% or less | |
   | Navigational hit@1, adopted setting, sites whose homepage is in the shard | ≥ 0.93 | |
+- **Laptop shard result** ([RESULTS.md](RESULTS.md)): 5 of 8 predictions met.
+  - Bytes, build, final-layout latency (n^0.686 from 6M, 0.16 ns/page), adopted-setting cost and homepage hit@1 all landed inside.
+  - Bisection (5.1 h) and the built layout's latency were slower than predicted, and evicting the index first cost only 10%.
 
 ### Phase 4: AI-1 page encoder and ranking (2-3 weeks)
 - Generate training queries with an LLM over our corpus (R06); label with an LLM, hand-check a sample (P05).

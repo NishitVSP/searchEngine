@@ -1,0 +1,21 @@
+{
+  "engine": "se",
+  "algo": "bmm",
+  "docs": 40000000,
+  "queries": 6980,
+  "latency_k": 10,
+  "p50_ms": 6.474281,
+  "p95_ms": 48.671736,
+  "p99_ms": 103.542435,
+  "mean_ms": 13.954051780229324,
+  "max_ms": 429.682491,
+  "ns_per_doc": 0.3488512945057331,
+  "mean_terms": 4.44484240687679,
+  "mean_postings": 23411084.151002865,
+  "mean_evaluated": 397307.1270773639,
+  "mean_ranges": 0.0,
+  "budget_hit_share": 0.0,
+  "threads": 12,
+  "throughput_qps": 439.18387026413336,
+  "run_file": "/home/nishit/se-runs/phase3-laptop/base-dev-cold.trec"
+}
