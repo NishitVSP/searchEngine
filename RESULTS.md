@@ -2,7 +2,7 @@
 
 Measured numbers, phase by phase. Each feeds [cost_model.py](cost_model.py) once our own engine produces it.
 
-## Phase 4, first experiments: learned term weights (19 Dec 2026)
+## Phase 4, first experiments: learned term weights (19-20 Dec 2026)
 
 Details, scenarios and predictions are in [LEARNED.md](LEARNED.md).
 
@@ -21,8 +21,15 @@ Details, scenarios and predictions are in [LEARNED.md](LEARNED.md).
 - **E4c-2, pruning sweep** ([runs/phase4-e4c2](runs/phase4-e4c2)):
   - Pruned to 40% of each page's weight, the learned index has BM25's postings per page, 1.08x its bytes and 0.93x its query time.
   - It keeps dev MRR@10 0.305, DL19 0.667 and DL20 0.629: +0.12 / +0.16 / +0.15 over BM25.
-  - It is adopted in the cost model: **$22,042/month**, P(< $30k) **46%** (BM25 alone: $20,573, 61%).
-  - Web pages are the open check (E4d).
+  - It was adopted in the cost model at 1.17x BM25's bytes and 1.04x its time: $22,042/month, P(< $30k) 46% (BM25 alone: $20,573, 61%).
+- **E4d, the same weights on real web pages** ([runs/phase4-e4d](runs/phase4-e4d), [LEARNED.md](LEARNED.md) section 12):
+  - **MS MARCO documents** (3.2M pages, TREC DL document judgments): BM25 reads the whole page, the encoder only the first 512 tokens.
+    - Pruned to 40%, the learned index still scores DL19 0.610, DL20 0.564 and dev MRR@100 0.335, against BM25's 0.505 / 0.530 / 0.247.
+    - It is 0.16x BM25's bytes and 0.66x its query time.
+    - Recall at depth is lower (DL19 R@1000 0.49 vs 0.71), which Phase 8's reranker has to account for.
+  - **FineWeb** (500K pages): 0.33x BM25's bytes and 0.45x its time; with the URL field it still needs, 0.43x and at most 0.58x.
+  - 6 of 8 predictions met. Pruning BM25 to 95% cost 0.02 on DL19 documents (predicted ≤ 0.01). The encoder first ran at 109 documents/s; three output-identical fixes brought it to 271-277.
+  - The decision rule passed, so the cost model takes the FineWeb ratios with the URL field: **$16,169/month**, P(< $30k) **89%**, median $22.6k. The index is 36 TB and bound by CPU.
 
 ## Navigational search at scale (18 Dec 2026)
 

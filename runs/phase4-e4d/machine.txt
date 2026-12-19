@@ -1,0 +1,5 @@
+CPU(s):                               12
+Model name:                           12th Gen Intel(R) Core(TM) i5-12450H
+               total        used        free      shared  buff/cache   available
+Mem:               7           0           5           0           1           7
+NVIDIA GeForce RTX 3050 Laptop GPU

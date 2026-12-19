@@ -9,10 +9,11 @@ Status: **Phase 3 (GitHub part) done: 105M pages on 20 free runners.** Numbers i
 - **Phase 3:** 105M pages as 20 shards on free GitHub runners, in 43 minutes. The laws hold on server CPUs, and waiting for the slowest shard raises p99 only 1.19x. Navigational search broke at this scale (hit@1 0.13).
 - **Navigation fixed at scale:** a separately scored homepage field with site popularity puts the homepage first for 97% of site-name queries over 105M pages. On real Bing queries, link text is what works (MRR@10 2.4x, ordinary queries unharmed). See [NAVIGATION.md](NAVIGATION.md).
 
-With these measurements the modeled bill for 100B pages is **$22,042/month** with learned term weights (+0.16 nDCG@10 over BM25 on TREC DL19), and $20,573 with BM25 alone. The chance of staying under $30k across the uncertainty ranges is 46% with them and 61% without. Phase 4 has started ([LEARNED.md](LEARNED.md)):
+With these measurements the modeled bill for 100B pages is **$16,169/month** with learned term weights, and $20,573 with BM25 alone. The chance of staying under $30k across the uncertainty ranges is 89% with them and 61% without. Phase 4 ([LEARNED.md](LEARNED.md)):
 - Published learned sparse models (E4a) run in our engine.
 - Encoder throughput (E4b) is measured: web-page-length pages need 6 encoder GPUs, not 4.
-- An inference-free encoder (E4c) encodes on free runners.
+- An inference-free encoder (E4c) reads only a page's first 512 tokens. On real web pages with human judgments (E4d), it beats BM25 over the whole page by +0.10 nDCG@10 on TREC DL19.
+  - Pruned to 40%, it takes 0.43x BM25's index bytes and at most 0.58x its query time on FineWeb, URL field included.
 
 The 40M-page laptop shard confirms the per-shard law to 40M pages in the production layout (0.16 ns/page). Development costs $0: laptop, free GitHub runners, free Colab GPUs. See [PLAN.md](PLAN.md).
 

@@ -248,3 +248,70 @@ E4c-2 was measured on MS MARCO passages, which are short. Web pages are long. Th
 - **If** the learned index pruned to 40% scores within 0.01 of BM25 or better on both DL19 and DL20 nDCG@10, and at least as well on dev MRR@100, the cost model's two multipliers take the FineWeb (B) ratios.
 - **Otherwise** the base case goes back to BM25 (multipliers 1.0), and learned weights are priced only as a head-tier option.
 
+
+## 12. E4d result: learned weights on real web pages (measured 19-20 Dec 2026)
+
+- **What was run:** [scripts/e4d.sh](scripts/e4d.sh) on the laptop, as fixed in section 11, plus one stage added after the run (the URL field alone, below).
+- **Results:** [runs/phase4-e4d/summary.md](runs/phase4-e4d/summary.md), dollars in [runs/phase4-e4d/cost.md](runs/phase4-e4d/cost.md).
+
+**A. MS MARCO documents** (3.2M web pages; TREC DL 2019/2020 document judgments, MS MARCO document dev)
+
+| Index | Postings/page | Bytes/page | Dev latency vs BM25 | DL19 nDCG@10 | DL20 nDCG@10 | Dev MRR@100 | DL19 R@1000 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| BM25, whole page, as built | 335 | 733 | 0.99x | 0.525 | 0.533 | 0.249 | 0.70 |
+| BM25, production (bisection + 95%) | 285 | 665 | 1.00x | 0.505 | 0.530 | 0.247 | 0.71 |
+| doc-v2-mini, first 512 tokens, as built | 278 | 578 | 4.55x | 0.628 | 0.613 | 0.363 | 0.54 |
+| doc-v2-mini, bisection + 60% | 76 | 182 | 1.17x | 0.618 | 0.606 | 0.350 | 0.52 |
+| doc-v2-mini, bisection + 50% | 57 | 143 | 0.92x | 0.615 | 0.592 | 0.343 | 0.51 |
+| **doc-v2-mini, bisection + 40%** | **42** | **108** | **0.66x** | **0.610** | **0.564** | **0.335** | **0.49** |
+
+**B. FineWeb** (first 500K pages of sample-100BT file 0, the cost model's own pages; MS MARCO dev questions for timing)
+
+| Index | Postings/page | Bytes/page | Mean latency |
+|---|---:|---:|---:|
+| BM25 text + URL, production (two runs) | 170 | 389 | 0.318 / 0.342 ms |
+| doc-v2-mini, bisection + 40% | 50 | 127 | 0.147 ms (0.45x) |
+| URL field alone, production (added after the run) | 8 | 47 | 0.045 ms |
+| **doc-v2-mini 40% + URL field** (one shared doc table) | | **165 (0.43x)** | **≤ 0.193 ms (0.58x)** |
+
+| Prediction (section 11) | Predicted | Measured | Verdict |
+|---|---|---|---|
+| BM25 as built | DL19 0.525 ± 0.005, DL20 0.533 ± 0.005, dev 0.249 ± 0.003 | 0.525, 0.533, 0.249 | Met |
+| BM25 production vs as built | each within 0.01 | DL19 -0.020, DL20 -0.003, dev -0.003 | Missed |
+| Learned 40%, DL19 nDCG@10 | 0.52-0.64 | 0.610 | Met |
+| Learned 40%, DL20 nDCG@10 | 0.50-0.62 | 0.564 | Met |
+| Learned 40%, dev MRR@100 | 0.26-0.34 | 0.335 | Met |
+| Learned 40% vs BM25 bytes/page, A and B | 0.15-0.45x | 0.16x, 0.33x | Met |
+| Learned 40% vs BM25 latency, A and B | 0.2-0.8x | 0.66x, 0.45x | Met |
+| Encoding, 512-token documents, laptop GPU | 200-280 pages/s | 109 as first run; 271-277 after two output-identical fixes | Missed as built |
+
+**Findings:**
+- **On real queries with deep human judgments, the learned index beats BM25, though it reads only a page's first 512 tokens.**
+  - Pruned to 40%, against BM25's production layout: +0.105 DL19 and +0.034 DL20 nDCG@10, +0.088 dev MRR@100.
+  - The gain is smaller than on passages (+0.16 / +0.15 in E4c-2). Documents run past 512 tokens, and BM25 sees all of them.
+  - Pruning costs more on documents. From as built to 40%, DL20 falls 0.05; 60% keeps 0.606 for 1.7x the bytes of 40%.
+- **Recall at depth falls: DL19 R@1000 0.49 against BM25's 0.71.**
+  - The tail past 512 tokens is not indexed, and pruning drops weak terms.
+  - This does not change the top 10 measured here. A reranker that reads deep candidates would see fewer relevant pages, so Phase 8 has to measure recall, and possibly add a small BM25 pass at extra cost.
+- **On FineWeb pages the learned index is smaller and faster than on passages: 0.33x BM25's bytes and 0.45x its time.**
+  - BM25's postings grow with page length. The encoder stops at 512 tokens, and pruning keeps about 50 terms a page.
+  - On MS MARCO passages, which are short, the same pruning was 1.08x BM25's bytes.
+- **The decision rule passes.** The learned index scores better than BM25 on DL19, DL20 and dev, so the cost model takes B's ratios.
+- **One correction to B's ratios: the URL field.**
+  - B's BM25 index holds text and URL, while the learned index holds text only. The URL field still has to be indexed for navigation.
+  - Measured alone on the same pages, it is 8 postings and 47 bytes a page, 0.045 ms a query.
+  - Added back with one shared doc table, the learned index is 0.43x BM25's bytes and at most 0.58x its time (the two lists read one after the other).
+  - The cost model takes these rather than the rule's 0.33x and 0.45x, which would give $14,700. That is the more expensive reading.
+- **Cost model:** the navigation fields (site and homepage +9, link text +13 bytes a page) now sit outside the multiplier, as BM25 fields.
+  - Base **$16,169/month** (was $22,042; BM25 alone $20,573).
+  - The index is 36 TB on 16 AX102s, now bound by CPU rather than disk.
+  - P(< $30k) **89%**, median $22.6k (was 46% and $30.6k).
+- **The ranges assume half the web may not be English: bytes 0.38-0.75x, time 0.45-0.85x.**
+  - The encoder's vocabulary is English, so non-English pages would stay on BM25 (factor 1.0). The high ends price half the pages that way.
+  - The model's other inputs are FineWeb (English) measurements too; a multilingual check is still open.
+  - The learned index's shard-size law is not yet measured (only 500K pages here).
+- **Encoder throughput.** The first run measured 109 documents/s, below the prediction. Three changes, all with identical output, brought it to 271-277:
+  - The text is cut to 12,000 characters before tokenizing. The tokenizer read whole pages only to keep 512 tokens. On 36,384 test documents the tokens were unchanged.
+  - Tokenizing runs in a background thread ahead of the GPU.
+  - The encoder runs without `MALLOC_ARENA_MAX=2`, which slowed its tokenizer threads 1.7x.
+  - FineWeb pages, which are shorter, encode at 359/s. E4b's 247/s, the basis of the cost model's 1,500 per server GPU, stays as the conservative figure.

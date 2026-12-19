@@ -1,0 +1,21 @@
+{
+  "engine": "se",
+  "algo": "bmm",
+  "docs": 500000,
+  "queries": 6980,
+  "latency_k": 10,
+  "p50_ms": 0.163703,
+  "p95_ms": 1.129732,
+  "p99_ms": 2.1460120000000003,
+  "mean_ms": 0.3183653381088812,
+  "max_ms": 9.370547,
+  "ns_per_doc": 0.6367306762177624,
+  "mean_terms": 4.420916905444126,
+  "mean_postings": 124848.59068767908,
+  "mean_evaluated": 15578.895128939828,
+  "mean_ranges": 0.0,
+  "budget_hit_share": 0.0,
+  "threads": 12,
+  "throughput_qps": 17124.314041195626,
+  "run_file": "/home/nishit/se-data/e4d/fw-bm25-prod-fwdev.trec"
+}

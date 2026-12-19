@@ -132,4 +132,21 @@ hf_hub_download("HuggingFaceFW/fineweb", "sample/100BT/000_00000.parquet", repo_
   rm -rf "$WORK/fw-lsr-p0.4" "$WORK/fw-bm25-prod"
   mark fineweb
 fi
+
+# B2 (added after the first run). The learned index holds text only, BM25 text and URL; the URL
+# field still has to be indexed, so measure it alone on the same pages (LEARNED.md section 12).
+if ! stage url; then
+  set +o pipefail
+  python -I python/fineweb_stream.py --path sample/100BT --first 0 --count 1 --limit "$FW_PAGES" --keep \
+      --tmp "$WORK/fineweb" --homepages /dev/null --stats /dev/null \
+    | "$SE" index --corpus /dev/stdin --out "$WORK/fw-url" --threads "$THREADS" --field url:10:0.75 \
+    > "$OUT/fw-url-built-index.json" 2> "$OUT/fw-url-built-index.log"
+  set -o pipefail
+  production "$WORK/fw-url" "$WORK/fw-url-prod" fw-url-prod --prune 0.95
+  rm -rf "$WORK/fw-url"
+  measure fw-url-prod "$WORK/fw-url-prod" "" fwdev
+  rm -rf "$WORK/fw-url-prod"
+  mark url
+fi
+python -I python/e4d_report.py "$OUT" > "$OUT/summary.md"
 echo done

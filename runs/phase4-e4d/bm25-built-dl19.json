@@ -1,0 +1,21 @@
+{
+  "engine": "se",
+  "algo": "bmm",
+  "docs": 3213835,
+  "queries": 43,
+  "latency_k": 10,
+  "p50_ms": 0.302915,
+  "p95_ms": 1.646877,
+  "p99_ms": 3.796991,
+  "mean_ms": 0.5805350697674416,
+  "max_ms": 3.796991,
+  "ns_per_doc": 0.1806362398092751,
+  "mean_terms": 4.023255813953488,
+  "mean_postings": 2141579.88372093,
+  "mean_evaluated": 26319.86046511628,
+  "mean_ranges": 0.0,
+  "budget_hit_share": 0.0,
+  "threads": 12,
+  "throughput_qps": 7442.312558435134,
+  "run_file": "/home/nishit/se-data/e4d/bm25-built-dl19.trec"
+}

@@ -1,0 +1,21 @@
+{
+  "engine": "se",
+  "algo": "bmm",
+  "docs": 500000,
+  "queries": 6980,
+  "latency_k": 10,
+  "p50_ms": 0.113819,
+  "p95_ms": 0.383101,
+  "p99_ms": 0.5808150000000001,
+  "mean_ms": 0.1474868326647568,
+  "max_ms": 4.308231,
+  "ns_per_doc": 0.2949736653295136,
+  "mean_terms": 5.287106017191977,
+  "mean_postings": 10661.48323782235,
+  "mean_evaluated": 8898.881232091691,
+  "mean_ranges": 0.0,
+  "budget_hit_share": 0.0,
+  "threads": 12,
+  "throughput_qps": 39448.22089258483,
+  "run_file": "/home/nishit/se-data/e4d/fw-lsr-p0.4-fwdev.trec"
+}

@@ -27,12 +27,13 @@ SX135_TB = 176
 @dataclass(frozen=True)
 class Inputs:
     pages: float = 100e9
-    index_bytes: float = 369        # NVMe bytes/page: postings + vectors + doc data
+    index_bytes: float = 347        # NVMe bytes/page of the BM25 text + URL index
                                     # Phase 2: 347 measured at 1M FineWeb pages with bisection, 95%
                                     # pruning, 8-bit impacts, hybrid doc-id codec (falls with shard
-                                    # size: law S1). Phase 1 was 415. Navigation (NAVIGATION.md)
-                                    # adds 22: site and homepage fields +9 (FineWeb 105M, final
-                                    # layout 329 vs 320), link text +13 (MS MARCO, 746 vs 733).
+                                    # size: law S1). Phase 1 was 415.
+    nav_bytes: float = 22           # navigation fields kept as BM25 fields (NAVIGATION.md): site and
+                                    # homepage fields +9 (FineWeb 105M, final layout 329 vs 320), link
+                                    # text +13 (MS MARCO, 746 vs 733)
     head_pages: float = 5e9         # head tier: refreshed faster, richer index
     head_extra_bytes: float = 200
     text_bytes: float = 1115        # compressed text + URL, on HDD
@@ -49,11 +50,13 @@ class Inputs:
     fetch_overhead: float = 1.3     # robots.txt, redirects, errors, duplicates
     fetch_bytes: float = 43_000     # compressed HTML + headers per fetch
     crawler_gbps: float = 0.4       # sustained per 1 Gbit crawler
-    # AI-1 learned term weights (E4c-2, LEARNED.md): OpenSearch doc-v2-mini pruned to 40% of each
-    # page's weight, vs BM25's production layout on the same MS MARCO passages: 1.17x the bytes,
-    # 1.04x the query time, +0.16 nDCG@10 on TREC DL19. Not yet measured on web pages.
-    lsr_bytes_mult: float = 1.17
-    lsr_ns_mult: float = 1.04
+    # AI-1 learned term weights (E4d, LEARNED.md section 12): OpenSearch doc-v2-mini over a page's
+    # first 512 tokens, pruned to 40% of its weight, plus the URL field it still needs, vs BM25's
+    # text + URL production layout on 500K FineWeb pages: 0.43x the bytes (126.5 + 46.8 - 8.0 shared
+    # doc table, vs 389.1) and at most 0.58x the query time (0.147 + 0.045 ms vs 0.330). On MS MARCO
+    # documents (TREC DL judgments) it scores +0.10 DL19 and +0.03 DL20 nDCG@10 over BM25.
+    lsr_bytes_mult: float = 0.43
+    lsr_ns_mult: float = 0.58
     qps: float = 100
     probe_frac: float = 0.05        # fraction of corpus a routed query scores
     ns_per_doc: float = 0.388       # core-ns per probed doc (with block-max skipping)
@@ -80,7 +83,7 @@ def bill(p: Inputs):
     lines = []
 
     # Index fleet: max of storage need and compute need, cheapest hardware wins.
-    index_tb = p.replicas * (p.pages * p.index_bytes * p.lsr_bytes_mult + p.head_pages * p.head_extra_bytes) / 1e12
+    index_tb = p.replicas * (p.pages * (p.index_bytes * p.lsr_bytes_mult + p.nav_bytes) + p.head_pages * p.head_extra_bytes) / 1e12
     cores = p.qps * p.probe_frac * p.pages * p.ns_per_doc * p.lsr_ns_mult * 1e-9 / p.cpu_util
     options = []
     for hw, (tb, c) in INDEX_HW.items():
@@ -141,7 +144,8 @@ def break_even(p, field, hi):
 
 # Prior ranges (low, high) for uncertain inputs. Subjective until measured.
 RANGES = {
-    "index_bytes": (308, 442),         # compact setting at 6M (6-bit) .. above the unpruned index; +22 navigation
+    "index_bytes": (286, 420),         # compact setting at 6M (6-bit) .. above the unpruned index
+    "nav_bytes": (15, 45),
     "anchor_bytes": (50, 400),
     "links_per_page": (30, 150),
     "link_sort_rate": (4e6, 5e5),      # (cheap end, expensive end)
@@ -152,8 +156,8 @@ RANGES = {
     "fetch_bytes": (30_000, 70_000),
     "crawler_gbps": (0.6, 0.25),       # (cheap end, expensive end)
     "probe_frac": (0.02, 0.15),
-    "lsr_bytes_mult": (1.0, 1.6),     # BM25-sized pruning .. 50% pruning plus web-page uncertainty
-    "lsr_ns_mult": (0.9, 1.5),
+    "lsr_bytes_mult": (0.38, 0.75),   # FineWeb without dictionary overhead .. half the pages non-English, kept on BM25
+    "lsr_ns_mult": (0.45, 0.85),      # learned index alone .. half the pages on BM25, plus an unmeasured shard-size law
     "gpu_docs_s": (2200, 570),        # mini at the top of the scaling range .. BERT-base (SPLADE++) at 4.4x..8.7x
     "training_usd": (300, 1500),
     "builder_docs_s": (24000, 6000),    # Phase 3 measured ~3,100 per 4-vCPU runner; x8 .. x2 for an AX102
