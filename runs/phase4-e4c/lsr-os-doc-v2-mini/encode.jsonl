@@ -1,0 +1,1 @@
+{"model": "opensearch-project/opensearch-neural-sparse-encoding-doc-v2-mini", "device": "cuda", "passages": 8841823, "seconds": 10546.1, "passages_per_s": 838.4}

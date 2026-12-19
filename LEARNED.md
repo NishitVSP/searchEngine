@@ -160,3 +160,35 @@ Published references (Anserini, unquantized weights): BM25 dev MRR@10 0.184, DL1
 | 80% pruning vs bisection | ≥ 1.5x faster, dev within 0.02 | DeepImpact 2.63x, noexp 1.92x, uniCOIL 1.47x; all within 0.01 | Met for 2 of 3 (SPLADE++ cut off) |
 | Best quality at ≤ 3x BM25's latency | no query expansion, not SPLADE++ | DeepImpact and uniCOIL without expansion, pruned | Met |
 
+## 9. E4c result: an inference-free encoder on MS MARCO (measured 19 Dec 2026)
+
+- **Encoding:** OpenSearch doc-v2-mini (23M parameters, Apache-2.0) on the laptop GPU, 838 passages/s end to end, all 8,841,823 passages.
+  - Each token's idf is folded into the document weights, so a query is just its distinct tokens.
+  - Encoding on free CPU runners was measured too: 13-16 passages/s per runner, too slow for GitHub's 6-hour jobs.
+- **Indexing and scoring:** [scripts/lsr.sh](scripts/lsr.sh) on the laptop (bisection in 2M-page chunks), with BM25 timed on the same machine. Results in [runs/phase4-e4c](runs/phase4-e4c).
+- No numeric predictions were written for E4c, so these results are exploratory.
+
+| doc-v2-mini (MS MARCO passages) | Dev MRR@10 | DL19 / DL20 nDCG@10 | Postings/page | Bytes/page | Mean latency vs BM25 | $/month at 100B |
+|---|---:|---:|---:|---:|---:|---:|
+| BM25, built | 0.184 | 0.506 / 0.477 | 30 | 76 | 1.00x | 20,573 (production) |
+| As built | 0.340 | 0.692 / 0.669 | 218 | 467 | 5.12x | 73,433 |
+| Bisection | 0.340 | 0.692 / 0.669 | 218 | 453 | 4.22x | 71,965 |
+| + 95% pruning | 0.339 | 0.695 / 0.671 | 158 | 341 | 3.21x | 56,547 |
+| + 95% pruning, 6 bits | 0.335 | 0.690 / 0.671 | 158 | 300 | 3.16x | 51,408 |
+| + 80% pruning | 0.334 | 0.686 / 0.664 | 97 | 224 | 2.19x | 41,130 |
+
+**Findings:**
+- **The best quality per unit of encoder cost so far.**
+  - With no query model and a single 23M-parameter pass per page (the cheapest encoder in E4b), it beats DeepImpact (0.326) and uniCOIL without expansion (0.315), and nearly matches uniCOIL with docT5query (0.351).
+  - Over BM25: +0.18 on DL19 and +0.19 on DL20.
+- **Its cost is document expansion.** About 218 terms per passage is 7.3x BM25's postings, so the raw index is 6x larger.
+- **Pruning costs it almost nothing in quality.**
+  - Going from 218 to 97 postings per page (80% of each page's weight) loses 0.006 dev MRR@10, and latency drops from 4.2x to 2.2x BM25.
+  - That is still $41k at 100B pages, but the curve has not bent yet.
+- **Bisection helps here (−18% latency), unlike in E4a,** where it slowed every model. These long, expanded documents give it much more shared vocabulary to group.
+
+**Next:**
+- **E4c-2, a pruning sweep (70%, 60%, 50%, 40% of each page's weight) on this index:** find the cheapest point that keeps ≥ +0.10 nDCG@10 over BM25. That is the decision for AI-1's term weights.
+  - It needs about an hour on the laptop: rebuild from the saved encodings, bisect, prune and score.
+- If no point fits under $30k at 100B pages with the work budget, term weights stay BM25 in the base case. The learned index would then serve only the head tier (the 5B most-visited pages), priced as a separate line.
+

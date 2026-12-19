@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "docs": 8841823,
+  "terms": 30500,
+  "postings": 1932314153,
+  "fields": [
+    {
+      "name": "vector",
+      "weight": 1.0,
+      "b": 0.0,
+      "separate": false,
+      "exact": false
+    }
+  ],
+  "avg_field_len": [
+    28829.696587457132
+  ],
+  "k1": 0.9,
+  "impact_bits": 8,
+  "score_unit": 7.4,
+  "bytes": {
+    "doc_ids": 2174784592,
+    "impacts": 1577667878,
+    "list_meta": 181480361,
+    "dictionary": 278983,
+    "doc_table": 70734584
+  },
+  "bytes_per_doc": 452.9548259448306,
+  "build": {
+    "threads": 12,
+    "runs": 11,
+    "invert_seconds": 883.967798904,
+    "merge_seconds": 87.924280133,
+    "docs_per_second": 9097.535817722608
+  },
+  "doc_codec": "bp128",
+  "origin": true,
+  "rewrite": {
+    "codec": "bp128",
+    "impact_bits": 8,
+    "interpolative_doc_id_bytes": null,
+    "order": [
+      {
+        "chunk": 2000000,
+        "iters": 20,
+        "leaf": 16,
+        "max_depth": 40,
+        "min_df": 2,
+        "step": "bisection"
+      }
+    ],
+    "order_seconds": [
+      743.808927459
+    ],
+    "postings_after": 1932314153,
+    "postings_before": 1932314153,
+    "prune_mass": null,
+    "prune_seconds": 0.000026092,
+    "source": "/home/nishit/se-data/lsr-work/built",
+    "write_seconds": 60.429705523
+  },
+  "vectors": true
+}

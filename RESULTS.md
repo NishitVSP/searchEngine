@@ -14,9 +14,11 @@ Details, scenarios and predictions are in [LEARNED.md](LEARNED.md).
 - **E4b, encoder throughput** ([runs/phase4-e4b](runs/phase4-e4b)):
   - A single-pass sparse encoder does 92-247 pages/s at 512 tokens on the laptop GPU, ~1,500 per server GPU by spec sheet.
   - The cost model now has 6 encoder GPUs instead of 4: **$20,573/month**, P(< $30k) 61%.
-- **Next, E4c:** an inference-free encoder (OpenSearch doc-v2-mini, Apache-2.0).
-  - Its queries are one weight per token, with no query model and no expansion.
-  - All 8.8M MS MARCO passages are encoded (838/s on the laptop GPU). Indexing and scoring run after the 40M-page laptop shard.
+- **E4c, an inference-free encoder** (OpenSearch doc-v2-mini, Apache-2.0, 23M parameters, no query model) ([runs/phase4-e4c](runs/phase4-e4c)):
+  - Dev MRR@10 0.340, DL19 0.692, DL20 0.669: the best quality per unit of encoder cost so far.
+  - Its documents expand to 218 terms (7.3x BM25).
+  - Pruned to 80% of each page's weight, it keeps 0.334 / 0.686 / 0.664 at 2.2x BM25's query time. That is still $41k at 100B pages.
+  - Next is a pruning sweep (E4c-2) to find where it fits.
 
 ## Navigational search at scale (18 Dec 2026)
 

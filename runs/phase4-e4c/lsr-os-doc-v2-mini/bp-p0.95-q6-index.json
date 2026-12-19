@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "docs": 8841823,
+  "terms": 29004,
+  "postings": 1392182206,
+  "fields": [
+    {
+      "name": "vector",
+      "weight": 1.0,
+      "b": 0.0,
+      "separate": false,
+      "exact": false
+    }
+  ],
+  "avg_field_len": [
+    28829.696587457132
+  ],
+  "k1": 0.9,
+  "impact_bits": 6,
+  "score_unit": 29.952380952380953,
+  "bytes": {
+    "doc_ids": 1647147924,
+    "impacts": 805762625,
+    "list_meta": 130825631,
+    "dictionary": 265302,
+    "doc_table": 70734584
+  },
+  "bytes_per_doc": 300.24759215379,
+  "build": {
+    "threads": 12,
+    "runs": 11,
+    "invert_seconds": 883.967798904,
+    "merge_seconds": 87.924280133,
+    "docs_per_second": 9097.535817722608
+  },
+  "doc_codec": "bp128",
+  "origin": true,
+  "rewrite": {
+    "codec": "bp128",
+    "impact_bits": 6,
+    "interpolative_doc_id_bytes": null,
+    "order": [],
+    "order_seconds": [],
+    "postings_after": 1392182206,
+    "postings_before": 1932314153,
+    "prune_mass": 0.95,
+    "prune_seconds": 85.476505344,
+    "source": "/home/nishit/se-data/lsr-work/bp",
+    "write_seconds": 32.960007634
+  },
+  "vectors": true
+}
