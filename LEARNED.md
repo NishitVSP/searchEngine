@@ -223,3 +223,28 @@ Published references (Anserini, unquantized weights): BM25 dev MRR@10 0.184, DL1
   - The base case is under $30k, but the uncertainty is wide. Its largest sources are time per page on real servers and the learned index's ratios on web pages.
 - **Not yet shown on web pages.** MS MARCO passages are short. Web pages are cut at 512 tokens for the encoder, while BM25 reads all of a page. E4d (FineWeb pages, LLM-judged queries) has to show the ratios and the quality gain carry over.
 
+## 11. E4d: the same learned weights on real web pages (predictions fixed 19 Dec 2026, before the run)
+
+E4c-2 was measured on MS MARCO passages, which are short. Web pages are long. The encoder reads only a page's first 512 tokens, while BM25 reads all of it. [scripts/e4d.sh](scripts/e4d.sh) runs on the laptop overnight:
+- **A. MS MARCO documents:** 3.2M web pages, with real queries and human judgments.
+  - TREC DL 2019/2020 document tasks (43 and 45 queries, deep judgments) and MS MARCO document dev (5,193 queries).
+  - BM25 over the whole page (title + body, URL), against doc-v2-mini over the first 512 tokens of title + body.
+  - Both in their production layout: bisection, with BM25 pruned to 95% and the learned index to 40%, 50% and 60%. Both are timed on the same machine.
+- **B. FineWeb:** the first 500K pages of sample-100BT file 0, the same two indexes, size and latency only. These are the cost model's own pages.
+- **Why not LLM-written queries:** an LLM writing a query from a page copies its words, which favours BM25, and a small free LLM is a weak judge. Real queries with human judgments exist for MS MARCO documents, so they come first.
+
+| Prediction | Value |
+|---|---|
+| BM25 in our engine, as built | DL19 0.525 ± 0.005, DL20 0.533 ± 0.005, dev MRR@100 0.249 ± 0.003 (E1's base, same fields) |
+| BM25 production layout vs as built | each within 0.01 |
+| Learned, pruned to 40%: DL19 doc nDCG@10 | 0.52-0.64 |
+| Learned, pruned to 40%: DL20 doc nDCG@10 | 0.50-0.62 |
+| Learned, pruned to 40%: dev MRR@100 | 0.26-0.34 |
+| Learned 40% vs BM25 production, bytes/page (A and B) | 0.15-0.45x |
+| Learned 40% vs BM25 production, mean dev latency (A and B) | 0.2-0.8x |
+| Encoding, 512-token documents on the laptop GPU | 200-280 pages/s |
+
+**Decision rule, fixed now:**
+- **If** the learned index pruned to 40% scores within 0.01 of BM25 or better on both DL19 and DL20 nDCG@10, and at least as well on dev MRR@100, the cost model's two multipliers take the FineWeb (B) ratios.
+- **Otherwise** the base case goes back to BM25 (multipliers 1.0), and learned weights are priced only as a head-tier option.
+

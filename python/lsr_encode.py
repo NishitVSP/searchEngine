@@ -1,7 +1,7 @@
 """E4c (LEARNED.md): encode MS MARCO passages with an inference-free learned sparse model, as
 JSONL for `se index --vectors`, and encode queries to match.
 
-usage: lsr_encode.py docs MODEL PASSAGES.jsonl[.zst]|irds [--limit N] [--shard I/N] [--device cpu]
+usage: lsr_encode.py docs MODEL PASSAGES.jsonl[.zst]|irds|irds-doc|FILE.parquet [--limit N] [--shard I/N] [--device cpu]
                        [--batch-tokens 8192] > vectors.jsonl
        lsr_encode.py queries MODEL TOPICS.tsv > encoded.tsv
 
@@ -34,15 +34,47 @@ def load(model_name):
 MSMARCO_PASSAGES = 8_841_823
 
 
+MSMARCO_DOCS = 3_213_835
+
+
 def passages(path, limit, shard):
+    """(id, text) of one contiguous slice of a corpus.
+
+    irds      MS MARCO passages (ir_datasets)
+    irds-doc  MS MARCO documents: title + body, id = the number in "D1234"
+    *.parquet a FineWeb file: url + text, id = row (as fineweb_stream.py numbers file 0)
+    else      JSONL[.zst] with id and text
+    """
     i, n = shard
-    lo, hi = MSMARCO_PASSAGES * i // n, MSMARCO_PASSAGES * (i + 1) // n
+    if path in ("irds", "irds-doc"):
+        import ir_datasets
+        total = MSMARCO_PASSAGES if path == "irds" else MSMARCO_DOCS
+    elif path.endswith(".parquet"):
+        import pyarrow.parquet as pq
+        pf = pq.ParquetFile(path, pre_buffer=False, buffer_size=1 << 22)
+        total = pf.metadata.num_rows
+    else:
+        total = MSMARCO_PASSAGES
+    lo, hi = total * i // n, total * (i + 1) // n
     if limit:
         hi = min(hi, lo + limit)
     if path == "irds":
-        import ir_datasets
-        for k, d in enumerate(ir_datasets.load("msmarco-passage").docs_iter()[lo:hi]):
+        for d in ir_datasets.load("msmarco-passage").docs_iter()[lo:hi]:
             yield int(d.doc_id), d.text
+        return
+    if path == "irds-doc":
+        for d in ir_datasets.load("msmarco-document").docs_iter()[lo:hi]:
+            yield int(d.doc_id.lstrip("D")), f"{d.title}\n{d.body}"
+        return
+    if path.endswith(".parquet"):
+        row = 0
+        for batch in pf.iter_batches(batch_size=4_000, columns=["text"], use_threads=False):
+            for text in batch.column("text").to_pylist():
+                if row >= hi:
+                    return
+                if row >= lo:
+                    yield row, text
+                row += 1
         return
     cmd = ["zstd", "-dcq", path] if path.endswith(".zst") else ["cat", path]
     p = subprocess.Popen(cmd, stdout=subprocess.PIPE, text=True, encoding="utf-8")
