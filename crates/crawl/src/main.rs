@@ -33,6 +33,9 @@ enum Cmd {
         /// Stop after this many HTML pages (0 = all).
         #[arg(long, default_value_t = 0)]
         limit: usize,
+        /// Also dedup link text per (target, text) over each host's pages (E6b).
+        #[arg(long)]
+        by_host: bool,
     },
     /// Sort 16-byte link records (target hash, source, text offset) in memory; JSON to stdout.
     Sortbench {
@@ -43,7 +46,11 @@ enum Cmd {
 
 fn main() -> Result<()> {
     match Cli::parse().cmd {
-        Cmd::Replay { warc, limit } => replay(&warc, limit),
+        Cmd::Replay {
+            warc,
+            limit,
+            by_host,
+        } => replay(&warc, limit, by_host),
         Cmd::Sortbench { records } => sortbench(records),
     }
 }
@@ -316,7 +323,15 @@ fn median(v: &mut [u32]) -> u32 {
     *v.select_nth_unstable(m).1
 }
 
-fn replay(path: &PathBuf, limit: usize) -> Result<()> {
+#[derive(Default)]
+struct HostAcc {
+    pages: usize,
+    raw: usize,       // link text bytes with within-page dedup (E6a)
+    raw_dedup: usize, // ... with (target, text) deduped over the host's pages
+    seen: HashSet<(u64, u64)>,
+}
+
+fn replay(path: &PathBuf, limit: usize, by_host: bool) -> Result<()> {
     let f = File::open(path)?;
     let mut warc = Warc {
         r: BufReader::with_capacity(1 << 20, MultiGzDecoder::new(BufReader::new(f))),
@@ -337,6 +352,8 @@ fn replay(path: &PathBuf, limit: usize) -> Result<()> {
     let mut anchors: Vec<(u64, String)> = Vec::new();
     let mut targets_file: HashSet<u64> = HashSet::new();
     let mut sims: Vec<u64> = Vec::new();
+    let mut hosts: BTreeMap<String, HostAcc> = BTreeMap::new();
+    let mut deduped: Vec<(u64, String)> = Vec::new();
     loop {
         let t0 = Instant::now();
         let Some(rec) = warc.next()? else { break };
@@ -424,6 +441,19 @@ fn replay(path: &PathBuf, limit: usize) -> Result<()> {
         uniq += page.targets.len() as f64;
         uniq_ext += page.targets.iter().filter(|t| t.1).count() as f64;
         targets_file.extend(page.targets.iter().map(|t| t.0));
+        if by_host {
+            let acc = hosts
+                .entry(page_url.host_str().unwrap_or("").to_string())
+                .or_default();
+            acc.pages += 1;
+            for (th, text, _) in &page.anchors {
+                acc.raw += text.len();
+                if acc.seen.insert((*th, h64(text.as_bytes()))) {
+                    acc.raw_dedup += text.len();
+                    deduped.push((*th, text.clone()));
+                }
+            }
+        }
         for (th, text, ext) in page.anchors {
             anchor_raw += text.len() as f64;
             anchor_pairs += 1.0;
@@ -453,7 +483,40 @@ fn replay(path: &PathBuf, limit: usize) -> Result<()> {
         .collect();
     let z = zstd::encode_all(&text_only[..], 3)?.len();
     let parsed = html - html_errors;
+    let by_host_out = if by_host {
+        deduped.sort_unstable();
+        let raw: Vec<u8> = deduped
+            .iter()
+            .flat_map(|(_, t)| t.bytes().chain(std::iter::once(b'\n')))
+            .collect();
+        let ratio = zstd::encode_all(&raw[..], 3)?.len() as f64 / raw.len().max(1) as f64;
+        let n = hosts.len().max(1) as f64;
+        let per = |f: &dyn Fn(&HostAcc) -> usize| {
+            hosts
+                .values()
+                .map(|h| f(h) as f64 / h.pages as f64)
+                .sum::<f64>()
+                / n
+        };
+        let (raw_mean, dedup_mean) = (per(&|h| h.raw), per(&|h| h.raw_dedup));
+        let pages: usize = hosts.values().map(|h| h.pages).sum();
+        json!({
+            "hosts": hosts.len(),
+            "pages": pages,
+            "raw_per_page_mean_over_hosts": raw_mean,
+            "dedup_raw_per_page_mean_over_hosts": dedup_mean,
+            "dedup_zstd_ratio": ratio,
+            "dedup_zstd_per_page_mean_over_hosts": dedup_mean * ratio,
+            "kept_share_mean_over_hosts": dedup_mean / raw_mean.max(1e-9),
+            "raw_per_page_page_weighted": hosts.values().map(|h| h.raw).sum::<usize>() as f64 / pages.max(1) as f64,
+            "dedup_raw_per_page_page_weighted": hosts.values().map(|h| h.raw_dedup).sum::<usize>() as f64 / pages.max(1) as f64,
+            "pages_per_host": hosts.values().map(|h| h.pages).collect::<Vec<_>>(),
+        })
+    } else {
+        serde_json::Value::Null
+    };
     let out = json!({
+        "by_host": by_host_out,
         "file": path.file_name().map(|s| s.to_string_lossy().to_string()),
         "records": types,
         "responses": responses,

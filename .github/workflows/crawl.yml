@@ -15,6 +15,9 @@ on:
       limit:
         description: HTML pages per file (0 = all)
         default: "0"
+      hosts_only:
+        description: run only E6b (site-level link-text dedup)
+        default: "false"
 
 permissions:
   contents: read
@@ -28,7 +31,32 @@ jobs:
       - id: p
         run: echo "idx=$(python3 -c 'import json; print(json.dumps(list(range(${{ inputs.files }}))))')" >> "$GITHUB_OUTPUT"
 
+  hosts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyarrow
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo build --release -q -p crawl
+      - name: E6b, pages grouped by host
+        run: |
+          mkdir -p results
+          python -B python/cc_hosts.py ${{ inputs.crawl }} 150 300 100 hosts.warc.gz > results/hosts.json
+          ls -la hosts.warc.gz
+          ./target/release/crawl replay hosts.warc.gz --by-host > results/hosts-replay.json
+          python3 -c "import json; d=json.load(open('results/hosts-replay.json'))['by_host']; d.pop('pages_per_host'); print(json.dumps(d, indent=1))"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: crawl-hosts
+          path: results
+          retention-days: 14
+
   index:
+    if: inputs.hosts_only != 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -45,6 +73,7 @@ jobs:
 
   replay:
     needs: plan
+    if: inputs.hosts_only != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 120
     strategy:
@@ -77,7 +106,7 @@ jobs:
           retention-days: 14
 
   report:
-    needs: [index, replay]
+    needs: [index, replay, hosts]
     if: always()
     runs-on: ubuntu-latest
     steps:

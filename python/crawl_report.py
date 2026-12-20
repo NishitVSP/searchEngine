@@ -9,7 +9,22 @@ import sys
 from pathlib import Path
 
 d = Path(sys.argv[1])
+hosts = d / "hosts-replay.json"
+if hosts.exists():
+    h = json.loads(hosts.read_text())["by_host"]
+    sel = json.loads((d / "hosts.json").read_text())
+    print(f"## E6b: link text deduped within a site ({h['hosts']} hosts, {h['pages']:,} pages, "
+          f"from {sel['draws']} draws in {sel['index_file'].rsplit('/', 1)[-1]})\n")
+    print("| Measure (mean over hosts) | Measured | Predicted |\n|---|---:|---:|")
+    print(f"| Control, raw link text per page | {h['raw_per_page_mean_over_hosts']:,.0f} | 1,500-2,500 |")
+    print(f"| Deduped within the site, raw | {h['dedup_raw_per_page_mean_over_hosts']:,.0f} | 300-1,000 |")
+    print(f"| Deduped within the site, zstd | {h['dedup_zstd_per_page_mean_over_hosts']:,.0f} | 150-500 |")
+    print(f"| Share left after deduping | {h['kept_share_mean_over_hosts']:.1%} | 15-50% |")
+    print(f"\nPage-weighted: control {h['raw_per_page_page_weighted']:,.0f}, deduped {h['dedup_raw_per_page_page_weighted']:,.0f} raw; "
+          f"zstd ratio {h['dedup_zstd_ratio']:.3f}\n")
 reps = [json.loads(p.read_text()) for p in sorted(d.glob("replay-*.json"))]
+if not reps:
+    sys.exit(0)
 idx = json.loads((d / "index.json").read_text()) if (d / "index.json").exists() else None
 sort = json.loads((d / "sort.json").read_text()) if (d / "sort.json").exists() else None
 

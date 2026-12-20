@@ -94,3 +94,20 @@ A 1,500-page smoke test of the tool ran on the laptop after this table was writt
   - Base **$18,355/month** (was $16,169), from link text storage (+$1.7k) and one more crawler.
   - P(< $30k) **84%**, median $24.0k (was 89% and $22.6k).
   - With BM25 alone: $22,760 and 53%.
+
+## 5. E6b: link text after deduplicating within a site (predictions fixed 20 Dec 2026, before the run)
+
+E6a counted each page's link text separately, so a menu repeated on 1,000 pages of a site counted 1,000 times. The link-text builder keeps, for each target page, the distinct texts pointing to it, so a repeated (target, text) pair is stored once. E6a's 16 files cannot show this: they mix hosts (74 of each page's 80 targets are unique within its file).
+- **Sample:** one part of the crawl's index (part 150 of 300, about 8M captures, sorted by host). 300 captures are drawn at random, which picks their hosts with probability proportional to size. Up to 100 HTML pages of each such host are fetched by byte range from the WARC files.
+- **Measure:** link text bytes per page, with (target, text) pairs deduped over each host's sampled pages, averaged over hosts. Text from other hosts is deduped only within its source host, so repeats across sites still count.
+- Capping a host at 100 pages understates the repeats on big sites, so the result leans high.
+- **Control:** the same pages with E6a's within-page dedup only.
+
+| Prediction | Value |
+|---|---|
+| Control, raw link text per page | 1,500-2,500 bytes |
+| Deduped within the site, raw | 300-1,000 bytes |
+| Deduped within the site, zstd | 150-500 bytes |
+| Share of link text left after deduping | 15-50% |
+
+**Decision rule:** `anchor_bytes` takes the deduped zstd value. E6a's 1,070 stays as the range's high end.
