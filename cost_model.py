@@ -38,10 +38,10 @@ class Inputs:
     head_extra_bytes: float = 200
     text_bytes: float = 1115        # compressed text + URL, on HDD
                                     # Phase 1: zstd + 1 MB trained dictionary, 1M FineWeb pages
-    anchor_bytes: float = 1070      # link text gathered per target page, compressed, on HDD
-                                    # E6a (CRAWL.md): 2,012 raw bytes of unique (target, text) pairs per
-                                    # page in Common Crawl, 1,070 with zstd; deduped within a page only,
-                                    # so site-wide menus count on every page (other hosts alone: 214 raw)
+    anchor_bytes: float = 180       # link text gathered per target page, compressed, on HDD. E6b (CRAWL.md):
+                                    # (target, text) pairs deduped within each site, over 149 hosts drawn in
+                                    # proportion to size, 50 pages each: 449 raw bytes per page, 180 with zstd.
+                                    # E6a without that dedup: 1,070
     links_per_page: float = 80      # unique outlink targets per fetched HTML page (E6a: 80.0; 121 with repeats)
     link_sort_rate: float = 1.38e8  # link records/s one AX102 sorts by target: E6a 68.9M/s in memory on
                                     # a 4-vCPU runner, x2 for 16 cores
@@ -156,7 +156,7 @@ def break_even(p, field, hi):
 RANGES = {
     "index_bytes": (286, 420),         # compact setting at 6M (6-bit) .. above the unpruned index
     "nav_bytes": (15, 45),
-    "anchor_bytes": (120, 1500),       # other hosts' link text only .. measured plus growth
+    "anchor_bytes": (120, 1070),       # all pages of a site, not 50 .. no dedup across pages (E6a)
     "links_per_page": (60, 120),
     "link_sort_rate": (2.8e8, 3.5e7),  # (cheap end, expensive end): x4 for 16 cores .. one core's rate
     "head_extra_bytes": (100, 400),

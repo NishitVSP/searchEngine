@@ -111,3 +111,24 @@ E6a counted each page's link text separately, so a menu repeated on 1,000 pages 
 | Share of link text left after deduping | 15-50% |
 
 **Decision rule:** `anchor_bytes` takes the deduped zstd value. E6a's 1,070 stays as the range's high end.
+
+## 6. E6b result (measured 20 Dec 2026)
+
+- **What was run:** [run 50562742256](https://github.com/NishitVSP/searchEngine/actions/runs/50562742256), one free runner. 150 draws from index part 150 picked 149 hosts; 7,026 HTML pages were fetched by byte range, with none failing.
+- **Results:** [runs/phase6-e6b/summary.md](runs/phase6-e6b/summary.md), dollars in [runs/phase6-e6b/cost.md](runs/phase6-e6b/cost.md).
+
+| Measure (mean over hosts) | Predicted | Measured | Verdict |
+|---|---|---|---|
+| Control, raw link text per page | 1,500-2,500 | 1,768 | Met |
+| Deduped within the site, raw | 300-1,000 | 449 | Met |
+| Deduped within the site, zstd | 150-500 | 180 | Met |
+| Share left after deduping | 15-50% | 25.4% | Met |
+
+**Findings:**
+- **Three quarters of a page's link text repeats elsewhere on its site.** Storing each (target, text) pair once per site keeps 25%: 449 raw bytes per page, 180 compressed.
+- **This still leans high.** 87% of the sampled hosts have more than 50 pages in the index part (median 477), and only 50 were read. With all of a site's pages, menus are shared by more pages.
+  - Repeats across sites (the same text pointing to the same external page) are not deduped either.
+- **Compression alone gets close when anchors are grouped by target.** zstd over the same pages without the dedup gives 222 bytes per page. The builder sorts anchors by target, so either way link text stays small.
+- **Cost model:** `anchor_bytes` = 180, range 120-1,070. Page text and link text fit on 2 HDD servers again.
+  - Base **$16,339/month** (E6a alone: $18,355). P(< $30k) **87%**, median $23.1k.
+  - With BM25 alone: $20,744 and 58%.

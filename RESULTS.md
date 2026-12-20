@@ -13,7 +13,11 @@ Details and predictions are in [CRAWL.md](CRAWL.md); results in [runs/phase6-e6a
 - **Link text:** 1,070 bytes per page compressed, 7x the 150 assumed. Most is a site's own menus repeated on every page; other hosts' text is 11%.
 - **Parsing:** 1,661 pages/s per core for tokenizing, links, text and SimHash. The fleet needs 2 crawlers' CPUs; bandwidth needs 11.
 - 6 of 11 predictions met.
-- **Cost model:** **$18,355/month**, P(< $30k) **84%**, median $24.0k (was $16,169 and 89%). Link text storage is the increase. Keeping only other hosts' link text would bring it back to $16.3k.
+- **Cost model after E6a:** $18,355/month, P(< $30k) 84% (was $16,169 and 89%). Link text storage was the increase.
+- **E6b, link text deduped within a site** ([runs/phase6-e6b](runs/phase6-e6b), [run 50562742256](https://github.com/NishitVSP/searchEngine/actions/runs/50562742256)):
+  - 149 hosts drawn in proportion to size from one index part, 50 pages each (7,026 pages, fetched by byte range).
+  - A (target, text) pair stored once per site leaves 449 raw bytes per page out of 1,768 (25%), 180 with zstd. All 4 predictions met.
+  - **Cost model:** **$16,339/month**, P(< $30k) **87%**, median $23.1k. 87% of the hosts had more than 50 pages, so the dedup is understated.
 
 ## Phase 4, first experiments: learned term weights (19-20 Dec 2026)
 
