@@ -2,6 +2,18 @@
 
 Measured numbers, phase by phase. Each feeds [cost_model.py](cost_model.py) once our own engine produces it.
 
+## Phase 4, E4e: the learned index vs shard size (21 Dec 2026)
+
+Details in [LEARNED.md](LEARNED.md) sections 13-14; results in [runs/phase4-e4e](runs/phase4-e4e).
+
+- **Setup:** BM25, the learned index (doc-v2-mini, 40%) and the URL field at 0.5M, 1M, 2M and 4M FineWeb pages, all in the production layout, timed on the laptop.
+- **Bytes:** the learned index plus the URL field stays 0.43x BM25 at every size.
+- **Time:** the learned index grows as n^0.89, BM25 as n^0.61.
+  - The ratio rises from 0.58x at 0.5M to 0.93x at 4M, and extrapolates to 1.30x at 14M pages.
+  - BM25 scores 7% of the pages its lists touch; the learned index scores 78%. Its pruned lists give block-max skipping little to work with.
+- 5 of 7 predictions met.
+- **The rule fixed before the run puts the base case back to BM25:** **$20,744/month**, P(< $30k) **58%**, median $28.7k. Learned weights at the 14M ratios would be $22,212.
+
 ## Phase 6, E6a: crawler inputs from Common Crawl (20 Dec 2026)
 
 Details and predictions are in [CRAWL.md](CRAWL.md); results in [runs/phase6-e6a](runs/phase6-e6a).
@@ -17,7 +29,7 @@ Details and predictions are in [CRAWL.md](CRAWL.md); results in [runs/phase6-e6a
 - **E6b, link text deduped within a site** ([runs/phase6-e6b](runs/phase6-e6b), [run 50562742256](https://github.com/NishitVSP/searchEngine/actions/runs/50562742256)):
   - 149 hosts drawn in proportion to size from one index part, 50 pages each (7,026 pages, fetched by byte range).
   - A (target, text) pair stored once per site leaves 449 raw bytes per page out of 1,768 (25%), 180 with zstd. All 4 predictions met.
-  - **Cost model:** **$16,339/month**, P(< $30k) **87%**, median $23.1k. 87% of the hosts had more than 50 pages, so the dedup is understated.
+  - **Cost model:** $16,339/month, P(< $30k) 87%, median $23.1k, with learned weights (before E4e). 87% of the hosts had more than 50 pages, so the dedup is understated.
 
 ## Phase 4, first experiments: learned term weights (19-20 Dec 2026)
 

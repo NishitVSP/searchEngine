@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "docs": 1000000,
+  "terms": 2935856,
+  "postings": 198828449,
+  "fields": [
+    {
+      "name": "text",
+      "weight": 1.0,
+      "b": 0.4,
+      "separate": false,
+      "exact": false
+    },
+    {
+      "name": "url",
+      "weight": 10.0,
+      "b": 0.75,
+      "separate": false,
+      "exact": false
+    }
+  ],
+  "avg_field_len": [
+    364.089475,
+    9.13815
+  ],
+  "k1": 0.9,
+  "impact_bits": 8,
+  "score_unit": 0.052588417450414156,
+  "bytes": {
+    "doc_ids": 196555955,
+    "impacts": 151822281,
+    "list_meta": 32718075,
+    "dictionary": 24627134,
+    "doc_table": 8000000
+  },
+  "bytes_per_doc": 413.723445,
+  "build": {
+    "threads": 12,
+    "runs": 2,
+    "invert_seconds": 120.747684616,
+    "merge_seconds": 8.794278638,
+    "docs_per_second": 7719.50628877876
+  },
+  "doc_codec": "bp128",
+  "origin": false,
+  "rewrite": null,
+  "vectors": false
+}

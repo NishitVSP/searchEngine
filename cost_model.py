@@ -58,13 +58,12 @@ class Inputs:
     crawler_gbps: float = 0.4       # sustained per 1 Gbit crawler
     crawler_cores: int = 8          # AX42
     parse_pages_core_s: float = 1661  # E6a: HTML tokenizing, links, text and SimHash, one runner core
-    # AI-1 learned term weights (E4d, LEARNED.md section 12): OpenSearch doc-v2-mini over a page's
-    # first 512 tokens, pruned to 40% of its weight, plus the URL field it still needs, vs BM25's
-    # text + URL production layout on 500K FineWeb pages: 0.43x the bytes (126.5 + 46.8 - 8.0 shared
-    # doc table, vs 389.1) and at most 0.58x the query time (0.147 + 0.045 ms vs 0.330). On MS MARCO
-    # documents (TREC DL judgments) it scores +0.10 DL19 and +0.03 DL20 nDCG@10 over BM25.
-    lsr_bytes_mult: float = 0.43
-    lsr_ns_mult: float = 0.58
+    # AI-1 learned term weights, as factors on the BM25 index (LEARNED.md sections 12-14). E4d at 500K
+    # FineWeb pages: doc-v2-mini pruned to 40% plus the URL field = 0.43x BM25's bytes, 0.58x its time.
+    # E4e: its time grows as n^0.89 against BM25's n^0.61, so at 14M pages (where ns_per_doc is measured)
+    # it is 1.30x BM25's time ($22,212). By the rule fixed before E4e, the base case is BM25 (1.0, 1.0).
+    lsr_bytes_mult: float = 1.0
+    lsr_ns_mult: float = 1.0
     qps: float = 100
     probe_frac: float = 0.05        # fraction of corpus a routed query scores
     ns_per_doc: float = 0.388       # core-ns per probed doc (with block-max skipping)
@@ -167,8 +166,6 @@ RANGES = {
     "parse_pages_core_s": (2200, 500), # (cheap end, expensive end): fastest file .. with TLS and decompression
     "crawler_gbps": (0.6, 0.25),       # (cheap end, expensive end)
     "probe_frac": (0.02, 0.15),
-    "lsr_bytes_mult": (0.38, 0.75),   # FineWeb without dictionary overhead .. half the pages non-English, kept on BM25
-    "lsr_ns_mult": (0.45, 0.85),      # learned index alone .. half the pages on BM25, plus an unmeasured shard-size law
     "gpu_docs_s": (2200, 570),        # mini at the top of the scaling range .. BERT-base (SPLADE++) at 4.4x..8.7x
     "training_usd": (300, 1500),
     "builder_docs_s": (24000, 6000),    # Phase 3 measured ~3,100 per 4-vCPU runner; x8 .. x2 for an AX102

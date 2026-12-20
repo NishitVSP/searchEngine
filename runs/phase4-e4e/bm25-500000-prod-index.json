@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "docs": 500000,
+  "terms": 1750414,
+  "postings": 85214509,
+  "fields": [
+    {
+      "name": "text",
+      "weight": 1.0,
+      "b": 0.4,
+      "separate": false,
+      "exact": false
+    },
+    {
+      "name": "url",
+      "weight": 10.0,
+      "b": 0.75,
+      "separate": false,
+      "exact": false
+    }
+  ],
+  "avg_field_len": [
+    363.322034,
+    9.217264
+  ],
+  "k1": 0.9,
+  "impact_bits": 8,
+  "score_unit": 0.04987019713448692,
+  "bytes": {
+    "doc_ids": 91437583,
+    "impacts": 68114689,
+    "list_meta": 16390412,
+    "dictionary": 14586513,
+    "doc_table": 4000000
+  },
+  "bytes_per_doc": 389.058394,
+  "build": {
+    "threads": 12,
+    "runs": 1,
+    "invert_seconds": 61.712978384,
+    "merge_seconds": 4.219906222,
+    "docs_per_second": 7583.469204902634
+  },
+  "doc_codec": "bp128",
+  "origin": true,
+  "rewrite": {
+    "codec": "bp128",
+    "impact_bits": 8,
+    "interpolative_doc_id_bytes": null,
+    "order": [
+      {
+        "chunk": 1000000,
+        "iters": 20,
+        "leaf": 16,
+        "max_depth": 40,
+        "min_df": 2,
+        "step": "bisection"
+      }
+    ],
+    "order_seconds": [
+      100.270396289
+    ],
+    "postings_after": 85214509,
+    "postings_before": 99387638,
+    "prune_mass": 0.95,
+    "prune_seconds": 3.158723207,
+    "source": "/home/nishit/se-data/e4e/bm25",
+    "write_seconds": 3.363426182
+  },
+  "vectors": false
+}

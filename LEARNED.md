@@ -340,3 +340,47 @@ E4d measured the learned index against BM25 at one size, 500K FineWeb pages. The
 A 20K/40K-page smoke test of the script ran after this table was written and before it was committed; the table was not changed.
 
 **Decision rule:** `lsr_bytes_mult` and `lsr_ns_mult` take the ratios extrapolated to 14M pages from the fits. If the extrapolated time ratio exceeds 1.0, the base case goes back to BM25.
+
+## 14. E4e result: the learned index slows down faster as shards grow (measured 21 Dec 2026)
+
+- **What was run:** [scripts/e4e.sh](scripts/e4e.sh) on the laptop, 20 Dec 23:42 to 21 Dec 05:05 IST.
+  - The laptop slept through the planned 23:00 start, so it began late.
+  - A dropped connection stopped the 4M step; it was resumed.
+- **Results:** [runs/phase4-e4e/summary.md](runs/phase4-e4e/summary.md), dollars in [runs/phase4-e4e/cost.md](runs/phase4-e4e/cost.md).
+- **Deviation:** past the first 1.06M pages, the encoder read FineWeb files 001-003_00000 while the BM25 and URL streamer read 000_00001-3. Both are random sample-100BT pages.
+  - The 0.5M and 1M points use the same pages.
+  - The 2M and 4M points compare equal-sized samples of the same pages' distribution.
+
+| Pages | BM25 ms | Learned 40% ms | URL ms | Learned + URL vs BM25, time | Pages scored per query, BM25 / learned | Learned + URL vs BM25, bytes |
+|---:|---:|---:|---:|---:|---:|---:|
+| 0.5M | 0.355 | 0.158 | 0.047 | 0.58x | 15.6K / 8.9K | 0.425x |
+| 1M | 0.559 | 0.286 | 0.076 | 0.65x | 26.5K / 17.7K | 0.425x |
+| 2M | 0.789 | 0.542 | 0.126 | 0.85x | 41.6K / 34.4K | 0.427x |
+| 4M | 1.285 | 0.996 | 0.202 | 0.93x | 68.0K / 66.6K | 0.430x |
+
+Fits: mean latency grows as n^0.61 for BM25, n^0.89 for the learned index, n^0.71 for the URL field and n^0.85 for learned + URL. Extrapolated to 14M pages: **1.30x BM25's time** at 0.43x its bytes.
+
+| Prediction (section 13) | Predicted | Measured | Verdict |
+|---|---|---|---|
+| BM25 latency exponent | 0.60-0.80 | 0.61 | Met |
+| Learned 40% latency exponent | 0.55-0.90 | 0.89 | Met |
+| Time ratio at 4M | 0.45-0.80 | 0.93 | Missed |
+| Time ratio extrapolated to 14M | 0.45-0.95 | 1.30 | Missed |
+| Bytes ratio at 4M | 0.38-0.50 | 0.43 | Met |
+| The 500K point vs E4d | within 10% | bytes 0.425 vs 0.425, time 0.58 vs 0.58 | Met |
+| Encoding, FineWeb pages | 300-400 pages/s | 353 | Met |
+
+**Findings:**
+- **The bytes ratio holds at every size: 0.43x.**
+- **The time ratio does not.** BM25's block-max skipping gets better as shards grow, and the learned index's does not.
+  - At 4M pages, BM25 reads 1.0M postings per query but scores only 68K pages (7%).
+  - The learned index reads 85K postings and scores 67K pages (78%).
+  - Its pruned lists are short and their weights similar, so the upper bounds rarely let it skip. Its work grows almost in proportion to the shard.
+- **The rule fixed before the run applies: the base case goes back to BM25.**
+  - Base **$20,744/month**, P(< $30k) **58%**, median $28.7k (E6b with learned weights: $16,339, 87%).
+  - Learned weights priced at the 14M ratios: $22,212 (40%). At 4M-page shards: $19,275.
+- **The quality gain (+0.10 nDCG@10 on TREC DL19 documents) is real, but it is not free at scale.** Ways to get it back, not priced:
+  - query processing built for learned sparse indexes, such as block-max pruning (BMP, Mallia et al., SIGIR 2024) and Seismic (Bruch et al., SIGIR 2024), which report large speedups on these indexes;
+  - learned weights for the 5B-page head tier only;
+  - smaller shards for the learned index, at the cost of more fan-out.
+- **Lesson for the cost claim:** E4d's ratio came from one shard size. A per-page ratio is only usable once its scaling law is measured, and every factor in the model now gets the same check.
