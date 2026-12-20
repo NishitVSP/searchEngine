@@ -38,18 +38,26 @@ class Inputs:
     head_extra_bytes: float = 200
     text_bytes: float = 1115        # compressed text + URL, on HDD
                                     # Phase 1: zstd + 1 MB trained dictionary, 1M FineWeb pages
-    anchor_bytes: float = 150       # link text gathered per target page, compressed, on HDD
-                                    # (assumed; Phase 6's crawler measures it)
-    links_per_page: float = 80      # outlinks per fetched page (assumed; Phase 6 measures it)
-    link_sort_rate: float = 2e6     # link records/s one AX102 sorts by target (assumed)
+    anchor_bytes: float = 1070      # link text gathered per target page, compressed, on HDD
+                                    # E6a (CRAWL.md): 2,012 raw bytes of unique (target, text) pairs per
+                                    # page in Common Crawl, 1,070 with zstd; deduped within a page only,
+                                    # so site-wide menus count on every page (other hosts alone: 214 raw)
+    links_per_page: float = 80      # unique outlink targets per fetched HTML page (E6a: 80.0; 121 with repeats)
+    link_sort_rate: float = 1.38e8  # link records/s one AX102 sorts by target: E6a 68.9M/s in memory on
+                                    # a 4-vCPU runner, x2 for 16 cores
     replicas: int = 2
     nvme_fill: float = 0.75
     hdd_fill: float = 0.80
     refresh_days: float = 180
     head_refresh_days: float = 30
-    fetch_overhead: float = 1.3     # robots.txt, redirects, errors, duplicates
-    fetch_bytes: float = 43_000     # compressed HTML + headers per fetch
+    fetch_overhead: float = 1.225   # fetches per new indexed page. E6a: Common Crawl's December 2026 index
+                                    # holds 1.218 fetches per successful capture (redirects and errors
+                                    # 0.182, robots.txt 0.035), / (1 - 0.58% exact duplicates)
+    fetch_bytes: float = 50_354     # headers + payload as sent, per successful fetch. E6a: 375,770 Common
+                                    # Crawl fetches; gzip -6 stands in for br and zstd, so it leans high
     crawler_gbps: float = 0.4       # sustained per 1 Gbit crawler
+    crawler_cores: int = 8          # AX42
+    parse_pages_core_s: float = 1661  # E6a: HTML tokenizing, links, text and SimHash, one runner core
     # AI-1 learned term weights (E4d, LEARNED.md section 12): OpenSearch doc-v2-mini over a page's
     # first 512 tokens, pruned to 40% of its weight, plus the URL field it still needs, vs BM25's
     # text + URL production layout on 500K FineWeb pages: 0.43x the bytes (126.5 + 46.8 - 8.0 shared
@@ -102,7 +110,9 @@ def bill(p: Inputs):
 
     new_pages_s = p.pages / (p.refresh_days * 86400) + p.head_pages / (p.head_refresh_days * 86400)
     gbps = new_pages_s * p.fetch_overhead * p.fetch_bytes * 8 / 1e9
-    n = math.ceil(gbps / p.crawler_gbps)
+    fetches_s = new_pages_s * p.fetch_overhead
+    n = max(math.ceil(gbps / p.crawler_gbps),
+            math.ceil(fetches_s / (p.crawler_cores * p.parse_pages_core_s * p.cpu_util)))
     lines.append(("Crawlers", "AX42", n, n * PRICE["AX42"] * m))
 
     n = math.ceil(new_pages_s / p.gpu_docs_s)
@@ -146,14 +156,15 @@ def break_even(p, field, hi):
 RANGES = {
     "index_bytes": (286, 420),         # compact setting at 6M (6-bit) .. above the unpruned index
     "nav_bytes": (15, 45),
-    "anchor_bytes": (50, 400),
-    "links_per_page": (30, 150),
-    "link_sort_rate": (4e6, 5e5),      # (cheap end, expensive end)
+    "anchor_bytes": (120, 1500),       # other hosts' link text only .. measured plus growth
+    "links_per_page": (60, 120),
+    "link_sort_rate": (2.8e8, 3.5e7),  # (cheap end, expensive end): x4 for 16 cores .. one core's rate
     "head_extra_bytes": (100, 400),
     "text_bytes": (900, 2000),         # measured 1,115 on FineWeb; other languages and longer pages
     "ns_per_doc": (0.15, 0.7),         # 0.17 extrapolated to 100M-page shards .. 2x today's measurement
-    "fetch_overhead": (1.1, 1.8),
-    "fetch_bytes": (30_000, 70_000),
+    "fetch_overhead": (1.15, 1.6),     # without duplicates .. timeouts, DNS failures and refetches not in the index
+    "fetch_bytes": (40_000, 70_000),   # br and zstd sizes .. heavier pages
+    "parse_pages_core_s": (2200, 500), # (cheap end, expensive end): fastest file .. with TLS and decompression
     "crawler_gbps": (0.6, 0.25),       # (cheap end, expensive end)
     "probe_frac": (0.02, 0.15),
     "lsr_bytes_mult": (0.38, 0.75),   # FineWeb without dictionary overhead .. half the pages non-English, kept on BM25

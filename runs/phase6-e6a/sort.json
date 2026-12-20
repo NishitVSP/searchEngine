@@ -1,0 +1,7 @@
+{
+  "one_core_records_per_s": 31852366.716338776,
+  "parallel_records_per_s": 68935105.35488643,
+  "record_bytes": 16,
+  "records": 100000000,
+  "threads": 4
+}

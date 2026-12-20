@@ -52,3 +52,45 @@ A 1,500-page smoke test of the tool ran on the laptop after this table was writt
 - `fetch_bytes`, `links_per_page`, `anchor_bytes` and `link_sort_rate` (scaled from 4 vCPUs to 16 cores at 2x, not 4x) take the measured values.
 - `fetch_overhead` becomes the index ratio × 1/(1 - duplicate share).
 - The crawler line gets a CPU bound: crawlers = max(by bandwidth, by cores at the measured HTML-step speed with 50% headroom). If the HTML step is below 136 pages/s per core, CPU sets the crawler count.
+
+## 4. E6a result (measured 20 Dec 2026)
+
+- **What was run:** [run 50557305693](https://github.com/NishitVSP/searchEngine/actions/runs/50557305693), 16 WARC files of CC-MAIN-2026-51 on 16 free runners (AMD EPYC 9V74), plus the index footers of the whole crawl. Took 7 minutes.
+- **Results:** [runs/phase6-e6a/summary.md](runs/phase6-e6a/summary.md); per-file JSON in the same folder.
+
+| Measure | Predicted | Measured | Verdict |
+|---|---|---|---|
+| Bytes per successful fetch, mean | 20,000-40,000 | 50,354 (HTML pages: 41,559; median file 23,972) | Missed |
+| HTML share of successful fetches | 90-99% | 98.5% | Met |
+| Fetches per successful capture (index) | 1.25-1.7 | 1.218 | Missed |
+| Exact duplicates within a file | 0.5-5% | 0.58% | Met |
+| Unique link targets per HTML page | 60-140 | 80.0 (121 links with repeats) | Met |
+| Share on another host | 15-35% | 13.4% | Missed |
+| Link text per page, raw | 800-2,500 | 2,012 | Met |
+| Link text per page, zstd | 200-800 | 1,070 | Missed |
+| URLs discovered per page within a file | 3-15 | 74.4 | Missed |
+| HTML step, one runner core | 200-800 pages/s | 1,661 (1,253-2,160 by file) | Missed |
+| Link sort, 4-vCPU runner | ≥ 20M records/s | 68.9M | Met |
+
+**Findings:**
+- **Pages are heavier than assumed.** A fetch averages 50 KB on the wire (43 KB assumed), though the median HTML page is 24 KB.
+  - Decoded HTML averages 194 KB. A few large pages and PDFs (1.5% of fetches) pull the mean up.
+  - Servers compressed 91% of responses: gzip 48%, brotli 33%, zstd 11%. gzip stands in for all three here, so the figure leans high.
+- **Extra fetches are fewer than assumed: 1.225 per indexed page (1.3 assumed).**
+  - Common Crawl's December index has 2.36B successful captures, 0.43B redirects and errors, and 0.08B robots.txt fetches. In two of the index files, 70% of the redirects and errors are 3xx and 29% 4xx.
+  - Exact duplicates add 0.6% within a file. Duplicates across files are not counted.
+  - Timeouts and DNS failures are not in the index; the range's high end (1.6) covers them.
+- **Outlinks: 80 unique targets per page, exactly the assumed 80.** Only 13% point to another host.
+- **Link text is 7x the assumption: 1,070 bytes per page compressed (150 assumed).**
+  - Most of it is a site's own menus, repeated on every page. Text from other hosts is 214 bytes raw, about 11% of the total.
+  - The builder dedups per target across pages, so this leans high. Keeping only other hosts' text plus one copy of each internal text would bring it near 120. At 120 the bill would be $16,289.
+  - The cost model takes the measured 1,070, as the rule says: 218 TB of page and link text per copy, 4 HDD servers instead of 2, and a bigger off-site copy.
+- **Parsing is not the bottleneck.** One core tokenizes, extracts and hashes 1,661 pages/s; with reading and gunzip, 1,025.
+  - The fleet fetches 10,240 pages/s, which takes 2 crawlers' CPUs at 50% headroom. Bandwidth needs 11, so bandwidth still sets the count.
+  - TLS and response decompression are not measured. The CPU range's expensive end (500 pages/s per core) still needs only 6 crawlers' CPUs.
+- **Link sorting is far from a limit:** 69M records/s in memory on a runner, against 0.67M/s needed. The line stays one server.
+- **The C3 measure was mis-specified.** Unique targets within a file (74 per page) are not new URLs for the crawl's frontier: most are already known from other pages. Common Crawl's own 25B unique URLs per 3B captures is the better frontier figure; measuring it needs a whole crawl's links.
+- **Cost model:**
+  - Base **$18,355/month** (was $16,169), from link text storage (+$1.7k) and one more crawler.
+  - P(< $30k) **84%**, median $24.0k (was 89% and $22.6k).
+  - With BM25 alone: $22,760 and 53%.

@@ -2,6 +2,19 @@
 
 Measured numbers, phase by phase. Each feeds [cost_model.py](cost_model.py) once our own engine produces it.
 
+## Phase 6, E6a: crawler inputs from Common Crawl (20 Dec 2026)
+
+Details and predictions are in [CRAWL.md](CRAWL.md); results in [runs/phase6-e6a](runs/phase6-e6a).
+
+- **Setup:** 16 WARC files of the December 2026 crawl (375,770 fetches, 370,288 HTML pages) replayed through our crawler's per-page work on 16 free runners, plus fetch counts from the crawl's whole index ([run 50557305693](https://github.com/NishitVSP/searchEngine/actions/runs/50557305693)).
+- **Bytes per fetch:** 50,354 on the wire (43,000 assumed). The median HTML page is 24 KB; large pages and PDFs pull the mean up.
+- **Fetches per indexed page:** 1.225 (1.3 assumed). Redirects and errors add 0.18 and robots.txt 0.035 per capture.
+- **Outlinks:** 80 unique targets per page, as assumed; 13% to other hosts.
+- **Link text:** 1,070 bytes per page compressed, 7x the 150 assumed. Most is a site's own menus repeated on every page; other hosts' text is 11%.
+- **Parsing:** 1,661 pages/s per core for tokenizing, links, text and SimHash. The fleet needs 2 crawlers' CPUs; bandwidth needs 11.
+- 6 of 11 predictions met.
+- **Cost model:** **$18,355/month**, P(< $30k) **84%**, median $24.0k (was $16,169 and 89%). Link text storage is the increase. Keeping only other hosts' link text would bring it back to $16.3k.
+
 ## Phase 4, first experiments: learned term weights (19-20 Dec 2026)
 
 Details, scenarios and predictions are in [LEARNED.md](LEARNED.md).

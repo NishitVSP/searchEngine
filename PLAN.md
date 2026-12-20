@@ -48,9 +48,9 @@ Prices: Hetzner's live USD price feed and configurator, Backblaze's pricing page
 | Line | Hardware | Count | $/month |
 |---|---|---:|---:|
 | Search index, 2 replicas (compute-bound), learned term weights | AX102: 16 cores, 128 GB, 2x1.92 TB NVMe, $304 | 16 | 4,894 |
-| Page text + link text, 2 copies | SX135: 8x22 TB HDD, $529 | 2 | 1,062 |
+| Page text + link text, 2 copies | SX135: 8x22 TB HDD, $529 | 4 | 2,124 |
 | URL frontier, seen-set | SX135 | 1 | 531 |
-| Crawlers | AX42: 8 cores, 1 Gbit, $119 | 10 | 1,209 |
+| Crawlers | AX42: 8 cores, 1 Gbit, $119 | 11 | 1,330 |
 | **Page encoder** (term weights, quality, code, shard) | GEX45: RTX PRO 4000 Blackwell, $249 | 6 | 1,505 |
 | **Generative navigational index**, serving | GEX45 | 2 | 502 |
 | **Model retraining**, hourly rented GPUs | e.g. GEX131 at $2.72/h | - | 600 |
@@ -58,47 +58,50 @@ Prices: Hetzner's live USD price feed and configurator, Backblaze's pricing page
 | Link text: outlinks sorted to their targets | AX102 | 1 | 306 |
 | Query routers, learned router, ranker | AX102 | 3 | 918 |
 | Staging | AX102 | 1 | 306 |
-| Off-site copy of page text + link text | Backblaze B2, $6.95/TB | - | 879 |
+| Off-site copy of page text + link text | Backblaze B2, $6.95/TB | - | 1,519 |
 | Monitoring, failover IPs | cloud | - | 150 |
-| Subtotal | | | 13,474 |
-| Contingency 20% | | | 2,695 |
-| **Total** | | | **16,169** |
+| Subtotal | | | 15,296 |
+| Contingency 20% | | | 3,059 |
+| **Total** | | | **18,355** |
 
 Derived:
 - 36 TB of index across both replicas. Learned term weights plus the URL field take 0.43x the bytes of BM25's text + URL index on FineWeb pages (E4d); the navigation fields stay BM25 fields.
-- 8,359 new pages/s to fetch (3.7 Gbit/s).
+- 8,359 new pages/s, 10,240 fetches/s (4.1 Gbit/s). Bandwidth sets the crawler count; parsing needs 2 of the 11 crawlers' CPUs (E6a, [CRAWL.md](CRAWL.md)).
+- 218 TB of page text and link text per copy. Link text is 1,070 bytes per page compressed in Common Crawl (E6a), not the 150 assumed.
 - 225 CPU cores needed for queries, out of 256 in the index fleet. Learned weights take at most 0.58x BM25's query time (E4d).
-- AX162 servers lose at $12.7k for the index. With BM25 alone the bill is $20,573 (76 TB, 28 AX102s).
+- AX162 servers lose at $12.7k for the index. With BM25 alone the bill is $22,760 (76 TB, 28 AX102s).
 
-Measured in Phases 1-4 ([RESULTS.md](RESULTS.md)):
+Measured in Phases 1-6 ([RESULTS.md](RESULTS.md)):
 - **Text, 1,115 bytes per page.** zstd with a 1 MB trained dictionary; 3,100 had been assumed.
 - **Time per scored page, 0.388 ns.** 0.293 measured at 14M FineWeb pages as built, +15% for the hybrid codec, +15% for server cores (Phase 3); 0.2 had been assumed, and Phase 1 measured 0.60 at 1M.
 - **Index, 347 bytes per page for BM25 text + URL.** Bisection, 95% pruning, 8-bit impacts and the hybrid codec, measured at 1M pages; bytes fall with shard size. Navigation adds 22.
 - **Learned term weights (E4d), 0.43x the bytes and 0.58x the time of that index** on 500K FineWeb pages, while scoring +0.10 nDCG@10 on TREC DL19 documents ([LEARNED.md](LEARNED.md) section 12).
+- **Crawl (E6a), from 375,770 Common Crawl fetches:** 50,354 bytes per fetch, 1.225 fetches per indexed page, 80 unique outlinks and 1,070 bytes of compressed link text per page, 1,661 pages/s parsed per core ([CRAWL.md](CRAWL.md)).
 
 ### How far each input can move before the claim breaks
 
 | Input | Base | Break-even | Measured in |
 |---|---:|---:|---|
 | Index bytes per page, BM25 text + URL | 347 | 1,730 | Phase 2 (1M pages); Phase 3 (20 shards of 5M, largest laptop shard) |
-| Page text bytes per page | 1,115 | 9,000 | Phase 1 |
-| Time per scored page | 0.388 ns | 1.43 ns | Phase 2 up to 14M pages; Phase 3 on GitHub's server CPUs, and cold from SSD |
-| Fraction of corpus scored per query | 5% | 18.5% | Phases 2 (in-shard budget), 5 (router) |
-| Queries per second | 100 | 370 | design choice |
-| Hardware price multiplier | 1.0 | 1.86 | market |
-| Pages | 100B | 242B | - |
+| Page text bytes per page | 1,115 | 8,080 | Phase 1 |
+| Time per scored page | 0.388 ns | 1.27 ns | Phase 2 up to 14M pages; Phase 3 on GitHub's server CPUs, and cold from SSD |
+| Fraction of corpus scored per query | 5% | 16.4% | Phases 2 (in-shard budget), 5 (router) |
+| Queries per second | 100 | 327 | design choice |
+| Hardware price multiplier | 1.0 | 1.63 | market |
+| Pages | 100B | 202B | - |
 
-CPU time per query is the fraction of the corpus a query scores × pages × time per scored page × the learned-weights factor. That is 1.1 core-s at base, and the claim breaks at 4.2. The learned router (AI-2) attacks the first factor. Shard size, doc-id reordering and server CPUs attack the third. The work budget (decision 1 below) caps the product; Phase 2 measured 2.7x less CPU at 16 of 64 ranges.
+CPU time per query is the fraction of the corpus a query scores × pages × time per scored page × the learned-weights factor. That is 1.1 core-s at base, and the claim breaks at 3.7. The learned router (AI-2) attacks the first factor. Shard size, doc-id reordering and server CPUs attack the third. The work budget (decision 1 below) caps the product; Phase 2 measured 2.7x less CPU at 16 of 64 ranges.
 
 ### Where the uncertainty is
 
 | Input | Range | Swing in total |
 |---|---|---:|
 | Fraction of corpus scored per query | 2% to 15% | $11.1k |
-| Hardware prices | 0.95x to 1.4x | $7.3k |
+| Hardware prices | 0.95x to 1.4x | $8.3k |
 | Time per scored page | 0.15 to 0.7 ns | $4.5k |
 | Page encoder throughput | 570 to 2,200 pages/s per GPU | $3.3k |
 | Learned weights, time factor | 0.45x to 0.85x | $2.9k |
+| Link text per page | 120 to 1,500 bytes | $2.4k |
 | Learned weights, bytes factor | 0.38x to 0.75x | $2.2k |
 | Page text bytes | 0.9 to 2.0 KB | $2.2k |
 | Everything else | | < $1.5k each |
@@ -109,8 +112,8 @@ Sampling all ranges together (my priors, centred on the measurements):
 
 | Scenario | P(under $30k) | Median | 90th percentile |
 |---|---:|---:|---:|
-| As measured (E4d) | 89% | $22.6k | $30.4k |
-| Learned router halves the fraction scored | 99.8% | $19.9k | $23.6k |
+| As measured (E4d, E6a) | 84% | $24.0k | $32.2k |
+| Learned router halves the fraction scored | 99.3% | $21.3k | $25.3k |
 
 The fleet is compute-bound at base, so time per scored page and the fraction scored matter most. Hetzner's prices roughly doubled during 2026, so the price row is a real risk.
 
@@ -118,10 +121,10 @@ The fleet is compute-bound at base, so time per scored page and the fraction sco
 
 | Pages | 100 QPS | 300 QPS | 1,000 QPS |
 |---|---:|---:|---:|
-| 10B | $6.6k | $8.1k | $12.5k |
-| 30B | $8.9k | $11.8k | $23.6k |
-| 100B | **$16.2k** | $26.4k | $63.2k |
-| 200B | $27.1k | $47.7k | $120.4k |
+| 10B | $6.9k | $8.3k | $12.7k |
+| 30B | $9.3k | $12.2k | $24.0k |
+| 100B | **$18.4k** | $28.6k | $65.3k |
+| 200B | $30.9k | $51.4k | $124.1k |
 
 ## 3. Index byte budget
 
@@ -394,6 +397,9 @@ Nothing is paid, and no cloud account with a card is used. Compute comes from:
 - IRLbot-style frontier and URL-seen set (learned Bloom filter as an experiment, R04), politeness, DNS cache, extraction, SimHash, fresh tier; encoder quality score sets crawl priority.
 - Throughput without a big crawl: replay Common Crawl WARC files (free) through parse, extract and dedup on the laptop and a GitHub runner. Network fetch rate comes from IRLbot's published numbers (C1). A small, polite live crawl runs only with your go-ahead.
 - **Exit:** pages/s per core measured (C1, C3); a new page searchable within minutes.
+- **First step done, 20 Dec 2026 (E6a, [CRAWL.md](CRAWL.md)):** 375,770 Common Crawl fetches replayed on 16 free runners.
+  - Measured: bytes per fetch 50,354, fetches per indexed page 1.225, 80 unique outlinks and 1,070 bytes of compressed link text per page, 1,661 pages/s parsed per core.
+  - Not done yet: the live fetcher (politeness, DNS, TLS), the URL-seen set, the fresh tier, and the frontier growth law (C3), which needs a whole crawl's links.
 
 ### Phase 7: AI-3 generative navigational index (2-3 weeks, $0)
 - Build anchor-text → URL, title and synthetic-query training pairs from the link graph (Common Crawl link data, free).

@@ -1,0 +1,52 @@
+{
+  "anchors": {
+    "pairs_per_page": 84.1941228476403,
+    "raw_bytes_per_page": 1985.9723824359028,
+    "raw_external_bytes_per_page": 235.15299120111143,
+    "zstd_text_bytes_per_page": 1067.13716162169
+  },
+  "bytes": {
+    "headers_mean": 1152.9535394562333,
+    "html_payload_mean": 197298.88675114722,
+    "html_wire_mean": 42322.44129162632,
+    "html_wire_median": 24060,
+    "payload_mean": 203814.23002320956,
+    "wire_mean": 51007.49560676393,
+    "wire_sum": 1230708854.0
+  },
+  "dup_exact_html": 154,
+  "file": "file.warc.gz",
+  "html_pages": 23753,
+  "html_parse_errors": 0,
+  "links": {
+    "per_page": 123.80078305898202,
+    "unique_external_per_page": 11.257651665052835,
+    "unique_per_page": 80.5230076200901
+  },
+  "near_dup_html": 212,
+  "records": {
+    "metadata": 24128,
+    "request": 24128,
+    "response": 24128,
+    "warcinfo": 1
+  },
+  "responses": 24128,
+  "simhash_pages": 22147,
+  "time": {
+    "gzip_estimate_s": 76.699606454,
+    "html_mb_per_s": 314.26669851345184,
+    "html_pages_per_s": 1592.8457767216698,
+    "html_s": 14.912303719,
+    "read_and_html_pages_per_s": 946.365970496526,
+    "read_s": 10.186865884
+  },
+  "truncated": 55,
+  "urls_discovered_per_page": 75.05001473498085,
+  "wire_encodings": {
+    "br": 8231,
+    "gzip": 11179,
+    "identity": 2117,
+    "none": 2,
+    "zstd": 2599
+  }
+}

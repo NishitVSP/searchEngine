@@ -1,0 +1,94 @@
+{
+  "files": 16,
+  "responses": 375770,
+  "html_pages": 370288,
+  "html_share": 0.985411288820289,
+  "truncated_share": 0.002259360779200043,
+  "wire_encoding_share": {
+    "(with": 5.322404662426484e-06,
+    "aws-chunked": 1.8628416318492696e-05,
+    "br": 0.3294408813902121,
+    "gzip": 0.4750006653005828,
+    "identity": 0.0870159938260106,
+    "identity, compress": 7.983606993639726e-06,
+    "none": 6.919126061154429e-05,
+    "text/htm": 2.661202331213242e-06,
+    "utf-8": 1.0644809324852968e-05,
+    "zstd": 0.10842802778295234
+  },
+  "fetch_bytes_mean": 50354.37324161056,
+  "headers_mean": 1115.913063842244,
+  "html_wire_mean": 41558.76771864063,
+  "html_wire_median_of_files": 23972.5,
+  "html_payload_mean": 194220.318700579,
+  "dup_exact_share": 0.005754979907531435,
+  "near_dup_share": 0.011251179839368127,
+  "links_per_page": 121.09630155780741,
+  "unique_links_per_page": 79.95413272691917,
+  "unique_external_per_page": 10.752789901259641,
+  "anchor_pairs_per_page": 83.56708726746322,
+  "anchor_raw_bytes_per_page": 2011.8372107469265,
+  "anchor_raw_external_bytes_per_page": 214.33627357777155,
+  "anchor_zstd_bytes_per_page": 1069.6571851435733,
+  "urls_discovered_per_page": 74.40632629691247,
+  "html_pages_per_s_core": 1661.4496378482959,
+  "read_and_html_pages_per_s_core": 1025.366286762148,
+  "html_pages_per_s_core_by_file": [
+    1306,
+    2160,
+    1593,
+    1860,
+    1691,
+    1902,
+    1617,
+    1473,
+    1447,
+    1319,
+    1836,
+    2151,
+    1941,
+    2060,
+    1803,
+    1253
+  ],
+  "external_share": 0.13448698065408898,
+  "index": {
+    "crawl": "CC-MAIN-2026-51",
+    "files": {
+      "crawldiagnostics": 300,
+      "robotstxt": 300,
+      "warc": 300
+    },
+    "rows": {
+      "crawldiagnostics": 430809803,
+      "robotstxt": 83275495,
+      "warc": 2362232526
+    },
+    "fetches_per_capture": 1.2176268814952385,
+    "crawldiagnostics_status_share_2_files": {
+      "2xx": 0.0004664258465278012,
+      "3xx": 0.7042452314236521,
+      "4xx": 0.28581965497451134,
+      "5xx": 0.009468687755308734
+    },
+    "crawldiagnostics_top_status_2_files": {
+      "302": 0.3291580972958374,
+      "301": 0.31819911549238716,
+      "404": 0.21944647378549004,
+      "410": 0.04272293305425205,
+      "304": 0.024657371459437562,
+      "308": 0.01799047972722055,
+      "307": 0.012500860875730057,
+      "403": 0.012033624793221025
+    }
+  },
+  "fetch_overhead": 1.2246748607118942,
+  "sort": {
+    "one_core_records_per_s": 31852366.716338776,
+    "parallel_records_per_s": 68935105.35488643,
+    "record_bytes": 16,
+    "records": 100000000,
+    "threads": 4
+  },
+  "link_sort_rate_ax102": 137870210.70977286
+}
