@@ -315,3 +315,28 @@ E4c-2 was measured on MS MARCO passages, which are short. Web pages are long. Th
   - Tokenizing runs in a background thread ahead of the GPU.
   - The encoder runs without `MALLOC_ARENA_MAX=2`, which slowed its tokenizer threads 1.7x.
   - FineWeb pages, which are shorter, encode at 359/s. E4b's 247/s, the basis of the cost model's 1,500 per server GPU, stays as the conservative figure.
+
+## 13. E4e: how the learned index scales with shard size (predictions fixed 20 Dec 2026, before the run)
+
+E4d measured the learned index against BM25 at one size, 500K FineWeb pages. The cost model applies that ratio to BM25's time per page measured at 14M pages, where its latency has grown as n^0.69 (law S3). If the learned index grows faster or slower, the ratio at 14M differs from the ratio at 500K.
+- **Run:** [scripts/e4e.sh](scripts/e4e.sh), laptop, overnight. The first 4M pages of FineWeb sample-100BT (files 0-3) are encoded once with doc-v2-mini (first 512 tokens).
+- **Each size (0.5M, 1M, 2M, 4M pages) gets three indexes, all in the production layout (bisection in 1M-page chunks):**
+  - BM25 text + URL, pruned to 95%;
+  - the learned index, pruned to 40%;
+  - the URL field alone, pruned to 95%.
+- **Timing:** each index is timed with the 6,980 MS MARCO dev questions, and BM25 again after the other two.
+- **Fit:** bytes per page and mean latency, each as a·n^b per index; ratios with the URL field added back as in section 12.
+
+| Prediction | Value |
+|---|---|
+| BM25 latency exponent over 0.5M-4M | 0.60-0.80 (law S3: 0.69) |
+| Learned 40% latency exponent | 0.55-0.90 |
+| Time ratio, learned + URL vs BM25, at 4M | 0.45-0.80 |
+| Time ratio extrapolated to 14M | 0.45-0.95 |
+| Bytes ratio, learned + URL vs BM25, at 4M | 0.38-0.50 |
+| The 500K point vs E4d (bytes and time ratios) | within 10% |
+| Encoding, FineWeb pages on the laptop GPU | 300-400 pages/s |
+
+A 20K/40K-page smoke test of the script ran after this table was written and before it was committed; the table was not changed.
+
+**Decision rule:** `lsr_bytes_mult` and `lsr_ns_mult` take the ratios extrapolated to 14M pages from the fits. If the extrapolated time ratio exceeds 1.0, the base case goes back to BM25.

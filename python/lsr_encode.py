@@ -43,7 +43,7 @@ MSMARCO_PASSAGES = 8_841_823
 MSMARCO_DOCS = 3_213_835
 
 
-def passages(path, limit, shard):
+def passages(path, limit, shard, id_offset=0):
     """(id, text) of one contiguous slice of a corpus.
 
     irds      MS MARCO passages (ir_datasets)
@@ -79,7 +79,7 @@ def passages(path, limit, shard):
                 if row >= hi:
                     return
                 if row >= lo:
-                    yield row, text
+                    yield row + id_offset, text
                 row += 1
         return
     cmd = ["zstd", "-dcq", path] if path.endswith(".zst") else ["cat", path]
@@ -148,7 +148,7 @@ def docs(a):
 
         try:
             buf = []
-            for pid, text in passages(a.input, a.limit, a.shard):
+            for pid, text in passages(a.input, a.limit, a.shard, a.id_offset):
                 buf.append((pid, text[:CHAR_CAP]))
                 if len(buf) == 8192:
                     split(buf)
@@ -200,6 +200,7 @@ def main():
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--batch-tokens", type=int, default=8192)
     ap.add_argument("--shard", default="0/1", help="I/N: the I-th of N contiguous slices")
+    ap.add_argument("--id-offset", type=int, default=0, help="added to parquet row ids (several files)")
     ap.add_argument("--device", default="cuda", choices=["cuda", "cpu"])
     a = ap.parse_args()
     a.shard = tuple(int(x) for x in a.shard.split("/"))
