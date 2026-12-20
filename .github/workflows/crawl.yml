@@ -1,0 +1,95 @@
+name: crawl
+
+# Phase 6, E6a (CRAWL.md): replay Common Crawl WARC files through the crawler's per-page work,
+# one file per runner, and count the crawl's fetches from its index. Started by hand:
+#   gh workflow run crawl
+#   gh workflow run crawl -f files=2 -f limit=2000      (smoke test)
+on:
+  workflow_dispatch:
+    inputs:
+      crawl:
+        default: CC-MAIN-2026-51
+      files:
+        description: WARC files to replay, drawn with a fixed seed (one runner each)
+        default: "16"
+      limit:
+        description: HTML pages per file (0 = all)
+        default: "0"
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      idx: ${{ steps.p.outputs.idx }}
+    steps:
+      - id: p
+        run: echo "idx=$(python3 -c 'import json; print(json.dumps(list(range(${{ inputs.files }}))))')" >> "$GITHUB_OUTPUT"
+
+  index:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyarrow
+      - run: mkdir -p results && python -B python/cc_index.py ${{ inputs.crawl }} | tee results/index.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: crawl-index
+          path: results
+          retention-days: 14
+
+  replay:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        i: ${{ fromJSON(needs.plan.outputs.idx) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo build --release -q -p crawl
+      - name: Replay one WARC file
+        run: |
+          set -euo pipefail
+          B=https://data.commoncrawl.org
+          curl -sS --retry 8 "$B/crawl-data/${{ inputs.crawl }}/warc.paths.gz" | gzip -dc > warc.paths
+          f=$(python3 -c "import random; p=open('warc.paths').read().split(); print(p[random.Random(6).sample(range(len(p)), 64)[${{ matrix.i }}]])")
+          echo "$f"
+          t=$(date +%s.%N)
+          curl -sS --retry 8 --retry-all-errors -A "searchengine-research/0.1" -o file.warc.gz "$B/$f"
+          echo "download $(stat -c %s file.warc.gz) bytes in $(echo "$(date +%s.%N) - $t" | bc) s"
+          mkdir -p results
+          lscpu | grep -E "Model name|^CPU\(s\)" > results/machine-${{ matrix.i }}.txt
+          ./target/release/crawl replay file.warc.gz --limit ${{ inputs.limit }} > results/replay-${{ matrix.i }}.json
+          if [ "${{ matrix.i }}" = 0 ]; then ./target/release/crawl sortbench --records 100000000 > results/sort.json; fi
+          cat results/replay-${{ matrix.i }}.json | head -40
+      - uses: actions/upload-artifact@v4
+        with:
+          name: crawl-replay-${{ matrix.i }}
+          path: results
+          retention-days: 14
+
+  report:
+    needs: [index, replay]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: crawl-*
+          path: results
+          merge-multiple: true
+      - run: python3 -B python/crawl_report.py results | tee results/summary.md
+      - uses: actions/upload-artifact@v4
+        with:
+          name: crawl-report
+          path: results
+          retention-days: 14
