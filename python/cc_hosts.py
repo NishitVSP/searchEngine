@@ -22,8 +22,9 @@ BASE = "https://data.commoncrawl.org/"
 UA = {"User-Agent": "searchengine-research/0.1 (cost study; byte-range reads)"}
 
 
-def get(url, rng=None, tries=8):
+def get(url, rng=None, tries=8, pause=0.0):
     for i in range(tries):
+        time.sleep(pause)
         try:
             h = dict(UA)
             if rng:
@@ -61,17 +62,28 @@ def main(crawl, part, draws, cap, out):
         jobs += [(h, i) for i in idx]
     fn, off, ln = (t.column(c).to_pylist() for c in ("warc_filename", "warc_record_offset", "warc_record_length"))
 
+    # Common Crawl's server refuses bursts (403), so: two connections, a pause before each request,
+    # and a record that still fails after retries is skipped and counted.
     def fetch(job):
         _, i = job
-        return get(BASE + fn[i], f"bytes={off[i]}-{off[i] + ln[i] - 1}")
+        try:
+            return get(BASE + fn[i], f"bytes={off[i]}-{off[i] + ln[i] - 1}", tries=6, pause=0.2)
+        except Exception:
+            return None
 
-    with open(out, "wb") as f, cf.ThreadPoolExecutor(16) as ex:
-        for blob in ex.map(fetch, jobs):
-            f.write(blob)
+    failed = 0
+    with open(out, "wb") as f, cf.ThreadPoolExecutor(2) as ex:
+        for k, blob in enumerate(ex.map(fetch, jobs)):
+            if blob is None:
+                failed += 1
+                if failed > 50 and failed > 0.2 * (k + 1):
+                    raise SystemExit(f"too many failed fetches: {failed} of {k + 1}")
+            else:
+                f.write(blob)
     print(json.dumps({
         "index_file": path, "html_captures_in_part": len(host), "draws": draws, "hosts": len(rows),
         "host_draws": drawn, "host_captures_in_part": {h: len(v) for h, v in rows.items()},
-        "fetched": len(jobs), "cap": cap,
+        "fetched": len(jobs) - failed, "failed": failed, "cap": cap,
     }, indent=1))
 
 
