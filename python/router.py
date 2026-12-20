@@ -65,7 +65,7 @@ def train(out: Path, nr: int):
     import lightgbm as lgb
     tf, tl = load(out, "train", nr)
     qids = [q for q in tf if q in tl and tl[q].sum() > 0]
-    X = np.vstack([features(*tf[q]) for q in qids])
+    X = np.vstack([features(*tf[q]).astype(np.float32) for q in qids])
     y = np.concatenate([tl[q] for q in qids])
     groups = [nr] * len(qids)
     cut = int(len(qids) * 0.9)  # last 10% of training queries for early stopping
@@ -77,6 +77,8 @@ def train(out: Path, nr: int):
     model.save_model(str(out / "router.lgb"))
     print(f"trained on {cut} queries, {model.best_iteration} trees")
     for s in ("dev", "dl19", "dl20"):
+        if not (out / f"{s}.feat.jsonl").exists():
+            continue
         f, _ = load(out, s, nr)
         routes = {"bound": {}, "mass": {}, "ltr": {}}
         for q, (ub, mass) in f.items():
@@ -89,10 +91,17 @@ def train(out: Path, nr: int):
                     fo.write(f"{q}\t{','.join(map(str, order))}\n")
 
 
-def recall(out: Path, nr: int, budgets=(1, 2, 4, 8, 16, 32)):
-    """Share of the exhaustive top 10 inside the first b ranges of each route (no search needed)."""
+FRACTIONS = (1 / 256, 1 / 128, 1 / 64, 1 / 32, 1 / 16, 1 / 8, 3 / 16, 1 / 4, 3 / 8, 1 / 2, 5 / 8, 3 / 4, 7 / 8)
+
+
+def recall(out: Path, nr: int, budgets=None):
+    """Share of the exhaustive top 10 inside the first b ranges of each route (no search needed).
+    Default budgets: the fractions of all ranges in FRACTIONS that give at least one range."""
+    budgets = budgets or sorted({round(f * nr) for f in FRACTIONS if f * nr >= 1})
     res = {}
     for s in ("dev", "dl19", "dl20"):
+        if not (out / f"{s}.feat.ranges.tsv").exists():
+            continue
         _, lab = load(out, s, nr)
         for name in ("bound", "mass", "ltr"):
             p = out / f"{s}.{name}.route"
