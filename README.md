@@ -2,6 +2,8 @@
 
 A web search engine designed to serve **100 billion pages for under $30,000/month**, with the scaling laws that show it.
 
+**Start with [REPORT.md](REPORT.md)**: the claim, the scaling laws, the bill, and what is and is not shown.
+
 Status: **Phase 3 (GitHub part) done: 105M pages on 20 free runners.** Numbers in [RESULTS.md](RESULTS.md):
 - **Phase 1:** our own engine in Rust matches Anserini and PISA quality on TREC DL, and serves a web UI.
 - **Phase 2 index work:** graph bisection, static pruning and a hybrid Elias-Fano/SIMD codec. Anytime ranking caps the work per query.

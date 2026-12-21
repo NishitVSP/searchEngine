@@ -1,0 +1,104 @@
+# A web search engine for 100 billion pages: scaling laws and cost
+
+Report as of 21 December 2026. Every number links to the experiment that measured it; each experiment's predictions and decision rule were committed before it ran.
+
+## The claim and where it stands
+
+**Task:** build a search engine, derive its scaling laws, and show it can serve 100 billion web pages for under $30,000 a month of infrastructure.
+
+**Quality target** (set by the project owner): search quality within an absolute 0.01 nDCG@10 of exhaustive search on TREC DL 2019, DL 2020 and MS MARCO dev.
+
+| Load | Modeled cost at 100B pages | Status |
+|---|---:|---|
+| 30 queries/s (2.6M queries a day) | $21,478/month | under $30k |
+| 50 queries/s | $28,819 | under $30k |
+| 54 queries/s | $30,288 | break-even |
+| 100 queries/s | $46,439 | over |
+
+- **Indexing, storing and crawling 100 billion pages fit easily:** they cost under $10k of the bill.
+- **What decides the claim is query CPU.** At 100 queries/s the index fleet needs 98 servers for compute, against 28 for storage.
+- **Inputs:** measured on our own engine and data, on free hardware (a laptop and GitHub's free runners), plus one Azure VM paid from student credits.
+- **One input is cited rather than measured:** a result cache answering 40% of queries, from published query-log studies. Without it, the cost at 100 queries/s is $69.9k.
+
+## The engine
+
+Written from scratch in Rust ([crates/se](crates/se)).
+- **Matches the reference engines:** Anserini and PISA on TREC DL (DL19 nDCG@10 0.506, PISA 0.505). Faster than PISA on MS MARCO dev: MaxScore at 1.81 ms against PISA's 2.39 ms per query ([RESULTS.md](RESULTS.md), Phase 1).
+- **Index:** BM25F over text and URL, quantized impacts, recursive graph bisection for doc order, and a per-block hybrid of SIMD-BP128 and Elias-Fano. 367 bytes per page unpruned, plus 22 for navigation fields.
+- **Query processing:**
+  - block-max MaxScore with a safe starting threshold (each list's 10th-largest impact; [E3f](ROUTING.md));
+  - anytime search over 64 topical doc-id ranges, visited in a learned router's order ([E5d](ROUTING.md)).
+- **Navigation:** a separately scored homepage field with site popularity puts the homepage first for 97% of site-name queries over 105M pages ([NAVIGATION.md](NAVIGATION.md)).
+- **Tooling:** `se merge` joins shard indexes; a Common Crawl replay tool measures the crawler ([crates/crawl](crates/crawl)).
+
+## The scaling laws
+
+| Law | Measured | Range | Where |
+|---|---|---|---|
+| Latency vs shard size (S3) | ~ n^0.69 | 10K-40M pages, laptop | [RESULTS.md](RESULTS.md), Phases 2-3 |
+| Same, on server CPUs | ~ n^0.80 (0.205 ns/page at 105M), flattening past 52M | 5.3M-105M pages | [E3c](ROUTING.md) |
+| Time per page vs share of the index in RAM | 1.09x at 27%, 1.48x at 13% (runner); 1.96x and 2.87x (Azure D4ds_v4) | 105M pages | [E3e, E3h](ROUTING.md) |
+| Share of the corpus a query must score (X5), learned router | 95% of the exhaustive top 10: 35% (MS MARCO) to 53% (FineWeb), ∝ R^-0.05..-0.07 in the number of ranges | 64-1,024 ranges | [E5b](ROUTING.md) |
+| Same, at the quality target | 5/16 of the corpus, at 0.55x exhaustive time | 64 ranges | [E5c, E5d](ROUTING.md) |
+| Learned sparse index latency vs size | ~ n^0.89 (BM25: n^0.61) | 0.5M-4M pages | [LEARNED.md](LEARNED.md) section 14 |
+| Fan-out tail over 20 shards | p99 1.19x the median shard | 105M pages | [RESULTS.md](RESULTS.md), Phase 3 |
+
+## The bill at 100 queries/s
+
+[cost_model.py](cost_model.py), Hetzner list prices of 21 Dec 2026. The tables in [PLAN.md](PLAN.md) are generated from it.
+
+| Line | Hardware | Count | $/month |
+|---|---|---:|---:|
+| Search index, 2 replicas (compute-bound) | AX102 | 98 | 29,978 |
+| Page text + link text, 2 copies | SX135 | 2 | 1,062 |
+| URL frontier, seen-set | SX135 | 1 | 531 |
+| Crawlers | AX42 | 11 | 1,330 |
+| Page encoder GPUs | GEX45 | 6 | 1,505 |
+| Generative navigational index | GEX45 | 2 | 502 |
+| Model retraining | rented GPUs | - | 600 |
+| Index builders, link sorting, routers, staging | AX102 | 7 | 2,142 |
+| Off-site copy, monitoring | B2, cloud | - | 1,050 |
+| Contingency 20% | | | 7,740 |
+| **Total** | | | **46,439** |
+
+Query CPU = queries/s × (1 − cache hit rate) × time vs exhaustive × pages × time per page. With the measured values: 100 × 0.6 × 0.526 × 10^11 × 0.322 ns, and twice that in cores for headroom.
+
+**Measured inputs:**
+
+| Input | Value | Source |
+|---|---|---|
+| Time per page | 0.322 ns | E3c, E3e, E3g, × 1.15 for the hybrid codec |
+| Query time vs exhaustive | 0.526 | E5d, E3f |
+| Hyperthreading gain per core | 1.31x | E3d |
+| Index | 367 bytes/page | Phase 2, E5d |
+| Page text | 1,115 bytes/page | Phase 1 |
+| Link text | 180 bytes/page | E6b |
+| Bytes per fetch | 50,354 | E6a |
+| Fetches per indexed page | 1.225 | E6a |
+| Parse speed | 1,661 pages/s per core | E6a |
+| Page encoder | 1,500 pages/s per server GPU | E4b, scaled by spec |
+
+## What is not shown, and how it could be
+
+- **100 queries/s under $30k.** It needs time per page of 0.173 ns, about half of what is measured.
+  - The rest likely lies in the production server itself: the AX102's Zen 4 cores at up to 5.7 GHz with a 128 MB cache, and datacenter NVMe. The free runners and the student subscription's VMs are older and slower.
+  - A few hours on one AX102, or any Zen 4 server with local NVMe, would settle it.
+- **The result cache's hit rate** is cited (Mele et al., arXiv 2001.03010: 47% on AOL and 55% on MSN logs at 1M entries), not measured. No public web query log is available without an account.
+- **Not built:** a live crawler, the fresh tier, and the AI navigational model (Phase 7). Their cost lines are priced, not measured.
+
+## What did not work (all recorded)
+
+| Experiment | Result |
+|---|---|
+| Learned term weights (E4d-E4e) | +0.10 nDCG@10 on DL19 at 0.43x the bytes, but 1.30x BM25's time at 14M-page shards: not adopted |
+| Keeping 95% of the exhaustive top 10 (E5b) | needed 35-53% of the corpus per query; replaced by the judged-quality target |
+| Static pruning at 95% (E5d) | misses the quality target on DL19 alone and saves no time; the index is unpruned |
+| Block skipping in MaxScore (E3i) | 1.16-1.21x slower; reverted |
+| Lazy impact decoding (E3j) | no change; reverted |
+| Disk-read cost from page-fault counts (E3g, E3h) | not portable between machines |
+
+## Reproducing
+
+- **Requirements:** a Linux machine with Rust and Python, or WSL. `scripts/` holds one script per experiment, and `.github/workflows/` the runs on free GitHub runners (`gh workflow run <name>`).
+- **Data:** FineWeb (Hugging Face), MS MARCO and TREC DL through `ir_datasets`, Common Crawl.
+- **Results and the plan:** results are in `runs/`. The phase plan and the model's assumptions are in [PLAN.md](PLAN.md) and [DECISIONS.md](DECISIONS.md).
