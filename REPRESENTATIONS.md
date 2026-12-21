@@ -237,3 +237,41 @@ Single runs of the routed settings drifted by up to 40% on the laptop. The worst
 | Cheapest setting that passes | 1/16, top 100 |
 
 **Decision rule:** E7d does not change the base case; which baseline the target means is the project owner's call. It fixes the setting quoted under the BM25-baseline reading: the cheapest one that passes, by repeated median time.
+
+## E7d results (22 Dec 2026)
+
+Each cell shows DL19 / DL20 / dev. Times are medians of 5 interleaved runs, spread 2-9%. Run data: [runs/phase7-e7d](runs/phase7-e7d).
+
+| Share | Top 100 | Time | Top 200 | Time | Passes (≥ exhaustive BM25 − 0.01)? |
+|---:|---|---:|---|---:|---|
+| 1/64 | 0.314 / 0.335 / 0.125 | 0.207 | 0.309 / 0.334 / 0.127 | - | no |
+| 1/32 | 0.436 / 0.435 / 0.177 | 0.310 | 0.440 / 0.442 / 0.179 | 0.356 | no (DL19, DL20) |
+| **1/16** | **0.559 / 0.510 / 0.230** | **0.421** | 0.561 / 0.517 / 0.234 | 0.491 | **yes** |
+| 1/8 | 0.635 / 0.602 / 0.263 | 0.579 | 0.629 / 0.604 / 0.267 | 0.686 | yes |
+| whole index | 0.693 / 0.626 / 0.304 | - | 0.698 / 0.637 / 0.309 | - | yes |
+
+**Predictions:** 3 of 6 held.
+
+| Prediction | Predicted | Measured | Held? |
+|---|---|---|---|
+| 1/16, top 100, identical to E7c | identical | identical | yes |
+| 1/32, top 100 | 0.50-0.54 / 0.44-0.49 / 0.20-0.22; fails on DL20 only | 0.436 / 0.435 / 0.177; fails on DL19 and DL20 | **no** |
+| 1/64 fails on at least two sets | yes | fails on all three | yes |
+| Time, top 100 | 1/32: 0.30-0.36; 1/64: 0.22-0.30 | 0.310; **0.207** | **no** |
+| Top 200 vs top 100 at 1/16 | +0.005 to +0.02 each, at 1.15-1.35x the time | +0.002 / +0.007 / +0.004, at 1.17x | **no** |
+| Cheapest setting that passes | 1/16, top 100 | 1/16, top 100 | yes |
+
+**Under the BM25-baseline reading, the setting is 1/16 of the index, top 100, 1-bit vectors.** Its bill at 50 queries/s, through [cost_model.py](cost_model.py) with three inputs changed:
+- `probe_frac` 0.421;
+- `index_bytes` 367 + 48;
+- `gpu_docs_s` 1,500 in series with the dense encoder.
+
+| Line | Base (BM25, 5/16) | Hybrid (1-bit, 1/16) |
+|---|---:|---:|
+| Search index servers (AX102) | 50: $15,295 | 40: $12,236 |
+| Page encoder GPUs (GEX45) | 6: $1,505 | 13: $3,262 |
+| Everything else | $7,216 | $7,216 |
+| Contingency 20% | $4,803 | $4,543 |
+| **Total** | **$28,819** | **$27,256** |
+
+The two settings cost the same at about 55 queries/s, where the hybrid is at $28.0k against the base's $30.3k. The hybrid stays under $30k up to about 59 queries/s; at 100 queries/s it costs $41.2k against $46.4k.

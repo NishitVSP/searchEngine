@@ -1,0 +1,22 @@
+{
+  "engine": "se",
+  "algo": "bmm",
+  "docs": 8841823,
+  "queries": 6980,
+  "latency_k": 100,
+  "p50_ms": 1.806095,
+  "p95_ms": 10.086221,
+  "p99_ms": 17.861967999999997,
+  "mean_ms": 3.0441510292263625,
+  "max_ms": 47.784793,
+  "ns_per_doc": 0.3442899760859681,
+  "mean_terms": 4.442836676217765,
+  "mean_postings": 1052545.9128939828,
+  "mean_evaluated": 197317.9982808023,
+  "mean_ranges": 0.0,
+  "budget_hit_share": 0.0,
+  "floor_fallback_share": 0.0,
+  "threads": 12,
+  "throughput_qps": 1914.681192697093,
+  "run_file": "/home/nishit/se-runs/e7d/runs/x64-k100-dev.trec"
+}

@@ -2,6 +2,25 @@
 
 Measured numbers, phase by phase. Each feeds [cost_model.py](cost_model.py) once our own engine produces it.
 
+## E7a-E7c: other representations of a page (21-22 Dec 2026)
+
+Details: [REPRESENTATIONS.md](REPRESENTATIONS.md). All 8.8M MS MARCO passages; laptop GPU for encoding.
+
+- **Dense embeddings (bge-small, 33M parameters) beat BM25 by 0.16-0.22.** DL19 / DL20 / dev: 0.696 / 0.702 / 0.346 vs 0.506 / 0.477 / 0.184.
+- **BM25's top 1,000 re-ranked by int8 page vectors matches dense search** (0.723 / 0.693 / 0.343) with no vector index; the word index stays the only index.
+- **Not good enough:**
+  - LSI, eigenvectors of the word-page matrix: 0.003. 128 topics are too coarse at this size.
+  - Static embeddings: 0.447, below BM25.
+  - RRF fusion: worse than letting the vectors decide.
+  - To re-rank within 0.01 at full depth, only int8 (384 B a page) works. int4, PCA-256 and 1 bit lose 0.015-0.039.
+- **Routing and re-ranking together (E7b):**
+  - Like for like, the hybrid needs half the index (top 100, 8/16): $48.5k at 50 q/s, so BM25 stays the base case.
+  - Deeper lists cost more: the top 100 costs 1.70x the top 10, and the top 1,000 costs 2.97x.
+- **The cheap corner (E7c, exploratory):** 1-bit vectors (48 B) re-ranking BM25's top 100 over 1/16 of the index score 0.559 / 0.510 / 0.230.
+  - That beats exhaustive BM25 on every set, for $27,256 at 50 q/s (base: $28,819).
+  - Pending a confirming run (E7d), and the owner's choice of baseline.
+- **Timing:** single laptop runs drift by up to 40% (cache eviction; fast and slow cores hidden by WSL). [scripts/e7b-time.sh](scripts/e7b-time.sh) repeats interleaved runs and takes medians (spread 2-9%).
+
 ## Phase 3, E3j: lazy impact decoding (21 Dec 2026): no change, reverted
 
 - **Tried:** decode a block's impacts only when a score is read from it.
