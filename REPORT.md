@@ -8,17 +8,24 @@ Report as of 21 December 2026. Every number links to the experiment that measure
 
 **Quality target** (set by the project owner): search quality within an absolute 0.01 nDCG@10 of exhaustive search on TREC DL 2019, DL 2020 and MS MARCO dev.
 
-| Load | Modeled cost at 100B pages | Status |
-|---|---:|---|
-| 30 queries/s (2.6M queries a day) | $21,478/month | under $30k |
-| 50 queries/s | $28,819 | under $30k |
-| 54 queries/s | $30,288 | break-even |
-| 100 queries/s | $46,439 | over |
+**Design load:** 50 queries/s on average, about 4.3 million searches a day.
+- The fleet keeps 50% CPU headroom, so busy hours up to 100 queries/s are covered.
+- That is a launch-stage search API. Established engines are about 20x busier: Brave Search reported about 2.4 billion searches a month (~930/s), and DuckDuckGo 102 million on 11 Jan 2021 (~1,180/s).
+
+| Average load | Searches a day | Cost for 100B pages | Per 1,000 searches |
+|---:|---:|---:|---:|
+| 30 queries/s | 2.6M | $21,478/month | $0.27 |
+| **50 queries/s (design load)** | **4.3M** | **$28,819** | **$0.22** |
+| 100 queries/s | 8.6M | $46,439 | $0.18 |
+| 300 queries/s | 25.9M | $117,653 | $0.15 |
+| ~930 queries/s (Brave-scale) | 80.4M | $342,306 | $0.14 |
+
+**Under $30k at the design load, all inputs measured except the cache rate.** Across the uncertainty ranges, though, the chance of staying under $30k at 50 queries/s is 19% (median $37.6k). The time-per-page range is wide: 0.10-0.70 ns around the measured 0.322.
 
 - **Indexing, storing and crawling 100 billion pages fit easily:** they cost under $10k of the bill.
-- **What decides the claim is query CPU.** At 100 queries/s the index fleet needs 98 servers for compute, against 28 for storage.
+- **What decides the claim is query CPU.** At 50 queries/s the index fleet needs 50 servers for compute, against 28 for storage; at 100, 98.
 - **Inputs:** measured on our own engine and data, on free hardware (a laptop and GitHub's free runners), plus one Azure VM paid from student credits.
-- **One input is cited rather than measured:** a result cache answering 40% of queries, from published query-log studies. Without it, the cost at 100 queries/s is $69.9k.
+- **One input is cited rather than measured:** a result cache answering 40% of queries, from published query-log studies. Without it, the cost at 50 queries/s is $40.6k.
 
 ## The engine
 
@@ -43,13 +50,13 @@ Written from scratch in Rust ([crates/se](crates/se)).
 | Learned sparse index latency vs size | ~ n^0.89 (BM25: n^0.61) | 0.5M-4M pages | [LEARNED.md](LEARNED.md) section 14 |
 | Fan-out tail over 20 shards | p99 1.19x the median shard | 105M pages | [RESULTS.md](RESULTS.md), Phase 3 |
 
-## The bill at 100 queries/s
+## The bill at the design load (50 queries/s)
 
 [cost_model.py](cost_model.py), Hetzner list prices of 21 Dec 2026. The tables in [PLAN.md](PLAN.md) and the interactive [docs/calculator.html](docs/calculator.html) are generated from it, and CI checks they are current.
 
 | Line | Hardware | Count | $/month |
 |---|---|---:|---:|
-| Search index, 2 replicas (compute-bound) | AX102 | 98 | 29,978 |
+| Search index, 2 replicas (compute-bound) | AX102 | 50 | 15,295 |
 | Page text + link text, 2 copies | SX135 | 2 | 1,062 |
 | URL frontier, seen-set | SX135 | 1 | 531 |
 | Crawlers | AX42 | 11 | 1,330 |
@@ -58,10 +65,10 @@ Written from scratch in Rust ([crates/se](crates/se)).
 | Model retraining | rented GPUs | - | 600 |
 | Index builders, link sorting, routers, staging | AX102 | 7 | 2,142 |
 | Off-site copy, monitoring | B2, cloud | - | 1,050 |
-| Contingency 20% | | | 7,740 |
-| **Total** | | | **46,439** |
+| Contingency 20% | | | 4,803 |
+| **Total** | | | **28,819** |
 
-Query CPU = queries/s × (1 − cache hit rate) × time vs exhaustive × pages × time per page. With the measured values: 100 × 0.6 × 0.526 × 10^11 × 0.322 ns, and twice that in cores for headroom.
+Query CPU = queries/s × (1 − cache hit rate) × time vs exhaustive × pages × time per page. With the measured values: 50 × 0.6 × 0.526 × 10^11 × 0.322 ns = 508 core-seconds per second, and twice that in cores (1,016) for headroom.
 
 **Measured inputs:**
 
@@ -80,7 +87,7 @@ Query CPU = queries/s × (1 − cache hit rate) × time vs exhaustive × pages �
 
 ## What is not shown, and how it could be
 
-- **100 queries/s under $30k.** It needs time per page of 0.173 ns, about half of what is measured.
+- **More load under $30k.** 100 queries/s on average needs time per page of 0.173 ns, about half of what is measured.
   - The rest likely lies in the production server itself: the AX102's Zen 4 cores at up to 5.7 GHz with a 128 MB cache, and datacenter NVMe. The free runners and the student subscription's VMs are older and slower.
   - A few hours on one AX102, or any Zen 4 server with local NVMe, would settle it.
 - **The result cache's hit rate** is cited (Mele et al., arXiv 2001.03010: 47% on AOL and 55% on MSN logs at 1M entries), not measured. No public web query log is available without an account.

@@ -64,7 +64,10 @@ class Inputs:
     # it is 1.30x BM25's time ($22,212). By the rule fixed before E4e, the base case is BM25 (1.0, 1.0).
     lsr_bytes_mult: float = 1.0
     lsr_ns_mult: float = 1.0
-    qps: float = 100
+    qps: float = 50                 # average queries/s: 4.3M searches a day, a launch-stage search API. The
+                                    # 50% CPU headroom (cpu_util) absorbs 2x peaks, so busy hours reach 100.
+                                    # Established engines are 20x larger: Brave Search reported ~2.4B queries a
+                                    # month (~930/s), DuckDuckGo 102M on 11 Jan 2021 (~1,180/s).
     cache_hit: float = 0.40         # share of queries answered by a result cache (not measured here: no public web
                                     # query log without an account). Published: a static + dynamic cache of 1M
                                     # entries answers 47% of AOL and 55% of MSN queries (Mele et al., arXiv

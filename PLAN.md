@@ -58,7 +58,7 @@ Measured inputs ([RESULTS.md](RESULTS.md)), at the quality target (nDCG@10 withi
 
 | Line | Hardware | Count | $/month |
 |---|---|---:|---:|
-| Search index, 2 replicas (compute-bound) | AX102: 16 cores, 128 GB, 2x1.92 TB NVMe, $304 | 98 | 29,978 |
+| Search index, 2 replicas (compute-bound) | AX102: 16 cores, 128 GB, 2x1.92 TB NVMe, $304 | 50 | 15,295 |
 | Page text + link text, 2 copies | SX135: 8x22 TB HDD, $529 | 2 | 1,062 |
 | URL frontier + seen-set | SX135: 8x22 TB HDD, $529 | 1 | 531 |
 | Crawlers | AX42: 8 cores, 1 Gbit, $119 | 11 | 1,330 |
@@ -71,33 +71,33 @@ Measured inputs ([RESULTS.md](RESULTS.md)), at the quality target (nDCG@10 withi
 | Staging | AX102: 16 cores, 128 GB, 2x1.92 TB NVMe, $304 | 1 | 306 |
 | Off-site copy of page text + link text | Backblaze B2, $6.95/TB | - | 900 |
 | Monitoring, failover IPs | cloud | - | 150 |
-| Subtotal | | | 38,699 |
-| Contingency 20% | | | 7,740 |
-| **Total** | | | **46,439** |
+| Subtotal | | | 24,016 |
+| Contingency 20% | | | 4,803 |
+| **Total** | | | **28,819** |
 
-Index 79.8 TB across both replicas; 2,032 CPU cores needed for queries; 8,359 new pages/s; crawl 4.12 Gbit/s.
+Index 79.8 TB across both replicas; 1,016 CPU cores needed for queries; 8,359 new pages/s; crawl 4.12 Gbit/s.
 
 ### What each input would need, alone, for the total to cross $30k
 
 | Input | Base | Value at $30k |
 |---|---:|---:|
-| Time per page of an exhaustive search (ns) | 0.322 | 0.1727 |
-| Query time vs exhaustive search | 0.526 | 0.2821 |
-| Queries per second | 100 | 53.63 |
-| Hardware price multiplier | 1 | 0.646 |
-| Pages | 1e+11 | 5.775e+10 |
-| Index bytes per page, BM25 text + URL | 367 | no value |
-| Page text bytes per page | 1,115 | no value |
+| Time per page of an exhaustive search (ns) | 0.322 | 0.3453 |
+| Query time vs exhaustive search | 0.526 | 0.5641 |
+| Queries per second | 50 | 53.63 |
+| Hardware price multiplier | 1 | 1.041 |
+| Pages | 1e+11 | 1.073e+11 |
+| Index bytes per page, BM25 text + URL | 367 | 716.8 |
+| Page text bytes per page | 1,115 | 1,767 |
 
 ### Where the uncertainty is
 
 | Input | Range | Swing in total |
 |---|---|---:|
-| Time per page of an exhaustive search (ns) | 0.1 to 0.7 | $66.1k |
-| Hardware price multiplier | 0.95 to 1.4 | $20.9k |
-| Query time vs exhaustive search | 0.45 to 0.75 | $20.6k |
-| cache_hit | 0.55 to 0.3 | $14.7k |
-| smt_gain | 1.45 to 1.15 | $8.8k |
+| Time per page of an exhaustive search (ns) | 0.1 to 0.7 | $28.6k |
+| Hardware price multiplier | 0.95 to 1.4 | $13.0k |
+| Query time vs exhaustive search | 0.45 to 0.75 | $10.3k |
+| cache_hit | 0.55 to 0.3 | $7.3k |
+| smt_gain | 1.45 to 1.15 | $4.4k |
 | Page encoder throughput (pages/s per GPU) | 2,200 to 570 | $3.3k |
 | Page text bytes per page | 900 to 2,000 | $2.2k |
 
