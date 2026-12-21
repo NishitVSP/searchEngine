@@ -156,6 +156,15 @@ enum Cmd {
         #[arg(long, default_value_t = default_threads())]
         threads: usize,
     },
+    /// Join segments into one: doc ids of each source shifted by the pages before it.
+    Merge {
+        #[arg(long, required = true, num_args = 1..)]
+        index: Vec<PathBuf>,
+        #[arg(long)]
+        out: PathBuf,
+        #[arg(long, default_value = "bp128")]
+        codec: DocCodec,
+    },
     /// Print index metadata.
     Info {
         #[arg(long)]
@@ -605,6 +614,10 @@ fn main() -> Result<()> {
                 }
                 w.flush()?;
             }
+        }
+        Cmd::Merge { index, out, codec } => {
+            let meta = se::merge::merge(&index, &out, codec)?;
+            println!("{}", serde_json::to_string_pretty(&meta)?);
         }
         Cmd::Rewrite {
             index,

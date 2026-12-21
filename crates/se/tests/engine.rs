@@ -454,3 +454,32 @@ fn vector_input_scores_by_given_weights() {
     assert_eq!(ids(hits), vec![7]);
     std::fs::remove_dir_all(out).unwrap();
 }
+
+#[test]
+fn merging_a_segment_with_itself_doubles_every_hit() {
+    let docs = corpus(3000, 11);
+    let (index, out) = build_index("merge-src", &docs, 64);
+    let merged_dir = tmp("merge-out");
+    let meta = se::merge::merge(
+        &[out.clone(), out.clone()],
+        &merged_dir,
+        se::format::DocCodec::Bp128,
+    )
+    .unwrap();
+    assert_eq!(meta.docs, 2 * index.meta.docs);
+    assert_eq!(meta.postings, 2 * index.meta.postings);
+    let merged = Index::open(&merged_dir).unwrap();
+    assert_eq!(merged.ext_id(index.meta.docs), index.ext_id(0));
+    let mut r = Rng(5);
+    for _ in 0..200 {
+        let n = 1 + (r.next() % 5) as usize;
+        let q: Vec<String> = (0..n).map(|_| format!("w{}", r.zipf(400))).collect();
+        let q = q.join(" ");
+        let (one, _) = index.search(&q, 10, Algo::Exhaustive);
+        let (two, _) = merged.search(&q, 20, Algo::BlockMaxScore);
+        let doubled: Vec<u32> = scores(&one).iter().flat_map(|&s| [s, s]).collect();
+        assert_eq!(scores(&two), doubled, "query {q:?}");
+    }
+    std::fs::remove_dir_all(out).unwrap();
+    std::fs::remove_dir_all(merged_dir).unwrap();
+}

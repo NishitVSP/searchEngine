@@ -6,6 +6,7 @@
 //! - [`postings`]: on-disk posting lists (SIMD-BP128 blocks of 128, block-max metadata) and cursors.
 //! - [`query`]: exhaustive OR, MaxScore and block-max MaxScore top-k.
 //! - [`index`]: opens a segment and runs queries.
+//! - [`merge`]: joins segments into one (doc ids shifted, lists concatenated).
 //! - [`store`]: compressed page text (gzip, zstd, zstd with dictionary, RLZ) for snippets.
 
 pub mod analysis;
@@ -13,6 +14,7 @@ pub mod build;
 pub mod codec;
 pub mod format;
 pub mod index;
+pub mod merge;
 pub mod postings;
 pub mod query;
 pub mod rewrite;

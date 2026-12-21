@@ -129,5 +129,6 @@ for b in 8 16; do
 done
 # size with the hybrid doc-id codec
 "$SE" rewrite --index "$final" --out "$final-hybrid" --codec hybrid > "$OUT/hybrid-index.json" 2>/dev/null
-rm -rf "$final" "$final-hybrid"
+# KEEP_FINAL=1 leaves the production-layout index in $WORK/final (E3c joins shards)
+if [ "${KEEP_FINAL:-0}" = 1 ]; then rm -rf "$final-hybrid"; else rm -rf "$final" "$final-hybrid"; fi
 echo done

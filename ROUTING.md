@@ -80,3 +80,21 @@ A smoke test (64 ranges, 2,000 training questions) ran after this table was writ
   - **Larger shards.** Time per page falls as n^-0.31 (law S3, measured from 10K to 40M pages). If that holds to one 7.1B-page shard per server, routed search at 53% would cost $24.4k and exhaustive search $36.2k. That is a 175x extrapolation.
   - **Better routers.** This router sees only per-range score statistics. Query-text features, or a central sample index (ReDDE-style), are untested.
   - **A judged-quality target** instead of 95% of the exhaustive top 10: 1/8 of the corpus costs $33.2k. That is still over $30k, before counting that time falls slower than the share.
+
+## E3c: time per page in a 105M-page shard (predictions fixed 21 Dec 2026, before the run)
+
+The other factor in query CPU is time per scored page. It falls as shards grow (law S3: latency ~ n^0.69, measured from 10K to 40M pages), and the cost model takes it at 14M pages. If it keeps falling, larger shards cut the bill: at one 7.1B-page shard per server, routed search would cost about $24k. E3c measures it 2.6x beyond the largest shard so far, on server CPUs.
+- **Run:** [.github/workflows/bigshard.yml](.github/workflows/bigshard.yml).
+  - 20 free runners build Phase 3's production-layout shards (about 5.25M FineWeb pages each) and upload them.
+  - One runner joins them with `se merge` into indexes of 21M, 52M and 105M pages. Each 5M block keeps its own bisection and statistics.
+  - It times the 6,980 MS MARCO dev questions on one shard and on each joined index: four threads, after one warm-up pass, with 16 GB of RAM against indexes of up to about 29 GB.
+
+| Prediction | Value |
+|---|---|
+| Mean latency exponent, 5.25M to 105M pages | 0.57-0.80 (law S3: 0.686) |
+| Time per page at 105M vs at 5.25M | 0.35x-0.60x |
+| Index bytes per page, joined vs one shard | within 5% |
+
+A test of the script on two small laptop indexes (100K and 400K pages) ran after this table was written and before it was committed; the table was not changed.
+
+**Decision rule:** `ns_per_doc` takes the time per page measured at 105M on the runner, which is the largest measured shard. Extrapolating the fitted law to billion-page shards sets the range's low end, not the base.

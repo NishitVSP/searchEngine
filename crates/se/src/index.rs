@@ -153,6 +153,16 @@ impl Index {
         Ok(())
     }
 
+    /// The term dictionary (term -> offset of its list).
+    pub(crate) fn terms(&self) -> &fst::Map<Mmap> {
+        &self.terms
+    }
+
+    /// The posting list at a dictionary offset.
+    pub(crate) fn list_at(&self, off: u64) -> PostingList<'_> {
+        PostingList::parse(&self.postings, off as usize, self.meta.doc_codec)
+    }
+
     pub fn ext_ids(&self) -> Vec<u64> {
         (0..self.meta.docs).map(|d| self.ext_id(d)).collect()
     }
