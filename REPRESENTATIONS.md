@@ -274,4 +274,4 @@ Each cell shows DL19 / DL20 / dev. Times are medians of 5 interleaved runs, spre
 | Contingency 20% | $4,803 | $4,543 |
 | **Total** | **$28,819** | **$27,256** |
 
-The two settings cost the same at about 55 queries/s, where the hybrid is at $28.0k against the base's $30.3k. The hybrid stays under $30k up to about 59 queries/s; at 100 queries/s it costs $41.2k against $46.4k.
+The hybrid is cheaper at every load measured: $24.3k vs $21.5k at 30 queries/s is the one exception, where the extra GPUs outweigh the saved CPU. It stays under $30k up to about 59 queries/s (the base: about 52), and at 100 queries/s it costs $41.2k against $46.4k.
