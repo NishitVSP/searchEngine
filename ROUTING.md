@@ -188,3 +188,23 @@ The quality target is met by construction: every setting priced here keeps nDCG@
 - **The next measurements would be:**
   - per-page time in shards beyond 105M, with RAM sized like production;
   - a result-cache hit rate on a real query log.
+
+## E5d: routing on a pruned index, within the target (predictions fixed 21 Dec 2026, before the run)
+
+E5c routed over the unpruned index. Production uses the 95%-pruned layout, which E3c timed. On MS MARCO, 95% pruning alone loses 0.0195 nDCG@10 on DL19 (Phase 2). So the production layout itself is outside the target, before any routing.
+- **Run:** [scripts/e5d.sh](scripts/e5d.sh), on the laptop.
+  - The bisected MS MARCO index unpruned, and pruned to 99%, 98% and 95% of each page's impact.
+  - Each gets 64 ranges with its own learned router, cut at 1/4, 5/16, 3/8, 1/2, 5/8, 3/4 and all of the ranges.
+- **Measure:** nDCG@10 against unpruned exhaustive search, and time against the 95%-pruned exhaustive search (E3c's layout), all in one session.
+
+| Prediction | Value |
+|---|---|
+| 99%-pruned, exhaustive: within 0.01 on all three sets | yes |
+| Cheapest setting within the target: pruning | unpruned or 99% |
+| Cheapest setting within the target: share | 3/8-1/2 |
+| Its time vs 95%-pruned exhaustive | 0.5-0.8 |
+| Bytes per page at 99% vs 95% pruning | 1.05-1.15x |
+
+**Decision rule:**
+- `probe_frac` becomes the cheapest setting's time against 95%-pruned exhaustive search. `ns_per_doc` stays E3c's measurement of that layout.
+- `index_bytes` is scaled by the chosen pruning's bytes per page against 95%.
