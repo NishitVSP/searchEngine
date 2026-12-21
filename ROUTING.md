@@ -412,3 +412,33 @@ E3e and E3g priced disk reads at 0.35 ms (network SSD) and 0.27 ms (local SSD be
 | Time per page at a 4 GB cap vs uncapped, on this VM | 1.05-1.40x |
 
 **Decision rule:** if this VM's time per extra read is below E3g's 0.272 ms, `ns_per_doc` is recomputed as in E3g: E3e's uncapped time plus its 29.4 extra reads per query at this read time, × 1.15.
+
+## E3h result (measured 21 Dec 2026)
+
+- **What was run:** [scripts/e3h-azure.sh](scripts/e3h-azure.sh), 2.5 hours on one `Standard_D4ds_v4` (Xeon Platinum 8272CL) in Korea Central, from the student credits. The VM and its resource group were deleted at the end.
+- **Results:** [runs/phase3-e3h](runs/phase3-e3h). The 105M-page index (30 GB) was on the 150 GB local SSD.
+
+| RAM for the search process | Share of the index | Mean ms | ns per page | vs uncapped | Page faults per query |
+|---|---:|---:|---:|---:|---:|
+| no cap (16 GB machine) | ~47% | 41.0 | 0.391 | 1.00 | 2.7 |
+| 8 GB | 27% | 80.5 | 0.768 | 1.96 | 4.9 |
+| 4 GB | 13% | 117.6 | 1.120 | 2.87 | 6.7 |
+
+fio, 4 KB random reads one at a time on the local SSD: 0.144 ms (6,827 reads/s).
+
+| Prediction | Predicted | Measured | Verdict |
+|---|---|---|---|
+| fio read, one at a time | 0.05-0.20 ms | 0.144 ms | Met |
+| Time per extra read during search | 0.05-0.25 ms | 19 ms (not a disk time; see below) | Missed |
+| 4 GB cap vs uncapped | 1.05-1.40x | 2.87x | Missed |
+
+**Findings:**
+- **Page-fault counts do not measure the disk wait on this machine.** Four extra faults per query cannot cost 76 ms at 0.144 ms each.
+  - Readahead brings pages in without counting a major fault, and threads then wait on reads in flight.
+  - So "time per extra read" is not portable between machines, and E3g's 0.27 ms (also from fault counts) is suspect for the same reason.
+- **On this machine search slows much more under a RAM cap than on the runner:** 1.96x at a quarter of the index in RAM and 2.87x at an eighth, against the runner's 1.09x and 1.48x.
+  - Its local SSD reads faster one at a time than the runner's network disk, so the difference is not the disk alone. The older CPU, the kernel and readahead settings differ too.
+- **Its cores are slow, as expected:** 0.391 ns per page uncapped, against 0.204 on the runners.
+- **The decision rule leaves `ns_per_doc` at 0.322:** its measured "time per read" is not below E3g's.
+  - The cost stays $46,439/month at 100 queries/s.
+- **What this shows about the claim:** time per page at production's RAM share depends on the machine more than expected, from 1.48x to 2.87x of the uncapped time. The gap to $30k at 100 queries/s cannot be closed without measuring on the production server type itself.

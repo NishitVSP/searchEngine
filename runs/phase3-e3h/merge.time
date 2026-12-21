@@ -1,0 +1,23 @@
+	Command being timed: "/mnt/nvme/src/target/release/se merge --index /mnt/nvme/big/idx-0 /mnt/nvme/big/idx-1 /mnt/nvme/big/idx-2 /mnt/nvme/big/idx-3 /mnt/nvme/big/idx-4 /mnt/nvme/big/idx-5 /mnt/nvme/big/idx-6 /mnt/nvme/big/idx-7 /mnt/nvme/big/idx-8 /mnt/nvme/big/idx-9 /mnt/nvme/big/idx-10 /mnt/nvme/big/idx-11 /mnt/nvme/big/idx-12 /mnt/nvme/big/idx-13 /mnt/nvme/big/idx-14 /mnt/nvme/big/idx-15 /mnt/nvme/big/idx-16 /mnt/nvme/big/idx-17 /mnt/nvme/big/idx-18 /mnt/nvme/big/idx-19 --out /mnt/nvme/m20"
+	User time (seconds): 380.46
+	System time (seconds): 19.68
+	Percent of CPU this job got: 96%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 6:55.65
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 12564940
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 183
+	Minor (reclaiming a frame) page faults: 371551
+	Voluntary context switches: 405
+	Involuntary context switches: 2553
+	Swaps: 0
+	File system inputs: 63385440
+	File system outputs: 62788120
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

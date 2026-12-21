@@ -2,6 +2,15 @@
 
 Measured numbers, phase by phase. Each feeds [cost_model.py](cost_model.py) once our own engine produces it.
 
+## Phase 3, E3h: the RAM cap on an Azure VM with a local SSD (21 Dec 2026)
+
+Details in [ROUTING.md](ROUTING.md); results in [runs/phase3-e3h](runs/phase3-e3h).
+
+- **Setup:** one `Standard_D4ds_v4` VM (Xeon 8272CL, 16 GB) from the user's student credits. The planned Zen 4 VM had no quota in any region the subscription allows. The 105M-page index was on a 150 GB local SSD, as in E3e.
+- **Measured:** a 4 KB read takes 0.144 ms one at a time. Capping RAM slowed search 1.96x at 27% of the index in RAM and 2.87x at 13%, against the runner's 1.09x and 1.48x. 1 of 3 predictions met.
+- **Page-fault counts did not track the disk wait here,** so the per-read method of E3g does not carry across machines.
+- **Cost model unchanged by the rule:** $46,439/month at 100 queries/s. How much a RAM cap costs depends on the machine (1.48x to 2.87x here), so the gap to $30k needs a measurement on the production server type.
+
 ## Phase 3, E3g: what a disk read costs on a local SSD (21 Dec 2026)
 
 Details in [ROUTING.md](ROUTING.md); results in [runs/phase3-e3g](runs/phase3-e3g).

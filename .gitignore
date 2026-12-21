@@ -14,3 +14,6 @@ runs/**/*.lgb
 runs/phase5-router/*.tsv
 # Data never lives in the repo; it is under ~/se-data inside WSL
 data/
+
+# Azure VM details (subscription id, IP): never committed
+runs/*/vm.json

@@ -1,0 +1,15 @@
+CPU(s):                                  4
+Model name:                              Intel(R) Xeon(R) Platinum 8272CL CPU @ 2.60GHz
+Thread(s) per core:                      2
+               total        used        free      shared  buff/cache   available
+Mem:              15           0           0           0          14          14
+/dev/sdb1       147G   33G  107G  24% /mnt
+NAME     SIZE MODEL
+sda       64G Virtual Disk
+├─sda1    63G 
+├─sda14    4M 
+├─sda15  106M 
+└─sda16  913M 
+sdb      150G Virtual Disk
+└─sdb1   150G 
+sr0      628K Virtual DVD-ROM
