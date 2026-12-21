@@ -25,6 +25,7 @@ import cost_model as cm  # noqa: E402
 
 VEC_BYTES = float(sys.argv[2]) if len(sys.argv) > 2 else 384
 TIMES = json.loads(Path(sys.argv[3]).read_text()) if len(sys.argv) > 3 else {}
+TUNIT = int((Path(sys.argv[3]).parent / "unit").read_text()) if len(sys.argv) > 3 and (Path(sys.argv[3]).parent / "unit").exists() else 16
 DENSE_DOCS_S = 134_000 / 512 * 0.8 * 6
 
 rows = json.loads(Path(sys.argv[1]).read_text())["rows"]
@@ -34,11 +35,12 @@ print(f"Base case (BM25, top 10, 5/16): ${cm.total(base):,.0f} at {base.qps:g} q
 print("| Depth | Share | Worst loss vs whole index | probe_frac | $/month at 50 q/s | at 100 q/s |")
 print("|---:|---:|---:|---:|---:|---:|")
 for r in rows:
-    t = TIMES.get(f"k{r['depth']}-x{round(r['share'] * 16)}", {}).get("x_ref", r["time_x"])
-    if TIMES and f"k{r['depth']}-x{round(r['share'] * 16)}" not in TIMES:
+    tkey = f"k{r['depth']}-x{round(r['share'] * TUNIT)}"
+    t = TIMES.get(tkey, {}).get("x_ref", r["time_x"])
+    if TIMES and tkey not in TIMES:
         continue
     r["time_x"] = t
     p = replace(base, probe_frac=r["time_x"], index_bytes=base.index_bytes + VEC_BYTES, gpu_docs_s=gpu)
     ok = "" if r["worst_loss"] <= 0.01 else " (misses the target)"
-    print(f"| {r['depth']} | {round(r['share'] * 16)}/16 | {r['worst_loss']:+.4f}{ok} | {r['time_x']:.3f} | "
+    print(f"| {r['depth']} | {r.get('x', round(r['share'] * 16))}/{r.get('unit', 16)} | {r['worst_loss']:+.4f}{ok} | {r['time_x']:.3f} | "
           f"{cm.total(p):,.0f} | {cm.total(replace(p, qps=100)):,.0f} |")

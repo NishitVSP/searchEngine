@@ -7,12 +7,12 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 . "$HOME/.cargo/env"
 export DATA="${DATA:-$HOME/se-data}" CARGO_TARGET_DIR="${CARGO_TARGET_DIR:-$HOME/se-target}"
-OUT=$1; ROUTES=$2; R=64; REPS="${REPS:-5}"
-mkdir -p "$OUT"
+OUT=$1; ROUTES=$2; R=64; REPS="${REPS:-5}"; UNIT="${UNIT:-16}"   # x in 1/UNIT of the index
+mkdir -p "$OUT"; echo "$UNIT" > "$OUT/unit"
 cargo build --release -q -p se
 SE="$CARGO_TARGET_DIR/release/se"
 I="$DATA/idx/p2-mm-bp"; P95="$DATA/idx/p2-mm-bp-p0.95"; Q="$DATA/msmarco/dev.tsv"
-CONFIGS="ref k10-x5 k100-x1 k100-x2 k100-x3 k100-x5 k100-x8 k100-x16 k1000-x1 k1000-x2 k1000-x8 k1000-x16"
+CONFIGS="${CONFIGS:-ref k10-x5 k100-x1 k100-x2 k100-x3 k100-x5 k100-x8 k100-x16 k1000-x1 k1000-x2 k1000-x8 k1000-x16}"
 "$SE" search --index "$P95" --queries "$Q" --threads 1 --k 10 > /dev/null   # warm-up
 "$SE" search --index "$I" --queries "$Q" --threads 1 --k 10 > /dev/null
 for rep in $(seq "$REPS"); do
@@ -22,11 +22,11 @@ for rep in $(seq "$REPS"); do
       continue
     fi
     k=${c%%-*}; k=${k#k}; x=${c##*-x}
-    if [ "$x" = 16 ]; then
+    if [ "$x" = "$UNIT" ]; then
       "$SE" search --index "$I" --queries "$Q" --threads 1 --k "$k" --latency-k "$k" > "$OUT/$c-r$rep.json"
     else
       "$SE" search --index "$I" --queries "$Q" --threads 1 --k "$k" --latency-k "$k" --ranges $R \
-        --budget $(( R * x / 16 )) --route "$ROUTES/dev.ltr.route" > "$OUT/$c-r$rep.json"
+        --budget $(( R * x / UNIT )) --route "$ROUTES/dev.ltr.route" > "$OUT/$c-r$rep.json"
     fi
   done
   echo "$(date -u +%T) rep $rep done" | tee -a "$OUT/stages.log"

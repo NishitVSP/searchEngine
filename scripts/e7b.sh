@@ -12,7 +12,8 @@ THREADS="${THREADS:-$(nproc)}"
 ROUTER="${ROUTER:-$HOME/se-runs/e5d/p1.0}"
 OUT=$1; E7A=$2; R=64
 DEPTHS="${DEPTHS:-100 1000}"; SHARES="${SHARES:-1 2 3 4 5 8 16}"; KIND="${KIND:-int8}"
-mkdir -p "$OUT/q" "$OUT/runs"
+UNIT="${UNIT:-16}"   # SHARES are in 1/UNIT of the index; x = UNIT is the whole index
+mkdir -p "$OUT/q" "$OUT/runs"; echo "$UNIT" > "$OUT/unit"
 cargo build --release -q -p se
 SE="$CARGO_TARGET_DIR/release/se"
 I="$DATA/idx/p2-mm-bp"; P95="$DATA/idx/p2-mm-bp-p0.95"
@@ -39,11 +40,11 @@ for k in $DEPTHS; do
     for s in dev dl19 dl20; do
       t="x$x-k$k-$s"
       [ -f "$OUT/runs/$t.rr.quality.json" ] && continue
-      if [ "$x" = 16 ]; then
+      if [ "$x" = "$UNIT" ]; then
         "$SE" search --index "$I" --queries "$OUT/q/$s.tsv" --threads "$THREADS" --k "$k" --latency-k "$k" --run "$OUT/runs/$t.trec" > "$OUT/$t.json"
       else
         "$SE" search --index "$I" --queries "$OUT/q/$s.tsv" --threads "$THREADS" --k "$k" --latency-k "$k" --ranges $R \
-          --budget $(( R * x / 16 )) --route "$OUT/$s.ltr.route" --run "$OUT/runs/$t.trec" > "$OUT/$t.json"
+          --budget $(( R * x / UNIT )) --route "$OUT/$s.ltr.route" --run "$OUT/runs/$t.trec" > "$OUT/$t.json"
       fi
       score "$s" "$OUT/runs/$t.trec" > "$OUT/runs/$t.quality.json"
       python -I python/e7_rerank.py apply "$E7A" "$s" "$OUT/runs/$t.trec" "$OUT/runs/$t.rr.trec" "$KIND" "$k"

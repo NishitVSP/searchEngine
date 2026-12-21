@@ -220,3 +220,20 @@ Single runs of the routed settings drifted by up to 40% on the laptop. The worst
 **Not yet adopted.** E7c was exploratory, with no predictions fixed before the run. Its adoption needs:
 - a confirming run with predictions fixed first, which should also try 1/32;
 - a check that BM25's top 100 from 1/16 of a 100B-page index still holds the pages the vectors need. A larger index has more distractors, which this 8.8M-passage test cannot show.
+
+## E7d: confirming the cheap hybrid (predictions fixed 22 Dec 2026, before the run)
+
+- **Setup:** 1-bit vectors re-ranking BM25 over 1/64, 1/32, 1/16 and 1/8 of the index (1, 2, 4 and 8 of the 64 ranges) and over the whole index, with the top 100 and top 200 candidates.
+- **Commands:** `KIND=bin UNIT=64 SHARES="1 2 4 8 64" DEPTHS="100 200" bash scripts/e7b.sh`, then the repeated timing with `UNIT=64`.
+- **Test:** whether each setting is at least exhaustive BM25 minus 0.01 (0.496 / 0.467 / 0.174) on all three sets.
+
+| Prediction | Value |
+|---|---|
+| 1/16, top 100 | identical to E7c (the run is deterministic) |
+| 1/32, top 100 | DL19 0.50-0.54, DL20 0.44-0.49, dev 0.20-0.22: passes on DL19 and dev, fails on DL20 |
+| 1/64, top 100 | fails on at least two sets |
+| Time, top 100 | 1/32: 0.30-0.36x the unit; 1/64: 0.22-0.30x |
+| Top 200 vs top 100 at 1/16 | +0.005 to +0.02 on each set, at 1.15-1.35x the time |
+| Cheapest setting that passes | 1/16, top 100 |
+
+**Decision rule:** E7d does not change the base case; which baseline the target means is the project owner's call. It fixes the setting quoted under the BM25-baseline reading: the cheapest one that passes, by repeated median time.
