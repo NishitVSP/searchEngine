@@ -1,16 +1,20 @@
 #!/usr/bin/env bash
 # E3h (ROUTING.md): one Azure VM with a Zen 4 CPU and local NVMe, from the user's student credits.
-# Runs from Git Bash on Windows: Azure CLI in WSL (~/venvs/az, logged in), gh for artifact links.
 # Creates the VM, sets it up, copies E3c's shard indexes to it through short-lived signed links
 # (the GitHub token never leaves this machine), runs scripts/e3h-vm.sh, fetches the results and
 # deletes the resource group, also on failure.
 #   bash scripts/e3h-azure.sh [SIZE] [LOCATION]
+# Runs from Git Bash on Windows: the Azure CLI (Windows or WSL), signed in; gh for artifact links.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 SIZE=${1:-Standard_D4ads_v6} LOC=${2:-centralindia}
 RG=se-e3h-rg VM=se-e3h RUN=50705336626 REPO=NishitVSP/searchEngine
 OUT=runs/phase3-e3h; mkdir -p "$OUT"
-az() { MSYS_NO_PATHCONV=1 wsl.exe -d Ubuntu -- /home/nishit/venvs/az/bin/az "$@"; }
+# the Windows Azure CLI if installed (browser sign-in; called through its own Python, since az.cmd
+# goes through cmd.exe), else the one in WSL (device-code sign-in)
+WINPY="/c/Program Files/Microsoft SDKs/Azure/CLI2/python.exe"
+if [ -f "$WINPY" ]; then az() { MSYS_NO_PATHCONV=1 "$WINPY" -IBm azure.cli "$@"; }
+else az() { MSYS_NO_PATHCONV=1 wsl.exe -d Ubuntu -- /home/nishit/venvs/az/bin/az "$@"; }; fi
 KEY="$HOME/.ssh/se_e3h"; [ -f "$KEY" ] || ssh-keygen -q -t ed25519 -N "" -f "$KEY"
 SSH=(ssh -i "$KEY" -o StrictHostKeyChecking=accept-new -o ServerAliveInterval=30)
 cleanup() { echo "deleting $RG"; az group delete -n $RG --yes --no-wait || true; }

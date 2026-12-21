@@ -399,7 +399,7 @@ E3e's slowdown at 12% RAM came from disk reads at 0.35 ms each on the runner's n
 ## E3h: a Zen 4 server with local NVMe (predictions fixed 21 Dec 2026, before the run)
 
 E3e and E3g priced disk reads at 0.35 ms (network SSD) and 0.27 ms (local SSD behind WSL). An AX102 reads from datacenter NVMe, and its cores are Zen 4. Free runners have neither.
-- **Run:** [scripts/e3h-azure.sh](scripts/e3h-azure.sh), on one Azure VM paid from the user's student credits: `Standard_D4ads_v6`, AMD EPYC Genoa (Zen 4), 4 vCPUs, 16 GB of RAM, local NVMe, about $0.15 an hour. The VM is deleted at the end.
+- **Run:** [scripts/e3h-azure.sh](scripts/e3h-azure.sh), on one Azure VM paid from the user's student credits: `Standard_D4ads_v6`, AMD EPYC Genoa (Zen 4), 4 vCPUs, 16 GB of RAM, local NVMe, in UAE North (the subscription allows five regions and offers this size in one), $0.28 an hour. The VM is deleted at the end.
   - E3c's 20 shard indexes are copied in through short-lived signed links and joined into the 105M-page index on the local NVMe.
   - [scripts/e3h-vm.sh](scripts/e3h-vm.sh) measures 4 KB random reads one at a time with fio, then times the dev questions uncapped and with the search process capped at 8 GB and 4 GB, as in E3e.
 
