@@ -67,7 +67,11 @@ The project owner asked whether other representations (embeddings, eigenvectors,
 | Same, with vectors re-ranking | int8 vectors, top 100, 8/16 | 0.707 / 0.647 / 0.318 | 48,547 |
 | Not worse than exhaustive BM25 by more than 0.01 | **1-bit vectors (48 B), top 100, 1/16 of the index** | **0.559 / 0.510 / 0.230** | **27,256** |
 
-The third row is better than exhaustive BM25 on every set and cheaper than the base case, because a narrow search plus a re-ranker beats a wide search without one. It is confirmed by a run with predictions fixed first (E7d). It would become the base case if the owner reads the target as the third row does. The open question is how BM25's top 100 holds up at 100B pages, where there are more distractors.
+The third row is better than exhaustive BM25 on every set and cheaper than the base case, because a narrow search plus a re-ranker beats a wide search without one. A run with predictions fixed first (E7d) confirmed it.
+
+**But it is not shown to hold at web scale (E7e).** The hybrid's gain over BM25 shrinks by 0.024-0.033 for every 10x more passages (0.3M to 8.8M). By the rule fixed before that run, its dev line reaching -0.006 at 100B marks it unsupported. That straight line is itself shaky on dev: on the same line, BM25's own score would go below zero at about 45M passages, and in relative terms the hybrid's lead there grows.
+
+A 138M-passage corpus with TREC judgments (MS MARCO v2, E7f) is the next test. Until then, BM25 stays the base case under either reading.
 
 ## The bill at the design load (50 queries/s)
 
