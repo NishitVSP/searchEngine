@@ -45,7 +45,7 @@ Written from scratch in Rust ([crates/se](crates/se)).
 
 ## The bill at 100 queries/s
 
-[cost_model.py](cost_model.py), Hetzner list prices of 21 Dec 2026. The tables in [PLAN.md](PLAN.md) are generated from it.
+[cost_model.py](cost_model.py), Hetzner list prices of 21 Dec 2026. The tables in [PLAN.md](PLAN.md) and the interactive [docs/calculator.html](docs/calculator.html) are generated from it, and CI checks they are current.
 
 | Line | Hardware | Count | $/month |
 |---|---|---:|---:|
