@@ -47,3 +47,87 @@ Our index today is a word index: for each word, the pages that contain it, with 
 - If the hybrid beats BM25 by ≥ 0.10 nDCG@10, it becomes the quality layer: vectors stored at 48 bytes a page (1-bit) and re-ranking only the top 1,000.
 - Its extra cost is priced next: encoder GPUs, about 5 TB of vectors per copy, and little CPU.
 - A higher-quality ranker also leaves room to route more aggressively while staying within 0.01 of exhaustive BM25, which lowers the CPU line. That trade is measured in a follow-up (E7b).
+
+## E7a results (21-22 Dec 2026, laptop: RTX 3050 4 GB, all 8,841,823 passages)
+
+| Method | Bytes per page | DL19 nDCG@10 | DL20 nDCG@10 | dev MRR@10 | DL19 recall@1000 | Encoding |
+|---|---:|---:|---:|---:|---:|---|
+| BM25 (our engine, exhaustive) | 389 (web design figure) | 0.506 | 0.477 | 0.184 | 0.762 | - |
+| Dense bge-small, exact search | 768 (float16) | 0.696 | **0.702** | **0.346** | **0.812** | 1,747 pages/s (GPU) |
+| Dense, 1-bit codes, top 1,000 re-scored | 48 + vectors to re-score | 0.695 | 0.700 | **0.346** | 0.748 | same |
+| **Hybrid: BM25 top 1,000, re-ranked by the dense score** | 389 + vectors | **0.724** | 0.694 | 0.343 | 0.762 | same |
+| Hybrid: BM25 and dense fused (RRF) | 389 + vectors | 0.669 | 0.605 | 0.277 | 0.762 | same |
+| Static embeddings (potion-retrieval-32M) | 1,024 (float16, 512 dims) | 0.447 | 0.454 | 0.148 | 0.781 | 146,038 pages/s (CPU) |
+| LSI (TF-IDF, SVD to 128 dims) | 256 (float16) | 0.003 | 0.019 | 0.004 | 0.038 | 36,255 pages/s (CPU) |
+
+Passages average 77 model tokens, so the encoder ran at about 134K tokens/s.
+Runs: `bash scripts/e7a.sh OUT` (about 2.5 hours, most of it encoding), scored by [python/score.py](python/score.py).
+
+**What it shows**
+
+1. **Meaning beats words, even at 8.8M pages.** A 33M-parameter embedding model scores 0.19-0.22 nDCG@10 above BM25 on all three query sets. The literature's warning that dense retrieval loses its edge as the corpus grows describes the gap narrowing, not reversing, at this size.
+2. **The hybrid gets dense quality without a vector index.** BM25 finds 1,000 candidates; the page vectors re-order them. That matches dense exact search (0.724 vs 0.696 on DL19, 0.694 vs 0.702 on DL20, 0.343 vs 0.346 on dev) and needs no nearest-neighbour index over 100B vectors: the lexical index stays the only index, and the vectors are only looked up for candidates.
+3. **Fusing the two rankings (RRF) is worse than letting the vectors decide.** BM25's order drags the fused list down by 0.05-0.09.
+4. **1 bit per dimension is enough to find candidates.** Sign codes (48 bytes) followed by re-scoring lose at most 0.002, so a dense first stage, where one is used (the head tier), can scan 48-byte codes.
+5. **Static embeddings are fast but weaker than BM25** (0.447 vs 0.506 on DL19): 84x faster to encode than the neural model, on a CPU, but not better than the word index they would replace.
+6. **LSI fails at this size, and not because of a bug.** Relevant passages do score far above random ones (mean cosine 0.32 vs 0.03), and the passage ids line up. But 128 topics are too coarse: for "do goldfish grow" the top hits are about growing chilli and cantaloupe. Among 8.8M passages, thousands sit closer to the query's topic mix than the relevant ones do.
+
+**Predictions:** 6 of 7 rows held.
+
+| Prediction | Predicted | Measured | Held? |
+|---|---|---|---|
+| BM25 | 0.506 / 0.478 / 0.184 | 0.506 / 0.477 / 0.184 | yes |
+| Dense exact | 0.60-0.72 / 0.58-0.70 / 0.30-0.38 | 0.696 / **0.702** / 0.346 | **no** (DL20 0.002 above the range) |
+| 1-bit + re-score vs exact | within 0.02 | within 0.002 | yes |
+| Hybrid vs dense, DL19; both ≥ 0.10 above BM25 | within ±0.03 | re-rank +0.028, RRF -0.027; +0.22 and +0.16 over BM25 | yes |
+| Static embeddings, DL19 | 0.35-0.55 | 0.447 | yes |
+| LSI, DL19 | ≤ 0.45 | 0.003 | yes (far below what was expected) |
+| bge-small encoding | 800-2,500 pages/s | 1,747 | yes |
+
+### Re-ranking variants: how much vector, how many candidates
+
+BM25's top candidates, re-ordered by the page vectors stored at different precisions ([python/e7_rerank.py](python/e7_rerank.py)). Each cell shows DL19 nDCG@10 / DL20 nDCG@10 / dev MRR@10.
+
+| Page vector | Bytes | Top 100 | Top 200 | Top 500 | Top 1,000 |
+|---|---:|---|---|---|---|
+| float16 | 768 | 0.703 / 0.643 / 0.323 | 0.715 / 0.652 / 0.330 | 0.710 / 0.674 / 0.338 | **0.724 / 0.694 / 0.343** |
+| int8 (per-dimension scale) | 384 | 0.701 / 0.641 / 0.324 | 0.715 / 0.650 / 0.330 | 0.712 / 0.673 / 0.338 | **0.723 / 0.693 / 0.343** |
+| 1 bit, float query | 48 | 0.693 / 0.626 / 0.304 | 0.698 / 0.637 / 0.309 | 0.704 / 0.651 / 0.313 | 0.706 / 0.656 / 0.317 |
+| 1 bit, 1-bit query | 48 | 0.677 / 0.615 / 0.286 | 0.683 / 0.613 / 0.289 | 0.680 / 0.626 / 0.291 | 0.684 / 0.636 / 0.293 |
+
+Smaller codes at top 1,000 (DL19 / DL20 / dev; loss vs float16 in brackets):
+
+| Code | Bytes | Quality | Loss (worst set) |
+|---|---:|---|---:|
+| int8 | 384 | 0.723 / 0.693 / 0.343 | 0.0015 |
+| int8 of the top 256 eigenvectors (PCA, uncentered) | 256 | 0.714 / 0.679 / 0.340 | 0.015 |
+| int4 | 192 | 0.714 / 0.669 / 0.330 | 0.025 |
+| int8 of the top 128 eigenvectors | 128 | 0.648 / 0.661 / 0.309 | 0.076 |
+| 1 bit | 48 | 0.706 / 0.656 / 0.317 | 0.039 |
+
+- **int8 is free:** it stays within 0.0015 of float16 everywhere.
+- **Only int8 stays within 0.01**, so the hybrid stores 384 bytes a page. Every smaller code loses 0.015 or more on at least one set.
+- **1 bit is not enough to re-rank.** It loses 0.02-0.04 at top 1,000, beyond the 0.01 target. It was enough to *find* candidates (above) because float vectors re-scored them.
+- **Depth matters:** re-ranking only the top 100 instead of the top 1,000 gives back 0.02-0.05 (0.051 on DL20).
+- **Encoding a query:** 19.9 ms mean, 28 ms p99, on one laptop core (i5-12450H, PyTorch, no ONNX or quantization). At 50 queries/s with 40% served from cache, that is 0.6 cores.
+
+## E7b: routing plus re-ranking (predictions fixed 22 Dec 2026, before the run)
+
+The engine today scores 5/16 of the index (learned router over 64 topical ranges, E5d) and returns the top 10.
+Re-ranking needs the top 1,000, which costs more per query because the k-th best score, which drives the skipping, is lower.
+[scripts/e7b.sh](scripts/e7b.sh) measures both sides on the 8.8M-passage index:
+- **quality:** routed BM25 at shares of 1/16 to 16/16, returning the top 100 or 1,000, re-ranked by int8 page vectors, against the same pipeline over the whole index;
+- **time:** single-threaded, per query, against an exhaustive 95%-pruned search at k=10 (the unit of `probe_frac`), measured in the same session.
+
+| Prediction | Value |
+|---|---|
+| Exhaustive search at k=1,000 vs the unit | 2.5-5x |
+| Exhaustive search at k=100 vs the unit | 1.3-2.5x |
+| Smallest share within 0.01 of the re-ranked whole index (worst of DL19, DL20, dev), top 1,000 | 6/16-8/16 |
+| Routed and re-ranked at 1/16, top 1,000, vs exhaustive BM25 | ≥ 0.10 better on every set |
+| Time of the setting that meets the target, top 1,000 | ≥ 1.0x the unit (today's base: 0.526x) |
+
+**Decision rule, fixed now:**
+- The quality target compares like with like: routed against the same ranker over the whole index.
+- The hybrid enters the base case only if, at 50 queries/s, it keeps the bill under $30,000. The bill must include its time, the vector bytes, the GPUs that encode pages and the CPU that encodes queries.
+- Otherwise it is offered as a priced quality tier, and BM25 stays the base.

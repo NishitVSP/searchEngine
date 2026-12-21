@@ -76,6 +76,14 @@ def train(out: Path, nr: int):
     model = lgb.train(params, ds, 400, valid_sets=[vs], callbacks=[lgb.early_stopping(30, verbose=False)])
     model.save_model(str(out / "router.lgb"))
     print(f"trained on {cut} queries, {model.best_iteration} trees")
+    write_routes(out, nr, model)
+
+
+def write_routes(out: Path, nr: int, model=None):
+    """Routes for the test sets whose features exist, from the given model or OUT/router.lgb."""
+    if model is None:
+        import lightgbm as lgb
+        model = lgb.Booster(model_file=str(out / "router.lgb"))
     for s in ("dev", "dl19", "dl20"):
         if not (out / f"{s}.feat.jsonl").exists():
             continue
@@ -84,7 +92,7 @@ def train(out: Path, nr: int):
         for q, (ub, mass) in f.items():
             routes["bound"][q] = np.lexsort((np.arange(nr), -ub))
             routes["mass"][q] = np.lexsort((np.arange(nr), -mass))
-            routes["ltr"][q] = np.argsort(-model.predict(features(ub, mass), num_iteration=model.best_iteration), kind="stable")
+            routes["ltr"][q] = np.argsort(-model.predict(features(ub, mass), num_iteration=model.best_iteration or None), kind="stable")
         for name, r in routes.items():
             with open(out / f"{s}.{name}.route", "w") as fo:
                 for q, order in r.items():
@@ -123,7 +131,7 @@ def recall(out: Path, nr: int, budgets=None):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("step", choices=["queries", "train", "recall"])
+    ap.add_argument("step", choices=["queries", "train", "predict", "recall"])
     ap.add_argument("args", nargs="+")
     ap.add_argument("--train", type=int, default=100_000)
     ap.add_argument("--ranges", type=int, default=64)
@@ -133,5 +141,7 @@ if __name__ == "__main__":
     elif a.step == "train":
         train(Path(a.args[0]), a.ranges)
         recall(Path(a.args[0]), a.ranges)
+    elif a.step == "predict":  # routes from an existing OUT/router.lgb
+        write_routes(Path(a.args[0]), a.ranges)
     else:
         recall(Path(a.args[0]), a.ranges)
