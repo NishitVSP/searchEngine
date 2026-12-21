@@ -2,6 +2,14 @@
 
 Measured numbers, phase by phase. Each feeds [cost_model.py](cost_model.py) once our own engine produces it.
 
+## Phase 3, E3f: a safe starting threshold (21 Dec 2026)
+
+Details in [ROUTING.md](ROUTING.md); results in [runs/phase3-e3f](runs/phase3-e3f).
+
+- **What:** top-10 pruning starts from the largest weighted 10th impact among a query's lists, a proven lower bound on its 10th score. It costs one byte per term (`se kth`, `se search --floor`).
+- **Results are identical on every query.** Exhaustive search takes 0.90x the time on MS MARCO and 0.92x on FineWeb; learned routing at 5/16 takes 0.96x. 5 of 5 predictions met.
+- **Cost model:** $36,895/month at 100 queries/s; under $30k up to 73 queries/s.
+
 ## Phase 5, E5d and Phase 3, E3d: pruning, hyperthreads and caching (21 Dec 2026)
 
 Details in [ROUTING.md](ROUTING.md); results in [runs/phase5-e5d](runs/phase5-e5d) and [runs/phase3-e3d](runs/phase3-e3d).

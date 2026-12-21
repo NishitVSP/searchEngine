@@ -1,0 +1,22 @@
+{
+  "engine": "se",
+  "algo": "bmm",
+  "docs": 1000000,
+  "queries": 6980,
+  "latency_k": 10,
+  "p50_ms": 0.240129,
+  "p95_ms": 1.476282,
+  "p99_ms": 2.886505,
+  "mean_ms": 0.4460355722063047,
+  "max_ms": 10.597483,
+  "ns_per_doc": 0.4460355722063047,
+  "mean_terms": 4.429942693409743,
+  "mean_postings": 586321.1912607449,
+  "mean_evaluated": 24243.654297994268,
+  "mean_ranges": 0.0,
+  "budget_hit_share": 0.0,
+  "floor_fallback_share": 0.0,
+  "threads": 8,
+  "throughput_qps": 11655.945809924859,
+  "run_file": "/home/nishit/se-runs/e3f/fw-exh-plain.trec"
+}

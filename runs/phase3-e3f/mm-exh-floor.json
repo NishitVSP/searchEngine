@@ -1,0 +1,22 @@
+{
+  "engine": "se",
+  "algo": "bmm",
+  "docs": 8841823,
+  "queries": 6980,
+  "latency_k": 10,
+  "p50_ms": 0.630768,
+  "p95_ms": 5.519826,
+  "p99_ms": 11.07788,
+  "mean_ms": 1.4422638978510027,
+  "max_ms": 50.020602999999994,
+  "ns_per_doc": 0.1631183860897241,
+  "mean_terms": 4.442836676217765,
+  "mean_postings": 1052545.9128939828,
+  "mean_evaluated": 105920.72793696275,
+  "mean_ranges": 0.0,
+  "budget_hit_share": 0.0,
+  "floor_fallback_share": 0.0,
+  "threads": 8,
+  "throughput_qps": 3350.3851618141953,
+  "run_file": "/home/nishit/se-runs/e3f/mm-exh-floor.trec"
+}

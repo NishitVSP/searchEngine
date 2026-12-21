@@ -1,0 +1,38 @@
+{
+ "mm-exh": {
+  "plain_ms": 1.595908092120347,
+  "floor_ms": 1.4422638978510027,
+  "ratio": 0.903726163788536,
+  "fallback": 0.0,
+  "results": "identical",
+  "plain_evaluated": 118631.58753581662,
+  "floor_evaluated": 105920.72793696275
+ },
+ "fw-exh": {
+  "plain_ms": 0.4460355722063047,
+  "floor_ms": 0.4083060508595971,
+  "ratio": 0.9154114073008137,
+  "fallback": 0.0,
+  "results": "identical",
+  "plain_evaluated": 24243.654297994268,
+  "floor_evaluated": 21080.37893982808
+ },
+ "mm-routed-5of16": {
+  "plain_ms": 0.8358298240687648,
+  "floor_ms": 0.7995639330945509,
+  "ratio": 0.9566109153683056,
+  "fallback": 0.016332378223495703,
+  "results": "identical",
+  "plain_evaluated": 53355.30487106017,
+  "floor_evaluated": 49826.21045845272
+ },
+ "mm-routed-all": {
+  "plain_ms": 1.3436392544412563,
+  "floor_ms": 1.2610699290830927,
+  "ratio": 0.9385479956132277,
+  "fallback": 0.0,
+  "results": "identical",
+  "plain_evaluated": 83462.83366762177,
+  "floor_evaluated": 79235.42808022922
+ }
+}

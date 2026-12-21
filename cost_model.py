@@ -70,10 +70,11 @@ class Inputs:
                                     # entries answers 47% of AOL and 55% of MSN queries (Mele et al., arXiv
                                     # 2001.03010); lowered for entries that go stale as the index refreshes
                                     # (Cambazoglu et al., WWW 2010)
-    probe_frac: float = 0.55        # query time vs an exhaustive search of the 95%-pruned layout (E3c's). E5d
+    probe_frac: float = 0.526       # query time vs an exhaustive search of the 95%-pruned layout (E3c's). E5d
                                     # (ROUTING.md): within 0.01 nDCG@10 of unpruned exhaustive search on DL19, DL20
                                     # and MS MARCO dev, the cheapest setting is the unpruned index, 64 topical
-                                    # ranges, learned router, 5/16 of the corpus scored: 0.55x. (5% had been assumed.)
+                                    # ranges, learned router, 5/16 of the corpus scored: 0.55x. E3f: a safe starting
+                                    # threshold (each list's 10th impact) takes that to 0.957x: 0.526. (5% had been assumed.)
     ns_per_doc: float = 0.235       # core-ns per page of an exhaustive search (block-max skipping), in the
                                     # largest measured shard. E3c: 0.205 at 105M FineWeb pages on a free runner's
                                     # server CPU, x1.15 for the hybrid codec. It was 0.388 at 14M. Per-page time

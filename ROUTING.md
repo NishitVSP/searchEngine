@@ -306,3 +306,27 @@ Top-10 pruning starts from a threshold of 0 and raises it as results come in. A 
 | Results identical with and without the floor | yes, every query |
 
 **Decision rule:** `probe_frac` is multiplied by the routed time ratio (5/16, with the floor vs without). `ns_per_doc` is unchanged, because the two are applied together.
+
+## E3f result (measured 21 Dec 2026)
+
+- **What was run:** [scripts/e3f.sh](scripts/e3f.sh) on the laptop, 15 minutes. Results in [runs/phase3-e3f](runs/phase3-e3f).
+
+| Search (6,980 dev questions) | Without (ms) | With the floor (ms) | Ratio | Ran again | Results |
+|---|---:|---:|---:|---:|---|
+| MS MARCO, exhaustive | 1.596 | 1.442 | 0.904 | 0% | identical |
+| FineWeb 1M, exhaustive | 0.446 | 0.408 | 0.915 | 0% | identical |
+| MS MARCO, learned routing at 5/16 | 0.836 | 0.800 | 0.957 | 1.6% | identical |
+| MS MARCO, learned routing, all ranges | 1.344 | 1.261 | 0.939 | 0% | identical |
+
+| Prediction | Predicted | Measured | Verdict |
+|---|---|---|---|
+| Exhaustive, MS MARCO | 0.77-0.95 | 0.904 | Met |
+| Exhaustive, FineWeb 1M | 0.77-0.95 | 0.915 | Met |
+| Routed at 5/16 | 0.80-1.00 | 0.957 | Met |
+| Queries that ran again | 0-20% | 1.6% | Met |
+| Results identical | every query | every query | Met |
+
+**Findings:**
+- **The floor cuts exhaustive search by 9-10% at no cost in quality.** It scores 11-13% fewer pages, and it costs one byte per term.
+- **Routed search gains less, 4%.** The router already sends a query to the ranges where its best pages are, so its threshold rises quickly anyway.
+- **Cost model by the rule:** `probe_frac` = 0.55 × 0.957 = 0.526. **$36,895/month at 100 queries/s**; under $30k up to 73 queries/s, or at 100 queries/s with time per page of 0.173 ns.
