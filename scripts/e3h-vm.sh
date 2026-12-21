@@ -11,8 +11,14 @@ setup)
   dev=$(lsblk -dbpno NAME,SIZE,TYPE | awk '$3=="disk"{print $1, $2}' | while read d s; do
           if [ -z "$(lsblk -no MOUNTPOINT "$d" | tr -d '[:space:]')" ] && [ "$(lsblk -no NAME "$d" | wc -l)" = 1 ]; then echo "$s $d"; fi
         done | sort -n | tail -1 | cut -d' ' -f2)
-  echo "local disk: $dev"; lsblk -o NAME,SIZE,MODEL,MOUNTPOINT
-  sudo mkfs.ext4 -q -F "$dev" && sudo mkdir -p $W && sudo mount "$dev" $W && sudo chown "$USER" $W
+  echo "local disk: ${dev:-none raw}"; lsblk -o NAME,SIZE,MODEL,MOUNTPOINT
+  if [ -n "$dev" ]; then
+    sudo mkfs.ext4 -q -F "$dev" && sudo mkdir -p $W && sudo mount "$dev" $W
+  else
+    # older sizes: the local resource disk is already mounted at /mnt
+    mountpoint -q /mnt && sudo mkdir -p $W
+  fi
+  sudo chown "$USER" $W; df -h $W
   curl -sSf https://sh.rustup.rs | sh -s -- -y -q --profile minimal
   . "$HOME/.cargo/env"
   git clone -q https://github.com/NishitVSP/searchEngine $W/src

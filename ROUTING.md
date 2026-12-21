@@ -396,18 +396,19 @@ E3e's slowdown at 12% RAM came from disk reads at 0.35 ms each on the runner's n
 - **Cost model by the rule:** `ns_per_doc` = (21.4 ms + 29.4 reads × 0.272 ms) / 105M pages × 1.15 = **0.322**. **$46,439/month at 100 queries/s; under $30k up to 54 queries/s.**
 - **What stays unmeasured is the production server itself.** An AX102 reads from datacenter NVMe without a virtual disk in between, and its Zen 4 cores at up to 5.7 GHz are likely faster than a runner's. None of the free machines here can show either.
 
-## E3h: a Zen 4 server with local NVMe (predictions fixed 21 Dec 2026, before the run)
+## E3h: a disk read on a datacenter local SSD (predictions fixed 21 Dec 2026, before the run)
 
-E3e and E3g priced disk reads at 0.35 ms (network SSD) and 0.27 ms (local SSD behind WSL). An AX102 reads from datacenter NVMe, and its cores are Zen 4. Free runners have neither.
-- **Run:** [scripts/e3h-azure.sh](scripts/e3h-azure.sh), on one Azure VM paid from the user's student credits: `Standard_D4ads_v6`, AMD EPYC Genoa (Zen 4), 4 vCPUs, 16 GB of RAM, local NVMe, in UAE North (the subscription allows five regions and offers this size in one), $0.28 an hour. The VM is deleted at the end.
-  - E3c's 20 shard indexes are copied in through short-lived signed links and joined into the 105M-page index on the local NVMe.
-  - [scripts/e3h-vm.sh](scripts/e3h-vm.sh) measures 4 KB random reads one at a time with fio, then times the dev questions uncapped and with the search process capped at 8 GB and 4 GB, as in E3e.
+E3e and E3g priced disk reads at 0.35 ms (network SSD) and 0.27 ms (local SSD behind WSL). An AX102 reads from datacenter NVMe.
+- **First plan, not run:** a Zen 4 VM (`Standard_D4ads_v6`). The student subscription allows five regions, and in all of them it has no quota for any Zen 4 or Zen 3 family.
+- **Run:** [scripts/e3h-azure.sh](scripts/e3h-azure.sh) on one Azure VM paid from the user's student credits: `Standard_D4ds_v4` in Korea Central, Intel Xeon (Cascade Lake), 4 vCPUs, 16 GB of RAM, a 150 GB local SSD, about $0.27 an hour. The VM is deleted at the end.
+  - E3c's 20 shard indexes are copied in through short-lived signed links and joined into the 105M-page index on the local SSD.
+  - [scripts/e3h-vm.sh](scripts/e3h-vm.sh) measures 4 KB random reads one at a time with fio, then times the dev questions uncapped and capped at 8 GB and 4 GB, as in E3e.
+- Its cores are older than the free runners', so only its disk-read time is used.
 
 | Prediction | Value |
 |---|---|
-| fio, 4 KB random read, one at a time | 0.05-0.15 ms |
-| Time per extra disk read during search (4 GB cap vs none) | 0.05-0.20 ms |
-| Time per page uncapped (Zen 4, 105M pages) | 0.14-0.22 ns (runner: 0.204) |
-| Time per page at a 4 GB cap (13% of the index) vs uncapped | 1.05-1.30x |
+| fio, 4 KB random read, one at a time | 0.05-0.20 ms |
+| Time per extra disk read during search (4 GB cap vs none) | 0.05-0.25 ms |
+| Time per page at a 4 GB cap vs uncapped, on this VM | 1.05-1.40x |
 
-**Decision rule:** `ns_per_doc` takes this VM's time per page at the 4 GB cap × 1.15 (hybrid codec). An AX102's faster cores are not credited.
+**Decision rule:** if this VM's time per extra read is below E3g's 0.272 ms, `ns_per_doc` is recomputed as in E3g: E3e's uncapped time plus its 29.4 extra reads per query at this read time, × 1.15.
