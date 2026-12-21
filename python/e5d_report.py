@@ -23,7 +23,10 @@ for p in prunes:
     ms = j(d / f"p{p}-exh-dev.json")["mean_ms"]
     rows.append({"prune": p, "share": 1.0, "routed": False, "ndcg": q, "dev_ms": ms, "bytes": bpp})
     for f in (d / f"p{p}").glob("dev.x*.json"):
-        x = int(re.match(r"dev\.x(\d+)\.json$", f.name).group(1))
+        m = re.match(r"dev\.x(\d+)\.json$", f.name)
+        if not m:
+            continue
+        x = int(m.group(1))
         q = {s: j(d / f"p{p}" / f"{s}.x{x}.quality.json")["nDCG@10"] for s in SETS}
         rows.append({"prune": p, "share": x / 16, "routed": True, "ndcg": q, "dev_ms": j(f)["mean_ms"], "bytes": bpp})
 for r in rows:

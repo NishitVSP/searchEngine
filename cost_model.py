@@ -27,10 +27,10 @@ SX135_TB = 176
 @dataclass(frozen=True)
 class Inputs:
     pages: float = 100e9
-    index_bytes: float = 347        # NVMe bytes/page of the BM25 text + URL index
-                                    # Phase 2: 347 measured at 1M FineWeb pages with bisection, 95%
-                                    # pruning, 8-bit impacts, hybrid doc-id codec (falls with shard
-                                    # size: law S1). Phase 1 was 415.
+    index_bytes: float = 367        # NVMe bytes/page of the BM25 text + URL index, unpruned (the quality target
+                                    # rules out 95% pruning: it alone loses 0.018 nDCG@10 on DL19, E5d).
+                                    # 347 measured at 1M FineWeb pages with bisection, 95% pruning, 8-bit
+                                    # impacts and the hybrid codec (Phase 2), x1.057 for no pruning (E5d)
     nav_bytes: float = 22           # navigation fields kept as BM25 fields (NAVIGATION.md): site and
                                     # homepage fields +9 (FineWeb 105M, final layout 329 vs 320), link
                                     # text +13 (MS MARCO, 746 vs 733)
@@ -65,15 +65,22 @@ class Inputs:
     lsr_bytes_mult: float = 1.0
     lsr_ns_mult: float = 1.0
     qps: float = 100
-    probe_frac: float = 0.56        # query time vs exhaustive search of the whole corpus. E5c (ROUTING.md): within
-                                    # 0.01 nDCG@10 of exhaustive on DL19, DL20 and MS MARCO dev (the target set on
-                                    # 21 Dec 2026), the cheapest setting is 64 topical ranges, learned router, 3/8 of
-                                    # the corpus scored, at 0.56x exhaustive time. (5% had been assumed.)
+    cache_hit: float = 0.40         # share of queries answered by a result cache (not measured here: no public web
+                                    # query log without an account). Published: a static + dynamic cache of 1M
+                                    # entries answers 47% of AOL and 55% of MSN queries (Mele et al., arXiv
+                                    # 2001.03010); lowered for entries that go stale as the index refreshes
+                                    # (Cambazoglu et al., WWW 2010)
+    probe_frac: float = 0.55        # query time vs an exhaustive search of the 95%-pruned layout (E3c's). E5d
+                                    # (ROUTING.md): within 0.01 nDCG@10 of unpruned exhaustive search on DL19, DL20
+                                    # and MS MARCO dev, the cheapest setting is the unpruned index, 64 topical
+                                    # ranges, learned router, 5/16 of the corpus scored: 0.55x. (5% had been assumed.)
     ns_per_doc: float = 0.235       # core-ns per page of an exhaustive search (block-max skipping), in the
                                     # largest measured shard. E3c: 0.205 at 105M FineWeb pages on a free runner's
                                     # server CPU, x1.15 for the hybrid codec. It was 0.388 at 14M. Per-page time
                                     # stops falling past 52M there, where the index outgrows RAM.
     cpu_util: float = 0.5           # headroom so one replica can carry its twin's load
+    smt_gain: float = 1.31          # queries a core serves with every core busy and both hyperthreads in use, vs
+                                    # one query at a time on an idle machine (how ns_per_doc is timed). E3d
     gpu_docs_s: float = 1500        # pages/s per GEX45 through the page encoder: E4b measured 247 for a
                                     # 23M-param sparse encoder at 512 tokens on an RTX 3050 laptop; x6 to the
                                     # RTX PRO 4000 Blackwell by spec (FP32 4.4x .. FP16 tensor 8.7x), computed
@@ -91,11 +98,11 @@ def bill(p: Inputs):
 
     # Index fleet: max of storage need and compute need, cheapest hardware wins.
     index_tb = p.replicas * (p.pages * (p.index_bytes * p.lsr_bytes_mult + p.nav_bytes) + p.head_pages * p.head_extra_bytes) / 1e12
-    cores = p.qps * p.probe_frac * p.pages * p.ns_per_doc * p.lsr_ns_mult * 1e-9 / p.cpu_util
+    cores = p.qps * (1 - p.cache_hit) * p.probe_frac * p.pages * p.ns_per_doc * p.lsr_ns_mult * 1e-9 / p.cpu_util
     options = []
     for hw, (tb, c) in INDEX_HW.items():
         by_disk = math.ceil(index_tb / (tb * p.nvme_fill))
-        by_cpu = math.ceil(cores / c)
+        by_cpu = math.ceil(cores / (c * p.smt_gain))
         n = max(by_disk, by_cpu)
         n += (-n) % p.replicas
         options.append((n * PRICE[hw] * m, hw, n, "storage" if by_disk >= by_cpu else "compute"))
@@ -159,7 +166,7 @@ def break_even(p, field, hi):
 
 # Prior ranges (low, high) for uncertain inputs. Subjective until measured.
 RANGES = {
-    "index_bytes": (286, 420),         # compact setting at 6M (6-bit) .. above the unpruned index
+    "index_bytes": (330, 440),         # larger shards compress better .. unpruned without the hybrid codec
     "nav_bytes": (15, 45),
     "anchor_bytes": (120, 1070),       # all pages of a site, not 50 .. no dedup across pages (E6a)
     "links_per_page": (60, 120),
@@ -171,11 +178,13 @@ RANGES = {
     "fetch_bytes": (40_000, 70_000),   # br and zstd sizes .. heavier pages
     "parse_pages_core_s": (2200, 500), # (cheap end, expensive end): fastest file .. with TLS and decompression
     "crawler_gbps": (0.6, 0.25),       # (cheap end, expensive end)
-    "probe_frac": (0.41, 0.75),       # 64 ranges at 3/16 of the corpus (0.018 short of the target) .. 3/4
+    "probe_frac": (0.45, 0.75),       # 1/4 of the corpus (0.016 short of the target) .. 3/4
     "gpu_docs_s": (2200, 570),        # mini at the top of the scaling range .. BERT-base (SPLADE++) at 4.4x..8.7x
     "training_usd": (300, 1500),
     "builder_docs_s": (24000, 6000),    # Phase 3 measured ~3,100 per 4-vCPU runner; x8 .. x2 for an AX102
     "price_mult": (0.95, 1.4),
+    "cache_hit": (0.55, 0.30),        # (cheap end, expensive end): MSN at 1M entries .. heavy staleness
+    "smt_gain": (1.45, 1.15),         # (cheap end, expensive end); the AX102's Zen 4 cores are not measured
 }
 
 

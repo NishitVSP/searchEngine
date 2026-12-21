@@ -1,0 +1,21 @@
+{
+  "engine": "se",
+  "algo": "anytime-r64-b24-routed",
+  "docs": 8841823,
+  "queries": 6980,
+  "latency_k": 10,
+  "p50_ms": 0.486356,
+  "p95_ms": 3.15176,
+  "p99_ms": 5.748518,
+  "mean_ms": 0.914183802148996,
+  "max_ms": 14.647009,
+  "ns_per_doc": 0.10339313534652253,
+  "mean_terms": 4.442836676217765,
+  "mean_postings": 736899.7775071634,
+  "mean_evaluated": 59043.25343839542,
+  "mean_ranges": 22.94813753581662,
+  "budget_hit_share": 0.9265042979942694,
+  "threads": 8,
+  "throughput_qps": 5252.273067714492,
+  "run_file": "/home/nishit/se-runs/e5d/p0.95/dev.x6.trec"
+}

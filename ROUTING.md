@@ -167,28 +167,6 @@ On 21 Dec 2026 the quality target was set: routed search must stay within an abs
   - **$71,401/month at 100 queries/s**, P(< $30k) 0%;
   - under $30k up to 31.6 queries/s.
 
-## Where the claim stands, 21 Dec 2026
-
-The quality target is met by construction: every setting priced here keeps nDCG@10 within 0.01 of exhaustive search. The cost depends on the load:
-
-| Scenario | $/month | Status |
-|---|---:|---|
-| Measured inputs, 100 queries/s | 71,401 | measured (E3c, E5c, earlier phases) |
-| Measured inputs, 30 queries/s (2.6M queries a day) | 28,819 | measured |
-| 100 queries/s, billion-page shards (E3c's law extrapolated, 0.100 ns per page) | 36,895 | extrapolated 68x beyond 105M; the law flattened past 52M |
-| 100 queries/s, a result cache answering 40% of queries | 47,173 | assumed (published web query logs repeat heavily); no query log here to measure it |
-| Both of the last two | 25,883 | extrapolated and assumed |
-
-**What is shown:**
-- Indexing, storing and crawling 100B pages costs well under $30k: index storage, page and link text, crawlers and encoders total under $10k.
-- Search at the target quality fits $30k up to about 30 queries/s.
-
-**What is not shown:**
-- **100 queries/s under $30k.** It needs per-page time near 0.074 ns, a third of the 105M-page measurement, or caching that is not measured here.
-- **The next measurements would be:**
-  - per-page time in shards beyond 105M, with RAM sized like production;
-  - a result-cache hit rate on a real query log.
-
 ## E5d: routing on a pruned index, within the target (predictions fixed 21 Dec 2026, before the run)
 
 E5c routed over the unpruned index. Production uses the 95%-pruned layout, which E3c timed. On MS MARCO, 95% pruning alone loses 0.0195 nDCG@10 on DL19 (Phase 2). So the production layout itself is outside the target, before any routing.
@@ -223,3 +201,75 @@ The cost model divides the CPU need by 16 per AX102, its physical cores. Time pe
 **Decision rule:**
 - If the vCPUs are hyperthreads, an AX102 counts as 32 measured units. Its faster cores are not counted.
 - Otherwise it counts as 16 × the measured gain from a second thread per core.
+
+## E3d result (measured 21 Dec 2026)
+
+- **What was run:** [run 50722568857](https://github.com/NishitVSP/searchEngine/actions/runs/50722568857), one free runner (Xeon 6975P-C). Results in [runs/phase3-e3d](runs/phase3-e3d).
+
+| Threads | Queries/s | Per physical core |
+|---:|---:|---:|
+| 1 | 1,832 | 1,832 |
+| 2 (one per core) | 3,440 (1.88x) | 1,720 |
+| 4 (two per core) | 4,785 (1.39x over 2) | 2,392 |
+
+| Prediction | Predicted | Measured | Verdict |
+|---|---|---|---|
+| 4 vCPUs = 2 cores × 2 threads | yes | yes | Met |
+| 2 threads vs 1 | 1.8-2.0x | 1.88x | Met |
+| 4 threads vs 2 | 1.1-1.4x | 1.39x | Met |
+
+**Findings:**
+- **The decision rule rested on a wrong premise.** E3d's design said E3c timed 4 queries at a time. In fact `se search` reports latency from one query at a time on an otherwise idle machine; only its throughput figure runs queries in parallel.
+  - So every time per page in the cost model is one full core's single-thread speed, not a hyperthread's.
+  - The rule's first branch (32 units per AX102) does not apply. Its second does: **16 cores × the measured gain**.
+- **With every core busy and both threads per core in use, a core serves 1.31x the queries of one thread on an idle machine** (2,392 vs 1,832). That already includes the 6% lost when all cores run at once.
+- **Cost model:** a new input `smt_gain` = 1.31, range 1.15-1.45 (the AX102's Zen 4 cores are not measured). An AX102 counts as 20.9 single-thread cores.
+
+
+## E5d result (measured 21 Dec 2026)
+
+- **What was run:** [scripts/e5d.sh](scripts/e5d.sh) on the laptop, 17 minutes.
+- **Results:** [runs/phase5-e5d/summary.md](runs/phase5-e5d/summary.md), dollars in [runs/phase5-e5d/cost.md](runs/phase5-e5d/cost.md).
+
+**Cheapest share within 0.01 nDCG@10 of unpruned exhaustive search, per pruning level (64 ranges, learned router)**
+
+| Pruning | Exhaustive: worst gap | Cheapest share within 0.01 | Its time vs 95%-pruned exhaustive | Bytes vs 95% |
+|---|---:|---:|---:|---:|
+| none | 0 | 5/16 | **0.55** | 1.057 |
+| 99% | 0.003 | 1/2 | 0.58 | 1.052 |
+| 98% | 0.006 | 5/8 | 0.64 | 1.038 |
+| 95% | 0.018 | none | - | 1.000 |
+
+| Prediction | Predicted | Measured | Verdict |
+|---|---|---|---|
+| 99%-pruned exhaustive within 0.01 | yes | yes (worst gap 0.003) | Met |
+| Cheapest setting: pruning | none or 99% | none | Met |
+| Cheapest setting: share | 3/8-1/2 | 5/16 | Missed (smaller) |
+| Its time vs 95%-pruned exhaustive | 0.5-0.8 | 0.55 | Met |
+| Bytes at 99% vs 95% | 1.05-1.15x | 1.052x | Met |
+
+**Findings:**
+- **Pruning costs quality and saves no time here.** Exhaustive search takes the same time unpruned as at 95% (1.00x), and 95% pruning alone misses the target on DL19.
+  - Pruned indexes also route worse: the router needs a larger share for the same quality.
+- **The unpruned index routed at 5/16 of the corpus is the cheapest setting within the target: 0.55x.** Its margin is thin (worst gap 0.0094, on DL19).
+- **Cost model by the rule:**
+  - `probe_frac` = 0.55;
+  - `index_bytes` = 347 × 1.057 = 367 (unpruned);
+  - with E3d's hyperthreading gain and the cited cache: **$37,629/month at 100 queries/s**.
+
+## Where the claim stands (21 Dec 2026, after E3c, E3d and E5d)
+
+Quality is held within 0.01 nDCG@10 of exhaustive search on TREC DL19, DL20 and MS MARCO dev in every priced setting.
+
+| Scenario | $/month | Status |
+|---|---:|---|
+| **100 queries/s, all inputs as now** | **37,629** | measured, plus a published cache hit rate (40%) |
+| 70 queries/s | 29,554 | same inputs |
+| 100 queries/s without the result cache | 55,983 | measured only |
+| 100 queries/s, time per page 0.165 ns (needed for $30k) | 29,554 | 30% below the 105M-page measurement |
+| 100 queries/s, E3c's law extrapolated to one 2.9B-page shard per server (0.12 ns) | 24,414 | extrapolated 28x; the law flattened once the index outgrew RAM |
+
+**What decides 100 queries/s now:** time per page, 0.235 ns measured at 105M pages with half the index in RAM.
+- A compute-bound fleet of 74 servers holds about 12% of its index in RAM, which could make pages slower, not faster.
+- **Next measurement:** time per page in the 105M-page index with RAM capped at 12% of it, which matches production.
+- **Next lever:** per-page speed of the engine itself, profiled on the same benchmark.

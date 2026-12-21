@@ -44,11 +44,13 @@ Design choices are final (see [DECISIONS.md](DECISIONS.md)). Evidence: 189 peer-
 Prices: Hetzner's live USD price feed and configurator, Backblaze's pricing page, 17 Dec 2026. Server lines include one IPv4 ($1.90).
 
 Measured inputs ([RESULTS.md](RESULTS.md)), at the quality target (nDCG@10 within 0.01 of exhaustive search on TREC DL19, DL20 and MS MARCO dev):
-- **Index, 347 bytes per page** (BM25 text + URL; bisection, 95% pruning, hybrid codec), plus 22 for navigation fields.
+- **Index, 367 bytes per page** (BM25 text + URL, unpruned, bisection, hybrid codec: 347 at 95% pruning × 1.057), plus 22 for navigation fields. Pruning is out: 95% alone misses the quality target (E5d).
 - **Text, 1,115 bytes per page; link text, 180.** zstd with a trained dictionary; link text deduped within each site (E6b).
 - **Crawl (E6a):** 50,354 bytes per fetch, 1.225 fetches per indexed page, 1,661 pages/s parsed per core.
 - **Time per page of an exhaustive search, 0.235 ns (E3c):** 0.205 at 105M FineWeb pages on a server CPU, +15% for the hybrid codec. It was 0.388 at 14M.
-- **A query takes 0.56x the time of an exhaustive search (E5c):** 64 topical ranges, learned router, 3/8 of the corpus scored. 5% had been assumed.
+- **A query takes 0.55x the time of an exhaustive search (E5d):** unpruned index, 64 topical ranges, learned router, 5/16 of the corpus scored. 5% had been assumed.
+- **A core serves 1.31x with hyperthreading (E3d);** the latencies above are single-threaded.
+- **A result cache answers 40% of queries:** published rates (47% AOL, 55% MSN at 1M entries), not measured here.
 - **Learned term weights are not in the base case:** their query time grows faster with shard size (E4e).
 
 <!-- cost:begin -->
@@ -56,7 +58,7 @@ Measured inputs ([RESULTS.md](RESULTS.md)), at the quality target (nDCG@10 withi
 
 | Line | Hardware | Count | $/month |
 |---|---|---:|---:|
-| Search index, 2 replicas (compute-bound) | AX102: 16 cores, 128 GB, 2x1.92 TB NVMe, $304 | 166 | 50,779 |
+| Search index, 2 replicas (compute-bound) | AX102: 16 cores, 128 GB, 2x1.92 TB NVMe, $304 | 74 | 22,637 |
 | Page text + link text, 2 copies | SX135: 8x22 TB HDD, $529 | 2 | 1,062 |
 | URL frontier + seen-set | SX135: 8x22 TB HDD, $529 | 1 | 531 |
 | Crawlers | AX42: 8 cores, 1 Gbit, $119 | 11 | 1,330 |
@@ -69,44 +71,44 @@ Measured inputs ([RESULTS.md](RESULTS.md)), at the quality target (nDCG@10 withi
 | Staging | AX102: 16 cores, 128 GB, 2x1.92 TB NVMe, $304 | 1 | 306 |
 | Off-site copy of page text + link text | Backblaze B2, $6.95/TB | - | 900 |
 | Monitoring, failover IPs | cloud | - | 150 |
-| Subtotal | | | 59,501 |
-| Contingency 20% | | | 11,900 |
-| **Total** | | | **71,401** |
+| Subtotal | | | 31,358 |
+| Contingency 20% | | | 6,272 |
+| **Total** | | | **37,629** |
 
-Index 75.8 TB across both replicas; 2,632 CPU cores needed for queries; 8,359 new pages/s; crawl 4.12 Gbit/s.
+Index 79.8 TB across both replicas; 1,551 CPU cores needed for queries; 8,359 new pages/s; crawl 4.12 Gbit/s.
 
 ### What each input would need, alone, for the total to cross $30k
 
 | Input | Base | Value at $30k |
 |---|---:|---:|
-| Time per page of an exhaustive search (ns) | 0.235 | 0.07429 |
-| Query time vs exhaustive search | 0.56 | 0.177 |
-| Queries per second | 100 | 31.61 |
-| Hardware price multiplier | 1 | 0.4202 |
-| Pages | 1e+11 | 3.647e+10 |
-| Index bytes per page, BM25 text + URL | 347 | no value |
+| Time per page of an exhaustive search (ns) | 0.235 | 0.1651 |
+| Query time vs exhaustive search | 0.55 | 0.3865 |
+| Queries per second | 100 | 70.27 |
+| Hardware price multiplier | 1 | 0.7973 |
+| Pages | 1e+11 | 7.297e+10 |
+| Index bytes per page, BM25 text + URL | 367 | no value |
 | Page text bytes per page | 1,115 | no value |
 
 ### Where the uncertainty is
 
 | Input | Range | Swing in total |
 |---|---|---:|
-| Time per page of an exhaustive search (ns) | 0.1 to 0.7 | $154.2k |
-| Query time vs exhaustive search | 0.41 to 0.75 | $36.7k |
-| Hardware price multiplier | 0.95 to 1.4 | $32.1k |
+| Time per page of an exhaustive search (ns) | 0.1 to 0.7 | $69.7k |
+| Hardware price multiplier | 0.95 to 1.4 | $16.9k |
+| Query time vs exhaustive search | 0.45 to 0.75 | $14.7k |
+| cache_hit | 0.55 to 0.3 | $11.7k |
+| smt_gain | 1.45 to 1.15 | $6.6k |
 | Page encoder throughput (pages/s per GPU) | 2,200 to 570 | $3.3k |
 | Page text bytes per page | 900 to 2,000 | $2.2k |
-| Link text per page | 120 to 1,070 | $2.1k |
-| Crawler throughput (Gbit/s) | 0.6 to 0.25 | $1.5k |
 
 ### Cost by corpus size and load
 
 | Pages | 30 QPS | 100 QPS | 300 QPS |
 |---|---:|---:|---:|
-| 10B | $8.2k | $12.7k | $24.4k |
-| 30B | $12.7k | $25.2k | $61.9k |
-| 100B | $28.8k | $71.4k | $191.8k |
-| 200B | $53.2k | $137.6k | $379.1k |
+| 10B | $7.5k | $9.0k | $14.9k |
+| 30B | $10.5k | $15.7k | $31.8k |
+| 100B | $20.7k | $37.6k | $92.0k |
+| 200B | $37.0k | $70.8k | $179.4k |
 <!-- cost:end -->
 
 The claim's status and the paths to 100 queries/s are in [ROUTING.md](ROUTING.md) ("Where the claim stands").

@@ -2,6 +2,18 @@
 
 Measured numbers, phase by phase. Each feeds [cost_model.py](cost_model.py) once our own engine produces it.
 
+## Phase 5, E5d and Phase 3, E3d: pruning, hyperthreads and caching (21 Dec 2026)
+
+Details in [ROUTING.md](ROUTING.md); results in [runs/phase5-e5d](runs/phase5-e5d) and [runs/phase3-e3d](runs/phase3-e3d).
+
+- **E5d, routing × pruning on MS MARCO:**
+  - 95% static pruning alone misses the quality target on DL19 (−0.018), and it saves no search time.
+  - The cheapest setting within the target is the unpruned index routed at 5/16 of the corpus: 0.55x the time of exhaustive search. 4 of 5 predictions met.
+- **E3d, hyperthreads:** a free runner's 4 vCPUs are 2 cores × 2 threads. With all of them busy, a core serves 1.31x the queries of one thread on an idle machine. 3 of 3 predictions met.
+  - The rule's premise was wrong: our latencies are single-threaded. So the model counts an AX102 as 16 × 1.31 cores, not 32.
+- **Result cache (cited, not measured):** 40% of queries, below published static-plus-dynamic cache hit rates of 47% (AOL) and 55% (MSN) at 1M entries.
+- **Cost model:** **$37,629/month at 100 queries/s; under $30k up to 70 queries/s.**
+
 ## Phase 5, E5c and Phase 3, E3c: query CPU at the target quality (21 Dec 2026)
 
 Details in [ROUTING.md](ROUTING.md); results in [runs/phase5-e5c](runs/phase5-e5c) and [runs/phase3-e3c](runs/phase3-e3c).
