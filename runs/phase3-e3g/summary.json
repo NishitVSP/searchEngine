@@ -1,0 +1,26 @@
+{
+ "none": {
+  "mean_ms": 1.6327622859598836,
+  "faults_per_query": 0.0,
+  "throughput_qps": 2168.6078322765247,
+  "ms_per_extra_read": NaN
+ },
+ "cap47": {
+  "mean_ms": 2.3213714200572992,
+  "faults_per_query": 2.4404011461318054,
+  "throughput_qps": 1494.007577771674,
+  "ms_per_extra_read": 0.2821704682399883
+ },
+ "cap27": {
+  "mean_ms": 3.0463202772206373,
+  "faults_per_query": 5.29727793696275,
+  "throughput_qps": 989.7976740876052,
+  "ms_per_extra_read": 0.2668461062609888
+ },
+ "cap13": {
+  "mean_ms": 3.7146196904011326,
+  "faults_per_query": 7.667908309455587,
+  "throughput_qps": 757.4380967202111,
+  "ms_per_extra_read": 0.27150264719180744
+ }
+}

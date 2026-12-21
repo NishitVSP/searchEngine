@@ -1,0 +1,23 @@
+	Command being timed: "/home/nishit/se-target/release/se search --index /home/nishit/se-data/idx/p2-mm-bp --queries /home/nishit/se-data/msmarco/dev.tsv --threads 4 --k 10"
+	User time (seconds): 24.66
+	System time (seconds): 6.52
+	Percent of CPU this job got: 88%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:35.07
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 131192
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 107044
+	Minor (reclaiming a frame) page faults: 70398
+	Voluntary context switches: 66164
+	Involuntary context switches: 1019
+	Swaps: 0
+	File system inputs: 19818176
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

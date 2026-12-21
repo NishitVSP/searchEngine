@@ -373,3 +373,25 @@ E3e's slowdown at 12% RAM came from disk reads at 0.35 ms each on the runner's n
 | Latency at 13% vs uncapped | 1.02-1.40x |
 
 **Decision rule:** if the local read time is below the runner's, `ns_per_doc` is recomputed from E3e as uncapped time plus E3e's extra reads per query at the local read time (× 1.15). Otherwise it stays.
+
+## E3g result (measured 21 Dec 2026)
+
+- **What was run:** [scripts/e3g.sh](scripts/e3g.sh) on the laptop, 3 minutes. Results in [runs/phase3-e3g](runs/phase3-e3g).
+
+| Cap (64 MB + share of the 692 MB index) | Mean ms | Disk reads per query | ms per extra read | Latency vs uncapped |
+|---|---:|---:|---:|---:|
+| none | 1.633 | 0.0 | | 1.00 |
+| 47% | 2.321 | 2.4 | 0.282 | 1.42 |
+| 27% | 3.046 | 5.3 | 0.267 | 1.87 |
+| 13% | 3.715 | 7.7 | 0.272 | 2.28 |
+
+| Prediction | Predicted | Measured | Verdict |
+|---|---|---|---|
+| Time per extra read, local SSD | 0.03-0.20 ms | 0.27 ms | Missed |
+| Latency at 13% vs uncapped | 1.02-1.40x | 2.28x | Missed |
+
+**Findings:**
+- **A read from the laptop's local SSD, through WSL's virtual disk, costs 0.27 ms: barely faster than the runner's network-attached 0.35 ms.** Each page fault is a separate small read that waits, so latency per read matters more than bandwidth.
+- **The small index suffers more from a cap than the 105M one:** 2.28x at 13% against E3e's 1.48x. Its queries touch a larger share of it.
+- **Cost model by the rule:** `ns_per_doc` = (21.4 ms + 29.4 reads × 0.272 ms) / 105M pages × 1.15 = **0.322**. **$46,439/month at 100 queries/s; under $30k up to 54 queries/s.**
+- **What stays unmeasured is the production server itself.** An AX102 reads from datacenter NVMe without a virtual disk in between, and its Zen 4 cores at up to 5.7 GHz are likely faster than a runner's. None of the free machines here can show either.

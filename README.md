@@ -11,12 +11,12 @@ Status: **Phase 3 (GitHub part) done: 105M pages on 20 free runners.** Numbers i
 
 **Where the claim stands (21 Dec 2026)** ([ROUTING.md](ROUTING.md)), with search quality held within 0.01 nDCG@10 of exhaustive search on TREC DL19, DL20 and MS MARCO dev:
 - **Indexing, storing and crawling 100B pages fit easily:** under $10k/month of the bill.
-- **At 100 queries/s the modeled bill is $49,376/month; it is under $30k up to 50 queries/s.**
+- **At 100 queries/s the modeled bill is $46,439/month; it is under $30k up to 54 queries/s.**
   - A query scores 5/16 of an unpruned index through a learned router, at 0.55x exhaustive time (E5d). A safe starting threshold takes 4% more off, with identical results (E3f).
-  - Time per page is 0.347 ns: measured in a 105M-page shard with 12% of it in RAM, as in production (E3c, E3e). It is 1.48x slower than with half in RAM, on a runner whose network-attached SSD is slower than the servers' local NVMe.
+  - Time per page is 0.322 ns: measured in a 105M-page shard, plus the disk reads it needs with 12% of it in RAM, as in production (E3c, E3e). Each read costs 0.27 ms on a local SSD (E3g).
   - A server core does 1.31x more with hyperthreading (E3d).
   - A result cache answers 40% of queries: a published rate, not measured here.
-- **Under $30k at 100 queries/s needs time per page of 0.173 ns, half the measured value.** The levers: local NVMe instead of network disk (estimated $39.8k), more RAM per server, a smaller index.
+- **Under $30k at 100 queries/s needs time per page of 0.173 ns, 54% of the measured value.** What remains unmeasured is the production server itself: datacenter NVMe without a virtual disk, and Zen 4 cores likely faster than the free runners'. No free machine can show either.
 
 Learned term weights score better (+0.10 nDCG@10 on TREC DL19 documents) at 0.43x the index bytes, but their query time grows faster with shard size (E4e), so they are not in the base case. The crawl inputs are now measured from Common Crawl ([CRAWL.md](CRAWL.md)): 50 KB per fetch, 80 outlinks and 180 bytes of link text per page, and parsing far from a bottleneck. Phase 4 ([LEARNED.md](LEARNED.md)):
 - Published learned sparse models (E4a) run in our engine.
