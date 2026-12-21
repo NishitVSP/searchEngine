@@ -299,3 +299,42 @@ Each cell shows DL19 / DL20 / dev. Times are medians of 5 interleaved runs, spre
 **Decision rule:**
 - If the 1-bit hybrid's gain line reads ≤ +0.01 at 100B on any set, the 1/16 hybrid is marked unsupported at web scale, whichever reading of the target is chosen.
 - Otherwise it stays the candidate for the base case under the BM25-baseline reading.
+
+## E7e results (22 Dec 2026)
+
+Each cell shows DL19 nDCG@10 / DL20 nDCG@10 / dev MRR@10. All methods search the whole index; the hybrids re-rank BM25's top 100. Run data: [runs/phase7-e7e](runs/phase7-e7e).
+
+| Passages | BM25 | Dense, exact | Hybrid, 1-bit | Hybrid, int8 | BM25 recall@100 |
+|---:|---|---|---|---|---|
+| 300,000 | 0.494 / 0.479 / 0.561 | 0.733 / 0.713 / 0.779 | 0.718 / 0.669 / 0.728 | 0.732 / 0.679 / 0.755 | 0.629 / 0.664 / 0.909 |
+| 1,000,000 | 0.503 / 0.479 / 0.424 | 0.724 / 0.710 / 0.645 | 0.712 / 0.660 / 0.591 | 0.728 / 0.670 / 0.619 | 0.590 / 0.639 / 0.848 |
+| 3,000,000 | 0.506 / 0.480 / 0.298 | 0.718 / 0.708 / 0.499 | 0.707 / 0.646 / 0.446 | 0.726 / 0.655 / 0.472 | 0.552 / 0.600 / 0.766 |
+| 8,841,823 | 0.506 / 0.477 / 0.184 | 0.696 / 0.702 / 0.346 | 0.693 / 0.626 / 0.304 | 0.701 / 0.641 / 0.324 | 0.501 / 0.562 / 0.663 |
+
+The 1-bit hybrid's gain over BM25, as a straight line in log10(N):
+
+| Set | Gain at 0.3M | at 8.8M | Per 10x more passages | Line at 100B |
+|---|---:|---:|---:|---:|
+| DL19 | +0.224 | +0.187 | -0.024 | +0.089 |
+| DL20 | +0.190 | +0.149 | -0.028 | +0.038 |
+| dev | +0.167 | +0.120 | -0.033 | **-0.006** |
+
+**Verdict by the rule fixed before the run: the 1/16 hybrid is marked unsupported at web scale.** Its dev line reads below +0.01 at 100B.
+
+**What the rule's straight line cannot capture**, recorded here but not used to change the verdict:
+- **On dev the line is not credible.** Each dev query has about one judged answer. BM25's own dev score falls 0.257 per 10x, and on the same straight line it would go below zero at about 45M passages. Scores near zero shrink every gain with them.
+- **In relative terms, the hybrid's lead on dev grows:** 1.30x BM25 at 0.3M, 1.39x, 1.50x, then 1.65x at 8.8M.
+- **On TREC DL, BM25 does not degrade at all over this range** (0.494 to 0.506 on DL19). The hybrid's gain shrinks slowly: its relative lead goes from 1.45x to 1.37x on DL19 and from 1.40x to 1.31x on DL20.
+- **The real limit is BM25's recall.** Its top 100 holds 63% of DL19's relevant passages at 0.3M and 50% at 8.8M. The re-ranker can only promote what BM25 finds.
+
+**Predictions:** 1 of 5 held.
+
+| Prediction | Predicted | Measured | Held? |
+|---|---|---|---|
+| BM25 nDCG@10 falls by 0.03-0.12, DL19 and DL20 | falls | +0.012 and -0.002 | **no** |
+| Dense's gain smaller at 8.8M, all three sets | smaller | 0.239 to 0.190, 0.234 to 0.225, 0.218 to 0.162 | yes |
+| 1-bit hybrid's gain changes by < 0.03 | < 0.03 | -0.037 / -0.041 / -0.047 | **no** |
+| BM25 recall@100 on DL19 falls 0.03-0.12 | 0.03-0.12 | 0.128 | **no** (just outside) |
+| 1-bit hybrid's line at 100B ≥ +0.02, all sets | ≥ +0.02 | +0.089 / +0.038 / -0.006 | **no** |
+
+**What would settle it is a bigger real corpus, not a longer line.** MS MARCO v2 has 138M passages with deep TREC judgments (DL21, DL22). The hybrid needs vectors only for BM25's candidates, about 13,000 passages for those queries, so the laptop can run it. That is E7f.
