@@ -31,27 +31,43 @@ pub struct QueryStats {
     pub ranges: u32,
     /// Whether the work budget stopped the query before it was safe to stop.
     pub budget_hit: bool,
+    /// Whether a starting threshold left fewer than k results, so the query ran again without it.
+    pub floor_fallback: bool,
 }
 
 pub struct TopK {
     k: usize,
     heap: BinaryHeap<Reverse<(u32, Reverse<u32>)>>,
+    /// Documents must score above this to enter (a known lower bound on the k-th score, minus one).
+    floor: u32,
 }
 
 impl TopK {
     pub fn new(k: usize) -> Self {
+        Self::with_floor(k, 0)
+    }
+
+    /// A top-k that admits only scores above `floor`. If `floor` is below the true k-th score,
+    /// the result is exactly the unfloored one, and pruning can start from `floor` at once.
+    pub fn with_floor(k: usize, floor: u32) -> Self {
         assert!(k > 0);
         Self {
             k,
             heap: BinaryHeap::with_capacity(k + 1),
+            floor,
         }
     }
 
-    /// Score a new document must beat (0 until k documents are held).
+    /// Whether k documents are held.
+    pub fn is_full(&self) -> bool {
+        self.heap.len() >= self.k
+    }
+
+    /// Score a new document must beat (the floor until k documents are held).
     #[inline]
     pub fn threshold(&self) -> u32 {
         if self.heap.len() < self.k {
-            0
+            self.floor
         } else {
             self.heap.peek().unwrap().0 .0
         }
@@ -60,7 +76,9 @@ impl TopK {
     #[inline]
     pub fn insert(&mut self, score: u32, doc: u32) -> bool {
         let item = (score, Reverse(doc));
-        if self.heap.len() < self.k {
+        if score <= self.floor {
+            false
+        } else if self.heap.len() < self.k {
             self.heap.push(Reverse(item));
             true
         } else if item > self.heap.peek().unwrap().0 {
@@ -109,9 +127,25 @@ pub fn maxscore(
     block_max: bool,
     st: &mut QueryStats,
 ) -> Vec<Hit> {
-    let mut top = TopK::new(k);
+    maxscore_floor(cursors, k, block_max, 0, st).expect("no floor")
+}
+
+/// MaxScore starting from a threshold `floor` (see [`TopK::with_floor`]). None if fewer than k
+/// documents score above it: the caller then runs again without it.
+pub fn maxscore_floor(
+    cursors: &mut [Cursor],
+    k: usize,
+    block_max: bool,
+    floor: u32,
+    st: &mut QueryStats,
+) -> Option<Vec<Hit>> {
+    let mut top = TopK::with_floor(k, floor);
     maxscore_into(cursors, &mut top, END, block_max, st);
-    top.into_sorted()
+    if floor > 0 && !top.is_full() {
+        st.floor_fallback = true;
+        return None;
+    }
+    Some(top.into_sorted())
 }
 
 /// MaxScore over the docs below `hi` (cursors already positioned at the range start), adding to
@@ -256,9 +290,45 @@ pub fn anytime_ordered(
     route: Option<&[u32]>,
     st: &mut QueryStats,
 ) -> Vec<Hit> {
-    let mut top = TopK::new(k);
+    anytime_floor(lists, ndocs, nranges, budget, k, route, 0, st)
+}
+
+/// [`anytime_ordered`] starting from a threshold `floor`; if the ranges visited leave fewer than
+/// k documents above it, runs again without it, so the result is the same as without a floor.
+#[allow(clippy::too_many_arguments)]
+pub fn anytime_floor(
+    lists: &[(PostingList<'_>, u32)],
+    ndocs: u32,
+    nranges: u32,
+    budget: u32,
+    k: usize,
+    route: Option<&[u32]>,
+    floor: u32,
+    st: &mut QueryStats,
+) -> Vec<Hit> {
+    let top = anytime_into(lists, ndocs, nranges, budget, k, route, floor, st);
+    if floor > 0 && !top.is_full() {
+        st.floor_fallback = true;
+        st.budget_hit = false;
+        return anytime_into(lists, ndocs, nranges, budget, k, route, 0, st).into_sorted();
+    }
+    top.into_sorted()
+}
+
+#[allow(clippy::too_many_arguments)]
+fn anytime_into(
+    lists: &[(PostingList<'_>, u32)],
+    ndocs: u32,
+    nranges: u32,
+    budget: u32,
+    k: usize,
+    route: Option<&[u32]>,
+    floor: u32,
+    st: &mut QueryStats,
+) -> TopK {
+    let mut top = TopK::with_floor(k, floor);
     if lists.is_empty() || ndocs == 0 {
-        return Vec::new();
+        return top;
     }
     let rl = ndocs.div_ceil(nranges.max(1));
     let ub = range_bounds(lists, ndocs, nranges);
@@ -301,5 +371,5 @@ pub fn anytime_ordered(
             .collect();
         maxscore_into(&mut cursors, &mut top, hi, true, st);
     }
-    top.into_sorted()
+    top
 }

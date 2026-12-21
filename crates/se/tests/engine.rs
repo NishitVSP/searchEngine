@@ -483,3 +483,29 @@ fn merging_a_segment_with_itself_doubles_every_hit() {
     std::fs::remove_dir_all(out).unwrap();
     std::fs::remove_dir_all(merged_dir).unwrap();
 }
+
+#[test]
+fn a_kth_impact_floor_never_changes_results() {
+    let docs = corpus(6000, 13);
+    let (_, out) = build_index("floor", &docs, 64);
+    se::index::write_kth(&out).unwrap();
+    let mut index = Index::open(&out).unwrap();
+    let mut r = Rng(9);
+    let mut floored = 0;
+    for _ in 0..400 {
+        let n = 1 + (r.next() % 6) as usize;
+        let q: Vec<String> = (0..n).map(|_| format!("w{}", r.zipf(300))).collect();
+        let q = q.join(" ");
+        index.opts.floor = false;
+        let (plain, _) = index.search(&q, 10, Algo::BlockMaxScore);
+        let (any_plain, _) = index.search_anytime(&q, 10, 16, 5);
+        index.opts.floor = true;
+        let (with, st) = index.search(&q, 10, Algo::BlockMaxScore);
+        let (any_with, _) = index.search_anytime(&q, 10, 16, 5);
+        assert_eq!(with, plain, "exhaustive, query {q:?}");
+        assert_eq!(any_with, any_plain, "anytime with a budget, query {q:?}");
+        floored += (st.evaluated > 0) as usize;
+    }
+    assert!(floored > 0);
+    std::fs::remove_dir_all(out).unwrap();
+}

@@ -289,3 +289,20 @@ E3c measured 0.205 ns per page at 105M pages with about half the index in RAM. A
 | Throughput (4 at a time) with a 4 GB cap vs no cap | 0.5-1.0x |
 
 **Decision rule:** `ns_per_doc` takes the 4 GB-cap time per page (× 1.15 for the hybrid codec). The disk difference is stated, not corrected for.
+
+## E3f: a safe starting threshold (predictions fixed 21 Dec 2026, before the run)
+
+Top-10 pruning starts from a threshold of 0 and raises it as results come in. A list holding 10 pages with impact at least v proves that the query's 10th best score is at least v (× the term's weight). So the largest weighted 10th impact among a query's lists is a safe starting threshold (Kane & Tompa, SIGIR 2018, store such per-term thresholds).
+- **Implementation:** `se kth` stores each list's 10th-largest impact, one byte per term, in a sidecar for this test; production would put it in the list header. `se search --floor` starts pruning from it.
+  - Routed searches keep it only if the visited ranges hold 10 pages above it; otherwise the query runs again without it. Results are identical either way, which a test checks.
+- **Run:** [scripts/e3f.sh](scripts/e3f.sh) on the laptop. MS MARCO unpruned bisected index: exhaustive, and learned routing at 64 ranges and 5/16 of the corpus. FineWeb 1M bisected index: exhaustive. Each with and without the floor, same session.
+
+| Prediction | Value |
+|---|---|
+| Exhaustive (block-max MaxScore), time with the floor vs without, MS MARCO | 0.77-0.95 |
+| Same, FineWeb 1M | 0.77-0.95 |
+| Learned routing at 5/16, time with the floor vs without | 0.80-1.00 |
+| Routed queries that run again without the floor | 0-20% |
+| Results identical with and without the floor | yes, every query |
+
+**Decision rule:** `probe_frac` is multiplied by the routed time ratio (5/16, with the floor vs without). `ns_per_doc` is unchanged, because the two are applied together.

@@ -103,6 +103,10 @@ enum Cmd {
         /// Query weight of a separate field, NAME=W (default 1 each; 0 skips it).
         #[arg(long = "sep-weight")]
         sep_weights: Vec<String>,
+        /// Start top-10 pruning from the largest weighted 10th impact of the query's lists
+        /// (exact results; needs kth.bin from `se kth`).
+        #[arg(long)]
+        floor: bool,
     },
     /// Router inputs: per query, per-range score bounds and impact mass (JSONL).
     RouteFeatures {
@@ -164,6 +168,11 @@ enum Cmd {
         out: PathBuf,
         #[arg(long, default_value = "bp128")]
         codec: DocCodec,
+    },
+    /// Write kth.bin: each list's 10th-largest impact (for `search --floor`).
+    Kth {
+        #[arg(long)]
+        index: PathBuf,
     },
     /// Print index metadata.
     Info {
@@ -331,6 +340,8 @@ struct SearchReport {
     /// Anytime ranking: mean ranges visited, and share of queries the budget cut short.
     mean_ranges: f64,
     budget_hit_share: f64,
+    /// With --floor: share of queries that ran again because the floor left fewer than k results.
+    floor_fallback_share: f64,
     threads: usize,
     throughput_qps: f64,
     run_file: Option<String>,
@@ -411,7 +422,7 @@ fn search_cmd(
     }
     let mut lat = Vec::with_capacity(queries.len());
     let (mut terms, mut postings, mut evaluated) = (0u64, 0u64, 0u64);
-    let (mut ranges, mut budget_hits) = (0u64, 0u64);
+    let (mut ranges, mut budget_hits, mut fallbacks) = (0u64, 0u64, 0u64);
     for (qid, q) in queries {
         let t = Instant::now();
         let (_, st) = mode.run(index, qid, q, latency_k);
@@ -421,6 +432,7 @@ fn search_cmd(
         evaluated += st.evaluated;
         ranges += st.ranges as u64;
         budget_hits += st.budget_hit as u64;
+        fallbacks += st.floor_fallback as u64;
     }
     if let Some(path) = times {
         let mut w = BufWriter::new(File::create(path)?);
@@ -487,6 +499,7 @@ fn search_cmd(
         mean_evaluated: evaluated as f64 / nq,
         mean_ranges: ranges as f64 / nq,
         budget_hit_share: budget_hits as f64 / nq,
+        floor_fallback_share: fallbacks as f64 / nq,
         threads,
         throughput_qps,
         run_file: run.map(|p| p.display().to_string()),
@@ -545,9 +558,11 @@ fn main() -> Result<()> {
             times,
             concat,
             sep_weights,
+            floor,
         } => {
             let mut index = Index::open(&index)?;
             index.opts.set(concat, &sep_weights)?;
+            index.opts.floor = floor;
             let qs = read_queries(&queries)?;
             let routes = route.as_deref().map(read_routes).transpose()?;
             let mode = Mode {
@@ -665,6 +680,10 @@ fn main() -> Result<()> {
             };
             let meta = rewrite(&index, &cfg)?;
             println!("{}", serde_json::to_string_pretty(&meta)?);
+        }
+        Cmd::Kth { index } => {
+            let n = se::index::write_kth(&index)?;
+            println!("{{\"lists\": {n}}}");
         }
         Cmd::Info { index } => {
             let index = Index::open(&index)?;

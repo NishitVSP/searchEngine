@@ -57,11 +57,19 @@ pub struct Index {
     origin: Option<Mmap>,
     analyzer: Analyzer,
     pub opts: QueryOpts,
+    /// k-th largest impact of each list, by list offset (`kth.bin`, written by `se kth`).
+    kth: Option<std::collections::HashMap<u64, u8>>,
 }
+
+/// The k of `kth.bin`: each list's 10th largest impact.
+pub const KTH: usize = 10;
 
 /// How a query string becomes weighted terms.
 #[derive(Clone, Debug, Default)]
 pub struct QueryOpts {
+    /// Start top-k pruning from a known lower bound on the k-th score: the largest weighted
+    /// k-th impact among the query's terms (needs `kth.bin`, written by `se kth`).
+    pub floor: bool,
     /// A query of 2-4 words also looks up its words joined ("home depot" -> "homedepot"),
     /// to match a site name.
     pub concat: bool,
@@ -74,6 +82,7 @@ impl QueryOpts {
     /// Defaults for an index: every separate field with weight 1, no concatenation.
     pub fn for_meta(meta: &Meta) -> Self {
         Self {
+            floor: false,
             concat: false,
             sep_fields: meta
                 .fields
@@ -121,6 +130,7 @@ impl Index {
             },
             analyzer: Analyzer::english(),
             opts: QueryOpts::for_meta(&meta),
+            kth: read_kth(&dir.join("kth.bin"))?,
             meta,
         })
     }
@@ -241,21 +251,49 @@ impl Index {
 
     pub fn search(&self, q: &str, k: usize, algo: Algo) -> (Vec<Hit>, QueryStats) {
         let mut st = QueryStats::default();
-        let mut cursors: Vec<Cursor> = Vec::new();
-        for (t, w) in self.query_terms(q) {
-            if let Some(l) = self.list(&t) {
+        let terms = self.query_terms(q);
+        let mut lists = Vec::new();
+        for (t, w) in &terms {
+            if let Some(off) = self.terms.get(t) {
+                let l = PostingList::parse(&self.postings, off as usize, self.meta.doc_codec);
                 st.postings += l.df as u64;
-                cursors.push(Cursor::new(l, w));
+                lists.push((l, *w, off));
             }
         }
-        st.terms = cursors.len();
+        st.terms = lists.len();
         let k = k.max(1);
+        let cursors =
+            || -> Vec<Cursor> { lists.iter().map(|(l, w, _)| Cursor::new(*l, *w)).collect() };
+        let floor = if k == KTH {
+            self.floor_of(lists.iter().map(|(_, w, off)| (*off, *w)))
+        } else {
+            0
+        };
         let hits = match algo {
-            Algo::Exhaustive => query::exhaustive(&mut cursors, k, &mut st),
-            Algo::MaxScore => query::maxscore(&mut cursors, k, false, &mut st),
-            Algo::BlockMaxScore => query::maxscore(&mut cursors, k, true, &mut st),
+            Algo::Exhaustive => query::exhaustive(&mut cursors(), k, &mut st),
+            Algo::MaxScore => query::maxscore(&mut cursors(), k, false, &mut st),
+            Algo::BlockMaxScore => {
+                match query::maxscore_floor(&mut cursors(), k, true, floor, &mut st) {
+                    Some(h) => h,
+                    None => query::maxscore(&mut cursors(), k, true, &mut st),
+                }
+            }
         };
         (hits, st)
+    }
+
+    /// Starting threshold for a top-10 query (0 when off or unknown): one less than the largest
+    /// weight x 10th-largest impact among its lists. Each such list holds 10 pages scoring at least
+    /// that, so the 10th best score is at least that, and nothing in the true top 10 is skipped.
+    fn floor_of(&self, lists: impl Iterator<Item = (u64, u32)>) -> u32 {
+        let Some(kth) = self.kth.as_ref().filter(|_| self.opts.floor) else {
+            return 0;
+        };
+        lists
+            .map(|(off, w)| w * kth.get(&off).copied().unwrap_or(0) as u32)
+            .max()
+            .unwrap_or(0)
+            .saturating_sub(1)
     }
 
     fn query_lists(&self, q: &str, st: &mut QueryStats) -> Vec<(PostingList<'_>, u32)> {
@@ -291,14 +329,31 @@ impl Index {
         route: Option<&[u32]>,
     ) -> (Vec<Hit>, QueryStats) {
         let mut st = QueryStats::default();
-        let lists = self.query_lists(q, &mut st);
-        let hits = query::anytime_ordered(
+        let terms = self.query_terms(q);
+        let mut lists = Vec::new();
+        let mut offs = Vec::new();
+        for (t, w) in &terms {
+            if let Some(off) = self.terms.get(t) {
+                let l = PostingList::parse(&self.postings, off as usize, self.meta.doc_codec);
+                st.postings += l.df as u64;
+                lists.push((l, *w));
+                offs.push((off, *w));
+            }
+        }
+        st.terms = lists.len();
+        let floor = if k.max(1) == KTH {
+            self.floor_of(offs.into_iter())
+        } else {
+            0
+        };
+        let hits = query::anytime_floor(
             &lists,
             self.meta.docs,
             nranges,
             budget,
             k.max(1),
             route,
+            floor,
             &mut st,
         );
         (hits, st)
@@ -331,4 +386,41 @@ impl Index {
     pub fn score_value(&self, s: u32) -> f64 {
         s as f64 * self.meta.score_unit
     }
+}
+
+/// Reads `kth.bin` (pairs of little-endian u64 list offset and u8 impact), if present.
+fn read_kth(path: &Path) -> Result<Option<std::collections::HashMap<u64, u8>>> {
+    if !path.exists() {
+        return Ok(None);
+    }
+    let b = fs::read(path)?;
+    Ok(Some(
+        b.as_chunks::<9>()
+            .0
+            .iter()
+            .map(|c| (u64::from_le_bytes(c[..8].try_into().unwrap()), c[8]))
+            .collect(),
+    ))
+}
+
+/// Writes `kth.bin` for an index: each list's 10th-largest impact (lists shorter than 10: none).
+pub fn write_kth(dir: &Path) -> Result<usize> {
+    use fst::Streamer;
+    let idx = Index::open(dir)?;
+    let mut out = Vec::new();
+    let mut n = 0;
+    let mut s = idx.terms.stream();
+    while let Some((_, off)) = s.next() {
+        let l = PostingList::parse(&idx.postings, off as usize, idx.meta.doc_codec);
+        if (l.df as usize) < KTH {
+            continue;
+        }
+        let (_, mut imps) = l.decode_all();
+        let (_, v, _) = imps.select_nth_unstable_by(KTH - 1, |a, b| b.cmp(a));
+        out.extend_from_slice(&off.to_le_bytes());
+        out.push((*v).min(255) as u8);
+        n += 1;
+    }
+    fs::write(dir.join("kth.bin"), out)?;
+    Ok(n)
 }
