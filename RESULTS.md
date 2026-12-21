@@ -2,6 +2,17 @@
 
 Measured numbers, phase by phase. Each feeds [cost_model.py](cost_model.py) once our own engine produces it.
 
+## Phase 5, E5c and Phase 3, E3c: query CPU at the target quality (21 Dec 2026)
+
+Details in [ROUTING.md](ROUTING.md); results in [runs/phase5-e5c](runs/phase5-e5c) and [runs/phase3-e3c](runs/phase3-e3c).
+
+- **Target (set 21 Dec 2026):** routed search within an absolute 0.01 nDCG@10 of exhaustive search on TREC DL19, DL20 and MS MARCO dev.
+- **E5c:** the cheapest setting meeting it is 64 topical ranges with the learned router, scoring 3/8 of the corpus, at 0.56x exhaustive time. More ranges cost more: at 1,024 ranges routed search is slower than exhaustive. 3 of 3 predictions met.
+- **E3c:** 20 Phase 3 shards joined with `se merge` into 21M, 52M and 105M-page indexes on one free runner. Time per page falls from 0.366 ns at 5.3M to 0.205 ns at 105M (latency ~ n^0.80). It nearly stops falling past 52M, where the index outgrows the runner's 15 GB of RAM. 3 of 3 predictions met.
+- **Cost model:** `ns_per_doc` 0.235 (105M, with the hybrid codec), `probe_frac` 0.56.
+  - **$71,401/month at 100 queries/s; $28,819 at 30 queries/s.**
+  - Billion-page shards (extrapolated) plus a result cache (assumed) would give $25,883 at 100 queries/s.
+
 ## Phase 5, E5b: share of the corpus a query must score (21 Dec 2026)
 
 Details and predictions in [ROUTING.md](ROUTING.md); results in [runs/phase5-e5b](runs/phase5-e5b).

@@ -65,16 +65,14 @@ class Inputs:
     lsr_bytes_mult: float = 1.0
     lsr_ns_mult: float = 1.0
     qps: float = 100
-    probe_frac: float = 0.531       # fraction of corpus a routed query scores. E5b (ROUTING.md): the learned
-                                    # router keeps 95% of the exhaustive top 10 at 53.1% on FineWeb and
-                                    # 35.4% on MS MARCO, with 1,024 topical ranges (5% had been assumed)
-    ns_per_doc: float = 0.388       # core-ns per probed doc (with block-max skipping)
-                                    # Phase 2: 0.293 measured at 14M FineWeb pages (MS MARCO dev
-                                    # questions, one laptop core, index in RAM) x 1.15 for the hybrid
-                                    # codec x 1.15 for server cores (Phase 3: 20 GitHub runners,
-                                    # 0.349 at 5.25M vs the laptop's 0.303 at that size). Falls with
-                                    # shard size (law S3, latency ~ N^0.69).
-                                    # Phase 1 was 0.60 at 1M; Tantivy 3.45.
+    probe_frac: float = 0.56        # query time vs exhaustive search of the whole corpus. E5c (ROUTING.md): within
+                                    # 0.01 nDCG@10 of exhaustive on DL19, DL20 and MS MARCO dev (the target set on
+                                    # 21 Dec 2026), the cheapest setting is 64 topical ranges, learned router, 3/8 of
+                                    # the corpus scored, at 0.56x exhaustive time. (5% had been assumed.)
+    ns_per_doc: float = 0.235       # core-ns per page of an exhaustive search (block-max skipping), in the
+                                    # largest measured shard. E3c: 0.205 at 105M FineWeb pages on a free runner's
+                                    # server CPU, x1.15 for the hybrid codec. It was 0.388 at 14M. Per-page time
+                                    # stops falling past 52M there, where the index outgrows RAM.
     cpu_util: float = 0.5           # headroom so one replica can carry its twin's load
     gpu_docs_s: float = 1500        # pages/s per GEX45 through the page encoder: E4b measured 247 for a
                                     # 23M-param sparse encoder at 512 tokens on an RTX 3050 laptop; x6 to the
@@ -168,12 +166,12 @@ RANGES = {
     "link_sort_rate": (2.8e8, 3.5e7),  # (cheap end, expensive end): x4 for 16 cores .. one core's rate
     "head_extra_bytes": (100, 400),
     "text_bytes": (900, 2000),         # measured 1,115 on FineWeb; other languages and longer pages
-    "ns_per_doc": (0.15, 0.7),         # 0.17 extrapolated to 100M-page shards .. 2x today's measurement
+    "ns_per_doc": (0.10, 0.7),         # E3c law extrapolated to 7.1B-page shards .. index mostly on SSD
     "fetch_overhead": (1.15, 1.6),     # without duplicates .. timeouts, DNS failures and refetches not in the index
     "fetch_bytes": (40_000, 70_000),   # br and zstd sizes .. heavier pages
     "parse_pages_core_s": (2200, 500), # (cheap end, expensive end): fastest file .. with TLS and decompression
     "crawler_gbps": (0.6, 0.25),       # (cheap end, expensive end)
-    "probe_frac": (0.354, 0.75),      # MS MARCO at 1,024 ranges .. time not falling in proportion to share
+    "probe_frac": (0.41, 0.75),       # 64 ranges at 3/16 of the corpus (0.018 short of the target) .. 3/4
     "gpu_docs_s": (2200, 570),        # mini at the top of the scaling range .. BERT-base (SPLADE++) at 4.4x..8.7x
     "training_usd": (300, 1500),
     "builder_docs_s": (24000, 6000),    # Phase 3 measured ~3,100 per 4-vCPU runner; x8 .. x2 for an AX102

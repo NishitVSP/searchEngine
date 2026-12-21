@@ -112,3 +112,79 @@ On 21 Dec 2026 the quality target was set: routed search must stay within an abs
 | Bound order needs a larger share than the learned router at every range count | yes |
 
 **Decision rule:** `probe_frac` takes the time ratio (routed vs exhaustive) at the cheapest range count and share that meets the target. Time, not share, is what the CPU line prices. If no share below all of the ranges meets it, `probe_frac` = 1.0.
+
+## E3c result (measured 21 Dec 2026)
+
+- **What was run:** [run 50705336626](https://github.com/NishitVSP/searchEngine/actions/runs/50705336626) on 21 free runners. The joining and timing ran on one runner: Xeon Platinum 8573C, 4 vCPUs, 15 GB of RAM. `se merge` joined 105M pages in 6 minutes.
+- **Results:** [runs/phase3-e3c/summary.md](runs/phase3-e3c/summary.md).
+
+| Index | Pages | Bytes/page | Mean ms | p99 ms | ns per page | Local latency exponent |
+|---|---:|---:|---:|---:|---:|---:|
+| one shard | 5.3M | 318.8 | 1.93 | 15.4 | 0.366 | |
+| 4 joined | 21.1M | 311.9 | 5.37 | 45.3 | 0.255 | 0.74 |
+| 10 joined | 52.6M | 308.9 | 11.06 | 97.0 | 0.210 | 0.79 |
+| 20 joined | 104.9M | 306.3 | 21.47 | 181.6 | 0.205 | 0.96 |
+
+| Prediction | Predicted | Measured | Verdict |
+|---|---|---|---|
+| Latency exponent, 5.25M to 105M | 0.57-0.80 | 0.797 (fit; 0.806 first to last) | Met, at the edge |
+| Time per page at 105M vs 5.25M | 0.35-0.60x | 0.56x | Met |
+| Bytes per page, joined vs one shard | within 5% | -3.9% | Met |
+
+**Findings:**
+- **Time per page keeps falling to 52M pages, then nearly stops.** The local exponent rises from 0.74 to 0.79, then to 0.96 between 52M and 105M.
+  - At 105M the index is 32 GB against 15 GB of RAM, so part of each query reads from SSD. At 52M (16 GB) most of it was cached.
+  - Production servers would hold about 5% of their index in RAM. The flattening is more likely the rule than the exception there.
+- **For the cost model:** `ns_per_doc` = 0.205 measured at 105M on a server CPU, × 1.15 for the hybrid codec = **0.235 ns** (was 0.388 at 14M).
+  - Extrapolating the fitted law to one 7.1B-page shard per server gives 0.100 ns. That is the range's low end, by the rule.
+  - The flattening says the low end is optimistic. The range keeps 0.7 ns at the high end for an index mostly on SSD.
+
+## E5c result (measured 21 Dec 2026)
+
+- **What was run:** [scripts/e5c.sh](scripts/e5c.sh) on the laptop, 20 minutes. Exhaustive: DL19 0.5059, DL20 0.4777, dev 0.2300 nDCG@10, 1.64 ms.
+- **Results:** [runs/phase5-e5c/summary.md](runs/phase5-e5c/summary.md), dollars in [runs/phase5-e5c/cost.md](runs/phase5-e5c/cost.md).
+
+**Smallest share within 0.01 nDCG@10 on all three sets, and its time vs exhaustive**
+
+| Ranges | Learned router | Bound order |
+|---:|---:|---:|
+| 64 | **3/8, 0.56x** | 1/2, 0.64x |
+| 256 | 3/8, 0.65x | 5/8, 0.82x |
+| 1,024 | 3/8, 1.10x | 5/8, 1.50x |
+
+| Prediction | Predicted | Measured | Verdict |
+|---|---|---|---|
+| Smallest share meeting the target, learned, best range count | 1/4-1/2 | 3/8 | Met |
+| Its time vs exhaustive | 0.55-0.90 | 0.56 | Met |
+| Bound order needs a larger share at every range count | yes | yes | Met |
+
+**Findings:**
+- **Within 0.01 nDCG@10, a query still has to score 3/8 of the corpus**, with the learned router at any range count.
+  - At 64 ranges that takes 0.56x the time of exhaustive search: routing saves 44% of the CPU, not 95%.
+  - The margin is thin: DL19 and DL20 have 43 and 54 queries, and 1/4 of the corpus missed by 0.016.
+- **More ranges cost more than they save.** At 1,024 ranges a routed search is slower than exhaustive from 3/8 of the corpus on (2.1x at all ranges): every range visited costs a seek per query term.
+- **Cost model by the rule:** `probe_frac` = 0.56 (the time ratio). With E3c's 0.235 ns per page:
+  - **$71,401/month at 100 queries/s**, P(< $30k) 0%;
+  - under $30k up to 31.6 queries/s.
+
+## Where the claim stands, 21 Dec 2026
+
+The quality target is met by construction: every setting priced here keeps nDCG@10 within 0.01 of exhaustive search. The cost depends on the load:
+
+| Scenario | $/month | Status |
+|---|---:|---|
+| Measured inputs, 100 queries/s | 71,401 | measured (E3c, E5c, earlier phases) |
+| Measured inputs, 30 queries/s (2.6M queries a day) | 28,819 | measured |
+| 100 queries/s, billion-page shards (E3c's law extrapolated, 0.100 ns per page) | 36,895 | extrapolated 68x beyond 105M; the law flattened past 52M |
+| 100 queries/s, a result cache answering 40% of queries | 47,173 | assumed (published web query logs repeat heavily); no query log here to measure it |
+| Both of the last two | 25,883 | extrapolated and assumed |
+
+**What is shown:**
+- Indexing, storing and crawling 100B pages costs well under $30k: index storage, page and link text, crawlers and encoders total under $10k.
+- Search at the target quality fits $30k up to about 30 queries/s.
+
+**What is not shown:**
+- **100 queries/s under $30k.** It needs per-page time near 0.074 ns, a third of the 105M-page measurement, or caching that is not measured here.
+- **The next measurements would be:**
+  - per-page time in shards beyond 105M, with RAM sized like production;
+  - a result-cache hit rate on a real query log.

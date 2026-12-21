@@ -1,0 +1,6 @@
+CPU(s):                                  4
+Model name:                              INTEL(R) XEON(R) PLATINUM 8573C
+CPU(s) scaling MHz:                      130%
+               total        used        free      shared  buff/cache   available
+Mem:              15           0           0           0          14          14
+/dev/root       145G   72G   73G  50% /

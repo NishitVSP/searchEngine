@@ -15,9 +15,7 @@ j = lambda p: json.loads(p.read_text())
 exh = {s: j(d / f"exh-{s}.quality.json")["nDCG@10"] for s in SETS}
 exh_ms = j(d / "exh-dev.json")["mean_ms"]
 rows = []
-for sub in sorted(d.glob("r*"), key=lambda p: int(p.name[1:])):
-    if not sub.is_dir():
-        continue
+for sub in sorted((p for p in d.glob("r*") if p.is_dir() and re.fullmatch(r"r\d+", p.name)), key=lambda p: int(p.name[1:])):
     r = int(sub.name[1:])
     for router in ("ltr", "bound"):
         for f in sorted(sub.glob(f"dev.{router}.x*.json")):

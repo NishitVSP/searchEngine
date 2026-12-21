@@ -9,11 +9,13 @@ Status: **Phase 3 (GitHub part) done: 105M pages on 20 free runners.** Numbers i
 - **Phase 3:** 105M pages as 20 shards on free GitHub runners, in 43 minutes. The laws hold on server CPUs, and waiting for the slowest shard raises p99 only 1.19x. Navigational search broke at this scale (hit@1 0.13).
 - **Navigation fixed at scale:** a separately scored homepage field with site popularity puts the homepage first for 97% of site-name queries over 105M pages. On real Bing queries, link text is what works (MRR@10 2.4x, ordinary queries unharmed). See [NAVIGATION.md](NAVIGATION.md).
 
-**Where the claim stands (21 Dec 2026): not shown at 100 queries/s.**
-- **Storage and crawling fit easily:** a 76 TB index and 130 TB of text, crawled at 4 Gbit/s.
-- **Query CPU does not fit yet.** The model assumed a query scores 5% of the corpus. Measured routing (E5b, [ROUTING.md](ROUTING.md)) needs 35-53% to keep 95% of the exhaustive top 10.
-- **The modeled bill is $105,172/month at 100 queries/s.** It is under $30k up to 20 queries/s.
-- **Next:** whether time per page keeps falling in billion-page shards (law S3, measured to 40M), and better routers.
+**Where the claim stands (21 Dec 2026)** ([ROUTING.md](ROUTING.md)), with search quality held within 0.01 nDCG@10 of exhaustive search on TREC DL19, DL20 and MS MARCO dev:
+- **Indexing, storing and crawling 100B pages fit easily:** under $10k/month of the bill.
+- **Search fits $30k up to about 30 queries/s:** $28,819/month at 30 queries/s, all inputs measured.
+- **At 100 queries/s the measured bill is $71,401.**
+  - A query has to score 3/8 of the corpus to hold quality, at 0.56x the time of exhaustive search (E5c).
+  - Per-page time stops falling once a shard outgrows RAM (E3c, 105M pages).
+- **The paths to 100 queries/s under $30k are not measured yet:** billion-page shards and result caching together would give $25,883.
 
 Learned term weights score better (+0.10 nDCG@10 on TREC DL19 documents) at 0.43x the index bytes, but their query time grows faster with shard size (E4e), so they are not in the base case. The crawl inputs are now measured from Common Crawl ([CRAWL.md](CRAWL.md)): 50 KB per fetch, 80 outlinks and 180 bytes of link text per page, and parsing far from a bottleneck. Phase 4 ([LEARNED.md](LEARNED.md)):
 - Published learned sparse models (E4a) run in our engine.
