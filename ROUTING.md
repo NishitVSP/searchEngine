@@ -359,3 +359,17 @@ Top-10 pruning starts from a threshold of 0 and raises it as results come in. A 
     - **More RAM with more servers:** the 106 servers this base implies hold 15% of the index in RAM, not 12%.
 - **RAM share is now a design variable.** Between 12% and 27% of the index in RAM, time per page changes by 1.36x.
   - Servers with more RAM per core, or an index small enough for a quarter of it to stay cached, are worth pricing.
+
+## E3g: what a disk read costs on a local SSD (predictions fixed 21 Dec 2026, before the run)
+
+E3e's slowdown at 12% RAM came from disk reads at 0.35 ms each on the runner's network-attached SSD. An AX102 reads from local NVMe. The laptop has a local NVMe SSD, behind WSL's virtual disk.
+- **Run:** [scripts/e3g.sh](scripts/e3g.sh). The MS MARCO bisected index (692 MB), with the search process capped by `systemd-run --user` at 64 MB plus 47%, 27% and 13% of the index, and uncapped.
+  - The index is evicted from the page cache before each run (`posix_fadvise`). A warm-up pass and the timed pass run in the same cgroup.
+- **Measure:** mean latency, major page faults, and from them the time per extra fault against the uncapped run.
+
+| Prediction | Value |
+|---|---|
+| Time per extra disk read on the laptop's local SSD | 0.03-0.20 ms (the runner: 0.35) |
+| Latency at 13% vs uncapped | 1.02-1.40x |
+
+**Decision rule:** if the local read time is below the runner's, `ns_per_doc` is recomputed from E3e as uncapped time plus E3e's extra reads per query at the local read time (× 1.15). Otherwise it stays.
