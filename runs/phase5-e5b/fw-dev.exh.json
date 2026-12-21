@@ -1,0 +1,21 @@
+{
+  "engine": "se",
+  "algo": "bmm",
+  "docs": 1000000,
+  "queries": 6980,
+  "latency_k": 10,
+  "p50_ms": 0.24631099999999997,
+  "p95_ms": 1.509742,
+  "p99_ms": 2.995774,
+  "mean_ms": 0.4611023452722054,
+  "max_ms": 11.290655000000001,
+  "ns_per_doc": 0.4611023452722054,
+  "mean_terms": 4.429942693409743,
+  "mean_postings": 586321.1912607449,
+  "mean_evaluated": 24243.654297994268,
+  "mean_ranges": 0.0,
+  "budget_hit_share": 0.0,
+  "threads": 12,
+  "throughput_qps": 13531.525175462686,
+  "run_file": "/home/nishit/se-runs/e5b/fw-dev.exh.trec"
+}

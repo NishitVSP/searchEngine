@@ -9,7 +9,13 @@ Status: **Phase 3 (GitHub part) done: 105M pages on 20 free runners.** Numbers i
 - **Phase 3:** 105M pages as 20 shards on free GitHub runners, in 43 minutes. The laws hold on server CPUs, and waiting for the slowest shard raises p99 only 1.19x. Navigational search broke at this scale (hit@1 0.13).
 - **Navigation fixed at scale:** a separately scored homepage field with site popularity puts the homepage first for 97% of site-name queries over 105M pages. On real Bing queries, link text is what works (MRR@10 2.4x, ordinary queries unharmed). See [NAVIGATION.md](NAVIGATION.md).
 
-With these measurements the modeled bill for 100B pages is **$20,744/month** with BM25. The chance of staying under $30k across the uncertainty ranges is 58%, or 91% if the learned router halves the share of the corpus a query scores. Learned term weights score better (+0.10 nDCG@10 on TREC DL19 documents) at 0.43x the index bytes, but their query time grows faster with shard size (E4e): at 14M-page shards they would cost $22,212, so they are not in the base case. The crawl inputs are now measured from Common Crawl ([CRAWL.md](CRAWL.md)): 50 KB per fetch, 80 outlinks and 180 bytes of link text per page, and parsing far from a bottleneck. Phase 4 ([LEARNED.md](LEARNED.md)):
+**Where the claim stands (21 Dec 2026): not shown at 100 queries/s.**
+- **Storage and crawling fit easily:** a 76 TB index and 130 TB of text, crawled at 4 Gbit/s.
+- **Query CPU does not fit yet.** The model assumed a query scores 5% of the corpus. Measured routing (E5b, [ROUTING.md](ROUTING.md)) needs 35-53% to keep 95% of the exhaustive top 10.
+- **The modeled bill is $105,172/month at 100 queries/s.** It is under $30k up to 20 queries/s.
+- **Next:** whether time per page keeps falling in billion-page shards (law S3, measured to 40M), and better routers.
+
+Learned term weights score better (+0.10 nDCG@10 on TREC DL19 documents) at 0.43x the index bytes, but their query time grows faster with shard size (E4e), so they are not in the base case. The crawl inputs are now measured from Common Crawl ([CRAWL.md](CRAWL.md)): 50 KB per fetch, 80 outlinks and 180 bytes of link text per page, and parsing far from a bottleneck. Phase 4 ([LEARNED.md](LEARNED.md)):
 - Published learned sparse models (E4a) run in our engine.
 - Encoder throughput (E4b) is measured: web-page-length pages need 6 encoder GPUs, not 4.
 - An inference-free encoder (E4c) reads only a page's first 512 tokens. On real web pages with human judgments (E4d), it beats BM25 over the whole page by +0.10 nDCG@10 on TREC DL19.

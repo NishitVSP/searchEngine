@@ -2,6 +2,17 @@
 
 Measured numbers, phase by phase. Each feeds [cost_model.py](cost_model.py) once our own engine produces it.
 
+## Phase 5, E5b: share of the corpus a query must score (21 Dec 2026)
+
+Details and predictions in [ROUTING.md](ROUTING.md); results in [runs/phase5-e5b](runs/phase5-e5b).
+
+- **Setup:** the bisected MS MARCO (8.8M) and FineWeb (1M) indexes cut into 64, 256 and 1,024 topical ranges. Score-bound order and a learned router (20,000 training questions). Recall of each dev question's exhaustive top 10 at each share of ranges visited.
+- **Keeping 95% of the exhaustive top 10 takes 35.4% of the corpus on MS MARCO and 53.1% on FineWeb** with the learned router at 1,024 ranges. Bound order needs 60% and more. More ranges help only slowly (share ∝ R^-0.05 to R^-0.07).
+- **Judged quality:** at 1/8 of the corpus, DL19 stays at the exhaustive level and dev MRR@10 loses 0.011. Time is 54% of exhaustive, not 12.5%.
+- 3 of 5 predictions met.
+- **Cost model, by the rule fixed before the run:** `probe_frac` 0.531 instead of the assumed 0.05. **$105,172/month at 100 queries/s, P(< $30k) 0%.** Under $30k up to 20 queries/s.
+- **Next:** time per page in shards beyond 40M pages (law S3 says it keeps falling; if it holds to 7.1B-page shards, routed search would cost $24.4k), and routers that see the query text.
+
 ## Phase 4, E4e: the learned index vs shard size (21 Dec 2026)
 
 Details in [LEARNED.md](LEARNED.md) sections 13-14; results in [runs/phase4-e4e](runs/phase4-e4e).

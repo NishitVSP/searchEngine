@@ -47,7 +47,7 @@ Prices: Hetzner's live USD price feed and configurator, Backblaze's pricing page
 
 | Line | Hardware | Count | $/month |
 |---|---|---:|---:|
-| Search index, 2 replicas (storage-bound), BM25 | AX102: 16 cores, 128 GB, 2x1.92 TB NVMe, $304 | 28 | 8,565 |
+| Search index, 2 replicas (compute-bound), BM25 | AX102: 16 cores, 128 GB, 2x1.92 TB NVMe, $304 | 258 | 78,922 |
 | Page text + link text, 2 copies | SX135: 8x22 TB HDD, $529 | 2 | 1,062 |
 | URL frontier, seen-set | SX135 | 1 | 531 |
 | Crawlers | AX42: 8 cores, 1 Gbit, $119 | 11 | 1,330 |
@@ -60,17 +60,17 @@ Prices: Hetzner's live USD price feed and configurator, Backblaze's pricing page
 | Staging | AX102 | 1 | 306 |
 | Off-site copy of page text + link text | Backblaze B2, $6.95/TB | - | 900 |
 | Monitoring, failover IPs | cloud | - | 150 |
-| Subtotal | | | 17,286 |
-| Contingency 20% | | | 3,457 |
-| **Total** | | | **20,744** |
+| Subtotal | | | 87,643 |
+| Contingency 20% | | | 17,529 |
+| **Total** | | | **105,172** |
 
 Derived:
-- 76 TB of index across both replicas.
-- 388 CPU cores needed for queries, out of 448 in the index fleet.
+- 76 TB of index across both replicas; storage alone needs 28 AX102s.
+- **4,121 CPU cores needed for queries.** A query scores 53.1% of the corpus to keep 95% of the exhaustive top 10 (E5b, [ROUTING.md](ROUTING.md)); 5% had been assumed, which needed 388 cores and gave $20,744.
 - 8,359 new pages/s, 10,240 fetches/s (4.1 Gbit/s). Bandwidth sets the crawler count; parsing needs 2 of the 11 crawlers' CPUs (E6a, [CRAWL.md](CRAWL.md)).
 - 130 TB of page text and link text per copy. Link text is 180 bytes per page compressed once repeated (target, text) pairs within a site are stored once (E6b).
-- AX162 servers lose at $21.2k for the index.
-- **Learned term weights are not in the base case.** On FineWeb they take 0.43x BM25's bytes, but their query time grows faster with shard size (n^0.89 vs n^0.61, E4e): 1.30x BM25's time at 14M pages, $22,212 in all ([LEARNED.md](LEARNED.md) section 14). At 4M-page shards they would be $19,275.
+- AX162 servers lose at $182k for the index.
+- **Learned term weights are not in the base case.** On FineWeb they take 0.43x BM25's bytes, but their query time grows faster with shard size (n^0.89 vs n^0.61, E4e): 1.30x BM25's time at 14M pages ([LEARNED.md](LEARNED.md) section 14). With the measured routing share that is $133.8k ($99.3k at 4M-page shards).
 
 Measured in Phases 1-6 ([RESULTS.md](RESULTS.md)):
 - **Text, 1,115 bytes per page.** zstd with a 1 MB trained dictionary; 3,100 had been assumed.
@@ -80,48 +80,47 @@ Measured in Phases 1-6 ([RESULTS.md](RESULTS.md)):
 
 ### How far each input can move before the claim breaks
 
-| Input | Base | Break-even | Measured in |
-|---|---:|---:|---|
-| Index bytes per page, BM25 text + URL | 347 | 717 | Phase 2 (1M pages); Phase 3 (20 shards of 5M, largest laptop shard) |
-| Page text bytes per page | 1,115 | 6,160 | Phase 1 |
-| Time per scored page | 0.388 ns | 0.83 ns | Phase 2 up to 14M pages; Phase 3 on GitHub's server CPUs, and cold from SSD |
-| Fraction of corpus scored per query | 5% | 10.7% | Phases 2 (in-shard budget), 5 (router) |
-| Queries per second | 100 | 214 | design choice |
-| Hardware price multiplier | 1.0 | 1.45 | market |
-| Pages | 100B | 163B | - |
+The base case is over budget, so this table gives the value each input would need, alone, to bring it under $30k.
 
-CPU time per query is the fraction of the corpus a query scores × pages × time per scored page. That is 1.9 core-s at base, and the claim breaks at 4.2. The learned router (AI-2) attacks the first factor. Shard size, doc-id reordering and server CPUs attack the third. The work budget (decision 1 below) caps the product; Phase 2 measured 2.7x less CPU at 16 of 64 ranges.
+| Input | Base | Needed for $30k | Measured in |
+|---|---:|---:|---|
+| Time per scored page | 0.388 ns | 0.078 ns | Phase 2 up to 14M pages; Phase 3 on server CPUs; falls with shard size (law S3, measured to 40M) |
+| Fraction of corpus scored per query | 53.1% | 10.7% | Phase 5 (E5b) |
+| Queries per second | 100 | 20 | design choice |
+| Hardware price multiplier | 1.0 | 0.29 | market |
+| Pages | 100B | 24B | - |
+| Index bytes per page, page text bytes | 347, 1,115 | no value is enough | Phases 1-2 |
+
+CPU time per query is the fraction of the corpus a query scores × pages × time per scored page: 20.6 core-s at base, against 4.2 for the claim to hold. The levers left are the third factor, which falls as shards grow (law S3), and the first, through better routers.
 
 ### Where the uncertainty is
 
 | Input | Range | Swing in total |
 |---|---|---:|
-| Fraction of corpus scored per query | 2% to 15% | $17.0k |
-| Hardware prices | 0.95x to 1.4x | $9.3k |
-| Time per scored page | 0.15 to 0.7 ns | $6.0k |
+| Time per scored page | 0.15 to 0.7 ns | $134.4k |
+| Fraction of corpus scored per query | 35.4% to 75% | $70.5k |
+| Hardware prices | 0.95x to 1.4x | $47.3k |
 | Page encoder throughput | 570 to 2,200 pages/s per GPU | $3.3k |
-| Index bytes per page | 286 to 420 | $2.2k |
-| Page text bytes | 0.9 to 2.0 KB | $2.2k |
-| Link text per page | 120 to 1,070 bytes | $2.1k |
-| Everything else | | < $1.5k each |
+| Everything else | | < $2.2k each |
 
-Sampling all ranges together (my priors, centred on the measurements):
-
-| Scenario | P(under $30k) | Median | 90th percentile |
+| Scenario | Base | P(under $30k) | Median |
 |---|---:|---:|---:|
-| As measured (BM25 base, E6a, E6b) | 58% | $28.7k | $40.8k |
-| Learned router halves the fraction scored | 91% | $25.1k | $29.7k |
+| As measured (FineWeb share, 53.1%) | $105.2k | 0% | $125.5k |
+| MS MARCO share (35.4%) | $73.6k | 0% | $93.3k |
+| Judged-quality target: 1/8 of the corpus (12.5%) | $33.2k | 10% | $43.0k |
+| 20 queries/s | $29.6k | 20% | $36.3k |
+| Law S3 extrapolated to 7.1B-page shards, 53.1% (unmeasured beyond 40M) | $24.4k | - | - |
 
-The base case is under $30k, but the fraction of the corpus a query scores decides whether the claim holds across the uncertainty. At base the fleet is storage-bound and close to compute-bound (388 of 448 cores). Hetzner's prices roughly doubled during 2026, so the price row is a real risk.
+Query CPU decides the claim. Storage, crawling, text and link text together cost under $10k.
 
 ### Cost by corpus size and load
 
 | Pages | 100 QPS | 300 QPS | 1,000 QPS |
 |---|---:|---:|---:|
-| 10B | $7.5k | $9.0k | $16.3k |
-| 30B | $9.8k | $14.9k | $34.8k |
-| 100B | **$20.7k** | $37.6k | $100.8k |
-| 200B | $36.3k | $70.0k | $195.6k |
+| 10B | $15.6k | $34.7k | $101.5k |
+| 30B | $35.5k | $92.0k | $291.7k |
+| 100B | **$105.2k** | $294.6k | $956.8k |
+| 200B | $205.9k | $584.0k | $1,908.4k |
 
 ## 3. Index byte budget
 
@@ -386,6 +385,7 @@ Nothing is paid, and no cloud account with a card is used. Compute comes from:
 - Shards from encoder cluster IDs; coordinator, replicas, hedging, partial results.
 - Train the router on exhaustive-search results for a large query sample; compare with statistical selection (D08). Fit X1, X2, X4, X5.
 - **Exit:** ≥ 95% of exhaustive recall@10 inside the cost model's budget; learned router probes less than the statistical one at equal recall, or the report says it does not.
+- **E5b, 21 Dec 2026 ([ROUTING.md](ROUTING.md)):** 95% of the exhaustive top 10 takes 35.4% of MS MARCO and 53.1% of FineWeb with the learned router at 1,024 ranges (bound order: 60%+). The share falls only as R^-0.05 to R^-0.07 with more ranges. The exit fails at 100 queries/s; next are billion-page shards (law S3) and routers that read the query text.
 - **First experiment done, 18 Dec 2026 ([RESULTS.md](RESULTS.md)).** A LightGBM router over 64 topical ranges of MS MARCO, trained on 90K queries:
   - It needs half the ranges of score-bound order or a statistical router for the same recall of the exhaustive top 10. At 8 ranges it recovers 77.5%, against 64.7% for bound order.
   - At equal judged quality that is ~1.3x less CPU.

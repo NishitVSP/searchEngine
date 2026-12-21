@@ -65,7 +65,9 @@ class Inputs:
     lsr_bytes_mult: float = 1.0
     lsr_ns_mult: float = 1.0
     qps: float = 100
-    probe_frac: float = 0.05        # fraction of corpus a routed query scores
+    probe_frac: float = 0.531       # fraction of corpus a routed query scores. E5b (ROUTING.md): the learned
+                                    # router keeps 95% of the exhaustive top 10 at 53.1% on FineWeb and
+                                    # 35.4% on MS MARCO, with 1,024 topical ranges (5% had been assumed)
     ns_per_doc: float = 0.388       # core-ns per probed doc (with block-max skipping)
                                     # Phase 2: 0.293 measured at 14M FineWeb pages (MS MARCO dev
                                     # questions, one laptop core, index in RAM) x 1.15 for the hybrid
@@ -139,15 +141,21 @@ def total(p):
 
 
 def break_even(p, field, hi):
-    """Largest value of `field` that keeps the total under BUDGET (others fixed)."""
-    lo = getattr(p, field)
-    if total(p) >= BUDGET:
-        return None
-    if total(replace(p, **{field: hi})) < BUDGET:
-        return math.inf
+    """Value of `field` at which the total crosses BUDGET (others fixed). Above the base when the base
+    is under budget; below it when the base is over budget (every listed input raises cost)."""
+    base = getattr(p, field)
+    under = lambda v: total(replace(p, **{field: v})) < BUDGET
+    if under(base):
+        lo, hi_ = base, hi
+        if under(hi_):
+            return math.inf
+    else:
+        lo, hi_ = base * 1e-6, base
+        if not under(lo):
+            return None
     for _ in range(60):
-        mid = (lo + hi) / 2
-        lo, hi = (mid, hi) if total(replace(p, **{field: mid})) < BUDGET else (lo, mid)
+        mid = (lo + hi_) / 2
+        lo, hi_ = (mid, hi_) if under(mid) else (lo, mid)
     return lo
 
 
@@ -165,7 +173,7 @@ RANGES = {
     "fetch_bytes": (40_000, 70_000),   # br and zstd sizes .. heavier pages
     "parse_pages_core_s": (2200, 500), # (cheap end, expensive end): fastest file .. with TLS and decompression
     "crawler_gbps": (0.6, 0.25),       # (cheap end, expensive end)
-    "probe_frac": (0.02, 0.15),
+    "probe_frac": (0.354, 0.75),      # MS MARCO at 1,024 ranges .. time not falling in proportion to share
     "gpu_docs_s": (2200, 570),        # mini at the top of the scaling range .. BERT-base (SPLADE++) at 4.4x..8.7x
     "training_usd": (300, 1500),
     "builder_docs_s": (24000, 6000),    # Phase 3 measured ~3,100 per 4-vCPU runner; x8 .. x2 for an AX102
@@ -193,7 +201,7 @@ def main():
     for f, hi in [("index_bytes", 5000), ("text_bytes", 50_000), ("ns_per_doc", 20),
                   ("probe_frac", 1.0), ("qps", 100_000), ("price_mult", 5), ("pages", 1e12)]:
         be = break_even(base, f, hi)
-        print(f"| {f} | {getattr(base, f):g} | {be:,.3g} |")
+        print(f"| {f} | {getattr(base, f):g} | {'-' if be is None else f'{be:,.3g}'} |")
 
     print("\n## Tornado (total $/month at each end of the prior range)\n")
     print("| Input | Range | Low end | High end | Swing |\n|---|---|---:|---:|---:|")

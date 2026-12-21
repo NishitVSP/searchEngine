@@ -28,3 +28,55 @@ A smoke test (64 ranges, 2,000 training questions) ran after this table was writ
 **Decision rule:**
 - `probe_frac` becomes the share at which the learned router keeps 95% of the exhaustive top 10 at the largest range count, taking the larger of MS MARCO and FineWeb. That is the plan's quality target.
 - The base value moves only to measured numbers. If finer ranges lower the share, the trend sets the range's low end, not the base.
+
+## E5b result (measured 21 Dec 2026)
+
+- **What was run:** [scripts/e5b.sh](scripts/e5b.sh) on the laptop, 10 minutes.
+- **Results:** [runs/phase5-e5b/summary.md](runs/phase5-e5b/summary.md), dollars in [runs/phase5-e5b/cost.md](runs/phase5-e5b/cost.md).
+
+**Share of the corpus scored to keep 90% / 95% of the exhaustive top 10** (6,980 MS MARCO dev questions)
+
+| Corpus | Ranges | Score-bound order | Learned router |
+|---|---:|---:|---:|
+| MS MARCO (8.8M passages) | 64 | 39.0% / 54.7% | 27.8% / 42.8% |
+| | 256 | 39.3% / 55.4% | 23.5% / 39.0% |
+| | 1,024 | 44.2% / 60.4% | 20.0% / 35.4% |
+| FineWeb (1M pages) | 64 | 65.2% / 80.6% | 44.8% / 60.5% |
+| | 256 | 73.2% / 85.9% | 40.0% / 56.3% |
+| | 1,024 | 80.9% / over 87.5% | 36.6% / 53.1% |
+
+**MS MARCO, 1,024 ranges, learned router: judged quality and time when the search stops early**
+
+| Share scored | Dev MRR@10 | DL19 nDCG@10 | DL20 nDCG@10 | Dev time vs exhaustive |
+|---:|---:|---:|---:|---:|
+| 1/32 | 0.154 | 0.459 | 0.428 | 26% |
+| 1/16 | 0.163 | 0.493 | 0.440 | 36% |
+| 1/8 | 0.173 | 0.516 | 0.446 | 54% |
+| all (exhaustive) | 0.184 | 0.506 | 0.478 | 100% (1.62 ms) |
+
+| Prediction | Predicted | Measured | Verdict |
+|---|---|---|---|
+| MS MARCO, learned, 90%: 64 / 256 / 1,024 ranges | 25-35% / 12-30% / 8-30% | 27.8% / 23.5% / 20.0% | Met |
+| MS MARCO, learned, 95%: 64 / 256 / 1,024 ranges | 35-50% / 20-45% / 15-45% | 42.8% / 39.0% / 35.4% | Met |
+| The learned router needs less than bound order everywhere | yes | yes, at every range count on both corpora | Met |
+| FineWeb, learned, 90% at 1,024 ranges | 5-30% | 36.6% | Missed |
+| MS MARCO, 1,024 ranges, 1/16: dev MRR@10 within 0.015 of exhaustive | ≥ 0.169 | 0.163 | Missed |
+
+**Findings:**
+- **Keeping 95% of the exhaustive top 10 takes a third to a half of the corpus, not 5%.**
+  - The learned router needs 35.4% on MS MARCO and 53.1% on FineWeb at 1,024 ranges. Bound order needs 60% and more.
+  - FineWeb is harder: a question's best web pages are spread over more ranges than its best MS MARCO passages.
+- **More ranges help only slowly.** From 64 to 1,024 ranges, the share for 95% falls as R^-0.07 on MS MARCO and R^-0.05 on FineWeb. At 100,000 ranges that would still be about 26% and 43%.
+- **Judged quality is more forgiving than overlap with the exhaustive top 10.** At 1/8 of the corpus:
+  - DL19 is at the exhaustive level (0.516 vs 0.506);
+  - dev MRR@10 loses 0.011 and DL20 0.032.
+- **Time does not fall in proportion to the share.** At 1/8 of the corpus a routed query takes 54% of exhaustive time (35% at 64 ranges).
+  - Exhaustive search already skips most pages: it fully scores 1.3% of them.
+  - The router sends a query to the ranges where competition is hardest.
+- **The cost model takes the rule's value: `probe_frac` 0.531 (range 0.354-0.75).**
+  - **$105,172/month at 100 queries/s; P(< $30k) 0%.**
+  - The claim holds up to 20 queries/s, or at 100 queries/s if time per scored page falls to 0.078 ns (5x below the 14M-page measurement).
+- **What could bring it back (not priced; each needs its own measurement):**
+  - **Larger shards.** Time per page falls as n^-0.31 (law S3, measured from 10K to 40M pages). If that holds to one 7.1B-page shard per server, routed search at 53% would cost $24.4k and exhaustive search $36.2k. That is a 175x extrapolation.
+  - **Better routers.** This router sees only per-range score statistics. Query-text features, or a central sample index (ReDDE-style), are untested.
+  - **A judged-quality target** instead of 95% of the exhaustive top 10: 1/8 of the corpus costs $33.2k. That is still over $30k, before counting that time falls slower than the share.
