@@ -131,3 +131,51 @@ Re-ranking needs the top 1,000, which costs more per query because the k-th best
 - The quality target compares like with like: routed against the same ranker over the whole index.
 - The hybrid enters the base case only if, at 50 queries/s, it keeps the bill under $30,000. The bill must include its time, the vector bytes, the GPUs that encode pages and the CPU that encodes queries.
 - Otherwise it is offered as a priced quality tier, and BM25 stays the base.
+
+## E7b results (22 Dec 2026, laptop, 8.8M passages, int8 page vectors)
+
+Each cell shows DL19 nDCG@10 / DL20 nDCG@10 / dev MRR@10. Time is single-threaded per query, in units of an exhaustive 95%-pruned BM25 search at k=10 (1.73 ms; today's base case runs at 0.526 of it). Run data: [runs/phase7-e7b](runs/phase7-e7b).
+
+| Candidates | Share of index | BM25 alone | Re-ranked | Loss vs re-ranked whole index | Time |
+|---:|---:|---|---|---:|---:|
+| 100 | 1/16 | 0.443 / 0.387 / 0.149 | 0.565 / 0.520 / 0.243 | 0.136 | 0.43 |
+| 100 | 2/16 | 0.478 / 0.447 / 0.163 | 0.645 / 0.617 / 0.279 | 0.056 | 0.59 |
+| 100 | 3/16 | 0.500 / 0.466 / 0.170 | 0.688 / 0.633 / 0.295 | 0.028 | 0.70 |
+| 100 | 5/16 | 0.495 / 0.474 / 0.177 | 0.698 / 0.649 / 0.309 | 0.014 | 0.89 |
+| 100 | **8/16** | 0.504 / 0.476 / 0.181 | 0.707 / 0.647 / 0.318 | **0.005** | **1.07** |
+| 100 | 16/16 | 0.506 / 0.477 / 0.184 | 0.701 / 0.641 / 0.324 | 0 | 1.68 |
+| 1,000 | 1/16 | 0.443 / 0.387 / 0.149 | 0.583 / 0.542 / 0.255 | 0.151 | 0.75 |
+| 1,000 | 3/16 | 0.500 / 0.466 / 0.170 | 0.691 / 0.651 / 0.312 | 0.041 | 1.27 |
+| 1,000 | 5/16 | 0.495 / 0.474 / 0.177 | 0.704 / 0.682 / 0.327 | 0.019 | 1.61 |
+| 1,000 | **8/16** | 0.504 / 0.476 / 0.181 | 0.718 / 0.692 / 0.337 | **0.006** | **1.98** |
+| 1,000 | 16/16 | 0.506 / 0.477 / 0.184 | 0.723 / 0.693 / 0.343 | 0 | 3.05 |
+
+**Priced at 100B pages** ([python/e7_cost.py](python/e7_cost.py)). Each setting changes three inputs of the base case:
+- its time becomes `probe_frac`;
+- `index_bytes` grows by 384 for the vectors;
+- the page GPUs also run the dense encoder (about 1,290 pages/s each at 512 tokens, from E7a's 134K tokens/s).
+
+| Setting | Meets the like-for-like target | $/month at 50 q/s | at 100 q/s |
+|---|---|---:|---:|
+| Base: BM25, top 10, 5/16 | yes | **28,819** | 46,439 |
+| Hybrid, top 100, 8/16 | yes (0.005) | 49,281 | 85,255 |
+| Hybrid, top 1,000, 8/16 | yes (0.006) | 80,116 | 146,924 |
+| Hybrid, top 100, 2/16 | no (0.056 short of its own whole-index run) | 33,129 | 52,952 |
+| Hybrid, top 100, 1/16 | no (0.136 short) | 33,129 | 41,939 |
+
+**What it shows**
+
+1. **Re-ranking makes routing harder.** BM25 alone met the target at 5/16 (E5d). Its re-ranked version needs 8/16, because the vectors promote pages that BM25 ranked far down, and those are spread over more ranges.
+2. **Deep candidate lists are expensive.** The top 1,000 costs 3.05x the top 10 over the whole index (the k-th score that drives skipping is lower); the top 100 costs 1.68x.
+3. **Under the like-for-like target, the hybrid does not fit the budget.** The cheapest setting that meets it costs $49.3k at 50 q/s. By the rule fixed before the run, **BM25 stays the base case** and the hybrid is a priced quality tier.
+4. **Against exhaustive BM25, even the cheapest hybrid is better.** At 1/16 of the index and the top 100, it scores 0.565 / 0.520 / 0.243 against exhaustive BM25's 0.506 / 0.477 / 0.184, using less CPU than today's base (0.43 vs 0.526). Its extra cost is storage: the int8 vectors make the index fleet storage-bound ($33.1k).
+
+**Predictions:** 4 of 5 held.
+
+| Prediction | Predicted | Measured | Held? |
+|---|---|---|---|
+| Exhaustive k=1,000 vs the unit | 2.5-5x | 3.05x | yes |
+| Exhaustive k=100 vs the unit | 1.3-2.5x | 1.68x | yes |
+| Smallest share within 0.01, top 1,000 | 6/16-8/16 | 8/16 | yes |
+| 1/16, top 1,000, vs exhaustive BM25 | ≥ 0.10 better on every set | +0.077 / +0.065 / +0.071 | **no** |
+| Time of the setting meeting the target, top 1,000 | ≥ 1.0x | 1.98x | yes |
