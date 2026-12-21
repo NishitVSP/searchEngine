@@ -360,3 +360,8 @@ The 1-bit hybrid's gain over BM25, as a straight line in log10(N):
   - its straight line in log10(N), over 3M, 10M and 138M, reads at least +0.02 at 100B on both.
 - Otherwise the verdict stands.
 - Either way, routing at this size is not tested here.
+
+**Moved to free GitHub runners (22 Dec 2026, before any result):** the laptop's disk filled during the corpus conversion. The predictions above stand. Three things change in how the run is done ([.github/workflows/e7f.yml](.github/workflows/e7f.yml)):
+- **Sharding:** 14 runners each fetch 5 of the corpus's 70 files by byte range and index their ~10M passages. Each shard scores BM25 with its own statistics, and the 138M top 100 is merged by score, as Phase 3 did.
+- **Encoding:** the candidates are encoded on a CPU, in float32.
+- **int8 scale:** taken from the candidates' own range per dimension, not from E7a's sample.

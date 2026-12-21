@@ -8,6 +8,7 @@ usage:
   e7_v2.py topics DIR                          DIR/{dl21,dl22}.tsv (judged queries) and .qrels (packed ids)
   e7_v2.py subset N SRC.jsonl.zst DIR OUT.jsonl.zst   every judged passage plus random ones, about N in all
   e7_v2.py texts SRC.jsonl.zst OUT.jsonl RUN...       the text of every passage the runs name
+  e7_v2.py mergeruns OUT K RUN...                     top K per query over shard runs, by score
   e7_v2.py rerank DIR TEXTS.jsonl E7A RUN_IN SET RUN_OUT_PREFIX   top 100 re-ranked: f16, int8, bin
 """
 
@@ -104,6 +105,19 @@ def subset(n, src, d, out):
     print(f"subset {kept:,} passages ({len(j):,} judged)", flush=True)
 
 
+def mergeruns(out, k, runs):
+    """Top k per query over shard runs, by score (each shard scores with its own statistics)."""
+    best = {}
+    for r in runs:
+        for line in open(r):
+            qid, _, x, _, sc, _ = line.split()
+            best.setdefault(qid, []).append((float(sc), int(x)))
+    with open(out, "w") as f:
+        for qid, rows in best.items():
+            for r, (sc, x) in enumerate(sorted(rows, key=lambda t: (-t[0], t[1]))[:k]):
+                f.write(f"{qid} Q0 {x} {r + 1} {sc:.6f} merged\n")
+
+
 def texts(src, out, runs):
     want = set()
     for r in runs:
@@ -144,7 +158,8 @@ def rerank(d, texts_path, e7a, run_in, s, prefix):
         if not qcache.exists():
             np.save(qcache, m.encode([t for _, t in qs], query=True))
     q = np.load(qcache).astype(np.float32)
-    scale = np.load(Path(e7a) / "bge-int8-scale.npy")
+    f = Path(e7a) / "bge-int8-scale.npy"  # E7a's per-dimension int8 scale; else the candidates' own range
+    scale = np.load(f) if f.exists() else np.abs(vec.astype(np.float32)).max(axis=0) / 127.0
     run = {}
     for line in open(run_in):
         qid, _, x, r, *_ = line.split()
@@ -172,6 +187,8 @@ if __name__ == "__main__":
         topics(sys.argv[2])
     elif c == "subset":
         subset(int(sys.argv[2]), sys.argv[3], sys.argv[4], sys.argv[5])
+    elif c == "mergeruns":
+        mergeruns(sys.argv[2], int(sys.argv[3]), sys.argv[4:])
     elif c == "texts":
         texts(sys.argv[2], sys.argv[3], sys.argv[4:])
     elif c == "rerank":

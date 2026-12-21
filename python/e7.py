@@ -53,7 +53,9 @@ class Bge:
         from transformers import AutoModel, AutoTokenizer
         self.torch = torch
         self.tok = AutoTokenizer.from_pretrained(BGE)
-        self.model = AutoModel.from_pretrained(BGE, torch_dtype=torch.float16).cuda().eval()
+        self.dev = "cuda" if torch.cuda.is_available() else "cpu"  # float16 on the GPU, float32 on a CPU
+        dtype = torch.float16 if self.dev == "cuda" else torch.float32
+        self.model = AutoModel.from_pretrained(BGE, dtype=dtype).to(self.dev).eval()
 
     def encode(self, texts, query=False, budget=32768):
         torch = self.torch
@@ -72,7 +74,7 @@ class Bge:
                 j = max(j, i + 1)
                 idx = order[i:j]
                 enc = self.tok([texts[k] for k in idx], truncation=True, max_length=256, padding=True, return_tensors="pt")
-                h = self.model(**{k: v.cuda() for k, v in enc.items()}).last_hidden_state[:, 0]
+                h = self.model(**{k: v.to(self.dev) for k, v in enc.items()}).last_hidden_state[:, 0]
                 h = torch.nn.functional.normalize(h.float(), dim=-1).half().cpu().numpy()
                 out[idx] = h
                 i = j
