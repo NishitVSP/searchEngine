@@ -338,3 +338,25 @@ The 1-bit hybrid's gain over BM25, as a straight line in log10(N):
 | 1-bit hybrid's line at 100B ≥ +0.02, all sets | ≥ +0.02 | +0.089 / +0.038 / -0.006 | **no** |
 
 **What would settle it is a bigger real corpus, not a longer line.** MS MARCO v2 has 138M passages with deep TREC judgments (DL21, DL22). The hybrid needs vectors only for BM25's candidates, about 13,000 passages for those queries, so the laptop can run it. That is E7f.
+
+## E7f: the hybrid on 138M passages (predictions fixed 22 Dec 2026, before the download)
+
+- **Corpus:** MS MARCO v2 passages (138,364,198), 15x E7e's largest. Queries are the judged TREC DL 2021 (53) and DL 2022 (76) sets, with graded judgments 0-3.
+- **Points:** the same E7e method at 3M and 10M passages (every judged passage kept, filled at random) and at the full 138M.
+- **At each point:** our BM25 over the whole index, its top 100 re-ranked by bge-small vectors (float, int8, 1 bit). Only the about 13,000 candidates per point need vectors, so the laptop GPU encodes them in minutes.
+- **Reference:** Anserini's published BM25 on this corpus is 0.446 (DL21) and 0.269 (DL22) nDCG@10, from memory of its regression pages.
+
+| Prediction | Value |
+|---|---|
+| Our BM25 at 138M | within 0.02 of 0.446 / 0.269 |
+| 1-bit hybrid at 138M | DL21 0.56-0.66, DL22 0.38-0.48 |
+| 1-bit hybrid's gain over BM25 at 138M | +0.10 to +0.20 on each set |
+| Its gain from 3M to 138M | shrinks, by less than 0.05 per 10x |
+| int8 vs 1-bit at top 100 | int8 ahead by 0.005-0.03 |
+
+**Decision rule:**
+- E7e marked the 1/16 hybrid unsupported at web scale. That verdict is reversed if two things hold:
+  - the 1-bit hybrid's gain over BM25 at 138M is at least +0.10 on both sets;
+  - its straight line in log10(N), over 3M, 10M and 138M, reads at least +0.02 at 100B on both.
+- Otherwise the verdict stands.
+- Either way, routing at this size is not tested here.
