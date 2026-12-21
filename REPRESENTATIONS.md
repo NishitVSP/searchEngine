@@ -277,3 +277,25 @@ Each cell shows DL19 / DL20 / dev. Times are medians of 5 interleaved runs, spre
 - **Above about 38 queries/s the hybrid is the cheaper one.** Below that its 7 extra GPUs cost more than the CPU it saves (at 30 queries/s: $24.3k vs $21.5k).
 - **It stays under $30k up to 59 queries/s** (the base: 54).
 - At 100 queries/s it costs $41.2k, against $46.4k for the base.
+
+## E7e: does the hybrid's lead survive a bigger corpus? (predictions fixed 22 Dec 2026, before the run)
+
+**Why this run:** E7d's case for the hybrid rests on an 8.8M-passage collection. A 100B-page index holds about 10,000 times more distractors.
+
+**Setup** ([scripts/e7e.sh](scripts/e7e.sh)):
+- Each corpus size keeps every passage judged for DL19, DL20 or dev (about 28K, relevant or not) and fills up with random passages, to 0.3M, 1M, 3M and the full 8.8M. The same queries then meet more and more distractors.
+- At each size: its own BM25 index, the exhaustive top 100, re-ranked by 1-bit and int8 vectors, and exact dense search over the same passages.
+- The gain over BM25 is fitted as a straight line in log10(N), and that line is read at 100B pages.
+- This tests the whole index, not routing: routing's own loss is a separate question.
+
+| Prediction | Value |
+|---|---|
+| BM25 nDCG@10, 0.3M to 8.8M | falls by 0.03-0.12 on DL19 and on DL20 |
+| Dense's gain over BM25 | smaller at 8.8M than at 0.3M on all three sets |
+| The 1-bit hybrid's gain over BM25 | changes by less than 0.03 between 0.3M and 8.8M, on each set |
+| BM25 recall@100 on DL19 | falls by 0.03-0.12 |
+| The 1-bit hybrid's gain line at 100B | ≥ +0.02 on all three sets |
+
+**Decision rule:**
+- If the 1-bit hybrid's gain line reads ≤ +0.01 at 100B on any set, the 1/16 hybrid is marked unsupported at web scale, whichever reading of the target is chosen.
+- Otherwise it stays the candidate for the base case under the BM25-baseline reading.

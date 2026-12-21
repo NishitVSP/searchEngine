@@ -1,7 +1,7 @@
 """Score one TREC run.
 
 usage: score.py RUN QRELS [--rel N] [--nav]
-  default: nDCG@10, MRR@10, MRR@100, Recall@1000, with relevance >= N (default 2, TREC DL) for the binary measures
+  default: nDCG@10, MRR@10, MRR@100, Recall@100, Recall@1000, with relevance >= N (default 2, TREC DL) for the binary measures
   --nav:   navigational hit@1 (top result is one of the target's homepages)
 Prints JSON.
 """
@@ -13,10 +13,10 @@ from ir_measures import nDCG, RR, R
 
 
 def quality(run, qrels, rel):
-    ms = [nDCG @ 10, RR(rel=rel) @ 10, RR(rel=rel) @ 100, R(rel=rel) @ 1000]
+    ms = [nDCG @ 10, RR(rel=rel) @ 10, RR(rel=rel) @ 100, R(rel=rel) @ 100, R(rel=rel) @ 1000]
     agg = ir_measures.calc_aggregate(ms, ir_measures.read_trec_qrels(qrels), ir_measures.read_trec_run(run))
     return {"nDCG@10": agg[nDCG @ 10], "MRR@10": agg[RR(rel=rel) @ 10], "MRR@100": agg[RR(rel=rel) @ 100],
-            "R@1000": agg[R(rel=rel) @ 1000]}
+            "R@100": agg[R(rel=rel) @ 100], "R@1000": agg[R(rel=rel) @ 1000]}
 
 
 def nav_hit_at_1(run, qrels):
