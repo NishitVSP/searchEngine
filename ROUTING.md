@@ -330,3 +330,32 @@ Top-10 pruning starts from a threshold of 0 and raises it as results come in. A 
 - **The floor cuts exhaustive search by 9-10% at no cost in quality.** It scores 11-13% fewer pages, and it costs one byte per term.
 - **Routed search gains less, 4%.** The router already sends a query to the ranges where its best pages are, so its threshold rises quickly anyway.
 - **Cost model by the rule:** `probe_frac` = 0.55 × 0.957 = 0.526. **$36,895/month at 100 queries/s**; under $30k up to 73 queries/s, or at 100 queries/s with time per page of 0.173 ns.
+
+## E3e result (measured 21 Dec 2026)
+
+- **What was run:** [run 50724694564](https://github.com/NishitVSP/searchEngine/actions/runs/50724694564), one free runner (AMD EPYC 7763, 15 GB of RAM). The 105M-page index is 30 GB. Results in [runs/phase3-e3e](runs/phase3-e3e).
+
+| RAM for the search process | Share of the index | Mean ms | ns per page | p99 ms | Throughput (4 threads) | Disk reads per query |
+|---|---:|---:|---:|---:|---:|---:|
+| no cap (15 GB machine) | ~47% | 21.4 | 0.204 | 185 | 103 q/s | 6.5 |
+| 8 GB | 27% | 23.3 | 0.222 | 191 | 104 q/s | 10.1 |
+| 4 GB | 13% | 31.7 | 0.302 | 213 | 78 q/s | 35.8 |
+
+| Prediction | Predicted | Measured | Verdict |
+|---|---|---|---|
+| Time per page, 4 GB cap vs none | 1.0-2.0x | 1.48x | Met |
+| 8 GB cap vs none | 1.0-1.5x | 1.09x | Met |
+| Throughput, 4 GB cap vs none | 0.5-1.0x | 0.76x | Met |
+
+**Findings:**
+- **Uncapped, this runner reproduces E3c on another CPU:** 0.204 ns per page against 0.205.
+- **At a quarter of the index in RAM, search barely slows (1.09x). At an eighth, it is 1.48x slower.**
+  - The extra time is disk reads: 29 more per query at 0.35 ms each.
+  - That is the speed of the runner's network-attached SSD. Local NVMe reads take about 0.09 ms, which would put the 12% case near 0.229 ns (×1.15 = 0.263). That is an estimate, not a measurement.
+- **Cost model by the rule:** `ns_per_doc` = 0.302 × 1.15 = **0.347** (was 0.235).
+  - **$49,376/month at 100 queries/s.** Under $30k up to 61 queries/s, or at 100 queries/s with time per page of 0.173 ns.
+  - The rule ignores two effects that both lower the cost:
+    - **Disk speed:** with NVMe-speed reads, about $39.8k.
+    - **More RAM with more servers:** the 106 servers this base implies hold 15% of the index in RAM, not 12%.
+- **RAM share is now a design variable.** Between 12% and 27% of the index in RAM, time per page changes by 1.36x.
+  - Servers with more RAM per core, or an index small enough for a quarter of it to stay cached, are worth pricing.

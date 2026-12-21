@@ -75,10 +75,11 @@ class Inputs:
                                     # and MS MARCO dev, the cheapest setting is the unpruned index, 64 topical
                                     # ranges, learned router, 5/16 of the corpus scored: 0.55x. E3f: a safe starting
                                     # threshold (each list's 10th impact) takes that to 0.957x: 0.526. (5% had been assumed.)
-    ns_per_doc: float = 0.235       # core-ns per page of an exhaustive search (block-max skipping), in the
-                                    # largest measured shard. E3c: 0.205 at 105M FineWeb pages on a free runner's
-                                    # server CPU, x1.15 for the hybrid codec. It was 0.388 at 14M. Per-page time
-                                    # stops falling past 52M there, where the index outgrows RAM.
+    ns_per_doc: float = 0.347       # core-ns per page of an exhaustive search (block-max skipping), one query at
+                                    # a time. E3c: 0.205 at 105M FineWeb pages on a free runner with half the index
+                                    # in RAM. E3e: 0.302 with RAM capped at 12% of the index, production's share;
+                                    # x1.15 for the hybrid codec. The runner's network-attached SSD is slower than
+                                    # local NVMe (0.35 ms per extra page fault), so this leans high.
     cpu_util: float = 0.5           # headroom so one replica can carry its twin's load
     smt_gain: float = 1.31          # queries a core serves with every core busy and both hyperthreads in use, vs
                                     # one query at a time on an idle machine (how ns_per_doc is timed). E3d

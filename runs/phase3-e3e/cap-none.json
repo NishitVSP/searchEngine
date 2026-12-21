@@ -1,0 +1,21 @@
+{
+  "engine": "se",
+  "algo": "bmm",
+  "docs": 104938071,
+  "queries": 6980,
+  "latency_k": 10,
+  "p50_ms": 7.607914,
+  "p95_ms": 86.439745,
+  "p99_ms": 184.70839999999998,
+  "mean_ms": 21.397132019340926,
+  "max_ms": 814.590716,
+  "ns_per_doc": 0.20390247138563206,
+  "mean_terms": 4.445558739255015,
+  "mean_postings": 26476255.47406877,
+  "mean_evaluated": 952487.8348137536,
+  "mean_ranges": 0.0,
+  "budget_hit_share": 0.0,
+  "threads": 4,
+  "throughput_qps": 103.41596345130517,
+  "run_file": null
+}

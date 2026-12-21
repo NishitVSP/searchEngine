@@ -1,0 +1,23 @@
+	Command being timed: "./target/release/se search --index /home/runner/m20 --queries dev.tsv --threads 4 --k 10"
+	User time (seconds): 358.08
+	System time (seconds): 69.82
+	Percent of CPU this job got: 136%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 5:13.30
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 8019528
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 499768
+	Minor (reclaiming a frame) page faults: 1105525
+	Voluntary context switches: 571022
+	Involuntary context switches: 62318
+	Swaps: 0
+	File system inputs: 138464440
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

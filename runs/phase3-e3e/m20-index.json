@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "docs": 104938071,
+  "terms": 83287500,
+  "postings": 17979564268,
+  "fields": [
+    {
+      "name": "text",
+      "weight": 1.0,
+      "b": 0.4,
+      "separate": false,
+      "exact": false
+    },
+    {
+      "name": "url",
+      "weight": 10.0,
+      "b": 0.75,
+      "separate": false,
+      "exact": false
+    }
+  ],
+  "avg_field_len": [
+    367.9269792275865,
+    9.134637790321113
+  ],
+  "k1": 0.9,
+  "impact_bits": 6,
+  "score_unit": 0.23928157532132133,
+  "bytes": {
+    "doc_ids": 19307973420,
+    "impacts": 9207883919,
+    "list_meta": 2080595904,
+    "dictionary": 710342832,
+    "doc_table": 839504568
+  },
+  "bytes_per_doc": 306.3359211453391,
+  "build": {
+    "threads": 4,
+    "runs": 9,
+    "invert_seconds": 445.499752105,
+    "merge_seconds": 58.787162049,
+    "docs_per_second": 10478.2691196035
+  },
+  "doc_codec": "bp128",
+  "origin": false,
+  "rewrite": {
+    "merge": {
+      "seconds": 341.283905679,
+      "sources": [
+        "/home/runner/big/idx-0",
+        "/home/runner/big/idx-1",
+        "/home/runner/big/idx-2",
+        "/home/runner/big/idx-3",
+        "/home/runner/big/idx-4",
+        "/home/runner/big/idx-5",
+        "/home/runner/big/idx-6",
+        "/home/runner/big/idx-7",
+        "/home/runner/big/idx-8",
+        "/home/runner/big/idx-9",
+        "/home/runner/big/idx-10",
+        "/home/runner/big/idx-11",
+        "/home/runner/big/idx-12",
+        "/home/runner/big/idx-13",
+        "/home/runner/big/idx-14",
+        "/home/runner/big/idx-15",
+        "/home/runner/big/idx-16",
+        "/home/runner/big/idx-17",
+        "/home/runner/big/idx-18",
+        "/home/runner/big/idx-19"
+      ]
+    }
+  },
+  "vectors": false
+}

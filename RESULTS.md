@@ -2,6 +2,14 @@
 
 Measured numbers, phase by phase. Each feeds [cost_model.py](cost_model.py) once our own engine produces it.
 
+## Phase 3, E3e: time per page with production's share of the index in RAM (21 Dec 2026)
+
+Details in [ROUTING.md](ROUTING.md); results in [runs/phase3-e3e](runs/phase3-e3e).
+
+- **Setup:** the 105M-page index (30 GB) on a free runner, with the search process capped at 15 GB (about 47% of the index in RAM), 8 GB (27%) and 4 GB (13%). Page cache counts against the cap.
+- **Time per page:** 0.204, 0.222 and 0.302 ns. At an eighth of the index in RAM a query does 29 more disk reads, at 0.35 ms each on the runner's network-attached SSD. 3 of 3 predictions met.
+- **Cost model, by the rule fixed before the run:** `ns_per_doc` 0.347 (0.302 × 1.15). **$49,376/month at 100 queries/s; under $30k up to 61 queries/s.** With local-NVMe read times (estimated, not measured) it would be about $39.8k.
+
 ## Phase 3, E3f: a safe starting threshold (21 Dec 2026)
 
 Details in [ROUTING.md](ROUTING.md); results in [runs/phase3-e3f](runs/phase3-e3f).
