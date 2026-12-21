@@ -27,7 +27,7 @@ jobs:
       - run: pip install pyarrow huggingface_hub ir_datasets
       - uses: Swatinem/rust-cache@v2
       - run: cargo build --release -q -p se
-      - run: sudo apt-get update -q && sudo apt-get install -yq linux-tools-common linux-tools-$(uname -r) || sudo apt-get install -yq linux-tools-generic
+      - run: sudo apt-get update -q && (sudo apt-get install -yq linux-tools-common linux-tools-azure linux-tools-$(uname -r) || sudo apt-get install -yq linux-tools-common linux-tools-azure || true)
       - name: Index, then profile
         run: |
           set -euo pipefail
@@ -47,7 +47,7 @@ jobs:
           ./target/release/se kth --index final > /dev/null
           ./target/release/se search --index final --queries dev.tsv --threads 1 --k 10 ${{ inputs.flags }} > results/search.json
           sudo sysctl -w kernel.perf_event_paranoid=-1 kernel.kptr_restrict=0
-          PERF=$(ls /usr/lib/linux-tools/*/perf | head -1)
+          PERF=$(find /usr/lib/linux-tools* -name perf -type f 2>/dev/null | head -1); echo "perf: $PERF"; [ -n "$PERF" ]
           $PERF record -F 4999 -g -o perf.data ./target/release/se search --index final --queries dev.tsv --threads 1 --k 10 ${{ inputs.flags }} > /dev/null
           $PERF report -i perf.data --stdio --no-children --percent-limit 0.5 --sort symbol 2>/dev/null | head -150 > results/report-flat.txt
           $PERF report -i perf.data --stdio --children --percent-limit 2 --sort symbol 2>/dev/null | grep -v "^$" | head -200 > results/report-children.txt
