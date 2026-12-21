@@ -1,6 +1,6 @@
 # A web search engine for 100 billion pages: scaling laws and cost
 
-Report as of 21 December 2026. Every number links to the experiment that measured it; each experiment's predictions and decision rule were committed before it ran.
+Report as of 22 December 2026. Every number links to the experiment that measured it; each experiment's predictions and decision rule were committed before it ran.
 
 ## The claim and where it stands
 
@@ -49,6 +49,25 @@ Written from scratch in Rust ([crates/se](crates/se)).
 | Same, at the quality target | 5/16 of the corpus, at 0.55x exhaustive time | 64 ranges | [E5c, E5d](ROUTING.md) |
 | Learned sparse index latency vs size | ~ n^0.89 (BM25: n^0.61) | 0.5M-4M pages | [LEARNED.md](LEARNED.md) section 14 |
 | Fan-out tail over 20 shards | p99 1.19x the median shard | 105M pages | [RESULTS.md](RESULTS.md), Phase 3 |
+| Query time vs candidate depth | top 100: 1.70x the top 10; top 1,000: 2.97x (whole index) | 8.8M passages | [E7b](REPRESENTATIONS.md) |
+| Share needed when vectors re-rank | 8/16 for the same 0.01 target (BM25 alone: 5/16) | 64 ranges | [E7b](REPRESENTATIONS.md) |
+
+## Beyond word matching: page vectors (E7)
+
+The project owner asked whether other representations (embeddings, eigenvectors, file formats) would make a better index. Each was tested on all 8.8M MS MARCO passages ([REPRESENTATIONS.md](REPRESENTATIONS.md)):
+- **A small embedding model (bge-small, 33M parameters) beats BM25 by 0.16-0.22 nDCG@10.**
+- **BM25 finding candidates and page vectors re-ranking them matches it** without a vector index. The word index stays the only index, and each page also stores a vector.
+- **Eigenvector methods (LSI) fail at this size** (0.003). **Static embeddings** fall below BM25. **Protocol Buffers** is a file format, not a retrieval method.
+
+**What it does to the bill depends on what the quality target compares against.**
+
+| Reading of the target | Cheapest setting | Quality (DL19 / DL20 / dev) | $/month at 50 q/s |
+|---|---|---|---:|
+| Routed vs the same ranker over the whole index (the rule used so far) | BM25 alone, 5/16 of the index (the base case) | 0.495 / 0.474 / 0.177 | 28,819 |
+| Same, with vectors re-ranking | int8 vectors, top 100, 8/16 | 0.707 / 0.647 / 0.318 | 48,547 |
+| Not worse than exhaustive BM25 by more than 0.01 | **1-bit vectors (48 B), top 100, 1/16 of the index** | **0.559 / 0.510 / 0.230** | **27,256** |
+
+The third row is better than exhaustive BM25 on every set and cheaper than the base case, because a narrow search plus a re-ranker beats a wide search without one. It is confirmed by a run with predictions fixed first (E7d). It would become the base case if the owner reads the target as the third row does. The open question is how BM25's top 100 holds up at 100B pages, where there are more distractors.
 
 ## The bill at the design load (50 queries/s)
 
@@ -103,6 +122,10 @@ Query CPU = queries/s × (1 − cache hit rate) × time vs exhaustive × pages �
 | Block skipping in MaxScore (E3i) | 1.16-1.21x slower; reverted |
 | Lazy impact decoding (E3j) | no change; reverted |
 | Disk-read cost from page-fault counts (E3g, E3h) | not portable between machines |
+| LSI, eigenvectors of the word-page matrix (E7a) | 0.003 nDCG@10 on DL19: 128 topics too coarse for 8.8M passages |
+| Static embeddings (E7a) | 0.447 on DL19, below BM25's 0.506 |
+| Fusing BM25 and dense rankings, RRF (E7a) | 0.05-0.09 below letting the vectors decide |
+| Codes under 384 bytes for full-depth re-ranking (E7a) | int4, PCA-256 and 1 bit lose 0.015-0.039 |
 
 ## Reproducing
 
