@@ -121,10 +121,6 @@ pub struct Cursor<'a> {
     pub weight: u32,
     docs: [u32; BLOCK],
     imps: [u32; BLOCK],
-    /// The current block's packed impacts, decoded into `imps` on the first `score()` in it.
-    imp_data: &'a [u8],
-    imp_bits: u8,
-    imps_ready: bool,
 }
 
 impl<'a> Cursor<'a> {
@@ -141,9 +137,6 @@ impl<'a> Cursor<'a> {
             weight,
             docs: [0; BLOCK],
             imps: [0; BLOCK],
-            imp_data: &[],
-            imp_bits: 0,
-            imps_ready: false,
         };
         c.decode(0);
         c.doc = c.docs[0];
@@ -160,26 +153,8 @@ impl<'a> Cursor<'a> {
     }
 
     #[inline]
-    pub fn score(&mut self) -> u32 {
-        if !self.imps_ready {
-            self.load_imps();
-        }
+    pub fn score(&self) -> u32 {
         self.imps[self.pos] * self.weight
-    }
-
-    #[cold]
-    fn load_imps(&mut self) {
-        let n = self.len;
-        if n == BLOCK && !self.list.single() {
-            self.simd
-                .unpack(self.imp_data, self.imp_bits, &mut self.imps);
-        } else {
-            unpack_scalar(self.imp_data, self.imp_bits, &mut self.imps[..n]);
-        }
-        for x in &mut self.imps[..n] {
-            *x += 1;
-        }
-        self.imps_ready = true;
     }
 
     fn decode(&mut self, b: u32) {
@@ -207,16 +182,22 @@ impl<'a> Cursor<'a> {
             bd = e[10];
             bi = e[11];
         }
-        let used = if bd & EF_FLAG != 0 && !self.list.single() {
-            ef_decode(
+        if bd & EF_FLAG != 0 && !self.list.single() {
+            let used = ef_decode(
                 &self.simd,
                 initial,
                 data,
                 bd & !EF_FLAG,
                 &mut self.docs[..n],
-            )
+            );
+            if n == BLOCK {
+                self.simd.unpack(&data[used..], bi, &mut self.imps);
+            } else {
+                unpack_scalar(&data[used..], bi, &mut self.imps[..n]);
+            }
         } else if n == BLOCK && !self.list.single() {
-            self.simd.unpack_sorted(initial, data, bd, &mut self.docs)
+            let used = self.simd.unpack_sorted(initial, data, bd, &mut self.docs);
+            self.simd.unpack(&data[used..], bi, &mut self.imps);
         } else {
             let used = unpack_scalar(data, bd, &mut self.docs[..n]);
             let mut prev = initial;
@@ -224,11 +205,11 @@ impl<'a> Cursor<'a> {
                 prev += *d;
                 *d = prev;
             }
-            used
-        };
-        self.imp_data = &data[used..];
-        self.imp_bits = bi;
-        self.imps_ready = false;
+            unpack_scalar(&data[used..], bi, &mut self.imps[..n]);
+        }
+        for x in &mut self.imps[..n] {
+            *x += 1;
+        }
         self.len = n;
         self.block = b;
         self.pos = 0;

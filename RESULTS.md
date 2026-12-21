@@ -2,6 +2,12 @@
 
 Measured numbers, phase by phase. Each feeds [cost_model.py](cost_model.py) once our own engine produces it.
 
+## Phase 3, E3j: lazy impact decoding (21 Dec 2026): no change, reverted
+
+- **Tried:** decode a block's impacts only when a score is read from it.
+- **Measured:** 0.993x, 1.033x and 0.999x the old time, with identical results; reverted.
+- The engine spends about 14 ns per scored candidate. With E3i, this says code-level gains are small. The remaining gap to 100 queries/s under $30k is the production server's speed, which no free machine can measure.
+
 ## Phase 3, E3i: block skipping in MaxScore (21 Dec 2026): slower, reverted
 
 Details in [ROUTING.md](ROUTING.md); results in [runs/phase3-e3i](runs/phase3-e3i).

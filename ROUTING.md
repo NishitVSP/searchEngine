@@ -498,3 +498,19 @@ A cursor decodes a block's doc ids and impacts together. In MaxScore, the non-es
 | Results identical | yes |
 
 **Decision rule:** if all three ratios are below 1.0 and the results are identical, keep the change and multiply `probe_frac` by the routed ratio. Otherwise revert it.
+
+## E3j result (measured 21 Dec 2026): no change, reverted
+
+| Search | Old ms (median of 3) | New ms | New vs old | Results |
+|---|---:|---:|---:|---|
+| MS MARCO, exhaustive | 1.493 | 1.482 | 0.993 | identical |
+| FineWeb 1M, exhaustive | 0.408 | 0.421 | 1.033 | identical |
+| MS MARCO, routed at 5/16 | 0.786 | 0.786 | 0.999 | identical |
+
+Results in [runs/phase3-e3j](runs/phase3-e3j). 1 of 4 predictions met (results identical); the time ratios were predicted at 0.85-0.98.
+
+**Findings:**
+- **Decoding impacts is not where query time goes.** Skipping the impact decode for blocks that are only probed changes nothing measurable. By the rule the change was reverted.
+- **The engine spends about 14 ns per scored candidate** (MS MARCO: 1.49 ms for 105,921 candidates), and E3i showed few candidates can be skipped safely.
+  - That is a few cache misses per candidate: little left to gain from code changes of this kind.
+- **What remains for 100 queries/s** is the server, not the code: core speed, cache size and storage latency of the production machine (E3e, E3h).
