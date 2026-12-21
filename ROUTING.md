@@ -483,3 +483,18 @@ Our block-max MaxScore uses block maxima only to stop scoring a candidate early.
   - Checking the sum at every block boundary of every list cost 16-21% more time.
 - **The routed results also differed from the old build's, so the change had a bug in the anytime path.** The change was reverted, so the engine and the cost model are as before E3i. The bug was not traced.
 - **What this says about the engine:** with the floor in place, the candidates it scores are mostly ones that need scoring. Further gains need cheaper scoring per candidate (decoding, memory layout), not more skipping.
+
+## E3j: decode impacts only when a score is read (predictions fixed 21 Dec 2026, before the run)
+
+A cursor decodes a block's doc ids and impacts together. In MaxScore, the non-essential lists jump to each candidate and often miss it, and the impacts they decoded go unused.
+- **The change:** decode a block's impacts on the first `score()` call in it. Results are unchanged by construction; the exactness tests check.
+- **Run:** [scripts/e3i.sh](scripts/e3i.sh) as in E3i (old and new builds interleaved three times, with the floor). MS MARCO exhaustive and routed at 5/16, FineWeb 1M exhaustive.
+
+| Prediction | Value |
+|---|---|
+| New vs old, MS MARCO exhaustive | 0.85-0.98 |
+| New vs old, FineWeb 1M exhaustive | 0.85-0.98 |
+| New vs old, routed at 5/16 | 0.85-0.98 |
+| Results identical | yes |
+
+**Decision rule:** if all three ratios are below 1.0 and the results are identical, keep the change and multiply `probe_frac` by the routed ratio. Otherwise revert it.
