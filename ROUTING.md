@@ -353,7 +353,7 @@ Top-10 pruning starts from a threshold of 0 and raises it as results come in. A 
   - The extra time is disk reads: 29 more per query at 0.35 ms each.
   - That is the speed of the runner's network-attached SSD. Local NVMe reads take about 0.09 ms, which would put the 12% case near 0.229 ns (×1.15 = 0.263). That is an estimate, not a measurement.
 - **Cost model by the rule:** `ns_per_doc` = 0.302 × 1.15 = **0.347** (was 0.235).
-  - **$49,376/month at 100 queries/s.** Under $30k up to 61 queries/s, or at 100 queries/s with time per page of 0.173 ns.
+  - **$49,376/month at 100 queries/s.** Under $30k up to 50 queries/s, or at 100 queries/s with time per page of 0.173 ns.
   - The rule ignores two effects that both lower the cost:
     - **Disk speed:** with NVMe-speed reads, about $39.8k.
     - **More RAM with more servers:** the 106 servers this base implies hold 15% of the index in RAM, not 12%.
