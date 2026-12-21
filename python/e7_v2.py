@@ -1,0 +1,180 @@
+"""E7f (REPRESENTATIONS.md): BM25 and the hybrid on MS MARCO v2 passages (138M), TREC DL 2021 and 2022.
+
+A v2 passage id "msmarco_passage_FF_OFFSET" is packed into one u64 as FF << 40 | OFFSET (the engine takes
+numeric ids), and unpacked the same way, so no id table is stored.
+
+usage:
+  e7_v2.py convert TAR OUT.jsonl.zst          the corpus as {"id": u64, "text": ...} lines
+  e7_v2.py topics DIR                          DIR/{dl21,dl22}.tsv (judged queries) and .qrels (packed ids)
+  e7_v2.py subset N SRC.jsonl.zst DIR OUT.jsonl.zst   every judged passage plus random ones, about N in all
+  e7_v2.py texts SRC.jsonl.zst OUT.jsonl RUN...       the text of every passage the runs name
+  e7_v2.py rerank DIR TEXTS.jsonl E7A RUN_IN SET RUN_OUT_PREFIX   top 100 re-ranked: f16, int8, bin
+"""
+
+import gzip
+import json
+import subprocess
+import sys
+import tarfile
+from pathlib import Path
+
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # python -I leaves the script's folder off the path
+import e7  # noqa: E402
+
+TOTAL = 138_364_198
+SETS = {"dl21": "msmarco-passage-v2/trec-dl-2021/judged", "dl22": "msmarco-passage-v2/trec-dl-2022/judged"}
+
+
+def pack(pid):
+    _, _, f, off = pid.split("_")
+    return int(f) << 40 | int(off)
+
+
+def unpack(x):
+    return f"msmarco_passage_{x >> 40:02d}_{x & ((1 << 40) - 1)}"
+
+
+def zwriter(path):
+    f = open(path, "wb")
+    return subprocess.Popen(["zstd", "-q", "-3", "-T4", "-c"], stdin=subprocess.PIPE, stdout=f), f
+
+
+def zlines(path):
+    p = subprocess.Popen(["zstd", "-dc", str(path)], stdout=subprocess.PIPE)
+    yield from p.stdout
+    p.wait()
+
+
+def convert(tar, out):
+    z, f = zwriter(out)
+    n = 0
+    with tarfile.open(tar, "r|") as t:
+        for m in t:
+            if not m.isfile():
+                continue
+            for line in gzip.open(t.extractfile(m), "rt", encoding="utf-8"):
+                d = json.loads(line)
+                z.stdin.write((json.dumps({"id": pack(d["pid"]), "text": d["passage"]}, ensure_ascii=False) + "\n").encode())
+                n += 1
+            print(f"{m.name}: {n:,} passages so far", flush=True)
+    z.stdin.close()
+    z.wait()
+    f.close()
+    print(f"converted {n:,} passages", flush=True)
+
+
+def topics(d):
+    import ir_datasets
+    d = Path(d)
+    d.mkdir(parents=True, exist_ok=True)
+    for s, name in SETS.items():
+        ds = ir_datasets.load(name)
+        with open(d / f"{s}.tsv", "w") as f:
+            for q in ds.queries_iter():
+                f.write(f"{q.query_id}\t{q.text}\n")
+        with open(d / f"{s}.qrels", "w") as f:
+            for q in ds.qrels_iter():
+                f.write(f"{q.query_id} 0 {pack(q.doc_id)} {q.relevance}\n")
+
+
+def judged(d):
+    ids = set()
+    for s in SETS:
+        for line in open(Path(d) / f"{s}.qrels"):
+            ids.add(int(line.split()[2]))
+    return ids
+
+
+def subset(n, src, d, out):
+    j = judged(d)
+    p = (n - len(j)) / (TOTAL - len(j))
+    rng = np.random.default_rng(13)
+    z, f = zwriter(out)
+    kept = 0
+    for line in zlines(src):
+        x = int(line[7:line.index(b",")])  # lines start with {"id": N,
+        if x in j or rng.random() < p:
+            z.stdin.write(line)
+            kept += 1
+    z.stdin.close()
+    z.wait()
+    f.close()
+    print(f"subset {kept:,} passages ({len(j):,} judged)", flush=True)
+
+
+def texts(src, out, runs):
+    want = set()
+    for r in runs:
+        for line in open(r):
+            want.add(int(line.split()[2]))
+    with open(out, "w", encoding="utf-8") as f:
+        for line in zlines(src):
+            x = int(line[7:line.index(b",")])
+            if x in want:
+                f.write(line.decode("utf-8"))
+    print(f"{len(want):,} candidate passages", flush=True)
+
+
+def rerank(d, texts_path, e7a, run_in, s, prefix):
+    d = Path(d)
+    cache = d / "vectors.npz"
+    tx = {}
+    for line in open(texts_path, encoding="utf-8"):
+        o = json.loads(line)
+        tx[o["id"]] = o["text"]
+    qs = [line.rstrip("\n").split("\t", 1) for line in open(d / f"{s}.tsv", encoding="utf-8")]
+    if cache.exists():
+        z = np.load(cache)
+        ids, vec = [int(x) for x in z["ids"]], z["vec"]
+    else:
+        ids, vec = [], None
+    have = {x: i for i, x in enumerate(ids)}
+    missing = [x for x in tx if x not in have]
+    qcache = d / f"q-{s}.npy"
+    if missing or not qcache.exists():
+        m = e7.Bge()
+        if missing:
+            v = m.encode([tx[x] for x in missing])
+            vec = v if vec is None else np.concatenate([vec, v])
+            ids += missing
+            np.savez(cache, ids=np.array(ids, dtype=np.uint64), vec=vec)
+            have = {x: i for i, x in enumerate(ids)}
+        if not qcache.exists():
+            np.save(qcache, m.encode([t for _, t in qs], query=True))
+    q = np.load(qcache).astype(np.float32)
+    scale = np.load(Path(e7a) / "bge-int8-scale.npy")
+    run = {}
+    for line in open(run_in):
+        qid, _, x, r, *_ = line.split()
+        if int(r) <= 100:
+            run.setdefault(qid, []).append(int(x))
+    outs = {k: open(f"{prefix}-{k}-{s}.trec", "w") for k in ("f16", "int8", "bin")}
+    for i, (qid, _) in enumerate(qs):
+        cand = run.get(qid, [])
+        if not cand:
+            continue
+        v = vec[[have[x] for x in cand]].astype(np.float32)
+        for k, w in (("f16", v), ("int8", np.clip(np.round(v / scale), -127, 127) * scale), ("bin", np.where(v >= 0, 1.0, -1.0))):
+            sc = w @ q[i]
+            for r, j in enumerate(np.argsort(-sc, kind="stable")):
+                outs[k].write(f"{qid} Q0 {cand[j]} {r + 1} {sc[j]:.6f} {k}\n")
+    for f in outs.values():
+        f.close()
+
+
+if __name__ == "__main__":
+    c = sys.argv[1]
+    if c == "convert":
+        convert(sys.argv[2], sys.argv[3])
+    elif c == "topics":
+        topics(sys.argv[2])
+    elif c == "subset":
+        subset(int(sys.argv[2]), sys.argv[3], sys.argv[4], sys.argv[5])
+    elif c == "texts":
+        texts(sys.argv[2], sys.argv[3], sys.argv[4:])
+    elif c == "rerank":
+        rerank(*sys.argv[2:8])
+    else:
+        sys.exit(__doc__)
