@@ -273,3 +273,19 @@ Quality is held within 0.01 nDCG@10 of exhaustive search on TREC DL19, DL20 and 
 - A compute-bound fleet of 74 servers holds about 12% of its index in RAM, which could make pages slower, not faster.
 - **Next measurement:** time per page in the 105M-page index with RAM capped at 12% of it, which matches production.
 - **Next lever:** per-page speed of the engine itself, profiled on the same benchmark.
+
+## E3e: time per page with production's RAM share (predictions fixed 21 Dec 2026, before the run)
+
+E3c measured 0.205 ns per page at 105M pages with about half the index in RAM. A compute-bound fleet of 74 AX102s holds about 1.1 TB of index per server against 128 GB of RAM: 12% in RAM.
+- **Run:** [.github/workflows/ramcap.yml](.github/workflows/ramcap.yml).
+  - One free runner joins E3c's 20 shard indexes again (kept from run 50705336626) into the 105M-page index.
+  - It times the MS MARCO dev questions, one at a time (latency) and four at a time (throughput), inside a cgroup capped at no limit, 8 GB (25%) and 4 GB (12%). Page cache counts against the cap. Caches are dropped and the run warmed up before each timing.
+- The runner's disk is a network-attached SSD, slower than an AX102's local NVMe, so capped timings lean high.
+
+| Prediction | Value |
+|---|---|
+| Time per page with a 4 GB cap vs no cap (single query at a time) | 1.0-2.0x |
+| With an 8 GB cap vs no cap | 1.0-1.5x |
+| Throughput (4 at a time) with a 4 GB cap vs no cap | 0.5-1.0x |
+
+**Decision rule:** `ns_per_doc` takes the 4 GB-cap time per page (× 1.15 for the hybrid codec). The disk difference is stated, not corrected for.
