@@ -98,3 +98,17 @@ The other factor in query CPU is time per scored page. It falls as shards grow (
 A test of the script on two small laptop indexes (100K and 400K pages) ran after this table was written and before it was committed; the table was not changed.
 
 **Decision rule:** `ns_per_doc` takes the time per page measured at 105M on the runner, which is the largest measured shard. Extrapolating the fitted law to billion-page shards sets the range's low end, not the base.
+
+## E5c: the share that keeps nDCG@10 within 0.01 of exhaustive (predictions fixed 21 Dec 2026, before the run)
+
+On 21 Dec 2026 the quality target was set: routed search must stay within an absolute 0.01 nDCG@10 of exhaustive search on TREC DL19, DL20 and MS MARCO dev. It replaces 95% of the exhaustive top 10. E5b measured judged quality only up to 1/8 of the corpus, where DL20 was still 0.032 short.
+- **Run:** [scripts/e5c.sh](scripts/e5c.sh), on the laptop. MS MARCO bisected index at 64, 256 and 1,024 ranges; learned router (as in E5b) and bound order. Searches stop at 1/8, 3/16, 1/4, 3/8, 1/2, 5/8, 3/4 and all of the ranges.
+- **Measure:** nDCG@10 on DL19, DL20 and dev at each share, and the dev questions' mean time against exhaustive search timed in the same run.
+
+| Prediction | Value |
+|---|---|
+| Smallest share meeting the target, learned router, best range count | 1/4-1/2 |
+| Time at that share vs exhaustive | 0.55-0.90 |
+| Bound order needs a larger share than the learned router at every range count | yes |
+
+**Decision rule:** `probe_frac` takes the time ratio (routed vs exhaustive) at the cheapest range count and share that meets the target. Time, not share, is what the CPU line prices. If no share below all of the ranges meets it, `probe_frac` = 1.0.

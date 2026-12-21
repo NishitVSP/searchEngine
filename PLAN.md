@@ -36,7 +36,7 @@ Design choices are final (see [DECISIONS.md](DECISIONS.md)). Evidence: 189 peer-
 | Latency | p99 < 500 ms, server side |
 | Freshness | all pages re-crawled every 180 days; best 5B pages every 30 days |
 | Availability | every shard on 2 servers; losing any one server fails no queries |
-| Quality | beats our own BM25 baseline; sharded search keeps ≥ 95% of exhaustive recall@10; navigational hit@1 reported |
+| Quality | beats our own BM25 baseline; routed search within an absolute 0.01 nDCG@10 of exhaustive search on TREC DL19, DL20 and MS MARCO dev (set 21 Dec 2026, replacing ≥ 95% of exhaustive recall@10); navigational hit@1 reported |
 | Cost | < $30k/month recurring, public list prices, excl. VAT, setup fees, salaries and the one-time initial crawl |
 
 ## 2. Cost model
