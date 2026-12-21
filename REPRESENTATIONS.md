@@ -179,3 +179,44 @@ Each cell shows DL19 nDCG@10 / DL20 nDCG@10 / dev MRR@10. Time is single-threade
 | Smallest share within 0.01, top 1,000 | 6/16-8/16 | 8/16 | yes |
 | 1/16, top 1,000, vs exhaustive BM25 | ≥ 0.10 better on every set | +0.077 / +0.065 / +0.071 | **no** |
 | Time of the setting meeting the target, top 1,000 | ≥ 1.0x | 1.98x | yes |
+
+## E7c (exploratory, no predictions): smaller vectors in the routed hybrid
+
+E7b's cheap corner beat exhaustive BM25 but was storage-bound by its 384-byte vectors. The same routed runs, re-ranked with smaller codes (`KIND=bin|int4|pca256 bash scripts/e7b.sh`), top 100. Run data: [runs/phase7-e7c](runs/phase7-e7c).
+
+| Code | Bytes | 1/16 | 2/16 | 3/16 | Whole index |
+|---|---:|---|---|---|---|
+| int8 | 384 | 0.565 / 0.520 / 0.243 | 0.645 / 0.617 / 0.279 | 0.688 / 0.633 / 0.295 | 0.701 / 0.641 / 0.324 |
+| int8 of 256 eigenvectors | 256 | 0.561 / 0.513 / 0.242 | 0.640 / 0.610 / 0.278 | 0.685 / 0.623 / 0.294 | 0.700 / 0.632 / 0.323 |
+| int4 | 192 | 0.561 / 0.502 / 0.236 | 0.643 / 0.596 / 0.270 | 0.682 / 0.615 / 0.286 | 0.703 / 0.622 / 0.313 |
+| **1 bit** | **48** | 0.559 / 0.510 / 0.230 | **0.635 / 0.602 / 0.263** | 0.681 / 0.615 / 0.278 | 0.693 / 0.626 / 0.304 |
+| *Exhaustive BM25, top 10* | - | *0.506 / 0.477 / 0.184* | | | |
+
+**At small shares, the code size barely matters.** 1-bit codes stay within 0.01-0.02 of int8 at 1/16-3/16, and every code beats exhaustive BM25 by 0.03-0.18. At 48 bytes a page the vectors fit in the disk the compute-bound index fleet already has: its break-even is 717 bytes a page against 367 + 48.
+
+### Timing, repeated
+
+Single runs of the routed settings drifted by up to 40% on the laptop. The worst runs came right after building codes, which pushed the index out of the page cache; the laptop's fast and slow cores, which WSL hides, are a second source. [scripts/e7b-time.sh](scripts/e7b-time.sh) repeats every setting 5 times, interleaved, and takes medians; the spread is now 2-9% ([runs/phase7-e7b-time](runs/phase7-e7b-time)). The medians agree with E7b's first run within 0.02, and BM25's own setting (top 10, 5/16) measures 0.511 (E5d: 0.553).
+
+| Candidates | 1/16 | 2/16 | 3/16 | 5/16 | 8/16 | 16/16 |
+|---:|---:|---:|---:|---:|---:|---:|
+| 10 (BM25 base) | | | | 0.511 | | |
+| 100 | **0.420** | 0.570 | 0.690 | 0.879 | 1.061 | 1.696 |
+| 1,000 | 0.740 | 1.018 | | | 1.928 | 2.966 |
+
+### Priced with the repeated times
+
+| Setting | Quality (DL19 / DL20 / dev) | vs exhaustive BM25 | vs its own whole index | $/month at 50 q/s | at 100 q/s |
+|---|---|---|---|---:|---:|
+| **Base: BM25, top 10, 5/16** | 0.495 / 0.474 / 0.177 | within 0.01 | within 0.01 | **28,819** | 46,439 |
+| Hybrid int8, top 100, 8/16 | 0.707 / 0.647 / 0.318 | +0.20 / +0.17 / +0.13 | within 0.01 | 48,547 | 84,521 |
+| **Hybrid 1-bit, top 100, 1/16** | 0.559 / 0.510 / 0.230 | **+0.05 / +0.03 / +0.05** | 0.134 short | **27,256** | **41,205** |
+| Hybrid 1-bit, top 100, 2/16 | 0.635 / 0.602 / 0.263 | +0.13 / +0.13 / +0.08 | 0.058 short | 32,395 | 51,483 |
+
+**Two readings of the quality target give two answers:**
+- **Like for like** (routed vs the same ranker over the whole index, the rule fixed before E7b): the hybrid needs half the index. It costs $48.5k, so BM25 stays the base.
+- **Against the exhaustive BM25 baseline** (the target's own wording: exhaustive full search on DL19, DL20 and dev): the 1-bit hybrid over 1/16 of the index is *better* than that baseline on every set. It is also *cheaper* than today's base, $27.3k at 50 q/s and $41.2k at 100. The re-ranker more than makes up for what the narrow routing loses.
+
+**Not yet adopted.** E7c was exploratory, with no predictions fixed before the run. Its adoption needs:
+- a confirming run with predictions fixed first, which should also try 1/32;
+- a check that BM25's top 100 from 1/16 of a 100B-page index still holds the pages the vectors need. A larger index has more distractors, which this 8.8M-passage test cannot show.
