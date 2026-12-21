@@ -208,3 +208,18 @@ E5c routed over the unpruned index. Production uses the 95%-pruned layout, which
 **Decision rule:**
 - `probe_frac` becomes the cheapest setting's time against 95%-pruned exhaustive search. `ns_per_doc` stays E3c's measurement of that layout.
 - `index_bytes` is scaled by the chosen pruning's bytes per page against 95%.
+
+## E3d: how many query threads a server's cores are worth (predictions fixed 21 Dec 2026, before the run)
+
+The cost model divides the CPU need by 16 per AX102, its physical cores. Time per page (E3c) was measured on a 4-vCPU runner with 4 queries at a time. If those vCPUs are hyperthreads, each measured "core" is half a physical core under full load, and an AX102 (16 cores, 32 threads) is worth 32 of them.
+- **Run:** [.github/workflows/threads.yml](.github/workflows/threads.yml): on one free runner, `lscpu`, then a 1M-page FineWeb index in the production layout, timed with the MS MARCO dev questions at 1, 2 and 4 threads (throughput in queries/s).
+
+| Prediction | Value |
+|---|---|
+| The runner's 4 vCPUs are 2 cores with 2 threads each | yes |
+| Throughput, 2 threads vs 1 | 1.8-2.0x |
+| Throughput, 4 threads vs 2 (the second thread on each core) | 1.1-1.4x |
+
+**Decision rule:**
+- If the vCPUs are hyperthreads, an AX102 counts as 32 measured units. Its faster cores are not counted.
+- Otherwise it counts as 16 × the measured gain from a second thread per core.

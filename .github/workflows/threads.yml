@@ -1,0 +1,57 @@
+name: threads
+
+# E3d (ROUTING.md): CPU topology of a free runner and query throughput at 1, 2 and 4 threads on a
+# 1M-page FineWeb index in the production layout. Started by hand: gh workflow run threads
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  threads:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyarrow huggingface_hub ir_datasets
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo build --release -q -p se
+      - name: Topology, index, throughput
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          lscpu > results/lscpu.txt; cat results/lscpu.txt
+          python -I -c '
+          import ir_datasets
+          with open("dev.tsv", "w") as f:
+              for q in ir_datasets.load("msmarco-passage/dev/small").queries_iter():
+                  f.write(f"{q.query_id}\t{q.text}\n")'
+          set +o pipefail
+          python -I python/fineweb_stream.py --path sample/100BT --first 0 --count 1 --limit 1000000 \
+              --tmp fwtmp --homepages /dev/null --stats /dev/null \
+            | ./target/release/se index --corpus /dev/stdin --out built --threads 4 --field text:1:0.4 --field url:10:0.75 > /dev/null
+          set -o pipefail
+          ./target/release/se rewrite --index built --out final --order bp --bp-chunk 1000000 --prune 0.95 --threads 4 > /dev/null
+          rm -rf built
+          ./target/release/se search --index final --queries dev.tsv --threads 4 --k 10 > /dev/null
+          for t in 1 2 4 1 2 4; do
+            ./target/release/se search --index final --queries dev.tsv --threads $t --k 10 > "results/t$t-$(date +%s%N).json"
+          done
+          python3 -c '
+          import json, glob, collections
+          r = collections.defaultdict(list)
+          for f in glob.glob("results/t*.json"):
+              t = int(f.split("/t")[1].split("-")[0]); d = json.load(open(f)); r[t].append((d["throughput_qps"], d["mean_ms"]))
+          out = {t: {"qps": max(x[0] for x in v), "mean_ms": min(x[1] for x in v)} for t, v in sorted(r.items())}
+          print(json.dumps(out, indent=1)); json.dump(out, open("results/summary.json", "w"), indent=1)'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: threads-results
+          path: results
+          retention-days: 30
