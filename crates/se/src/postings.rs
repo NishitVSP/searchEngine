@@ -269,19 +269,6 @@ impl<'a> Cursor<'a> {
 
     /// Largest impact in the block that would hold `target`, without decoding it
     /// (0 if the list ends before `target`).
-    /// Last doc id of the block the latest `block_max_geq(target)` looked at: every doc of this
-    /// list in [target, shallow_last()] has an impact of at most that block maximum. END past the list.
-    pub fn shallow_last(&self) -> u32 {
-        if self.list.single() {
-            return self.docs[self.len - 1];
-        }
-        if self.shallow < self.nblocks {
-            self.list.block_last(self.shallow)
-        } else {
-            END
-        }
-    }
-
     pub fn block_max_geq(&mut self, target: u32) -> u32 {
         if self.list.single() {
             return if target <= self.docs[self.len - 1] {

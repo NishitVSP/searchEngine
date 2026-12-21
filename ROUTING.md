@@ -459,3 +459,27 @@ Our block-max MaxScore uses block maxima only to stop scoring a candidate early.
 | Results identical | yes, every query |
 
 **Decision rule:** `probe_frac` is multiplied by the routed ratio (new vs old at 5/16), as in E3f.
+
+## E3i result (measured 21 Dec 2026): slower, reverted
+
+- **What was run:** [scripts/e3i.sh](scripts/e3i.sh) on the laptop. Results in [runs/phase3-e3i](runs/phase3-e3i).
+
+| Search | Old ms (median of 3) | New ms | New vs old | Pages scored, old / new | Results |
+|---|---:|---:|---:|---:|---|
+| MS MARCO, exhaustive | 1.543 | 1.859 | 1.21 | 105,921 / 104,754 | identical |
+| FineWeb 1M, exhaustive | 0.428 | 0.501 | 1.17 | 21,080 / 20,367 | identical |
+| MS MARCO, routed at 5/16 | 0.816 | 0.948 | 1.16 | 49,826 / 49,520 | different |
+
+| Prediction | Predicted | Measured | Verdict |
+|---|---|---|---|
+| MS MARCO exhaustive | 0.60-0.95 | 1.21 | Missed |
+| FineWeb 1M exhaustive | 0.60-0.95 | 1.17 | Missed |
+| Routed at 5/16 | 0.70-1.00 | 1.16 | Missed |
+| Results identical | every query | exhaustive yes, routed no | Missed |
+
+**Findings:**
+- **Block skipping saved almost nothing: about 1% fewer pages scored.**
+  - MaxScore with the safe starting threshold already leaves few candidates that a sum of block maxima can rule out.
+  - Checking the sum at every block boundary of every list cost 16-21% more time.
+- **The routed results also differed from the old build's, so the change had a bug in the anytime path.** The change was reverted, so the engine and the cost model are as before E3i. The bug was not traced.
+- **What this says about the engine:** with the floor in place, the candidates it scores are mostly ones that need scoring. Further gains need cheaper scoring per candidate (decoding, memory layout), not more skipping.

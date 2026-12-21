@@ -2,6 +2,14 @@
 
 Measured numbers, phase by phase. Each feeds [cost_model.py](cost_model.py) once our own engine produces it.
 
+## Phase 3, E3i: block skipping in MaxScore (21 Dec 2026): slower, reverted
+
+Details in [ROUTING.md](ROUTING.md); results in [runs/phase3-e3i](runs/phase3-e3i).
+
+- **Tried:** skip a stretch of documents when every list's block maximum together cannot beat the top-10 threshold.
+- **Measured:** 1.16-1.21x slower, with 1% fewer pages scored. Routed results also differed from the old build's. 0 of 4 predictions met.
+- **Reverted;** the cost model is unchanged at $46,439/month at 100 queries/s. With the safe starting threshold, the remaining candidates mostly need scoring, so further gains need cheaper scoring per candidate.
+
 ## Phase 3, E3h: the RAM cap on an Azure VM with a local SSD (21 Dec 2026)
 
 Details in [ROUTING.md](ROUTING.md); results in [runs/phase3-e3h](runs/phase3-e3h).
