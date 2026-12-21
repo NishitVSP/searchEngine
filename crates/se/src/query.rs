@@ -179,7 +179,38 @@ pub fn maxscore_into(
         .map(|c| c.doc)
         .min()
         .unwrap_or(END);
+    // Block skipping: if the block maxima of every list at `cur` sum to at most theta, no doc up to
+    // the end of the earliest of those blocks can enter the top k. A failed check is not repeated
+    // until `cur` passes that block end or theta rises.
+    let (mut checked_upto, mut checked_theta) = (0u32, u32::MAX);
     while ne < n && cur < hi {
+        if block_max && theta > 0 && (cur > checked_upto || theta != checked_theta) {
+            let mut bound = 0u32;
+            let mut end = END;
+            for c in cursors.iter_mut() {
+                let m = c.block_max_geq(cur);
+                bound += m * c.weight;
+                // a list with nothing at or after `cur` bounds nothing
+                if m > 0 {
+                    end = end.min(c.shallow_last());
+                }
+            }
+            let end = end.max(cur); // always make progress
+            if bound <= theta {
+                if end == END || end >= hi {
+                    break;
+                }
+                for c in cursors[ne..].iter_mut() {
+                    if c.doc <= end {
+                        c.next_geq(end + 1);
+                    }
+                }
+                cur = cursors[ne..].iter().map(|c| c.doc).min().unwrap_or(END);
+                continue;
+            }
+            checked_upto = end;
+            checked_theta = theta;
+        }
         let mut score = 0u32;
         let mut next = END;
         for c in cursors[ne..].iter_mut() {

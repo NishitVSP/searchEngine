@@ -442,3 +442,20 @@ fio, 4 KB random reads one at a time on the local SSD: 0.144 ms (6,827 reads/s).
 - **The decision rule leaves `ns_per_doc` at 0.322:** its measured "time per read" is not below E3g's.
   - The cost stays $46,439/month at 100 queries/s.
 - **What this shows about the claim:** time per page at production's RAM share depends on the machine more than expected, from 1.48x to 2.87x of the uncapped time. The gap to $30k at 100 queries/s cannot be closed without measuring on the production server type itself.
+
+## E3i: block skipping in MaxScore (predictions fixed 21 Dec 2026, before the run)
+
+Our block-max MaxScore uses block maxima only to stop scoring a candidate early. Every candidate the essential lists produce is still visited.
+- **The change:** at a candidate, if the block maxima of all of the query's lists sum to at most the top-k threshold, no document can enter until the earliest of those blocks ends, so the essential lists jump past it. A failed check is not repeated until that block end is passed or the threshold rises. The bounds are upper bounds, so results are exact; the exactness tests pass.
+- **Run:** [scripts/e3i.sh](scripts/e3i.sh) on the laptop. The old and new builds are interleaved three times on 6,980 MS MARCO dev questions with the safe starting threshold on, as in production. The median of each is taken and the results compared.
+  - MS MARCO bisected (unpruned), exhaustive and learned routing at 64 ranges and 5/16;
+  - FineWeb 1M bisected, exhaustive.
+
+| Prediction | Value |
+|---|---|
+| New vs old time, MS MARCO exhaustive | 0.60-0.95 |
+| New vs old time, FineWeb 1M exhaustive | 0.60-0.95 |
+| New vs old time, MS MARCO routed at 5/16 | 0.70-1.00 |
+| Results identical | yes, every query |
+
+**Decision rule:** `probe_frac` is multiplied by the routed ratio (new vs old at 5/16), as in E3f.
