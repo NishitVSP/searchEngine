@@ -271,3 +271,27 @@ The final engine's bill assumes bge-small encodes 512-token web pages at 134K to
 **Decision rule:**
 - If the measured 512-token speed is more than 20% away from 209 pages/s, the final engine is re-priced with it.
 - A 256-token price is reported as an option, not adopted, until its quality is measured.
+
+## E9b results (22 Dec 2026)
+
+bge-small on 20,000 FineWeb pages, RTX 3050 laptop, fp16 ([runs/phase9-e9b](runs/phase9-e9b/encode-speed.json)):
+
+| Max tokens | Pages/s | Tokens/s |
+|---:|---:|---:|
+| 128 | 631 | 78K |
+| 256 | 471 | 104K |
+| 512 | **317** | 111K |
+
+Pages average 666 tokens; 88%, 63% and 37% are longer than 128, 256 and 512.
+
+**Verdict by the rule fixed before the run:** 317 pages/s is 52% above the 209 assumed, so the final engine is re-priced.
+- **512 tokens:** 10 page GPUs instead of 13, and **$31,492/month at 50 queries/s** (under $30k to 46 queries/s), down from $32,395.
+- **256 tokens** would be $31,191, reported only, since its quality is unmeasured.
+
+**Predictions:** 0 of 3 held.
+
+| Prediction | Predicted | Measured | Held? |
+|---|---|---|---|
+| Pages longer than 512 tokens | 40-70% | 37% | **no** |
+| 512 tokens on the RTX 3050 | 170-260 pages/s | 317 | **no** (faster) |
+| 256 vs 512 tokens | 1.8-2.3x | 1.49x | **no** |

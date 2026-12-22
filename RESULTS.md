@@ -2,6 +2,11 @@
 
 Measured numbers, phase by phase. Each feeds [cost_model.py](cost_model.py) once our own engine produces it.
 
+## E9b: page-encoder speed on real web pages (22 Dec 2026)
+
+- bge-small runs at 317 / 471 / 631 FineWeb pages/s at 512 / 256 / 128 tokens on the laptop GPU, 52% faster at 512 than assumed.
+- The final engine is re-priced at **$31,492/month at 50 q/s** (10 page GPUs).
+
 ## E9a: a safe threshold for the top 200 (22 Dec 2026)
 
 - `se kth --k 200` stores each list's 200th-largest impact. Exact results, at 0.961x the time of the final engine's first stage.

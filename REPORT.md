@@ -97,12 +97,13 @@ On all 8.8M MS MARCO passages, inside the Rust engine ([runs/final-engine](runs/
 - **At 138M passages** (MS MARCO v2, E7g), the same re-rank of the top 200 beats BM25 by 0.16 (DL21) and 0.19 (DL22), and its lead holds to 100B by the rule fixed before the run.
 - **A new encoding was also built and tested (E8): concept terms.** A balanced sparse autoencoder turns each page into weighted concepts, indexed next to the words in one pass. It adds +0.10 to the first stage, but loses on DL19 after the re-rank, so it is not part of the final format ([CONCEPTS.md](CONCEPTS.md)).
 
-**Its bill at 50 queries/s is $32,395/month,** 8% over the budget. It is under $30k up to 44 queries/s, and costs $51.5k at 100.
+**Its bill at 50 queries/s is $31,492/month,** 5% over the budget. It is under $30k up to 46 queries/s. (First priced at $32,395; E9b then measured the page encoder at 317 web pages/s on the laptop GPU, not the 209 assumed, so it needs 10 GPUs, not 13.)
 - **Query CPU:** 1.08x the base's. The base also starts from a safe score threshold, which exists only for the top 10.
-- **GPUs:** seven more, to encode every page.
+- **GPUs:** four more, to encode every page.
 - **Base for comparison:** BM25 alone costs $28,819 and is under $30k to 54 queries/s, at much lower quality.
 - **A safe threshold for the top 200 (E9a)** gives exact results at 0.961x the time. That would make the bill $31,661, but the rule fixed beforehand required 0.95x, so the price stays $32,395.
-- **One untested saving remains:** encoding only a page's first 256 tokens, which would need about half the GPUs.
+- **Encoding only a page's first 256 tokens** would cost $31,191; its quality is unmeasured.
+- **Next (E10, [E10.md](E10.md)):** a re-ranker that reads each candidate's first 96 tokens replaces per-page encoding, plus a new query-word exchange rule. It is pre-registered with stopping rules ([E10-ADDENDUM.md](E10-ADDENDUM.md)).
 
 ## The bill at the design load (50 queries/s)
 
