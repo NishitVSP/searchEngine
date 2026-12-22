@@ -54,19 +54,15 @@ Every architecture the project has priced, recomputed by one script: [python/rec
 - E13g's 257.94 B/page has 5.3 B of margin.
 
 **4. Disk bandwidth matters for the BM25 designs.**
-- The base and FINAL read 4-8 times more per query than W, because they score 5/16 of the index instead of 1/16.
+- Per query, the base reads 4-8 times as much from disk as W, and FINAL 3-6 times. The base scores 5/16 of the index and W 1/16. FINAL also scores 1/16; why it reads more than W was not measured.
 - At 6 GB/s per server, disk bandwidth binds for both.
 - At 12 GB/s, FINAL falls to $31,492. The base is unchanged because compute binds it at the same size.
 - Neither falls under $30k.
 
-**5. 100 q/s is out of reach for every quality-valid design.**
-- The cheapest is E13g at $34,400 (view B).
-- The base would need $56,717-64,793.
-
-**6. Views A and B differ most for the BM25 base.**
+**5. 100 q/s is out of reach for every qualit**6. Views A and B differ most for the BM25 base.**
 - At 50 q/s: $37,629 frozen vs $34,693 measured.
-- At 100 q/s they differ by $8k.
-- V7 ran on a newer runner CPU (EPYC 9V45 vs 9V74), and its fresh warm-up queries showed fewer disk reads.
-- The direction of that difference is not settled. View A stays the registered number.
+- The difference comes from RAM. View A holds the query time at Stage 5's cap of 29.7 B/page: 26.98 ms per shard.
+- View B lets the fleet's own RAM set the time. At 66 servers there is 42.2 B/page and the query takes 23.31 ms.
+- View A stays the registered number.
 
 The W96 row uses an unmeasured judge speed (4,000 pairs/s, Stage 5's assumption). W96 is rejected on quality either way.
