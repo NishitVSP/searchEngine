@@ -1,0 +1,15 @@
+{
+ "pairs_per_s_trials": [
+  1022.624984793883,
+  1026.8057226179974,
+  1009.3679487266234,
+  1013.2671732657903,
+  1005.3411007997566
+ ],
+ "pairs_per_s_median": 1013.2671732657903,
+ "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+ "batch": 32,
+ "pairs_per_request": 160,
+ "prefix": 320,
+ "ms_per_request_median": 157.9050463900012
+}

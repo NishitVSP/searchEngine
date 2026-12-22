@@ -1,0 +1,35 @@
+{
+ "pages": 100000,
+ "train_pages": 80023,
+ "heldout_pages": 19977,
+ "vocab": 30522,
+ "length": {
+  "mean": 221.47504,
+  "median": 256.0,
+  "p90": 256.0,
+  "p95": 256.0,
+  "p99": 256.0,
+  "share_under_192": 0.34443,
+  "heldout_mean": 221.48530810431996
+ },
+ "entropy_bits_per_token_train": 10.563156291448248,
+ "heldout_cross_entropy_bits_per_token": 10.57073108072594,
+ "A": {
+  "file_bytes": 8890655,
+  "bytes_per_page_file": 445.044551233919,
+  "bytes_per_page": 445.044551233919,
+  "overflow_groups": 0,
+  "exact": true
+ },
+ "B": {
+  "file_bytes": 5983668,
+  "bytes_per_page_file": 299.52785703559096,
+  "bytes_per_page": 298.0002908572619,
+  "codebook_bytes": 30522,
+  "overflow_groups": 0,
+  "max_code_bits": 24,
+  "payload_bits_per_token": 10.616544004310434,
+  "exact": true
+ },
+ "ideal_static_coder_bytes_per_page_estimate": 296.73192967035294
+}
