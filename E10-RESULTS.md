@@ -259,3 +259,22 @@ The merged working pool of 320 has the first 128 protected, plus an oracle choic
 | routed | DL22 | 0.110 | 0.141 | +0.031 | 0.531 | 0.590 |
 
 **Gate (≥ .005 additional achievable R@160 on both sets): pass. E11 continues to its selector test (E11.4 B).**
+
+## E11.4 B: the selector test (interpretation fixed 22 Dec 2026, before the selector was run on any data)
+
+Constants, gates and predictions are E10-REVIEW.md's (E11.2-E11.4). [python/e11_select.py](python/e11_select.py) implements them and fixes the points the review left open:
+
+| Point | Choice |
+|---|---|
+| Prefix | The first 96 MiniLM WordPieces of the passage, i.e. what W judges. Whole words are rebuilt by joining "##" pieces. |
+| Lexical tokens and window | The engine analyzer's tokens before stopword removal (Python port of analysis.rs, Porter2 stemmer). ±5 counts these positions. |
+| Query terms | The query's distinct analyzed terms. A query with fewer than two returns W unchanged. |
+| Contextual terms | Not a query term, not a stopword, not all digits, raw token at least 3 characters. |
+| Duplicate prefixes | Normalized prefix = its token sequence. Feedback (ranks 1-32) and background (65-96) keep the highest-ranked copy of each. A copy of the candidate's own prefix never counts for it. |
+| h_s(z), b_s(z) | Feedback / background documents outside shard s with z within 5 tokens of a query term. |
+| Support | Two feedback documents on distinct shards, both outside s: one with z near query term a, the other with z near query term b ≠ a. |
+| Ablation | Same counts over all shards, with no support condition and the same query-level fallback. |
+| Shard of a passage | Its corpus file (id >> 40) // 5, i.e. 14 shards of 5 files. |
+| Metrics | R@160 at grade ≥ 2 and oracle nDCG@10, as in test A, over judged queries. |
+| Where the gates apply | Full (unrouted) mode at 138M. Routed mode is reported and checked against its own prediction. |
+| Replacement predictions | Pooled over DL21 and DL22, full mode. |
