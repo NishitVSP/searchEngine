@@ -190,8 +190,14 @@ enum Cmd {
     },
     /// E12: build a Huffman-coded prefix store from token files (SETK): the code from `train`, the pages from `tokens`.
     PrefixBuild {
+        /// Training pages for the code (SETK); or give `codebook` instead.
         #[arg(long)]
-        train: PathBuf,
+        train: Option<PathBuf>,
+        /// A frozen code: one u8 code length per vocabulary id (written with `--save-codebook`).
+        #[arg(long)]
+        codebook: Option<PathBuf>,
+        #[arg(long)]
+        save_codebook: Option<PathBuf>,
         #[arg(long)]
         tokens: PathBuf,
         #[arg(long)]
@@ -203,6 +209,13 @@ enum Cmd {
         vocab: usize,
         #[arg(long, default_value_t = 192)]
         max_tokens: usize,
+    },
+    /// E12: join prefix stores (same code) in the order given, as `se merge` joins indexes.
+    PrefixCat {
+        #[arg(long, required = true, num_args = 1..)]
+        stores: Vec<PathBuf>,
+        #[arg(long)]
+        out: PathBuf,
     },
     /// E12: decode every page of a prefix store and compare it with a token file, id for id.
     PrefixCheck {
@@ -873,21 +886,34 @@ fn main() -> Result<()> {
         }
         Cmd::PrefixBuild {
             train,
+            codebook,
+            save_codebook,
             tokens,
             out,
             tokenizer,
             vocab,
             max_tokens,
         } => {
-            let mut freq = vec![0u64; vocab];
-            for p in se::prefix::read_tokens(&train)? {
-                for t in p {
-                    *freq
-                        .get_mut(t as usize)
-                        .context("training token outside the vocabulary")? += 1;
+            let lens = match (train, codebook) {
+                (Some(train), None) => {
+                    let mut freq = vec![0u64; vocab];
+                    for p in se::prefix::read_tokens(&train)? {
+                        for t in p {
+                            *freq
+                                .get_mut(t as usize)
+                                .context("training token outside the vocabulary")? += 1;
+                        }
+                    }
+                    se::prefix::code_lengths(&freq)
                 }
+                (None, Some(cb)) => {
+                    std::fs::read(&cb).with_context(|| format!("read {}", cb.display()))?
+                }
+                _ => anyhow::bail!("give exactly one of --train and --codebook"),
+            };
+            if let Some(p) = save_codebook {
+                std::fs::write(&p, &lens)?;
             }
-            let lens = se::prefix::code_lengths(&freq);
             let mut w = se::prefix::PrefixWriter::new(
                 &lens,
                 se::prefix::fnv1a(tokenizer.as_bytes()),
@@ -898,6 +924,32 @@ fn main() -> Result<()> {
             }
             let st = w.finish(&out)?;
             println!("{}", serde_json::to_string_pretty(&st)?);
+        }
+        Cmd::PrefixCat { stores, out } => {
+            let parts: Vec<se::prefix::PrefixStore> = stores
+                .iter()
+                .map(|p| se::prefix::PrefixStore::open(p))
+                .collect::<Result<_>>()?;
+            let first = parts.first().context("no stores")?;
+            let lens = first.code().lengths().to_vec();
+            for (p, path) in parts.iter().zip(&stores) {
+                anyhow::ensure!(
+                    p.code().lengths() == lens.as_slice()
+                        && p.tokenizer == first.tokenizer
+                        && p.max_tokens == first.max_tokens,
+                    "{} has a different code, tokenizer or maximum",
+                    path.display()
+                );
+            }
+            let mut w = se::prefix::PrefixWriter::new(&lens, first.tokenizer, first.max_tokens)?;
+            let mut buf = Vec::new();
+            for p in &parts {
+                for d in 0..p.pages {
+                    p.get(d, &mut buf)?;
+                    w.push(&buf)?;
+                }
+            }
+            println!("{}", serde_json::to_string_pretty(&w.finish(&out)?)?);
         }
         Cmd::PrefixCheck { store, tokens } => {
             let s = se::prefix::PrefixStore::open(&store)?;
