@@ -796,3 +796,54 @@ At the average load (no peak), every configuration has total p99 ≤ 189 ms, one
 - At 50 q/s the A and C readings agree: storage, not CPU, sets 46 servers. B is over budget.
 - At 100 q/s they diverge. Under A, the "below FINAL at 100 q/s" condition holds against FINAL priced the same way ($50,580). Under C it holds against FINAL measured the same way ($41,036).
 - **The frozen rule (A) stays the reported one;** B and C are sensitivities. The cheapest reading is not selected.
+
+## V5 results: the caps validated, and W at 46 servers' RAM (22 Dec 2026, run 51079325371)
+
+Run data: [runs/phase10-e10/v5](runs/phase10-e10/v5), with each pass's memory-group dumps and counters in `raw/` and a summary in `memstat.json`. Setup: same shard indexes as Stage 5, same machine type (AMD EPYC 9V74, 4 vCPUs), 3 repetitions.
+
+| Cap | Setting | ms (3 reps) | Disk reads per query, latency pass | Physical read per query | KB read per major fault | File refaults per query | memory.events `max` / oom / oom_kill |
+|---|---|---|---|---:|---:|---:|---|
+| 5% (29.65 B/page) | base | 29.16, 31.70, 45.34 | 54.06, 54.03, 54.10 | 9.1 MB | 150 | 2,200 | ~29,800 / 0 / 0 |
+| 5% | W | 8.46, 10.11, 13.80 | 3.44, 6.09, 3.55 | 0.34-0.76 MB | 144-172 | 82-182 | 1,200-2,000 / 0 / 0 |
+| 29.44 B/page (46 AX102) | base | 28.89, 31.86, 31.91 | 53.57, 54.48, 54.51 | 9.1 MB | 151 | 2,220 | ~29,600 / 0 / 0 |
+| 29.44 B/page | W | **8.93, 8.79, 10.75** | **4.19, 3.42, 3.30** | 0.33-0.45 MB | 135-180 | 79-108 | 1,300-1,700 / 0 / 0 |
+
+**Rule 1, E12's RAM condition: PASS.** W's model ms at 29.44 B/page is 7.42 + 3.42 × 0.272 + 0.126 = **8.48 ms**, against the 16.86 ms limit. The raw wall-time median of 8.93 ms also passes.
+
+**Rule 2, the main run's 5% results stand: PASS.**
+- oom_kill = 0 in every pass.
+- memory.max is exactly the intended cap: 3,111,124,992 B (2,967 MiB) and 3,089,104,896 B (2,946 MiB).
+- The base reproduces: 12.30 + 54.06 × 0.272 = 27.0 model ms, against Stage 5's 26.98.
+
+**Deviation:** V5 ran no uncapped pass, so the model conversion uses Stage 5's uncapped times. The index and machine type are the same.
+
+**Predictions:** 4 of 4 measured held; 1 is estimated only.
+
+| Prediction | Predicted | Measured | Held? |
+|---|---|---|---|
+| W model ms at 29.44 B/page (incl. routing) | 8-12 | 8.48 | yes |
+| Base model ms at 5% | 23-31 | 27.0 | yes |
+| oom_kill | 0 | 0 | yes |
+| memory.events `max` > 0 at both caps | yes | 1,200-30,000 per pass | yes |
+| Anonymous memory as share of the cap at 5% | 5-35% | **not measured**: the dumps were taken between processes, where anon is 1.7 MB. Estimated from the kth tables' hash maps (5.66M + 0.53M lists): ~160 MB, ~5% | untested (estimate inside the range) |
+
+**Memory and I/O accounting** (third review, section 4):
+
+| Item | Value |
+|---|---|
+| Physical RAM allowance | 29.44 B/page = 3,089,104,896 B for 104.9M pages, with no OS or service overhead subtracted |
+| Index files on disk | postings 34.59 GB; terms 0.71 GB; docs 0.84 GB; kth 0.056 GB; rstats 0.023 GB |
+| Prefix store in the test | 20.4 GB synthetic, 194 B/page layout; compressed W192 would be 237.7 B/page, 24.9 GB |
+| Process memory | peak RSS 2.5-2.6 GB, counting mapped file pages; anonymous memory not measured during passes (~160 MB estimated, mostly kth hash maps); the routing table is mapped, 22.6 MB |
+| File cache after a pass | 2.85-2.91 GB, about 4.9% of the 58.6 GB of index + stores, or ~7.9% of the index files alone |
+| Read amplification | each major fault reads 135-180 KB from disk (readahead), against the 4 KB page faulted |
+| Physical read volume | base 9.1 MB per query, W 0.33-0.76 MB |
+| Memory pressure | constant: peak = max in every pass; PSI `some` avg60 about 3% |
+| Swap | none (memory.swap.max = 0) |
+
+**What V5 does not show:**
+- **Usable RAM below 100%.** 95% would be 27.97 B/page and 90% 26.50; neither is measured.
+- **Fresh queries.** Every pass repeats the same 1,000 queries for its warm-up and its measurement, so it may benefit from query-specific cache warming. This comes on top of the 40% result-cache rate the model already assumes.
+- **Settings that share a memory group still share its cache.** At 5% and below, the base's disk reads are the same in every repetition and order (53.4-54.5). W's vary from 3.3 to 6.1 with order, so W's 5% numbers carry some of this effect.
+
+These open points need their own pre-registered run (V6).

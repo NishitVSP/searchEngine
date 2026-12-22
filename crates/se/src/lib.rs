@@ -17,6 +17,7 @@ pub mod format;
 pub mod index;
 pub mod merge;
 pub mod postings;
+pub mod prefix;
 pub mod query;
 pub mod rewrite;
 pub mod server;

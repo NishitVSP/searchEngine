@@ -188,6 +188,43 @@ enum Cmd {
         #[arg(long, default_value_t = 10)]
         k: usize,
     },
+    /// E12: build a Huffman-coded prefix store from token files (SETK): the code from `train`, the pages from `tokens`.
+    PrefixBuild {
+        #[arg(long)]
+        train: PathBuf,
+        #[arg(long)]
+        tokens: PathBuf,
+        #[arg(long)]
+        out: PathBuf,
+        /// Tokenizer identity, e.g. "cross-encoder/ms-marco-MiniLM-L6-v2@fbf9045f".
+        #[arg(long)]
+        tokenizer: String,
+        #[arg(long, default_value_t = 30522)]
+        vocab: usize,
+        #[arg(long, default_value_t = 192)]
+        max_tokens: usize,
+    },
+    /// E12: decode every page of a prefix store and compare it with a token file, id for id.
+    PrefixCheck {
+        #[arg(long)]
+        store: PathBuf,
+        #[arg(long)]
+        tokens: PathBuf,
+    },
+    /// E12: time page lookups and decodes: sequential, `k` uniform random pages per request, or the pages listed in
+    /// `ids` (one request per line, space-separated page numbers).
+    PrefixBench {
+        #[arg(long)]
+        store: PathBuf,
+        #[arg(long)]
+        ids: Option<PathBuf>,
+        #[arg(long, default_value_t = 160)]
+        k: usize,
+        #[arg(long, default_value_t = 2000)]
+        requests: usize,
+        #[arg(long, default_value_t = 7)]
+        seed: u64,
+    },
     /// Write rstats-R.bin: per-range impact mass and maximum of every list with at least
     /// `min_df` postings, so router features (`route-features`) need not decode long lists.
     RangeStats {
@@ -833,6 +870,156 @@ fn main() -> Result<()> {
             };
             let meta = rewrite(&index, &cfg)?;
             println!("{}", serde_json::to_string_pretty(&meta)?);
+        }
+        Cmd::PrefixBuild {
+            train,
+            tokens,
+            out,
+            tokenizer,
+            vocab,
+            max_tokens,
+        } => {
+            let mut freq = vec![0u64; vocab];
+            for p in se::prefix::read_tokens(&train)? {
+                for t in p {
+                    *freq
+                        .get_mut(t as usize)
+                        .context("training token outside the vocabulary")? += 1;
+                }
+            }
+            let lens = se::prefix::code_lengths(&freq);
+            let mut w = se::prefix::PrefixWriter::new(
+                &lens,
+                se::prefix::fnv1a(tokenizer.as_bytes()),
+                max_tokens,
+            )?;
+            for p in se::prefix::read_tokens(&tokens)? {
+                w.push(&p[..p.len().min(max_tokens)])?;
+            }
+            let st = w.finish(&out)?;
+            println!("{}", serde_json::to_string_pretty(&st)?);
+        }
+        Cmd::PrefixCheck { store, tokens } => {
+            let s = se::prefix::PrefixStore::open(&store)?;
+            let want = se::prefix::read_tokens(&tokens)?;
+            anyhow::ensure!(
+                want.len() == s.pages,
+                "store has {} pages, token file {}",
+                s.pages,
+                want.len()
+            );
+            let (mut out, mut exact) = (Vec::new(), 0usize);
+            for (d, p) in want.iter().enumerate() {
+                s.get(d, &mut out)?;
+                if out == p[..p.len().min(s.max_tokens)] {
+                    exact += 1;
+                }
+            }
+            println!(
+                "{}",
+                serde_json::json!({"pages": want.len(), "exact": exact, "all_exact": exact == want.len()})
+            );
+            anyhow::ensure!(exact == want.len(), "{} pages differ", want.len() - exact);
+        }
+        Cmd::PrefixBench {
+            store,
+            ids,
+            k,
+            requests,
+            seed,
+        } => {
+            let s = se::prefix::PrefixStore::open(&store)?;
+            let reqs: Vec<Vec<usize>> = match ids {
+                Some(p) => open_lines(&p)?
+                    .lines()
+                    .map(|l| {
+                        Ok(l?
+                            .split_whitespace()
+                            .map(|x| x.parse())
+                            .collect::<Result<Vec<usize>, _>>()?)
+                    })
+                    .collect::<Result<_>>()?,
+                None => {
+                    let mut x = seed.max(1);
+                    (0..requests)
+                        .map(|_| {
+                            (0..k)
+                                .map(|_| {
+                                    x ^= x << 13;
+                                    x ^= x >> 7;
+                                    x ^= x << 17;
+                                    (x % s.pages as u64) as usize
+                                })
+                                .collect()
+                        })
+                        .collect()
+                }
+            };
+            let cpu = || {
+                let t = std::fs::read_to_string("/proc/self/stat").unwrap_or_default();
+                let f: Vec<&str> = t
+                    .rsplit(')')
+                    .next()
+                    .unwrap_or("")
+                    .split_whitespace()
+                    .collect();
+                (f.get(11).and_then(|x| x.parse::<u64>().ok()).unwrap_or(0)
+                    + f.get(12).and_then(|x| x.parse::<u64>().ok()).unwrap_or(0))
+                    as f64
+                    * 10.0
+            };
+            let mut out = Vec::with_capacity(s.max_tokens);
+            // sequential decode throughput over the whole store
+            let t = std::time::Instant::now();
+            let mut toks = 0usize;
+            for d in 0..s.pages {
+                s.get(d, &mut out)?;
+                toks += out.len();
+            }
+            let seq_s = t.elapsed().as_secs_f64();
+            // per request: lookup, payload touch, decode, timed apart
+            let (f0, c0) = (se::util::major_faults(), cpu());
+            let (mut look, mut read, mut dec, mut tot) =
+                (Vec::new(), Vec::new(), Vec::new(), Vec::new());
+            let mut bytes = 0usize;
+            let mut sink = 0u64;
+            for r in &reqs {
+                let t0 = std::time::Instant::now();
+                let spans: Vec<(&[u8], usize)> =
+                    r.iter().map(|&d| s.locate(d)).collect::<Result<_>>()?;
+                let t1 = std::time::Instant::now();
+                for (b, _) in &spans {
+                    sink = sink.wrapping_add(b.iter().map(|&x| x as u64).sum::<u64>());
+                    bytes += b.len();
+                }
+                let t2 = std::time::Instant::now();
+                for (b, n) in &spans {
+                    s.code().decode(b, *n, &mut out)?;
+                    sink = sink.wrapping_add(out.len() as u64);
+                }
+                let t3 = std::time::Instant::now();
+                look.push((t1 - t0).as_secs_f64() * 1e3);
+                read.push((t2 - t1).as_secs_f64() * 1e3);
+                dec.push((t3 - t2).as_secs_f64() * 1e3);
+                tot.push((t3 - t0).as_secs_f64() * 1e3);
+            }
+            let (faults, cpu_ms) = (se::util::major_faults() - f0, cpu() - c0);
+            let stat = |v: &mut Vec<f64>| {
+                v.sort_by(|a, b| a.total_cmp(b));
+                let m = v.iter().sum::<f64>() / v.len().max(1) as f64;
+                serde_json::json!({"mean": m, "p50": percentile(v, 50.0), "p95": percentile(v, 95.0), "p99": percentile(v, 99.0)})
+            };
+            let n = reqs.len().max(1) as f64;
+            println!(
+                "{}",
+                serde_json::to_string_pretty(&serde_json::json!({
+                    "pages": s.pages, "sequential_tokens_per_s": toks as f64 / seq_s, "sequential_pages_per_s": s.pages as f64 / seq_s,
+                    "requests": reqs.len(), "pages_per_request": reqs.iter().map(|r| r.len()).sum::<usize>() as f64 / n,
+                    "lookup_ms": stat(&mut look), "payload_ms": stat(&mut read), "decode_ms": stat(&mut dec), "total_ms": stat(&mut tot),
+                    "payload_bytes_per_request": bytes as f64 / n, "major_faults_per_request": faults as f64 / n,
+                    "cpu_ms_per_request": cpu_ms / n, "sink": sink % 2,
+                }))?
+            );
         }
         Cmd::RangeStats {
             index,
