@@ -27,10 +27,11 @@ SX135_TB = 176
 @dataclass(frozen=True)
 class Inputs:
     pages: float = 100e9
-    index_bytes: float = 367        # NVMe bytes/page of the BM25 text + URL index, unpruned (the quality target
+    index_bytes: float = 367.2      # NVMe bytes/page of the BM25 text + URL index, unpruned (the quality target
                                     # rules out 95% pruning: it alone loses 0.018 nDCG@10 on DL19, E5d).
                                     # 347 measured at 1M FineWeb pages with bisection, 95% pruning, 8-bit
-                                    # impacts and the hybrid codec (Phase 2), x1.057 for no pruning (E5d)
+                                    # impacts and the hybrid codec (Phase 2), x1.057 for no pruning (E5d); +0.2 for the router's
+                                    # per-range table (rstats-64.bin: 22.6 MB at 104.9M pages, Stage 5)
     nav_bytes: float = 22           # navigation fields kept as BM25 fields (NAVIGATION.md): site and
                                     # homepage fields +9 (FineWeb 105M, final layout 329 vs 320), link
                                     # text +13 (MS MARCO, 746 vs 733)
@@ -78,11 +79,14 @@ class Inputs:
                                     # and MS MARCO dev, the cheapest setting is the unpruned index, 64 topical
                                     # ranges, learned router, 5/16 of the corpus scored: 0.55x. E3f: a safe starting
                                     # threshold (each list's 10th impact) takes that to 0.957x: 0.526. (5% had been assumed.)
-    ns_per_doc: float = 0.322       # core-ns per page of an exhaustive search (block-max skipping), one query at
-                                    # a time, with production's 12% of the index in RAM. E3c/E3e: 21.4 ms at 105M
-                                    # FineWeb pages uncapped, plus 29.4 extra disk reads per query at a 12% cap;
-                                    # E3g: 0.272 ms per read on a local SSD (behind WSL); x1.15 for the hybrid
-                                    # codec. A datacenter NVMe would read faster.
+    ns_per_doc: float = 0.4888      # core-ns per page of an exhaustive search (block-max skipping), one query at
+                                    # a time. Stage 5 (E10-RESULTS.md), by the rule fixed before it ran: the routed
+                                    # base (top 10, 20/64) on 104.9M FineWeb pages in the production layout, with the
+                                    # search process's memory group capped at 29.7 B/page (the base fleet has ~32):
+                                    # 12.30 ms all in RAM + 54.0 extra disk reads x 0.272 ms (E3g local SSD) = 26.98 ms,
+                                    # / (probe_frac 0.526 x pages). Was 0.322 (E3e's cap, whose measured pass could use
+                                    # up to twice its cap). The hybrid codec is in the measured layout. Routing features
+                                    # (0.03 ms) and the router model (0.10 ms) per shard are not in it.
     cpu_util: float = 0.5           # headroom so one replica can carry its twin's load
     smt_gain: float = 1.31          # queries a core serves with every core busy and both hyperthreads in use, vs
                                     # one query at a time on an idle machine (how ns_per_doc is timed). E3d

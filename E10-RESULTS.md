@@ -543,3 +543,91 @@ The base is BM25, top 10, 20/64 ranges. Its gap to exhaustive BM25 depends on wh
 - Where the line lands at 100B is not clear: −0.12 to +0.08.
 - The negative extrapolation is a **risk signal, not a measurement**. It does not show that W will fall below BM25 at 100B, just as a positive line would not show that it stays above.
 - Negative values are reported as they are, not clipped.
+
+## Stage 5 results (22 Dec 2026, run 51045355503)
+
+Run data: [runs/phase10-e10/stage5](runs/phase10-e10/stage5), per-repetition files in `reps/`, pricing in [cost.md](runs/phase10-e10/stage5/cost.md) ([python/stage5_cost.py](python/stage5_cost.py)).
+
+**Setup:** 104,938,071 FineWeb pages; 34 GB index, of which the rstats table is 22.6 MB.
+- Production layout, joined from 20 shards on one runner (AMD EPYC 9V74, 4 vCPUs, 16 GB).
+- Caps: 7,121 MiB (12%) and 2,967 MiB (5%), i.e. 71.2 and 29.65 B of RAM per page.
+- Medians of 5 interleaved repetitions, 1,000 dev queries each.
+
+| Setting | ms, all in RAM | ms at 12% | ms at 5% | Disk reads per query, 12% / 5% (per repetition) | Model ms at 12% | Model ms at 5% | q/s on 4 threads at 5% |
+|---|---:|---:|---:|---|---:|---:|---:|
+| base: top 10, 20/64 | 12.30 | 32.18 | 56.34 | 18.7 (2.6-27.5) / 54.0 (53.4-54.4) | 17.39 | **26.98** | 32.1 |
+| W: top 160, 4/64 | 7.42 | 7.44 | 14.71 | 0.0 (0-0.2) / 4.0 (3.0-8.6) | 7.42 | **8.51** | 276.9 |
+| FINAL: top 200 + sketch, 4/64 | 7.96 | 7.95 | 50.48 | 0.0 / 49.2 (48.8-50.0) | 7.96 | **21.34** | 38.8 |
+
+**Routing and coordinator costs:**
+- Router features, per shard-query, from rstats: 0.020 ms all in RAM, 0.018 at 12%, 0.028 at 5%, with 0.001 disk reads per query.
+- Router model, Python LightGBM: 0.105 ms per query (p99 0.139).
+- Gather of W's 160 prefix records: 0.23 ms, with no disk reads. The 1,000 queries' records (640 MB) fit in the cap; production reads are cold.
+- Coordinator merge (Python): 1.77 ms.
+
+**Frozen rule for W:**
+- r_rel at 12% / 5% = 0.434 / 0.320; r_abs at 12% / 5% = 0.424 / 0.486.
+- **r\* = max(0.911, …) = 0.911 ≤ 0.990: W is not rejected on CPU.**
+- e10_cost.py on the cost model as it stood: $28,922 at 50 q/s (46 servers, 4 judge GPUs).
+- W96 remains suspended by Test 1.
+
+**Frozen rule for the base:**
+- `ns_per_doc` 0.322 → **0.4888**: 26.98 ms / (0.526 × 104.9M pages). The 12% value would be 0.315.
+- `index_bytes` + 0.215.
+- **The headline goes from $28,819 to $37,629 at 50 q/s** ($64,793 at 100). The base is under $30k up to 35.3 q/s.
+- Monte Carlo over the priors: P(< $30k) = 11%, median $41.9k. Applied in [cost_model.py](cost_model.py).
+
+**Predictions:** 4 of 9 held.
+
+| Prediction | Predicted | Measured | Held? |
+|---|---|---|---|
+| Router features, all in RAM / at 5% | ≤ 0.05 / ≤ 0.5 ms | 0.020 / 0.028 | yes |
+| Router model per query | 0.05-0.5 ms | 0.105 | yes |
+| r_rel at 12% / 5% | 0.70-1.00 / 0.60-1.00 | 0.434 / 0.320 | **no / no** (W is cheaper) |
+| Base model ms at 12% | 12-30 | 17.39 | yes |
+| r_abs at 12% / 5% | 0.6-1.3 / 0.7-1.8 | 0.424 / 0.486 | **no / no** (cheaper) |
+| Gather at 5% | 0.9-1.0 disk reads per record | 0.0 | **no**: the test's working set fit in cache |
+| r\* | 0.85-1.30 | 0.911 | yes |
+| Outcome | Leaning toward rejection at 5% | W not rejected; **the base moved** | **no** |
+
+**What the numbers show:**
+- **W's first stage reads 1/16 of each list; the base reads 5/16.** At production RAM, that gap is the cost: 4 disk reads per query against 54. The base's working set does not fit, W's mostly does.
+- **FINAL's 200 sketch reads per query** become about 49 disk reads at 5%, because the 5 GB sketch file no longer stays cached.
+- **At 12%, results depend on which setting ran just before** in the same memory group. The base's disk reads range from 2.6 to 27.5 per query, whereas at 5% they are stable. Settings sharing a group share its cache, so the 12% numbers are less reliable than the 5% ones.
+- **Production gather is cold.** Charging 160 reads × 0.272 ms (43.5 ms per miss) to the coordinator adds about 0.2 AX102.
+
+**RAM per page at each design's own fleet** (second review, 2.1; layouts from the cost model):
+
+| Design at 50 q/s (fleet size, RAM and time solved together) | Servers | RAM per page | % of its layout | ms per 105M shard |
+|---|---:|---:|---:|---:|
+| base | 68 AX102 | 43.5 B | 11.2% of 389 B | 23.90 |
+| FINAL | 56 AX102 | 35.8 B | 8.2% of 437 B | 19.47 |
+| W96 | 48 AX102 | 30.7 B | 5.3% of 583 B | 8.61 |
+| W192 | 56 AX102 | 35.8 B | 4.6% of 775 B | 8.47 |
+
+- That RAM covers the process's own memory too: kth tables and the term dictionary are inside the cap.
+- A fleet may not have less RAM per page than the smallest measured cap (29.65 B), because time is unmeasured there.
+
+**Re-pricing all designs at 50 / 100 q/s** (sensitivity beside the frozen rules: router features, router model, coordinator gather and merge included):
+
+| Design | 50 q/s | 100 q/s |
+|---|---:|---:|
+| base | $35,427 (frozen rule: $37,629) | $48,642 |
+| FINAL | $32,226 | $41,036 |
+| W96 (suspended by Test 1) | $29,657 | $30,259 |
+| W192 at 2,254 pairs/s (projected GEX45) | $33,195 | $34,400 |
+| W192 at 1,683 pairs/s (laptop measured) | $33,496 | $35,303 |
+
+**W192's affordable prefix bytes** (second review, 6.1; sweep of 150-386 B/page in [cost.md](runs/phase10-e10/stage5/cost.md) and below):
+
+| Inputs | Largest stored bytes/page under $30k | Fleet | Cost |
+|---|---:|---|---:|
+| Review's held-constant inputs (ratio 0.911, old ns) | 263 | 46 AX102, 6 GPUs | $29,525 |
+| Stage 5 inputs, the cost model's own server count | 263 | 46 AX102, 6 GPUs | $29,525 |
+| Stage 5 inputs, RAM floor strict (≥ 29.65 B/page measured, so ≥ 48 AX102) | **none** | 48 AX102, 6 GPUs | $30,259 at any size ≤ 263 |
+| Stage 5 inputs, RAM floor at 46 AX102 (29.44 B/page, 0.7% under the measured cap) | 263 | 46 AX102, 6 GPUs | $29,525 |
+
+**So compression alone gets W192 under $30k only if 46 servers' RAM (29.44 B per page) is enough.**
+- Stage 5 measured 29.65 B per page, and W then made only 4 disk reads per query.
+- W's compute at 50 q/s needs 40 servers, so time has room to grow there.
+- Whether 46 servers suffice is a measurement: W at a 29.44 B/page cap, added to the validation run.

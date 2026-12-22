@@ -1,6 +1,6 @@
 # A web search engine for 100 billion pages: scaling laws and cost
 
-Report as of 22 December 2026 (final engine added). Every number links to the experiment that measured it; each experiment's predictions and decision rule were committed before it ran.
+Report as of 22 December 2026 (Stage 5 capped-RAM timing added). Every number links to the experiment that measured it; each experiment's predictions and decision rule were committed before it ran.
 
 ## The claim and where it stands
 
@@ -12,20 +12,41 @@ Report as of 22 December 2026 (final engine added). Every number links to the ex
 - The fleet keeps 50% CPU headroom, so busy hours up to 100 queries/s are covered.
 - That is a launch-stage search API. Established engines are about 20x busier: Brave Search reported about 2.4 billion searches a month (~930/s), and DuckDuckGo 102 million on 11 Jan 2021 (~1,180/s).
 
+**Where it stands (22 Dec 2026, after Stage 5): not demonstrated.** The measured design closest to the budget is $29.5-29.7k, but each such configuration still has an unmet condition. The headline base engine is over budget at the design load.
+
+The base engine is routed BM25 over 5/16 of the index. Its cost for 100B pages:
+
 | Average load | Searches a day | Cost for 100B pages | Per 1,000 searches |
 |---:|---:|---:|---:|
-| 30 queries/s | 2.6M | $21,478/month | $0.27 |
-| **50 queries/s (design load)** | **4.3M** | **$28,819** | **$0.22** |
-| 100 queries/s | 8.6M | $46,439 | $0.18 |
-| 300 queries/s | 25.9M | $117,653 | $0.15 |
-| ~930 queries/s (Brave-scale) | 80.4M | $342,306 | $0.14 |
+| 30 queries/s | 2.6M | $27,351/month | $0.35 |
+| **50 queries/s (design load)** | **4.3M** | **$37,629** | **$0.29** |
+| 100 queries/s | 8.6M | $64,793 | $0.25 |
+| 300 queries/s | 25.9M | $172,715 | $0.22 |
+| ~930 queries/s (Brave-scale) | 80.4M | $514,099 | $0.21 |
 
-**Under $30k at the design load, all inputs measured except the cache rate.** Across the uncertainty ranges, though, the chance of staying under $30k at 50 queries/s is 19% (median $37.6k). The time-per-page range is wide: 0.10-0.70 ns around the measured 0.322.
+**The base engine is over $30k at the design load.** It stays under $30k up to 35 queries/s. Across the uncertainty ranges, the chance of staying under $30k at 50 queries/s is 11% (median $41.9k).
+- **Why the base moved from $28,819:** Stage 5 timed it on 105M web pages in the production layout, with RAM capped at production's share (29.7 B per page). It made 54 disk reads per query, and the time per page became 0.489 ns, not 0.322 ([E10-RESULTS.md](E10-RESULTS.md), Stage 5). The earlier RAM test (E3e) let its measured pass use up to twice its cap.
+- **Its quality margin is also zero:** with one of the three routers used in the project, it misses the 0.01 target on DL19 by 0.0008.
 
-- **Indexing, storing and crawling 100 billion pages fit easily:** they cost under $10k of the bill.
-- **What decides the claim is query CPU.** At 50 queries/s the index fleet needs 50 servers for compute, against 28 for storage; at 100, 98.
+**The closest design to the budget is W: BM25's top 160 from 1/16 of the index, re-ranked by a small cross-encoder (MiniLM) on each page's stored first tokens.** Its quality is far higher than the base's: +0.17 / +0.18 over exhaustive BM25 at 138M passages.
+- **Its first stage is cheap:** 8.6 ms per 105M pages at production RAM, a third of the base's 27 ms, because it reads 1/16 of the index instead of 5/16.
+- **What it pays for is storage, RAM and judge GPUs.** With fleet size, RAM per page and query time solved together:
+
+| Design | $/month at 50 q/s | at 100 q/s | Open condition |
+|---|---:|---:|---|
+| W, 96-token prefixes | 29,657 | 30,259 | 96 tokens lose 0.042 on long documents (Test 1): suspended |
+| W, 192-token prefixes (386 B/page) | 33,195 | 34,400 | Storage-bound |
+| W192 with prefixes compressed to ≤ 263 B/page (E12, not built) | ~29,525 | | Needs 46 servers' RAM (29.4 B/page) confirmed: it is 0.7% under the lowest measured cap |
+| FINAL (BM25 + 1-bit sketch) | 32,226 | 41,036 | |
+| Base (BM25, 5/16) | 35,427 (37,629 by the frozen rule) | 48,642 | |
+
+**Other cost facts:**
+- **W scales with load far better than the base:** at 100 queries/s, W192 is $34.4k against the base's $64.8k.
+- **Indexing, storing and crawling 100 billion pages fit easily:** under $10k of any bill.
 - **Inputs:** measured on our own engine and data, on free hardware (a laptop and GitHub's free runners), plus one Azure VM paid from student credits.
-- **One input is cited rather than measured:** a result cache answering 40% of queries, from published query-log studies. Without it, the cost at 50 queries/s is $40.6k.
+- **Not measured:**
+  - The result cache (40% of queries) is cited from published query-log studies. Without it the base costs $56.0k at 50 queries/s.
+  - GPU and server speeds are projected from the laptop and the runners.
 
 ## The engine
 
@@ -63,7 +84,7 @@ The project owner asked whether other representations (embeddings, eigenvectors,
 
 | Reading of the target | Cheapest setting | Quality (DL19 / DL20 / dev) | $/month at 50 q/s |
 |---|---|---|---:|
-| Routed vs the same ranker over the whole index (the rule used so far) | BM25 alone, 5/16 of the index (the base case) | 0.495 / 0.474 / 0.177 | 28,819 |
+| Routed vs the same ranker over the whole index (the rule used so far) | BM25 alone, 5/16 of the index (the base case) | 0.495 / 0.474 / 0.177 | 28,819 (37,629 after Stage 5) |
 | Same, with vectors re-ranking | int8 vectors, top 100, 8/16 | 0.707 / 0.647 / 0.318 | 48,547 |
 | Not worse than exhaustive BM25 by more than 0.01 | **1-bit vectors (48 B), top 100, 1/16 of the index** | **0.559 / 0.510 / 0.230** | **27,256** |
 
@@ -100,7 +121,7 @@ On all 8.8M MS MARCO passages, inside the Rust engine ([runs/final-engine](runs/
 **Its bill at 50 queries/s is $31,492/month,** 5% over the budget. It is under $30k up to 46 queries/s. (First priced at $32,395; E9b then measured the page encoder at 317 web pages/s on the laptop GPU, not the 209 assumed, so it needs 10 GPUs, not 13.)
 - **Query CPU:** 1.08x the base's. The base also starts from a safe score threshold, which exists only for the top 10.
 - **GPUs:** four more, to encode every page.
-- **Base for comparison:** BM25 alone costs $28,819 and is under $30k to 54 queries/s, at much lower quality.
+- **Base for comparison:** BM25 alone cost $28,819 before Stage 5 ($37,629 after), at much lower quality.
 - **A safe threshold for the top 200 (E9a)** gives exact results at 0.961x the time. That would make the bill $31,661, but the rule fixed beforehand required 0.95x, so the price stays $32,395.
 - **Encoding only a page's first 256 tokens** would cost $31,191; its quality is unmeasured.
 - **Next (E10, [E10.md](E10.md)):** a re-ranker that reads each candidate's first 96 tokens replaces per-page encoding, plus a new query-word exchange rule. It is pre-registered with stopping rules ([E10-ADDENDUM.md](E10-ADDENDUM.md)).
@@ -118,7 +139,7 @@ An outside design review (E10, [E10.md](E10.md)) proposed a new word-exchange ru
 
 | 8.8M passages | DL19 | DL20 | dev | $/month at 50 q/s (100B pages) |
 |---|---:|---:|---:|---:|
-| BM25 alone (routed base) | 0.495 | 0.474 | 0.177 | 28,819 |
+| BM25 alone (routed base) | 0.495 | 0.474 | 0.177 | 28,819 (37,629 after Stage 5) |
 | FINAL: BM25 + 1-bit sketch (routed) | 0.574 | 0.516 | 0.234 | 31,492 |
 | **W (routed 1/16)** | **0.597** | **0.581** | **0.275** | **28,922** |
 | W, whole index | 0.742 | 0.691 | 0.372 | |
@@ -142,13 +163,13 @@ An outside design review (E10, [E10.md](E10.md)) proposed a new word-exchange ru
 2. routed W holds at 138M;
 3. its cost holds with production's share of the index in RAM.
 
-## The bill at the design load (50 queries/s)## The bill at the design load (50 queries/s)
+## The bill at the design load (50 queries/s): the base engine
 
 [cost_model.py](cost_model.py), Hetzner list prices of 21 Dec 2026. The tables in [PLAN.md](PLAN.md) and the interactive [docs/calculator.html](docs/calculator.html) are generated from it, and CI checks they are current.
 
 | Line | Hardware | Count | $/month |
 |---|---|---:|---:|
-| Search index, 2 replicas (compute-bound) | AX102 | 50 | 15,295 |
+| Search index, 2 replicas (compute-bound) | AX102 | 74 | 22,637 |
 | Page text + link text, 2 copies | SX135 | 2 | 1,062 |
 | URL frontier, seen-set | SX135 | 1 | 531 |
 | Crawlers | AX42 | 11 | 1,330 |
@@ -157,19 +178,19 @@ An outside design review (E10, [E10.md](E10.md)) proposed a new word-exchange ru
 | Model retraining | rented GPUs | - | 600 |
 | Index builders, link sorting, routers, staging | AX102 | 7 | 2,142 |
 | Off-site copy, monitoring | B2, cloud | - | 1,050 |
-| Contingency 20% | | | 4,803 |
-| **Total** | | | **28,819** |
+| Contingency 20% | | | 6,272 |
+| **Total** | | | **37,629** |
 
-Query CPU = queries/s × (1 − cache hit rate) × time vs exhaustive × pages × time per page. With the measured values: 50 × 0.6 × 0.526 × 10^11 × 0.322 ns = 508 core-seconds per second, and twice that in cores (1,016) for headroom.
+Query CPU = queries/s × (1 − cache hit rate) × time vs exhaustive × pages × time per page. With the measured values: 50 × 0.6 × 0.526 × 10^11 × 0.4888 ns = 771 core-seconds per second, and twice that in cores (1,543) for headroom. Before Stage 5 the time per page was 0.322 ns and the total $28,819.
 
 **Measured inputs:**
 
 | Input | Value | Source |
 |---|---|---|
-| Time per page | 0.322 ns | E3c, E3e, E3g, × 1.15 for the hybrid codec |
+| Time per page | 0.4888 ns | Stage 5 (base at 29.7 B of RAM per page, 105M web pages, production layout), E3g read time |
 | Query time vs exhaustive | 0.526 | E5d, E3f |
 | Hyperthreading gain per core | 1.31x | E3d |
-| Index | 367 bytes/page | Phase 2, E5d |
+| Index | 367.2 bytes/page | Phase 2, E5d, + 0.2 for the router's range table (Stage 5) |
 | Page text | 1,115 bytes/page | Phase 1 |
 | Link text | 180 bytes/page | E6b |
 | Bytes per fetch | 50,354 | E6a |

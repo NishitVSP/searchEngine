@@ -11,14 +11,18 @@ Status: **Phase 3 (GitHub part) done: 105M pages on 20 free runners.** Numbers i
 - **Phase 3:** 105M pages as 20 shards on free GitHub runners, in 43 minutes. The laws hold on server CPUs, and waiting for the slowest shard raises p99 only 1.19x. Navigational search broke at this scale (hit@1 0.13).
 - **Navigation fixed at scale:** a separately scored homepage field with site popularity puts the homepage first for 97% of site-name queries over 105M pages. On real Bing queries, link text is what works (MRR@10 2.4x, ordinary queries unharmed). See [NAVIGATION.md](NAVIGATION.md).
 
-**Where the claim stands (21 Dec 2026)** ([REPORT.md](REPORT.md)), with search quality held within 0.01 nDCG@10 of exhaustive search on TREC DL19, DL20 and MS MARCO dev:
-- **100 billion pages for $28,819/month at 50 queries/s on average** (4.3M searches a day, peaks to 100 covered).
-- **Indexing, storing and crawling fit easily:** under $10k of that.
-- **Query CPU is the rest.** It grows with load: $46,439 at 100 queries/s, about $340k at Brave Search's scale (~930/s). That is $0.14-0.22 per 1,000 searches.
-- **All inputs are measured except a 40% result-cache rate**, which is cited from published query-log studies.
-- **Across the uncertainty ranges, the chance of staying under $30k at 50 queries/s is 19%.** Time per page on production servers is the open question.
-
-**Best so far, provisional (E10, [E10-RESULTS.md](E10-RESULTS.md)):** BM25's top 160 re-ranked by a 22M-parameter cross-encoder reading each page's first 96 tokens. Routed to 1/16 of the index it scores 0.597 / 0.581 / 0.275 (DL19 / DL20 / dev), against exhaustive BM25's 0.506 / 0.477 / 0.184, for **$28,922/month at 50 queries/s**. Scale and web-page tests are pending.
+**Where the claim stands (22 Dec 2026, after Stage 5)** ([REPORT.md](REPORT.md)): **not demonstrated.** The quality bar is search within 0.01 nDCG@10 of exhaustive search on TREC DL19, DL20 and MS MARCO dev.
+- **The base engine (routed BM25) costs $37,629/month at 50 queries/s.** It is under $30k only up to 35 queries/s.
+  - Stage 5 timed it on 105M web pages with production's share of RAM: 54 disk reads per query.
+  - The earlier $28,819 came from a RAM test whose measured pass could use up to twice its cap.
+- **Closest design: W**, BM25's top 160 from 1/16 of the index, re-ranked by a 22M-parameter cross-encoder on each page's stored first tokens.
+  - Its first stage is a third of the base's cost, and its quality is +0.17 / +0.18 over exhaustive BM25 at 138M passages.
+  - With 96-token prefixes it would cost $29,657, but 96 tokens fail on long documents.
+  - With 192 tokens it costs $33,195, because the prefixes fill the disks.
+  - Compressing those prefixes to ≤ 263 B/page (E12, not yet built) would bring it to about $29.5k, if 46 servers' RAM is confirmed by measurement.
+- **Load:** at 100 queries/s, W192 is $34.4k against the base's $64.8k.
+- **Indexing, storing and crawling fit easily:** under $10k of any bill.
+- **All inputs are measured except a 40% result-cache rate** (cited from published query-log studies) and production server and GPU speeds (projected from the laptop and runners).
 
 **Page vectors (E7, [REPRESENTATIONS.md](REPRESENTATIONS.md)):** a small embedding model beats BM25 by 0.16-0.22 nDCG@10 on all 8.8M MS MARCO passages, and re-ranking BM25's candidates with stored page vectors matches it without a vector index.
 - 1-bit vectors (48 bytes a page) re-ranking BM25's top 100 over 1/16 of the index beat *exhaustive* BM25 on every set, for $27,256/month at 50 queries/s, less than the base case.

@@ -1,0 +1,23 @@
+{
+  "engine": "se",
+  "algo": "anytime-r64-b4-routed+sketch200-fuse0.25",
+  "docs": 104938071,
+  "queries": 1000,
+  "latency_k": 100,
+  "p50_ms": 26.829966,
+  "p95_ms": 193.689078,
+  "p99_ms": 333.899772,
+  "mean_ms": 50.47955400599999,
+  "max_ms": 563.6193430000001,
+  "ns_per_doc": 0.48104137540321273,
+  "mean_terms": 4.335,
+  "mean_postings": 61317910.685,
+  "mean_evaluated": 224932.454,
+  "mean_ranges": 4.888,
+  "budget_hit_share": 0.997,
+  "floor_fallback_share": 0.223,
+  "latency_major_faults": 49.197,
+  "threads": 4,
+  "throughput_qps": 37.9997040771525,
+  "run_file": null
+}
