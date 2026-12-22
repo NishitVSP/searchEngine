@@ -8,7 +8,7 @@
    "read_mb": 6.520721886753247,
    "disk_peak_gbs": 5.649316325523495,
    "judge_gpus": 0,
-   "limit": "RAM/disk/storage"
+   "limit": "disk bandwidth, compute"
   },
   "q100": {
    "total": 56717,
@@ -31,7 +31,7 @@
    "read_mb": 5.603825726060607,
    "disk_peak_gbs": 5.524599224416301,
    "judge_gpus": 0,
-   "limit": "RAM/disk/storage"
+   "limit": "disk bandwidth"
   },
   "q100": {
    "total": 45441,
@@ -54,7 +54,7 @@
    "read_mb": 2.1742738285714287,
    "disk_peak_gbs": 2.7027169025590063,
    "judge_gpus": 6,
-   "limit": "compute"
+   "limit": "storage"
   },
   "q100": {
    "total": 34400,
@@ -77,7 +77,7 @@
    "read_mb": 2.1742738285714287,
    "disk_peak_gbs": 2.7027169025590063,
    "judge_gpus": 6,
-   "limit": "compute"
+   "limit": "storage"
   },
   "q100": {
    "total": 34400,
@@ -100,7 +100,7 @@
    "read_mb": 1.5264666043290047,
    "disk_peak_gbs": 1.4547226739255417,
    "judge_gpus": 6,
-   "limit": "compute"
+   "limit": "storage"
   },
   "q100": {
    "total": 35868,
@@ -110,7 +110,7 @@
    "read_mb": 1.5264666043290047,
    "disk_peak_gbs": 2.9094453478510833,
    "judge_gpus": 10,
-   "limit": "compute"
+   "limit": "storage"
   },
   "max_qps_under_30k": 5.0
  },
@@ -123,7 +123,7 @@
    "read_mb": 1.5264666043290047,
    "disk_peak_gbs": 1.4547226739255417,
    "judge_gpus": 12,
-   "limit": "compute"
+   "limit": "storage"
   },
   "q100": {
    "total": 39481,
@@ -133,7 +133,7 @@
    "read_mb": 1.5264666043290047,
    "disk_peak_gbs": 2.9094453478510833,
    "judge_gpus": 22,
-   "limit": "compute"
+   "limit": "storage"
   },
   "max_qps_under_30k": 5.0
  }

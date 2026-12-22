@@ -12,6 +12,7 @@ mixed-workload measurement; vendor 6.8 GB/s each sequential).
 import json
 import math
 import sys
+from dataclasses import replace
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -52,36 +53,43 @@ def price(name, q, cache=0.40, smt=1.31, judge_thr=None, coord_mult=1.0):
     judge = judge_thr if (judge and judge_thr) else judge
     coord *= coord_mult
     saved = dict(cm.INDEX_HW); cm.INDEX_HW.clear(); cm.INDEX_HW["AX102"] = saved["AX102"]
-    best = None
+    best, prev = None, []
     try:
         for S in range(2, 800, 2):
             bpp = S * 128e9 / (2 * 100e9)
+            fails = []
             t = interp(c, "model", bpp)
+            if t is None and c == "W" and bpp >= 26.50:
+                t = V7["W-bpp2944"]["model"]  # V6 measured W flat down to 26.50 B/page
             if t is None:
-                if c == "W" and bpp >= 26.50:
-                    t = V7["W-bpp2944"]["model"] + 0.0  # V6 measured W flat to 26.50 B/page
-                else:
-                    continue
+                fails.append("RAM (no measurement at less RAM per page)")
+                t = V7[f"{c}-bpp2944"]["model"]  # placeholder for the other checks; this size is refused anyway
             rd = interp(c, "read_mb", max(bpp, P_LO))
             disk_peak = SHARDS * rd * 1e6 * 2 * q * (1 - cache) / S / 1e9
             if disk_peak > DISK_GBS:
-                continue
+                fails.append("disk bandwidth")
             ns = (t + add) * 1e6 / (0.526 * DOCS)  # V7's model ms already includes routing (0.126 ms)
             if judge is None:
-                p = cm.Inputs()
-                from dataclasses import replace
-                p = replace(p, qps=q, ns_per_doc=ns, index_bytes=p.index_bytes + extra, gpu_docs_s=gpu or p.gpu_docs_s,
-                            cache_hit=cache, smt_gain=smt)
+                p = replace(cm.Inputs(), qps=q, ns_per_doc=ns, index_bytes=cm.Inputs().index_bytes + extra,
+                            gpu_docs_s=gpu or cm.Inputs().gpu_docs_s, cache_hit=cache, smt_gain=smt)
                 lines, _, _ = cm.bill(p)
                 need, tot, gpus = lines[0][2], cm.total(p), 0
+                store = cm.bill(replace(p, ns_per_doc=1e-12))[0][0][2]
             else:
                 r = e10_cost.quote(q, 1.0, extra=extra, throughput=judge, router_ms=coord, ns=ns, cache=cache, smt=smt)
                 need, tot, gpus = r["servers"], r["total"], r["judge_gpus"]
-            if S >= need:
+                store = e10_cost.quote(q, 1.0, extra=extra, throughput=judge, router_ms=coord, ns=1e-12, cache=cache, smt=smt)["servers"]
+            if S < store:
+                fails.append("storage")
+            if S < need and need > store:
+                fails.append("compute")
+            if not fails:
                 tot += (S - need) * PRICE
+                limit = prev if prev else ["compute" if need > store else "storage"]
                 best = dict(total=round(tot), servers=S, ram_bpp=bpp, model_ms=t, read_mb=rd, disk_peak_gbs=disk_peak, judge_gpus=gpus,
-                            limit="compute" if need == S else "RAM/disk/storage")
+                            limit=", ".join(limit))
                 break
+            prev = fails
     finally:
         cm.INDEX_HW.clear(); cm.INDEX_HW.update(saved)
     return best

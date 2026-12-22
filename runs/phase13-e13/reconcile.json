@@ -1,0 +1,700 @@
+[
+ {
+  "design": "Historical BM25 base (ns 0.322, before Stage 5)",
+  "quality": "superseded",
+  "A50": {
+   "total": 28819,
+   "servers": 50,
+   "hw": "AX102",
+   "judge_gpus": 0,
+   "limit": "compute"
+  },
+  "A100": {
+   "total": 46439,
+   "servers": 98,
+   "hw": "AX102",
+   "judge_gpus": 0,
+   "limit": "compute"
+  },
+  "A_max_q": 53.6,
+  "B50": {
+   "total": 34693,
+   "servers": 66,
+   "ram_bpp": 42.24,
+   "model_ms": 23.30826481500003,
+   "read_mb": 6.520721886753247,
+   "disk_peak_gbs": 5.649316325523495,
+   "judge_gpus": 0,
+   "limit": "disk bandwidth, compute"
+  },
+  "B100": {
+   "total": 56717,
+   "servers": 126,
+   "ram_bpp": 80.64,
+   "model_ms": 23.04061681500003,
+   "read_mb": 6.253345645714286,
+   "disk_peak_gbs": 5.675655619395918,
+   "judge_gpus": 0,
+   "limit": "compute"
+  },
+  "B_max_q": 32.5,
+  "B50_disk12": {
+   "total": 34693,
+   "servers": 66,
+   "ram_bpp": 42.24,
+   "model_ms": 23.30826481500003,
+   "read_mb": 6.520721886753247,
+   "disk_peak_gbs": 5.649316325523495,
+   "judge_gpus": 0,
+   "limit": "compute"
+  }
+ },
+ {
+  "design": "BM25 base, Stage 5 rule (ns 0.4888)",
+  "quality": "reference for routing",
+  "A50": {
+   "total": 37629,
+   "servers": 74,
+   "hw": "AX102",
+   "judge_gpus": 0,
+   "limit": "compute"
+  },
+  "A100": {
+   "total": 64793,
+   "servers": 148,
+   "hw": "AX102",
+   "judge_gpus": 0,
+   "limit": "compute"
+  },
+  "A_max_q": 35.3,
+  "B50": {
+   "total": 34693,
+   "servers": 66,
+   "ram_bpp": 42.24,
+   "model_ms": 23.30826481500003,
+   "read_mb": 6.520721886753247,
+   "disk_peak_gbs": 5.649316325523495,
+   "judge_gpus": 0,
+   "limit": "disk bandwidth, compute"
+  },
+  "B100": {
+   "total": 56717,
+   "servers": 126,
+   "ram_bpp": 80.64,
+   "model_ms": 23.04061681500003,
+   "read_mb": 6.253345645714286,
+   "disk_peak_gbs": 5.675655619395918,
+   "judge_gpus": 0,
+   "limit": "compute"
+  },
+  "B_max_q": 32.5,
+  "B50_disk12": {
+   "total": 34693,
+   "servers": 66,
+   "ram_bpp": 42.24,
+   "model_ms": 23.30826481500003,
+   "read_mb": 6.520721886753247,
+   "disk_peak_gbs": 5.649316325523495,
+   "judge_gpus": 0,
+   "limit": "compute"
+  }
+ },
+ {
+  "design": "FINAL (BM25 + 1-bit sketch)",
+  "quality": "incumbent",
+  "A50": {
+   "total": 32226,
+   "servers": 56,
+   "judge_gpus": 0,
+   "limit": "RAM-consistent (Stage 5)"
+  },
+  "A100": {
+   "total": 41036,
+   "servers": 80,
+   "judge_gpus": 0,
+   "limit": ""
+  },
+  "A_max_q": null,
+  "B50": {
+   "total": 32960,
+   "servers": 58,
+   "ram_bpp": 37.12,
+   "model_ms": 18.84424768854547,
+   "read_mb": 5.603825726060607,
+   "disk_peak_gbs": 5.524599224416301,
+   "judge_gpus": 0,
+   "limit": "disk bandwidth"
+  },
+  "B100": {
+   "total": 45441,
+   "servers": 92,
+   "ram_bpp": 58.88,
+   "model_ms": 16.678262234000012,
+   "read_mb": 4.16854211047619,
+   "disk_peak_gbs": 5.181679084283229,
+   "judge_gpus": 0,
+   "limit": "compute"
+  },
+  "B_max_q": 35.8,
+  "B50_disk12": {
+   "total": 31492,
+   "servers": 54,
+   "ram_bpp": 34.56,
+   "model_ms": 19.71064187036365,
+   "read_mb": 6.177939172294372,
+   "disk_peak_gbs": 6.5417511457739295,
+   "judge_gpus": 0,
+   "limit": "compute"
+  }
+ },
+ {
+  "design": "W96, fixed width (194 B)",
+  "quality": "rejected (Test 1)",
+  "A50": {
+   "total": 28922,
+   "servers": 46,
+   "hw": "AX102",
+   "judge_gpus": 4,
+   "limit": "compute"
+  },
+  "A100": {
+   "total": 45676,
+   "servers": 90,
+   "hw": "AX102",
+   "judge_gpus": 6,
+   "limit": "compute"
+  },
+  "A_max_q": 54.3,
+  "B50": {
+   "total": 27454,
+   "servers": 42,
+   "ram_bpp": 26.88,
+   "model_ms": 10.465145246000006,
+   "read_mb": 2.1742738285714287,
+   "disk_peak_gbs": 2.960118512326531,
+   "judge_gpus": 4,
+   "limit": "RAM (no measurement at less RAM per page), storage"
+  },
+  "B100": {
+   "total": 33195,
+   "servers": 56,
+   "ram_bpp": 35.84,
+   "model_ms": 10.120694336909096,
+   "read_mb": 1.7115543826839827,
+   "disk_peak_gbs": 3.4952385572096474,
+   "judge_gpus": 6,
+   "limit": "compute"
+  },
+  "B_max_q": 83.3,
+  "B50_disk12": {
+   "total": 27454,
+   "servers": 42,
+   "ram_bpp": 26.88,
+   "model_ms": 10.465145246000006,
+   "read_mb": 2.1742738285714287,
+   "disk_peak_gbs": 2.960118512326531,
+   "judge_gpus": 4,
+   "limit": "RAM (no measurement at less RAM per page), storage"
+  }
+ },
+ {
+  "design": "W192, fixed width (386 B)",
+  "quality": "rejected on documents",
+  "A50": {
+   "total": 33195,
+   "servers": 56,
+   "hw": "AX102",
+   "judge_gpus": 6,
+   "limit": "storage"
+  },
+  "A100": {
+   "total": 46880,
+   "servers": 90,
+   "hw": "AX102",
+   "judge_gpus": 10,
+   "limit": "compute"
+  },
+  "A_max_q": 0.0,
+  "B50": {
+   "total": 33195,
+   "servers": 56,
+   "ram_bpp": 35.84,
+   "model_ms": 10.120694336909096,
+   "read_mb": 1.7115543826839827,
+   "disk_peak_gbs": 1.7476192786048237,
+   "judge_gpus": 6,
+   "limit": "storage"
+  },
+  "B100": {
+   "total": 34400,
+   "servers": 56,
+   "ram_bpp": 35.84,
+   "model_ms": 10.120694336909096,
+   "read_mb": 1.7115543826839827,
+   "disk_peak_gbs": 3.4952385572096474,
+   "judge_gpus": 10,
+   "limit": "storage"
+  },
+  "B_max_q": 0.0,
+  "B50_disk12": {
+   "total": 33195,
+   "servers": 56,
+   "ram_bpp": 35.84,
+   "model_ms": 10.120694336909096,
+   "read_mb": 1.7115543826839827,
+   "disk_peak_gbs": 1.7476192786048237,
+   "judge_gpus": 6,
+   "limit": "storage"
+  }
+ },
+ {
+  "design": "W192, Huffman (237.70 B)",
+  "quality": "rejected on documents",
+  "A50": {
+   "total": 29525,
+   "servers": 46,
+   "hw": "AX102",
+   "judge_gpus": 6,
+   "limit": "storage"
+  },
+  "A100": {
+   "total": 46880,
+   "servers": 90,
+   "hw": "AX102",
+   "judge_gpus": 10,
+   "limit": "compute"
+  },
+  "A_max_q": 52.1,
+  "B50": {
+   "total": 29525,
+   "servers": 46,
+   "ram_bpp": 29.44,
+   "model_ms": 10.465145246000006,
+   "read_mb": 2.1742738285714287,
+   "disk_peak_gbs": 2.7027169025590063,
+   "judge_gpus": 6,
+   "limit": "storage"
+  },
+  "B100": {
+   "total": 34400,
+   "servers": 56,
+   "ram_bpp": 35.84,
+   "model_ms": 10.120694336909096,
+   "read_mb": 1.7115543826839827,
+   "disk_peak_gbs": 3.4952385572096474,
+   "judge_gpus": 10,
+   "limit": "compute"
+  },
+  "B_max_q": 67.0,
+  "B50_disk12": {
+   "total": 29525,
+   "servers": 46,
+   "ram_bpp": 29.44,
+   "model_ms": 10.465145246000006,
+   "read_mb": 2.1742738285714287,
+   "disk_peak_gbs": 2.7027169025590063,
+   "judge_gpus": 6,
+   "limit": "storage"
+  }
+ },
+ {
+  "design": "W208, Huffman (253.32 B)",
+  "quality": "fails DL20 gate",
+  "A50": {
+   "total": 29525,
+   "servers": 46,
+   "hw": "AX102",
+   "judge_gpus": 6,
+   "limit": "storage"
+  },
+  "A100": {
+   "total": 47182,
+   "servers": 90,
+   "hw": "AX102",
+   "judge_gpus": 11,
+   "limit": "compute"
+  },
+  "A_max_q": 52.1,
+  "B50": {
+   "total": 29525,
+   "servers": 46,
+   "ram_bpp": 29.44,
+   "model_ms": 10.465145246000006,
+   "read_mb": 2.1742738285714287,
+   "disk_peak_gbs": 2.7027169025590063,
+   "judge_gpus": 6,
+   "limit": "storage"
+  },
+  "B100": {
+   "total": 34701,
+   "servers": 56,
+   "ram_bpp": 35.84,
+   "model_ms": 10.120694336909096,
+   "read_mb": 1.7115543826839827,
+   "disk_peak_gbs": 3.4952385572096474,
+   "judge_gpus": 11,
+   "limit": "compute"
+  },
+  "B_max_q": 62.4,
+  "B50_disk12": {
+   "total": 29525,
+   "servers": 46,
+   "ram_bpp": 29.44,
+   "model_ms": 10.465145246000006,
+   "read_mb": 2.1742738285714287,
+   "disk_peak_gbs": 2.7027169025590063,
+   "judge_gpus": 6,
+   "limit": "storage"
+  }
+ },
+ {
+  "design": "W216, Huffman (260.94 B)",
+  "quality": "fails DL20 gate",
+  "A50": {
+   "total": 29525,
+   "servers": 46,
+   "hw": "AX102",
+   "judge_gpus": 6,
+   "limit": "storage"
+  },
+  "A100": {
+   "total": 47182,
+   "servers": 90,
+   "hw": "AX102",
+   "judge_gpus": 11,
+   "limit": "compute"
+  },
+  "A_max_q": 52.1,
+  "B50": {
+   "total": 29525,
+   "servers": 46,
+   "ram_bpp": 29.44,
+   "model_ms": 10.465145246000006,
+   "read_mb": 2.1742738285714287,
+   "disk_peak_gbs": 2.7027169025590063,
+   "judge_gpus": 6,
+   "limit": "storage"
+  },
+  "B100": {
+   "total": 34701,
+   "servers": 56,
+   "ram_bpp": 35.84,
+   "model_ms": 10.120694336909096,
+   "read_mb": 1.7115543826839827,
+   "disk_peak_gbs": 3.4952385572096474,
+   "judge_gpus": 11,
+   "limit": "compute"
+  },
+  "B_max_q": 60.6,
+  "B50_disk12": {
+   "total": 29525,
+   "servers": 46,
+   "ram_bpp": 29.44,
+   "model_ms": 10.465145246000006,
+   "read_mb": 2.1742738285714287,
+   "disk_peak_gbs": 2.7027169025590063,
+   "judge_gpus": 6,
+   "limit": "storage"
+  }
+ },
+ {
+  "design": "W224, Huffman (268.42 B)",
+  "quality": "fails DL20 gate",
+  "A50": {
+   "total": 30259,
+   "servers": 48,
+   "hw": "AX102",
+   "judge_gpus": 6,
+   "limit": "storage"
+  },
+  "A100": {
+   "total": 47182,
+   "servers": 90,
+   "hw": "AX102",
+   "judge_gpus": 11,
+   "limit": "compute"
+  },
+  "A_max_q": 40.1,
+  "B50": {
+   "total": 30259,
+   "servers": 48,
+   "ram_bpp": 30.72,
+   "model_ms": 10.396255064181824,
+   "read_mb": 2.0817299393939397,
+   "disk_peak_gbs": 2.4798607903030305,
+   "judge_gpus": 6,
+   "limit": "storage"
+  },
+  "B100": {
+   "total": 34701,
+   "servers": 56,
+   "ram_bpp": 35.84,
+   "model_ms": 10.120694336909096,
+   "read_mb": 1.7115543826839827,
+   "disk_peak_gbs": 3.4952385572096474,
+   "judge_gpus": 11,
+   "limit": "compute"
+  },
+  "B_max_q": 40.1,
+  "B50_disk12": {
+   "total": 30259,
+   "servers": 48,
+   "ram_bpp": 30.72,
+   "model_ms": 10.396255064181824,
+   "read_mb": 2.0817299393939397,
+   "disk_peak_gbs": 2.4798607903030305,
+   "judge_gpus": 6,
+   "limit": "storage"
+  }
+ },
+ {
+  "design": "W240, Huffman (282.95 B)",
+  "quality": "fails DL20 gate",
+  "A50": {
+   "total": 30560,
+   "servers": 48,
+   "hw": "AX102",
+   "judge_gpus": 7,
+   "limit": "storage"
+  },
+  "A100": {
+   "total": 47784,
+   "servers": 90,
+   "hw": "AX102",
+   "judge_gpus": 13,
+   "limit": "compute"
+  },
+  "A_max_q": 34.3,
+  "B50": {
+   "total": 30560,
+   "servers": 48,
+   "ram_bpp": 30.72,
+   "model_ms": 10.396255064181824,
+   "read_mb": 2.0817299393939397,
+   "disk_peak_gbs": 2.4798607903030305,
+   "judge_gpus": 7,
+   "limit": "storage"
+  },
+  "B100": {
+   "total": 35303,
+   "servers": 56,
+   "ram_bpp": 35.84,
+   "model_ms": 10.120694336909096,
+   "read_mb": 1.7115543826839827,
+   "disk_peak_gbs": 3.4952385572096474,
+   "judge_gpus": 13,
+   "limit": "compute"
+  },
+  "B_max_q": 34.3,
+  "B50_disk12": {
+   "total": 30560,
+   "servers": 48,
+   "ram_bpp": 30.72,
+   "model_ms": 10.396255064181824,
+   "read_mb": 2.0817299393939397,
+   "disk_peak_gbs": 2.4798607903030305,
+   "judge_gpus": 7,
+   "limit": "storage"
+  }
+ },
+ {
+  "design": "W256, Huffman (298.00 B)",
+  "quality": "fails DL20 gate",
+  "A50": {
+   "total": 31595,
+   "servers": 50,
+   "hw": "AX102",
+   "judge_gpus": 8,
+   "limit": "storage"
+  },
+  "A100": {
+   "total": 48085,
+   "servers": 90,
+   "hw": "AX102",
+   "judge_gpus": 14,
+   "limit": "compute"
+  },
+  "A_max_q": 8.3,
+  "B50": {
+   "total": 31595,
+   "servers": 50,
+   "ram_bpp": 32.0,
+   "model_ms": 10.327364882363643,
+   "read_mb": 1.9891860502164505,
+   "disk_peak_gbs": 2.274833167027533,
+   "judge_gpus": 8,
+   "limit": "storage"
+  },
+  "B100": {
+   "total": 35604,
+   "servers": 56,
+   "ram_bpp": 35.84,
+   "model_ms": 10.120694336909096,
+   "read_mb": 1.7115543826839827,
+   "disk_peak_gbs": 3.4952385572096474,
+   "judge_gpus": 14,
+   "limit": "compute"
+  },
+  "B_max_q": 8.3,
+  "B50_disk12": {
+   "total": 31595,
+   "servers": 50,
+   "ram_bpp": 32.0,
+   "model_ms": 10.327364882363643,
+   "read_mb": 1.9891860502164505,
+   "disk_peak_gbs": 2.274833167027533,
+   "judge_gpus": 8,
+   "limit": "storage"
+  }
+ },
+ {
+  "design": "W480, Huffman (453.17 B)",
+  "quality": "control (the gate's reference)",
+  "A50": {
+   "total": 36470,
+   "servers": 60,
+   "hw": "AX102",
+   "judge_gpus": 12,
+   "limit": "storage"
+  },
+  "A100": {
+   "total": 50493,
+   "servers": 90,
+   "hw": "AX102",
+   "judge_gpus": 22,
+   "limit": "compute"
+  },
+  "A_max_q": 0.0,
+  "B50": {
+   "total": 36470,
+   "servers": 60,
+   "ram_bpp": 38.4,
+   "model_ms": 9.982913973272733,
+   "read_mb": 1.5264666043290047,
+   "disk_peak_gbs": 1.4547226739255417,
+   "judge_gpus": 12,
+   "limit": "storage"
+  },
+  "B100": {
+   "total": 39481,
+   "servers": 60,
+   "ram_bpp": 38.4,
+   "model_ms": 9.982913973272733,
+   "read_mb": 1.5264666043290047,
+   "disk_peak_gbs": 2.9094453478510833,
+   "judge_gpus": 22,
+   "limit": "storage"
+  },
+  "B_max_q": 0.0,
+  "B50_disk12": {
+   "total": 36470,
+   "servers": 60,
+   "ram_bpp": 38.4,
+   "model_ms": 9.982913973272733,
+   "read_mb": 1.5264666043290047,
+   "disk_peak_gbs": 1.4547226739255417,
+   "judge_gpus": 12,
+   "limit": "storage"
+  }
+ },
+ {
+  "design": "E13b lead+evidence, 480 stored (453.17 B)",
+  "quality": "passes (DL20 +0.017 vs W480)",
+  "A50": {
+   "total": 34664,
+   "servers": 60,
+   "hw": "AX102",
+   "judge_gpus": 6,
+   "limit": "storage"
+  },
+  "A100": {
+   "total": 46880,
+   "servers": 90,
+   "hw": "AX102",
+   "judge_gpus": 10,
+   "limit": "compute"
+  },
+  "A_max_q": 0.0,
+  "B50": {
+   "total": 34664,
+   "servers": 60,
+   "ram_bpp": 38.4,
+   "model_ms": 9.982913973272733,
+   "read_mb": 1.5264666043290047,
+   "disk_peak_gbs": 1.4547226739255417,
+   "judge_gpus": 6,
+   "limit": "storage"
+  },
+  "B100": {
+   "total": 35868,
+   "servers": 60,
+   "ram_bpp": 38.4,
+   "model_ms": 9.982913973272733,
+   "read_mb": 1.5264666043290047,
+   "disk_peak_gbs": 2.9094453478510833,
+   "judge_gpus": 10,
+   "limit": "storage"
+  },
+  "B_max_q": 0.0,
+  "B50_disk12": {
+   "total": 34664,
+   "servers": 60,
+   "ram_bpp": 38.4,
+   "model_ms": 9.982913973272733,
+   "read_mb": 1.5264666043290047,
+   "disk_peak_gbs": 1.4547226739255417,
+   "judge_gpus": 6,
+   "limit": "storage"
+  }
+ },
+ {
+  "design": "E13g lead+evidence, 240 stored, 255-context code (257.94 B)",
+  "quality": "passes (DL20 margin +0.0019)",
+  "A50": {
+   "total": 29525,
+   "servers": 46,
+   "hw": "AX102",
+   "judge_gpus": 6,
+   "limit": "storage"
+  },
+  "A100": {
+   "total": 46880,
+   "servers": 90,
+   "hw": "AX102",
+   "judge_gpus": 10,
+   "limit": "compute"
+  },
+  "A_max_q": 52.1,
+  "B50": {
+   "total": 29525,
+   "servers": 46,
+   "ram_bpp": 29.44,
+   "model_ms": 10.465145246000006,
+   "read_mb": 2.1742738285714287,
+   "disk_peak_gbs": 2.7027169025590063,
+   "judge_gpus": 6,
+   "limit": "storage"
+  },
+  "B100": {
+   "total": 34400,
+   "servers": 56,
+   "ram_bpp": 35.84,
+   "model_ms": 10.120694336909096,
+   "read_mb": 1.7115543826839827,
+   "disk_peak_gbs": 3.4952385572096474,
+   "judge_gpus": 10,
+   "limit": "compute"
+  },
+  "B_max_q": 67.0,
+  "B50_disk12": {
+   "total": 29525,
+   "servers": 46,
+   "ram_bpp": 29.44,
+   "model_ms": 10.465145246000006,
+   "read_mb": 2.1742738285714287,
+   "disk_peak_gbs": 2.7027169025590063,
+   "judge_gpus": 6,
+   "limit": "storage"
+  }
+ }
+]
