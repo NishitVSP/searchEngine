@@ -278,3 +278,34 @@ Constants, gates and predictions are E10-REVIEW.md's (E11.2-E11.4). [python/e11_
 | Metrics | R@160 at grade ≥ 2 and oracle nDCG@10, as in test A, over judged queries. |
 | Where the gates apply | Full (unrouted) mode at 138M. Routed mode is reported and checked against its own prediction. |
 | Replacement predictions | Pooled over DL21 and DL22, full mode. |
+
+### E11.4 B results (22 Dec 2026): FAIL, E11 retired
+
+Run data: [runs/phase10-e10/e11b](runs/phase10-e10/e11b). At 138M, three equal-budget pools of 160 per query. The first 160 of every working pool reproduce W exactly.
+
+| Mode | Set | R@160, W | R@160, E11 | R@160, ablation | ΔR E11 − W (95% CI) | Oracle nDCG@10, W / E11 / ablation |
+|---|---|---:|---:|---:|---|---|
+| full | DL21 | 0.3802 | 0.3846 | 0.3891 | +0.0044 (−0.0036, +0.0112) | 0.791 / 0.793 / 0.794 |
+| full | DL22 | 0.1631 | 0.1637 | 0.1646 | +0.0006 (−0.0068, +0.0070) | 0.630 / 0.633 / 0.636 |
+| routed | DL21 | 0.2610 | 0.2611 | 0.2632 | +0.0001 (−0.0081, +0.0085) | 0.696 / 0.695 / 0.697 |
+| routed | DL22 | 0.1095 | 0.1122 | 0.1116 | +0.0027 (−0.0011, +0.0063) | 0.531 / 0.535 / 0.534 |
+
+**Gates (full mode):**
+1. ΔR@160 ≥ +.005 on both sets: **FAIL** (+.0044, +.0006).
+2. No reduction in oracle nDCG@10: pass.
+3. Mean gain over the ablation ≥ +.002: **FAIL** (−.0027). The ablation, with no cross-shard or two-term requirement, beats E11.
+
+E11 is retired by its own rule, and stages C and D do not run.
+
+**Predictions:** 3 of 6 held.
+- Queries changed: 99%, against 35-75% predicted. Nearly every query had some qualifying term.
+- Replacements per query: 12.8 (3-14): held.
+- ΔR@160 DL21 +.0044 (+.003 to +.015): held.
+- ΔR@160 DL22 +.0006 (+.002 to +.012): missed.
+- Routed ΔR@160: +.0001 missed, +.0027 held.
+
+**What it shows:**
+- Test A found that up to +.096 / +.057 of R@160 is reachable from the merged pool of 320.
+- Lexical co-occurrence in 96-token prefixes recovers less than a tenth of it.
+- The cross-shard requirement, the novel part, removes evidence rather than adding signal.
+- The judged documents that BM25 ranks 161-320 are not marked by words that the top-32 pages put near query terms.
