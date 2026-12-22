@@ -433,3 +433,7 @@ The 138M endpoint reproduces Test 2 within 0.001: CPU batching differs between r
 - W stays ahead of FINAL: +0.067 / +0.070.
 - W's lead over exhaustive BM25 holds on DL21 (+0.144) but **reaches −0.021 on DL22**, which would miss the −0.010 non-inferiority bar.
 - The decline is DL22's routed lead over BM25: +0.297 at 3M, +0.254 at 10M, +0.179 at 138M. On DL22, both routing (own-ranker gap −0.016 per 10×) and W itself lose ground faster than on DL21.
+
+## Audit: body-only replay of the document test, not run
+
+The document test judged title + body. That is the usual first-passage input, and the most favourable one for a short prefix, because the title comes first. 96 tokens already fail with the title, and a body-only replay cannot make them pass. So it would not change the decision and was not run.
