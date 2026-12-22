@@ -1,0 +1,34 @@
+{
+ "192": {
+  "pages": 19977,
+  "static_bytes_per_page": 237.72516726180928,
+  "context_bytes_per_page": 221.3052277890827,
+  "context_tables_bytes": 1983930,
+  "exact": true,
+  "reduction": 0.06907110282792706
+ },
+ "224": {
+  "pages": 19977,
+  "static_bytes_per_page": 268.44474477595054,
+  "context_bytes_per_page": 249.63786031648922,
+  "context_tables_bytes": 1983930,
+  "exact": true,
+  "reduction": 0.07005867995351489
+ },
+ "240": {
+  "pages": 19977,
+  "static_bytes_per_page": 282.9743037687923,
+  "context_bytes_per_page": 263.0430262573212,
+  "context_tables_bytes": 1983930,
+  "exact": true,
+  "reduction": 0.07043493789371147
+ },
+ "256": {
+  "pages": 19977,
+  "static_bytes_per_page": 298.02010644186635,
+  "context_bytes_per_page": 276.9884635101619,
+  "context_tables_bytes": 1983930,
+  "exact": true,
+  "reduction": 0.07057122146155259
+ }
+}

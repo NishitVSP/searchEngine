@@ -83,7 +83,8 @@ for d in docs:
     else:
         cont16[d] = None
 
-CONFIGS = ["W192", "W480", "W208", "W216", "W224", "W240", "W256", "E13b-window", "E13b-lead+evidence", "E13c-16", "E13c-16-continuation"]
+import os
+CONFIGS = os.environ.get("E13_CONFIGS", "W192,W480,W208,W216,W224,W240,W256,E13b-window,E13b-lead+evidence,E13c-16,E13c-16-continuation").split(",")
 
 
 def rep(cfg, q, d):
@@ -94,6 +95,10 @@ def rep(cfg, q, d):
         return e13.matched_window(p, x, qidf[q])
     if cfg == "E13b-lead+evidence":
         return e13.lead_plus_evidence(p, x, qidf[q], SEP)
+    if cfg == "E13f-lead+evidence-256":  # the same selection, within the first 256 body tokens only
+        return e13.lead_plus_evidence(p[:256], x[:256], qidf[q], SEP)
+    if cfg == "E13g-lead+evidence-240":
+        return e13.lead_plus_evidence(p[:240], x[:240], qidf[q], SEP)
     ab = span16[d] if cfg == "E13c-16" else cont16[d]
     if ab is None:
         return x[:192], False

@@ -71,6 +71,12 @@ def main():
     V = tok.vocab_size
     ids, texts = load_pages(parquet, 100_000)
     held = [int(hashlib.sha1(i.encode()).hexdigest(), 16) % 5 == 0 for i in ids]
+    import os
+    if os.environ.get("E14_INDEPENDENT"):  # evaluate on rows 100,000-199,999 instead of the held-out split
+        ids2, texts2 = load_pages(parquet, 200_000)
+        ids = [i for i, h in zip(ids, held) if not h] + ids2[100_000:]
+        texts = [t for t, h in zip(texts, held) if not h] + texts2[100_000:]
+        held = [False] * (len(ids) - 100_000) + [True] * 100_000
     allt = []
     for i in range(0, len(texts), 1024):
         allt += [e[:max(lengths)] for e in tok([t[:12000] for t in texts[i:i + 1024]], add_special_tokens=False)["input_ids"]]
