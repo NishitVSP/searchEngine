@@ -405,3 +405,31 @@ Run data: [runs/phase10-e10/prefix-docs](runs/phase10-e10/prefix-docs). Setup: a
 | Identical top-10 order | 14 of 20 queries (the rest swap near-ties) |
 
 The runner (CPU) and laptop (CUDA) judge results are interchangeable at this precision.
+
+## Routed W ladder at v2 scale: 3M, 10M, 138M (22 Dec 2026, run 51039134787)
+
+Run data: [runs/phase10-e10/wr-v2-ladder](runs/phase10-e10/wr-v2-ladder). Setup: 14 graph-bisected shards per size; routed = 4/64 per shard by the frozen train2k router. Each smaller size keeps every judged passage, so it measures sensitivity to added distractors (see the qualification above).
+
+| Passages | BM25 full | W full | FINAL full | **W routed** | FINAL routed |
+|---:|---|---|---|---|---|
+| 3.0M | 0.440 / 0.259 | 0.683 / 0.589 | 0.630 / 0.509 | **0.626 / 0.556** | 0.593 / 0.473 |
+| 10.0M | 0.439 / 0.259 | 0.680 / 0.570 | 0.628 / 0.494 | **0.617 / 0.513** | 0.571 / 0.447 |
+| 138.4M | 0.430 / 0.259 | 0.659 / 0.502 | 0.605 / 0.440 | **0.600 / 0.438** | 0.553 / 0.362 |
+
+The 138M endpoint reproduces Test 2 within 0.001: CPU batching differs between runs, and D4.1 passes.
+
+**All slopes per 10× in passages (D4.5)**, OLS over the three sizes:
+
+| Series | DL21 | DL22 |
+|---|---:|---:|
+| W routed − FINAL routed | +0.0070 | −0.0021 |
+| W routed − BM25 full | −0.0092 | **−0.0700** |
+| W routed − W full (own-ranker gap) | −0.0004 | −0.0161 |
+| W full − FINAL full | +0.0005 | −0.0113 |
+
+**Gate D4.2 (W against the incumbent FINAL, routed): pass.** The difference is ≥ −.010 at every size (minimum +0.033) and ≥ +.010 at 138M (+0.047 / +0.076).
+
+**Extrapolated linearly to 100B passages** (2.86 decades beyond 138M; three points, two query sets, distractor ladder):
+- W stays ahead of FINAL: +0.067 / +0.070.
+- W's lead over exhaustive BM25 holds on DL21 (+0.144) but **reaches −0.021 on DL22**, which would miss the −0.010 non-inferiority bar.
+- The decline is DL22's routed lead over BM25: +0.297 at 3M, +0.254 at 10M, +0.179 at 138M. On DL22, both routing (own-ranker gap −0.016 per 10×) and W itself lose ground faster than on DL21.
