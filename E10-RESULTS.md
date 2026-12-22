@@ -85,3 +85,19 @@ Measurements against [E10.md](E10.md) and [E10-ADDENDUM.md](E10-ADDENDUM.md), wh
   - D3.6: economics on real web pages, at capped RAM.
   - Addendum section 5: the 96-token prefix on long web pages.
   - Until these run, W's price is a projection from 8.8M passages.
+
+## Stage 3 for W: the v1 size ladder (predictions fixed 22 Dec 2026, before the run)
+
+[scripts/e10-w-ladder.sh](scripts/e10-w-ladder.sh) runs W, FINAL and exhaustive BM25 at 0.3M, 1M and 3M passages. These are E7e's subsets, which keep every judged passage. The 8.8M point is the stage-0 run.
+- **Index and router:** each size gets its own graph-bisected index. E5d's 64-range router model is applied to it (frozen across sizes) and routes to 4/64.
+
+W's predictions use E10 D2's intervals for E10, since W is E10 without the exchange. Change in W's advantage over FINAL, per tenfold increase in passages:
+
+| Mode | DL19 | DL20 | dev |
+|---|---|---|---|
+| Full | -.012 to +.022 | -.012 to +.028 | -.012 to +.023 |
+| Routed | -.040 to +.030 | -.040 to +.030 | -.040 to +.030 |
+
+**Gate (E10 D3.5, v1 part):** each of the six slopes must satisfy b(W-B) ≥ 0 or b(W-F) ≥ 0, and W-F must be positive at 8.8M in each series.
+
+**Deviation:** the routing at each size uses E5d's saved router model, not a fresh train2k-only control model as D2 asks. It is the same frozen model at every size, and the same one that produced the 8.8M routes.
