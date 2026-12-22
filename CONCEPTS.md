@@ -54,3 +54,44 @@ Whether this is better than anything published is a result to measure, not a cla
 - Concepts go into the engine's design if, on all three sets, words + concepts + re-rank beats BM25 + re-rank (E7's hybrid) by at least 0.02, at no more than 2x the query time.
 - If so, E8b measures the scaling law (0.3M-8.8M, as in E7e): does recall still decay? E8c prices it at 100B.
 - If not, the results are reported, and a retrieval-tuned autoencoder is the next attempt.
+
+## E8a results (22 Dec 2026, laptop, 8.8M passages)
+
+Tuned on the 2,000 training queries: plain W=0.3, balanced W=0.1, both at query weight A=1 (larger A hurt every time). Run data: [runs/phase8-e8](runs/phase8-e8).
+
+| Method | DL19 | DL20 | dev | DL19 recall@1000 | + 1-bit re-rank of top 100 | ms/query (k=10, 1 thread) |
+|---|---:|---:|---:|---:|---|---:|
+| Words (BM25) | 0.506 | 0.477 | 0.184 | 0.763 | 0.693 / 0.626 / 0.303 | 1.75-1.88 |
+| Plain concepts alone | 0.544 | 0.500 | 0.225 | 0.737 | 0.672 / 0.630 / 0.312 | 23.1 |
+| Words + plain concepts | 0.619 | 0.570 | 0.273 | **0.848** | 0.678 / 0.652 / **0.320** | 32.4 |
+| Balanced concepts alone | 0.548 | 0.527 | 0.239 | 0.682 | 0.641 / 0.635 / 0.304 | 13.5 |
+| **Words + balanced concepts** | **0.636** | **0.607** | **0.280** | 0.791 | 0.657 / **0.662** / 0.318 | 38.6 |
+| *Dense exact (E7a), for reference* | *0.696* | *0.702* | *0.346* | *0.812* | | |
+
+| Concept statistics | Plain | Balanced |
+|---|---:|---:|
+| Longest posting list | 8,841,823 pages (every page) | 518,957 |
+| Median posting list | 3,800 | 15,064 |
+| Share of postings in the top 1% of concepts | 31% | 7% |
+| Reconstruction error after 2 epochs | 0.117 | 0.142 |
+
+**What it shows**
+
+1. **Concepts are a large first-stage upgrade on their own.** Words + balanced concepts beat BM25 by 0.13 (DL19), 0.13 (DL20) and 0.10 (dev), in one pass of the same engine. Plain concepts raise dev recall@1000 from 0.857 to 0.954.
+2. **Balancing helps quality and spreads the lists:** 0.636 vs 0.619 on DL19, and the longest list is 17x shorter. But it is far from the even spread aimed for: the longest list is 34x the median.
+3. **They cost about 20x the query time,** against the 1.5-4x predicted. 32 query concepts, each with a long list of similar-sized scores, leave the skipping little to skip. Concepts alone with balancing take 13.5 ms; together with words, 38.6 ms, more than the two apart.
+4. **After the 1-bit re-rank, most of the gain is gone.** The re-rank already brings the meaning of the text to BM25's top 100. At this size concepts help mainly by finding candidates BM25 misses, and BM25's top 100 is still fairly complete at 8.8M. E7f showed that changes at 138M.
+
+**Verdict by the rule fixed before the run: not adopted.** It needed 0.02 over BM25 + re-rank on all three sets at no more than 2x the time. It got -0.015 / +0.025 / +0.017 (plain), at 18.5x.
+
+**Predictions:** 1 of 7 held.
+
+| Prediction | Predicted | Measured (best autoencoder) | Held? |
+|---|---|---|---|
+| Concepts alone | DL19 0.55-0.68, dev 0.25-0.33 | 0.548, 0.239 | **no** (just below) |
+| Words + concepts ≥ both parts; DL19 0.62-0.72 | yes | 0.636, above both parts on every set | yes |
+| Recall@1000 on DL19 ≥ 0.85 | ≥ 0.85 | 0.848 (plain), 0.791 (balanced) | **no** |
+| With re-rank, DL19 ≥ 0.71 | ≥ 0.71 | 0.678 | **no** |
+| Balanced: longest list / median < 5 | < 5 | 34 | **no** |
+| Balanced within 0.02 of plain | every set | DL20 +0.037 | **no** |
+| Time vs words alone | 1.5-4x | 18.5-20.5x | **no** |
