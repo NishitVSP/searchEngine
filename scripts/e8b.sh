@@ -7,7 +7,8 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 . "$HOME/.cargo/env"; . "$HOME/venvs/se/bin/activate"
-export DATA="${DATA:-$HOME/se-data}" CARGO_TARGET_DIR="${CARGO_TARGET_DIR:-$HOME/se-target}" QDIR="$DATA/msmarco"
+export DATA="${DATA:-$HOME/se-data}" CARGO_TARGET_DIR="${CARGO_TARGET_DIR:-$HOME/se-target}"
+export QDIR="$DATA/msmarco"
 THREADS="${THREADS:-$(nproc)}"; KQS="${KQS:-4 8 16}"; QCAPS="${QCAPS:-0.05 0.01 0.002}"
 OUT=$1; E8A=$2; E7A=$3; E8=$4
 mkdir -p "$OUT/q" "$OUT/runs"
