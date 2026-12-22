@@ -187,7 +187,7 @@ def exchange(pools, out_dir):
 
 # ---------------------------------------------------------------- judge (B4)
 
-def judge(queries, runs, out, batch=32):
+def judge(queries, runs, out, batch=32, prefix=96):
     import ir_datasets
     import torch
     tok, model = load(JUDGE, JUDGE_REV, "AutoModelForSequenceClassification")
@@ -223,10 +223,10 @@ def judge(queries, runs, out, batch=32):
                 if qid not in qcache:
                     qcache[qid] = tok(qtext[qid], add_special_tokens=False)["input_ids"][:29]
                 qi = qcache[qid]
-                pi = tok(docs[d][:12000], add_special_tokens=False)["input_ids"][:96]
+                pi = tok(docs[d][:12000], add_special_tokens=False)["input_ids"][:prefix]
                 x = [cls] + qi + [sep] + pi + [sep]
-                ids.append(x + [0] * (128 - len(x)))
-                types.append([0] * (len(qi) + 2) + [1] * (len(pi) + 1) + [0] * (128 - len(x)))
+                ids.append(x + [0] * (prefix + 32 - len(x)))
+                types.append([0] * (len(qi) + 2) + [1] * (len(pi) + 1) + [0] * (prefix + 32 - len(x)))
             t = torch.tensor(ids, device=dev)
             with torch.inference_mode():
                 lg = model(input_ids=t, attention_mask=(t != 0).long(), token_type_ids=torch.tensor(types, device=dev)).logits[:, 0]
@@ -236,7 +236,7 @@ def judge(queries, runs, out, batch=32):
                 print(f"{i + len(chunk):,}/{len(todo):,} pairs", flush=True)
 
 
-def bench(out, requests=100, trials=5, per_request=5, batch=32):
+def bench(out, requests=100, trials=5, per_request=5, batch=32, prefix=96):
     """Judge throughput per E10-ADDENDUM section 4: padded 128 tokens, fp16 CUDA, five batches of 32 per
     request (160 pairs), 20 warm-up requests, then `trials` timed runs of `requests` requests, synchronized."""
     import time
@@ -244,8 +244,9 @@ def bench(out, requests=100, trials=5, per_request=5, batch=32):
     tok, model = load(JUDGE, JUDGE_REV, "AutoModelForSequenceClassification")
     model = model.to("cuda").half()
     g = torch.Generator().manual_seed(10101)
-    ids = torch.randint(1000, 29000, (batch, 128), generator=g).cuda()
-    ids[:, 0], ids[:, 30], ids[:, 127] = tok.cls_token_id, tok.sep_token_id, tok.sep_token_id
+    L = prefix + 32
+    ids = torch.randint(1000, 29000, (batch, L), generator=g).cuda()
+    ids[:, 0], ids[:, 30], ids[:, L - 1] = tok.cls_token_id, tok.sep_token_id, tok.sep_token_id
     types = torch.zeros_like(ids)
     types[:, 31:] = 1
     mask = torch.ones_like(ids)
@@ -266,13 +267,13 @@ def bench(out, requests=100, trials=5, per_request=5, batch=32):
             torch.cuda.synchronize()
             rates.append(requests * per_request * batch / (time.perf_counter() - t))
     rep = {"pairs_per_s_trials": rates, "pairs_per_s_median": float(np.median(rates)),
-           "gpu": torch.cuda.get_device_name(0), "batch": batch, "pairs_per_request": per_request * batch,
+           "gpu": torch.cuda.get_device_name(0), "batch": batch, "pairs_per_request": per_request * batch, "prefix": prefix,
            "ms_per_request_median": per_request * batch / float(np.median(rates)) * 1000}
     Path(out).write_text(json.dumps(rep, indent=1))
     print(json.dumps(rep), flush=True)
 
 
-def judge_texts(queries, texts, runs, out, depth=160, batch=32, part=0, parts=1):
+def judge_texts(queries, texts, runs, out, depth=160, batch=32, part=0, parts=1, prefix=96):
     """Like `judge`, for corpora without a local docstore (MS MARCO v2 on runners): page text from a JSONL of
     {"id", "text"}; only the first `depth` pages of each run; this worker takes every `parts`-th pair from `part`."""
     import torch
@@ -308,10 +309,10 @@ def judge_texts(queries, texts, runs, out, depth=160, batch=32, part=0, parts=1)
             ids, types = [], []
             for qid, d in chunk:
                 qi = tok(qtext[qid], add_special_tokens=False)["input_ids"][:29]
-                pi = tok(text[d][:12000], add_special_tokens=False)["input_ids"][:96]
+                pi = tok(text[d][:12000], add_special_tokens=False)["input_ids"][:prefix]
                 x = [cls] + qi + [sep] + pi + [sep]
-                ids.append(x + [0] * (128 - len(x)))
-                types.append([0] * (len(qi) + 2) + [1] * (len(pi) + 1) + [0] * (128 - len(x)))
+                ids.append(x + [0] * (prefix + 32 - len(x)))
+                types.append([0] * (len(qi) + 2) + [1] * (len(pi) + 1) + [0] * (prefix + 32 - len(x)))
             t = torch.tensor(ids, device=dev)
             with torch.inference_mode():
                 lg = model(input_ids=t, attention_mask=(t != 0).long(), token_type_ids=torch.tensor(types, device=dev)).logits[:, 0]
@@ -348,6 +349,7 @@ if __name__ == "__main__":
     ap.add_argument("--depth", type=int)
     ap.add_argument("--part", type=int, default=0)
     ap.add_argument("--parts", type=int, default=1)
+    ap.add_argument("--prefix", type=int, default=96, help="page prefix in WordPieces (input length prefix + 32)")
     a = ap.parse_intermixed_args()  # positionals may follow --queries / --out
     if a.cmd == "vocab":
         vocab(a.args[0])
@@ -358,12 +360,12 @@ if __name__ == "__main__":
     elif a.cmd == "exchange":
         exchange(a.args[0], a.args[1])
     elif a.cmd == "judge":
-        judge(a.queries, a.args, a.out)
+        judge(a.queries, a.args, a.out, prefix=a.prefix)
     elif a.cmd == "bench":
-        bench(a.args[0])
+        bench(a.args[0], prefix=a.prefix)
     elif a.cmd == "rank":
         rank(a.args[0], a.args[1], a.args[2], a.depth)
     elif a.cmd == "judge-texts":
-        judge_texts(a.queries, a.texts, a.args, a.out, a.depth or 160, part=a.part, parts=a.parts)
+        judge_texts(a.queries, a.texts, a.args, a.out, a.depth or 160, part=a.part, parts=a.parts, prefix=a.prefix)
     else:
         sys.exit(__doc__)

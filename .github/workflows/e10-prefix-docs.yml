@@ -1,0 +1,62 @@
+name: e10-prefix-docs
+
+# E10-ADDENDUM section 5, part (b): W's prefix length on judged long documents. All 3.2M MS MARCO documents
+# (title + body), BM25 (text:1:0.4 url:10:0.75) top 160 frozen for TREC DL 2019 and 2020 document queries, MiniLM on
+# CPU at prefixes of 96, 192 and 480 WordPieces; nDCG@10 per prefix. Gate: 96 loses at most 0.010 to each longer one.
+#   gh workflow run e10-prefix-docs        (-f limit=20000 for a smoke test)
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: documents to index (0 = all 3.2M)
+        default: "0"
+
+permissions:
+  contents: read
+
+jobs:
+  docs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - name: Free disk space
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL; df -h / /mnt || true
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install ir_datasets ir_measures tldextract numpy transformers && pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - uses: Swatinem/rust-cache@v2
+      - name: Index, search, judge at three prefix lengths
+        run: |
+          sudo mkdir -p /mnt/work && sudo chown "$USER" /mnt/work && W=/mnt/work
+          export IR_DATASETS_HOME=/mnt/work/irds OUT="$PWD/results/e10-prefix-docs"
+          mkdir -p "$OUT/q"
+          cargo build --release -q -p se
+          SE=target/release/se
+          python python/msmarco_doc.py stream --roots "$W/roots.tsv" --limit ${{ inputs.limit }} | zstd -q -3 -o "$W/docs.jsonl.zst"
+          python python/msmarco_doc.py queries "$OUT/q" --roots "$W/roots.tsv"
+          "$SE" index --corpus "$W/docs.jsonl.zst" --out "$W/idx" --threads "$(nproc)" --field text:1:0.4 --field url:10:0.75 > "$OUT/index.json"
+          for s in dl19 dl20; do
+            "$SE" search --index "$W/idx" --queries "$OUT/q/$s.tsv" --threads "$(nproc)" --k 160 --run "$OUT/$s.bm25.trec" > /dev/null
+          done
+          rm -rf "$W/idx"
+          python python/e7_v2.py texts "$W/docs.jsonl.zst" "$W/texts.jsonl" "$OUT"/*.bm25.trec
+          for p in 96 192 480; do
+            python python/e10_models.py judge-texts --queries "$OUT/q/dl19.tsv" "$OUT/q/dl20.tsv" --texts "$W/texts.jsonl" \
+              --out "$OUT/judge-$p.txt" --prefix $p "$OUT"/*.bm25.trec
+            for s in dl19 dl20; do
+              python python/e10_models.py rank "$OUT/judge-$p.txt" "$OUT/$s.bm25.trec" "$OUT/$s.W-$p.trec"
+              python python/score.py "$OUT/$s.W-$p.trec" "$OUT/q/$s.qrels" --rel 2 > "$OUT/$s.W-$p.quality.json"
+            done
+          done
+          for s in dl19 dl20; do python python/score.py "$OUT/$s.bm25.trec" "$OUT/q/$s.qrels" --rel 2 > "$OUT/$s.bm25.quality.json"; done
+          python python/e10_prefix_report.py docs "$OUT" | tee "$OUT/summary.md"
+          cat "$OUT/summary.md" >> "$GITHUB_STEP_SUMMARY"
+          rm -f "$OUT"/*.trec
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e10-prefix-docs
+          path: results/e10-prefix-docs
+          retention-days: 30

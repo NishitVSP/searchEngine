@@ -174,3 +174,9 @@ Run data: [runs/phase10-e10/w-v2](runs/phase10-e10/w-v2). nDCG@10, DL21 / DL22. 
 - FINAL was never put through these gates. If it were, it would fail the same scale and parity tests.
 
 Overriding the rule is the project owner's call, and this file does not make it.
+
+## Addendum section 5: is a 96-token prefix enough on long pages? (run 22 Dec 2026; predictions are the addendum's)
+
+- **(a)** [scripts/e10-prefix-fineweb.sh](scripts/e10-prefix-fineweb.sh): first 100K FineWeb pages, 256 train2k queries, BM25 top 160 frozen, MiniLM at 96, 192 and 480 WordPieces. Measures top-10 overlap with 480, candidates with no query word in the prefix, and judge pairs/s per prefix. No judgments. Prediction: 96-vs-480 overlap 60-95%.
+- **(b)** [.github/workflows/e10-prefix-docs.yml](.github/workflows/e10-prefix-docs.yml): all 3.2M MS MARCO documents (title + body), TREC DL 2019 and 2020 document queries, BM25 top 160 frozen, same three prefixes. Prediction: 96 loses 0-0.04 nDCG@10 to 480.
+- **Gate:** accept 96 only if it loses at most 0.010 to each longer prefix on each set. Otherwise price the shortest passing length.
