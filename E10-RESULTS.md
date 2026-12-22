@@ -868,3 +868,32 @@ These open points need their own pre-registered run (V6).
 | W model ms at 29.44 / 27.97 / 26.50 B/page, incl. routing | 8-11 / 8-12 / 8-13 |
 | All three pass the 16.86 ms rule | yes |
 | oom_kill | 0 |
+
+## Where routed W loses relevance at 138M: an error decomposition (third review, section 17; existing artifacts only)
+
+[python/e10_decomp.py](python/e10_decomp.py), from run 51033107664's pools and judge scores; [runs/phase10-e10/decomp/v2-138m.json](runs/phase10-e10/decomp/v2-138m.json).
+- A pool's **ceiling** is the nDCG@10 of its best possible ordering by the judgments, with trec_eval's linear gains, averaged over queries.
+- Pooled counts of relevant passages are not used: DL22 marks 47,739 passages relevant at grade ≥ 2 over 76 queries, because judgments were copied onto near-duplicates, so passage counts are dominated by duplicates.
+
+| Set | Ceiling, BM25 pool of 320 | Ceiling, exhaustive top 160 | Ceiling, routed top 160 | W routed (actual) | W full (actual) |
+|---|---:|---:|---:|---:|---:|
+| DL21 | 0.890 | 0.859 | 0.774 | 0.599 | 0.659 |
+| DL22 | 0.779 | 0.713 | 0.611 | 0.439 | 0.502 |
+
+**The losses**, as the third review's categories, in nDCG@10 of routed W against a perfect result:
+
+| Category | DL21 | DL22 |
+|---|---:|---:|
+| D: relevant passages beyond BM25's top 320 (lexical recall) | 0.110 | 0.221 |
+| C: in BM25's ranks 161-320 only | 0.031 | 0.066 |
+| B: in the exhaustive top 160 but lost to routing | 0.086 | 0.102 |
+| E: reached the judge but not ordered into the top 10 (routed) | **0.174** | **0.172** |
+| E for the whole-index pool, for comparison | 0.200 | 0.211 |
+| Queries where routing loses more than the judge | 26% | 29% |
+
+**Reading:**
+- **The largest single loss is the judge's ordering:** 0.17 on both sets, measured with W96. W192 is being judged now and may shrink it.
+- **Next comes lexical recall beyond rank 320** on DL22 (0.22), then routing (0.09-0.10).
+- **A perfect router** would close B, about 0.09-0.10 of ceiling. On W's measured scores, routing costs 0.06 (the own-ranker gap).
+
+**For later (no experiment started):** a stronger judge or a better ordering of the same 160 pages addresses the biggest loss without touching the index. Routing comes second. Any next research project waits for E12 to resolve, as the review asks.

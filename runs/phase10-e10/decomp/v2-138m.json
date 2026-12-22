@@ -1,0 +1,30 @@
+{
+ "dl21": {
+  "queries": 53,
+  "oracle_pool320": 0.8900974468099108,
+  "oracle_full160": 0.8591681646714514,
+  "oracle_routed160": 0.773597630043105,
+  "W_routed": 0.5991570265787269,
+  "W_full": 0.6588209131882932,
+  "loss_D_beyond_320": 0.10990255319008924,
+  "loss_C_161_320": 0.030929282138459357,
+  "loss_B_routing": 0.0855705346283464,
+  "loss_E_judge_routed": 0.17444060346437806,
+  "loss_E_judge_full": 0.20034725148315824,
+  "share_queries_routing_loss_larger": 0.2641509433962264
+ },
+ "dl22": {
+  "queries": 76,
+  "oracle_pool320": 0.7788916884424764,
+  "oracle_full160": 0.7129309944399718,
+  "oracle_routed160": 0.611171615874223,
+  "W_routed": 0.43877024869303566,
+  "W_full": 0.5020477525229325,
+  "loss_D_beyond_320": 0.22110831155752364,
+  "loss_C_161_320": 0.0659606940025046,
+  "loss_B_routing": 0.10175937856574879,
+  "loss_E_judge_routed": 0.17240136718118731,
+  "loss_E_judge_full": 0.21088324191703922,
+  "share_queries_routing_loss_larger": 0.2894736842105263
+ }
+}
