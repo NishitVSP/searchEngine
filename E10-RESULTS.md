@@ -758,3 +758,41 @@ At the average load (no peak), every configuration has total p99 ≤ 189 ms, one
 - At 30 misses/s that is 3.8 cores, 7.6 with the model's 50% headroom, about 0.4 AX102. It is inside the cost model's per-page time: cores went from 1,543 to 1,550.
 - Under the old implementation it would have been 953 × 4.6 ms = 4.4 CPU-s per miss, or 131 cores at 30 misses/s.
 - Wall-clock latency is per shard, in parallel: 0.13 ms.
+
+## The 0.911 CPU reference, reconciled (third review, section 3)
+
+1. **What 0.911 is measured against.** It is W's routed first stage (top 160, 4/64 ranges, safe threshold) divided by the base (top 10, 20/64, safe threshold): 0.779 / 0.855 ms. Both were measured single-threaded in the same laptop session on 8.8M MS MARCO passages, all in RAM ([runs/phase10-e10/w/time](runs/phase10-e10/w/time/summary.md)). It is a ratio of two in-RAM timings on a passage corpus.
+2. **Is 0.322 fixed or repriced?**
+   - In the Stage 5 rule for W, it is a fixed calibration reference. `stage5.py` has `MODEL_BASE_NS = 0.526 × 0.322`, and r_abs divides W's measured time by that constant (17.77 ms at 104.9M pages).
+   - The rule's r\* = max(0.911, …) prices W at 0.911 × 17.77 = 16.19 ms per shard. The base's re-pricing to 0.4888 is a separate rule and does not feed back into W's.
+3. **Does the W measurement include RAM pressure?** Yes. W was timed in the same capped memory groups: 7.42 ms all in RAM, 4.0 disk reads per query at 5%, 8.51 model ms.
+4. **Does 0.911 × the re-priced base double-count?**
+   - It does not count the same effect twice. Instead it gives W the base's RAM slowdown (2.19×, from 12.30 to 26.98 ms) in place of W's own measured one (1.15×, from 7.42 to 8.51).
+   - The base reads 5/16 of each list and W 1/16, which is why their slowdowns differ.
+   - So interpretation B contradicts W's direct measurement. It is a pessimistic sensitivity, not a consistent estimate.
+5. **Is W's direct timing complete?** It covers the shard's work: query analysis, list lookup, block decoding, scoring, top-160 selection with the floor, and disk reads at the cap. Routing (0.133 ms) is added. Per miss, the coordinator's gather and merge are charged separately (2.00 ms). E12b's decode is still to be added.
+6. **What model ms contains:**
+   - single-query wall time all in RAM on an idle 4-vCPU runner;
+   - plus each extra disk read at the cap × 0.272 ms.
+
+   The cost model charges disk waits as if a core were blocked. That is conservative where other queries could use the core during a wait. CPU time and disk wait are not separated.
+7. **What is charged separately:**
+   - coordinator gather and merge, per miss, in the router line;
+   - judge GPUs;
+   - page encoders, crawl, storage and the other bill lines;
+   - from E12b, prefix decoding at the coordinator.
+8. **SMT and utilization:** the same `smt_gain` 1.31 and `cpu_util` 0.5 are applied to every architecture.
+
+**Compressed W192 (237.7 B/page) under each reading**, from [python/e10_cost.py](python/e10_cost.py):
+
+| Interpretation | ms per 105M shard | 50 q/s, 6 GPUs at 2,254 pairs/s | 50 q/s, 7 GPUs at 1,683 | 100 q/s at 2,254 |
+|---|---:|---|---|---|
+| A: 0.911 × the frozen reference (the Stage 5 W rule) | 16.19 | 46 AX102, **$29,525** | 46, $29,826 | 90 AX102, $46,880 |
+| A′: A + live routing | 16.32 | 46, $29,525 | 46, $29,826 | 90, $46,880 |
+| B: 0.911 × the re-priced base | 24.58 | 68, **$37,600** | 68, $37,901 | 136, $63,766 |
+| C: W measured at 5% + routing | 8.64 | 46, **$29,525** | 46, $29,826 | 48, $31,463 |
+
+**Reading the table:**
+- At 50 q/s the A and C readings agree: storage, not CPU, sets 46 servers. B is over budget.
+- At 100 q/s they diverge. Under A, the "below FINAL at 100 q/s" condition holds against FINAL priced the same way ($50,580). Under C it holds against FINAL measured the same way ($41,036).
+- **The frozen rule (A) stays the reported one;** B and C are sensitivities. The cheapest reading is not selected.
