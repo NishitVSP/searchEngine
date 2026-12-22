@@ -9,6 +9,9 @@ usage:
   e7_v2.py subset N SRC.jsonl.zst DIR OUT.jsonl.zst   every judged passage plus random ones, about N in all
   e7_v2.py texts SRC.jsonl.zst OUT.jsonl RUN...       the text of every passage the runs name
   e7_v2.py mergeruns OUT K RUN...                     top K per query over shard runs, by score
+  e7_v2.py split TEXTS PARTS OUTDIR RUN...             candidate texts, deduplicated, in PARTS files (E7g)
+  e7_v2.py encode TEXTS OUT.npz                        bge-small vectors of every text
+  e7_v2.py rerank-depths DIR RUN SET PREFIX "DEPTHS" VECS.npz...   re-rank at each depth
   e7_v2.py rerank DIR TEXTS.jsonl E7A RUN_IN SET RUN_OUT_PREFIX   top 100 re-ranked: f16, int8, bin
 """
 
@@ -179,6 +182,64 @@ def rerank(d, texts_path, e7a, run_in, s, prefix):
         f.close()
 
 
+def split(texts_path, runs, parts, outdir):
+    """The texts of the passages the runs name, deduplicated, split into `parts` files for parallel encoding."""
+    want = {int(line.split()[2]) for r in runs for line in open(r)}
+    seen, files = set(), [open(Path(outdir) / f"part-{i}.jsonl", "w", encoding="utf-8") for i in range(parts)]
+    for line in open(texts_path, encoding="utf-8"):
+        x = json.loads(line)["id"]
+        if x in want and x not in seen:
+            files[len(seen) % parts].write(line)
+            seen.add(x)
+    for f in files:
+        f.close()
+    print(f"{len(seen):,} of {len(want):,} passages to encode, in {parts} parts", flush=True)
+
+
+def encode(texts_path, out):
+    tx = [json.loads(line) for line in open(texts_path, encoding="utf-8")]
+    v = e7.Bge().encode([o["text"] for o in tx])
+    np.savez(out, ids=np.array([o["id"] for o in tx], dtype=np.uint64), vec=v)
+    print(f"encoded {len(tx):,} passages", flush=True)
+
+
+def rerank_depths(d, vec_files, run_in, s, prefix, depths):
+    """Re-rank the top `depth` of run_in for each depth with pre-encoded vectors (float16, int8 with the
+    candidates' own per-dimension range, 1 bit); writes prefix-<kind>-d<depth>-<set>.trec, top 100 each."""
+    d = Path(d)
+    ids, vecs = [], []
+    for f in vec_files:
+        z = np.load(f)
+        ids += [int(x) for x in z["ids"]]
+        vecs.append(z["vec"])
+    vec = np.concatenate(vecs)
+    have = {x: i for i, x in enumerate(ids)}
+    qs = [line.rstrip("\n").split("\t", 1) for line in open(d / f"{s}.tsv", encoding="utf-8")]
+    qcache = d / f"q-{s}.npy"
+    if not qcache.exists():
+        np.save(qcache, e7.Bge().encode([t for _, t in qs], query=True))
+    q = np.load(qcache).astype(np.float32)
+    scale = np.abs(vec.astype(np.float32)).max(axis=0) / 127.0
+    run = {}
+    for line in open(run_in):
+        qid, _, x, r, *_ = line.split()
+        run.setdefault(qid, []).append((int(r), int(x)))
+    outs = {(k, dp): open(f"{prefix}-{k}-d{dp}-{s}.trec", "w") for k in ("f16", "int8", "bin") for dp in depths}
+    for i, (qid, _) in enumerate(qs):
+        cand = [x for _, x in sorted(run.get(qid, []))]
+        if not cand:
+            continue
+        v = vec[[have[x] for x in cand]].astype(np.float32)
+        for k, w in (("f16", v), ("int8", np.clip(np.round(v / scale), -127, 127) * scale), ("bin", np.where(v >= 0, 1.0, -1.0))):
+            sc_all = w @ q[i]
+            for dp in depths:
+                sc = sc_all[:dp]
+                for r, j in enumerate(np.argsort(-sc, kind="stable")[:100]):
+                    outs[(k, dp)].write(f"{qid} Q0 {cand[j]} {r + 1} {sc[j]:.6f} {k}-d{dp}\n")
+    for f in outs.values():
+        f.close()
+
+
 if __name__ == "__main__":
     c = sys.argv[1]
     if c == "convert":
@@ -193,5 +254,11 @@ if __name__ == "__main__":
         texts(sys.argv[2], sys.argv[3], sys.argv[4:])
     elif c == "rerank":
         rerank(*sys.argv[2:8])
+    elif c == "split":  # split TEXTS PARTS OUTDIR RUN...
+        split(sys.argv[2], sys.argv[5:], int(sys.argv[3]), sys.argv[4])
+    elif c == "encode":
+        encode(sys.argv[2], sys.argv[3])
+    elif c == "rerank-depths":  # rerank-depths DIR RUN SET PREFIX "DEPTHS" VECS.npz...
+        rerank_depths(sys.argv[2], sys.argv[7:], sys.argv[3], sys.argv[4], sys.argv[5], [int(x) for x in sys.argv[6].split()])
     else:
         sys.exit(__doc__)

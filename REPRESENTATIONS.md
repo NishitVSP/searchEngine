@@ -401,3 +401,21 @@ nDCG@10, DL21 / DL22. BM25 searches the whole index; the hybrids re-rank its top
 | Its gain at 138M | +0.10 to +0.20 on each set | +0.159 / +0.167 | yes |
 | Gain shrinks by < 0.05 per 10x | both sets | 0.014 / **0.054** | **no** |
 | int8 ahead of 1-bit at top 100 | 0.005-0.03 | 0.012 / 0.008 | yes |
+
+## E7g: deeper candidate lists at 138M (predictions fixed 22 Dec 2026, before the run)
+
+E7f found that what decays with size is BM25's recall, not the vectors. E7g reruns E7f's 3M, 10M and 138M points with BM25 returning its top 1,000 ([.github/workflows/e7g.yml](.github/workflows/e7g.yml)). The 1-bit hybrid re-ranks the top 100, 200, 500 and 1,000. Ten runners encode the candidates in parallel.
+
+| Prediction | Value |
+|---|---|
+| 1-bit hybrid, top 100 | identical to E7f (the same shards, merged the same way) |
+| BM25 recall@1000 at 138M | DL21 0.50-0.70, DL22 0.25-0.40 |
+| Gain at 138M, top 1,000 vs top 100 | +0.01 to +0.05 higher on each set |
+| DL22's shrink per 10x, top 1,000 | smaller than top 100's 0.054 |
+| Line at 100B, top 1,000 | ≥ +0.02 on both sets |
+| Smallest depth whose line is ≥ +0.02 on both sets | 200 or 500 |
+
+**Decision rule:**
+- Find the smallest depth whose 1-bit gain at 138M is at least +0.10 on both sets and whose line reads at least +0.02 at 100B on both.
+- If one exists, the "unsupported at web scale" verdict is reversed at that depth, and the hybrid is priced there. The time comes from E7b/E7d: 0.421 at top 100, 0.491 at top 200 and 0.740 at top 1,000 for 1/16 of the index; top 500 is measured first if needed.
+- If none does, the verdict stands. Routing at this size stays untested either way.
