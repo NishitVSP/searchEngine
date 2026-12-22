@@ -195,3 +195,18 @@ First 100K FineWeb pages, 256 train2k queries, BM25 top 160 frozen ([runs/phase1
 - **On long web pages the first 96 tokens rarely hold the matched words.** 68% of BM25's candidates have none of the query's words there. So the judge often scores a page on text that is not why BM25 found it.
 - FineWeb has no judgments, so the quality effect awaits part (b).
 - Prefix lengths' throughput for pricing: 2,987 / 1,683 / 689 pairs/s.
+
+## Reporting corrections after the review ([E10-REVIEW.md](E10-REVIEW.md), 22 Dec 2026)
+
+- **DL21 v2 slope, unrounded:** b(W-F) = +0.0000721 per 10x (b(W-B) = -0.00929). It is nonnegative, so DL21's D3.5 pass stands. DL22: b(W-F) = -0.01102.
+- **Prediction hit rates, kept apart:**
+  - W's own pre-registered intervals (addendum section 3): **6 of 6 held**.
+  - The slope intervals on the ladders were *inherited* from E10 D2's predictions for E10, not frozen for W: v1 5/6, v2 1/2. They do not count toward W's hit rate.
+- **What the ladders measure:** subsets that keep every judged passage measure sensitivity to added distractors under a controlled construction. They do not establish an unconditional scaling law for naturally sampled web collections.
+- **Protocol status:**
+  - The v1 routed ladder used E5d's saved router at every size. It is kept as a **frozen-router transfer experiment** and will be repeated with a fresh train2k-only router.
+  - The 0a labels were made by the implementing assistant. The rule used was "does the replacement keep the query's meaning; changed or ambiguous entities count as wrong" ([labels](runs/phase10-e10/stage0/review.tsv)). Independent relabeling is welcome.
+  - Stages 3-4 ran after D3.3 had already failed. They are **exploratory**, diagnostic and comparative evidence.
+  - Pricing used `--router_ms 0`. Live routing features, router inference and prefix reads are not yet charged; stage 5 will charge each once.
+  - Still to do: compare the v2 CPU judge with CUDA on a fixed sample, and replay body-only prefixes for the document test.
+- **The D4 gates of the review are frozen from commit ef5026c.** Applying them to stages 0-4 is post hoc; to the prefix, routed-v2 and stage-5 results they are prospective.

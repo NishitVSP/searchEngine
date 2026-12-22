@@ -109,10 +109,12 @@ On all 8.8M MS MARCO passages, inside the Rust engine ([runs/final-engine](runs/
 
 An outside design review (E10, [E10.md](E10.md)) proposed a new word-exchange rule for the first stage, and a cross-encoder judge. Both were pre-registered with stopping rules.
 - **The exchange stopped at its first gate:** only 39 of 100 proposed word swaps kept the query's meaning.
-- **The judge alone, "W", won:**
+- **The judge alone, "W", is now the working architecture:**
   - BM25 returns its top 160;
-  - MiniLM-L6 (22M parameters) reads the query with each page's first 96 tokens, stored next to the index (194 bytes/page);
+  - MiniLM-L6 (22M parameters) reads the query with each page's first 96 tokens, stored next to the index;
   - no page is ever neural-encoded.
+
+> **At 8.8 million passages, routed W exceeds exhaustive BM25 by 0.091-0.104 across three evaluation sets. Routing reduces relevance by 0.097-0.145 relative to exhaustive W, exceeding the project's 0.01 approximation tolerance. The projected infrastructure cost is $28,922/month at 50 queries/s, pending web-scale timing validation.**
 
 | 8.8M passages | DL19 | DL20 | dev | $/month at 50 q/s (100B pages) |
 |---|---:|---:|---:|---:|
@@ -121,13 +123,18 @@ An outside design review (E10, [E10.md](E10.md)) proposed a new word-exchange ru
 | **W (routed 1/16)** | **0.597** | **0.581** | **0.275** | **28,922** |
 | W, whole index | 0.742 | 0.691 | 0.372 | |
 
-- **Quality:** routed W beats exhaustive BM25 (0.506 / 0.477 / 0.184) on every set by about 0.1, and all six of its pre-registered predictions held.
-- **Cost:** its search step is cheaper than the base's (0.911x, same session), and its judge needs 4 GPUs at 50 q/s. The judge measured 2,972 query-page pairs/s on the laptop GPU, and each query sends it 160 pairs ([E10-RESULTS.md](E10-RESULTS.md)).
-- **Scale (E10 stages 3-4):** W beats FINAL at every corpus size measured, from 0.3M to 138M passages, on all five query sets. At 138M (MS MARCO v2) it scores 0.659 / 0.502 on DL21 / DL22, against FINAL's 0.605 / 0.440 and BM25's 0.430 / 0.259.
-- **Its pre-registered scale gate still fails:** its lead over BM25 shrinks with corpus size on three of eight series, as every re-ranker's does here. By E10's rule, FINAL stays the default unless the project owner overrides it ([E10-RESULTS.md](E10-RESULTS.md)).
-- **Not yet measured:** whether 96-token prefixes are enough on long web pages, and W's cost with production's share of the index in RAM.
+**The two readings of the 0.01 target give different answers for W:**
+- **Against exhaustive BM25 (one-sided):** non-inferior, by +0.09 to +0.10.
+- **Against its own whole-index run:** not met; routing costs 0.097-0.145.
 
-## The bill at the design load (50 queries/s)
+**At larger scale:** W beats FINAL at every corpus size measured, 0.3M to 138M passages, on all five query sets. At 138M (MS MARCO v2) it scores 0.659 / 0.502 on DL21 / DL22, against FINAL's 0.605 / 0.440 and BM25's 0.430 / 0.259.
+
+**Its formal verdict:** E10's own pre-registered gates (D3) did not pass W: own-ranker parity fails, and its lead over BM25 shrinks with size on three of eight series. The review ([E10-REVIEW.md](E10-REVIEW.md)) keeps that verdict, and makes W the working architecture with deployment adoption withheld until three tests pass:
+1. 96-token prefixes are enough on judged long documents;
+2. routed W holds at 138M;
+3. its cost holds with production's share of the index in RAM.
+
+## The bill at the design load (50 queries/s)## The bill at the design load (50 queries/s)
 
 [cost_model.py](cost_model.py), Hetzner list prices of 21 Dec 2026. The tables in [PLAN.md](PLAN.md) and the interactive [docs/calculator.html](docs/calculator.html) are generated from it, and CI checks they are current.
 
