@@ -480,3 +480,40 @@ The base is BM25, top 10, 20/64 ranges. Its gap to exhaustive BM25 depends on wh
 **Follow-up after the main run:**
 - A validation run on the same shard indexes (artifacts kept 3 days): one repetition at 5%, base and W, logging the scope's memory.max, memory.current, memory.peak, memory.stat (file, anon), memory.events (max, oom, oom_kill), minor and major faults and /proc read bytes for every pass.
 - It does not replace the main run's results. It tells whether they ran at the budget they claim.
+
+## E11, gates A and B separately (second review's request)
+
+**Gate A (oracle opportunity) passed, gate B (the actual selector) failed.**
+- The selector and its ablation were measured because gate A passed, so their measurement is not exploratory.
+- R@160 counts grade ≥ 2. All numbers are at 138M.
+
+| Mode | Set | Queries | R@160 W | R@320 of pool | Max R@160, 128 protected (A) | R@160 E11 | R@160 ablation | Oracle nDCG@10 W / E11 | Queries changed | Replacements per query | Relevant admitted / displaced, E11 | Same, ablation |
+|---|---|---:|---:|---:|---:|---:|---:|---|---:|---:|---|---|
+| full | DL21 | 53 | 0.3802 | 0.4792 | 0.4762 | 0.3846 | 0.3891 | 0.7910 / 0.7930 | 100% | 13.2 | 47 / 23 | 41 / 21 |
+| full | DL22 | 76 | 0.1631 | 0.2205 | 0.2205 | 0.1637 | 0.1646 | 0.6301 / 0.6329 | 99% | 12.6 | 40 / 28 | 25 / 19 |
+| routed | DL21 | 53 | 0.2610 | 0.3117 | 0.3085 | 0.2611 | 0.2632 | 0.6958 / 0.6954 | 100% | 14.3 | 26 / 22 | 18 / 18 |
+| routed | DL22 | 76 | 0.1095 | 0.1409 | 0.1409 | 0.1122 | 0.1116 | 0.5306 / 0.5348 | 99% | 13.2 | 30 / 15 | 24 / 9 |
+
+**What the swaps did:**
+- E11 admits more relevant passages than the ablation, but also displaces more, so its net recall is lower.
+- About half of what each selector admits is offset by relevant passages it pushes out of ranks 129-160.
+- The ablation is not adopted: these are test-set observations, and adopting it would need its own pre-registered experiment.
+
+## The CPU vs CUDA judge audit, in full
+
+**Setup:**
+- The ranking audit covers **20 queries**: the first 20 DL21 queries in qid order in the run file. Each has W's 160 candidates at 138M, 3,200 pairs in all.
+- Backends: the laptop's RTX 3050 runs fp16; the runners' CPU runs fp32 with 4 threads. Both use batches of 32 pairs with the same padding rule.
+
+| Measure | Value |
+|---|---|
+| Signed mean difference (CUDA − CPU) | +0.00067 logits |
+| Mean absolute / RMS / max absolute difference | 0.00184 / 0.00232 / 0.00894 |
+| Correlation | 1.000000 at six decimals: very high, not exact equality |
+| Top-10 membership disagreements | 1 passage of 200 |
+| Top-1 disagreements | 1 query of 20 |
+| Largest rank change within a top 10 | 2 places |
+| nDCG@10 difference | mean −0.00023, largest single query 0.0149 |
+| MRR@10 difference | mean −0.0083 over 20 queries, from one query whose top two swap (0.167 on that query) |
+
+**Conclusion:** the differences between the two backends are small on this 20-query sample. The near-tie swap shows that per-query MRR can move, so a mean over 20 queries does not bound it.
