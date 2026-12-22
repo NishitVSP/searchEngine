@@ -68,7 +68,7 @@ for rep in $(seq "$REPS"); do
         warm "$c"
         if [ "$MEMSTAT" = 1 ]; then
           echo "memdump $OUT/mem-$lab-r$rep-$c-before.txt"
-          echo "/usr/bin/time -f '{\"major\": %F, \"minor\": %R, \"fs_in_512B\": %I, \"max_rss_kb\": %M}' -o $OUT/time-$c-$lab-r$rep.json $SE search --index $IDX --queries $Q --threads 4 ${FLAGS[$c]} > $OUT/$c-$lab-r$rep.json"
+          echo "/usr/bin/time -f '{\"major\": %F, \"minor\": %R, \"fs_in_512B\": %I, \"max_rss_kb\": %M, \"user_s\": %U, \"sys_s\": %S}' -o $OUT/time-$c-$lab-r$rep.json $SE search --index $IDX --queries $Q --threads 4 ${FLAGS[$c]} > $OUT/$c-$lab-r$rep.json"
           echo "memdump $OUT/mem-$lab-r$rep-$c-after.txt"
         else
           echo "$SE search --index $IDX --queries $Q --threads 4 ${FLAGS[$c]} > $OUT/$c-$lab-r$rep.json"

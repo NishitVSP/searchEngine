@@ -995,3 +995,30 @@ Run data: [runs/phase10-e10/v6](runs/phase10-e10/v6).
 - Even "uncapped" is not all in RAM: the runner's 16 GB holds less than half of the 35 GB index, so W makes 8 reads per query there.
 - **The frozen W verdict is unaffected:** 12.5 ms is below the 16.19 ms the rule charges.
 - **The base was measured with the same repeated-query warm-up**, so its 54 reads per query may understate a fresh workload too. The frozen re-pricing ($37,629) stands, but **the base could cost more**. This is noted as an open risk, not re-priced.
+
+## V7: fresh-query timing of the base, W and FINAL (fixed 22 Dec 2026, before the run; fourth review, section 14)
+
+**Why:** V6 timed W with fresh warm-up queries and found 3.5× more disk reads than the repeated-query method. The base and FINAL were only measured the repeated-query way, so their costs may be understated.
+
+**Setup:** V6's method, on the same 105M shard indexes (artifacts listed in [runs/phase10-e10/stage5/artifacts.md](runs/phase10-e10/stage5/artifacts.md)).
+- Base, W and FINAL each in their own memory group, page cache dropped first.
+- Warm-up on dev queries 1,001-2,000 (own routes); measured on 1-1,000.
+- Caps: none; 29.44 B/page (46 AX102: W's fleet); 43.52 B/page (68 AX102: the base's fleet with fleet, RAM and time solved together).
+- 5 interleaved repetitions; memory accounting, faults, disk input and user + system CPU per measured pass.
+- FINAL uses the synthetic 48-byte sketch store, as in Stage 5. No gather.
+
+**What it decides:**
+- No frozen verdict changes.
+- V7 gives the contemporary measured time per 105M-page shard for each design: same-run uncapped time + extra disk reads × 0.272 ms + routing 0.126. The current-evidence cost table (view B) is re-priced with it, and RAM is interpolated between the two caps for each design's own fleet.
+- Frozen view A is kept beside it.
+
+**Predictions:**
+
+| Quantity | Predicted |
+|---|---|
+| Base model ms, 29.44 B/page | 25-45 |
+| Base model ms, 43.52 B/page | 20-40 |
+| W model ms, 29.44 B/page | 11-16 |
+| FINAL model ms, 29.44 B/page (Stage 5 repeated-query: 21.34 at 29.65) | 21-40 |
+| Median design: fresh-query disk reads per query at 29.44 B/page ≥ the repeated-query value at 29.65 (base 54, W 3.4, FINAL 49) | yes |
+| oom_kill | 0 |
