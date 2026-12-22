@@ -75,6 +75,24 @@ def offsets(idx, run, out):
     print(json.dumps({"queries": len(by), "records": int((rows >= 0).sum())}))
 
 
+def ids(idx, run, out):
+    """Each query's W top 160 as internal doc ids, one query per line (for se prefix-bench --ids)."""
+    ext = np.fromfile(Path(idx) / "docs.bin", dtype="<u8")
+    order = np.argsort(ext, kind="stable")
+    srt = ext[order]
+    by = {}
+    for line in open(run):
+        q, _, d, r, *_ = line.split()
+        by.setdefault(q, []).append((int(r), int(d)))
+    with open(out, "w") as f:
+        for q, v in by.items():
+            e = np.array([d for _, d in sorted(v)][:DEPTH], dtype=np.uint64)
+            pos = np.searchsorted(srt, e)
+            assert (srt[pos] == e).all()
+            f.write(" ".join(str(int(x)) for x in order[pos]) + "\n")
+    print(json.dumps({"queries": len(by)}))
+
+
 def gather(store, offs):
     rows = np.load(offs)
     fd = os.open(store, os.O_RDONLY)
@@ -206,4 +224,4 @@ def report(out):
 
 if __name__ == "__main__":
     cmd, args = sys.argv[1], sys.argv[2:]
-    {"synth": synth, "offsets": offsets, "gather": gather, "infer": infer, "merge": merge, "queue": queue, "report": report}[cmd](*args)
+    {"synth": synth, "offsets": offsets, "ids": ids, "gather": gather, "infer": infer, "merge": merge, "queue": queue, "report": report}[cmd](*args)
