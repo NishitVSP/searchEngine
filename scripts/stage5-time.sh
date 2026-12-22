@@ -8,6 +8,9 @@
 set -euo pipefail
 SE=$1 IDX=$2 Q=$3 ROUTE=$4 QVEC=$5 STORE=$6 OFFS=$7 OUT=$8
 REPS=${REPS:-5}
+CAPSET=${CAPSET:-"none r12 r5"}   # which conditions to run
+CFGS=${CFGS:-"base W FINAL"}      # which settings (rotated per repetition)
+MEMSTAT=${MEMSTAT:-0}             # 1: log the memory group's files and each pass's faults and disk reads
 HERE="$(cd "$(dirname "$0")/.." && pwd)"
 mkdir -p "$OUT"
 docs=$(python3 -c 'import json, sys; print(json.load(open(sys.argv[1]))["docs"])' "$IDX/meta.json")
@@ -20,16 +23,29 @@ declare -A FLAGS=(
   [W]="--k 160 --latency-k 160 --floor --ranges 64 --budget 4 --route $ROUTE"
   [FINAL]="--k 100 --latency-k 100 --sketch --qvec $QVEC --rerank 200 --floor --ranges 64 --budget 4 --route $ROUTE"
 )
-orders=("base W FINAL" "W FINAL base" "FINAL base W")
+read -r -a cfgs <<< "$CFGS"
+rotate() { local n=${#cfgs[@]} i; for i in $(seq 0 $(( n - 1 ))); do printf '%s ' "${cfgs[$(( (i + $1) % n ))]}"; done; }
 for rep in $(seq "$REPS"); do
-  for cap in none "$c12" "$c5"; do
-    lab=none; [ "$cap" = "$c12" ] && lab=r12; [ "$cap" = "$c5" ] && lab=r5
+  for lab in $CAPSET; do
+    cap=none; [ "$lab" = r12 ] && cap=$c12; [ "$lab" = r5 ] && cap=$c5
     s="$OUT/scope-$lab-r$rep.sh"
     {
       echo "set -euo pipefail"
-      for c in ${orders[$(( (rep - 1) % 3 ))]}; do
+      if [ "$MEMSTAT" = 1 ]; then
+        # the memory group this script runs in, and a dump of its accounting files
+        echo 'CG=/sys/fs/cgroup$(cut -d: -f3 /proc/self/cgroup)'
+        echo 'memdump() { for f in memory.max memory.current memory.peak memory.swap.max memory.events memory.stat memory.pressure; do echo "== $f"; cat "$CG/$f" 2>/dev/null || echo n/a; done > "$1"; }'
+        echo "memdump $OUT/mem-$lab-r$rep-start.txt"
+      fi
+      for c in $(rotate $(( rep - 1 ))); do
         echo "$SE search --index $IDX --queries $Q --threads 4 ${FLAGS[$c]} > /dev/null"
-        echo "$SE search --index $IDX --queries $Q --threads 4 ${FLAGS[$c]} > $OUT/$c-$lab-r$rep.json"
+        if [ "$MEMSTAT" = 1 ]; then
+          echo "memdump $OUT/mem-$lab-r$rep-$c-before.txt"
+          echo "/usr/bin/time -f '{\"major\": %F, \"minor\": %R, \"fs_in_512B\": %I, \"max_rss_kb\": %M}' -o $OUT/time-$c-$lab-r$rep.json $SE search --index $IDX --queries $Q --threads 4 ${FLAGS[$c]} > $OUT/$c-$lab-r$rep.json"
+          echo "memdump $OUT/mem-$lab-r$rep-$c-after.txt"
+        else
+          echo "$SE search --index $IDX --queries $Q --threads 4 ${FLAGS[$c]} > $OUT/$c-$lab-r$rep.json"
+        fi
         if [ "$c" = W ]; then
           echo "python3 -I $HERE/python/stage5.py gather $STORE $OFFS > /dev/null"
           echo "python3 -I $HERE/python/stage5.py gather $STORE $OFFS > $OUT/gather-$lab-r$rep.json"
@@ -38,7 +54,7 @@ for rep in $(seq "$REPS"); do
       echo "$SE route-features --index $IDX --queries $Q --ranges 64 --out /tmp/rf.jsonl --threads 1 > /dev/null"
       echo "$SE route-features --index $IDX --queries $Q --ranges 64 --out /tmp/rf.jsonl --threads 1 > $OUT/route-$lab-r$rep.json"
     } > "$s"
-    sync; sudo sh -c 'echo 3 > /proc/sys/vm/drop_caches'
+    if [ "${DROP:-1}" = 1 ]; then sync; sudo sh -c 'echo 3 > /proc/sys/vm/drop_caches'; fi   # DROP=0 for a dry run without sudo
     if [ "$cap" = none ]; then
       bash "$s"
     else

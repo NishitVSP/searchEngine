@@ -20,6 +20,18 @@ on:
       queries:
         description: MS MARCO dev queries timed
         default: "1000"
+      reuse_run:
+        description: take the shard indexes (s5idx-*) from this earlier run instead of building them
+        default: ""
+      capset:
+        description: conditions to run (none r12 r5)
+        default: "none r12 r5"
+      cfgs:
+        description: settings to run
+        default: "base W FINAL"
+      memstat:
+        description: 1 = log the memory group's accounting files and each pass's faults and disk reads
+        default: "0"
 
 permissions:
   contents: read
@@ -36,6 +48,7 @@ jobs:
 
   shard:
     needs: setup
+    if: inputs.reuse_run == ''
     runs-on: ubuntu-latest
     timeout-minutes: 345
     strategy:
@@ -77,6 +90,7 @@ jobs:
 
   time:
     needs: shard
+    if: always() && (needs.shard.result == 'success' || needs.shard.result == 'skipped')
     runs-on: ubuntu-latest
     timeout-minutes: 350
     steps:
@@ -96,6 +110,8 @@ jobs:
         with:
           pattern: s5idx-*
           path: /home/runner/big
+          run-id: ${{ inputs.reuse_run || github.run_id }}
+          github-token: ${{ github.token }}
       - name: Join the shards, add the tables, the router's order and the synthetic stores
         run: |
           set -euo pipefail
@@ -128,7 +144,7 @@ jobs:
           df -h / /mnt | tee -a "$R/machine.txt"
       - name: Time every setting under each cap
         run: |
-          REPS=${{ inputs.reps }} bash scripts/stage5-time.sh "$PWD/target/release/se" "$HOME/m" "$PWD/dev.tsv" \
+          REPS=${{ inputs.reps }} CAPSET="${{ inputs.capset }}" CFGS="${{ inputs.cfgs }}" MEMSTAT=${{ inputs.memstat }} bash scripts/stage5-time.sh "$PWD/target/release/se" "$HOME/m" "$PWD/dev.tsv" \
             "$PWD/rt/dev.ltr.route" "$PWD/qvec.npy" "$HOME/prefix.bin" "$PWD/offs.npy" "$PWD/results"
           python python/stage5.py report results | tee -a "$GITHUB_STEP_SUMMARY"
       - if: always()
