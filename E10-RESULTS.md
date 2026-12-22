@@ -215,3 +215,47 @@ First 100K FineWeb pages, 256 train2k queries, BM25 top 160 frozen ([runs/phase1
 
 - **Frozen router:** trained on the 2,000 train2k queries only, with router.py's protocol (64 ranges, 1,800 queries trained, 200 for early stopping, 25 trees). [runs/phase10-e10/router](runs/phase10-e10/router), sha256 62df5be5….
 - **Workflow:** [.github/workflows/e10-wr-v2.yml](.github/workflows/e10-wr-v2.yml). Each of 14 runners graph-bisects its slice into 64 ranges, applies the frozen router locally and searches 4/64 ranges: W top 160 and FINAL top 200. It also searches the whole shard, as the controls that must reproduce stage 4. The local top-160 lists feed E11.4 A.
+
+## Test 2 results: routed W at 138M (22 Dec 2026, run 51033107664)
+
+Run data: [runs/phase10-e10/wr-v2](runs/phase10-e10/wr-v2). nDCG@10, DL21 / DL22. 14 graph-bisected shards; routed = 4 of each shard's 64 ranges, chosen by the frozen train2k router.
+
+| 138,364,198 passages | DL21 | DL22 |
+|---|---:|---:|
+| BM25, whole index | 0.430 | 0.259 |
+| FINAL, whole index | 0.605 | 0.440 |
+| W, whole index | 0.659 | 0.502 |
+| FINAL, routed | 0.553 | 0.362 |
+| **W, routed** | **0.599** | **0.439** |
+
+| Pass rule ([E10-REVIEW.md](E10-REVIEW.md) Test 2) | DL21 | DL22 | Result |
+|---|---:|---:|---|
+| W routed − FINAL routed ≥ +.010 | +0.046 | +0.077 | pass |
+| W routed ≥ exhaustive BM25 − .010 | +0.169 | +0.179 | pass |
+| D4.3: bootstrap one-sided 97.5% lower bound of W − FINAL (routed) > −.010; 10,000 resamples | +0.019 | +0.052 | pass |
+| D4.1: whole-index controls reproduce stage 4 within .001 | max 0.0001 | max 0.0001 | pass |
+| Own-ranker gap, W routed − W full (reported, not a gate here) | −0.060 | −0.063 | |
+
+**Test 2: PASS.** At 138M, routing costs W 0.060-0.063, against 0.097-0.145 at 8.8M on v1 (other queries, other router).
+
+**Predictions (frozen in the review):** 1 of 4 held.
+
+| Prediction | Predicted | Measured | Held? |
+|---|---|---|---|
+| W routed DL21 | .490-.570 | .599 | **no** (higher) |
+| W routed DL22 | .335-.420 | .439 | **no** (higher) |
+| W − FINAL routed DL21 | +.015 to +.065 | +.046 | yes |
+| W − FINAL routed DL22 | +.015 to +.070 | +.077 | **no** (higher) |
+
+### E11.4 A: is there anything for E11 to recover?
+
+The merged working pool of 320 has the first 128 protected, plus an oracle choice of 32 from ranks 129-320.
+
+| Mode | Set | R@160, W's pool | R@160, oracle | Additional | Oracle nDCG@10, W's pool | Oracle nDCG@10, pool of 320 |
+|---|---|---:|---:|---:|---:|---:|
+| full | DL21 | 0.380 | 0.476 | +0.096 | 0.791 | 0.832 |
+| full | DL22 | 0.163 | 0.221 | +0.057 | 0.630 | 0.709 |
+| routed | DL21 | 0.261 | 0.309 | +0.048 | 0.696 | 0.728 |
+| routed | DL22 | 0.110 | 0.141 | +0.031 | 0.531 | 0.590 |
+
+**Gate (≥ .005 additional achievable R@160 on both sets): pass. E11 continues to its selector test (E11.4 B).**
