@@ -2,6 +2,14 @@
 
 Measured numbers, phase by phase. Each feeds [cost_model.py](cost_model.py) once our own engine produces it.
 
+## E7d-E7f: the cheap hybrid confirmed, then tested for scale (22 Dec 2026)
+
+Details: [REPRESENTATIONS.md](REPRESENTATIONS.md).
+- **E7d:** 1-bit vectors re-ranking BM25's top 100 over 1/16 of the index is the cheapest setting at least as good as exhaustive BM25 on DL19, DL20 and dev: 0.559 / 0.510 / 0.230, $27,256 at 50 q/s. 1/32 fails.
+- **E7e (0.3M-8.8M passages, every judged passage kept):** the hybrid's gain over BM25 shrinks 0.024-0.033 per 10x. On dev the straight line reaches -0.006 at 100B, so by the fixed rule it is unsupported at web scale. That line also drives BM25's own dev score below zero at about 45M passages.
+- **E7f (MS MARCO v2, 138M passages, 14 free runners):** the hybrid beats BM25 by +0.159 (DL21) and +0.167 (DL22) at 138M. Our sharded BM25 scores 0.430 / 0.259, against Anserini's 0.446 / 0.269. DL22's gain line reads +0.014 at 100B (bar: +0.02), so the verdict stands narrowly and BM25 stays the base.
+- **The laptop's D: drive filled** during the first E7f attempt: the WSL disk grows into D:. The run moved to GitHub runners; the owner freed space.
+
 ## E7a-E7c: other representations of a page (21-22 Dec 2026)
 
 Details: [REPRESENTATIONS.md](REPRESENTATIONS.md). All 8.8M MS MARCO passages; laptop GPU for encoding.
