@@ -897,3 +897,26 @@ These open points need their own pre-registered run (V6).
 - **A perfect router** would close B, about 0.09-0.10 of ceiling. On W's measured scores, routing costs 0.06 (the own-ranker gap).
 
 **For later (no experiment started):** a stronger judge or a better ordering of the same 160 pages addresses the biggest loss without touching the index. Routing comes second. Any next research project waits for E12 to resolve, as the review asks.
+
+## The train2k router's base quality, with uncertainty (third review, section 14)
+
+**Router:** [runs/phase10-e10/router/router.lgb](runs/phase10-e10/router), sha256 62df5be5….
+- Trained on the 2,000 train2k queries by router.py's protocol: LightGBM lambdarank, learning rate 0.05, 63 leaves, min 50 per leaf.
+- Split: the first 1,800 queries train, the last 200 stop it early, at 25 trees.
+- No explicit seed: LightGBM's default is deterministic.
+- Labels: exhaustive top-10 ranges on the 8.8M index.
+
+**Route files** (sha256 prefix): DL19 df1d6162…, DL20 caad53ee…, dev a739e680….
+
+**Base** (top 10, 20/64, safe threshold) **against exhaustive**, nDCG@10 per query, with a paired bootstrap (10,000 resamples):
+
+| Set | Queries | Routed | Exhaustive | Mean difference | 95% CI | Resamples below −0.010 | Queries worse / better | Worst query |
+|---|---:|---:|---:|---:|---|---:|---|---:|
+| DL19 | 43 | 0.509032 | 0.505891 | +0.003142 | (−0.0030, +0.0093) | 0.0% | 4 / 8 | −0.078 |
+| DL20 | 54 | 0.476160 | 0.477707 | −0.001546 | (−0.0094, +0.0057) | 1.9% | 6 / 8 | −0.108 |
+| dev | 6,980 | 0.220019 | 0.230018 | **−0.009999** | (−0.0127, −0.0074) | **49.1%** | 177 / 272 | −1.000 |
+
+**Reading:**
+- On dev, the measured point estimate meets the pre-registered tolerance by 0.0000007, a technical point-estimate pass.
+- Half the bootstrap resamples fall below −0.010, so this is not statistically robust equivalence. The result depends on the router and on sampling.
+- With E5d's router the gaps were −0.0094 / −0.0038 / −0.0091. With E7b's router, DL19 fails (−0.0108). All three are kept; none is picked for being the best.
