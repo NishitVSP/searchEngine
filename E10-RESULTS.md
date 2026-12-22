@@ -709,3 +709,28 @@ At the average load (no peak), every configuration has total p99 ≤ 189 ms, one
 - **In the optimistic scenario the fleet is so small** (2-3 GPUs) that losing one at peak is unstable. A larger spare would be needed.
 - The 250 ms line is a reporting threshold chosen here, not a gate.
 - All of this is a projection. No GEX45 has been measured.
+
+## Reconciliation of the headline (second review, section 10)
+
+| # | Change | Previous input | New input | Effect on the base's monthly cost at 50 q/s |
+|---:|---|---|---|---:|
+| 1 | Previous headline | | | $28,819 (50 index servers) |
+| 2 | Corrected capped-RAM time (frozen rule) | ns_per_doc 0.322 | 0.4888 | +$8,810 → $37,629 (74 servers) |
+| 3 | Live router features | not charged | 0.028 ms per shard-query at 5% | +$0 (cores 1,543 → 1,544) |
+| 4 | Router model (LightGBM) | not charged | 0.105 ms per shard-query | +$0 (cores → 1,550; still 74 servers) |
+| 5 | Range-stats storage | - | +0.215 B/page | +$0 (compute-bound; storage needs 28) |
+| 6 | Range-stats resident memory | - | 22.6 MB per 105M-page shard, memory-mapped, inside the measured cap | already in the 5% measurement |
+| 7 | CPU server count | 50 | 74 | (in row 2) |
+| 8 | Storage server count | 28 | 28 | 0 |
+| 9 | Coordinator overhead | in the router line (20 core-ms per query) | unchanged for the base (top-10 merge) | 0 |
+| 10 | Other found costs | | none for the base | 0 |
+| 11 | **Final, frozen rule** | | | **$37,629** |
+| | Same, fleet and RAM solved together (sensitivity) | | 68 servers at 43.5 B/page | $35,427 |
+
+**The remaining gap for the base to reach $30k** (each alone, the others unchanged):
+- time per page down 29.4% (0.4888 → 0.345 ns);
+- or load ≤ 35.3 q/s;
+- or a result-cache hit rate ≥ 58% (assumed 40%);
+- or 21 fewer of its 74 index servers.
+
+**Unrounded base routing quality:** see "The base's own quality margin". The base meets the 0.01 target with E5d's and train2k's routers, but not with E7b's (DL19 −0.0108). Its margin is effectively zero.
