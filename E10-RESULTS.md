@@ -734,3 +734,27 @@ At the average load (no peak), every configuration has total p99 ≤ 189 ms, one
 - or 21 fewer of its 74 index servers.
 
 **Unrounded base routing quality:** see "The base's own quality margin". The base meets the 0.01 target with E5d's and train2k's routers, but not with E7b's (DL19 −0.0108). Its margin is effectively zero.
+
+## Router cost in detail (second review, section 3)
+
+| Item | Value |
+|---|---|
+| Table bytes per page | 0.2154 at 104.9M FineWeb pages (68,904 lists of ≥ 4,096 postings × 328 B + 16 B header); 0.22 at 8.8M MS MARCO (5,863 lists) |
+| Total at 105M pages | 22.6 MB |
+| At 100B pages | about 21.5 GB per copy if shards stay ~105M pages (953 × 22.6 MB). It grows with the number of long lists per shard, so larger shards would have relatively fewer |
+| Resident? | Memory-mapped and binary-searched, not loaded. Its pages compete for page cache inside the measured cap |
+| Build time | 5 min 43 s for the 105M-page shard on a 4-vCPU runner, single-threaded (peak RSS 12.9 GB, mostly the mapped index) |
+| Update cost | Index segments are immutable: the table is rebuilt with its shard, about 6 minutes per 105M pages |
+| Feature latency per shard-query, 105M (Stage 5) | 0.020 ms warm in RAM, 0.018 at 12%, 0.028 at 5% (0.001 disk reads per query) |
+| Feature latency, cold (8.8M, first queries after the table's cache was cold) | 0.24 ms with 0.53 disk reads per query (DL19); warm 0.010 ms |
+| Router model, Python LightGBM, per shard-query | 0.105 ms (p99 0.139), including building its 64-row feature matrix and argsort |
+| Allocation and serialization | Feature timing covers computing the vectors only; writing JSON is outside it. In serving there is no JSON: the vectors go straight to the model |
+| Exact equivalence, same inputs, both implementations | Byte-identical features on **all 9,077 queries** of DL19, DL20, MS MARCO dev and train2k (8.8M index), plus the integration test with a mixed table. Not separately checked on the 105M FineWeb index |
+| Previous implementation, same 8.8M index | 4.64-7.80 ms per query (decoding every list) |
+
+**Units and topology:**
+- Routing runs inside each shard: each shard computes its own 64 range features and runs the model.
+- Per uncached query, the fleet does it once per shard of a copy. With 105M-page shards that is 953 × (0.028 + 0.105) ms = 127 CPU-ms.
+- At 30 misses/s that is 3.8 cores, 7.6 with the model's 50% headroom, about 0.4 AX102. It is inside the cost model's per-page time: cores went from 1,543 to 1,550.
+- Under the old implementation it would have been 953 × 4.6 ms = 4.4 CPU-s per miss, or 131 cores at 30 misses/s.
+- Wall-clock latency is per shard, in parallel: 0.13 ms.
