@@ -1,0 +1,10 @@
+CPU(s):                                  4
+Model name:                              AMD EPYC 9V45 96-Core Processor
+Thread(s) per core:                      2
+               total        used        free      shared  buff/cache   available
+Mem:              15           0           0           0          14          14
+/dev/root       145G   77G   69G  53% /
+/dev/root       145G   77G   69G  53% /
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G   99G   46G  69% /
+/dev/root       145G   99G   46G  69% /

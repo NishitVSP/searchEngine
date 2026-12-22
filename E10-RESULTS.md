@@ -1072,3 +1072,71 @@ Relevant passages (grade ≥ 2) by fate at 138M:
 - **At 8.8M, routing is the largest loss** on all three sets: 0.16-0.21.
 
 Which loss dominates depends on corpus size and query set. No single fix addresses all three.
+
+## V7 results: fresh-query timing of the base, W and FINAL (22 Dec 2026, run 51104751260)
+
+Run data: [runs/phase10-e10/v7](runs/phase10-e10/v7).
+- Runner: AMD EPYC 9V45, 4 vCPUs.
+- Each design in its own memory group; warm-up on dev queries 1,001-2,000, measured on 1-1,000; 5 interleaved repetitions.
+- oom_kill 0 in all 45 passes.
+- Model ms = same-run uncapped time + extra disk reads × 0.272 ms + routing 0.126.
+
+| Design | RAM | ms (median, range) | Disk reads per query | Physical read per query | CPU per query (user + sys, all passes) | Model ms per 105M shard | q/s on 4 threads |
+|---|---|---|---:|---:|---:|---:|---:|
+| base | none | 16.31 (15.79-16.86) | 18.9 | 1.84 MB | 12.9 ms | 16.44 | 258 |
+| base | 29.44 B/page | 29.71 (29.14-29.72) | 54.0 | 9.19 MB | 17.8 ms | **25.98** | 43 |
+| base | 43.52 B/page | 25.84 (25.51-28.58) | 43.2 | 6.25 MB | 16.0 ms | **23.04** | 77 |
+| W | none | 9.22 (9.07-9.33) | 8.0 | 0.99 MB | 7.9 ms | 9.35 | 441 |
+| W | 29.44 B/page | 11.30 (10.59-12.37) | 12.1 | 2.17 MB | 8.8 ms | **10.47** | 265 |
+| W | 43.52 B/page | 10.06 (9.93-10.44) | 9.3 | 1.16 MB | 8.1 ms | **9.71** | 433 |
+| FINAL | none | 11.19 (10.84-11.80) | 13.5 | 1.31 MB | 8.7 ms | 11.32 | 407 |
+| FINAL | 29.44 B/page | 23.72 (23.40-24.07) | 50.8 | 7.33 MB | 12.7 ms | **21.44** | 55 |
+| FINAL | 43.52 B/page | 17.98 (17.50-18.75) | 33.2 | 4.17 MB | 10.6 ms | **16.68** | 122 |
+
+**Predictions:** 5 of 6 held.
+
+| Prediction | Predicted | Measured | Held? |
+|---|---|---|---|
+| Base model ms at 29.44 B/page | 25-45 | 25.98 | yes |
+| Base model ms at 43.52 B/page | 20-40 | 23.04 | yes |
+| W model ms at 29.44 B/page | 11-16 | 10.47 | **no** (below) |
+| FINAL model ms at 29.44 B/page | 21-40 | 21.44 | yes |
+| Fresh-query disk reads ≥ the repeated-query value, for the median design (FINAL) | yes | 50.8 vs 49.2 | yes |
+| oom_kill | 0 | 0 | yes |
+
+The base read 54.0 against 54.0 before, effectively equal.
+
+**Different machine:** this runner (EPYC 9V45) was faster than V6's (9V74). W's uncapped time was 9.22 ms against 11.24. View B uses V7's numbers for every design, so all are compared on one machine.
+
+## View B: current-evidence pricing from V7, with fleet, RAM, time and disk bandwidth solved together
+
+[python/v7_cost.py](python/v7_cost.py); data in [runs/phase13-e13/v7-cost.json](runs/phase13-e13/v7-cost.json).
+
+**Method:**
+- RAM per page comes from each design's own fleet. Model ms and disk read per shard-query are interpolated between V7's two caps, and held flat above 43.52 B/page (conservative).
+- **New constraint, disk bandwidth.** Fleet physical read = 953 shards × read per shard-query × misses/s. At the 2× peak it must stay ≤ 6.0 GB/s per server: 2 × Micron 7450 at ~3.1 GB/s each, a third-party mixed-workload measurement. The vendor rates them at 6.8 GB/s each, sequential.
+
+| Design | 50 q/s | Index servers, judge GPUs | RAM per page | Model ms per shard | Disk read at the 2× peak, per server | 100 q/s | Highest average q/s under $30k |
+|---|---:|---|---:|---:|---:|---:|---:|
+| Base (BM25, 20/64) | $34,693 | 66, 0 | 42.2 B | 23.31 | 5.65 GB/s | $57,452 | 32.5 |
+| FINAL (BM25 + 1-bit sketch, 4/64) | $32,960 | 58, 0 | 37.1 B | 18.84 | 5.52 GB/s | $45,441 | 35.8 |
+| W192 Huffman (not quality-valid on documents) | $29,525 | 46, 6 | 29.4 B | 10.47 | 2.70 GB/s | $34,400 | 67.0 |
+| **E13g** (W + lead/evidence in 240 tokens, 255-context code, 257.94 B/page) | **$29,525** | **46, 6** | 29.4 B | 10.47 | 2.70 GB/s | **$34,400** | **67.0** |
+| W + lead/evidence in 480 tokens, Huffman (453.17 B/page) | $34,664 | 60, 6 | 38.4 B | 9.98 | 1.45 GB/s | $35,868 | none |
+| W480 plain, Huffman | $36,470 | 60, 12 | 38.4 B | 9.98 | 1.45 GB/s | $39,481 | none |
+
+**Disk bandwidth** (third review's audit; units are per 105M-page shard per uncached query, and each query searches one replica of each of the 953 shards):
+
+| Design | Fleet read at 30 misses/s | Per server, average / 2× peak | Reads per second per server, average | Load on 2 × Micron 7450 (6 GB/s) at peak |
+|---|---:|---|---:|---:|
+| W at 29.44 B/page | 62.0 GB/s | 1.35 / 2.70 GB/s | 7.5K | 45% |
+| Base at 42.2 B/page | ~186 GB/s | 2.83 / 5.65 GB/s | ~19K | **94%** |
+| FINAL at 37.1 B/page | ~160 GB/s | 2.76 / 5.52 GB/s | ~18K | **92%** |
+
+**Reading the audit:**
+- Each read is 135-180 KB, because of readahead, so the drives are bandwidth-bound, not IOPS-bound: the vendor rating is 1M random 4K IOPS.
+- **The base and FINAL are close to their drives' limit at peak.** W reads 4 times less per query, because it visits 1/16 of the index instead of 5/16.
+- Prefix gathers add 160 records per miss across the fleet, about 20 MB/s: negligible.
+- Index refresh writes about 28 MB/s across the fleet (367 B/page × 100B pages × 2 copies per 30 days): negligible.
+- A real-hardware measurement could move these limits either way.
+- **The earlier cost model had no disk-bandwidth limit.** For the base and FINAL it now binds or nearly binds. For W it does not.

@@ -1,0 +1,140 @@
+{
+ "Base (BM25, 20/64)": {
+  "q50": {
+   "total": 34693,
+   "servers": 66,
+   "ram_bpp": 42.24,
+   "model_ms": 23.30826481500003,
+   "read_mb": 6.520721886753247,
+   "disk_peak_gbs": 5.649316325523495,
+   "judge_gpus": 0,
+   "limit": "RAM/disk/storage"
+  },
+  "q100": {
+   "total": 57452,
+   "servers": 128,
+   "ram_bpp": 81.92,
+   "model_ms": 23.04061681500003,
+   "read_mb": 6.253345645714286,
+   "disk_peak_gbs": 5.5869735003428564,
+   "judge_gpus": 0,
+   "limit": "compute"
+  },
+  "max_qps_under_30k": 32.50847291201353
+ },
+ "FINAL (BM25 + 1-bit sketch, 4/64)": {
+  "q50": {
+   "total": 32960,
+   "servers": 58,
+   "ram_bpp": 37.12,
+   "model_ms": 18.84424768854547,
+   "read_mb": 5.603825726060607,
+   "disk_peak_gbs": 5.524599224416301,
+   "judge_gpus": 0,
+   "limit": "RAM/disk/storage"
+  },
+  "q100": {
+   "total": 45441,
+   "servers": 92,
+   "ram_bpp": 58.88,
+   "model_ms": 16.678262234000012,
+   "read_mb": 4.16854211047619,
+   "disk_peak_gbs": 5.181679084283229,
+   "judge_gpus": 0,
+   "limit": "compute"
+  },
+  "max_qps_under_30k": 35.77672885265201
+ },
+ "W192, Huffman (237.70 B), not quality-valid on documents": {
+  "q50": {
+   "total": 29525,
+   "servers": 46,
+   "ram_bpp": 29.44,
+   "model_ms": 10.465145246000006,
+   "read_mb": 2.1742738285714287,
+   "disk_peak_gbs": 2.7027169025590063,
+   "judge_gpus": 6,
+   "limit": "compute"
+  },
+  "q100": {
+   "total": 34400,
+   "servers": 56,
+   "ram_bpp": 35.84,
+   "model_ms": 10.120694336909096,
+   "read_mb": 1.7115543826839827,
+   "disk_peak_gbs": 3.4952385572096474,
+   "judge_gpus": 10,
+   "limit": "compute"
+  },
+  "max_qps_under_30k": 66.96874993853271
+ },
+ "E13g: W + lead/evidence in 240 tokens, 255-context code (257.94 B)": {
+  "q50": {
+   "total": 29525,
+   "servers": 46,
+   "ram_bpp": 29.44,
+   "model_ms": 10.465145246000006,
+   "read_mb": 2.1742738285714287,
+   "disk_peak_gbs": 2.7027169025590063,
+   "judge_gpus": 6,
+   "limit": "compute"
+  },
+  "q100": {
+   "total": 34400,
+   "servers": 56,
+   "ram_bpp": 35.84,
+   "model_ms": 10.120694336909096,
+   "read_mb": 1.7115543826839827,
+   "disk_peak_gbs": 3.4952385572096474,
+   "judge_gpus": 10,
+   "limit": "compute"
+  },
+  "max_qps_under_30k": 66.96874993853271
+ },
+ "W + lead/evidence in 480 tokens, Huffman (453.17 B)": {
+  "q50": {
+   "total": 34664,
+   "servers": 60,
+   "ram_bpp": 38.4,
+   "model_ms": 9.982913973272733,
+   "read_mb": 1.5264666043290047,
+   "disk_peak_gbs": 1.4547226739255417,
+   "judge_gpus": 6,
+   "limit": "compute"
+  },
+  "q100": {
+   "total": 35868,
+   "servers": 60,
+   "ram_bpp": 38.4,
+   "model_ms": 9.982913973272733,
+   "read_mb": 1.5264666043290047,
+   "disk_peak_gbs": 2.9094453478510833,
+   "judge_gpus": 10,
+   "limit": "compute"
+  },
+  "max_qps_under_30k": 5.0
+ },
+ "W480 plain, Huffman (453.17 B)": {
+  "q50": {
+   "total": 36470,
+   "servers": 60,
+   "ram_bpp": 38.4,
+   "model_ms": 9.982913973272733,
+   "read_mb": 1.5264666043290047,
+   "disk_peak_gbs": 1.4547226739255417,
+   "judge_gpus": 12,
+   "limit": "compute"
+  },
+  "q100": {
+   "total": 39481,
+   "servers": 60,
+   "ram_bpp": 38.4,
+   "model_ms": 9.982913973272733,
+   "read_mb": 1.5264666043290047,
+   "disk_peak_gbs": 2.9094453478510833,
+   "judge_gpus": 22,
+   "limit": "compute"
+  },
+  "max_qps_under_30k": 5.0
+ }
+}

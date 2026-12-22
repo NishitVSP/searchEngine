@@ -1,0 +1,103 @@
+"""Current-evidence pricing (view B) from V7's fresh-query timings, with fleet size, RAM per page, query time and disk
+bandwidth solved together; the frozen view (A) is reported beside it by the other scripts and is not changed here.
+
+For each design and even AX102 count S: RAM per page = S x 128 GB / (2 x 100B); model ms per 105M-page shard
+interpolated between V7's 29.44 and 43.52 B/page caps (held at the 43.52 value above it, conservative; below 29.44
+only W has a measurement, V6's 26.50); disk read per shard-query interpolated the same way. S must cover compute
+(the cost model), storage, the lowest measured RAM per page, and disk bandwidth: fleet read = 953 shards x read per
+shard-query x misses/s, per server <= 6.0 GB/s at the 2x peak (2 x Micron 7450 at ~3.1 GB/s each, a third-party
+mixed-workload measurement; vendor 6.8 GB/s each sequential).
+  python -B python/v7_cost.py V7_SUMMARY_JSON  -> runs/phase13-e13/v7-cost.json + table
+"""
+import json
+import math
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(ROOT / "python"))
+import cost_model as cm  # noqa: E402
+import e10_cost  # noqa: E402
+
+V7 = json.loads(Path(sys.argv[1]).read_text())
+DOCS, SHARDS, ROUTE = 104_938_071, math.ceil(100e9 / 104_938_071), 0.126
+DISK_GBS = 6.0
+P_LO, P_HI = 29.44, 43.52
+PRICE = cm.PRICE["AX102"] * 1.2
+
+
+def interp(c, key, bpp):
+    lo, hi = V7[f"{c}-bpp2944"][key], V7[f"{c}-bpp4352"][key]
+    if bpp >= P_HI:
+        return hi
+    if bpp >= P_LO:
+        return lo + (hi - lo) * (bpp - P_LO) / (P_HI - P_LO)
+    return None
+
+
+DESIGNS = {
+    # name: (timing config, extra bytes/page, judge pairs/s or None, page-encoder GPU rate override, coordinator ms per miss, ms added per shard-query)
+    "Base (BM25, 20/64)": ("base", 0.0, None, None, 0.0, 0.0),
+    "FINAL (BM25 + 1-bit sketch, 4/64)": ("FINAL", 48.0, None, 1 / (1 / 1500 + 1 / 1902), 0.0, 0.0),
+    "W192, Huffman (237.70 B), not quality-valid on documents": ("W", 237.70, 2143, None, 2.41, 0.0),
+    "E13g: W + lead/evidence in 240 tokens, 255-context code (257.94 B)": ("W", 257.94, 2143, None, 2.41 + 3.0, 0.0),
+    "W + lead/evidence in 480 tokens, Huffman (453.17 B)": ("W", 453.17, 2143, None, 2.41 + 3.0, 0.0),
+    "W480 plain, Huffman (453.17 B)": ("W", 453.17, 919, None, 2.41, 0.0),
+}
+
+
+def price(name, q):
+    c, extra, judge, gpu, coord, add = DESIGNS[name]
+    saved = dict(cm.INDEX_HW); cm.INDEX_HW.clear(); cm.INDEX_HW["AX102"] = saved["AX102"]
+    best = None
+    try:
+        for S in range(2, 800, 2):
+            bpp = S * 128e9 / (2 * 100e9)
+            t = interp(c, "model", bpp)
+            if t is None:
+                if c == "W" and bpp >= 26.50:
+                    t = V7["W-bpp2944"]["model"] + 0.0  # V6 measured W flat to 26.50 B/page
+                else:
+                    continue
+            rd = interp(c, "read_mb", max(bpp, P_LO))
+            disk_peak = SHARDS * rd * 1e6 * 2 * q * 0.6 / S / 1e9
+            if disk_peak > DISK_GBS:
+                continue
+            ns = (t + ROUTE + add) * 1e6 / (0.526 * DOCS)
+            if judge is None:
+                p = cm.Inputs()
+                from dataclasses import replace
+                p = replace(p, qps=q, ns_per_doc=ns, index_bytes=p.index_bytes + extra, gpu_docs_s=gpu or p.gpu_docs_s)
+                lines, _, _ = cm.bill(p)
+                need, tot, gpus = lines[0][2], cm.total(p), 0
+            else:
+                r = e10_cost.quote(q, 1.0, extra=extra, throughput=judge, router_ms=coord, ns=ns)
+                need, tot, gpus = r["servers"], r["total"], r["judge_gpus"]
+            if S >= need:
+                tot += (S - need) * PRICE
+                best = dict(total=round(tot), servers=S, ram_bpp=bpp, model_ms=t, read_mb=rd, disk_peak_gbs=disk_peak, judge_gpus=gpus,
+                            limit="compute" if need == S else "RAM/disk/storage")
+                break
+    finally:
+        cm.INDEX_HW.clear(); cm.INDEX_HW.update(saved)
+    return best
+
+
+def max_qps(name):
+    lo, hi = 5.0, 200.0
+    for _ in range(30):
+        mid = (lo + hi) / 2
+        b = price(name, mid)
+        lo, hi = (mid, hi) if b and b["total"] < 30000 else (lo, mid)
+    return lo
+
+
+out = {}
+print("| Design | 50 q/s | servers, GPUs | RAM/page | ms/shard | disk at 2x peak (GB/s/server) | 100 q/s | max q/s < $30k |")
+print("|---|---:|---|---:|---:|---:|---:|---:|")
+for name in DESIGNS:
+    a, b = price(name, 50), price(name, 100)
+    m = max_qps(name)
+    out[name] = {"q50": a, "q100": b, "max_qps_under_30k": m}
+    print(f"| {name} | ${a['total']:,} | {a['servers']}, {a['judge_gpus']} | {a['ram_bpp']:.1f} B | {a['model_ms']:.2f} | {a['disk_peak_gbs']:.2f} | ${b['total']:,} | {m:.1f} |")
+(ROOT / "runs/phase13-e13/v7-cost.json").write_text(json.dumps(out, indent=1))
