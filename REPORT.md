@@ -1,6 +1,6 @@
 # A web search engine for 100 billion pages: scaling laws and cost
 
-Report as of 22 December 2026. Every number links to the experiment that measured it; each experiment's predictions and decision rule were committed before it ran.
+Report as of 22 December 2026 (final engine added). Every number links to the experiment that measured it; each experiment's predictions and decision rule were committed before it ran.
 
 ## The claim and where it stands
 
@@ -78,6 +78,30 @@ The third row is better than exhaustive BM25 on every set and cheaper than the b
 Over 1/16 of the index that setting costs **$29,459/month at 50 queries/s**. It beats exhaustive BM25 on DL19, DL20 and dev.
 
 Whether it replaces the base case depends on the reading of the target: it does under "not worse than exhaustive BM25", and does not under like-for-like. Routing at 138M is not yet tested.
+
+## The final engine: words + a 1-bit page sketch (E7-E8)
+
+**One encoder pass per page gives a 48-byte sketch:** the sign of each of bge-small's 384 dimensions.
+- **Storage:** the engine keeps it in `sketch.bin`, next to the word index (`se sketch`).
+- **Search:** `se search --sketch` re-ranks BM25's top 200 by the query vector's dot product with the sketch, fused with a quarter of the BM25 score. One table lookup per byte; the re-rank takes about 0.07 ms per query.
+
+On all 8.8M MS MARCO passages, inside the Rust engine ([runs/final-engine](runs/final-engine), [scripts/final-engine.sh](scripts/final-engine.sh)):
+
+| Pipeline | DL19 | DL20 | dev | Query time (ref. units, 5 interleaved runs) |
+|---|---:|---:|---:|---:|
+| BM25, whole index | 0.506 | 0.477 | 0.184 | |
+| BM25, top 10, 5/16 of the index (the base case) | 0.495 | 0.474 | 0.177 | 0.494 |
+| BM25 + sketch, whole index | **0.704** | **0.635** | **0.306** | 1.982 |
+| **BM25 + sketch, 1/16 of the index** | **0.574** | **0.516** | **0.234** | **0.510** |
+
+- **At 138M passages** (MS MARCO v2, E7g), the same re-rank of the top 200 beats BM25 by 0.16 (DL21) and 0.19 (DL22), and its lead holds to 100B by the rule fixed before the run.
+- **A new encoding was also built and tested (E8): concept terms.** A balanced sparse autoencoder turns each page into weighted concepts, indexed next to the words in one pass. It adds +0.10 to the first stage, but loses on DL19 after the re-rank, so it is not part of the final format ([CONCEPTS.md](CONCEPTS.md)).
+
+**Its bill at 50 queries/s is $32,395/month,** 8% over the budget. It is under $30k up to 44 queries/s, and costs $51.5k at 100.
+- **Query CPU:** 1.08x the base's. The base also starts from a safe score threshold, which exists only for the top 10.
+- **GPUs:** seven more, to encode every page.
+- **Base for comparison:** BM25 alone costs $28,819 and is under $30k to 54 queries/s, at much lower quality.
+- **Two untested savings could close the gap:** a safe threshold for the top 200 (the base gets 0.957x from its top-10 version), and encoding only a page's first 256 tokens (about half the GPUs).
 
 ## The bill at the design load (50 queries/s)
 
