@@ -181,8 +181,11 @@ def report(out):
            "route_model_ms": {cap: route_model(cap) for cap in caps}, "base_model_ms": base_model_ms,
            "ratios": ratios, "r_star": r_star, "router_ms_per_miss": router_ms}
     (out / "summary.json").write_text(json.dumps(rep, indent=1))
-    md = [f"Stage 5 at {docs:,} FineWeb pages (unpruned, bisected, 8-bit impacts, hybrid codec, text + URL), 1,000 MS MARCO dev "
-          "queries, medians of 5 interleaved repetitions. Caps: 12% and 5% of 593 B/page; warm-up and measured passes in one capped group.\n",
+    nq = json.loads((out / "offsets.json").read_text())["queries"]
+    reps = len(list(out.glob("base-none-r*.json")))
+    caps_txt = (out / "caps.txt").read_text().strip()
+    md = [f"Stage 5 at {docs:,} FineWeb pages (unpruned, bisected, 8-bit impacts, hybrid codec, text + URL), {nq:,} MS MARCO dev "
+          f"queries, medians of {reps} interleaved repetitions. {caps_txt} (12% and 5% of 593 B/page); warm-up and measured passes in one capped group.\n",
           "| Config | ms, all in RAM | ms, 12% | ms, 5% | disk reads/query, none / 12% / 5% | model ms, 12% | model ms, 5% | q/s, 4 threads, 5% |",
           "|---|---:|---:|---:|---|---:|---:|---:|"]
     for c in ("base", "W", "FINAL"):
