@@ -180,3 +180,18 @@ Overriding the rule is the project owner's call, and this file does not make it.
 - **(a)** [scripts/e10-prefix-fineweb.sh](scripts/e10-prefix-fineweb.sh): first 100K FineWeb pages, 256 train2k queries, BM25 top 160 frozen, MiniLM at 96, 192 and 480 WordPieces. Measures top-10 overlap with 480, candidates with no query word in the prefix, and judge pairs/s per prefix. No judgments. Prediction: 96-vs-480 overlap 60-95%.
 - **(b)** [.github/workflows/e10-prefix-docs.yml](.github/workflows/e10-prefix-docs.yml): all 3.2M MS MARCO documents (title + body), TREC DL 2019 and 2020 document queries, BM25 top 160 frozen, same three prefixes. Prediction: 96 loses 0-0.04 nDCG@10 to 480.
 - **Gate:** accept 96 only if it loses at most 0.010 to each longer prefix on each set. Otherwise price the shortest passing length.
+
+### (a) FineWeb results (22 Dec 2026)
+
+First 100K FineWeb pages, 256 train2k queries, BM25 top 160 frozen ([runs/phase10-e10/prefix-fineweb](runs/phase10-e10/prefix-fineweb)):
+
+| Prefix (WordPieces) | Top-10 overlap with 480 | Candidates with no query word in the prefix | Judge pairs/s, RTX 3050 |
+|---:|---:|---:|---:|
+| 96 | 59.5% | 68.2% | 2,987 |
+| 192 | 68.3% | 53.4% | 1,683 |
+| 480 | 100% | 32.8% | 689 |
+
+- **Prediction** (96 vs 480 overlap 60-95%): **missed**, just below.
+- **On long web pages the first 96 tokens rarely hold the matched words.** 68% of BM25's candidates have none of the query's words there. So the judge often scores a page on text that is not why BM25 found it.
+- FineWeb has no judgments, so the quality effect awaits part (b).
+- Prefix lengths' throughput for pricing: 2,987 / 1,683 / 689 pairs/s.
