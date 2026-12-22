@@ -35,3 +35,15 @@ pub fn read_queries(path: &Path) -> Result<Vec<(String, String)>> {
     }
     Ok(out)
 }
+
+/// Major page faults (reads from disk) of this process so far: field 12 of /proc/self/stat.
+/// 0 where that file does not exist.
+pub fn major_faults() -> u64 {
+    std::fs::read_to_string("/proc/self/stat")
+        .ok()
+        .and_then(|s| {
+            let rest = &s[s.rfind(')')? + 1..];
+            rest.split_whitespace().nth(9)?.parse().ok()
+        })
+        .unwrap_or(0)
+}

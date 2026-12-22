@@ -60,6 +60,9 @@ pub struct Index {
     /// Per depth K, the K-th largest impact of each list, by list offset (`kth.bin` for K = 10,
     /// `kth-K.bin` otherwise; written by `se kth`), smallest K first.
     kth: Vec<(usize, std::collections::HashMap<u64, u8>)>,
+    /// Per-range impact mass and maximum of the long lists (`rstats-R.bin`, from `se range-stats`),
+    /// so router features need not decode them.
+    rstats: Vec<RangeStats>,
 }
 
 /// The K of `kth.bin`: each list's 10th largest impact. Other depths are in `kth-K.bin`.
@@ -132,6 +135,7 @@ impl Index {
             analyzer: Analyzer::english(),
             opts: QueryOpts::for_meta(&meta),
             kth: read_kths(dir)?,
+            rstats: read_rstats(dir)?,
             meta,
         })
     }
@@ -297,18 +301,6 @@ impl Index {
             .saturating_sub(1)
     }
 
-    fn query_lists(&self, q: &str, st: &mut QueryStats) -> Vec<(PostingList<'_>, u32)> {
-        let mut lists = Vec::new();
-        for (t, w) in self.query_terms(q) {
-            if let Some(l) = self.list(&t) {
-                st.postings += l.df as u64;
-                lists.push((l, w));
-            }
-        }
-        st.terms = lists.len();
-        lists
-    }
-
     /// Anytime ranking over `nranges` doc-id ranges, visiting at most `budget` (0: no limit).
     pub fn search_anytime(
         &self,
@@ -358,15 +350,32 @@ impl Index {
 
     /// Router inputs for a query: per-range score bounds and per-range impact mass.
     pub fn range_features(&self, q: &str, nranges: u32) -> (Vec<u32>, Vec<u64>) {
-        let mut st = QueryStats::default();
-        let lists = self.query_lists(q, &mut st);
-        if lists.is_empty() {
+        let mut lists = Vec::new();
+        let mut stored = Vec::new();
+        let table = self.rstats.iter().find(|t| t.ranges == nranges);
+        for (t, w) in self.query_terms(q) {
+            if let Some(off) = self.terms.get(&t) {
+                match table.and_then(|tb| tb.get(off)) {
+                    Some(e) => stored.push((e, w)),
+                    None => lists.push((
+                        PostingList::parse(&self.postings, off as usize, self.meta.doc_codec),
+                        w,
+                    )),
+                }
+            }
+        }
+        if lists.is_empty() && stored.is_empty() {
             return (Vec::new(), Vec::new());
         }
-        (
-            query::range_bounds(&lists, self.meta.docs, nranges),
-            query::range_mass(&lists, self.meta.docs, nranges),
-        )
+        let mut ub = query::range_bounds(&lists, self.meta.docs, nranges);
+        let mut mass = query::range_mass(&lists, self.meta.docs, nranges);
+        for (e, w) in stored {
+            for (r, (u, m)) in ub.iter_mut().zip(mass.iter_mut()).enumerate() {
+                *u += e.max(r) * w;
+                *m += e.mass(r) as u64 * w as u64;
+            }
+        }
+        (ub, mass)
     }
 
     /// Range of `doc` when the segment is cut into `nranges` equal doc-id ranges.
@@ -449,4 +458,134 @@ pub fn write_kth(dir: &Path, k: usize) -> Result<usize> {
     };
     fs::write(dir.join(name), out)?;
     Ok(n)
+}
+
+/// One `rstats-R.bin`: header `SERS`, u32 ranges R, u32 ranges stored (`ndocs.div_ceil(rl)`), u32 lists,
+/// then per list with at least `min_df` postings, by ascending posting offset: u64 offset,
+/// R' x u32 impact mass, R' x u8 largest block maximum (what [`query::range_mass`] and
+/// [`query::range_bounds`] compute for that list alone).
+pub struct RangeStats {
+    map: Mmap,
+    ranges: u32,
+    stored: usize,
+    lists: usize,
+}
+
+pub struct RangeEntry<'a> {
+    e: &'a [u8],
+    stored: usize,
+}
+
+impl RangeEntry<'_> {
+    fn mass(&self, r: usize) -> u32 {
+        let i = 8 + 4 * r;
+        u32::from_le_bytes(self.e[i..i + 4].try_into().unwrap())
+    }
+    fn max(&self, r: usize) -> u32 {
+        self.e[8 + 4 * self.stored + r] as u32
+    }
+}
+
+impl RangeStats {
+    const HEADER: usize = 16;
+
+    fn entry_len(&self) -> usize {
+        8 + 5 * self.stored
+    }
+
+    fn get(&self, off: u64) -> Option<RangeEntry<'_>> {
+        let (n, len) = (self.lists, self.entry_len());
+        let at = |i: usize| {
+            let p = Self::HEADER + i * len;
+            u64::from_le_bytes(self.map[p..p + 8].try_into().unwrap())
+        };
+        let (mut lo, mut hi) = (0usize, n);
+        while lo < hi {
+            let mid = (lo + hi) / 2;
+            match at(mid).cmp(&off) {
+                std::cmp::Ordering::Less => lo = mid + 1,
+                std::cmp::Ordering::Greater => hi = mid,
+                std::cmp::Ordering::Equal => {
+                    let p = Self::HEADER + mid * len;
+                    return Some(RangeEntry {
+                        e: &self.map[p..p + len],
+                        stored: self.stored,
+                    });
+                }
+            }
+        }
+        None
+    }
+}
+
+fn read_rstats(dir: &Path) -> Result<Vec<RangeStats>> {
+    let mut v = Vec::new();
+    for e in fs::read_dir(dir)? {
+        let name = e?.file_name().to_string_lossy().into_owned();
+        if !(name.starts_with("rstats-") && name.ends_with(".bin")) {
+            continue;
+        }
+        let map = map(&dir.join(&name))?;
+        anyhow::ensure!(
+            map.len() >= RangeStats::HEADER && &map[..4] == b"SERS",
+            "{name} is not a range-stats file"
+        );
+        let u = |i: usize| u32::from_le_bytes(map[i..i + 4].try_into().unwrap()) as usize;
+        let (ranges, stored, lists) = (u(4) as u32, u(8), u(12));
+        anyhow::ensure!(
+            map.len() == RangeStats::HEADER + lists * (8 + 5 * stored),
+            "{name}: size does not match its header"
+        );
+        v.push(RangeStats {
+            map,
+            ranges,
+            stored,
+            lists,
+        });
+    }
+    Ok(v)
+}
+
+/// Writes `rstats-R.bin` for the lists with at least `min_df` postings; returns how many.
+pub fn write_range_stats(dir: &Path, ranges: u32, min_df: u32) -> Result<usize> {
+    use fst::Streamer;
+    anyhow::ensure!(ranges >= 1, "ranges must be at least 1");
+    let idx = Index::open(dir)?;
+    let ndocs = idx.meta.docs;
+    let rl = ndocs.div_ceil(ranges);
+    let stored = ndocs.div_ceil(rl) as usize;
+    let mut rows: Vec<(u64, Vec<u8>)> = Vec::new();
+    let mut s = idx.terms.stream();
+    while let Some((_, off)) = s.next() {
+        let l = PostingList::parse(&idx.postings, off as usize, idx.meta.doc_codec);
+        if l.df < min_df {
+            continue;
+        }
+        let mass = query::range_mass(&[(l, 1)], ndocs, ranges);
+        let ub = query::range_bounds(&[(l, 1)], ndocs, ranges);
+        let mut e = Vec::with_capacity(8 + 5 * stored);
+        e.extend_from_slice(&off.to_le_bytes());
+        for m in &mass {
+            e.extend_from_slice(
+                &u32::try_from(*m)
+                    .context("range mass exceeds u32")?
+                    .to_le_bytes(),
+            );
+        }
+        for u in &ub {
+            e.push(u8::try_from(*u).context("block maximum exceeds u8")?);
+        }
+        rows.push((off, e));
+    }
+    rows.sort_by_key(|r| r.0);
+    let mut out = Vec::with_capacity(RangeStats::HEADER + rows.len() * (8 + 5 * stored));
+    out.extend_from_slice(b"SERS");
+    for x in [ranges, stored as u32, rows.len() as u32] {
+        out.extend_from_slice(&x.to_le_bytes());
+    }
+    for (_, e) in &rows {
+        out.extend_from_slice(e);
+    }
+    fs::write(dir.join(format!("rstats-{ranges}.bin")), out)?;
+    Ok(rows.len())
 }

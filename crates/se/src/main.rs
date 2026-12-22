@@ -188,6 +188,16 @@ enum Cmd {
         #[arg(long, default_value_t = 10)]
         k: usize,
     },
+    /// Write rstats-R.bin: per-range impact mass and maximum of every list with at least
+    /// `min_df` postings, so router features (`route-features`) need not decode long lists.
+    RangeStats {
+        #[arg(long)]
+        index: PathBuf,
+        #[arg(long, default_value_t = 64)]
+        ranges: u32,
+        #[arg(long, default_value_t = 4096)]
+        min_df: u32,
+    },
     /// E10 stage 0: analyzed query stems (with spans and df) or vocabulary word stems, as JSONL.
     E10Analyze {
         #[arg(long)]
@@ -393,6 +403,8 @@ struct SearchReport {
     budget_hit_share: f64,
     /// With --floor: share of queries that ran again because the floor left fewer than k results.
     floor_fallback_share: f64,
+    /// Major page faults (disk reads) during the one-at-a-time latency pass, per query.
+    latency_major_faults: f64,
     threads: usize,
     throughput_qps: f64,
     run_file: Option<String>,
@@ -501,6 +513,7 @@ fn search_cmd(
         mode.run(index, qid, q, latency_k);
     }
     let mut lat = Vec::with_capacity(queries.len());
+    let faults0 = se::util::major_faults();
     let (mut terms, mut postings, mut evaluated) = (0u64, 0u64, 0u64);
     let (mut ranges, mut budget_hits, mut fallbacks) = (0u64, 0u64, 0u64);
     for (qid, q) in queries {
@@ -522,6 +535,7 @@ fn search_cmd(
         w.flush()?;
     }
     let nq = queries.len().max(1) as f64;
+    let latency_major_faults = (se::util::major_faults() - faults0) as f64 / nq;
     let mean_ms = lat.iter().sum::<f64>() / nq;
     lat.sort_by(|a, b| a.total_cmp(b));
 
@@ -580,6 +594,7 @@ fn search_cmd(
         mean_ranges: ranges as f64 / nq,
         budget_hit_share: budget_hits as f64 / nq,
         floor_fallback_share: fallbacks as f64 / nq,
+        latency_major_faults,
         threads,
         throughput_qps,
         run_file: run.map(|p| p.display().to_string()),
@@ -719,14 +734,30 @@ fn main() -> Result<()> {
             let pool = rayon::ThreadPoolBuilder::new()
                 .num_threads(threads)
                 .build()?;
-            let rows: Vec<String> = pool.install(|| {
+            let (t, faults0) = (std::time::Instant::now(), se::util::major_faults());
+            let feats: Vec<(Vec<u32>, Vec<u64>)> = pool.install(|| {
                 qs.par_iter()
-                    .map(|(qid, q)| {
-                        let (ub, mass) = index.range_features(q, ranges);
-                        serde_json::json!({"qid": qid, "ub": ub, "mass": mass}).to_string()
-                    })
+                    .map(|(_, q)| index.range_features(q, ranges))
                     .collect()
             });
+            let (secs, faults) = (
+                t.elapsed().as_secs_f64(),
+                se::util::major_faults() - faults0,
+            );
+            // time to compute the features (with --threads 1: per query, one at a time), not to write them
+            println!(
+                "{}",
+                serde_json::json!({"queries": qs.len(), "threads": threads,
+                    "mean_ms": secs * 1e3 / qs.len().max(1) as f64,
+                    "major_faults": faults as f64 / qs.len().max(1) as f64})
+            );
+            let rows: Vec<String> = qs
+                .iter()
+                .zip(feats)
+                .map(|((qid, _), (ub, mass))| {
+                    serde_json::json!({"qid": qid, "ub": ub, "mass": mass}).to_string()
+                })
+                .collect();
             let mut w = BufWriter::new(File::create(&out)?);
             for r in rows {
                 writeln!(w, "{r}")?;
@@ -802,6 +833,14 @@ fn main() -> Result<()> {
             };
             let meta = rewrite(&index, &cfg)?;
             println!("{}", serde_json::to_string_pretty(&meta)?);
+        }
+        Cmd::RangeStats {
+            index,
+            ranges,
+            min_df,
+        } => {
+            let n = se::index::write_range_stats(&index, ranges, min_df)?;
+            println!("{{\"lists\": {n}}}");
         }
         Cmd::Kth { index, k } => {
             let n = se::index::write_kth(&index, k)?;

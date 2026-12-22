@@ -516,3 +516,45 @@ fn a_kth_impact_floor_never_changes_results() {
     assert!(floored > 0);
     std::fs::remove_dir_all(out).unwrap();
 }
+
+#[test]
+fn stored_range_stats_give_the_same_router_features() {
+    let docs = corpus(5000, 31);
+    let (index, out) = build_index("rstats", &docs, 64);
+    let mut r = Rng(37);
+    let queries: Vec<String> = (0..200)
+        .map(|_| {
+            let n = 1 + (r.next() % 6) as usize;
+            (0..n)
+                .map(|_| format!("w{}", r.zipf(400)))
+                .collect::<Vec<_>>()
+                .join(" ")
+        })
+        .collect();
+    let want: Vec<_> = queries
+        .iter()
+        .map(|q| index.range_features(q, 64))
+        .collect();
+    let want7: Vec<_> = queries.iter().map(|q| index.range_features(q, 7)).collect();
+    drop(index);
+    // every list stored at 64 ranges; some lists stored at 7 (the rest decoded as before)
+    assert!(se::index::write_range_stats(&out, 64, 1).unwrap() > 0);
+    let n7 = se::index::write_range_stats(&out, 7, 40).unwrap();
+    assert!(n7 > 0);
+    let index = Index::open(&out).unwrap();
+    for (i, q) in queries.iter().enumerate() {
+        assert_eq!(
+            index.range_features(q, 64),
+            want[i],
+            "query {q:?} at 64 ranges"
+        );
+        assert_eq!(
+            index.range_features(q, 7),
+            want7[i],
+            "query {q:?} at 7 ranges"
+        );
+        // no table for 16 ranges: computed from the lists
+        assert_eq!(index.range_features(q, 16).1.len(), 16);
+    }
+    std::fs::remove_dir_all(out).unwrap();
+}
