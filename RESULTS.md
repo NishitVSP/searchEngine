@@ -2,6 +2,12 @@
 
 Measured numbers, phase by phase. Each feeds [cost_model.py](cost_model.py) once our own engine produces it.
 
+## E10, stage 0: the word exchange fails, the re-ranker wins (22 Dec 2026)
+
+- **0a:** the frozen proposer swaps a word in 97% of queries, but only 39/100 swaps keep the meaning (gate: 60). The exchange stops.
+- **W:** BM25 top 160 + MiniLM-L6 on 96-token prefixes. Routed 1/16: 0.597 / 0.581 / 0.275; whole index: 0.742 / 0.691 / 0.372. It beats FINAL on all six for $28,922/month at 50 q/s. 6/6 predictions held.
+- Details: [E10-RESULTS.md](E10-RESULTS.md).
+
 ## E9b: page-encoder speed on real web pages (22 Dec 2026)
 
 - bge-small runs at 317 / 471 / 631 FineWeb pages/s at 512 / 256 / 128 tokens on the laptop GPU, 52% faster at 512 than assumed.

@@ -18,6 +18,8 @@ Status: **Phase 3 (GitHub part) done: 105M pages on 20 free runners.** Numbers i
 - **All inputs are measured except a 40% result-cache rate**, which is cited from published query-log studies.
 - **Across the uncertainty ranges, the chance of staying under $30k at 50 queries/s is 19%.** Time per page on production servers is the open question.
 
+**Best so far, provisional (E10, [E10-RESULTS.md](E10-RESULTS.md)):** BM25's top 160 re-ranked by a 22M-parameter cross-encoder reading each page's first 96 tokens. Routed to 1/16 of the index it scores 0.597 / 0.581 / 0.275 (DL19 / DL20 / dev), against exhaustive BM25's 0.506 / 0.477 / 0.184, for **$28,922/month at 50 queries/s**. Scale and web-page tests are pending.
+
 **Page vectors (E7, [REPRESENTATIONS.md](REPRESENTATIONS.md)):** a small embedding model beats BM25 by 0.16-0.22 nDCG@10 on all 8.8M MS MARCO passages, and re-ranking BM25's candidates with stored page vectors matches it without a vector index.
 - 1-bit vectors (48 bytes a page) re-ranking BM25's top 100 over 1/16 of the index beat *exhaustive* BM25 on every set, for $27,256/month at 50 queries/s, less than the base case.
 - Read like for like (routed vs the same ranker over the whole index), the hybrid costs $48.5k.

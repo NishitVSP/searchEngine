@@ -105,6 +105,29 @@ On all 8.8M MS MARCO passages, inside the Rust engine ([runs/final-engine](runs/
 - **Encoding only a page's first 256 tokens** would cost $31,191; its quality is unmeasured.
 - **Next (E10, [E10.md](E10.md)):** a re-ranker that reads each candidate's first 96 tokens replaces per-page encoding, plus a new query-word exchange rule. It is pre-registered with stopping rules ([E10-ADDENDUM.md](E10-ADDENDUM.md)).
 
+## Best so far: W, BM25 + a small re-ranker on page prefixes (E10, provisional)
+
+An outside design review (E10, [E10.md](E10.md)) proposed a new word-exchange rule for the first stage, and a cross-encoder judge. Both were pre-registered with stopping rules.
+- **The exchange stopped at its first gate:** only 39 of 100 proposed word swaps kept the query's meaning.
+- **The judge alone, "W", won:**
+  - BM25 returns its top 160;
+  - MiniLM-L6 (22M parameters) reads the query with each page's first 96 tokens, stored next to the index (194 bytes/page);
+  - no page is ever neural-encoded.
+
+| 8.8M passages | DL19 | DL20 | dev | $/month at 50 q/s (100B pages) |
+|---|---:|---:|---:|---:|
+| BM25 alone (routed base) | 0.495 | 0.474 | 0.177 | 28,819 |
+| FINAL: BM25 + 1-bit sketch (routed) | 0.574 | 0.516 | 0.234 | 31,492 |
+| **W (routed 1/16)** | **0.597** | **0.581** | **0.275** | **28,922** |
+| W, whole index | 0.742 | 0.691 | 0.372 | |
+
+- **Quality:** routed W beats exhaustive BM25 (0.506 / 0.477 / 0.184) on every set by about 0.1, and all six of its pre-registered predictions held.
+- **Cost:** its search step is cheaper than the base's (0.911x, same session), and its judge needs 4 GPUs at 50 q/s. The judge measured 2,972 query-page pairs/s on the laptop GPU, and each query sends it 160 pairs ([E10-RESULTS.md](E10-RESULTS.md)).
+- **Still to measure before it replaces the base case:**
+  - how its lead changes with corpus size (to 138M passages);
+  - whether 96-token prefixes are enough on long web pages;
+  - its cost with production's share of the index in RAM.
+
 ## The bill at the design load (50 queries/s)
 
 [cost_model.py](cost_model.py), Hetzner list prices of 21 Dec 2026. The tables in [PLAN.md](PLAN.md) and the interactive [docs/calculator.html](docs/calculator.html) are generated from it, and CI checks they are current.
