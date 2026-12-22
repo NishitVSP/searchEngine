@@ -1,0 +1,67 @@
+name: e13-doc-export
+
+# E13 (E13.md): the document evaluation inputs, exported once so every representation is judged off the runner.
+# Rebuilds exactly the frozen BM25 candidates of the document prefix tests (3.2M MS MARCO documents, title + body
+# indexed, text:1:0.4 url:10:0.75, top 160 for TREC DL19/DL20 document queries) and uploads, as a 14-day artifact:
+#   texts.jsonl  each candidate's "title\nbody" (as msmarco_doc.py writes it); the production layout uses the body
+#   dl19.bm25.trec, dl20.bm25.trec, q/ (queries, qrels)
+#   query-terms.jsonl   each query's analyzed stems with their document frequency (se e10-analyze)
+#   words.jsonl         every raw word of the candidates' first 12,000 characters: its stem and df
+#   index.json          the index's page count (for IDF)
+#   gh workflow run e13-doc-export
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - name: Free disk space
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL; df -h / /mnt || true
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install ir_datasets tldextract numpy
+      - uses: Swatinem/rust-cache@v2
+      - name: Index, search, export candidates and term statistics
+        run: |
+          set -euo pipefail
+          sudo mkdir -p /mnt/work && sudo chown "$USER" /mnt/work && W=/mnt/work
+          export IR_DATASETS_HOME=/mnt/work/irds OUT="$PWD/results/e13-doc-export"
+          mkdir -p "$OUT/q"
+          cargo build --release -q -p se
+          SE=target/release/se
+          python python/msmarco_doc.py stream --roots "$W/roots.tsv" --limit 0 | zstd -q -3 -o "$W/docs.jsonl.zst"
+          python python/msmarco_doc.py queries "$OUT/q" --roots "$W/roots.tsv"
+          "$SE" index --corpus "$W/docs.jsonl.zst" --out "$W/idx" --threads "$(nproc)" --field text:1:0.4 --field url:10:0.75 > "$OUT/index.json"
+          for s in dl19 dl20; do
+            "$SE" search --index "$W/idx" --queries "$OUT/q/$s.tsv" --threads "$(nproc)" --k 160 --run "$OUT/$s.bm25.trec" > /dev/null
+          done
+          python python/e7_v2.py texts "$W/docs.jsonl.zst" "$OUT/texts.jsonl" "$OUT"/*.bm25.trec
+          cat "$OUT/q/dl19.tsv" "$OUT/q/dl20.tsv" > "$W/q.tsv"
+          "$SE" e10-analyze --index "$W/idx" --queries "$W/q.tsv" --out "$OUT/query-terms.jsonl"
+          python -I - "$OUT/texts.jsonl" "$W/words.txt" <<'PY'
+          import json, re, sys
+          word = re.compile(r"[^\W_]+(?:['\u2019][^\W_]+)*")
+          seen = set()
+          for line in open(sys.argv[1], encoding="utf-8"):
+              t = json.loads(line)["text"][:12000]
+              seen.update(m.group(0) for m in word.finditer(t))
+          with open(sys.argv[2], "w", encoding="utf-8") as f:
+              for w in sorted(seen):
+                  f.write(w + "\n")
+          print(len(seen), "distinct words")
+          PY
+          "$SE" e10-analyze --index "$W/idx" --words "$W/words.txt" --out "$OUT/words.jsonl"
+          rm -rf "$W/idx"
+          ls -la "$OUT" | tee "$OUT/files.txt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: e13-doc-export
+          path: results/e13-doc-export
+          retention-days: 14
