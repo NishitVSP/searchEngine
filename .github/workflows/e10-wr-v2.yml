@@ -243,7 +243,8 @@ jobs:
           for f in out/runs/full200-*.trec; do b=$(basename "$f" .trec); cp "$f" "out/runs/B-${b#full200-}.trec"; done
           python python/e10_wr_v2_report.py out | tee out/summary.md
           cat out/summary.md >> "$GITHUB_STEP_SUMMARY"
-          rm -f out/judge.txt out/runs/*.trec
+          gzip -9 out/judge.txt   # kept, with the pre-judge pools, for E11's selector and judge tests
+          rm -f out/runs/W*.trec out/runs/F*.trec out/runs/B-*.trec out/runs/full200-*.trec out/runs/routed200-*.trec
       - uses: actions/upload-artifact@v4
         with:
           name: e10-wr-v2-results
