@@ -1,4 +1,4 @@
-# Prediction ledger: E10, E11, E12 and their tests (as of 22 Dec 2026)
+# Prediction ledger: E10, E11, E12 and their tests (as of 22 Dec 2026, evening)
 
 Every numeric prediction made before a run in the E10 series and after, with its outcome.
 - **Predictions are not gates.** A method can beat its prediction interval and miss its gate, and the other way round. Gates are listed separately below.
@@ -57,16 +57,27 @@ Key to the "Category" column: **E10** = the original matched-substitution method
 | 44 | E12a | variable-length uint16 | 305-380 B/page | 354.9 | | held | Review | 0f193e9 / 559e754 |
 | 45 | E12a | canonical Huffman | 215-300 B/page | 237.7 | | held | Review | 0f193e9 / 559e754 |
 | 46 | E12a | exact reconstruction | 100% | 100% | | held | Review | 0f193e9 / 559e754 |
+| 47 | Body-only replay | 96 loses > .010 on at least one set | yes | −.0146 / −.0454 | | held | Review | 4f4962c / 86c8136 |
+| 48 | Body-only replay | 192 within .020 of 480 on both sets | yes | +.0021 / −.0162 | | held | Review | 4f4962c / 86c8136 |
+| 49-54 | W192 v1 | W192 − W96, 3 sets × 2 modes | −.010 to +.015 | −.0003 to +.0054 | | 6 held | Review | cc63235 / 86c8136 |
+| 55-58 | W192 v2, 138M | W192 − W96, 2 sets × 2 modes | −.015 to +.020 | −.0015 to +.0022 | | 4 held | Review | cc63235 / 6e1ead8 |
+| 59 | V6 | W uncapped | 7-8 ms | 11.24 | above | missed | Ours | 20bcbcb / 5a7aa54 |
+| 60 | V6 | disk reads at 29.44 B/page, fresh warm-up | 3-10 | 12.0 | above | missed | Ours | 20bcbcb / 5a7aa54 |
+| 61 | V6 | model ms at 29.44 B/page | 8-11 | 12.47 | above | missed | Ours | 20bcbcb / 5a7aa54 |
+| 62 | V6 | model ms at 27.97 B/page | 8-12 | 12.71 | above | missed | Ours | 20bcbcb / 5a7aa54 |
+| 63 | V6 | model ms at 26.50 B/page | 8-13 | 12.78 | | held | Ours | 20bcbcb / 5a7aa54 |
+| 64 | V6 | all three pass 16.86 | yes | yes | | held | Ours | 20bcbcb / 5a7aa54 |
+| 65 | V6 | oom_kill | 0 | 0 | | held | Ours | 20bcbcb / 5a7aa54 |
 
-**Totals of evaluated predictions: 46, of which 28 held and 18 missed.** By category:
+**Totals of evaluated predictions: 65, of which 43 held and 22 missed.** By category:
 
 | Category | Held / evaluated |
 |---|---|
 | E10 | 0 / 2 |
 | W96 | 6 / 8 |
 | E10→W | 6 / 8 |
-| Review | 10 / 16 |
-| Ours | 10 / 14 |
+| Review (incl. W192: 10 / 10) | 22 / 28 |
+| Ours | 13 / 21 |
 
 **Where the misses point:** most of the 18 misses are on the pessimistic side. W and its first stage did better than predicted (Test 2, Stage 5 ratios), while the novel mechanisms did worse (E10, E11).
 
@@ -77,15 +88,11 @@ Key to the "Category" column: **E10** = the original matched-substitution method
 | E10 stages 1-5 (the exchange itself: D2 slopes, pool sizes, exchange gains, costs) | all of E10.md's later predictions | stopped at stage 0a by its own gate |
 | E11 C and D | ΔnDCG@10 vs W (DL21, DL22), relative first-stage CPU, recall slope, persistent bytes | retired at gate B |
 | V5 | anonymous memory as share of the cap at 5% (5-35%) | not measurable from dumps taken between processes; estimated ~5% |
+| E12c | store size 225-263 B/page at 105M, 100% exact, gather + decode CPU, disk reads per gather, W model ms with the store resident | not launched: the body-only replay failed W192 (third review, Case B) |
 
 ## Pending (pre-registered, not yet measured)
 
-| Experiment | Predictions | Pre |
-|---|---|---|
-| Body-only prefix replay | 96 loses > .010 on at least one set; 192 within .020 of 480 on both | 4f4962c |
-| V6 | W uncapped 7-8 ms; disk reads at 29.44 B/page with fresh warm-up 3-10; model ms at 29.44 / 27.97 / 26.50 B/page 8-11 / 8-12 / 8-13; all pass 16.86; oom_kill 0 | 20bcbcb |
-| W192 quality | W192 − W96: −.010 to +.015 per v1 set and mode; −.015 to +.020 at 138M v2 | cc63235 |
-| E12c | store 225-263 B/page; 100% exact; gather + decode CPU .05-1.50 ms; 100-170 disk reads per gather; W model ms 8-16 | b07c9ad |
+None.
 
 ## Gates and decision rules (not predictions)
 
@@ -103,5 +110,8 @@ Key to the "Category" column: **E10** = the original matched-substitution method
 | Stage 5 base rule | applied: $28,819 → $37,629 |
 | V5 rules 1 (46 servers' RAM) and 2 (5% results stand) | pass / pass |
 | E12a gates: bytes ≤ 263, RAM condition, exact | pass (237.7) / pass (V5) / pass |
+| Body-only production layout: 192 loses ≤ .010 to 480 on each set | **fail** (DL20 −.0162): W192 not adopted (Case B) |
+| W192 D4.2 against FINAL (v1, v2 ladder) | pass |
+| V6: W ≤ 16.86 ms at 100 / 95 / 90% usable RAM | pass / pass / pass |
 
 No prediction made after its result was seen is counted above. The post hoc items are the D4 gates applied to stages 0-4, the extrapolation bootstrap and the error decomposition; they are reported where they appear and labelled as post hoc.
