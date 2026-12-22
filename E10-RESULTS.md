@@ -517,3 +517,29 @@ The base is BM25, top 10, 20/64 ranges. Its gap to exhaustive BM25 depends on wh
 | MRR@10 difference | mean −0.0083 over 20 queries, from one query whose top two swap (0.167 on that query) |
 
 **Conclusion:** the differences between the two backends are small on this 20-query sample. The near-tie swap shows that per-query MRR can move, so a mean over 20 queries does not bound it.
+
+## The 100B extrapolation of routed W vs exhaustive BM25, with uncertainty (second review)
+
+[python/e10_extrap.py](python/e10_extrap.py) rebuilds each query's W-routed and BM25 score at 3M, 10M and 138M from the kept pools and judge scores. It reproduces the published means exactly. Results in [runs/phase10-e10/wr-v2-ladder/extrap.json](runs/phase10-e10/wr-v2-ladder/extrap.json).
+
+**Bootstrap:** 10,000 resamples of queries, with the same sampled query IDs for every size and both methods. The line is refitted in every resample.
+
+| | DL21 | DL22 |
+|---|---:|---:|
+| Queries | 53 | 76 |
+| W routed − BM25 full at 3.0M / 10.0M / 138.4M | +0.1849 / +0.1784 / +0.1702 | +0.2968 / +0.2539 / +0.1789 |
+| OLS slope per decade (95% CI) | −0.0092 (−0.044, +0.022) | −0.0700 (−0.095, −0.045) |
+| OLS intercept (at 10^0 passages) | +0.245 | +0.748 |
+| **OLS line at 100B** (95% CI) | +0.143 (−0.007, +0.271) | **−0.023 (−0.122, +0.076)** |
+| **Endpoint-anchored line at 100B** (95% CI) | +0.144 (−0.007, +0.272) | **−0.021 (−0.120, +0.078)** |
+| Share of resamples where the anchored line at 100B is below −0.010 | 2.4% | 59.0% |
+
+**How far the line is pushed:**
+- The fit uses 3 sizes over 1.66 decades. 100B is a further 2.86 decades on, 1.72 times the observed span and 723 times the largest measured collection.
+- The domain also changes, from MS MARCO passages to long multi-topic web pages.
+
+**Reading:**
+- DL22's decline is statistically clear: the whole slope interval is negative.
+- Where the line lands at 100B is not clear: −0.12 to +0.08.
+- The negative extrapolation is a **risk signal, not a measurement**. It does not show that W will fall below BM25 at 100B, just as a positive line would not show that it stays above.
+- Negative values are reported as they are, not clipped.
