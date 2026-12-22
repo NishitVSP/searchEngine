@@ -1118,7 +1118,7 @@ The base read 54.0 against 54.0 before, effectively equal.
 
 | Design | 50 q/s | Index servers, judge GPUs | RAM per page | Model ms per shard | Disk read at the 2× peak, per server | 100 q/s | Highest average q/s under $30k |
 |---|---:|---|---:|---:|---:|---:|---:|
-| Base (BM25, 20/64) | $34,693 | 66, 0 | 42.2 B | 23.31 | 5.65 GB/s | $57,452 | 32.5 |
+| Base (BM25, 20/64) | $34,693 | 66, 0 | 42.2 B | 23.31 | 5.65 GB/s | $56,717 | 32.5 |
 | FINAL (BM25 + 1-bit sketch, 4/64) | $32,960 | 58, 0 | 37.1 B | 18.84 | 5.52 GB/s | $45,441 | 35.8 |
 | W192 Huffman (not quality-valid on documents) | $29,525 | 46, 6 | 29.4 B | 10.47 | 2.70 GB/s | $34,400 | 67.0 |
 | **E13g** (W + lead/evidence in 240 tokens, 255-context code, 257.94 B/page) | **$29,525** | **46, 6** | 29.4 B | 10.47 | 2.70 GB/s | **$34,400** | **67.0** |
@@ -1140,3 +1140,5 @@ The base read 54.0 against 54.0 before, effectively equal.
 - Index refresh writes about 28 MB/s across the fleet (367 B/page × 100B pages × 2 copies per 30 days): negligible.
 - A real-hardware measurement could move these limits either way.
 - **The earlier cost model had no disk-bandwidth limit.** For the base and FINAL it now binds or nearly binds. For W it does not.
+
+**Correction to view B (22 Dec 2026).** The first version of python/v7_cost.py added routing (0.126 ms) on top of V7's model ms, which already includes it. Removing the double count changes one number: the base at 100 q/s, $57,452 → $56,717. Every 50 q/s price, fleet size and q/s limit is unchanged. The lead/evidence rows now use the measured Rust coordinator time (2.41 + 2.64 + 2.91 ms per miss); their prices are also unchanged.

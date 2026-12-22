@@ -11,12 +11,12 @@
    "limit": "RAM/disk/storage"
   },
   "q100": {
-   "total": 57452,
-   "servers": 128,
-   "ram_bpp": 81.92,
+   "total": 56717,
+   "servers": 126,
+   "ram_bpp": 80.64,
    "model_ms": 23.04061681500003,
    "read_mb": 6.253345645714286,
-   "disk_peak_gbs": 5.5869735003428564,
+   "disk_peak_gbs": 5.675655619395918,
    "judge_gpus": 0,
    "limit": "compute"
   },

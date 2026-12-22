@@ -20,7 +20,7 @@ import cost_model as cm  # noqa: E402
 import e10_cost  # noqa: E402
 
 V7 = json.loads(Path(sys.argv[1]).read_text())
-DOCS, SHARDS, ROUTE = 104_938_071, math.ceil(100e9 / 104_938_071), 0.126
+DOCS, SHARDS = 104_938_071, math.ceil(100e9 / 104_938_071)
 DISK_GBS = 6.0
 P_LO, P_HI = 29.44, 43.52
 PRICE = cm.PRICE["AX102"] * 1.2
@@ -37,11 +37,12 @@ def interp(c, key, bpp):
 
 DESIGNS = {
     # name: (timing config, extra bytes/page, judge pairs/s or None, page-encoder GPU rate override, coordinator ms per miss, ms added per shard-query)
+    # coordinator ms for lead/evidence: W's 2.41 + Rust decode 2.64 + Rust selection 2.91 per miss (slowest of 5 runs, runs/phase13-e13/rust)
     "Base (BM25, 20/64)": ("base", 0.0, None, None, 0.0, 0.0),
     "FINAL (BM25 + 1-bit sketch, 4/64)": ("FINAL", 48.0, None, 1 / (1 / 1500 + 1 / 1902), 0.0, 0.0),
     "W192, Huffman (237.70 B), not quality-valid on documents": ("W", 237.70, 2143, None, 2.41, 0.0),
-    "E13g: W + lead/evidence in 240 tokens, 255-context code (257.94 B)": ("W", 257.94, 2143, None, 2.41 + 3.0, 0.0),
-    "W + lead/evidence in 480 tokens, Huffman (453.17 B)": ("W", 453.17, 2143, None, 2.41 + 3.0, 0.0),
+    "E13g: W + lead/evidence in 240 tokens, 255-context code (257.94 B)": ("W", 257.94, 2143, None, 2.41 + 2.64 + 2.91, 0.0),
+    "W + lead/evidence in 480 tokens, Huffman (453.17 B)": ("W", 453.17, 2143, None, 2.41 + 2.64 + 2.91, 0.0),
     "W480 plain, Huffman (453.17 B)": ("W", 453.17, 919, None, 2.41, 0.0),
 }
 
@@ -63,7 +64,7 @@ def price(name, q):
             disk_peak = SHARDS * rd * 1e6 * 2 * q * 0.6 / S / 1e9
             if disk_peak > DISK_GBS:
                 continue
-            ns = (t + ROUTE + add) * 1e6 / (0.526 * DOCS)
+            ns = (t + add) * 1e6 / (0.526 * DOCS)  # V7's model ms already includes routing (0.126 ms)
             if judge is None:
                 p = cm.Inputs()
                 from dataclasses import replace
