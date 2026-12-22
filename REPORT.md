@@ -71,9 +71,13 @@ The third row is better than exhaustive BM25 on every set and cheaper than the b
 
 **But it is not shown to hold at web scale (E7e).** The hybrid's gain over BM25 shrinks by 0.024-0.033 for every 10x more passages (0.3M to 8.8M). By the rule fixed before that run, its dev line reaching -0.006 at 100B marks it unsupported. That straight line is itself shaky on dev: on the same line, BM25's own score would go below zero at about 45M passages, and in relative terms the hybrid's lead there grows.
 
-**On 138M real passages (MS MARCO v2, E7f), the hybrid still wins clearly:** +0.16 nDCG@10 on TREC DL21 and +0.17 on DL22, with our sharded BM25 matching Anserini's published scores. But its gain still shrinks with size. On DL22 the straight line reads +0.014 at 100B, just under the +0.02 bar fixed before the run, so BM25 stays the base case under either reading.
+**On 138M real passages (MS MARCO v2, E7f-E7g), the hybrid still wins clearly.** Our sharded BM25 matches Anserini's published scores, and the hybrid gains:
+- **Top 100 (E7f):** +0.16 nDCG@10 on TREC DL21 and +0.17 on DL22. The gain shrinks with size: DL22's line reads +0.014 at 100B, under the +0.02 bar.
+- **Top 200 (E7g):** +0.16 and +0.19. The lines read +0.115 and +0.070 at 100B, so by the rule fixed before that run the hybrid is supported at web scale from the top 200.
 
-What decays is BM25's recall: its top 100 holds 13% of DL22's relevant passages at 138M, against 25% at 3M. Better first-stage recall is the lever, not better vectors.
+Over 1/16 of the index that setting costs **$29,459/month at 50 queries/s**. It beats exhaustive BM25 on DL19, DL20 and dev.
+
+Whether it replaces the base case depends on the reading of the target: it does under "not worse than exhaustive BM25", and does not under like-for-like. Routing at 138M is not yet tested.
 
 ## The bill at the design load (50 queries/s)
 

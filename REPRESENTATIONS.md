@@ -419,3 +419,42 @@ E7f found that what decays with size is BM25's recall, not the vectors. E7g reru
 - Find the smallest depth whose 1-bit gain at 138M is at least +0.10 on both sets and whose line reads at least +0.02 at 100B on both.
 - If one exists, the "unsupported at web scale" verdict is reversed at that depth, and the hybrid is priced there. The time comes from E7b/E7d: 0.421 at top 100, 0.491 at top 200 and 0.740 at top 1,000 for 1/16 of the index; top 500 is measured first if needed.
 - If none does, the verdict stands. Routing at this size stays untested either way.
+
+## E7g results (22 Dec 2026, free GitHub runners, run 50954329777)
+
+nDCG@10, DL21 / DL22. BM25 searches the whole index and returns its top 1,000; the hybrid re-ranks the first 100-1,000. Run data: [runs/phase7-e7g](runs/phase7-e7g).
+
+| Passages | BM25 | 1-bit, top 100 | top 200 | top 500 | top 1,000 | int8, top 1,000 | BM25 recall@100 / @1,000 |
+|---:|---|---|---|---|---|---|---|
+| 3.0M | 0.448 / 0.262 | 0.631 / 0.518 | 0.637 / 0.525 | 0.639 / 0.528 | 0.641 / 0.524 | 0.666 / 0.552 | 0.52 / 0.88; 0.25 / 0.64 |
+| 10.0M | 0.448 / 0.266 | 0.617 / 0.503 | 0.633 / 0.516 | 0.633 / 0.518 | 0.634 / 0.518 | 0.661 / 0.552 | 0.47 / 0.82; 0.22 / 0.57 |
+| **138.4M** | 0.430 / 0.259 | 0.589 / 0.427 | **0.592 / 0.452** | 0.584 / 0.458 | 0.587 / 0.468 | **0.645 / 0.496** | 0.31 / 0.61; 0.13 / 0.32 |
+
+| 1-bit hybrid's gain | Top 100 | Top 200 | Top 500 | Top 1,000 |
+|---|---|---|---|---|
+| At 138M, DL21 / DL22 | +0.159 / +0.167 | **+0.162 / +0.193** | +0.154 / +0.198 | +0.157 / +0.209 |
+| Per 10x more passages | -0.014 / -0.054 | -0.017 / -0.044 | -0.023 / -0.042 | -0.023 / -0.033 |
+| Line at 100B | +0.119 / **+0.014** | **+0.115 / +0.070** | +0.089 / +0.080 | +0.093 / +0.116 |
+
+**What it shows**
+
+1. **Re-ranking a little deeper fixes the decay.** Going from the top 100 to the top 200 lifts DL22 at 138M from 0.427 to 0.452. Its gain then shrinks 0.044 per 10x instead of 0.054, and its line reads +0.070 at 100B instead of +0.014.
+2. **Verdict by the rule fixed before the run: reversed at the top 200.** It is the smallest depth whose gain at 138M is at least +0.10 on both sets and whose line reads at least +0.02 at 100B on both. The 1-bit hybrid is no longer marked unsupported at web scale. Routing at 138M is still untested.
+3. **Deeper still helps DL22 but not DL21**, and int8 gains more from depth than 1 bit does: at the top 1,000, 0.645 / 0.496 against 0.587 / 0.468.
+4. **The top 100 reproduces E7f exactly**, as predicted.
+
+**Priced at 100B pages:** 1-bit vectors re-ranking the top 200 over 1/16 of the index.
+- **Time:** 0.491, from E7d's repeated medians.
+- **Quality** on DL19 / DL20 / dev: 0.561 / 0.517 / 0.234, at least exhaustive BM25 on all three.
+- **Bill:** **$29,459/month at 50 queries/s**, against the base's $28,819. It is under $30k up to 51 queries/s, and $46.3k at 100 (base: $46.4k).
+
+**Predictions:** 5 of 6 held.
+
+| Prediction | Predicted | Measured | Held? |
+|---|---|---|---|
+| Top 100 identical to E7f | identical | identical | yes |
+| BM25 recall@1000 at 138M | 0.50-0.70 / 0.25-0.40 | 0.612 / 0.324 | yes |
+| Gain at 138M, top 1,000 vs top 100 | +0.01 to +0.05 on each | -0.002 / +0.042 | **no** (DL21) |
+| DL22 shrink per 10x, top 1,000 | < 0.054 | 0.033 | yes |
+| Line at 100B, top 1,000 | ≥ +0.02 on both | +0.093 / +0.116 | yes |
+| Smallest depth passing | 200 or 500 | 200 | yes |

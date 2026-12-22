@@ -2,6 +2,13 @@
 
 Measured numbers, phase by phase. Each feeds [cost_model.py](cost_model.py) once our own engine produces it.
 
+## E7g: deeper re-ranking at 138M passages (22 Dec 2026)
+
+- **The top 200 instead of 100:** the 1-bit hybrid's gain at 138M becomes +0.162 / +0.193 (DL21 / DL22), and its lines read +0.115 / +0.070 at 100B. By the fixed rule, the hybrid is supported at web scale from the top 200.
+- **Priced over 1/16 of the index:** $29,459/month at 50 q/s.
+- **int8 gains more from depth:** 0.645 / 0.496 at the top 1,000.
+- Details: [REPRESENTATIONS.md](REPRESENTATIONS.md), run data in [runs/phase7-e7g](runs/phase7-e7g).
+
 ## E7d-E7f: the cheap hybrid confirmed, then tested for scale (22 Dec 2026)
 
 Details: [REPRESENTATIONS.md](REPRESENTATIONS.md).
