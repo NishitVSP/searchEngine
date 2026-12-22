@@ -152,3 +152,26 @@ E8a's cost came from the query side: 32 concepts, many with long lists. [scripts
 | Its training MRR@10 ≥ words + 0.03 | yes | +0.038 / +0.070 | yes |
 | Time roughly proportional to KQ | 16 ≈ 2x 8 ≈ 4x 4 (±50%) | balanced ≤ 5%: 0.79, 1.57, 5.50 | **no** |
 | Re-rank of top 200 ≥ +0.01 on 2 of 3 sets | yes | DL20 +0.028, dev +0.010 | yes |
+
+## E8c: fused re-rank and the scaling law (predictions fixed 22 Dec 2026, before the run)
+
+**(a) Fusion.** The re-rank keeps the first stage's evidence:
+- each candidate's score is its sketch score plus λ x its first-stage score, both standardized over the query's top 200 ([python/e7_rerank.py](python/e7_rerank.py) `fuse`);
+- λ ∈ {0, 0.25, 0.5, 1, 2} is tuned on the 2,000 training queries, separately for words alone and for words + 8 balanced concepts.
+
+**(b) Scale.** Both pipelines at 0.3M, 1M and 3M passages (E7e's subsets, every judged passage kept) and at 8.8M ([scripts/e8c.sh](scripts/e8c.sh)).
+
+| Prediction | Value |
+|---|---|
+| Best λ is above 0 | for both first stages |
+| Words + fused re-rank vs words + pure re-rank (0.698 / 0.637 / 0.309) | +0.00 to +0.03 on each set |
+| Words + concepts + fused re-rank vs words + fused re-rank, 8.8M | ≥ +0.01 on all three sets |
+| First-stage gain of concepts, per 10x more passages | ≥ 0 on all three sets (BM25 decays, concepts less) |
+| Fused-re-rank gain of concepts, per 10x | ≥ 0 on at least 2 of 3 sets |
+| Time at k=200, words + concepts vs words | 1.2-2.5x |
+
+**Decision rule:**
+- Concepts become part of the engine's index format if both hold:
+  - at 8.8M, words + concepts + fused re-rank beats words + fused re-rank by at least 0.01 on all three sets;
+  - that gain's slope per 10x is ≥ 0 on at least 2 of 3 sets, so it holds or grows toward 100B.
+- Otherwise the final engine is BM25 with the 1-bit (fused) re-rank, and concept terms are recorded as a measured, non-adopted design.

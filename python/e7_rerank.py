@@ -75,7 +75,7 @@ def main(out, bm25_dir):
     print(rep, flush=True)
 
 
-if __name__ == "__main__" and sys.argv[1] != "apply":
+if __name__ == "__main__" and sys.argv[1] not in ("apply", "fuse"):
     main(sys.argv[1], sys.argv[2])
 
 
@@ -164,3 +164,37 @@ def apply(out, s, run_in, run_out, kind="int8", depth=1000):
 if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "apply":
     # e7_rerank.py apply E7A_OUT SET RUN_IN RUN_OUT KIND DEPTH
     apply(sys.argv[2], sys.argv[3], sys.argv[4], sys.argv[5], sys.argv[6], int(sys.argv[7]))
+
+
+def fuse(out, s, run_in, run_out, kind="bin", depth=200, lam=0.0):
+    """Re-rank the first `depth` candidates by the page code's score plus lam x the first-stage score,
+    each standardized over the query's candidates (E8c), so the first stage's word evidence is kept."""
+    c, scale, w = codes(out, kind)
+    q = np.load(Path(out) / f"bge-q-{s}.npy").astype(np.float32)
+    if w is not None:
+        q = q @ w
+    qids = [qid for qid, _ in e7.queries(s)]
+    run = {}
+    for line in open(run_in):
+        qid, _, x, r, sc, _ = line.split()
+        run.setdefault(qid, []).append((int(r), int(x), float(sc)))
+    with open(run_out, "w") as f:
+        for i, qid in enumerate(qids):
+            rows = sorted(run.get(qid, []))[:depth]
+            if not rows:
+                continue
+            ids = np.asarray([x for _, x, _ in rows])
+            first = np.asarray([sc for _, _, sc in rows], dtype=np.float32)
+            o = np.argsort(ids)
+            code = np.empty((len(ids), c.shape[1]), dtype=c.dtype)
+            code[o] = c[ids[o]]
+            sk = decode(code, kind, scale) @ q[i]
+            z = lambda v: (v - v.mean()) / (v.std() + 1e-9)
+            sc = z(sk) + lam * z(first)
+            for r, j in enumerate(np.argsort(-sc, kind="stable")[:100]):
+                f.write(f"{qid} Q0 {ids[j]} {r + 1} {sc[j]:.6f} fuse\n")
+
+
+if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "fuse":
+    # e7_rerank.py fuse E7A_OUT SET RUN_IN RUN_OUT KIND DEPTH LAMBDA
+    fuse(sys.argv[2], sys.argv[3], sys.argv[4], sys.argv[5], sys.argv[6], int(sys.argv[7]), float(sys.argv[8]))
