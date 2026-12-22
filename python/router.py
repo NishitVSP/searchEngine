@@ -84,9 +84,8 @@ def write_routes(out: Path, nr: int, model=None):
     if model is None:
         import lightgbm as lgb
         model = lgb.Booster(model_file=str(out / "router.lgb"))
-    for s in ("dev", "dl19", "dl20"):
-        if not (out / f"{s}.feat.jsonl").exists():
-            continue
+    sets = sorted({f.name[: -len(".feat.jsonl")] for f in out.glob("*.feat.jsonl")} - {"train"})
+    for s in sets:
         f, _ = load(out, s, nr)
         routes = {"bound": {}, "mass": {}, "ltr": {}}
         for q, (ub, mass) in f.items():

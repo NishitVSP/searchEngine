@@ -210,3 +210,8 @@ First 100K FineWeb pages, 256 train2k queries, BM25 top 160 frozen ([runs/phase1
   - Pricing used `--router_ms 0`. Live routing features, router inference and prefix reads are not yet charged; stage 5 will charge each once.
   - Still to do: compare the v2 CPU judge with CUDA on a fixed sample, and replay body-only prefixes for the document test.
 - **The D4 gates of the review are frozen from commit ef5026c.** Applying them to stages 0-4 is post hoc; to the prefix, routed-v2 and stage-5 results they are prospective.
+
+## Test 2: routed W at MS MARCO v2 scale (set up 22 Dec 2026; predictions and pass rule frozen in E10-REVIEW.md)
+
+- **Frozen router:** trained on the 2,000 train2k queries only, with router.py's protocol (64 ranges, 1,800 queries trained, 200 for early stopping, 25 trees). [runs/phase10-e10/router](runs/phase10-e10/router), sha256 62df5be5….
+- **Workflow:** [.github/workflows/e10-wr-v2.yml](.github/workflows/e10-wr-v2.yml). Each of 14 runners graph-bisects its slice into 64 ranges, applies the frozen router locally and searches 4/64 ranges: W top 160 and FINAL top 200. It also searches the whole shard, as the controls that must reproduce stage 4. The local top-160 lists feed E11.4 A.
