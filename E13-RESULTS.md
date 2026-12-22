@@ -98,3 +98,29 @@ Words are analyzed once and cached as interned stem ids. Query terms are then ma
 **Cost.** A miss now costs about 2.41 + 2.6 + 2.6 = 7.6 ms of coordinator CPU. The price stays the same: at 50 q/s the router fleet is 3 servers at 2.41 ms and still 3 at 10 ms. The E13g bill is still **$29,525**.
 
 Python selection took about 3.7 ms per pair, which is why the Rust port was needed. Before it, the E13g price rested on code that would have needed about 590 ms per request.
+
+## E13g robustness: rule and predictions (fixed 22 Dec 2026, before the computation)
+
+The directive says not to declare victory below $30,000 until a set of checks has been made. This is the rule for those checks. It is applied to E13g (46 AX102 index servers + 6 judge GPUs, $29,525 in both views at 50 q/s).
+
+**E13g is robust only if all four hold. Otherwise it is nominal, and the result lists what breaks it.**
+1. Views A (frozen: 0.911 × 0.526 × 0.322 ns) and B (V7, with RAM per page and disk bandwidth solved together) are both under $30,000 at 50 q/s with nominal inputs: cache 40%, SMT 1.31, 2,143 judge pairs/s, measured Rust coordinator time.
+2. Each single change, in both views, keeps the bill under $30,000:
+   - cache 30%;
+   - SMT 1.15;
+   - judge at the laptop's 1,601 pairs/s;
+   - coordinator at twice the measured Rust time.
+3. The judge queue at the design peak (2 × average misses), with bursty arrivals (c² = 4) and one billed GPU down, has ρ < 1 and p99 under 250 ms. The host work counted in series per query is 1.71 + 2.64 + 2.91 ms.
+4. Disk read at the 2× peak stays ≤ 6 GB/s per server with cache 30%.
+
+**Predictions:**
+
+| Check | Prediction |
+|---|---|
+| Cache 30% | over $30,000 in both views, $31-34k |
+| SMT 1.15 | over $30,000 in view A, $30.5-33k |
+| Judge at 1,601 pairs/s | 7 GPUs, under $30,000 (about $29.8k) |
+| Coordinator × 2 | no change |
+| Queue at peak, one GPU down, bursty, at 2,143 pairs/s | fails (p99 over 250 ms) |
+| Disk at cache 30% | passes, 3-3.5 GB/s per server |
+| Classification | **nominal** |
