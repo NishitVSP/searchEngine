@@ -101,3 +101,20 @@ W's predictions use E10 D2's intervals for E10, since W is E10 without the excha
 **Gate (E10 D3.5, v1 part):** each of the six slopes must satisfy b(W-B) ≥ 0 or b(W-F) ≥ 0, and W-F must be positive at 8.8M in each series.
 
 **Deviation:** the routing at each size uses E5d's saved router model, not a fresh train2k-only control model as D2 asks. It is the same frozen model at every size, and the same one that produced the 8.8M routes.
+
+## Stage 4 for W: the v2 ladder to 138M (predictions fixed 22 Dec 2026, before the run)
+
+[.github/workflows/e10-w-v2.yml](.github/workflows/e10-w-v2.yml) runs on 14 free runners.
+- **Corpus:** each runner indexes its slice of the 138M-passage corpus, and its slices of the 3M and 10M subsets (every judged passage kept), so every size is 14 shards with shard-local statistics, as E10 D2 requires.
+- **Per size, DL21 and DL22:**
+  - BM25, merged top 200;
+  - W: top 160 + MiniLM on 96-token prefixes, on CPU;
+  - FINAL: top 200 + 1-bit bge sketch, fused.
+
+| Prediction (E10 D2, full mode) | DL21 | DL22 |
+|---|---|---|
+| Change in W's advantage over FINAL per tenfold N | -.012 to +.027 | -.010 to +.037 |
+
+**Gate (E10 D3.5, v2 full part):** b(W-B) ≥ 0 or b(W-F) ≥ 0 on each set, and W-F > 0 at 138M.
+
+**Not covered:** routed mode on v2. It needs per-shard routing at 138M, so D3.5's v2 routed slopes stay **untested**.

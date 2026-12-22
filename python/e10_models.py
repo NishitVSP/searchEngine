@@ -9,6 +9,8 @@ usage:
   e10_models.py judge QUERIES RUNS... --out SCORES  MiniLM logits for every unique (qid, page) of the runs
   e10_models.py rank SCORES RUN OUT                 a pre-judge run re-ordered by the judge (ties: earlier slot)
   e10_models.py bench OUT.json                      judge pairs/s on the GPU (addendum section 4 protocol)
+  e10_models.py judge-texts --queries Q... --texts T.jsonl --out S [--depth 160 --part i --parts n] RUN...
+                                                    judge without a docstore (v2 on runners), one slice of the pairs
 """
 
 import argparse
@@ -270,7 +272,55 @@ def bench(out, requests=100, trials=5, per_request=5, batch=32):
     print(json.dumps(rep), flush=True)
 
 
-def rank(scores, run, out):
+def judge_texts(queries, texts, runs, out, depth=160, batch=32, part=0, parts=1):
+    """Like `judge`, for corpora without a local docstore (MS MARCO v2 on runners): page text from a JSONL of
+    {"id", "text"}; only the first `depth` pages of each run; this worker takes every `parts`-th pair from `part`."""
+    import torch
+    tok, model = load(JUDGE, JUDGE_REV, "AutoModelForSequenceClassification")
+    dev = "cuda" if torch.cuda.is_available() else "cpu"
+    model = model.to(dev)
+    if dev == "cuda":
+        model = model.half()
+    else:
+        torch.set_num_threads(4)
+    qtext = {}
+    for qf in queries:
+        for l in open(qf, encoding="utf-8"):
+            qid, t = l.rstrip("\n").split("\t", 1)
+            qtext[qid] = t
+    pairs = set()
+    for run in runs:
+        for l in open(run):
+            qid, _, d, r, *_ = l.split()
+            if int(r) <= depth:
+                pairs.add((qid, d))
+    todo = sorted(pairs)[part::parts]
+    need = {d for _, d in todo}
+    text = {}
+    for l in open(texts, encoding="utf-8"):
+        o = json.loads(l)
+        if str(o["id"]) in need:
+            text[str(o["id"])] = o["text"]
+    cls, sep = tok.cls_token_id, tok.sep_token_id
+    with open(out, "w") as f:
+        for i in range(0, len(todo), batch):
+            chunk = todo[i:i + batch]
+            ids, types = [], []
+            for qid, d in chunk:
+                qi = tok(qtext[qid], add_special_tokens=False)["input_ids"][:29]
+                pi = tok(text[d][:12000], add_special_tokens=False)["input_ids"][:96]
+                x = [cls] + qi + [sep] + pi + [sep]
+                ids.append(x + [0] * (128 - len(x)))
+                types.append([0] * (len(qi) + 2) + [1] * (len(pi) + 1) + [0] * (128 - len(x)))
+            t = torch.tensor(ids, device=dev)
+            with torch.inference_mode():
+                lg = model(input_ids=t, attention_mask=(t != 0).long(), token_type_ids=torch.tensor(types, device=dev)).logits[:, 0]
+            for (qid, d), v in zip(chunk, lg.float().cpu().tolist()):
+                f.write(f"{qid} {d} {v:.6f}\n")
+    print(f"judged {len(todo):,} pairs", flush=True)
+
+
+def rank(scores, run, out, depth=None):
     s = {}
     for l in open(scores):
         qid, d, v = l.split()
@@ -278,7 +328,8 @@ def rank(scores, run, out):
     by = {}
     for l in open(run):
         qid, _, d, r, *_ = l.split()
-        by.setdefault(qid, []).append((int(r), d))
+        if depth is None or int(r) <= depth:
+            by.setdefault(qid, []).append((int(r), d))
     with open(out, "w") as f:
         for qid, rows in by.items():
             rows.sort()
@@ -293,6 +344,10 @@ if __name__ == "__main__":
     ap.add_argument("args", nargs="*")
     ap.add_argument("--out")
     ap.add_argument("--queries", nargs="*", default=[])
+    ap.add_argument("--texts")
+    ap.add_argument("--depth", type=int)
+    ap.add_argument("--part", type=int, default=0)
+    ap.add_argument("--parts", type=int, default=1)
     a = ap.parse_intermixed_args()  # positionals may follow --queries / --out
     if a.cmd == "vocab":
         vocab(a.args[0])
@@ -307,6 +362,8 @@ if __name__ == "__main__":
     elif a.cmd == "bench":
         bench(a.args[0])
     elif a.cmd == "rank":
-        rank(a.args[0], a.args[1], a.args[2])
+        rank(a.args[0], a.args[1], a.args[2], a.depth)
+    elif a.cmd == "judge-texts":
+        judge_texts(a.queries, a.texts, a.args, a.out, a.depth or 160, part=a.part, parts=a.parts)
     else:
         sys.exit(__doc__)

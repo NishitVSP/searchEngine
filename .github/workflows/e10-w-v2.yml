@@ -1,0 +1,227 @@
+name: e10-w-v2
+
+# E10 stage 4 for W (E10-ADDENDUM section 3, E10 D2/D3.5): MS MARCO v2 at 3M, 10M and 138M passages, every size as
+# 14 shards with shard-local BM25 statistics (each shard indexes its own slice of every size). Per size and set:
+# BM25 (B), W = BM25 top 160 re-ranked by MiniLM-L6 on 96-token prefixes, FINAL = BM25 top 200 re-ranked by
+# z(1-bit bge sketch) + 0.25 z(BM25). Encoding and judging run on CPU runners.
+#   gh workflow run e10-w-v2
+on:
+  workflow_dispatch:
+    inputs:
+      shards:
+        description: runners for the full corpus
+        default: "14"
+      files_per_shard:
+        description: corpus files per runner (70 in all)
+        default: "5"
+      sizes:
+        description: subset sizes, space-separated
+        default: "3000000 10000000"
+      encoders:
+        description: runners encoding the candidates
+        default: "10"
+
+permissions:
+  contents: read
+
+env:
+  URL: https://msmarco.z22.web.core.windows.net/msmarcoranking/msmarco_v2_passage.tar
+
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    outputs:
+      shards: ${{ steps.matrix.outputs.shards }}
+      sizes: ${{ steps.matrix.outputs.sizes }}
+      encoders: ${{ steps.matrix.outputs.encoders }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install ir_datasets numpy
+      - run: python python/e7_v2.py topics topics
+      - run: python python/e7f_runner.py members "$URL" topics/members.json
+      - id: matrix
+        run: |
+          echo "shards=$(python -c 'import sys,json; print(json.dumps(list(range(int(sys.argv[1])))))' ${{ inputs.shards }})" >> "$GITHUB_OUTPUT"
+          echo "sizes=$(python -c 'import sys,json; print(json.dumps(sys.argv[1].split()))' '${{ inputs.sizes }}')" >> "$GITHUB_OUTPUT"
+          echo "encoders=$(python -c 'import sys,json; print(json.dumps(list(range(int(sys.argv[1])))))' ${{ inputs.encoders }})" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: topics
+          path: topics
+          retention-days: 14
+
+  shard:
+    needs: setup
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(needs.setup.outputs.shards) }}
+    steps:
+      - name: Free disk space
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL; df -h / /mnt || true
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy
+      - uses: Swatinem/rust-cache@v2
+      - uses: actions/download-artifact@v4
+        with:
+          name: topics
+          path: topics
+      - name: Fetch, convert, index and search this part
+        run: |
+          if [ -d /mnt ] && [ "$(df --output=avail /mnt | tail -1)" -gt "$(df --output=avail "$HOME" | tail -1)" ]; then
+            sudo mkdir -p /mnt/work && sudo chown "$USER" /mnt/work && W=/mnt/work
+          else
+            W="$HOME/work"; mkdir -p "$W"
+          fi
+          i=${{ matrix.shard }}; R="results/shard-$i"; mkdir -p "$R/runs" subs
+          first=$(( i * ${{ inputs.files_per_shard }} ))
+          python python/e7f_runner.py shard "$URL" topics/members.json "$first" ${{ inputs.files_per_shard }} topics "$W/data" ${{ inputs.sizes }}
+          cp "$W/data/counts.json" "$R/"
+          cargo build --release -q -p se
+          SE=target/release/se
+          for size in full ${{ inputs.sizes }}; do
+            if [ "$size" = full ]; then src="$W/data/part.jsonl.zst"; else src="$W/data/sub-$size.jsonl.zst"; fi
+            rm -rf "$W/idx"
+            "$SE" index --corpus "$src" --out "$W/idx" --threads "$(nproc)" --field text:1:0.4 > "$R/index-$size.json"
+            for s in dl21 dl22; do
+              "$SE" search --index "$W/idx" --queries "topics/$s.tsv" --threads "$(nproc)" --k 200 --run "$R/runs/bm25-$size-$s.trec" > /dev/null
+            done
+          done
+          rm -rf "$W/idx"
+          python python/e7_v2.py texts "$W/data/part.jsonl.zst" "$R/texts.jsonl" "$R"/runs/*.trec
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shard-${{ matrix.shard }}
+          path: results/shard-${{ matrix.shard }}
+          retention-days: 14
+
+  gather:
+    needs: [setup, shard]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy
+      - uses: actions/download-artifact@v4
+        with:
+          name: topics
+          path: out
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: shard-*
+          path: shards
+      - name: Merge each size's shard runs and split the candidates
+        run: |
+          mkdir -p out/runs parts
+          python - <<'PY'
+          import glob, json
+          sizes = {}
+          for f in glob.glob("shards/*/index-*.json"):
+              size = f.split("index-")[1][:-5]
+              sizes[size] = sizes.get(size, 0) + json.load(open(f))["docs"]
+          for size, n in sizes.items():
+              json.dump({"docs": n}, open(f"out/index-{'full' if size == 'full' else 'n' + size}.json", "w"))
+          print(sizes)
+          PY
+          for size in full ${{ inputs.sizes }}; do
+            label=$size; [ "$size" = full ] || label=n$size
+            for s in dl21 dl22; do
+              python python/e7_v2.py mergeruns "out/runs/bm25-$label-$s.trec" 200 shards/*/runs/bm25-$size-$s.trec
+            done
+          done
+          cat shards/*/texts.jsonl > all-texts.jsonl
+          python python/e7_v2.py split all-texts.jsonl ${{ inputs.encoders }} parts out/runs/bm25-*.trec
+          cp all-texts.jsonl parts/all-texts.jsonl
+      - uses: actions/upload-artifact@v4
+        with:
+          name: merged
+          path: out
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        with:
+          name: parts
+          path: parts
+          retention-days: 3
+
+  encode:
+    needs: [setup, gather]
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ${{ fromJSON(needs.setup.outputs.encoders) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy transformers && pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - uses: actions/download-artifact@v4
+        with:
+          name: parts
+          path: parts
+      - uses: actions/download-artifact@v4
+        with:
+          name: merged
+          path: out
+      - run: |
+          mkdir -p vec
+          python python/e7_v2.py encode "parts/part-${{ matrix.part }}.jsonl" "vec/vec-${{ matrix.part }}.npz"
+          python python/e10_models.py judge-texts --queries out/dl21.tsv out/dl22.tsv --texts parts/all-texts.jsonl \
+            --out "vec/judge-${{ matrix.part }}.txt" --depth 160 --part ${{ matrix.part }} --parts ${{ inputs.encoders }} out/runs/bm25-*.trec
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vec-${{ matrix.part }}
+          path: vec
+          retention-days: 3
+
+  score:
+    needs: [encode]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy ir_measures transformers && pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - uses: actions/download-artifact@v4
+        with:
+          name: merged
+          path: out
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: vec-*
+          path: vec
+          merge-multiple: true
+      - name: W, FINAL and BM25 per size, scores and slopes
+        run: |
+          cat vec/judge-*.txt > out/judge.txt
+          for f in out/runs/bm25-*.trec; do
+            b=$(basename "$f" .trec); s=${b##*-}; size=${b#bm25-}; size=${size%-*}
+            python python/e10_models.py rank out/judge.txt "$f" "out/runs/W-$size-$s.trec" --depth 160
+            python python/e7_v2.py rerank-fused out "$f" "$s" "out/runs/F-$size-$s.trec" vec/*.npz
+            for m in bm25 W F; do
+              python python/score.py "out/runs/$m-$size-$s.trec" "out/$s.qrels" --rel 2 > "out/runs/$m-$size-$s.quality.json"
+            done
+          done
+          python python/e10_w_v2_report.py out | tee out/summary.md
+          cat out/summary.md >> "$GITHUB_STEP_SUMMARY"
+          rm -f out/runs/*.trec out/judge.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: e10-w-v2-results
+          path: out
+          retention-days: 30

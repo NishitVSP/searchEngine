@@ -240,6 +240,41 @@ def rerank_depths(d, vec_files, run_in, s, prefix, depths):
         f.close()
 
 
+
+def rerank_fused(d, vec_files, run_in, s, out, depth=200, lam=0.25):
+    """FINAL's re-rank (crates/se/src/sketch.rs): the first `depth` pages by z(sign dot) + lam z(BM25), each
+    standardized (population SD + 1e-9) over the query's candidates; top 100 out."""
+    d = Path(d)
+    ids, vecs = [], []
+    for f in vec_files:
+        z = np.load(f)
+        ids += [int(x) for x in z["ids"]]
+        vecs.append(z["vec"])
+    vec = np.concatenate(vecs)
+    have = {x: i for i, x in enumerate(ids)}
+    qs = [line.rstrip("\n").split("\t", 1) for line in open(d / f"{s}.tsv", encoding="utf-8")]
+    qcache = d / f"q-{s}.npy"
+    if not qcache.exists():
+        np.save(qcache, e7.Bge().encode([t for _, t in qs], query=True))
+    q = np.load(qcache).astype(np.float32)
+    run = {}
+    for line in open(run_in):
+        qid, _, x, r, sc, _ = line.split()
+        if int(r) <= depth:
+            run.setdefault(qid, []).append((int(r), int(x), float(sc)))
+    z = lambda v: (v - v.mean()) / (v.std() + 1e-9)
+    with open(out, "w") as f:
+        for i, (qid, _) in enumerate(qs):
+            rows = sorted(run.get(qid, []))
+            if not rows:
+                continue
+            cand = [x for _, x, _ in rows]
+            first = np.array([sc for _, _, sc in rows], dtype=np.float64)
+            sk = np.where(vec[[have[x] for x in cand]].astype(np.float32) >= 0, 1.0, -1.0) @ q[i]
+            fused = z(sk.astype(np.float64)) + lam * z(first)
+            for r, j in enumerate(np.argsort(-fused, kind="stable")[:100]):
+                f.write(f"{qid} Q0 {cand[j]} {r + 1} {fused[j]:.6f} final\n")
+
 if __name__ == "__main__":
     c = sys.argv[1]
     if c == "convert":
@@ -258,6 +293,8 @@ if __name__ == "__main__":
         split(sys.argv[2], sys.argv[5:], int(sys.argv[3]), sys.argv[4])
     elif c == "encode":
         encode(sys.argv[2], sys.argv[3])
+    elif c == "rerank-fused":  # rerank-fused DIR RUN SET OUT VECS.npz...
+        rerank_fused(sys.argv[2], sys.argv[6:], sys.argv[3], sys.argv[4], sys.argv[5])
     elif c == "rerank-depths":  # rerank-depths DIR RUN SET PREFIX "DEPTHS" VECS.npz...
         rerank_depths(sys.argv[2], sys.argv[7:], sys.argv[3], sys.argv[4], sys.argv[5], [int(x) for x in sys.argv[6].split()])
     else:
