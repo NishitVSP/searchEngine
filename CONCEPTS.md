@@ -113,3 +113,42 @@ E8a's cost came from the query side: 32 concepts, many with long lists. [scripts
 **Decision rule:**
 - If the chosen setting with the top-200 re-rank beats words + re-rank by at least 0.02 on all three sets at no more than 2x the time, concept terms go to the scale test (E8c).
 - If not, they are not adopted at this size. E8c still runs if their first-stage gain, before re-ranking, stays at least +0.05 on all three sets at ≤ 2x the time, because the benefit they are meant for is recall on larger corpora.
+
+## E8b results (22 Dec 2026)
+
+**Training queries** (MRR@10; time on dev, one thread, relative to words alone). Words alone: 0.172. Run data: [runs/phase8-e8/e8b](runs/phase8-e8/e8b).
+
+| Query concepts | ≤ 0.2% of pages | ≤ 1% | ≤ 5% |
+|---|---|---|---|
+| plain, 4 | 0.177 (0.81x) | 0.190 (0.82x) | 0.208 (1.21x) |
+| plain, 8 | 0.185 (0.87x) | **0.210 (1.14x)** | 0.235 (2.29x) |
+| plain, 16 | 0.198 (1.39x) | 0.225 (2.66x) | 0.246 (6.44x) |
+| balanced, 4 | 0.197 (0.66x) | 0.228 (0.77x) | 0.229 (0.79x) |
+| balanced, 8 | 0.200 (0.95x) | 0.242 (1.46x) | **0.242 (1.57x)** |
+| balanced, 16 | 0.208 (2.12x) | 0.254 (4.99x) | 0.254 (5.50x) |
+
+**Test, the chosen settings** (DL19 / DL20 / dev):
+
+| Setting | First stage | + re-rank of top 100 | + re-rank of top 200 | Time |
+|---|---|---|---|---:|
+| Words alone (E7d) | 0.506 / 0.477 / 0.184 | 0.693 / 0.626 / 0.304 | 0.698 / 0.637 / 0.309 | 1.00x |
+| Words + 8 plain concepts (≤ 1%) | 0.522 / 0.511 / 0.222 | 0.683 / 0.640 / 0.315 | 0.672 / 0.651 / 0.317 | 1.14x |
+| **Words + 8 balanced concepts (≤ 5%)** | **0.607 / 0.586 / 0.258** | 0.655 / 0.656 / 0.318 | 0.653 / 0.665 / 0.319 | 1.57x |
+
+**What it shows**
+
+1. **The cost problem is solved by the query side.** Eight balanced concepts give +0.10 / +0.11 / +0.07 over BM25 at 1.57x the time, where E8a's 32 cost 20x.
+2. **Four balanced concepts are faster than words alone:** 0.66-0.79x, at +0.03 to +0.06 MRR@10 on the training queries. Strong concept matches raise the bar that pages must beat early, so the engine skips more word postings.
+3. **After the re-rank, DL19 loses** (-0.045 against words + re-rank) while DL20 (+0.028) and dev (+0.010) gain. The concepts and the 1-bit sketch come from the same embedding, so their errors are the same. Pages that only resemble the query in embedding space are favoured twice, and push out pages BM25 matched exactly. BM25 + sketch works because its two stages are independent.
+
+**Verdict by the rule fixed before the run:** not adopted at this size, since the gain is not ≥ 0.02 on all three sets after the re-rank. But the first-stage gain is ≥ +0.05 on all three at ≤ 2x the time, so the scale test (E8c) runs.
+
+**Predictions:** 3 of 5 held.
+
+| Prediction | Predicted | Measured | Held? |
+|---|---|---|---|
+| Words alone, training MRR@10 | 0.18-0.20 | 0.172 | **no** |
+| A setting at ≤ 2x exists | both autoencoders | both | yes |
+| Its training MRR@10 ≥ words + 0.03 | yes | +0.038 / +0.070 | yes |
+| Time roughly proportional to KQ | 16 ≈ 2x 8 ≈ 4x 4 (±50%) | balanced ≤ 5%: 0.79, 1.57, 5.50 | **no** |
+| Re-rank of top 200 ≥ +0.01 on 2 of 3 sets | yes | DL20 +0.028, dev +0.010 | yes |
