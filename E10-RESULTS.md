@@ -1022,3 +1022,53 @@ Run data: [runs/phase10-e10/v6](runs/phase10-e10/v6).
 | FINAL model ms, 29.44 B/page (Stage 5 repeated-query: 21.34 at 29.65) | 21-40 |
 | Median design: fresh-query disk reads per query at 29.44 B/page ≥ the repeated-query value at 29.65 (base 54, W 3.4, FINAL 49) | yes |
 | oom_kill | 0 |
+
+## Error decomposition, corrected (fourth review, section 16)
+
+[python/e10_decomp2.py](python/e10_decomp2.py); data in [runs/phase10-e10/decomp](runs/phase10-e10/decomp). The actual ranker is now **W192**.
+
+**Method:**
+- Oracle@10 of a pool = its judged documents placed best-first, divided by the collection's ideal DCG@10 (trec_eval linear gains).
+- The terms telescope: their mean sums exactly to 1 − actual, checked per set.
+- Exhaustive pools are nested (top 1000 ⊇ 320 ⊇ 160). The routed top 160 is not a subset of the exhaustive top 160, so the routing term is signed per query.
+
+**v1, 8.8M passages** (deep pool: exhaustive top 1,000, computed for this; the exhaustive top 160 matches the frozen pool exactly):
+
+| Term (mean nDCG@10 lost) | DL19 | DL20 | dev |
+|---|---:|---:|---:|
+| beyond the exhaustive top 1000 | 0.024 | 0.036 | 0.141 |
+| top 1000 → top 320 | 0.031 | 0.027 | 0.081 |
+| top 320 → top 160 | 0.014 | 0.037 | 0.068 |
+| **routing: top 160 → routed top 160** | **0.200** | **0.163** | **0.214** |
+| judge ordering of the routed 160 | 0.134 | 0.157 | 0.186 |
+| = 1 − W192 routed | 0.403 | 0.419 | 0.690 |
+| Queries where the largest term is routing / judge / beyond 1000 | 11 / 26 / 4 of 43 | 14 / 32 / 4 of 54 | 1,685 / 1,999 / 2,245 of 6,980 |
+| Unjudged share of W192's top 10 | 16.7% | 11.9% | 95.5% (one judgment per query) |
+
+**v2, 138M passages** (deepest pool kept: the merged top 320):
+
+| Term | DL21 | DL22 |
+|---|---:|---:|
+| beyond the top 320 (lexical recall) | 0.110 | **0.221** |
+| top 320 → top 160 | 0.031 | 0.066 |
+| routing (signed; queries where it is negative) | 0.086 (5) | 0.102 (17) |
+| judge ordering of the routed 160 | **0.175** | 0.174 |
+| = 1 − W192 routed | 0.401 | 0.563 |
+| Queries where the largest term is judge / beyond 320 / routing | 28 / 15 / 10 of 53 | 28 / 34 / 12 of 76 |
+| Unjudged share of W192's top 10 | 8.1% | 15.7% |
+
+Relevant passages (grade ≥ 2) by fate at 138M:
+
+| Fate | DL21 | DL22 |
+|---|---:|---:|
+| outside the top 320 | 1,994 | 46,732 (near-duplicate judgments) |
+| lost before the top 160 | 359 | 288 |
+| lost to routing | 439 | 312 |
+| reached the judge, placed in its top 10 | 232 | 196 |
+| reached the judge, placed lower | 403 | 211 |
+
+**Correction to the earlier summary:** "the judge's ordering is the largest loss" holds for DL21 only.
+- On **DL22 the largest loss is lexical recall beyond the top 320** (0.221 against 0.174).
+- **At 8.8M, routing is the largest loss** on all three sets: 0.16-0.21.
+
+Which loss dominates depends on corpus size and query set. No single fix addresses all three.

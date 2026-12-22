@@ -1,0 +1,43 @@
+{
+ "queries": 54,
+ "ceilings": {
+  "top1000": 0.9642471733878359,
+  "top320": 0.9373583069728385,
+  "top160": 0.900666107903966,
+  "routed160": 0.7376607841481087
+ },
+ "actual": 0.5810030003899893,
+ "terms": {
+  "missing beyond top1000": 0.03575282661216411,
+  "top1000 -> top320": 0.026888866414997294,
+  "top320 -> top160": 0.036692199068872694,
+  "top160 -> routed160": 0.16300532375585733,
+  "judge ordering of routed160": 0.15665778375811926
+ },
+ "queries_with_negative_term": {
+  "missing beyond top1000": 0,
+  "top1000 -> top320": 0,
+  "top320 -> top160": 0,
+  "top160 -> routed160": 2,
+  "judge ordering of routed160": 0
+ },
+ "queries_dominated_by": {
+  "judge ordering of routed160": 32,
+  "top320 -> top160": 3,
+  "top1000 -> top320": 1,
+  "top160 -> routed160": 14,
+  "missing beyond top1000": 4
+ },
+ "relevant_docs_by_fate": {
+  "absent from top1000": 636,
+  "lost before routed160": 197,
+  "reached the judge, in its top 10": 229,
+  "lost before top320": 188,
+  "reached the judge, below its top 10": 290,
+  "lost before top160": 126
+ },
+ "relevance_threshold": 2,
+ "unjudged_share_of_actual_top10": 0.11851851851851852,
+ "check_sum": 0.4189969996100107,
+ "check_1_minus_actual": 0.4189969996100107
+}

@@ -1,0 +1,10 @@
+{
+ "240": {
+  "pages": 100000,
+  "static_bytes_per_page": 283.9697914671454,
+  "context_bytes_per_page": 257.94121092619145,
+  "context_tables_bytes": 7844154,
+  "exact": true,
+  "reduction": 0.09165968114592704
+ }
+}
