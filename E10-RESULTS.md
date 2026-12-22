@@ -437,3 +437,13 @@ The 138M endpoint reproduces Test 2 within 0.001: CPU batching differs between r
 ## Audit: body-only replay of the document test, not run
 
 The document test judged title + body. That is the usual first-passage input, and the most favourable one for a short prefix, because the title comes first. 96 tokens already fail with the title, and a body-only replay cannot make them pass. So it would not change the decision and was not run.
+
+### Stage 5: how the result updates the base cost model (fixed 22 Dec 2026, before the full run's results)
+
+Stage 5 also measures the base, routed BM25, which carries the headline $28,819.
+- **RAM per page in the base fleet:** 50 AX102 with 2 replicas give 25 × 128 GB per copy, which is 32 B per page.
+- **The 5% cap** (29.7 B per page) is the closest measured condition to that. The model's 0.322 ns came from E3e's cap, which the protocol flaw above may have loosened.
+
+**Rule:**
+- `ns_per_doc` := model ms of the base at 5% × 10^6 / (0.526 × pages), with probe_frac kept at 0.526. The headline is re-priced with it, up or down, and the 12% value is reported as a sensitivity.
+- `index_bytes` gains the measured rstats-64 bytes per page.
