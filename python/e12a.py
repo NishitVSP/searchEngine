@@ -23,7 +23,10 @@ from transformers import AutoTokenizer
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from e10_models import JUDGE, JUDGE_REV  # noqa: E402
 
-PREFIX, GROUP, CHARS, SHARD_PAGES = 192, 128, 12000, 104_938_071
+import os
+PREFIX = int(os.environ.get("E12A_PREFIX", 192))  # other lengths for the Case B cost check
+GROUP, CHARS, SHARD_PAGES = 128, 12000, 104_938_071
+LEN_BYTES = 1 if PREFIX <= 255 else 2
 HEADER = 64
 
 
@@ -107,7 +110,7 @@ def write_file(path, payloads, codebook=b"", lengths=None):
             rel = np.cumsum([0] + part[:-1])
             f.write(np.array(rel, dtype="<u4" if wide else "<u2").tobytes())
         if lengths is not None:
-            f.write(bytes(lengths))
+            f.write(np.array(lengths, dtype="<u1" if LEN_BYTES == 1 else "<u2").tobytes())
         for p in payloads:
             f.write(p)
     return Path(path).stat().st_size, overflow, len(codebook)
@@ -158,9 +161,9 @@ def main():
             w = 4 if wide else 2
             rel = np.frombuffer(buf, dtype="<u4" if wide else "<u2", count=m, offset=pos); pos += m * w
             offs += [base + int(r) for r in rel]
-        lens_ = list(buf[pos:pos + npages]) if has_len else None
+        lens_ = list(np.frombuffer(buf, dtype="<u1" if LEN_BYTES == 1 else "<u2", count=npages, offset=pos)) if has_len else None
         if has_len:
-            pos += npages
+            pos += npages * LEN_BYTES
         return offs, lens_, pos
     offs, _, data = read_dir(raw, len(test), 0, False)
     ends = offs[1:] + [len(raw) - data]
