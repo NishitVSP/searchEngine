@@ -39,12 +39,15 @@ def main():
     rs_b = rstats / docs
     route = s["route_model_ms"]
     base0 = cm.Inputs()
+    # the cost model's index bytes before Stage 5 were 367; it now includes the rstats table. Price every design
+    # on 367 + the measured rstats bytes either way, so this script gives the same answer before and after.
+    adj = 367 + rs_b - base0.index_bytes
     out = {"docs": docs, "rstats_bytes": rstats, "rstats_bytes_per_page": rs_b}
     lines = []
 
     # 1. W's frozen rule
     r_star = s["r_star"]
-    wq = {q: e10_cost.quote(q, r_star, extra=194 + rs_b, throughput=4000, router_ms=s["router_ms_per_miss"]) for q in (50, 100)}
+    wq = {q: e10_cost.quote(q, r_star, extra=194 + adj, throughput=4000, router_ms=s["router_ms_per_miss"]) for q in (50, 100)}
     out["frozen_W"] = {"r_star": r_star, "reject": r_star > 0.990, "bill": {q: v["total"] for q, v in wq.items()}}
     lines += [f"**Frozen W rule:** r* = {r_star:.3f} (limit 0.990): {'REJECT' if r_star > 0.990 else 'not rejected on CPU'}. "
               f"e10_cost.py on the cost model as it stood: ${wq[50]['total']:,.0f} at 50 q/s, ${wq[100]['total']:,.0f} at 100 "
@@ -52,7 +55,8 @@ def main():
 
     # 2. The base's frozen rule
     ns_new = s["model_ms"]["base-r5"] * 1e6 / (base0.probe_frac * docs)
-    nb = replace(base0, ns_per_doc=ns_new, index_bytes=base0.index_bytes + rs_b)
+    base0 = replace(base0, ns_per_doc=0.322) if abs(base0.ns_per_doc - 0.322) > 1e-9 else base0  # the rule starts from the old value
+    nb = replace(base0, ns_per_doc=ns_new, index_bytes=base0.index_bytes + adj)
     base_new = {q: cm.total(replace(nb, qps=q)) for q in (50, 100)}
     _, _, info = cm.bill(nb)
     out["frozen_base"] = {"ns_per_doc_old": base0.ns_per_doc, "ns_per_doc_new": ns_new, "bill_old": cm.total(base0),
@@ -89,12 +93,12 @@ def main():
                         continue
                     ns = t * 1e6 / (base0.probe_frac * docs)
                     if judge is None:
-                        pp = replace(base0, qps=q, ns_per_doc=ns, index_bytes=base0.index_bytes + rs_b + extra,
+                        pp = replace(base0, qps=q, ns_per_doc=ns, index_bytes=base0.index_bytes + adj + extra,
                                      gpu_docs_s=gpu or base0.gpu_docs_s)
                         l, _, _ = cm.bill(pp)
                         need, tot, gpus = l[0][2], cm.total(pp), ""
                     else:
-                        w = e10_cost.quote(q, 1.0, extra=extra + rs_b, throughput=judge, router_ms=s["router_ms_per_miss"], ns=ns)
+                        w = e10_cost.quote(q, 1.0, extra=extra + adj, throughput=judge, router_ms=s["router_ms_per_miss"], ns=ns)
                         need, tot, gpus = w["servers"], w["total"], w["judge_gpus"]
                     if S >= need:
                         tot += (S - need) * cm.PRICE[hw] * base0.price_mult * (1 + base0.contingency)

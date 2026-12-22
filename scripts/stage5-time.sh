@@ -28,6 +28,8 @@ rotate() { local n=${#cfgs[@]} i; for i in $(seq 0 $(( n - 1 ))); do printf '%s 
 for rep in $(seq "$REPS"); do
   for lab in $CAPSET; do
     cap=none; [ "$lab" = r12 ] && cap=$c12; [ "$lab" = r5 ] && cap=$c5
+    # bppNNNN: a cap of NNNN/100 bytes of RAM per page (e.g. bpp2944 = 46 AX102 for 100B pages, 2 replicas)
+    if [ "${lab:0:3}" = bpp ]; then cap=$(( docs * ${lab:3} / 100 / 1048576 ))M; fi
     s="$OUT/scope-$lab-r$rep.sh"
     {
       echo "set -euo pipefail"

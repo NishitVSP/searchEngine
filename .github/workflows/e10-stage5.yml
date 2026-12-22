@@ -146,7 +146,7 @@ jobs:
         run: |
           REPS=${{ inputs.reps }} CAPSET="${{ inputs.capset }}" CFGS="${{ inputs.cfgs }}" MEMSTAT=${{ inputs.memstat }} bash scripts/stage5-time.sh "$PWD/target/release/se" "$HOME/m" "$PWD/dev.tsv" \
             "$PWD/rt/dev.ltr.route" "$PWD/qvec.npy" "$HOME/prefix.bin" "$PWD/offs.npy" "$PWD/results"
-          python python/stage5.py report results | tee -a "$GITHUB_STEP_SUMMARY"
+          python python/stage5.py report results | tee -a "$GITHUB_STEP_SUMMARY" || echo "report: some settings or caps not run"
       - if: always()
         uses: actions/upload-artifact@v4
         with:

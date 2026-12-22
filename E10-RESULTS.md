@@ -631,3 +631,46 @@ Run data: [runs/phase10-e10/stage5](runs/phase10-e10/stage5), per-repetition fil
 - Stage 5 measured 29.65 B per page, and W then made only 4 disk reads per query.
 - W's compute at 50 q/s needs 40 servers, so time has room to grow there.
 - Whether 46 servers suffice is a measurement: W at a 29.44 B/page cap, added to the validation run.
+
+## Two follow-up runs: rules and predictions (fixed 22 Dec 2026, before either ran)
+
+### V5: validation of the Stage 5 caps, and W at 46 servers' RAM
+
+**Setup:**
+- Same 105M shard indexes (`reuse_run` 51045355503), base and W.
+- Caps: 5% (29.65 B/page) and `bpp2944` (29.44 B/page, the RAM of 46 AX102 for 100B pages with 2 replicas).
+- 3 interleaved repetitions.
+- Memory accounting on: memory.max/current/peak/stat/events of the group, and major and minor faults, disk input blocks and peak RSS of each measured pass.
+
+**Rules:**
+1. **E12's RAM condition:** 46 AX102 can carry W192 with prefixes of ≤ 263 B/page if W's model ms at 29.44 B/page, plus routing (0.133), is ≤ **16.86 ms**. That is the largest time the cost model fits on 46 servers at 50 q/s ([python/e10_cost.py](python/e10_cost.py)). Otherwise E12 cannot reach $30k on the strict reading.
+2. **The main run's 5% results stand if:**
+   - its process was not killed (oom_kill = 0);
+   - memory.max equals the intended cap;
+   - the base's model ms at 5% reproduces within ±15% of 26.98.
+
+   If not, the frozen base re-pricing is reported as unvalidated.
+
+**Predictions:**
+
+| Quantity | Predicted |
+|---|---|
+| W model ms at 29.44 B/page (incl. routing) | 8-12 |
+| Base model ms at 5% | 23-31 |
+| oom_kill events | 0 |
+| memory.events `max` (the group reached its cap) | > 0 at both caps |
+| Anonymous memory (process RSS) as share of the cap at 5% | 5-35% |
+
+### Body-only replay of the document prefix test
+
+**Setup:** Production web pages carry no title field. FineWeb, and so our index, has only `url` and `text`. So the judge reads the body alone.
+- Same BM25 index (title + body) and candidates; candidate IDs are checked against the original run.
+- Same tokenizer, MiniLM checkpoint and tie-breaking.
+
+**Rules:**
+- This replay cannot reverse W96's frozen failure.
+- Deployment criterion for the production layout: 192 loses ≤ .010 to 480 on each set.
+
+**Predictions (the second review's):**
+- Body-only 96 loses more than .010 on at least one set.
+- Body-only 192 is within .020 of body-only 480 on both sets.

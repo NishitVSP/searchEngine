@@ -3,13 +3,17 @@ name: e10-prefix-docs
 # E10-ADDENDUM section 5, part (b): W's prefix length on judged long documents. All 3.2M MS MARCO documents
 # (title + body), BM25 (text:1:0.4 url:10:0.75) top 160 frozen for TREC DL 2019 and 2020 document queries, MiniLM on
 # CPU at prefixes of 96, 192 and 480 WordPieces; nDCG@10 per prefix. Gate: 96 loses at most 0.010 to each longer one.
-#   gh workflow run e10-prefix-docs        (-f limit=20000 for a smoke test)
+#   gh workflow run e10-prefix-docs        (-f limit=20000 for a smoke test; -f layout=body for the body-only replay:
+#   same BM25 index and candidates, the judge reads only the body)
 on:
   workflow_dispatch:
     inputs:
       limit:
         description: documents to index (0 = all 3.2M)
         default: "0"
+      layout:
+        description: "what the judge reads: title_body (as indexed) or body (the production web layout: no title field)"
+        default: "title_body"
 
 permissions:
   contents: read
@@ -42,6 +46,19 @@ jobs:
           done
           rm -rf "$W/idx"
           python python/e7_v2.py texts "$W/docs.jsonl.zst" "$W/texts.jsonl" "$OUT"/*.bm25.trec
+          if [ "${{ inputs.layout }}" = body ]; then
+            # text is "title\nbody" (msmarco_doc.py): keep what follows the first newline
+            python - "$W/texts.jsonl" <<'PY'
+          import json, sys
+          rows = [json.loads(l) for l in open(sys.argv[1], encoding="utf-8")]
+          with open(sys.argv[1], "w", encoding="utf-8") as f:
+              for r in rows:
+                  r["text"] = r["text"].split("\n", 1)[1] if "\n" in r["text"] else ""
+                  f.write(json.dumps(r, ensure_ascii=False) + "\n")
+          print(f"{len(rows)} candidate texts reduced to their bodies")
+          PY
+          fi
+          cp "$OUT"/dl19.bm25.trec "$OUT"/dl20.bm25.trec "$OUT"/q/ 2>/dev/null || true
           for p in 96 192 480; do
             python python/e10_models.py judge-texts --queries "$OUT/q/dl19.tsv" "$OUT/q/dl20.tsv" --texts "$W/texts.jsonl" \
               --out "$OUT/judge-$p.txt" --prefix $p "$OUT"/*.bm25.trec
@@ -54,6 +71,7 @@ jobs:
           python python/e10_prefix_report.py docs "$OUT" | tee "$OUT/summary.md"
           cat "$OUT/summary.md" >> "$GITHUB_STEP_SUMMARY"
           rm -f "$OUT"/*.trec
+          echo "${{ inputs.layout }}" > "$OUT/layout.txt"
       - if: always()
         uses: actions/upload-artifact@v4
         with:
