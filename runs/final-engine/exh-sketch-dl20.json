@@ -1,0 +1,22 @@
+{
+  "engine": "se",
+  "algo": "bmm+sketch200-fuse0.25",
+  "docs": 8841823,
+  "queries": 54,
+  "latency_k": 100,
+  "p50_ms": 3.06433,
+  "p95_ms": 11.596594999999999,
+  "p99_ms": 19.386497,
+  "mean_ms": 4.482940888888889,
+  "max_ms": 19.507965,
+  "ns_per_doc": 0.5070154524569073,
+  "mean_terms": 4.777777777777778,
+  "mean_postings": 1088462.7407407407,
+  "mean_evaluated": 259416.40740740742,
+  "mean_ranges": 0.0,
+  "budget_hit_share": 0.0,
+  "floor_fallback_share": 0.0,
+  "threads": 12,
+  "throughput_qps": 1084.7239946913608,
+  "run_file": "/home/nishit/se-runs/final/runs/exh-sketch-dl20.trec"
+}

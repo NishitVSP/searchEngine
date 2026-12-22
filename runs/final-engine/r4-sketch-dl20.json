@@ -1,0 +1,22 @@
+{
+  "engine": "se",
+  "algo": "anytime-r64-b4-routed+sketch200-fuse0.25",
+  "docs": 8841823,
+  "queries": 54,
+  "latency_k": 100,
+  "p50_ms": 0.816801,
+  "p95_ms": 2.84403,
+  "p99_ms": 3.4114929999999997,
+  "mean_ms": 1.1286142222222222,
+  "max_ms": 4.3349139999999995,
+  "ns_per_doc": 0.12764496894161106,
+  "mean_terms": 4.777777777777778,
+  "mean_postings": 1088462.7407407407,
+  "mean_evaluated": 52597.51851851852,
+  "mean_ranges": 4.0,
+  "budget_hit_share": 1.0,
+  "floor_fallback_share": 0.0,
+  "threads": 12,
+  "throughput_qps": 4640.673509540279,
+  "run_file": "/home/nishit/se-runs/final/runs/r4-sketch-dl20.trec"
+}

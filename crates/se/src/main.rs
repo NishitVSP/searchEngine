@@ -107,6 +107,17 @@ enum Cmd {
         /// (exact results; needs kth.bin from `se kth`).
         #[arg(long)]
         floor: bool,
+        /// Re-rank the top `rerank` pages with their 1-bit sketches (needs sketch.bin from
+        /// `se sketch`) and the query vectors in `--qvec`: z(sketch) + fuse x z(first stage).
+        #[arg(long)]
+        sketch: bool,
+        /// Query vectors (.npy, float32 or float16), one row per query in the queries file.
+        #[arg(long)]
+        qvec: Option<PathBuf>,
+        #[arg(long, default_value_t = 200)]
+        rerank: usize,
+        #[arg(long, default_value_t = 0.25)]
+        fuse: f64,
     },
     /// Router inputs: per query, per-range score bounds and impact mass (JSONL).
     RouteFeatures {
@@ -173,6 +184,16 @@ enum Cmd {
     Kth {
         #[arg(long)]
         index: PathBuf,
+    },
+    /// Write sketch.bin: each page's 1-bit embedding code, in internal doc order, from packed codes
+    /// (.npy uint8, rows x bytes; row r = external id r, or ids[r] with --ids).
+    Sketch {
+        #[arg(long)]
+        index: PathBuf,
+        #[arg(long)]
+        codes: PathBuf,
+        #[arg(long)]
+        ids: Option<PathBuf>,
     },
     /// Print index metadata.
     Info {
@@ -356,26 +377,51 @@ struct Mode<'a> {
     budget: u32,
     /// Router output: per query id, the ranges to visit in order.
     routes: Option<&'a HashMap<String, Vec<u32>>>,
+    /// Sketch re-rank of the first stage's top pages.
+    rr: Option<&'a Rerank>,
+}
+
+struct Rerank {
+    sketch: se::sketch::Sketch,
+    tables: HashMap<String, se::sketch::QueryTable>,
+    depth: usize,
+    lambda: f64,
 }
 
 impl Mode<'_> {
+    /// The query's top `k` as (doc, score): the first stage's, or after the sketch re-rank.
     fn run(
         &self,
         index: &Index,
         qid: &str,
         q: &str,
         k: usize,
-    ) -> (Vec<se::query::Hit>, se::query::QueryStats) {
-        if self.ranges > 0 {
+    ) -> (Vec<(u32, f64)>, se::query::QueryStats) {
+        let depth = self.rr.map_or(k, |r| r.depth.max(k));
+        let (hits, st) = if self.ranges > 0 {
             let route = self.routes.and_then(|r| r.get(qid)).map(|v| v.as_slice());
-            index.search_routed(q, k, self.ranges, self.budget, route)
+            index.search_routed(q, depth, self.ranges, self.budget, route)
         } else {
-            index.search(q, k, self.algo)
+            index.search(q, depth, self.algo)
+        };
+        let mut v: Vec<(u32, f64)> = hits
+            .iter()
+            .map(|h| (h.doc, index.score_value(h.score)))
+            .collect();
+        if let Some(rr) = self.rr {
+            if let Some(t) = rr.tables.get(qid) {
+                let n = rr.depth.min(v.len());
+                let mut head = se::sketch::rerank(&rr.sketch, t, &v[..n], rr.lambda);
+                head.extend_from_slice(&v[n..]);
+                v = head;
+            }
         }
+        v.truncate(k);
+        (v, st)
     }
 
     fn name(&self) -> String {
-        if self.ranges > 0 {
+        let base = if self.ranges > 0 {
             format!(
                 "anytime-r{}-b{}{}",
                 self.ranges,
@@ -384,6 +430,10 @@ impl Mode<'_> {
             )
         } else {
             self.algo.to_string()
+        };
+        match self.rr {
+            Some(r) => format!("{base}+sketch{}-fuse{}", r.depth, r.lambda),
+            None => base,
         }
     }
 }
@@ -463,12 +513,12 @@ fn search_cmd(
                 .map(|(qid, q)| {
                     let (hits, _) = mode.run(index, qid, q, k);
                     let mut s = String::new();
-                    for (rank, h) in hits.iter().enumerate() {
+                    for (rank, &(doc, score)) in hits.iter().enumerate() {
                         s.push_str(&format!(
                             "{qid} Q0 {} {} {:.6} {tag}\n",
-                            index.ext_id(h.doc),
+                            index.ext_id(doc),
                             rank + 1,
-                            index.score_value(h.score)
+                            score
                         ));
                     }
                     s
@@ -559,17 +609,59 @@ fn main() -> Result<()> {
             concat,
             sep_weights,
             floor,
+            sketch,
+            qvec,
+            rerank,
+            fuse,
         } => {
+            let dir = index.clone();
             let mut index = Index::open(&index)?;
             index.opts.set(concat, &sep_weights)?;
             index.opts.floor = floor;
             let qs = read_queries(&queries)?;
             let routes = route.as_deref().map(read_routes).transpose()?;
+            let rr = if sketch {
+                let sk = se::sketch::Sketch::open(&dir)?
+                    .context("--sketch: the index has no sketch.bin (se sketch)")?;
+                anyhow::ensure!(
+                    sk.docs() == index.meta.docs,
+                    "sketch.bin has {} pages, the index {}",
+                    sk.docs(),
+                    index.meta.docs
+                );
+                let qv = se::sketch::read_query_vectors(&qvec.context("--sketch needs --qvec")?)?;
+                anyhow::ensure!(
+                    qv.len() == qs.len(),
+                    "--qvec has {} rows for {} queries",
+                    qv.len(),
+                    qs.len()
+                );
+                anyhow::ensure!(
+                    qv[0].len() == sk.dims(),
+                    "query vectors have {} dims, sketches {}",
+                    qv[0].len(),
+                    sk.dims()
+                );
+                let tables = qs
+                    .iter()
+                    .zip(&qv)
+                    .map(|((qid, _), v)| (qid.clone(), se::sketch::QueryTable::new(v)))
+                    .collect();
+                Some(Rerank {
+                    sketch: sk,
+                    tables,
+                    depth: rerank,
+                    lambda: fuse,
+                })
+            } else {
+                None
+            };
             let mode = Mode {
                 algo,
                 ranges,
                 budget,
                 routes: routes.as_ref(),
+                rr: rr.as_ref(),
             };
             let report = search_cmd(
                 &index,
@@ -684,6 +776,11 @@ fn main() -> Result<()> {
         Cmd::Kth { index } => {
             let n = se::index::write_kth(&index)?;
             println!("{{\"lists\": {n}}}");
+        }
+        Cmd::Sketch { index, codes, ids } => {
+            let ix = Index::open(&index)?;
+            let missing = se::sketch::write(&ix, &index, &codes, ids.as_deref())?;
+            println!("{{\"pages\": {}, \"missing\": {missing}}}", ix.meta.docs);
         }
         Cmd::Info { index } => {
             let index = Index::open(&index)?;

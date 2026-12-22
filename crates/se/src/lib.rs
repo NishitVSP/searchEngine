@@ -19,6 +19,7 @@ pub mod postings;
 pub mod query;
 pub mod rewrite;
 pub mod server;
+pub mod sketch;
 pub mod store;
 pub mod store_bench;
 pub mod util;

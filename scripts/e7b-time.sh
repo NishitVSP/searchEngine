@@ -3,6 +3,7 @@
 # k=10) and the routed settings, interleaved REPS times so that drift between the laptop's fast and slow
 # cores (which WSL hides) hits every setting alike. The report uses the median of each.
 #   bash scripts/e7b-time.sh OUT_DIR ROUTES_DIR      (ROUTES_DIR: an E7b output with dev.ltr.route)
+# A config sN-xX re-ranks the top N with the page sketches (needs sketch.bin and env QVEC: dev query vectors).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 . "$HOME/.cargo/env"
@@ -21,11 +22,16 @@ for rep in $(seq "$REPS"); do
       "$SE" search --index "$P95" --queries "$Q" --threads 1 --k 10 > "$OUT/$c-r$rep.json"
       continue
     fi
-    k=${c%%-*}; k=${k#k}; x=${c##*-x}
-    if [ "$x" = "$UNIT" ]; then
-      "$SE" search --index "$I" --queries "$Q" --threads 1 --k "$k" --latency-k "$k" > "$OUT/$c-r$rep.json"
+    k=${c%%-*}; x=${c##*-x}
+    if [ "${k:0:1}" = s ]; then  # sN-xX: the top N re-ranked by the 1-bit sketch, a results page of 100
+      flags=(--k 100 --latency-k 100 --sketch --qvec "$QVEC" --rerank "${k#s}")
     else
-      "$SE" search --index "$I" --queries "$Q" --threads 1 --k "$k" --latency-k "$k" --ranges $R \
+      k=${k#k}; flags=(--k "$k" --latency-k "$k")
+    fi
+    if [ "$x" = "$UNIT" ]; then
+      "$SE" search --index "$I" --queries "$Q" --threads 1 "${flags[@]}" > "$OUT/$c-r$rep.json"
+    else
+      "$SE" search --index "$I" --queries "$Q" --threads 1 "${flags[@]}" --ranges $R \
         --budget $(( R * x / UNIT )) --route "$ROUTES/dev.ltr.route" > "$OUT/$c-r$rep.json"
     fi
   done
