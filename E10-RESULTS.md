@@ -447,3 +447,36 @@ Stage 5 also measures the base, routed BM25, which carries the headline $28,819.
 **Rule:**
 - `ns_per_doc` := model ms of the base at 5% × 10^6 / (0.526 × pages), with probe_frac kept at 0.526. The headline is re-priced with it, up or down, and the 12% value is reported as a sensitivity.
 - `index_bytes` gains the measured rstats-64 bytes per page.
+
+## The base's own quality margin, unrounded (22 Dec 2026, prompted by the second review)
+
+The base is BM25, top 10, 20/64 ranges. Its gap to exhaustive BM25 depends on which router orders the ranges ([runs/phase10-e10/base-routers](runs/phase10-e10/base-routers)):
+
+| Router | DL19 gap | DL20 gap | dev gap | Within 0.010? |
+|---|---:|---:|---:|---|
+| E5d (where the cost model's probe_frac comes from) | −0.009356 | −0.003802 | −0.009067 | yes |
+| E7b (source of REPORT's "0.495"; E10's timing routes) | **−0.010792** | −0.003802 | −0.008770 | **no, on DL19** |
+| train2k (Stage 5's routes) | +0.003142 | −0.001547 | −0.009999 | yes, by 7 × 10⁻⁷ on dev |
+
+**The base sits at the limit of the 0.01 target.**
+- One of three routers misses it on DL19.
+- REPORT showed the 0.495 row as within target; unrounded, it is not.
+- The cost model's timing and quality both come from E5d's router, which passes, but with no real margin.
+
+## Audit of the Stage 5 RAM-cap method (22 Dec 2026, from the code, without touching the run)
+
+| Question | Answer for run 51045355503 |
+|---|---|
+| Which group creates the index files | The Actions job's own process group (uncapped): merge, kth, rstats, synthetic stores and offsets all run there |
+| Which group reads them in warm-up and in the measured pass | One transient systemd scope per (repetition, cap), holding the warm-up and the measured pass of all three settings, the gather and the router features. The "none" condition runs in the job group |
+| Can pages cached earlier be reused across groups | Not at the start of a scope. `sync` then `drop_caches` runs before every scope and frees clean page cache charged to any group; the runner VM is dedicated to this job, so the global drop affects nothing else. Within a scope, settings share one cache under one cap: the order rotates each repetition, and each setting has its own warm-up pass |
+| Swap | Disabled for the scope (`MemorySwapMax=0`); the VM's swap file is not available to it |
+| memory.max actually applied | Not recorded; set through systemd's MemoryMax (12%: 7,470 MB at 105M pages; 5%: 3,113 MB, from caps.txt) |
+| memory.current / peak / stat / events, minor faults, bytes read from disk | **Not recorded.** Only major faults of each latency pass are |
+| Sustained memory pressure | Not directly observable in this run |
+
+**Limitation disclosed:** without memory.events and memory.stat, the run cannot show that each pass actually ran at its cap. It cannot rule out, for example, the process's own anonymous memory taking much of the 5% cap.
+
+**Follow-up after the main run:**
+- A validation run on the same shard indexes (artifacts kept 3 days): one repetition at 5%, base and W, logging the scope's memory.max, memory.current, memory.peak, memory.stat (file, anon), memory.events (max, oom, oom_kill), minor and major faults and /proc read bytes for every pass.
+- It does not replace the main run's results. It tells whether they ran at the budget they claim.
