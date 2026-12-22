@@ -12,7 +12,7 @@ Report as of 22 December 2026 (Stage 5 capped-RAM timing added). Every number li
 - The fleet keeps 50% CPU headroom, so busy hours up to 100 queries/s are covered.
 - That is a launch-stage search API. Established engines are about 20x busier: Brave Search reported about 2.4 billion searches a month (~930/s), and DuckDuckGo 102 million on 11 Jan 2021 (~1,180/s).
 
-**Where it stands (22 Dec 2026, after Stage 5): not demonstrated.** The measured design closest to the budget is $29.5-29.7k, but each such configuration still has an unmet condition. The headline base engine is over budget at the design load.
+**Where it stands (22 Dec 2026, evening): not demonstrated.** No measured design is both quality-valid on the production web-page layout and under $30k at 50 queries/s. The closest quality-valid ones are FINAL ($32.2k) and the base engine ($35.4k-37.6k).
 
 The base engine is routed BM25 over 5/16 of the index. Its cost for 100B pages:
 
@@ -32,13 +32,18 @@ The base engine is routed BM25 over 5/16 of the index. Its cost for 100B pages:
 - **Its first stage is cheap:** 8.6 ms per 105M pages at production RAM, a third of the base's 27 ms, because it reads 1/16 of the index instead of 5/16.
 - **What it pays for is storage, RAM and judge GPUs.** With fleet size, RAM per page and query time solved together:
 
-| Design | $/month at 50 q/s | at 100 q/s | Open condition |
+| Design | $/month at 50 q/s | at 100 q/s | Status |
 |---|---:|---:|---|
-| W, 96-token prefixes | 29,657 | 30,259 | 96 tokens lose 0.042 on long documents (Test 1): suspended |
-| W, 192-token prefixes (386 B/page) | 33,195 | 34,400 | Storage-bound |
-| W192 with prefixes compressed to ≤ 263 B/page (E12, not built) | ~29,525 | | Needs 46 servers' RAM (29.4 B/page) confirmed: it is 0.7% under the lowest measured cap |
-| FINAL (BM25 + 1-bit sketch) | 32,226 | 41,036 | |
-| Base (BM25, 5/16) | 35,427 (37,629 by the frozen rule) | 48,642 | |
+| W, 96-token prefixes | 29,657 | 30,259 | 96 tokens lose 0.042 on long documents (Test 1): rejected |
+| W, 192-token prefixes, compressed to 237.7 B/page (E12a) | 29,525 | 31,463 | Without the title, 192 tokens lose 0.016 to 480 on DL20 documents (body-only replay): **not adopted** |
+| W, 480-token prefixes, compressed to 453.2 B/page (the shortest length that passes) | ~36,470 | 39,481 | quality-valid; 60 servers + 12 judge GPUs |
+| FINAL (BM25 + 1-bit sketch) | 32,226 | 41,036 | quality-valid on passages; long documents untested |
+| Base (BM25, 5/16) | 35,427 (37,629 by the frozen rule) | 48,642 | quality margin at the limit, router-dependent |
+
+**What the last day's tests established:**
+- **Lossless Huffman coding stores W192's prefixes in 237.7 B/page, 38% less than fixed width, exactly** (E12a). The Rust store decodes 160 prefixes in 0.41 ms. But compression alone cannot make a quality-valid W fit the budget ([E12.md](E12.md)).
+- **W's first stage fits 46 servers** even with 90% of RAM usable (V6: 12.8 ms per 105M pages against 16.9 allowed).
+- **W192 judges passages exactly as well as W96**, at every size to 138M, and keeps its lead over FINAL.
 
 **Other cost facts:**
 - **W scales with load far better than the base:** at 100 queries/s, W192 is $34.4k against the base's $64.8k.
