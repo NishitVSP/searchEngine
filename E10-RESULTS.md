@@ -392,3 +392,16 @@ Run data: [runs/phase10-e10/prefix-docs](runs/phase10-e10/prefix-docs). Setup: a
 - On web-length pages, the judge needs more than the first 96 tokens: DL20's relevant documents often state the answer later in the page.
 - At 192 tokens the stored prefixes add 386 B/page, which makes the index fleet storage-bound.
 - So W's quality lead holds at 138M passages, but on long pages it costs more than the budget allows.
+
+## Audit: CPU judge (runners) vs CUDA judge (laptop) (22 Dec 2026)
+
+**Setup:** 3,200 pairs, the first 20 DL21 queries × W's top 160 at 138M. Scored by the laptop's RTX 3050 (fp16) and compared with the runners' CPU logits (fp32) from run 51033107664.
+
+| Measure | Value |
+|---|---|
+| Mean / p99 / max \|difference\| | 0.0018 / 0.0059 / 0.0089 logits |
+| Correlation | 1.000000 |
+| Top-10 overlap | 99.5% |
+| Identical top-10 order | 14 of 20 queries (the rest swap near-ties) |
+
+The runner (CPU) and laptop (CUDA) judge results are interchangeable at this precision.
