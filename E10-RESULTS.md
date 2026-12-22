@@ -920,3 +920,44 @@ These open points need their own pre-registered run (V6).
 - On dev, the measured point estimate meets the pre-registered tolerance by 0.0000007, a technical point-estimate pass.
 - Half the bootstrap resamples fall below −0.010, so this is not statistically robust equivalence. The result depends on the router and on sampling.
 - With E5d's router the gaps were −0.0094 / −0.0038 / −0.0091. With E7b's router, DL19 fails (−0.0108). All three are kept; none is picked for being the best.
+
+## Body-only replay of the document prefix test (22 Dec 2026, run 51079336503)
+
+Run data: [runs/phase10-e10/prefix-docs-body](runs/phase10-e10/prefix-docs-body).
+- Same BM25 index (title + body), same 14,080 candidate pairs: the candidate set is checked identical to run 51024789565.
+- The judge reads only the body. Same tokenizer, model and tie-breaking.
+
+| Set | Layout | W 96 | W 192 | W 480 | 96 − max(192, 480) | **192 − 480** |
+|---|---|---:|---:|---:|---:|---:|
+| DL19 documents | title + body (Test 1) | 0.620157 | 0.629745 | 0.622446 | −0.0096 | +0.0073 |
+| DL19 documents | **body only** | 0.603796 | 0.618427 | 0.616320 | −0.0146 | +0.0021 |
+| DL20 documents | title + body (Test 1) | 0.557375 | 0.595981 | 0.599521 | −0.0421 | −0.0035 |
+| DL20 documents | **body only** | 0.553913 | 0.583117 | 0.599333 | −0.0454 | **−0.0162** |
+
+The earlier "−0.039" and "−0.042" for DL20 were both correct: they are 96 − 192 and 96 − 480 with title + body.
+
+**Deployment criterion for the production layout** (192 loses ≤ .010 to 480 on each set): **FAIL on DL20 (−0.0162).** DL19 passes (+0.0021).
+
+**Predictions:** 2 of 2 held.
+- Body-only 96 loses more than .010 on at least one set: −0.0146 / −0.0454, held.
+- Body-only 192 within .020 of 480 on both sets: +0.0021 / −0.0162, held.
+
+**Decision (third review, Case B):** **W192 is not adopted as the production architecture**, and E12c's full-scale test is not launched. W96's frozen failure stands. The titles were what carried W192 past the gate on DL20: without them, 192 tokens of body reach less of the answer than 480.
+
+## W192's own quality on the v1 pools (22 Dec 2026; predictions in E12.md, commit cc63235)
+
+The regenerated pools reproduce the recorded BM25 and W96 scores exactly. nDCG@10; dev also as MRR@10, the metric reported before:
+
+| Mode | Set | W96 | W192 | W192 − W96 | FINAL | W192 − FINAL | Exhaustive BM25 | W192 − BM25 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| full | DL19 | 0.7422 | 0.7418 | −0.0003 | 0.704 | +0.038 | | |
+| full | DL20 | 0.6909 | 0.6963 | +0.0054 | 0.635 | +0.061 | | |
+| full | dev (MRR@10) | 0.3723 | 0.3737 | +0.0014 | 0.306 | +0.068 | | |
+| routed | DL19 | 0.5970 | 0.5970 | −0.0001 | 0.574 | +0.023 | 0.506 | +0.091 |
+| routed | DL20 | 0.5813 | 0.5810 | −0.0003 | 0.516 | +0.065 | 0.477 | +0.104 |
+| routed | dev (MRR@10) | 0.2750 | 0.2765 | +0.0015 | 0.234 | +0.042 | 0.184 | +0.092 |
+
+- **Predictions:** 6 of 6 held. W192 − W96 is within −.010 to +.015 on every set and mode. On these short passages 192 tokens change almost nothing.
+- **D4.2 against FINAL:** pass, ≥ +0.023 on every v1 endpoint.
+- **Routed W192 ≥ exhaustive BM25 − 0.010:** pass.
+- **Own-ranker gap** (W192 routed − full): −0.145 / −0.115 / −0.097, unchanged from W96.
