@@ -118,3 +118,59 @@ W's predictions use E10 D2's intervals for E10, since W is E10 without the excha
 **Gate (E10 D3.5, v2 full part):** b(W-B) ≥ 0 or b(W-F) ≥ 0 on each set, and W-F > 0 at 138M.
 
 **Not covered:** routed mode on v2. It needs per-shard routing at 138M, so D3.5's v2 routed slopes stay **untested**.
+
+## Stage 3 for W: v1 ladder results (22 Dec 2026)
+
+Run data: [runs/phase10-e10/wladder](runs/phase10-e10/wladder). Each cell shows DL19 / DL20 / dev.
+
+| Passages | BM25 exhaustive | W full | FINAL full | W routed 4/64 | FINAL routed 4/64 |
+|---:|---|---|---|---|---|
+| 0.3M | 0.494 / 0.479 / 0.561 | **0.759 / 0.738 / 0.800** | 0.726 / 0.662 / 0.745 | **0.634 / 0.619 / 0.598** | 0.609 / 0.579 / 0.564 |
+| 1M | 0.503 / 0.479 / 0.424 | **0.753 / 0.721 / 0.673** | 0.718 / 0.652 / 0.605 | **0.629 / 0.540 / 0.474** | 0.600 / 0.489 / 0.434 |
+| 3M | 0.506 / 0.480 / 0.298 | **0.748 / 0.709 / 0.528** | 0.716 / 0.648 / 0.456 | **0.615 / 0.578 / 0.371** | 0.595 / 0.550 / 0.332 |
+| 8.8M | 0.506 / 0.477 / 0.184 | **0.742 / 0.691 / 0.372** | 0.704 / 0.635 / 0.306 | **0.597 / 0.581 / 0.275** | 0.574 / 0.516 / 0.234 |
+
+| Mode, set | b(W-B) per 10x | b(W-F) per 10x | Predicted b(W-F) | D3.5 | W-F at 8.8M |
+|---|---:|---:|---|---|---:|
+| full, DL19 | -0.019 | +0.003 | -.012 to +.022 | pass | +0.038 |
+| full, DL20 | -0.030 | -0.014 | -.012 to +.028 (**miss**) | **fail** | +0.056 |
+| full, dev | -0.035 | +0.008 | -.012 to +.023 | pass | +0.066 |
+| routed, DL19 | -0.034 | -0.003 | -.040 to +.030 | **fail** | +0.023 |
+| routed, DL20 | -0.016 | +0.010 | -.040 to +.030 | pass | +0.065 |
+| routed, dev | +0.038 | +0.004 | -.040 to +.030 | pass | +0.041 |
+
+**W beats FINAL at every size, in both modes, on all three sets** (24 of 24 comparisons). Predictions: 5 of 6 held. **Gate D3.5 (v1 part): fails** on two of six series, where both slopes are negative.
+
+## Stage 4 for W: v2 ladder results (22 Dec 2026, run 51013135964)
+
+Run data: [runs/phase10-e10/w-v2](runs/phase10-e10/w-v2). nDCG@10, DL21 / DL22. Every size is 14 shards with shard-local statistics.
+
+| Passages | BM25 | **W** | FINAL |
+|---:|---|---|---|
+| 3.0M | 0.440 / 0.259 | **0.684 / 0.589** | 0.630 / 0.509 |
+| 10.0M | 0.439 / 0.259 | **0.680 / 0.570** | 0.628 / 0.494 |
+| 138.4M | 0.430 / 0.259 | **0.659 / 0.502** | 0.605 / 0.440 |
+
+| Set | b(W-B) per 10x | b(W-F) per 10x | Predicted b(W-F) | D3.5 | W-F at 138M |
+|---|---:|---:|---|---|---:|
+| DL21 | -0.009 | +0.000 | -.012 to +.027 | pass | +0.054 |
+| DL22 | -0.054 | -0.011 | -.010 to +.037 (**miss**) | **fail** | +0.062 |
+
+**At 138M, W beats FINAL by 0.054 / 0.062 and BM25 by 0.229 / 0.243.** Predictions: 1 of 2 held. **Gate D3.5 (v2 full part): fails** on DL22. Routed v2: untested.
+
+## Verdict so far
+
+**By E10's verdict rule, W is not promoted.**
+- D3.2 (quality at price) passes.
+- D3.3 (owner's comparisons): the stronger-ranker reading needs absolute parity with its own whole-index run, and that fails.
+- D3.5 (scale) fails on DL20 and DL22 over the whole index, and on DL19 routed.
+- D3.6 (economics on real web pages) is untested.
+- The addendum's selection rule then says: "otherwise retain FINAL."
+
+**What the rule does not capture:**
+- W beats FINAL at **every** measured size, from 0.3M to 138M, on every set and in both modes.
+- It costs less ($28,922 vs $31,492 at 50 q/s).
+- The scale gate fails because W's lead over BM25 shrinks with corpus size. The same happens to every re-ranker measured here (E7e-E7g), FINAL included. A re-ranker can only re-order BM25's top 160, and BM25's recall at that depth decays.
+- FINAL was never put through these gates. If it were, it would fail the same scale and parity tests.
+
+Overriding the rule is the project owner's call, and this file does not make it.

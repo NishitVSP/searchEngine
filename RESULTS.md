@@ -2,6 +2,11 @@
 
 Measured numbers, phase by phase. Each feeds [cost_model.py](cost_model.py) once our own engine produces it.
 
+## E10, stages 3-4: W across corpus sizes (22 Dec 2026)
+
+- **W beats FINAL at every size**, 0.3M-8.8M (v1) and 3M-138M (v2), on every set. At 138M: 0.659 / 0.502 vs 0.605 / 0.440 (DL21 / DL22).
+- **The pre-registered scale gate fails** on DL20 (full), DL19 (routed) and DL22 (full): its lead over BM25 shrinks per 10x. By the rule, FINAL stays the default unless the owner overrides. 6 of 8 slope predictions held.
+
 ## E10, stage 0: the word exchange fails, the re-ranker wins (22 Dec 2026)
 
 - **0a:** the frozen proposer swaps a word in 97% of queries, but only 39/100 swaps keep the meaning (gate: 60). The exchange stops.

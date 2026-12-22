@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "docs": 300000,
+  "terms": 188408,
+  "postings": 8981426,
+  "fields": [
+    {
+      "name": "text",
+      "weight": 1.0,
+      "b": 0.4,
+      "separate": false,
+      "exact": false
+    }
+  ],
+  "avg_field_len": [
+    39.89561666666667
+  ],
+  "k1": 0.9,
+  "impact_bits": 8,
+  "score_unit": 0.04786696462297236,
+  "bytes": {
+    "doc_ids": 11936146,
+    "impacts": 7578095,
+    "list_meta": 1727007,
+    "dictionary": 1451617,
+    "doc_table": 2400000
+  },
+  "bytes_per_doc": 83.64288333333333,
+  "build": {
+    "threads": 12,
+    "runs": 1,
+    "invert_seconds": 2.2483834,
+    "merge_seconds": 0.27850909,
+    "docs_per_second": 118722.89825832678
+  },
+  "doc_codec": "bp128",
+  "origin": true,
+  "rewrite": {
+    "codec": "bp128",
+    "impact_bits": 8,
+    "interpolative_doc_id_bytes": null,
+    "order": [
+      {
+        "chunk": 0,
+        "iters": 20,
+        "leaf": 16,
+        "max_depth": 40,
+        "min_df": 2,
+        "step": "bisection"
+      }
+    ],
+    "order_seconds": [
+      5.756733512
+    ],
+    "postings_after": 8981426,
+    "postings_before": 8981426,
+    "prune_mass": null,
+    "prune_seconds": 2.6e-7,
+    "source": "/home/nishit/se-data/idx/e10w-n300000-raw",
+    "write_seconds": 0.292667602
+  },
+  "vectors": false
+}

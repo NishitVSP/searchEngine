@@ -123,10 +123,9 @@ An outside design review (E10, [E10.md](E10.md)) proposed a new word-exchange ru
 
 - **Quality:** routed W beats exhaustive BM25 (0.506 / 0.477 / 0.184) on every set by about 0.1, and all six of its pre-registered predictions held.
 - **Cost:** its search step is cheaper than the base's (0.911x, same session), and its judge needs 4 GPUs at 50 q/s. The judge measured 2,972 query-page pairs/s on the laptop GPU, and each query sends it 160 pairs ([E10-RESULTS.md](E10-RESULTS.md)).
-- **Still to measure before it replaces the base case:**
-  - how its lead changes with corpus size (to 138M passages);
-  - whether 96-token prefixes are enough on long web pages;
-  - its cost with production's share of the index in RAM.
+- **Scale (E10 stages 3-4):** W beats FINAL at every corpus size measured, from 0.3M to 138M passages, on all five query sets. At 138M (MS MARCO v2) it scores 0.659 / 0.502 on DL21 / DL22, against FINAL's 0.605 / 0.440 and BM25's 0.430 / 0.259.
+- **Its pre-registered scale gate still fails:** its lead over BM25 shrinks with corpus size on three of eight series, as every re-ranker's does here. By E10's rule, FINAL stays the default unless the project owner overrides it ([E10-RESULTS.md](E10-RESULTS.md)).
+- **Not yet measured:** whether 96-token prefixes are enough on long web pages, and W's cost with production's share of the index in RAM.
 
 ## The bill at the design load (50 queries/s)
 
