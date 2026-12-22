@@ -1,0 +1,479 @@
+{
+ "rows": [
+  {
+   "case": "nominal",
+   "A": {
+    "total": 29525,
+    "servers": 46,
+    "judge_gpus": 6
+   },
+   "B": {
+    "total": 29525,
+    "servers": 46,
+    "judge_gpus": 6,
+    "disk_peak_gbs": 2.7
+   },
+   "under_30k": true,
+   "max_qps_under_30k_both_views": 50.0
+  },
+  {
+   "case": "cache 30%",
+   "A": {
+    "total": 32028,
+    "servers": 52,
+    "judge_gpus": 7
+   },
+   "B": {
+    "total": 29826,
+    "servers": 46,
+    "judge_gpus": 7,
+    "disk_peak_gbs": 3.15
+   },
+   "under_30k": false,
+   "max_qps_under_30k_both_views": 44.6
+  },
+  {
+   "case": "SMT 1.15",
+   "A": {
+    "total": 31727,
+    "servers": 52,
+    "judge_gpus": 6
+   },
+   "B": {
+    "total": 29525,
+    "servers": 46,
+    "judge_gpus": 6,
+    "disk_peak_gbs": 2.7
+   },
+   "under_30k": false,
+   "max_qps_under_30k_both_views": 45.7
+  },
+  {
+   "case": "judge at laptop speed (1,601 pairs/s)",
+   "A": {
+    "total": 29826,
+    "servers": 46,
+    "judge_gpus": 7
+   },
+   "B": {
+    "total": 29826,
+    "servers": 46,
+    "judge_gpus": 7,
+    "disk_peak_gbs": 2.7
+   },
+   "under_30k": true,
+   "max_qps_under_30k_both_views": 50.0
+  },
+  {
+   "case": "coordinator x 2",
+   "A": {
+    "total": 29525,
+    "servers": 46,
+    "judge_gpus": 6
+   },
+   "B": {
+    "total": 29525,
+    "servers": 46,
+    "judge_gpus": 6,
+    "disk_peak_gbs": 2.7
+   },
+   "under_30k": true,
+   "max_qps_under_30k_both_views": 50.0
+  }
+ ],
+ "queues": [
+  {
+   "pairs_s": 2143,
+   "cache": 0.4,
+   "load": "average",
+   "misses_s": 30.0,
+   "gpus": 6,
+   "one_down": false,
+   "arrivals": "Poisson",
+   "rho": 0.41,
+   "total_ms_p99": 106.2,
+   "stable": true
+  },
+  {
+   "pairs_s": 2143,
+   "cache": 0.4,
+   "load": "average",
+   "misses_s": 30.0,
+   "gpus": 6,
+   "one_down": false,
+   "arrivals": "bursty",
+   "rho": 0.41,
+   "total_ms_p99": 136.4,
+   "stable": true
+  },
+  {
+   "pairs_s": 2143,
+   "cache": 0.4,
+   "load": "average",
+   "misses_s": 30.0,
+   "gpus": 5,
+   "one_down": true,
+   "arrivals": "Poisson",
+   "rho": 0.492,
+   "total_ms_p99": 126.4,
+   "stable": true
+  },
+  {
+   "pairs_s": 2143,
+   "cache": 0.4,
+   "load": "average",
+   "misses_s": 30.0,
+   "gpus": 5,
+   "one_down": true,
+   "arrivals": "bursty",
+   "rho": 0.492,
+   "total_ms_p99": 181.2,
+   "stable": true
+  },
+  {
+   "pairs_s": 2143,
+   "cache": 0.4,
+   "load": "design peak (2x)",
+   "misses_s": 60.0,
+   "gpus": 6,
+   "one_down": false,
+   "arrivals": "Poisson",
+   "rho": 0.819,
+   "total_ms_p99": 223.1,
+   "stable": true
+  },
+  {
+   "pairs_s": 2143,
+   "cache": 0.4,
+   "load": "design peak (2x)",
+   "misses_s": 60.0,
+   "gpus": 6,
+   "one_down": false,
+   "arrivals": "bursty",
+   "rho": 0.819,
+   "total_ms_p99": 732.9,
+   "stable": true
+  },
+  {
+   "pairs_s": 2143,
+   "cache": 0.4,
+   "load": "design peak (2x)",
+   "misses_s": 60.0,
+   "gpus": 5,
+   "one_down": true,
+   "arrivals": "Poisson",
+   "rho": 0.983,
+   "total_ms_p99": 2270.5,
+   "stable": true
+  },
+  {
+   "pairs_s": 2143,
+   "cache": 0.4,
+   "load": "design peak (2x)",
+   "misses_s": 60.0,
+   "gpus": 5,
+   "one_down": true,
+   "arrivals": "bursty",
+   "rho": 0.983,
+   "total_ms_p99": 5193.6,
+   "stable": true
+  },
+  {
+   "pairs_s": 2143,
+   "cache": 0.3,
+   "load": "average",
+   "misses_s": 35.0,
+   "gpus": 7,
+   "one_down": false,
+   "arrivals": "Poisson",
+   "rho": 0.41,
+   "total_ms_p99": 99.1,
+   "stable": true
+  },
+  {
+   "pairs_s": 2143,
+   "cache": 0.3,
+   "load": "average",
+   "misses_s": 35.0,
+   "gpus": 7,
+   "one_down": false,
+   "arrivals": "bursty",
+   "rho": 0.41,
+   "total_ms_p99": 126.6,
+   "stable": true
+  },
+  {
+   "pairs_s": 2143,
+   "cache": 0.3,
+   "load": "average",
+   "misses_s": 35.0,
+   "gpus": 6,
+   "one_down": true,
+   "arrivals": "Poisson",
+   "rho": 0.478,
+   "total_ms_p99": 116.3,
+   "stable": true
+  },
+  {
+   "pairs_s": 2143,
+   "cache": 0.3,
+   "load": "average",
+   "misses_s": 35.0,
+   "gpus": 6,
+   "one_down": true,
+   "arrivals": "bursty",
+   "rho": 0.478,
+   "total_ms_p99": 157.9,
+   "stable": true
+  },
+  {
+   "pairs_s": 2143,
+   "cache": 0.3,
+   "load": "design peak (2x)",
+   "misses_s": 70.0,
+   "gpus": 7,
+   "one_down": false,
+   "arrivals": "Poisson",
+   "rho": 0.819,
+   "total_ms_p99": 206.1,
+   "stable": true
+  },
+  {
+   "pairs_s": 2143,
+   "cache": 0.3,
+   "load": "design peak (2x)",
+   "misses_s": 70.0,
+   "gpus": 7,
+   "one_down": false,
+   "arrivals": "bursty",
+   "rho": 0.819,
+   "total_ms_p99": 598.8,
+   "stable": true
+  },
+  {
+   "pairs_s": 2143,
+   "cache": 0.3,
+   "load": "design peak (2x)",
+   "misses_s": 70.0,
+   "gpus": 6,
+   "one_down": true,
+   "arrivals": "Poisson",
+   "rho": 0.956,
+   "total_ms_p99": 962.7,
+   "stable": true
+  },
+  {
+   "pairs_s": 2143,
+   "cache": 0.3,
+   "load": "design peak (2x)",
+   "misses_s": 70.0,
+   "gpus": 6,
+   "one_down": true,
+   "arrivals": "bursty",
+   "rho": 0.956,
+   "total_ms_p99": 3423.8,
+   "stable": true
+  },
+  {
+   "pairs_s": 1601,
+   "cache": 0.4,
+   "load": "average",
+   "misses_s": 30.0,
+   "gpus": 7,
+   "one_down": false,
+   "arrivals": "Poisson",
+   "rho": 0.459,
+   "total_ms_p99": 139.0,
+   "stable": true
+  },
+  {
+   "pairs_s": 1601,
+   "cache": 0.4,
+   "load": "average",
+   "misses_s": 30.0,
+   "gpus": 7,
+   "one_down": false,
+   "arrivals": "bursty",
+   "rho": 0.459,
+   "total_ms_p99": 182.9,
+   "stable": true
+  },
+  {
+   "pairs_s": 1601,
+   "cache": 0.4,
+   "load": "average",
+   "misses_s": 30.0,
+   "gpus": 6,
+   "one_down": true,
+   "arrivals": "Poisson",
+   "rho": 0.536,
+   "total_ms_p99": 162.4,
+   "stable": true
+  },
+  {
+   "pairs_s": 1601,
+   "cache": 0.4,
+   "load": "average",
+   "misses_s": 30.0,
+   "gpus": 6,
+   "one_down": true,
+   "arrivals": "bursty",
+   "rho": 0.536,
+   "total_ms_p99": 236.6,
+   "stable": true
+  },
+  {
+   "pairs_s": 1601,
+   "cache": 0.4,
+   "load": "design peak (2x)",
+   "misses_s": 60.0,
+   "gpus": 7,
+   "one_down": false,
+   "arrivals": "Poisson",
+   "rho": 0.919,
+   "total_ms_p99": 539.0,
+   "stable": true
+  },
+  {
+   "pairs_s": 1601,
+   "cache": 0.4,
+   "load": "design peak (2x)",
+   "misses_s": 60.0,
+   "gpus": 7,
+   "one_down": false,
+   "arrivals": "bursty",
+   "rho": 0.919,
+   "total_ms_p99": 2162.8,
+   "stable": true
+  },
+  {
+   "pairs_s": 1601,
+   "cache": 0.4,
+   "load": "design peak (2x)",
+   "misses_s": 60.0,
+   "gpus": 6,
+   "one_down": true,
+   "arrivals": "Poisson",
+   "rho": 1.072,
+   "total_ms_p99": 131704.8,
+   "stable": false
+  },
+  {
+   "pairs_s": 1601,
+   "cache": 0.4,
+   "load": "design peak (2x)",
+   "misses_s": 60.0,
+   "gpus": 6,
+   "one_down": true,
+   "arrivals": "bursty",
+   "rho": 1.072,
+   "total_ms_p99": 134396.5,
+   "stable": false
+  },
+  {
+   "pairs_s": 1601,
+   "cache": 0.3,
+   "load": "average",
+   "misses_s": 35.0,
+   "gpus": 8,
+   "one_down": false,
+   "arrivals": "Poisson",
+   "rho": 0.469,
+   "total_ms_p99": 133.2,
+   "stable": true
+  },
+  {
+   "pairs_s": 1601,
+   "cache": 0.3,
+   "load": "average",
+   "misses_s": 35.0,
+   "gpus": 8,
+   "one_down": false,
+   "arrivals": "bursty",
+   "rho": 0.469,
+   "total_ms_p99": 174.9,
+   "stable": true
+  },
+  {
+   "pairs_s": 1601,
+   "cache": 0.3,
+   "load": "average",
+   "misses_s": 35.0,
+   "gpus": 7,
+   "one_down": true,
+   "arrivals": "Poisson",
+   "rho": 0.536,
+   "total_ms_p99": 154.1,
+   "stable": true
+  },
+  {
+   "pairs_s": 1601,
+   "cache": 0.3,
+   "load": "average",
+   "misses_s": 35.0,
+   "gpus": 7,
+   "one_down": true,
+   "arrivals": "bursty",
+   "rho": 0.536,
+   "total_ms_p99": 220.9,
+   "stable": true
+  },
+  {
+   "pairs_s": 1601,
+   "cache": 0.3,
+   "load": "design peak (2x)",
+   "misses_s": 70.0,
+   "gpus": 8,
+   "one_down": false,
+   "arrivals": "Poisson",
+   "rho": 0.938,
+   "total_ms_p99": 705.4,
+   "stable": true
+  },
+  {
+   "pairs_s": 1601,
+   "cache": 0.3,
+   "load": "design peak (2x)",
+   "misses_s": 70.0,
+   "gpus": 8,
+   "one_down": false,
+   "arrivals": "bursty",
+   "rho": 0.938,
+   "total_ms_p99": 2357.6,
+   "stable": true
+  },
+  {
+   "pairs_s": 1601,
+   "cache": 0.3,
+   "load": "design peak (2x)",
+   "misses_s": 70.0,
+   "gpus": 7,
+   "one_down": true,
+   "arrivals": "Poisson",
+   "rho": 1.072,
+   "total_ms_p99": 133125.1,
+   "stable": false
+  },
+  {
+   "pairs_s": 1601,
+   "cache": 0.3,
+   "load": "design peak (2x)",
+   "misses_s": 70.0,
+   "gpus": 7,
+   "one_down": true,
+   "arrivals": "bursty",
+   "rho": 1.072,
+   "total_ms_p99": 143938.4,
+   "stable": false
+  }
+ ],
+ "checks": {
+  "1 nominal under $30k in both views": true,
+  "2 every single sensitivity under $30k": false,
+  "3 peak queue, bursty, one GPU down: rho < 1 and p99 < 250 ms": false,
+  "4 disk at peak <= 6 GB/s with cache 30%": true
+ },
+ "disk_peak_gbs_cache30": 3.15,
+ "verdict": "nominal",
+ "host_ms": 7.26
+}

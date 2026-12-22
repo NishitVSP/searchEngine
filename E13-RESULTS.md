@@ -124,3 +124,61 @@ The directive says not to declare victory below $30,000 until a set of checks ha
 | Queue at peak, one GPU down, bursty, at 2,143 pairs/s | fails (p99 over 250 ms) |
 | Disk at cache 30% | passes, 3-3.5 GB/s per server |
 | Classification | **nominal** |
+
+## E13g robustness: results (22 Dec 2026)
+
+Script: [python/e13g_robust.py](python/e13g_robust.py). Data: [runs/phase13-e13/robust.json](runs/phase13-e13/robust.json).
+
+**Verdict: E13g is nominal, not robust.** Checks 1 and 4 pass. Checks 2 and 3 fail.
+
+| Case | View A | View B | Under $30k in both views | Highest average q/s under $30k in both |
+|---|---|---|---|---:|
+| Nominal | $29,525 (46 + 6 GPUs) | $29,525 (46 + 6 GPUs) | yes | 50.0 |
+| Cache 30% | **$32,028** (52 + 7) | $29,826 (46 + 7) | **no** | 44.6 |
+| SMT 1.15 | **$31,727** (52 + 6) | $29,525 (46 + 6) | **no** | 45.7 |
+| Judge at the laptop's 1,601 pairs/s | $29,826 (46 + 7) | $29,826 (46 + 7) | yes | 50.0 |
+| Coordinator time × 2 | $29,525 | $29,525 | yes | 50.0 |
+
+**Why the views differ:**
+- View A uses the frozen CPU time. It needs 46 servers for compute, exactly at the edge, so any extra load adds 6 servers.
+- View B uses V7's measured W time (10.47 ms per shard). It needs only about 29 servers for compute (33 at SMT 1.15). Its 46 servers are set by storage: 625 B/page × 100B pages × 2 copies on 3.84 TB servers.
+- So on current measurements E13g has compute to spare, and the frozen reading is what makes it fragile.
+
+**Judge queues** (simulated; host work in series 7.26 ms per query):
+
+| Judge pairs/s | Cache | Peak misses/s | GPUs | Bursty p99 | ρ | Stable |
+|---:|---:|---:|---|---:|---:|---|
+| 2,143 | 40% | 60 | 6 | 733 ms | 0.82 | yes |
+| 2,143 | 40% | 60 | 5 (one down) | **5,194 ms** | 0.98 | yes, but saturated |
+| 1,601 | 40% | 60 | 6 (one down) | 134 s | 1.07 | **no** |
+
+At average load every case is under 250 ms p99 (106-237 ms).
+
+**GPUs needed for p99 under 250 ms at the bursty 2× peak:**
+
+| Judge pairs/s | Cache | All GPUs up | With one GPU down | Extra over the bill's 6 |
+|---:|---:|---:|---:|---:|
+| 2,143 | 40% | 8 | **9** | +3 GPUs = +$903 → $30,428 |
+| 2,143 | 30% | 9 | 10 | |
+| 1,601 | 40% | 10 | 11 | +5 = +$1,505 → $31,030 |
+
+Disk read at the 2× peak with cache 30%: 3.15 GB/s per server, under the 6 GB/s limit.
+
+**Predictions:** 6 of 7 held.
+
+| Prediction | Result | Held? |
+|---|---|---|
+| Cache 30% over $30k in both views, $31-34k | A $32,028; **B $29,826 (under)** | **no** |
+| SMT 1.15 over $30k in view A, $30.5-33k | $31,727 | yes |
+| Laptop judge speed: 7 GPUs, about $29.8k | $29,826 | yes |
+| Coordinator × 2: no change | no change | yes |
+| Peak queue, one GPU down, bursty, at 2,143 pairs/s fails | p99 5.2 s | yes |
+| Disk at cache 30% passes, 3-3.5 GB/s | 3.15 GB/s | yes |
+| Classification nominal | nominal | yes |
+
+**Cheapest change that makes E13g robust:**
+- 3 more judge GPUs (+$903) fixes the peak queue in the nominal case. That alone takes the bill to $30,428.
+- Robustness to cache 30% or SMT 1.15 under the frozen CPU reading also needs 6 more servers (+$2,202).
+- Under current measurements (view B) the servers are already enough. The remaining gap is GPU capacity for bursty peaks with a GPU down.
+
+**Statement for the report:** E13g is a nominal model-projected candidate at $29,525. It is not robust to the stated sensitivities. A robust version costs about $30.4k (view B) to $32.6k (view A).

@@ -19,7 +19,7 @@ sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(ROOT / "python"))
 import cost_model as cm  # noqa: E402
 import e10_cost  # noqa: E402
 
-V7 = json.loads(Path(sys.argv[1]).read_text())
+V7 = json.loads(Path(sys.argv[1] if len(sys.argv) > 1 and __name__ == "__main__" else ROOT / "runs/phase10-e10/v7/v7-summary.json").read_text())
 DOCS, SHARDS = 104_938_071, math.ceil(100e9 / 104_938_071)
 DISK_GBS = 6.0
 P_LO, P_HI = 29.44, 43.52
@@ -47,8 +47,10 @@ DESIGNS = {
 }
 
 
-def price(name, q):
+def price(name, q, cache=0.40, smt=1.31, judge_thr=None, coord_mult=1.0):
     c, extra, judge, gpu, coord, add = DESIGNS[name]
+    judge = judge_thr if (judge and judge_thr) else judge
+    coord *= coord_mult
     saved = dict(cm.INDEX_HW); cm.INDEX_HW.clear(); cm.INDEX_HW["AX102"] = saved["AX102"]
     best = None
     try:
@@ -61,18 +63,19 @@ def price(name, q):
                 else:
                     continue
             rd = interp(c, "read_mb", max(bpp, P_LO))
-            disk_peak = SHARDS * rd * 1e6 * 2 * q * 0.6 / S / 1e9
+            disk_peak = SHARDS * rd * 1e6 * 2 * q * (1 - cache) / S / 1e9
             if disk_peak > DISK_GBS:
                 continue
             ns = (t + add) * 1e6 / (0.526 * DOCS)  # V7's model ms already includes routing (0.126 ms)
             if judge is None:
                 p = cm.Inputs()
                 from dataclasses import replace
-                p = replace(p, qps=q, ns_per_doc=ns, index_bytes=p.index_bytes + extra, gpu_docs_s=gpu or p.gpu_docs_s)
+                p = replace(p, qps=q, ns_per_doc=ns, index_bytes=p.index_bytes + extra, gpu_docs_s=gpu or p.gpu_docs_s,
+                            cache_hit=cache, smt_gain=smt)
                 lines, _, _ = cm.bill(p)
                 need, tot, gpus = lines[0][2], cm.total(p), 0
             else:
-                r = e10_cost.quote(q, 1.0, extra=extra, throughput=judge, router_ms=coord, ns=ns)
+                r = e10_cost.quote(q, 1.0, extra=extra, throughput=judge, router_ms=coord, ns=ns, cache=cache, smt=smt)
                 need, tot, gpus = r["servers"], r["total"], r["judge_gpus"]
             if S >= need:
                 tot += (S - need) * PRICE
@@ -93,12 +96,13 @@ def max_qps(name):
     return lo
 
 
-out = {}
-print("| Design | 50 q/s | servers, GPUs | RAM/page | ms/shard | disk at 2x peak (GB/s/server) | 100 q/s | max q/s < $30k |")
-print("|---|---:|---|---:|---:|---:|---:|---:|")
-for name in DESIGNS:
-    a, b = price(name, 50), price(name, 100)
-    m = max_qps(name)
-    out[name] = {"q50": a, "q100": b, "max_qps_under_30k": m}
-    print(f"| {name} | ${a['total']:,} | {a['servers']}, {a['judge_gpus']} | {a['ram_bpp']:.1f} B | {a['model_ms']:.2f} | {a['disk_peak_gbs']:.2f} | ${b['total']:,} | {m:.1f} |")
-(ROOT / "runs/phase13-e13/v7-cost.json").write_text(json.dumps(out, indent=1))
+if __name__ == "__main__":
+    out = {}
+    print("| Design | 50 q/s | servers, GPUs | RAM/page | ms/shard | disk at 2x peak (GB/s/server) | 100 q/s | max q/s < $30k |")
+    print("|---|---:|---|---:|---:|---:|---:|---:|")
+    for name in DESIGNS:
+        a, b = price(name, 50), price(name, 100)
+        m = max_qps(name)
+        out[name] = {"q50": a, "q100": b, "max_qps_under_30k": m}
+        print(f"| {name} | ${a['total']:,} | {a['servers']}, {a['judge_gpus']} | {a['ram_bpp']:.1f} B | {a['model_ms']:.2f} | {a['disk_peak_gbs']:.2f} | ${b['total']:,} | {m:.1f} |")
+    (ROOT / "runs/phase13-e13/v7-cost.json").write_text(json.dumps(out, indent=1))
