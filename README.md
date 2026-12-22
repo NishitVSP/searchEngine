@@ -11,16 +11,38 @@ Status: **Phase 3 (GitHub part) done: 105M pages on 20 free runners.** Numbers i
 - **Phase 3:** 105M pages as 20 shards on free GitHub runners, in 43 minutes. The laws hold on server CPUs, and waiting for the slowest shard raises p99 only 1.19x. Navigational search broke at this scale (hit@1 0.13).
 - **Navigation fixed at scale:** a separately scored homepage field with site popularity puts the homepage first for 97% of site-name queries over 105M pages. On real Bing queries, link text is what works (MRR@10 2.4x, ordinary queries unharmed). See [NAVIGATION.md](NAVIGATION.md).
 
-**Where the claim stands (22 Dec 2026, evening)** ([REPORT.md](REPORT.md)): **not demonstrated.** The quality bar is search within 0.01 nDCG@10 of exhaustive search on TREC DL19, DL20 and MS MARCO dev.
-- **The base engine (routed BM25) costs $37,629/month at 50 queries/s.** It is under $30k only up to 35 queries/s. Stage 5 timed it on 105M web pages with production's share of RAM; the earlier $28,819 came from a RAM test whose measured pass could use up to twice its cap.
-- **W** is BM25's top 160 from 1/16 of the index, re-ranked by a 22M-parameter cross-encoder on each page's stored first tokens. It is far more accurate (+0.17 / +0.18 over exhaustive BM25 at 138M passages) and its first stage is cheap. But on web pages without a title it needs 480 tokens to keep its quality.
-  - Losslessly compressed (453 B/page), that still costs about $36.5k.
-  - At 192 tokens (237.7 B/page compressed) it would cost $29.5k, but loses 0.016 on long documents.
-- **Indexing, storing and crawling fit easily:** under $10k of any bill.
-- **The gap is measured, and the decisions to close it are listed** in [E12.md](E12.md) (Case B) and [LEDGER.md](LEDGER.md):
-  - a cheaper long-prefix judge;
-  - fewer bits per stored token;
-  - judging only the matched passage of a page.
+**Where the claim stands (22 Dec 2026, late)** ([REPORT.md](REPORT.md), [COSTS.md](COSTS.md)): **a nominal, model-projected pass at $29,525/month, not yet a robust one.** The quality bar is search within 0.01 nDCG@10 of exhaustive search on TREC DL19, DL20 and MS MARCO dev.
+
+**The design, E13g:**
+- BM25's top 160 from 1/16 of the index.
+- Re-ranked by a 22M-parameter cross-encoder (MiniLM).
+- For a long page the cross-encoder reads its first 64 tokens plus the 127-token span, within the first 240 stored tokens, that best matches the query.
+- Those 240 tokens are stored losslessly in 257.94 B/page with a 255-context code.
+- At 50 queries/s: 46 AX102 index servers + 6 judge GPUs.
+
+**Measured:**
+- Quality passes on DL19/DL20 documents, narrowly: DL20 is +0.0019 over the gate. On passages it equals W192, which passed every passage gate.
+- Store size and exact decoding on a never-used 100,000-page sample.
+- Rust decoding and query-time selection: identical to the reference on 14,080 / 14,080 pairs, about 5 ms of CPU per query.
+- First-stage time with fresh queries at production RAM: 10.5 ms per 105M pages.
+- The prediction record: 89 of 115 held ([LEDGER.md](LEDGER.md)).
+
+**Projected, not measured:**
+- Server GPU speed: 2,143 pairs/s, scaled from the laptop's 1,601.
+- The 40% result cache, cited from query-log studies.
+- SMT gain on the AX102.
+- NVMe bandwidth under this load.
+- Every speed on Hetzner hardware itself.
+
+**Unresolved:**
+- It is not robust. A 30% cache or SMT 1.15 breaks the frozen CPU reading ($31.7-32.0k).
+- The bursty peak with one judge GPU down needs 9 GPUs ($30,428).
+- At 100 queries/s it costs $34,400.
+
+**The engines it replaces:**
+- Routed BM25: $37,629 frozen, $34,693 on current measurements.
+- FINAL (BM25 + 1-bit vectors): $32,226-32,960.
+- Both are over budget, and disk bandwidth nearly binds them at peak.
 
 **Page vectors (E7, [REPRESENTATIONS.md](REPRESENTATIONS.md)):** a small embedding model beats BM25 by 0.16-0.22 nDCG@10 on all 8.8M MS MARCO passages, and re-ranking BM25's candidates with stored page vectors matches it without a vector index.
 - 1-bit vectors (48 bytes a page) re-ranking BM25's top 100 over 1/16 of the index beat *exhaustive* BM25 on every set, for $27,256/month at 50 queries/s, less than the base case.
@@ -46,6 +68,10 @@ The 40M-page laptop shard confirms the per-shard law to 40M pages in the product
 | [cost_model.py](cost_model.py) | Monthly cost at 100B pages from live prices and measured inputs |
 | [REPRESENTATIONS.md](REPRESENTATIONS.md) | Embeddings, eigenvectors (LSI), static embeddings and hybrids tested on MS MARCO (E7) |
 | [RESEARCH.md](RESEARCH.md) | Earlier storage review (partly preprints) |
+| [COSTS.md](COSTS.md) | Every design priced in the frozen view and on current evidence, with the binding resource |
+| [LEDGER.md](LEDGER.md) | Every pre-registered prediction since E10, with outcome and commits |
+| [E13.md](E13.md), [E13-RESULTS.md](E13-RESULTS.md), [E14.md](E14.md) | Evidence selection for the judge, context coding of stored tokens, robustness |
+| [E10-RESULTS.md](E10-RESULTS.md), [E12.md](E12.md) | W's stages, Stage 5 and V5-V7 timing, lossless prefix storage |
 
 ## Layout
 
@@ -74,6 +100,9 @@ The `se` command:
 | `se search ... --times q.times` | Also write each query's latency, to compose shard fan-out |
 | `se index ... --field home:0.25:0:exact --field homet:0.25:0:sep` | Separately scored fields: a site's name on its homepage ([NAVIGATION.md](NAVIGATION.md)) |
 | `se search ... --concat --sep-weight home=2` | Also match a query's words joined (`homedepot`); size of the homepage boost |
+| `se prefix-build --context-model M --tokens T.setk --out S.sepx` | Lossless stored-token store (static Huffman, or the 255-context code) |
+| `se prefix-check` / `se prefix-bench` | Verify every page decodes exactly; time random 160-page gathers |
+| `se e13-select --store S --vocab V --qterms Q --requests R --out O` | Query-time lead + evidence selection for the judge, timed |
 
 ## Quick start (Windows + WSL Ubuntu)
 

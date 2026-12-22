@@ -1,6 +1,6 @@
 # A web search engine for 100 billion pages: scaling laws and cost
 
-Report as of 22 December 2026 (Stage 5 capped-RAM timing added). Every number links to the experiment that measured it; each experiment's predictions and decision rule were committed before it ran.
+Report as of 22 December 2026, late (E13g, Rust selection, V7, robustness and cost reconciliation added). Every number links to the experiment that measured it; each experiment's predictions and decision rule were committed before it ran.
 
 ## The claim and where it stands
 
@@ -12,7 +12,32 @@ Report as of 22 December 2026 (Stage 5 capped-RAM timing added). Every number li
 - The fleet keeps 50% CPU headroom, so busy hours up to 100 queries/s are covered.
 - That is a launch-stage search API. Established engines are about 20x busier: Brave Search reported about 2.4 billion searches a month (~930/s), and DuckDuckGo 102 million on 11 Jan 2021 (~1,180/s).
 
-**Where it stands (22 Dec 2026, evening): not demonstrated.** No measured design is both quality-valid on the production web-page layout and under $30k at 50 queries/s. The closest quality-valid ones are FINAL ($32.2k) and the base engine ($35.4k-37.6k).
+**Where it stands (22 Dec 2026, late): a nominal, model-projected pass, not a robust one.**
+
+**The design: E13g.** It is quality-valid and projects under $30k at 50 queries/s in both cost views ([COSTS.md](COSTS.md)).
+- BM25's top 160 from 1/16 of the index, re-ranked by MiniLM.
+- For each long page MiniLM reads the first 64 tokens plus the 127-token span, within the first 240 stored tokens, that best matches the query.
+- The stored tokens are kept losslessly in 257.94 B/page with a 255-context code.
+- **$29,525 a month: 46 AX102 index servers + 6 judge GPUs.**
+
+**What is measured:**
+- Quality on DL19/DL20 documents passes the 0.01 gate, but narrowly: DL20 is +0.0019 over the line.
+- On passages it equals W192, which passed every passage gate.
+- The store size is measured on a never-used sample, and every page decodes exactly.
+- The Rust decoder and query-time selection are built. Selection is identical to the Python reference on all 14,080 test pairs, at 1.4-2.6 ms decode + 2.4-2.9 ms selection per query.
+- First-stage time comes from fresh queries under the production RAM share (V7).
+
+**What is projected:**
+- Server-class GPU speed (2,143 pairs/s, scaled from the laptop's measured 1,601).
+- The 40% result cache.
+- SMT gain on the AX102.
+- Disk bandwidth.
+
+**Why it is not robust** ([E13-RESULTS.md](E13-RESULTS.md), robustness):
+- Under the frozen CPU reading, a 30% cache or an SMT gain of 1.15 adds 6 servers ($31.7-32.0k).
+- At the bursty 2× peak with one judge GPU down, the queue saturates (p99 5.2 s). 9 GPUs are needed: $30,428.
+- A robust version costs about $30.4k (current evidence) to $32.6k (frozen reading).
+- At 100 queries/s the bill is $34,400.
 
 The base engine is routed BM25 over 5/16 of the index. Its cost for 100B pages:
 
@@ -28,22 +53,35 @@ The base engine is routed BM25 over 5/16 of the index. Its cost for 100B pages:
 - **Why the base moved from $28,819:** Stage 5 timed it on 105M web pages in the production layout, with RAM capped at production's share (29.7 B per page). It made 54 disk reads per query, and the time per page became 0.489 ns, not 0.322 ([E10-RESULTS.md](E10-RESULTS.md), Stage 5). The earlier RAM test (E3e) let its measured pass use up to twice its cap.
 - **Its quality margin is also zero:** with one of the three routers used in the project, it misses the 0.01 target on DL19 by 0.0008.
 
-**The closest design to the budget is W: BM25's top 160 from 1/16 of the index, re-ranked by a small cross-encoder (MiniLM) on each page's stored first tokens.** Its quality is far higher than the base's: +0.17 / +0.18 over exhaustive BM25 at 138M passages.
-- **Its first stage is cheap:** 8.6 ms per 105M pages at production RAM, a third of the base's 27 ms, because it reads 1/16 of the index instead of 5/16.
-- **What it pays for is storage, RAM and judge GPUs.** With fleet size, RAM per page and query time solved together:
+**Every design, both cost views** (full table and method in [COSTS.md](COSTS.md)):
+- W designs take BM25's top 160 from 1/16 of the index and re-rank them with a small cross-encoder (MiniLM) on each page's stored tokens.
+- View A is the frozen rules. View B is current evidence: V7 query times, with fleet size, RAM per page and disk bandwidth solved together.
 
-| Design | $/month at 50 q/s | at 100 q/s | Status |
-|---|---:|---:|---|
-| W, 96-token prefixes | 29,657 | 30,259 | 96 tokens lose 0.042 on long documents (Test 1): rejected |
-| W, 192-token prefixes, compressed to 237.7 B/page (E12a) | 29,525 | 31,463 | Without the title, 192 tokens lose 0.016 to 480 on DL20 documents (body-only replay): **not adopted** |
-| W, 480-token prefixes, compressed to 453.2 B/page (the shortest length that passes) | ~36,470 | 39,481 | quality-valid; 60 servers + 12 judge GPUs |
-| FINAL (BM25 + 1-bit sketch) | 32,226 | 41,036 | quality-valid on passages; long documents untested |
-| Base (BM25, 5/16) | 35,427 (37,629 by the frozen rule) | 48,642 | quality margin at the limit, router-dependent |
+| Design | View A, 50 q/s | View B, 50 q/s | View B, 100 q/s | Quality |
+|---|---:|---:|---:|---|
+| **E13g: lead + evidence within 240 stored tokens, 255-context code (257.94 B/page)** | **$29,525** | **$29,525** | $34,400 | passes (DL20 +0.0019); nominal |
+| W192 prefixes, Huffman (237.70 B/page) | $29,525 | $29,525 | $34,400 | not adopted: −0.016 to W480 on DL20 documents |
+| W208-W256 plain prefixes, Huffman | $29,525-31,595 | $29,525-31,595 | $34,701-35,604 | all fail DL20 |
+| W96 (fixed width) | $28,922 | $27,454 | $33,195 | rejected: −0.042 on long documents |
+| E13b: lead + evidence within 480 stored tokens | $34,664 | $34,664 | $35,868 | passes (DL20 +0.017 vs W480) |
+| W480 prefixes, Huffman (453.17 B/page) | $36,470 | $36,470 | $39,481 | the gate's reference |
+| FINAL (BM25 + 1-bit sketch) | $32,226 | $32,960 | $45,441 | valid on passages; long documents untested |
+| Base (BM25, 5/16) | $37,629 | $34,693 | $56,717 | margin at the limit, router-dependent |
 
-**What the last day's tests established:**
-- **Lossless Huffman coding stores W192's prefixes in 237.7 B/page, 38% less than fixed width, exactly** (E12a). The Rust store decodes 160 prefixes in 0.41 ms. But compression alone cannot make a quality-valid W fit the budget ([E12.md](E12.md)).
-- **W's first stage fits 46 servers** even with 90% of RAM usable (V6: 12.8 ms per 105M pages against 16.9 allowed).
-- **W192 judges passages exactly as well as W96**, at every size to 138M, and keeps its lead over FINAL.
+**W's costs:**
+- **Its first stage is cheap:** 10.5 ms per 105M pages with fresh queries at production RAM, against the base's 26.0 ms. It reads 1/16 of the index instead of 5/16, and 4 times fewer bytes from disk.
+- **What it pays for is storage, RAM and judge GPUs.** Every W fleet in view B is storage-bound, so prefix bytes move the price and code speed does not.
+- E13g's store has 5.3 B/page of margin before the next server pair (263.2 B).
+
+**What the last two days established:**
+- **Plain prefixes cannot pass.** Every prefix of 192-256 body tokens fails DL20 documents. Long pages need the part that matches the query, not more of the start (E13a).
+- **Query-time evidence works.** Showing the judge the lead plus the best-matching span passes. Over 480 stored tokens it beats W480 itself; over 240 tokens it passes narrowly (E13b, E13f, E13g).
+- **A stored, query-independent evidence span does not pass** (E13c).
+- **Context coding saves 7-9% over Huffman losslessly** (E14, E14b): 257.94 B/page at 240 tokens with 255 contexts, exact on 100,000 pages.
+- **Disk bandwidth, newly priced, binds the BM25 designs:**
+  - base and FINAL need 92-94% of two NVMe drives at peak;
+  - W needs 45%.
+- **The prediction record is 89 of 115 held** ([LEDGER.md](LEDGER.md)), 46 of 50 from E13 on. Every miss since E13 was a result better for the design than predicted.
 
 **Other cost facts:**
 - **W scales with load far better than the base:** at 100 queries/s, W192 is $34.4k against the base's $64.8k.
