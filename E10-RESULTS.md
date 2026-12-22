@@ -309,3 +309,66 @@ E11 is retired by its own rule, and stages C and D do not run.
 - Lexical co-occurrence in 96-token prefixes recovers less than a tenth of it.
 - The cross-shard requirement, the novel part, removes evidence rather than adding signal.
 - The judged documents that BM25 ranks 161-320 are not marked by words that the top-32 pages put near query terms.
+
+## Stage 5: capped-RAM web timing (E10-REVIEW Test 3). Protocol and predictions fixed 22 Dec 2026, before any run
+
+**Before the run, two engine changes:**
+- **Router features came from a full decode** of every query list, 4.17 ms per query on 8.8M: twice W's own search time.
+  - `se range-stats` stores each long list's (≥ 4,096 postings) per-range impact mass and block maximum.
+  - With it, features take 0.012 ms. The output is byte-identical on 1,000 dev queries, and an integration test covers it.
+  - Table: 1.9 MB on 8.8M passages (0.22 B/page), charged to the index.
+- **`se search` now reports disk reads** (major faults) of its one-at-a-time latency pass.
+
+**Protocol** ([.github/workflows/e10-stage5.yml](.github/workflows/e10-stage5.yml), [scripts/stage5-time.sh](scripts/stage5-time.sh), [python/stage5.py](python/stage5.py)):
+- **Index:** 20 FineWeb shards of 5 files each (~105M pages) in the production layout, joined on one runner. The layout is text + URL, graph bisection in 1M-page chunks, unpruned, 8-bit impacts and the hybrid codec. Plus kth tables (10, 200) and rstats-64.
+- **Queries:** the first 1,000 MS MARCO dev queries, routed by the frozen train2k router on the index's own 64-range features.
+- **Settings**, all with the safe threshold and the same route:
+  - base: top 10, 20/64 ranges;
+  - W: top 160, 4/64;
+  - FINAL: top 200 + sketch, page of 100, 4/64.
+- **Caps:** none; 12% and 5% of 593 B × pages, as cgroup MemoryMax with no swap.
+- **Repetitions:** five, interleaved, with the setting order rotated. Each (repetition, cap) is one memory group holding both the warm-up and the measured pass, and the page cache is dropped before each.
+  - **Correction to E3e:** E3e ran its warm-up and measured passes in separate groups. Pages cached by the first group stay in memory, uncapped, for the second, so its measured pass could use up to twice its cap.
+- **Synthetic stores in the exact layout:** the sketch (48 B/page), W's prefix store (194 B/page, by internal doc id) and query vectors hold random bytes. Read cost depends on layout and size, not content.
+- **Measured:**
+  - single-query latency and 4-thread throughput;
+  - disk reads per query in the latency pass;
+  - router features (one thread) and the router model (Python LightGBM);
+  - the gather of W's 160 prefix records;
+  - a Python merge of 23 lists of 160.
+
+**Conversion to the model** (the E3e/E3g rule): model ms = ms with everything in RAM + extra disk reads × 0.272 ms (the local SSD read time).
+- No ×1.15, because the hybrid codec is measured directly.
+- The model's base at this size is 0.526 × 0.322 ns × pages (17.78 ms at 105M).
+- W per shard-query = W search + router features + router model.
+
+**Ratios:**
+- r_rel(cap) = W / base, both measured at that cap.
+- r_abs(cap) = W / the model's base.
+- **r\* = max(0.911, r_rel(12%), r_rel(5%), r_abs(12%), r_abs(5%)).**
+- Coordinator charge per miss (`--router_ms`) = gather of 160 records at 5% (model ms) + merge.
+
+**Stop rule** (the review): reject the $30k claim if any of these holds:
+- r\* > 0.990, which with the coordinator and judge charges means a bill of $30,000 or more at 50 q/s ([python/e10_cost.py](python/e10_cost.py));
+- the peak judge queue is unstable;
+- the layout cannot be served at 5%, e.g. the process is killed under the cap.
+
+**Judge queue, simulated before the run** (`stage5.py queue`):
+- Load: Poisson misses of 160 pairs; 30/s sustained and 60/s at a 2× peak.
+- With 4 GPUs at peak, both speeds are stable:
+  - at the assumed 4,000 pairs/s, load 0.60, p99 79 ms;
+  - at the laptop's measured 2,972 pairs/s, load 0.81, p99 194 ms.
+- With 3 GPUs at 2,972 pairs/s the peak is unstable (load 1.08). The fourth GPU, the spare, is needed.
+
+**Predictions:**
+
+| Quantity | Predicted |
+|---|---|
+| Router features, per shard-query, all in RAM / at 5% | ≤ 0.05 ms / ≤ 0.5 ms |
+| Router model, Python, per query | 0.05-0.5 ms |
+| r_rel at 12% / 5% | 0.70-1.00 / 0.60-1.00 |
+| Base, model ms at 12% (the model assumes 17.78) | 12-30 |
+| r_abs at 12% / 5% | 0.6-1.3 / 0.7-1.8 |
+| Prefix gather at 5% | 0.9-1.0 disk reads per record |
+| r\* | 0.85-1.30 |
+| Outcome | Uncertain, leaning toward rejection at 5% |
