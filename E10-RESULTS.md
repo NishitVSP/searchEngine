@@ -961,3 +961,37 @@ The regenerated pools reproduce the recorded BM25 and W96 scores exactly. nDCG@1
 - **D4.2 against FINAL:** pass, ≥ +0.023 on every v1 endpoint.
 - **Routed W192 ≥ exhaustive BM25 − 0.010:** pass.
 - **Own-ranker gap** (W192 routed − full): −0.145 / −0.115 / −0.097, unchanged from W96.
+
+## V6 results: less usable RAM, fresh warm-up queries, one memory group per setting (22 Dec 2026, run 51090342315)
+
+Run data: [runs/phase10-e10/v6](runs/phase10-e10/v6).
+- Each (repetition, cap) is its own memory group, page cache dropped first.
+- Warm-up on dev queries 1,001-2,000; measured on 1-1,000. 3 repetitions.
+- memory.max as intended: 3,089,104,896 / 2,934,964,224 / 2,780,823,552 B. oom_kill 0 in every pass; the cap was reached in every capped pass.
+
+| Cap | ms (3 reps) | Disk reads per query | Physical read per query | Model ms + routing (rule ≤ 16.86) |
+|---|---|---|---:|---:|
+| none (16 GB VM, 35 GB index) | 11.22, 11.32, 11.24 | 7.97, 7.97, 7.97 | | (base of the conversion) |
+| 29.44 B/page (46 AX102, all RAM) | 13.42, 13.18, 13.17 | 12.03, 12.13, 11.85 | 2.0-2.3 MB | **12.47: pass** |
+| 27.97 B/page (95% usable) | 13.68, 13.55, 13.65 | 12.90, 12.90, 12.85 | 2.1-2.3 MB | **12.71: pass** |
+| 26.50 B/page (90% usable) | 13.65, 13.80, 13.72 | 13.18, 13.62, 13.13 | 2.3-2.6 MB | **12.78: pass** |
+
+**Rule: pass at all three.** For 46 AX102, W's first stage fits with 95% or 90% of RAM usable. The "95% / 90% usable RAM" rows of E12.md's sensitivity table were failures only because they were unmeasured; for W's time they are now measured-feasible. They become relevant again only if a quality-valid W fits the storage.
+
+**Predictions:** 3 of 7 held.
+
+| Prediction | Predicted | Measured | Held? |
+|---|---|---|---|
+| W uncapped | 7-8 ms | 11.24 | **no** (above) |
+| Disk reads at 29.44 B/page | 3-10 | 12.0 | **no** (above) |
+| Model ms at 29.44 B/page | 8-11 | 12.47 | **no** (above) |
+| Model ms at 27.97 B/page | 8-12 | 12.71 | **no** (above) |
+| Model ms at 26.50 B/page | 8-13 | 12.78 | yes |
+| All three pass 16.86 | yes | yes | yes |
+| oom_kill | 0 | 0 | yes |
+
+**What V6 shows about the earlier timing:**
+- **Stage 5 and V5 warmed up on the very queries they then measured.** With fresh queries, W reads 3.5 times as much from disk: 12 reads per query instead of 3.4.
+- Even "uncapped" is not all in RAM: the runner's 16 GB holds less than half of the 35 GB index, so W makes 8 reads per query there.
+- **The frozen W verdict is unaffected:** 12.5 ms is below the 16.19 ms the rule charges.
+- **The base was measured with the same repeated-query warm-up**, so its 54 reads per query may understate a fresh workload too. The frozen re-pricing ($37,629) stands, but **the base could cost more**. This is noted as an open risk, not re-priced.
