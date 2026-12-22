@@ -447,6 +447,7 @@ nDCG@10, DL21 / DL22. BM25 searches the whole index and returns its top 1,000; t
 - **Time:** 0.491, from E7d's repeated medians.
 - **Quality** on DL19 / DL20 / dev: 0.561 / 0.517 / 0.234, at least exhaustive BM25 on all three.
 - **Bill:** **$29,459/month at 50 queries/s**, against the base's $28,819. It is under $30k up to 51 queries/s, and $46.3k at 100 (base: $46.4k).
+- **Correction (final engine, same day):** with the re-rank built into `se search` and the base timed in the same session, the setting needs 1.08x the base's query CPU. Its bill is **$32,395/month at 50 queries/s** (under $30k to 44 queries/s). The estimate above divided by a time unit measured in a different session.
 
 **Predictions:** 5 of 6 held.
 

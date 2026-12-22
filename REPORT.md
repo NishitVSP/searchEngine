@@ -75,7 +75,7 @@ The third row is better than exhaustive BM25 on every set and cheaper than the b
 - **Top 100 (E7f):** +0.16 nDCG@10 on TREC DL21 and +0.17 on DL22. The gain shrinks with size: DL22's line reads +0.014 at 100B, under the +0.02 bar.
 - **Top 200 (E7g):** +0.16 and +0.19. The lines read +0.115 and +0.070 at 100B, so by the rule fixed before that run the hybrid is supported at web scale from the top 200.
 
-Over 1/16 of the index that setting costs **$29,459/month at 50 queries/s**. It beats exhaustive BM25 on DL19, DL20 and dev.
+Over 1/16 of the index it beats exhaustive BM25 on DL19, DL20 and dev. Measured end to end in the engine, it costs **$32,395/month at 50 queries/s** (see the final engine below). An earlier estimate of $29,459 compared timings from different sessions.
 
 Whether it replaces the base case depends on the reading of the target: it does under "not worse than exhaustive BM25", and does not under like-for-like. Routing at 138M is not yet tested.
 
