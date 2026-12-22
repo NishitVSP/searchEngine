@@ -184,6 +184,9 @@ enum Cmd {
     Kth {
         #[arg(long)]
         index: PathBuf,
+        /// Depth: each list's k-th largest impact, a safe threshold for top-k queries with k up to it.
+        #[arg(long, default_value_t = 10)]
+        k: usize,
     },
     /// Write sketch.bin: each page's 1-bit embedding code, in internal doc order, from packed codes
     /// (.npy uint8, rows x bytes; row r = external id r, or ids[r] with --ids).
@@ -773,8 +776,8 @@ fn main() -> Result<()> {
             let meta = rewrite(&index, &cfg)?;
             println!("{}", serde_json::to_string_pretty(&meta)?);
         }
-        Cmd::Kth { index } => {
-            let n = se::index::write_kth(&index)?;
+        Cmd::Kth { index, k } => {
+            let n = se::index::write_kth(&index, k)?;
             println!("{{\"lists\": {n}}}");
         }
         Cmd::Sketch { index, codes, ids } => {

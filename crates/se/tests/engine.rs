@@ -488,7 +488,8 @@ fn merging_a_segment_with_itself_doubles_every_hit() {
 fn a_kth_impact_floor_never_changes_results() {
     let docs = corpus(6000, 13);
     let (_, out) = build_index("floor", &docs, 64);
-    se::index::write_kth(&out).unwrap();
+    se::index::write_kth(&out, 10).unwrap();
+    se::index::write_kth(&out, 200).unwrap();
     let mut index = Index::open(&out).unwrap();
     let mut r = Rng(9);
     let mut floored = 0;
@@ -496,15 +497,21 @@ fn a_kth_impact_floor_never_changes_results() {
         let n = 1 + (r.next() % 6) as usize;
         let q: Vec<String> = (0..n).map(|_| format!("w{}", r.zipf(300))).collect();
         let q = q.join(" ");
-        index.opts.floor = false;
-        let (plain, _) = index.search(&q, 10, Algo::BlockMaxScore);
-        let (any_plain, _) = index.search_anytime(&q, 10, 16, 5);
-        index.opts.floor = true;
-        let (with, st) = index.search(&q, 10, Algo::BlockMaxScore);
-        let (any_with, _) = index.search_anytime(&q, 10, 16, 5);
-        assert_eq!(with, plain, "exhaustive, query {q:?}");
-        assert_eq!(any_with, any_plain, "anytime with a budget, query {q:?}");
-        floored += (st.evaluated > 0) as usize;
+        // k = 10 uses kth.bin; 50 and 200 use kth-200.bin (a deeper table is still a safe bound)
+        for k in [10, 50, 200] {
+            index.opts.floor = false;
+            let (plain, _) = index.search(&q, k, Algo::BlockMaxScore);
+            let (any_plain, _) = index.search_anytime(&q, k, 16, 5);
+            index.opts.floor = true;
+            let (with, st) = index.search(&q, k, Algo::BlockMaxScore);
+            let (any_with, _) = index.search_anytime(&q, k, 16, 5);
+            assert_eq!(with, plain, "exhaustive, k {k}, query {q:?}");
+            assert_eq!(
+                any_with, any_plain,
+                "anytime with a budget, k {k}, query {q:?}"
+            );
+            floored += (st.evaluated > 0) as usize;
+        }
     }
     assert!(floored > 0);
     std::fs::remove_dir_all(out).unwrap();

@@ -57,11 +57,12 @@ pub struct Index {
     origin: Option<Mmap>,
     analyzer: Analyzer,
     pub opts: QueryOpts,
-    /// k-th largest impact of each list, by list offset (`kth.bin`, written by `se kth`).
-    kth: Option<std::collections::HashMap<u64, u8>>,
+    /// Per depth K, the K-th largest impact of each list, by list offset (`kth.bin` for K = 10,
+    /// `kth-K.bin` otherwise; written by `se kth`), smallest K first.
+    kth: Vec<(usize, std::collections::HashMap<u64, u8>)>,
 }
 
-/// The k of `kth.bin`: each list's 10th largest impact.
+/// The K of `kth.bin`: each list's 10th largest impact. Other depths are in `kth-K.bin`.
 pub const KTH: usize = 10;
 
 /// How a query string becomes weighted terms.
@@ -130,7 +131,7 @@ impl Index {
             },
             analyzer: Analyzer::english(),
             opts: QueryOpts::for_meta(&meta),
-            kth: read_kth(&dir.join("kth.bin"))?,
+            kth: read_kths(dir)?,
             meta,
         })
     }
@@ -264,11 +265,7 @@ impl Index {
         let k = k.max(1);
         let cursors =
             || -> Vec<Cursor> { lists.iter().map(|(l, w, _)| Cursor::new(*l, *w)).collect() };
-        let floor = if k == KTH {
-            self.floor_of(lists.iter().map(|(_, w, off)| (*off, *w)))
-        } else {
-            0
-        };
+        let floor = self.floor_of(k, lists.iter().map(|(_, w, off)| (*off, *w)));
         let hits = match algo {
             Algo::Exhaustive => query::exhaustive(&mut cursors(), k, &mut st),
             Algo::MaxScore => query::maxscore(&mut cursors(), k, false, &mut st),
@@ -282,11 +279,15 @@ impl Index {
         (hits, st)
     }
 
-    /// Starting threshold for a top-10 query (0 when off or unknown): one less than the largest
-    /// weight x 10th-largest impact among its lists. Each such list holds 10 pages scoring at least
-    /// that, so the 10th best score is at least that, and nothing in the true top 10 is skipped.
-    fn floor_of(&self, lists: impl Iterator<Item = (u64, u32)>) -> u32 {
-        let Some(kth) = self.kth.as_ref().filter(|_| self.opts.floor) else {
+    /// Starting threshold for a top-k query (0 when off or no table is deep enough): one less than
+    /// the largest weight x K-th-largest impact among its lists, from the smallest table with K >= k.
+    /// Each such list holds K >= k pages scoring at least that, so the k-th best score is at least
+    /// that, and nothing in the true top k is skipped.
+    fn floor_of(&self, k: usize, lists: impl Iterator<Item = (u64, u32)>) -> u32 {
+        if !self.opts.floor {
+            return 0;
+        }
+        let Some((_, kth)) = self.kth.iter().find(|(kk, _)| *kk >= k) else {
             return 0;
         };
         lists
@@ -341,11 +342,7 @@ impl Index {
             }
         }
         st.terms = lists.len();
-        let floor = if k.max(1) == KTH {
-            self.floor_of(offs.into_iter())
-        } else {
-            0
-        };
+        let floor = self.floor_of(k.max(1), offs.into_iter());
         let hits = query::anytime_floor(
             &lists,
             self.meta.docs,
@@ -388,7 +385,29 @@ impl Index {
     }
 }
 
-/// Reads `kth.bin` (pairs of little-endian u64 list offset and u8 impact), if present.
+/// Every kth table of an index directory, smallest K first.
+fn read_kths(dir: &Path) -> Result<Vec<(usize, std::collections::HashMap<u64, u8>)>> {
+    let mut v = Vec::new();
+    for e in fs::read_dir(dir)? {
+        let name = e?.file_name().to_string_lossy().into_owned();
+        let k = if name == "kth.bin" {
+            Some(KTH)
+        } else {
+            name.strip_prefix("kth-")
+                .and_then(|r| r.strip_suffix(".bin"))
+                .and_then(|r| r.parse().ok())
+        };
+        if let Some(k) = k {
+            if let Some(t) = read_kth(&dir.join(&name))? {
+                v.push((k, t));
+            }
+        }
+    }
+    v.sort_by_key(|(k, _)| *k);
+    Ok(v)
+}
+
+/// Reads a kth table (pairs of little-endian u64 list offset and u8 impact), if present.
 fn read_kth(path: &Path) -> Result<Option<std::collections::HashMap<u64, u8>>> {
     if !path.exists() {
         return Ok(None);
@@ -403,8 +422,10 @@ fn read_kth(path: &Path) -> Result<Option<std::collections::HashMap<u64, u8>>> {
     ))
 }
 
-/// Writes `kth.bin` for an index: each list's 10th-largest impact (lists shorter than 10: none).
-pub fn write_kth(dir: &Path) -> Result<usize> {
+/// Writes the depth-`k` table for an index (`kth.bin` for k = 10, else `kth-k.bin`): each list's
+/// k-th-largest impact (lists shorter than k: none).
+pub fn write_kth(dir: &Path, k: usize) -> Result<usize> {
+    anyhow::ensure!(k >= 1, "kth depth must be at least 1");
     use fst::Streamer;
     let idx = Index::open(dir)?;
     let mut out = Vec::new();
@@ -412,15 +433,20 @@ pub fn write_kth(dir: &Path) -> Result<usize> {
     let mut s = idx.terms.stream();
     while let Some((_, off)) = s.next() {
         let l = PostingList::parse(&idx.postings, off as usize, idx.meta.doc_codec);
-        if (l.df as usize) < KTH {
+        if (l.df as usize) < k {
             continue;
         }
         let (_, mut imps) = l.decode_all();
-        let (_, v, _) = imps.select_nth_unstable_by(KTH - 1, |a, b| b.cmp(a));
+        let (_, v, _) = imps.select_nth_unstable_by(k - 1, |a, b| b.cmp(a));
         out.extend_from_slice(&off.to_le_bytes());
         out.push((*v).min(255) as u8);
         n += 1;
     }
-    fs::write(dir.join("kth.bin"), out)?;
+    let name = if k == KTH {
+        "kth.bin".to_string()
+    } else {
+        format!("kth-{k}.bin")
+    };
+    fs::write(dir.join(name), out)?;
     Ok(n)
 }

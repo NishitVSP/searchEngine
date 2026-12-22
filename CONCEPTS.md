@@ -220,3 +220,17 @@ Time at k=200 on dev, one thread: words 3.90 ms, words + concepts 5.98 ms (1.53x
 - **A new kind of page term works as a first stage.** Concepts from a balanced sparse autoencoder, indexed next to the words in one pass, add +0.10 nDCG@10 over BM25. Four of them per query make the engine *faster* than words alone (0.66-0.79x). As far as our search found, the balancing for posting-list length and the single-pass joint scoring are new.
 - **It does not beat the simpler design once a re-rank is added.** Words + 1-bit sketch already brings the embedding's meaning to the candidates. Concepts from the same embedding add candidates that are similar in the same way, and lose on one of three query sets.
 - **What would be needed to change this:** concepts from a *different* model than the sketch's, so their errors are independent. Or concepts trained for retrieval rather than reconstruction, as Monosemantic Retrieval and SPLARE train theirs. Both cost GPU time beyond this project's free hardware.
+
+## E9a: a safe starting threshold for the top 200 (predictions fixed 22 Dec 2026, before the run)
+
+- **What changes:** E3f's safe threshold (each list's 10th-largest impact) made top-10 search 0.957x faster with identical results, but the final engine's first stage asks for the top 200. `se kth --k 200` writes `kth-200.bin`, each list's 200th-largest impact. A query then starts with that as its bar, since 200 pages are known to reach it.
+- **Exactness:** a test checks identical results with and without the threshold at k = 10, 50 and 200, over 400 random queries each, for whole-index and budgeted search.
+- **Measurement:** repeated, interleaved timing of the base (top 10, 5/16, with its threshold) and the final engine (top 200 + sketch, 1/16), each with and without the threshold, in one session.
+
+| Prediction | Value |
+|---|---|
+| Final engine's results with vs without the threshold (DL19, DL20, dev) | identical |
+| Its time with the threshold | 0.90-0.98x of without |
+| Its bill at 50 queries/s | ≤ $31.5k (from $32,395) |
+
+**Decision rule:** if the threshold brings the final engine's time to at most 0.95x, the final engine is priced with it. Otherwise the earlier price stands.
