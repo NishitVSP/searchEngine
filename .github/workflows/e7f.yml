@@ -183,7 +183,17 @@ jobs:
             python python/e7_v2.py mergeruns "out/runs/bm25-full-$s.trec" 100 shards/*/runs/bm25-$s.trec
             for d in sizes/size-*; do n=${d##*size-}; cp "$d/runs/bm25-$s.trec" "out/runs/bm25-n$n-$s.trec"; done
           done
-          cat shards/*/texts.jsonl sizes/*/texts.jsonl > out/texts.jsonl
+          # only the passages in the merged and subset top 100s need vectors (not every shard's own top 100)
+          python - <<'PY'
+          import glob, json
+          want = {int(l.split()[2]) for f in glob.glob("out/runs/bm25-*.trec") for l in open(f)}
+          with open("out/texts.jsonl", "w", encoding="utf-8") as o:
+              for f in glob.glob("shards/*/texts.jsonl") + glob.glob("sizes/*/texts.jsonl"):
+                  for l in open(f, encoding="utf-8"):
+                      if json.loads(l)["id"] in want:
+                          o.write(l)
+          print(len(want), "passages to encode")
+          PY
           for f in out/runs/bm25-*.trec; do
             b=$(basename "$f" .trec); s=${b##*-}; size=${b#bm25-}; size=${size%-*}
             python python/e7_v2.py rerank out out/texts.jsonl none "$f" "$s" "out/runs/hy-$size"

@@ -365,3 +365,39 @@ The 1-bit hybrid's gain over BM25, as a straight line in log10(N):
 - **Sharding:** 14 runners each fetch 5 of the corpus's 70 files by byte range and index their ~10M passages. Each shard scores BM25 with its own statistics, and the 138M top 100 is merged by score, as Phase 3 did.
 - **Encoding:** the candidates are encoded on a CPU, in float32.
 - **int8 scale:** taken from the candidates' own range per dimension, not from E7a's sample.
+
+## E7f results (22 Dec 2026, free GitHub runners, run 50933173175)
+
+nDCG@10, DL21 / DL22. BM25 searches the whole index; the hybrids re-rank its top 100. Run data: [runs/phase7-e7f](runs/phase7-e7f).
+
+| Passages | BM25 | Hybrid, float | Hybrid, int8 | Hybrid, 1-bit | BM25 recall@100 |
+|---:|---|---|---|---|---|
+| 3,000,658 | 0.448 / 0.262 | 0.657 / 0.528 | 0.656 / 0.523 | 0.631 / 0.518 | 0.518 / 0.251 |
+| 9,999,204 | 0.448 / 0.266 | 0.649 / 0.518 | 0.648 / 0.513 | 0.617 / 0.503 | 0.472 / 0.220 |
+| **138,364,198** | **0.430 / 0.259** | 0.603 / 0.436 | 0.601 / 0.435 | **0.589 / 0.427** | 0.311 / 0.129 |
+
+| 1-bit hybrid's gain | at 3M | at 10M | at 138M | Per 10x | Line at 100B |
+|---|---:|---:|---:|---:|---:|
+| DL21 | +0.183 | +0.169 | **+0.159** | -0.014 | +0.119 |
+| DL22 | +0.255 | +0.237 | **+0.167** | -0.054 | **+0.014** |
+
+**What it shows**
+
+1. **At 138M passages the hybrid still beats BM25 by 0.16-0.17 nDCG@10**: +37% on DL21, +65% on DL22. That is 15x the largest corpus tested before, on real data, not an extrapolation.
+2. **Our sharded BM25 matches the reference.** It scores 0.430 / 0.259 against Anserini's published 0.446 / 0.269, with each of the 14 shards using its own statistics.
+3. **The gain does shrink.** On DL22 it drops fastest between 10M and 138M, where BM25's recall@100 halves (0.220 to 0.129): the re-ranker can only promote what BM25 retrieves.
+4. **1 bit costs 0.008-0.012 against int8 at 138M**, about as at 8.8M.
+
+**Verdict by the rule fixed before the run: E7e's "unsupported at web scale" stands, narrowly.** The gain at 138M clears +0.10 on both sets, but DL22's line reads +0.014 at 100B, under the +0.02 bar. DL21's reads +0.119. So BM25 stays the base case.
+- The hybrid is the strongest measured quality upgrade, and it costs about the same.
+- What would move the verdict: deeper candidate lists, or better first-stage recall at scale. BM25's recall@100, not the vectors, is what decays.
+
+**Predictions:** 4 of 5 held.
+
+| Prediction | Predicted | Measured | Held? |
+|---|---|---|---|
+| Our BM25 at 138M | within 0.02 of 0.446 / 0.269 | 0.430 / 0.259 | yes |
+| 1-bit hybrid at 138M | 0.56-0.66 / 0.38-0.48 | 0.589 / 0.427 | yes |
+| Its gain at 138M | +0.10 to +0.20 on each set | +0.159 / +0.167 | yes |
+| Gain shrinks by < 0.05 per 10x | both sets | 0.014 / **0.054** | **no** |
+| int8 ahead of 1-bit at top 100 | 0.005-0.03 | 0.012 / 0.008 | yes |
