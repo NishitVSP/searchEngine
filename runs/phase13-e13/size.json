@@ -1,0 +1,19 @@
+{
+ "heldout_pages": 19977,
+ "train_pages_for_df": 80023,
+ "m0": {
+  "bytes_per_page": 238.72516726180928,
+  "pages_with_evidence": 0.0,
+  "mean_evidence_tokens": 0.0
+ },
+ "m16": {
+  "bytes_per_page": 255.6421718170478,
+  "pages_with_evidence": 0.7501626870901537,
+  "mean_evidence_tokens": 15.687575070065394
+ },
+ "m24": {
+  "bytes_per_page": 263.3240059262734,
+  "pages_with_evidence": 0.7501626870901537,
+  "mean_evidence_tokens": 23.367342853329774
+ }
+}
