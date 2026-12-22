@@ -129,6 +129,10 @@ An outside design review (E10, [E10.md](E10.md)) proposed a new word-exchange ru
 
 **At larger scale:** W beats FINAL at every corpus size measured, 0.3M to 138M passages, on all five query sets. At 138M (MS MARCO v2) it scores 0.659 / 0.502 on DL21 / DL22, against FINAL's 0.605 / 0.440 and BM25's 0.430 / 0.259.
 
+**Routed at 138M** with a fresh router, W scores 0.599 / 0.439, against routed FINAL's 0.553 / 0.362. The bootstrap lower bounds of its lead are +0.019 / +0.052 ([E10-RESULTS.md](E10-RESULTS.md), Test 2).
+
+**The review's follow-up idea, E11,** re-picks the last 32 of the 160 judged pages, using words that pages from other shards put near the query words. It was retired at its first gate: recall rose only +0.004 / +0.001, and a simpler variant without the cross-shard rule did better.
+
 **Its formal verdict:** E10's own pre-registered gates (D3) did not pass W: own-ranker parity fails, and its lead over BM25 shrinks with size on three of eight series. The review ([E10-REVIEW.md](E10-REVIEW.md)) keeps that verdict, and makes W the working architecture with deployment adoption withheld until three tests pass:
 1. 96-token prefixes are enough on judged long documents;
 2. routed W holds at 138M;
