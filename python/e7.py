@@ -57,11 +57,11 @@ class Bge:
         dtype = torch.float16 if self.dev == "cuda" else torch.float32
         self.model = AutoModel.from_pretrained(BGE, dtype=dtype).to(self.dev).eval()
 
-    def encode(self, texts, query=False, budget=32768):
+    def encode(self, texts, query=False, budget=32768, max_length=256):
         torch = self.torch
         if query:
             texts = [BGE_QUERY + t for t in texts]
-        lens = [len(x) for x in self.tok(texts, truncation=True, max_length=256)["input_ids"]]
+        lens = [len(x) for x in self.tok(texts, truncation=True, max_length=max_length)["input_ids"]]
         order = sorted(range(len(texts)), key=lambda i: lens[i])
         out = np.zeros((len(texts), 384), dtype=np.float16)
         i = 0
@@ -73,7 +73,7 @@ class Bge:
                     j += 1
                 j = max(j, i + 1)
                 idx = order[i:j]
-                enc = self.tok([texts[k] for k in idx], truncation=True, max_length=256, padding=True, return_tensors="pt")
+                enc = self.tok([texts[k] for k in idx], truncation=True, max_length=max_length, padding=True, return_tensors="pt")
                 h = self.model(**{k: v.to(self.dev) for k, v in enc.items()}).last_hidden_state[:, 0]
                 h = torch.nn.functional.normalize(h.float(), dim=-1).half().cpu().numpy()
                 out[idx] = h

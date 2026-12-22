@@ -255,3 +255,19 @@ With both using the threshold, the final engine needs 1.038x the base's query CP
 | Identical results | identical | identical | yes |
 | Time with the threshold | 0.90-0.98x | 0.961x | yes |
 | Bill | ≤ $31.5k | $32,395 by the rule ($31,661 measured) | **no** |
+
+## E9b: how fast the page encoder runs on real web pages (predictions fixed 22 Dec 2026, before the run)
+
+The final engine's bill assumes bge-small encodes 512-token web pages at 134K tokens/s x 0.8 / 512 = 209 pages/s on the laptop's RTX 3050, x6 on the server GPU. The 134K comes from short MS MARCO passages (E7a); the 0.8 was a guess for longer inputs.
+
+[python/encode_speed.py](python/encode_speed.py) measures it on 20,000 real FineWeb pages at 128, 256 and 512 tokens. This tests only speed: whether 256 tokens keeps quality on long pages needs a judged long-document set, not on disk.
+
+| Prediction | Value |
+|---|---|
+| Pages longer than 512 tokens | 40-70% |
+| 512 tokens on the RTX 3050 | 170-260 pages/s |
+| 256 vs 512 tokens | 1.8-2.3x the pages/s |
+
+**Decision rule:**
+- If the measured 512-token speed is more than 20% away from 209 pages/s, the final engine is re-priced with it.
+- A 256-token price is reported as an option, not adopted, until its quality is measured.
