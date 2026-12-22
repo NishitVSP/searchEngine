@@ -234,3 +234,24 @@ Time at k=200 on dev, one thread: words 3.90 ms, words + concepts 5.98 ms (1.53x
 | Its bill at 50 queries/s | ≤ $31.5k (from $32,395) |
 
 **Decision rule:** if the threshold brings the final engine's time to at most 0.95x, the final engine is priced with it. Otherwise the earlier price stands.
+
+## E9a results (22 Dec 2026)
+
+Results with and without the threshold are **identical** on DL19, DL20 and dev. Repeated, interleaved timing on dev, in units of the reference search (spread 3-10%; [runs/phase9-e9a](runs/phase9-e9a)):
+
+| Setting | Without threshold | With threshold | Ratio |
+|---|---:|---:|---:|
+| Base: BM25 top 10, 5/16 of the index | 0.512 | 0.471 | 0.920 |
+| Final engine: BM25 top 200 + sketch re-rank, 1/16 of the index | 0.509 | 0.489 | **0.961** |
+
+With both using the threshold, the final engine needs 1.038x the base's query CPU (E8's session: 1.079x). That would put its bill at $31,661 at 50 queries/s, under $30k to 46 queries/s.
+
+**Verdict by the rule fixed before the run:** the threshold reached 0.961x, not the 0.95x required, so the final engine's price stays **$32,395/month at 50 queries/s**. The threshold is still on in the engine, since its results are exact.
+
+**Predictions:** 2 of 3 held.
+
+| Prediction | Predicted | Measured | Held? |
+|---|---|---|---|
+| Identical results | identical | identical | yes |
+| Time with the threshold | 0.90-0.98x | 0.961x | yes |
+| Bill | ≤ $31.5k | $32,395 by the rule ($31,661 measured) | **no** |

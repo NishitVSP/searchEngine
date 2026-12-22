@@ -101,7 +101,8 @@ On all 8.8M MS MARCO passages, inside the Rust engine ([runs/final-engine](runs/
 - **Query CPU:** 1.08x the base's. The base also starts from a safe score threshold, which exists only for the top 10.
 - **GPUs:** seven more, to encode every page.
 - **Base for comparison:** BM25 alone costs $28,819 and is under $30k to 54 queries/s, at much lower quality.
-- **Two untested savings could close the gap:** a safe threshold for the top 200 (the base gets 0.957x from its top-10 version), and encoding only a page's first 256 tokens (about half the GPUs).
+- **A safe threshold for the top 200 (E9a)** gives exact results at 0.961x the time. That would make the bill $31,661, but the rule fixed beforehand required 0.95x, so the price stays $32,395.
+- **One untested saving remains:** encoding only a page's first 256 tokens, which would need about half the GPUs.
 
 ## The bill at the design load (50 queries/s)
 

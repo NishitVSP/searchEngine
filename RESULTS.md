@@ -2,6 +2,11 @@
 
 Measured numbers, phase by phase. Each feeds [cost_model.py](cost_model.py) once our own engine produces it.
 
+## E9a: a safe threshold for the top 200 (22 Dec 2026)
+
+- `se kth --k 200` stores each list's 200th-largest impact. Exact results, at 0.961x the time of the final engine's first stage.
+- That is short of the 0.95x the rule required, so the final engine stays priced at $32,395/month at 50 q/s ($31,661 measured with it). Details: [CONCEPTS.md](CONCEPTS.md).
+
 ## E8a-E8c: concept terms, a new page encoding (22 Dec 2026)
 
 - **Design:** a balanced sparse autoencoder over bge-small turns each page into 32 weighted concepts, indexed as a separate BM25 field next to the words and scored in the same pass. Details: [CONCEPTS.md](CONCEPTS.md).
