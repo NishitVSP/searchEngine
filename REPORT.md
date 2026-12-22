@@ -22,6 +22,7 @@ Report as of 22 December 2026, late (E13g, Rust selection, V7, robustness and co
 
 **What is measured:**
 - Quality on DL19/DL20 documents passes the 0.01 gate, but narrowly: DL20 is +0.0019 over the line.
+- The gate is a point-estimate rule. The paired 95% interval of E13g − W480 on DL20 is −0.027 to +0.009, so non-inferiority within 0.01 is not shown statistically. W192, the rejected design, has an interval of −0.033 to −0.001.
 - On passages it equals W192, which passed every passage gate.
 - The store size is measured on a never-used sample, and every page decodes exactly.
 - The Rust decoder and query-time selection are built. Selection is identical to the Python reference on all 14,080 test pairs, at 1.4-2.6 ms decode + 2.4-2.9 ms selection per query.

@@ -21,7 +21,8 @@ Status: **Phase 3 (GitHub part) done: 105M pages on 20 free runners.** Numbers i
 - At 50 queries/s: 46 AX102 index servers + 6 judge GPUs.
 
 **Measured:**
-- Quality passes on DL19/DL20 documents, narrowly: DL20 is +0.0019 over the gate. On passages it equals W192, which passed every passage gate.
+- Quality passes on DL19/DL20 documents as a point estimate, narrowly: DL20 is +0.0019 over the gate. Its 95% interval against W480 on DL20 is −0.027 to +0.009, so non-inferiority is not shown statistically.
+- On passages it equals W192, which passed every passage gate.
 - Store size and exact decoding on a never-used 100,000-page sample.
 - Rust decoding and query-time selection: identical to the reference on 14,080 / 14,080 pairs, about 5 ms of CPU per query.
 - First-stage time with fresh queries at production RAM: 10.5 ms per 105M pages.
@@ -68,6 +69,7 @@ The 40M-page laptop shard confirms the per-shard law to 40M pages in the product
 | [cost_model.py](cost_model.py) | Monthly cost at 100B pages from live prices and measured inputs |
 | [REPRESENTATIONS.md](REPRESENTATIONS.md) | Embeddings, eigenvectors (LSI), static embeddings and hybrids tested on MS MARCO (E7) |
 | [RESEARCH.md](RESEARCH.md) | Earlier storage review (partly preprints) |
+| [OVERNIGHT-REPORT.md](OVERNIGHT-REPORT.md) | The 22 Dec overnight report: architecture, quality, economics, systems, ledger, next steps |
 | [COSTS.md](COSTS.md) | Every design priced in the frozen view and on current evidence, with the binding resource |
 | [LEDGER.md](LEDGER.md) | Every pre-registered prediction since E10, with outcome and commits |
 | [E13.md](E13.md), [E13-RESULTS.md](E13-RESULTS.md), [E14.md](E14.md) | Evidence selection for the judge, context coding of stored tokens, robustness |
