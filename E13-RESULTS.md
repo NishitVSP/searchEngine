@@ -1,0 +1,70 @@
+# E13 results (22 Dec 2026)
+
+Pre-registration: [E13.md](E13.md) (commits 72f9841, b754d01).
+- Candidates: the frozen 14,080 document pairs (43 DL19 + 45 DL20 queries), checked identical to run 51024789565. Exported by run 51105017282.
+- Judging: all 11 configurations on the laptop GPU in one session ([python/e13_eval.py](python/e13_eval.py)). Data in [runs/phase13-e13/eval](runs/phase13-e13/eval), logits included.
+- Controls: W192 reproduces the earlier CPU-judged scores exactly; W480 is within 0.0003 (DL20 0.599600 vs 0.599333).
+- Gate, same backend: DL19 ≥ 0.606320, DL20 ≥ 0.589600.
+- Intervals: paired bootstrap, 10,000 resamples.
+
+| Configuration | DL19 | DL20 | Margin to gate, DL19 / DL20 | − W480, DL19 (95% CI) | − W480, DL20 (95% CI) | − W192, DL19 (95% CI) | − W192, DL20 (95% CI) | Candidates whose text changed | Gate |
+|---|---:|---:|---|---|---|---|---|---:|---|
+| W192 | 0.618427 | 0.583117 | +0.0121 / -0.0065 | +0.0021 (-0.021, +0.025) | -0.0165 (-0.033, -0.001) | +0.0000 (+0.000, +0.000) | +0.0000 (+0.000, +0.000) | 0.0% | fail |
+| W480 | 0.616320 | 0.599600 | +0.0100 / +0.0100 | +0.0000 (+0.000, +0.000) | +0.0000 (+0.000, +0.000) | -0.0021 (-0.024, +0.020) | +0.0165 (+0.001, +0.033) | 0.0% | **pass** |
+| W208 | 0.621874 | 0.584588 | +0.0156 / -0.0050 | +0.0056 (-0.016, +0.028) | -0.0150 (-0.034, +0.002) | +0.0034 (-0.005, +0.012) | +0.0015 (-0.005, +0.008) | 0.0% | fail |
+| W216 | 0.624385 | 0.584677 | +0.0181 / -0.0049 | +0.0081 (-0.014, +0.031) | -0.0149 (-0.034, +0.002) | +0.0060 (+0.001, +0.012) | +0.0016 (-0.006, +0.008) | 0.0% | fail |
+| W224 | 0.625417 | 0.586308 | +0.0191 / -0.0033 | +0.0091 (-0.013, +0.032) | -0.0133 (-0.032, +0.003) | +0.0070 (+0.000, +0.015) | +0.0032 (-0.004, +0.010) | 0.0% | fail |
+| W240 | 0.628272 | 0.586996 | +0.0220 / -0.0026 | +0.0120 (-0.010, +0.034) | -0.0126 (-0.032, +0.005) | +0.0098 (+0.003, +0.018) | +0.0039 (-0.005, +0.012) | 0.0% | fail |
+| W256 | 0.624485 | 0.587128 | +0.0182 / -0.0025 | +0.0082 (-0.014, +0.030) | -0.0125 (-0.031, +0.005) | +0.0061 (-0.002, +0.015) | +0.0040 (-0.004, +0.012) | 0.0% | fail |
+| E13b-window | 0.647669 | 0.597217 | +0.0413 / +0.0076 | +0.0313 (+0.010, +0.052) | -0.0024 (-0.024, +0.017) | +0.0292 (+0.010, +0.050) | +0.0141 (-0.009, +0.037) | 40.0% | **pass** |
+| E13b-lead+evidence | 0.635568 | 0.616730 | +0.0292 / +0.0271 | +0.0192 (-0.001, +0.040) | +0.0171 (-0.002, +0.037) | +0.0171 (+0.002, +0.032) | +0.0336 (+0.012, +0.057) | 48.3% | **pass** |
+| E13c-16 | 0.617060 | 0.584797 | +0.0107 / -0.0048 | +0.0007 (-0.021, +0.023) | -0.0148 (-0.034, +0.003) | -0.0014 (-0.009, +0.005) | +0.0017 (-0.005, +0.009) | 7.3% | fail |
+| E13c-16-continuation | 0.621879 | 0.585947 | +0.0156 / -0.0037 | +0.0056 (-0.016, +0.028) | -0.0137 (-0.030, +0.001) | +0.0035 (-0.005, +0.011) | +0.0028 (-0.001, +0.008) | 4.8% | fail |
+
+## Decisions, by the pre-registered rules
+
+**E13a, plain prefixes: fail.**
+- The primary candidate, **W216, fails the gate on DL20** (0.584677, 0.0049 under 0.589600).
+- Every plain prefix from 208 to 256 tokens also fails on DL20; all pass on DL19. Longer prefixes add only about 0.001-0.004 on DL20 over W192.
+- **Plain prefixes between 192 and 256 tokens cannot be the production representation.**
+
+**E13c, stored 16-token evidence span: fail.**
+- It fails the gate (DL20 0.584797).
+- **The mechanism criterion also fails:** E13c scores below the equal-storage continuation ablation on both sets (−0.0048 / −0.0011).
+- Storing one query-independent 16-token span adds nothing over storing 16 more prefix tokens.
+
+**E13b, query-time selection over the first 480 body tokens: both pass.** These are pre-specified diagnostics, judged once.
+- **Matched window:** 0.647669 / 0.597217.
+- **Lead + evidence:** 0.635568 / 0.616730.
+  - It is above W480 on both sets: +0.0192 (CI −0.001 to +0.040) and +0.0171 (CI −0.002 to +0.037).
+  - Against W192: +0.0171 (CI +0.002 to +0.032) and **+0.0336 (CI +0.012 to +0.057)**.
+  - The judge input stays at 192 tokens, so it needs W192's judge speed, not W480's.
+- **By the diagnostic rule, query-conditioned selection is the mechanism that works.** Showing the judge the part of a long page that matches the query matters more than storing a longer prefix.
+- **Caution:** it needs the first 480 body tokens at query time. They are not in any representation priced so far, so it is not affordable until the cost of reading that text is established. Lexical windows can also favor repeated query words; DL19 rose too, so not obviously here.
+
+**E13d (train2k-learned span selector): not run.**
+- The pre-registered precondition holds: the full-text diagnostic works and the compact store fails.
+- But E13c's failure against the continuation ablation shows the limit is the 16-token budget, not the choice of span. The working variant shows the judge 127 tokens chosen per query.
+- A learned choice of 16 stored tokens cannot supply that. The text-access cost of E13b is the more direct question.
+
+## Predictions
+
+| Prediction | Predicted | Measured | Held? |
+|---|---|---|---|
+| W208 DL19 / DL20 | .605-.630 / .580-.597 | .6219 / .5846 | yes / yes |
+| W216 DL19 / DL20 | .605-.630 / .581-.599 | .6244 / .5847 | yes / yes |
+| W224 DL19 / DL20 | .605-.630 / .582-.602 | .6254 / .5863 | yes / yes |
+| W240 DL19 / DL20 | .605-.630 / .583-.605 | .6283 / .5870 | yes / yes |
+| W256 DL19 / DL20 | .605-.630 / .584-.607 | .6245 / .5871 | yes / yes |
+| W208 / W216 / W224 / W240 size* | 245-260 / 251-268 / 258-278 / 270-295 B | 253.32 / 260.94 / 268.42 / 282.95 | yes ×4 |
+| Matched window Δ vs W192, DL19 / DL20 | −.020 to +.015 / −.005 to +.030 | +.0292 / +.0141 | **no** (above) / yes |
+| Lead + evidence Δ vs W192, DL19 / DL20 | −.012 to +.018 / .000 to +.030 | +.0171 / +.0336 | yes / **no** (above) |
+| Candidates whose text changes (E13b) | 10-55% | 40.0% / 48.3% | yes / yes |
+| E13c size | 248-270 B/page | 255.64 | yes |
+| E13c candidates receiving evidence | 2-25% | 7.3% | yes |
+| E13c Δ vs W192, DL19 / DL20 | −.008 to +.010 / +.001 to +.015 | −.0014 / +.0017 | yes / yes |
+| E13c exact reconstruction, extra CPU | 100%; .10-2.00 ms | not measured: no Rust path built after the gate failed | untested |
+
+\* The review set these size intervals before the sizes were measured; the sizes were measured before E13.md was committed.
+
+Totals: 24 held, 2 missed (both on the optimistic side), 2 untested.
