@@ -175,3 +175,48 @@ E8a's cost came from the query side: 32 concepts, many with long lists. [scripts
   - at 8.8M, words + concepts + fused re-rank beats words + fused re-rank by at least 0.01 on all three sets;
   - that gain's slope per 10x is ≥ 0 on at least 2 of 3 sets, so it holds or grows toward 100B.
 - Otherwise the final engine is BM25 with the 1-bit (fused) re-rank, and concept terms are recorded as a measured, non-adopted design.
+
+## E8c results (22 Dec 2026)
+
+λ = 0.25 won on the training queries for both first stages. Each cell shows DL19 / DL20 / dev. Run data: [runs/phase8-e8/e8c](runs/phase8-e8/e8c).
+
+| Passages | Words | Words + concepts | Words, fused re-rank | Words + concepts, fused re-rank |
+|---:|---|---|---|---|
+| 0.3M | 0.494 / 0.479 / 0.561 | 0.621 / 0.600 / 0.672 | 0.723 / 0.661 / 0.745 | 0.708 / 0.675 / 0.758 |
+| 1M | 0.503 / 0.479 / 0.424 | 0.621 / 0.594 / 0.533 | 0.717 / 0.652 / 0.605 | 0.696 / 0.672 / 0.621 |
+| 3M | 0.506 / 0.480 / 0.298 | 0.606 / 0.593 / 0.393 | 0.716 / 0.648 / 0.456 | 0.678 / 0.668 / 0.475 |
+| 8.8M | 0.506 / 0.477 / 0.184 | 0.607 / 0.586 / 0.258 | **0.704** / 0.636 / 0.306 | 0.664 / **0.660** / **0.326** |
+
+| Concepts' gain over words | DL19 | DL20 | dev |
+|---|---|---|---|
+| First stage, 0.3M → 8.8M | +0.127 → +0.101 | +0.121 → +0.109 | +0.111 → +0.074 |
+| per 10x | -0.020 | -0.008 | -0.025 |
+| Fused re-rank, 0.3M → 8.8M | -0.015 → -0.040 | +0.015 → +0.023 | +0.014 → +0.020 |
+| per 10x | -0.019 | +0.006 | +0.005 |
+
+Time at k=200 on dev, one thread: words 3.90 ms, words + concepts 5.98 ms (1.53x).
+
+**What it shows**
+
+1. **Fusion barely moves pure re-ranking** (+0.006 / -0.001 / -0.003 for words alone), and it does not rescue DL19 for concepts.
+2. **Concepts' first-stage lead shrinks with size** on all three sets, like the dense vectors in E7e. Concepts come from the same embedding, and they inherit its decay.
+3. **After re-ranking, concepts split the query sets.** They help DL20 and dev at every size, by about +0.02 and slowly growing. They hurt DL19 at every size, and more as the corpus grows.
+
+**Verdict by the rule fixed before the run: concepts are not part of the engine's index format.** They miss the +0.01 needed on all three sets at 8.8M (DL19: -0.040). The final engine is BM25 with the 1-bit sketch re-ranking the top 200, as E7g measured at 138M. Concept terms stay a supported field (`concepts`), off by default.
+
+**Predictions:** 3 of 6 held.
+
+| Prediction | Predicted | Measured | Held? |
+|---|---|---|---|
+| Best λ above 0 | both | 0.25 and 0.25 | yes |
+| Words: fused vs pure re-rank | +0.00 to +0.03 each | +0.006 / -0.001 / -0.003 | **no** |
+| Concepts + fused vs words + fused, 8.8M | ≥ +0.01 all three | -0.040 / +0.024 / +0.020 | **no** |
+| First-stage gain, per 10x | ≥ 0 all three | -0.020 / -0.008 / -0.025 | **no** |
+| Fused gain, per 10x | ≥ 0 on 2 of 3 | +0.006 / +0.005 on DL20 and dev | yes |
+| Time at k=200 | 1.2-2.5x | 1.53x | yes |
+
+## What the encoding research found (E8a-E8c)
+
+- **A new kind of page term works as a first stage.** Concepts from a balanced sparse autoencoder, indexed next to the words in one pass, add +0.10 nDCG@10 over BM25. Four of them per query make the engine *faster* than words alone (0.66-0.79x). As far as our search found, the balancing for posting-list length and the single-pass joint scoring are new.
+- **It does not beat the simpler design once a re-rank is added.** Words + 1-bit sketch already brings the embedding's meaning to the candidates. Concepts from the same embedding add candidates that are similar in the same way, and lose on one of three query sets.
+- **What would be needed to change this:** concepts from a *different* model than the sketch's, so their errors are independent. Or concepts trained for retrieval rather than reconstruction, as Monosemantic Retrieval and SPLARE train theirs. Both cost GPU time beyond this project's free hardware.

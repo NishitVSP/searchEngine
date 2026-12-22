@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "docs": 3000000,
+  "terms": 767393,
+  "postings": 186026404,
+  "fields": [
+    {
+      "name": "text",
+      "weight": 1.0,
+      "b": 0.4,
+      "separate": false,
+      "exact": false
+    },
+    {
+      "name": "concepts",
+      "weight": 0.1,
+      "b": 0.0,
+      "separate": true,
+      "exact": false
+    }
+  ],
+  "avg_field_len": [
+    39.946896333333335,
+    67.81328733333334
+  ],
+  "k1": 0.9,
+  "impact_bits": 8,
+  "score_unit": 0.05689669832100979,
+  "bytes": {
+    "doc_ids": 255752885,
+    "impacts": 137944635,
+    "list_meta": 21149422,
+    "dictionary": 6041978,
+    "doc_table": 24000000
+  },
+  "bytes_per_doc": 148.29630666666668,
+  "build": {
+    "threads": 12,
+    "runs": 2,
+    "invert_seconds": 96.357412573,
+    "merge_seconds": 10.927945342,
+    "docs_per_second": 27962.80926216268
+  },
+  "doc_codec": "bp128",
+  "origin": false,
+  "rewrite": null,
+  "vectors": false
+}

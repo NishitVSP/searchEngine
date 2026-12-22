@@ -2,6 +2,13 @@
 
 Measured numbers, phase by phase. Each feeds [cost_model.py](cost_model.py) once our own engine produces it.
 
+## E8a-E8c: concept terms, a new page encoding (22 Dec 2026)
+
+- **Design:** a balanced sparse autoencoder over bge-small turns each page into 32 weighted concepts, indexed as a separate BM25 field next to the words and scored in the same pass. Details: [CONCEPTS.md](CONCEPTS.md).
+- **First stage:** words + 8 query concepts beat BM25 by 0.10 / 0.11 / 0.07 (DL19 / DL20 / dev) at 1.5x the time. With 4 query concepts the engine runs faster than words alone.
+- **After the 1-bit re-rank:** +0.02 on DL20 and dev, but -0.04 on DL19. The concepts' first-stage lead also shrinks with corpus size. Not adopted, by the rules fixed before each run.
+- **Final encoding:** words + 1-bit sketch, re-ranking the top 200.
+
 ## E7g: deeper re-ranking at 138M passages (22 Dec 2026)
 
 - **The top 200 instead of 100:** the 1-bit hybrid's gain at 138M becomes +0.162 / +0.193 (DL21 / DL22), and its lines read +0.115 / +0.070 at 100B. By the fixed rule, the hybrid is supported at web scale from the top 200.
