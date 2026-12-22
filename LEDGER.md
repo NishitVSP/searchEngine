@@ -1,4 +1,4 @@
-# Prediction ledger: E10, E11, E12 and their tests (as of 22 Dec 2026, evening)
+# Prediction ledger: E10-E14 and their tests (as of 22 Dec 2026, late)
 
 Every numeric prediction made before a run in the E10 series and after, with its outcome.
 - **Predictions are not gates.** A method can beat its prediction interval and miss its gate, and the other way round. Gates are listed separately below.
@@ -68,18 +68,61 @@ Key to the "Category" column: **E10** = the original matched-substitution method
 | 63 | V6 | model ms at 26.50 B/page | 8-13 | 12.78 | | held | Ours | 20bcbcb / 5a7aa54 |
 | 64 | V6 | all three pass 16.86 | yes | yes | | held | Ours | 20bcbcb / 5a7aa54 |
 | 65 | V6 | oom_kill | 0 | 0 | | held | Ours | 20bcbcb / 5a7aa54 |
+| 66-75 | E13a plain prefixes | W208/216/224/240/256 nDCG@10, DL19 and DL20 | .605-.630; DL20 .580-.607 by length | DL19 .6219-.6283, DL20 .5846-.5871 | | 10 held | Review | 72f9841 / 87b7b22 |
+| 76-79 | E13a plain prefixes | compressed size, W208/216/224/240 | 245-260 / 251-268 / 258-278 / 270-295 B | 253.32 / 260.94 / 268.42 / 282.95 | | 4 held\* | Review | 72f9841 / 72f9841 |
+| 80 | E13b matched window | Δ vs W192, DL19 | −.020 to +.015 | +.0292 | above | missed | Review | 72f9841 / 87b7b22 |
+| 81 | E13b matched window | Δ vs W192, DL20 | −.005 to +.030 | +.0141 | | held | Review | 72f9841 / 87b7b22 |
+| 82 | E13b lead + evidence | Δ vs W192, DL19 | −.012 to +.018 | +.0171 | | held | Review | 72f9841 / 87b7b22 |
+| 83 | E13b lead + evidence | Δ vs W192, DL20 | .000 to +.030 | +.0336 | above | missed | Review | 72f9841 / 87b7b22 |
+| 84-85 | E13b | candidates whose text changes, both variants | 10-55% | 40.0% / 48.3% | | 2 held | Review | 72f9841 / 87b7b22 |
+| 86 | E13c | complete store, m = 16 | 248-270 B/page | 255.64 | | held | Review | 72f9841 / b754d01 |
+| 87 | E13c | candidates receiving the span | 2-25% | 7.3% | | held | Review | 72f9841 / 87b7b22 |
+| 88-89 | E13c | Δ vs W192, DL19 / DL20 | −.008 to +.010 / +.001 to +.015 | −.0014 / +.0017 | | 2 held | Review | 72f9841 / 87b7b22 |
+| 90 | E14 | reduction over static Huffman | 3-15% | 6.9-7.1% | | held | Review | ce73c70 / ed6936d |
+| 91-93 | E14 | store at 256 / 240 / 224 tokens | 255-290 / 242-275 / 230-265 B | 276.99 / 263.04 / 249.64 | | 3 held | Review | ce73c70 / ed6936d |
+| 94 | E14 | exact reconstruction | 100% | 100% | | held | Review | ce73c70 / ed6936d |
+| 95 | E14 | decoder cost, 160 candidates | 0.5-3.0 ms | 1.42 ms (Rust, 255 contexts; 2.2-2.6 ms on long document pages) | | held | Review | ce73c70 / 24e4b9e |
+| 96 | E13f | Δ vs W192, DL19 | +.000 to +.020 | +.0031 | | held | Ours | ce73c70 / ed6936d |
+| 97 | E13f | Δ vs W192, DL20 | .000 to +.025 | +.0114 | | held | Ours | ce73c70 / ed6936d |
+| 98 | E13f | candidates whose text changes | 15-45% | 20.4% | | held | Ours | ce73c70 / ed6936d |
+| 99 | E13g | Δ vs W192, DL19 | +.000 to +.020 | +.0081 | | held | Ours | 0971353 / ed6936d |
+| 100 | E13g | Δ vs W192, DL20 | .000 to +.022 | +.0083 | | held | Ours | 0971353 / ed6936d |
+| 101 | E13g | store on an independent sample | 260-268 B/page | 263.73 | | held | Ours | 0971353 / ed6936d |
+| 102 | E14b | 255-context store, third sample | 257-261 B/page | 257.94 | | held | Ours | ed6936d / f2d1cb8 |
+| 103 | V7 | base model ms at 29.44 B/page | 25-45 | 25.98 | | held | Ours | 20558da / bc1ebe3 |
+| 104 | V7 | base model ms at 43.52 B/page | 20-40 | 23.04 | | held | Ours | 20558da / bc1ebe3 |
+| 105 | V7 | W model ms at 29.44 B/page | 11-16 | 10.47 | below | missed | Ours | 20558da / bc1ebe3 |
+| 106 | V7 | FINAL model ms at 29.44 B/page | 21-40 | 21.44 | | held | Ours | 20558da / bc1ebe3 |
+| 107 | V7 | fresh reads ≥ repeated, median design | yes | 50.8 vs 49.2 | | held | Ours | 20558da / bc1ebe3 |
+| 108 | V7 | oom_kill | 0 | 0 | | held | Ours | 20558da / bc1ebe3 |
+| 109 | E13g robustness | cache 30% over $30k in both views | $31-34k in both | A $32,028; B $29,826 | B below | missed | Ours | cbb320e / 1d51457 |
+| 110 | E13g robustness | SMT 1.15 over $30k, view A | $30.5-33k | $31,727 | | held | Ours | cbb320e / 1d51457 |
+| 111 | E13g robustness | judge at 1,601 pairs/s | 7 GPUs, ~$29.8k | 7, $29,826 | | held | Ours | cbb320e / 1d51457 |
+| 112 | E13g robustness | coordinator × 2 | no change | no change | | held | Ours | cbb320e / 1d51457 |
+| 113 | E13g robustness | peak queue, one GPU down, bursty | fails | p99 5.2 s | | held | Ours | cbb320e / 1d51457 |
+| 114 | E13g robustness | disk at peak, cache 30% | passes, 3-3.5 GB/s | 3.15 GB/s | | held | Ours | cbb320e / 1d51457 |
+| 115 | E13g robustness | classification | nominal | nominal | | held | Ours | cbb320e / 1d51457 |
 
-**Totals of evaluated predictions: 65, of which 43 held and 22 missed.** By category:
+\* The review set the size intervals before the sizes were measured; the sizes were measured before E13.md was committed, in the same commit.
 
-| Category | Held / evaluated |
-|---|---|
-| E10 | 0 / 2 |
-| W96 | 6 / 8 |
-| E10→W | 6 / 8 |
-| Review (incl. W192: 10 / 10) | 22 / 28 |
-| Ours | 13 / 21 |
+**Totals of evaluated predictions: 115, of which 89 held and 26 missed.** By category:
 
-**Where the misses point:** most of the 18 misses are on the pessimistic side. W and its first stage did better than predicted (Test 2, Stage 5 ratios), while the novel mechanisms did worse (E10, E11).
+| Category | Held / evaluated | Of which E13-E14 and after |
+|---|---|---|
+| E10 | 0 / 2 | |
+| W96 | 6 / 8 | |
+| E10→W | 6 / 8 | |
+| Review (incl. W192: 10 / 10; E13: 22 / 24; E14: 6 / 6) | 48 / 56 | 28 / 30 |
+| Ours | 29 / 41 | 18 / 20 |
+
+**Correction (22 Dec 2026):** the previous version of this table gave Review 22 / 28 and Ours 13 / 21. Counting its own rows gives 20 / 26 and 11 / 21. The 43 / 65 total was right.
+
+**Where the misses point:**
+- Most of the 26 misses come from predictions that were too pessimistic. W and its first stage did better than predicted (Test 2, the Stage 5 ratios, V7's W time).
+- So did query-time evidence (E13b: both misses are results above the interval).
+- The novel mechanisms did worse than predicted (E10, E11).
+- From E13 on, 46 of 50 predictions held.
+- The four misses are E13b's two, V7's W time and one cost sensitivity. In each the result came out better for the design than predicted.
 
 ## Not evaluated
 
@@ -89,6 +132,8 @@ Key to the "Category" column: **E10** = the original matched-substitution method
 | E11 C and D | ΔnDCG@10 vs W (DL21, DL22), relative first-stage CPU, recall slope, persistent bytes | retired at gate B |
 | V5 | anonymous memory as share of the cap at 5% (5-35%) | not measurable from dumps taken between processes; estimated ~5% |
 | E12c | store size 225-263 B/page at 105M, 100% exact, gather + decode CPU, disk reads per gather, W model ms with the store resident | not launched: the body-only replay failed W192 (third review, Case B) |
+| E13c | exact reconstruction; extra query CPU for 160 candidates (0.10-2.00 ms) | no Rust path built after its quality gate failed |
+| E13d (learned selector) | none registered | skipped: E13b's rule-based selection already passed, and no free GPU time to train one |
 
 ## Pending (pre-registered, not yet measured)
 
@@ -113,5 +158,14 @@ None.
 | Body-only production layout: 192 loses ≤ .010 to 480 on each set | **fail** (DL20 −.0162): W192 not adopted (Case B) |
 | W192 D4.2 against FINAL (v1, v2 ladder) | pass |
 | V6: W ≤ 16.86 ms at 100 / 95 / 90% usable RAM | pass / pass / pass |
+| E13a plain prefixes 208-256 within .010 of W480 on DL19 and DL20 | fail (all on DL20) |
+| E13b diagnostic rule (stored query-dependent windows worth building) | pass (both variants) |
+| E13c gate (16-token stored span) | fail (DL20 .5848) |
+| E13f gate (lead + evidence within 256) | pass (DL20 +.0049) |
+| E14 kill gate, 256 tokens ≤ 263.0 B | fail (276.99) |
+| E13g rule 1 (quality) / rule 2 (independent-sample size ≤ 263.200) | pass (DL20 +.0019) / fail (263.73) |
+| E14b rule (third sample ≤ 263.200, exact) | pass (257.94): E13g nominal at $29,525 |
+| Rust E13g selection identical to Python | pass (14,080 / 14,080) |
+| E13g robustness (all four checks) | fail on 2 and 3: **nominal**, not robust |
 
 No prediction made after its result was seen is counted above. The post hoc items are the D4 gates applied to stages 0-4, the extrapolation bootstrap and the error decomposition; they are reported where they appear and labelled as post hoc.

@@ -67,7 +67,7 @@ Pre-registration: [E13.md](E13.md) (commits 72f9841, b754d01).
 
 \* The review set these size intervals before the sizes were measured; the sizes were measured before E13.md was committed.
 
-Totals: 24 held, 2 missed (both on the optimistic side), 2 untested.
+Totals: 22 held, 2 missed, 2 untested, of 24 evaluated. Both misses are results above the predicted interval, better for the method than predicted. (Corrected 22 Dec 2026: this line first said 24 held, which was the number evaluated.)
 
 ## E13g in Rust: the 255-context store and query-time selection (22 Dec 2026)
 
