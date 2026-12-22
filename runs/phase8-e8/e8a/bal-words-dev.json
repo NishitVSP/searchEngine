@@ -1,0 +1,22 @@
+{
+  "engine": "se",
+  "algo": "bmm",
+  "docs": 8841823,
+  "queries": 6980,
+  "latency_k": 10,
+  "p50_ms": 0.91224,
+  "p95_ms": 6.9979960000000005,
+  "p99_ms": 13.381091,
+  "mean_ms": 1.8779561002865337,
+  "max_ms": 34.881554,
+  "ns_per_doc": 0.21239467248852795,
+  "mean_terms": 4.442836676217765,
+  "mean_postings": 1052545.9128939828,
+  "mean_evaluated": 102246.0446991404,
+  "mean_ranges": 0.0,
+  "budget_hit_share": 0.0,
+  "floor_fallback_share": 0.0,
+  "threads": 12,
+  "throughput_qps": 3110.9372169508147,
+  "run_file": "/home/nishit/se-runs/e8a/runs/bal-words-dev.trec"
+}

@@ -1,0 +1,22 @@
+{
+  "engine": "se",
+  "algo": "bmm",
+  "docs": 8841823,
+  "queries": 6980,
+  "latency_k": 10,
+  "p50_ms": 28.941221,
+  "p95_ms": 63.85035,
+  "p99_ms": 84.055873,
+  "mean_ms": 32.41647462392547,
+  "max_ms": 130.14973,
+  "ns_per_doc": 3.666265952612427,
+  "mean_terms": 31.501432664756447,
+  "mean_postings": 3224863.372492837,
+  "mean_evaluated": 1000098.9730659026,
+  "mean_ranges": 0.0,
+  "budget_hit_share": 0.0,
+  "floor_fallback_share": 0.0,
+  "threads": 12,
+  "throughput_qps": 165.9477990640963,
+  "run_file": "/home/nishit/se-runs/e8a/runs/plain-both-dev.trec"
+}

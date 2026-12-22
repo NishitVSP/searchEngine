@@ -1,0 +1,22 @@
+{
+  "engine": "se",
+  "algo": "bmm",
+  "docs": 8841823,
+  "queries": 6980,
+  "latency_k": 10,
+  "p50_ms": 34.174254,
+  "p95_ms": 74.71712,
+  "p99_ms": 101.224764,
+  "mean_ms": 38.589628699713565,
+  "max_ms": 156.651296,
+  "ns_per_doc": 4.364442570238464,
+  "mean_terms": 36.44484240687679,
+  "mean_postings": 2029219.48252149,
+  "mean_evaluated": 944287.0862464183,
+  "mean_ranges": 0.0,
+  "budget_hit_share": 0.0,
+  "floor_fallback_share": 0.0,
+  "threads": 12,
+  "throughput_qps": 118.40811765563821,
+  "run_file": "/home/nishit/se-runs/e8a/runs/bal-both-dev.trec"
+}
