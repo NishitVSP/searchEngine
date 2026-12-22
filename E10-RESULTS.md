@@ -847,3 +847,24 @@ Run data: [runs/phase10-e10/v5](runs/phase10-e10/v5), with each pass's memory-gr
 - **Settings that share a memory group still share its cache.** At 5% and below, the base's disk reads are the same in every repetition and order (53.4-54.5). W's vary from 3.3 to 6.1 with order, so W's 5% numbers carry some of this effect.
 
 These open points need their own pre-registered run (V6).
+
+## V6: W with less usable RAM, fresh warm-up queries, one memory group per setting (fixed 22 Dec 2026, before the run)
+
+**Setup:**
+- Same 105M shard indexes; W only, no gather.
+- Every (repetition, cap) runs in **its own memory group**, with the page cache dropped first.
+- The **warm-up uses dev queries 1,001-2,000** with their own routes; the measured pass uses queries 1-1,000.
+- Caps: none (for the same-run conversion); 29.44 B/page (46 AX102, all RAM); 27.97 (95% usable); 26.50 (90% usable).
+- 3 repetitions, with memory accounting.
+
+**Rule:** for 46 AX102, compressed W192 can live with X% usable RAM if W's model ms at that cap, plus routing (0.126), is ≤ **16.86 ms**. Model ms = this run's uncapped time + extra disk reads × 0.272 ms. If X% passes, the 95% / 90% RAM rows of E12.md's sensitivity table become measured-feasible at 46 servers; if not, they stay failures.
+
+**Predictions:**
+
+| Quantity | Predicted |
+|---|---|
+| W uncapped (fresh warm-up) | 7-8 ms |
+| W disk reads per query at 29.44 B/page with fresh warm-up | 3-10 (no longer warmed by its own queries) |
+| W model ms at 29.44 / 27.97 / 26.50 B/page, incl. routing | 8-11 / 8-12 / 8-13 |
+| All three pass the 16.86 ms rule | yes |
+| oom_kill | 0 |

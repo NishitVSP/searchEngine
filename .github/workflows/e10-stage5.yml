@@ -32,6 +32,15 @@ on:
       memstat:
         description: 1 = log the memory group's accounting files and each pass's faults and disk reads
         default: "0"
+      separate:
+        description: 1 = every setting in its own memory group
+        default: "0"
+      warm:
+        description: 1 = warm up on the next N dev queries, not the measured ones
+        default: "0"
+      gather:
+        description: 0 = skip W's prefix gather
+        default: "1"
 
 permissions:
   contents: read
@@ -120,10 +129,10 @@ jobs:
           python -I -c '
           import ir_datasets, sys
           n = int(sys.argv[1])
-          with open("dev.tsv", "w") as f:
+          with open("dev.tsv", "w") as f, open("warm.tsv", "w") as w:
               for i, q in enumerate(ir_datasets.load("msmarco-passage/dev/small").queries_iter()):
-                  if i == n: break
-                  f.write(f"{q.query_id}\t{q.text}\n")' ${{ inputs.queries }}
+                  if i == 2 * n: break
+                  (f if i < n else w).write(f"{q.query_id}\t{q.text}\n")' ${{ inputs.queries }}
           srcs=(); for d in /home/runner/big/s5idx-*; do srcs+=("$d"); done
           /usr/bin/time -v "$SE" merge --index "${srcs[@]}" --out "$HOME/m" --codec hybrid > "$R/index.json" 2> "$R/merge.log"
           rm -rf /home/runner/big
@@ -133,6 +142,7 @@ jobs:
           /usr/bin/time -v "$SE" range-stats --index "$HOME/m" --ranges 64 --min-df 4096 > "$R/rstats.json" 2> "$R/rstats.log"
           ls -l "$HOME/m" | tee "$R/index-files.txt"
           "$SE" route-features --index "$HOME/m" --queries dev.tsv --ranges 64 --out rt/dev.feat.jsonl --threads 4 > /dev/null
+          "$SE" route-features --index "$HOME/m" --queries warm.tsv --ranges 64 --out rt/warm.feat.jsonl --threads 4 > /dev/null
           cp runs/phase10-e10/router/router.lgb rt/
           python python/router.py predict rt --ranges 64
           python python/stage5.py infer rt rt/router.lgb > "$R/infer.json"
@@ -144,7 +154,9 @@ jobs:
           df -h / /mnt | tee -a "$R/machine.txt"
       - name: Time every setting under each cap
         run: |
-          REPS=${{ inputs.reps }} CAPSET="${{ inputs.capset }}" CFGS="${{ inputs.cfgs }}" MEMSTAT=${{ inputs.memstat }} bash scripts/stage5-time.sh "$PWD/target/release/se" "$HOME/m" "$PWD/dev.tsv" \
+          if [ "${{ inputs.warm }}" = 1 ]; then export WARMQ="$PWD/warm.tsv" WARMROUTE="$PWD/rt/warm.ltr.route"; fi
+          REPS=${{ inputs.reps }} CAPSET="${{ inputs.capset }}" CFGS="${{ inputs.cfgs }}" MEMSTAT=${{ inputs.memstat }} \
+            SEPARATE=${{ inputs.separate }} GATHER=${{ inputs.gather }} bash scripts/stage5-time.sh "$PWD/target/release/se" "$HOME/m" "$PWD/dev.tsv" \
             "$PWD/rt/dev.ltr.route" "$PWD/qvec.npy" "$HOME/prefix.bin" "$PWD/offs.npy" "$PWD/results"
           python python/stage5.py report results | tee -a "$GITHUB_STEP_SUMMARY" || echo "report: some settings or caps not run"
       - if: always()
