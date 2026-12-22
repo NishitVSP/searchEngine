@@ -18,6 +18,8 @@ for sae in plain bal; do
   read -r W A < <(grep "^$sae best" "$E8A/stages.log" | tail -1 | sed 's/.*W=\([0-9.]*\) A=\([0-9]*\).*/\1 \2/')
   I="$DATA/idx/e8-$sae-w$W"
   "$SE" search --index "$I" --queries "$QDIR/dev.tsv" --threads 1 --k 10 --sep-weight concepts=0 > "$OUT/$sae-words-dev-time.json"
+  "$SE" search --index "$I" --queries "$QDIR/train2k.tsv" --threads "$THREADS" --k 100 --sep-weight concepts=0 --run "$OUT/runs/$sae-words.trec" > /dev/null
+  score train2k "$OUT/runs/$sae-words.trec" > "$OUT/$sae-words-train2k.quality.json"
   for kq in $KQS; do
     for cap in $QCAPS; do
       v="$sae-k$kq-c$cap"

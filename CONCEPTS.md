@@ -95,3 +95,21 @@ Tuned on the 2,000 training queries: plain W=0.3, balanced W=0.1, both at query 
 | Balanced: longest list / median < 5 | < 5 | 34 | **no** |
 | Balanced within 0.02 of plain | every set | DL20 +0.037 | **no** |
 | Time vs words alone | 1.5-4x | 18.5-20.5x | **no** |
+
+## E8b: cheaper concept queries (predictions fixed 22 Dec 2026, before the run)
+
+E8a's cost came from the query side: 32 concepts, many with long lists. [scripts/e8b.sh](scripts/e8b.sh) keeps each query's KQ strongest concepts (4, 8 or 16), and only those on at most QCAP of the pages (5%, 1% or 0.2%). The pages are unchanged, so no index is rebuilt.
+- **Selection:** on the 2,000 training queries, the best MRR@10 among settings at most 2x words-alone time on dev.
+- **Test:** once on DL19, DL20 and dev, with the 1-bit re-rank of the top 100 and the top 200.
+
+| Prediction | Value |
+|---|---|
+| Words alone on the training queries | MRR@10 0.18-0.20 |
+| A setting at ≤ 2x the time exists | yes, for both autoencoders |
+| Its training MRR@10 | ≥ words alone + 0.03 |
+| Time vs KQ | roughly proportional: 16 ≈ 2x 8 ≈ 4x 4 (±50%) |
+| Chosen setting + re-rank of the top 200 vs words + the same re-rank (E7d: 0.698 / 0.637 / 0.309) | ≥ +0.01 on at least 2 of 3 sets |
+
+**Decision rule:**
+- If the chosen setting with the top-200 re-rank beats words + re-rank by at least 0.02 on all three sets at no more than 2x the time, concept terms go to the scale test (E8c).
+- If not, they are not adopted at this size. E8c still runs if their first-stage gain, before re-ranking, stays at least +0.05 on all three sets at ≤ 2x the time, because the benefit they are meant for is recall on larger corpora.
