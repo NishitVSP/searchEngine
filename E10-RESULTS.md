@@ -36,3 +36,52 @@ Measurements against [E10.md](E10.md) and [E10-ADDENDUM.md](E10-ADDENDUM.md), wh
 **Deviation:** the labels were made by the implementing assistant, not the project owner, blind to all retrieval results. The owner can relabel [review.tsv](runs/phase10-e10/stage0/review.tsv); the gate would need 21 more of the 61 rejected items to pass.
 
 **Why it likely failed:** doc-v2-mini was trained to expand *documents* with words they imply, not to propose interchangeable query words, and E10 B2 runs it in reverse on queries. Its strongest activations removed by deleting a word are mostly that word's own fragments and its associations, not its synonyms.
+
+## Stage 0, W: BM25 top 160 + MiniLM on 96-token prefixes (22 Dec 2026)
+
+[scripts/e10-w.sh](scripts/e10-w.sh) on all 8,841,823 v1 passages.
+- **Pipeline:** BM25 top 160, over the whole index or routed to E7b's 4/64 ranges. MiniLM-L6 (revision fbf9045, fp16, batch 32) reads `[CLS] query[:29] [SEP] passage[:96 WordPieces] [SEP]`.
+- **Judging:** 1,656,015 unique query-page pairs.
+- **Run data:** [runs/phase10-e10/w](runs/phase10-e10/w).
+
+| | DL19 | DL20 | dev | Pre-judge R@160 |
+|---|---:|---:|---:|---|
+| BM25, whole index | 0.506 | 0.477 | 0.184 | |
+| FINAL, whole index (BM25 top 200 + 1-bit sketch) | 0.704 | 0.635 | 0.306 | |
+| **W, whole index** | **0.742** | **0.691** | **0.372** | 0.580 / 0.607 / 0.708 |
+| FINAL, routed 1/16 | 0.574 | 0.516 | 0.234 | |
+| **W, routed 1/16** | **0.597** | **0.581** | **0.275** | 0.410 / 0.453 / 0.494 |
+
+- **W beats FINAL on all six comparisons**: +0.038 / +0.056 / +0.066 over the whole index, +0.023 / +0.065 / +0.041 routed.
+- **Routed, it beats exhaustive BM25** by +0.091 / +0.104 / +0.091.
+
+**Cost inputs, measured:**
+- **Judge on the laptop RTX 3050:** 2,972 pairs/s, median of 5 trials of 100 requests. That is 53.8 ms per 160-pair request. Per the addendum, a GEX45 is taken as min(4,000, 4.4 x 2,972) = 4,000 pairs/s (stress, 2x: also 4,000).
+- **Routed first stage, same session, one thread, both with the safe threshold** ([time](runs/phase10-e10/w/time/summary.md)): W (top 160, 4/64) is 0.911x the base (top 10, 20/64). FINAL (top 200 + sketch, 4/64) is 1.074x.
+
+**Bill** ([python/e10_cost.py](python/e10_cost.py), `--ratio 0.911 --extra 194 --throughput 4000 --router_ms 0`):
+
+| | 50 q/s | 100 q/s |
+|---|---:|---:|
+| Base: BM25 alone | $28,819 | $46,439 |
+| FINAL | $31,492 | $50,580 |
+| **W, routed** | **$28,922** (46 AX102 + 4 judge GPUs) | **$45,676** (90 + 6) |
+
+**Predictions:** 6 of 6 held (addendum section 3).
+
+| Prediction | Interval | Measured |
+|---|---|---|
+| W full DL19 / DL20 / dev | .696-.745 / .652-.719 / .335-.381 | .742 / .691 / .372 |
+| W routed DL19 / DL20 / dev | .557-.632 / .510-.606 / .242-.297 | .597 / .581 / .275 |
+
+**Gates so far (E10 D3, for W):**
+- **D3.2, quality at price: passes.** W is strictly higher than FINAL on all six, and its routed bill of $28,922 is at most min($32,395, $31,492). It is also under $30k.
+- **D3.3, owner's comparisons:**
+  - One-sided non-inferiority to exhaustive BM25 (routed ≥ BM25 − 0.01) **passes** on all three sets.
+  - Absolute parity to its own whole-index run **fails**: routed is 0.145 / 0.110 / 0.097 below it.
+  - Absolute parity to BM25 also "fails", because W is 0.09-0.10 *better*.
+- **Not yet tested (stages 3-5):**
+  - D3.5: scale slopes, on the v1 ladder and the v2 138M ladder.
+  - D3.6: economics on real web pages, at capped RAM.
+  - Addendum section 5: the 96-token prefix on long web pages.
+  - Until these run, W's price is a projection from 8.8M passages.
