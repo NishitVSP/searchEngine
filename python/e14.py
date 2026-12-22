@@ -23,7 +23,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from e10_models import JUDGE, JUDGE_REV  # noqa: E402
 from e12a import load_pages  # noqa: E402
 
-ALPHA, NCTX, CAP, SHARD = 128, 63, 28, 104_938_071
+import os
+ALPHA, CAP, SHARD = 128, 28, 104_938_071
+NCTX = int(os.environ.get("E14_CONTEXTS", 63))  # most frequent preceding tokens with their own context
 
 
 def lengths_from(freq):
@@ -72,10 +74,11 @@ def main():
     ids, texts = load_pages(parquet, 100_000)
     held = [int(hashlib.sha1(i.encode()).hexdigest(), 16) % 5 == 0 for i in ids]
     import os
-    if os.environ.get("E14_INDEPENDENT"):  # evaluate on rows 100,000-199,999 instead of the held-out split
-        ids2, texts2 = load_pages(parquet, 200_000)
-        ids = [i for i, h in zip(ids, held) if not h] + ids2[100_000:]
-        texts = [t for t, h in zip(texts, held) if not h] + texts2[100_000:]
+    if os.environ.get("E14_INDEPENDENT"):  # evaluate on rows START..START+99,999 instead of the held-out split
+        start = int(os.environ["E14_INDEPENDENT"]) if os.environ["E14_INDEPENDENT"].isdigit() and int(os.environ["E14_INDEPENDENT"]) >= 100_000 else 100_000
+        ids2, texts2 = load_pages(parquet, start + 100_000)
+        ids = [i for i, h in zip(ids, held) if not h] + ids2[start:]
+        texts = [t for t, h in zip(texts, held) if not h] + texts2[start:]
         held = [False] * (len(ids) - 100_000) + [True] * 100_000
     allt = []
     for i in range(0, len(texts), 1024):
