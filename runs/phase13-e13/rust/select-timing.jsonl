@@ -1,0 +1,5 @@
+{"changed":2325,"decode_ms_per_request":2.164722022727274,"pairs":14080,"requests":88,"select_ms_p99":5.685244,"select_ms_per_request":2.3531757613636364}
+{"changed":2325,"decode_ms_per_request":2.5404309886363636,"pairs":14080,"requests":88,"select_ms_p99":5.41923,"select_ms_per_request":2.7173852500000004}
+{"changed":2325,"decode_ms_per_request":2.5620604204545447,"pairs":14080,"requests":88,"select_ms_p99":5.679839,"select_ms_per_request":2.6352748522727265}
+{"changed":2325,"decode_ms_per_request":2.636918488636364,"pairs":14080,"requests":88,"select_ms_p99":7.115933,"select_ms_per_request":2.9097506931818176}
+{"changed":2325,"decode_ms_per_request":2.2262233181818187,"pairs":14080,"requests":88,"select_ms_p99":6.273966,"select_ms_per_request":2.3482973522727275}

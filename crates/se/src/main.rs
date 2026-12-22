@@ -198,6 +198,9 @@ enum Cmd {
         codebook: Option<PathBuf>,
         #[arg(long)]
         save_codebook: Option<PathBuf>,
+        /// E14b: an order-1 context model (SECM, written by python/e14.py) instead of a single code.
+        #[arg(long)]
+        context_model: Option<PathBuf>,
         #[arg(long)]
         tokens: PathBuf,
         #[arg(long)]
@@ -209,6 +212,21 @@ enum Cmd {
         vocab: usize,
         #[arg(long, default_value_t = 192)]
         max_tokens: usize,
+    },
+    /// E13g: query-time evidence selection over a prefix store, timed. `requests`: qid<TAB>page page ...;
+    /// `qterms`: JSONL {"qid", "terms": [[stem, idf], ...]} (the query's analyzed terms and BM25 IDF, as the shard
+    /// index gives them); `vocab`: WordPiece strings, one per id. Writes "qid page changed id id ..." to `out`.
+    E13Select {
+        #[arg(long)]
+        store: PathBuf,
+        #[arg(long)]
+        vocab: PathBuf,
+        #[arg(long)]
+        qterms: PathBuf,
+        #[arg(long)]
+        requests: PathBuf,
+        #[arg(long)]
+        out: PathBuf,
     },
     /// E12: join prefix stores (same code) in the order given, as `se merge` joins indexes.
     PrefixCat {
@@ -888,13 +906,23 @@ fn main() -> Result<()> {
             train,
             codebook,
             save_codebook,
+            context_model,
             tokens,
             out,
             tokenizer,
             vocab,
             max_tokens,
         } => {
-            let lens = match (train, codebook) {
+            anyhow::ensure!(
+                [train.is_some(), codebook.is_some(), context_model.is_some()]
+                    .iter()
+                    .filter(|x| **x)
+                    .count()
+                    == 1,
+                "give exactly one of --train, --codebook and --context-model"
+            );
+            let lens: Vec<u8> = match (train, codebook) {
+                (None, None) => Vec::new(),
                 (Some(train), None) => {
                     let mut freq = vec![0u64; vocab];
                     for p in se::prefix::read_tokens(&train)? {
@@ -914,16 +942,101 @@ fn main() -> Result<()> {
             if let Some(p) = save_codebook {
                 std::fs::write(&p, &lens)?;
             }
-            let mut w = se::prefix::PrefixWriter::new(
-                &lens,
-                se::prefix::fnv1a(tokenizer.as_bytes()),
-                max_tokens,
-            )?;
+            let tok_id = se::prefix::fnv1a(tokenizer.as_bytes());
+            let mut w = match context_model {
+                Some(cm) => {
+                    let raw =
+                        std::fs::read(&cm).with_context(|| format!("read {}", cm.display()))?;
+                    se::prefix::PrefixWriter::with_model(
+                        se::prefix::Model::Context(se::prefix::ContextModel::from_bytes(&raw)?),
+                        tok_id,
+                        max_tokens,
+                    )?
+                }
+                None => se::prefix::PrefixWriter::new(&lens, tok_id, max_tokens)?,
+            };
             for p in se::prefix::read_tokens(&tokens)? {
                 w.push(&p[..p.len().min(max_tokens)])?;
             }
             let st = w.finish(&out)?;
             println!("{}", serde_json::to_string_pretty(&st)?);
+        }
+        Cmd::E13Select {
+            store,
+            vocab,
+            qterms,
+            requests,
+            out,
+        } => {
+            let s = se::prefix::PrefixStore::open(&store)?;
+            let vocab: Vec<String> = std::fs::read_to_string(&vocab)?
+                .lines()
+                .map(|l| l.to_owned())
+                .collect();
+            let sep = vocab
+                .iter()
+                .position(|t| t == ".")
+                .context("vocabulary has no \".\"")? as u16;
+            let mut qs: HashMap<String, Vec<(String, f64)>> = HashMap::new();
+            for line in open_lines(&qterms)?.lines() {
+                let v: serde_json::Value = serde_json::from_str(&line?)?;
+                let mut terms = Vec::new();
+                for st in v["terms"].as_array().context("terms")? {
+                    terms.push((
+                        st[0].as_str().context("term")?.to_owned(),
+                        st[1].as_f64().context("idf")?,
+                    ));
+                }
+                qs.insert(v["qid"].as_str().context("qid")?.to_owned(), terms);
+            }
+            let mut sel = se::evidence::Selector::new(vocab, sep);
+            let mut w = BufWriter::new(File::create(&out)?);
+            let mut buf = Vec::new();
+            let (mut dec_ms, mut sel_ms, mut reqs, mut pairs, mut changed) =
+                (Vec::new(), Vec::new(), 0usize, 0usize, 0usize);
+            for line in open_lines(&requests)?.lines() {
+                let line = line?;
+                let (qid, pages) = line.split_once('\t').context("request line")?;
+                let terms = qs
+                    .get(qid)
+                    .with_context(|| format!("no terms for query {qid}"))?;
+                let pages: Vec<usize> = pages
+                    .split_whitespace()
+                    .map(|x| x.parse())
+                    .collect::<Result<_, _>>()?;
+                let t0 = std::time::Instant::now();
+                let mut decoded = Vec::with_capacity(pages.len());
+                for &d in &pages {
+                    s.get(d, &mut buf)?;
+                    decoded.push(buf.clone());
+                }
+                let t1 = std::time::Instant::now();
+                let q = sel.query(terms);
+                let mut picked = Vec::with_capacity(pages.len());
+                for ids in &decoded {
+                    picked.push(sel.select(&q, ids));
+                }
+                let t2 = std::time::Instant::now();
+                dec_ms.push((t1 - t0).as_secs_f64() * 1e3);
+                sel_ms.push((t2 - t1).as_secs_f64() * 1e3);
+                for (&d, (ids, ch)) in pages.iter().zip(&picked) {
+                    let txt: Vec<String> = ids.iter().map(|x| x.to_string()).collect();
+                    writeln!(w, "{qid} {d} {} {}", *ch as u8, txt.join(" "))?;
+                    changed += *ch as usize;
+                }
+                reqs += 1;
+                pairs += pages.len();
+            }
+            w.flush()?;
+            let mean = |v: &[f64]| v.iter().sum::<f64>() / v.len().max(1) as f64;
+            let mut sorted = sel_ms.clone();
+            sorted.sort_by(|a, b| a.total_cmp(b));
+            println!(
+                "{}",
+                serde_json::json!({"requests": reqs, "pairs": pairs, "changed": changed,
+                "decode_ms_per_request": mean(&dec_ms), "select_ms_per_request": mean(&sel_ms),
+                "select_ms_p99": percentile(&sorted, 99.0)})
+            );
         }
         Cmd::PrefixCat { stores, out } => {
             let parts: Vec<se::prefix::PrefixStore> = stores
@@ -931,17 +1044,24 @@ fn main() -> Result<()> {
                 .map(|p| se::prefix::PrefixStore::open(p))
                 .collect::<Result<_>>()?;
             let first = parts.first().context("no stores")?;
-            let lens = first.code().lengths().to_vec();
+            let stored = first.model().stored().to_vec();
             for (p, path) in parts.iter().zip(&stores) {
                 anyhow::ensure!(
-                    p.code().lengths() == lens.as_slice()
+                    p.model().stored() == stored.as_slice()
                         && p.tokenizer == first.tokenizer
                         && p.max_tokens == first.max_tokens,
                     "{} has a different code, tokenizer or maximum",
                     path.display()
                 );
             }
-            let mut w = se::prefix::PrefixWriter::new(&lens, first.tokenizer, first.max_tokens)?;
+            let model = match &stored[..4] {
+                b"SECM" => {
+                    se::prefix::Model::Context(se::prefix::ContextModel::from_bytes(&stored)?)
+                }
+                _ => se::prefix::Model::Static(se::prefix::Code::new(&stored)?),
+            };
+            let mut w =
+                se::prefix::PrefixWriter::with_model(model, first.tokenizer, first.max_tokens)?;
             let mut buf = Vec::new();
             for p in &parts {
                 for d in 0..p.pages {
@@ -1046,7 +1166,7 @@ fn main() -> Result<()> {
                 }
                 let t2 = std::time::Instant::now();
                 for (b, n) in &spans {
-                    s.code().decode(b, *n, &mut out)?;
+                    s.model().decode(b, *n, &mut out)?;
                     sink = sink.wrapping_add(out.len() as u64);
                 }
                 let t3 = std::time::Instant::now();

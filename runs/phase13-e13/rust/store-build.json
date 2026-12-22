@@ -1,0 +1,10 @@
+{
+  "pages": 100000,
+  "bytes": 33631395,
+  "codebook": 7844676,
+  "table": 9384,
+  "offsets": 200000,
+  "counts": 100000,
+  "payload": 25477271,
+  "wide_groups": 0
+}

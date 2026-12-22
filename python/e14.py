@@ -105,6 +105,15 @@ def main():
             p = (np.array([cc[c].get(s, 0) for s in range(V)]) + ALPHA * pg) / (n + ALPHA)
             Lc = lengths_from(np.maximum(1, np.round(p * 2 ** 24)))
             codes.append((Lc,) + canonical(Lc))
+        if os.environ.get("E14_SAVE_MODEL"):  # the frozen context model, for se prefix-build --context-model
+            import struct
+            with open(os.environ["E14_SAVE_MODEL"], "wb") as fm:
+                fm.write(b"SECM" + struct.pack("<II", NCTX + 2, V) + struct.pack(f"<{NCTX}H", *top))
+                for c in range(NCTX + 2):
+                    fm.write(bytes(codes[c][0]))
+            if os.environ.get("E14_SAVE_ONLY"):
+                print("saved", os.environ["E14_SAVE_MODEL"], flush=True)
+                return
         static = lengths_from([g.get(s, 0) + 1 for s in range(V)])
         len_bytes = 1 if L <= 255 else 2
         meta = 12 / 128 + 2 + len_bytes

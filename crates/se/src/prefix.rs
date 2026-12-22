@@ -202,47 +202,192 @@ impl Code {
         Ok(())
     }
 
+    /// One symbol from a bit buffer whose next code starts at bit 63: (symbol, code length).
+    #[inline]
+    fn step(&self, buf: u64) -> Option<(u16, u32)> {
+        let e = self.table[(buf >> (64 - TABLE_BITS)) as usize];
+        if e != 0 {
+            return Some(((e >> 8) as u16, e & 0xff));
+        }
+        for l in (TABLE_BITS + 1)..=self.max_len as u32 {
+            let code = (buf >> (64 - l)) as u32;
+            let d = code.wrapping_sub(self.first[l as usize]);
+            if d < self.count[l as usize] {
+                return Some((self.sorted[(self.offset[l as usize] + d) as usize], l));
+            }
+        }
+        None
+    }
+
     /// Decodes exactly `n` symbols from `bytes` into `out` (cleared first). Fails if the bytes run out.
     pub fn decode(&self, bytes: &[u8], n: usize, out: &mut Vec<u16>) -> Result<()> {
-        out.clear();
-        let total = bytes.len() * 8;
-        let (mut pos, mut buf, mut have, mut next) = (0usize, 0u64, 0u32, 0usize);
-        for _ in 0..n {
-            // keep at least 32 bits buffered (zeros past the end; the bit count catches a short payload)
-            while have <= 56 {
-                let b = if next < bytes.len() { bytes[next] } else { 0 };
-                next += 1;
-                buf |= (b as u64) << (56 - have);
-                have += 8;
+        decode_with(bytes, n, out, |_| self)
+    }
+}
+
+/// The bit loop shared by both models: `pick(previous symbol)` gives the code for the next one.
+fn decode_with<'a>(
+    bytes: &[u8],
+    n: usize,
+    out: &mut Vec<u16>,
+    pick: impl Fn(Option<u16>) -> &'a Code,
+) -> Result<()> {
+    out.clear();
+    let total = bytes.len() * 8;
+    let (mut pos, mut buf, mut have, mut next) = (0usize, 0u64, 0u32, 0usize);
+    let mut prev = None;
+    for _ in 0..n {
+        // keep at least 32 bits buffered (zeros past the end; the bit count catches a short payload)
+        while have <= 56 {
+            let b = if next < bytes.len() { bytes[next] } else { 0 };
+            next += 1;
+            buf |= (b as u64) << (56 - have);
+            have += 8;
+        }
+        let (sym, len) = pick(prev)
+            .step(buf)
+            .context("invalid code in prefix payload")?;
+        pos += len as usize;
+        ensure!(pos <= total, "prefix payload ends inside a code");
+        out.push(sym);
+        prev = Some(sym);
+        buf <<= len;
+        have -= len;
+    }
+    Ok(())
+}
+
+/// E14b's order-1 context model: one canonical code per context; the context of a token is its predecessor if that
+/// is one of the model's listed tokens, OTHER if not, START for a page's first token. Stored as written by
+/// python/e14.py (`SECM`, u32 contexts, u32 vocabulary, contexts-2 u16 tokens, contexts x vocabulary u8 lengths).
+pub struct ContextModel {
+    codes: Vec<Code>,
+    ctx_of: Vec<u16>,
+    raw: Vec<u8>,
+}
+
+impl ContextModel {
+    pub fn from_bytes(raw: &[u8]) -> Result<Self> {
+        ensure!(
+            raw.len() >= 12 && &raw[..4] == b"SECM",
+            "not a context model"
+        );
+        let n = u32::from_le_bytes(raw[4..8].try_into()?) as usize;
+        let v = u32::from_le_bytes(raw[8..12].try_into()?) as usize;
+        ensure!(n >= 2 && v > 0 && v <= 1 << 16, "bad context model header");
+        let toks_at = 12;
+        let lens_at = toks_at + 2 * (n - 2);
+        ensure!(
+            raw.len() == lens_at + n * v,
+            "context model size does not match its header"
+        );
+        let mut ctx_of = vec![1u16; v];
+        for i in 0..n - 2 {
+            let t = u16::from_le_bytes([raw[toks_at + 2 * i], raw[toks_at + 2 * i + 1]]) as usize;
+            ensure!(t < v, "context token {t} outside the vocabulary");
+            ctx_of[t] = (i + 2) as u16;
+        }
+        let codes = (0..n)
+            .map(|c| Code::new(&raw[lens_at + c * v..lens_at + (c + 1) * v]))
+            .collect::<Result<Vec<_>>>()?;
+        Ok(Self {
+            codes,
+            ctx_of,
+            raw: raw.to_vec(),
+        })
+    }
+
+    #[inline]
+    fn code_for(&self, prev: Option<u16>) -> &Code {
+        &self.codes[match prev {
+            None => 0,
+            Some(p) => self.ctx_of.get(p as usize).copied().unwrap_or(1) as usize,
+        }]
+    }
+
+    fn encode(&self, tokens: &[u16], out: &mut Vec<u8>) -> Result<()> {
+        // codes change with the context, so encode symbol by symbol into one bit stream
+        let (mut acc, mut nbits) = (0u64, 0u32);
+        let mut prev = None;
+        for &t in tokens {
+            let c = self.code_for(prev);
+            let l = *c
+                .lens
+                .get(t as usize)
+                .with_context(|| format!("token {t} is outside the vocabulary"))?
+                as u32;
+            ensure!(l > 0, "token {t} has no code in its context");
+            acc = (acc << l) | c.codes[t as usize] as u64;
+            nbits += l;
+            while nbits >= 8 {
+                nbits -= 8;
+                out.push((acc >> nbits) as u8);
             }
-            let e = self.table[(buf >> (64 - TABLE_BITS)) as usize];
-            let (sym, len) = if e != 0 {
-                ((e >> 8) as u16, e & 0xff)
-            } else {
-                let mut found = None;
-                for l in (TABLE_BITS + 1)..=self.max_len as u32 {
-                    let code = (buf >> (64 - l)) as u32;
-                    let d = code.wrapping_sub(self.first[l as usize]);
-                    if d < self.count[l as usize] {
-                        found = Some((self.sorted[(self.offset[l as usize] + d) as usize], l));
-                        break;
-                    }
-                }
-                found.context("invalid code in prefix payload")?
-            };
-            pos += len as usize;
-            ensure!(pos <= total, "prefix payload ends inside a code");
-            out.push(sym);
-            buf <<= len;
-            have -= len;
+            acc &= (1u64 << nbits) - 1;
+            prev = Some(t);
+        }
+        if nbits > 0 {
+            out.push((acc << (8 - nbits)) as u8);
         }
         Ok(())
     }
 }
 
+/// How a store's tokens are coded: E12a's single static code (format version 1) or E14b's context model (version 2).
+pub enum Model {
+    Static(Code),
+    Context(ContextModel),
+}
+
+impl Model {
+    pub fn encode(&self, tokens: &[u16], out: &mut Vec<u8>) -> Result<()> {
+        match self {
+            Model::Static(c) => c.encode(tokens, out),
+            Model::Context(m) => m.encode(tokens, out),
+        }
+    }
+
+    pub fn decode(&self, bytes: &[u8], n: usize, out: &mut Vec<u16>) -> Result<()> {
+        match self {
+            Model::Static(c) => c.decode(bytes, n, out),
+            Model::Context(m) => decode_with(bytes, n, out, |prev| m.code_for(prev)),
+        }
+    }
+
+    /// The bytes stored in the file's codebook area.
+    pub fn stored(&self) -> &[u8] {
+        match self {
+            Model::Static(c) => &c.lens,
+            Model::Context(m) => &m.raw,
+        }
+    }
+
+    fn version(&self) -> u32 {
+        match self {
+            Model::Static(_) => 1,
+            Model::Context(_) => 2,
+        }
+    }
+
+    fn max_len(&self) -> u8 {
+        match self {
+            Model::Static(c) => c.max_len,
+            Model::Context(m) => m.codes.iter().map(|c| c.max_len).max().unwrap_or(0),
+        }
+    }
+
+    fn from_stored(version: u32, bytes: &[u8]) -> Result<Self> {
+        match version {
+            1 => Ok(Model::Static(Code::new(bytes)?)),
+            2 => Ok(Model::Context(ContextModel::from_bytes(bytes)?)),
+            v => bail!("prefix store version {v} is not supported"),
+        }
+    }
+}
+
 /// Writes a `prefix.sepx` page by page.
 pub struct PrefixWriter {
-    code: Code,
+    model: Model,
     tokenizer: u64,
     max_tokens: usize,
     group: usize,
@@ -257,8 +402,17 @@ impl PrefixWriter {
             (1..=255).contains(&max_tokens),
             "max tokens {max_tokens} must fit a u8"
         );
+        Self::with_model(Model::Static(Code::new(lens)?), tokenizer_id, max_tokens)
+    }
+
+    /// A writer for any model (E14b: `Model::Context`).
+    pub fn with_model(model: Model, tokenizer_id: u64, max_tokens: usize) -> Result<Self> {
+        ensure!(
+            (1..=255).contains(&max_tokens),
+            "max tokens {max_tokens} must fit a u8"
+        );
         Ok(Self {
-            code: Code::new(lens)?,
+            model,
             tokenizer: tokenizer_id,
             max_tokens,
             group: 128,
@@ -279,7 +433,7 @@ impl PrefixWriter {
         ensure!(self.starts.len() < u32::MAX as usize, "too many pages");
         self.starts.push(self.payload.len() as u64);
         self.counts.push(tokens.len() as u8);
-        self.code.encode(tokens, &mut self.payload)
+        self.model.encode(tokens, &mut self.payload)
     }
 
     pub fn finish(self, path: &Path) -> Result<FileStats> {
@@ -318,16 +472,16 @@ impl PrefixWriter {
                 }
             }
         }
-        let lens = self.code.lengths();
+        let lens = self.model.stored();
         let mut h = Vec::with_capacity(HEADER);
         h.extend_from_slice(MAGIC);
         for x in [
-            VERSION,
+            self.model.version(),
             n as u32,
             self.group as u32,
             lens.len() as u32,
             self.max_tokens as u32,
-            self.code.max_len as u32,
+            self.model.max_len() as u32,
         ] {
             h.extend_from_slice(&x.to_le_bytes());
         }
@@ -373,7 +527,7 @@ pub struct FileStats {
 /// A memory-mapped `prefix.sepx`, read one page at a time.
 pub struct PrefixStore {
     map: Mmap,
-    code: Code,
+    model: Model,
     pub pages: usize,
     pub tokenizer: u64,
     pub max_tokens: usize,
@@ -398,8 +552,8 @@ impl PrefixStore {
         let u64_at = |i: usize| u64::from_le_bytes(map[i..i + 8].try_into().unwrap());
         let version = u32_at(4) as u32;
         ensure!(
-            version == VERSION,
-            "prefix store version {version}, expected {VERSION}"
+            version == VERSION || version == 2,
+            "prefix store version {version} is not supported"
         );
         let (pages, group, vocab, max_tokens, max_len) =
             (u32_at(8), u32_at(12), u32_at(16), u32_at(20), u32_at(24));
@@ -425,14 +579,14 @@ impl PrefixStore {
             fnv1a(lens) == codebook_id,
             "codebook does not match its identity"
         );
-        let code = Code::new(lens)?;
+        let model = Model::from_stored(version, lens)?;
         ensure!(
-            code.max_len as usize == max_len,
+            model.max_len() as usize == max_len,
             "longest code does not match the header"
         );
         let s = Self {
             map,
-            code,
+            model,
             pages,
             tokenizer,
             max_tokens,
@@ -504,7 +658,7 @@ impl PrefixStore {
     pub fn get(&self, d: usize, out: &mut Vec<u16>) -> Result<()> {
         let (a, b) = self.span(d)?;
         let n = self.count(d);
-        self.code
+        self.model
             .decode(&self.map[self.payload_at + a..self.payload_at + b], n, out)
             .with_context(|| format!("page {d}"))
     }
@@ -518,8 +672,8 @@ impl PrefixStore {
         ))
     }
 
-    pub fn code(&self) -> &Code {
-        &self.code
+    pub fn model(&self) -> &Model {
+        &self.model
     }
 }
 
@@ -672,5 +826,102 @@ mod tests {
         assert_eq!(out, vec![0, 1, 2, 3, 0, 1, 2, 3]);
         assert!(c.decode(&bytes[..1], 8, &mut out).is_err());
         assert!(Code::new(&[1, 1, 1]).is_err()); // over-full: Kraft sum > 1
+    }
+}
+
+#[cfg(test)]
+mod context_tests {
+    use super::*;
+
+    #[test]
+    fn context_model_round_trip_and_validation() {
+        // a 3-context model over a 300-symbol vocabulary: START, OTHER, and context "token 5"
+        let v = 300usize;
+        let flat = code_lengths(&vec![1u64; v]);
+        let skewed = code_lengths(
+            &(0..v as u64)
+                .map(|i| if i == 7 { 1 << 30 } else { 1 })
+                .collect::<Vec<_>>(),
+        );
+        let mut raw = b"SECM".to_vec();
+        raw.extend_from_slice(&3u32.to_le_bytes());
+        raw.extend_from_slice(&(v as u32).to_le_bytes());
+        raw.extend_from_slice(&5u16.to_le_bytes());
+        for l in [&flat, &flat, &skewed] {
+            raw.extend_from_slice(l);
+        }
+        let m = ContextModel::from_bytes(&raw).unwrap();
+        let pages: Vec<Vec<u16>> = vec![
+            vec![],
+            vec![5, 7, 5, 7, 7, 299, 0],
+            (0..255).map(|i| (i * 7 % v) as u16).collect(),
+            vec![5; 200],
+        ];
+        let dir = std::env::temp_dir().join(format!("se-prefix-ctx-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let path = dir.join("c.sepx");
+        let mut w = PrefixWriter::with_model(Model::Context(m), 9, 255).unwrap();
+        for p in &pages {
+            w.push(p).unwrap();
+        }
+        w.finish(&path).unwrap();
+        let s = PrefixStore::open(&path).unwrap();
+        let mut out = Vec::new();
+        for (d, p) in pages.iter().enumerate() {
+            s.get(d, &mut out).unwrap();
+            assert_eq!(&out, p, "page {d}");
+        }
+        // malformed models are refused
+        assert!(ContextModel::from_bytes(&raw[..raw.len() - 1]).is_err());
+        let mut bad = raw.clone();
+        bad[12] = 0xff;
+        bad[13] = 0xff; // context token outside the vocabulary
+        assert!(ContextModel::from_bytes(&bad).is_err());
+        std::fs::remove_dir_all(dir).unwrap();
+    }
+
+    #[test]
+    fn boundary_lengths_round_trip() {
+        let vocab = 30522;
+        let lens = code_lengths(&vec![1u64; vocab]);
+        let dir = std::env::temp_dir().join(format!("se-prefix-b-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let path = dir.join("b.sepx");
+        let mut w = PrefixWriter::new(&lens, 0, 255).unwrap();
+        let ls = [0usize, 1, 95, 96, 191, 192, 193, 208, 216, 224, 240, 255];
+        let mut seed = 3u64;
+        let pages: Vec<Vec<u16>> = ls
+            .iter()
+            .map(|&n| {
+                (0..n)
+                    .map(|_| {
+                        seed = seed.wrapping_mul(6364136223846793005).wrapping_add(1);
+                        ((seed >> 33) % vocab as u64) as u16
+                    })
+                    .collect()
+            })
+            .collect();
+        for p in &pages {
+            w.push(p).unwrap();
+        }
+        assert!(
+            w.push(&vec![1u16; 256]).is_err(),
+            "over the maximum is refused"
+        );
+        w.finish(&path).unwrap();
+        let s = PrefixStore::open(&path).unwrap();
+        let mut out = Vec::new();
+        for (d, p) in pages.iter().enumerate() {
+            s.get(d, &mut out).unwrap();
+            assert_eq!(&out, p, "length {}", ls[d]);
+        }
+        // a corrupted offset is refused at open
+        let mut bytes = std::fs::read(&path).unwrap();
+        let table_at = HEADER + vocab;
+        bytes[table_at] = 0xff;
+        bytes[table_at + 1] = 0xff;
+        std::fs::write(dir.join("o.sepx"), &bytes).unwrap();
+        assert!(PrefixStore::open(&dir.join("o.sepx")).is_err());
+        std::fs::remove_dir_all(dir).unwrap();
     }
 }

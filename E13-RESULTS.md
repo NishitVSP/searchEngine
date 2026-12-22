@@ -68,3 +68,33 @@ Pre-registration: [E13.md](E13.md) (commits 72f9841, b754d01).
 \* The review set these size intervals before the sizes were measured; the sizes were measured before E13.md was committed.
 
 Totals: 24 held, 2 missed (both on the optimistic side), 2 untested.
+
+## E13g in Rust: the 255-context store and query-time selection (22 Dec 2026)
+
+Run with [scripts/e13-rust.sh](scripts/e13-rust.sh); outputs in [runs/phase13-e13/rust](runs/phase13-e13/rust). Times are from the laptop (i5-12450H, one thread).
+
+**Context-coded store.** `se prefix-build --context-model` writes format version 2. The frozen 255-context model from E14b is stored in the file: 7.84 MB, sha256 39c81e26…; the decoder reads both versions.
+
+| Third FineWeb sample (rows 200k-300k, 240 tokens) | Value |
+|---|---:|
+| Pages decoded exactly | 100,000 of 100,000 |
+| File bytes | 33,631,395 |
+| Bytes per page at a 105M-page shard (model counted once per shard) | **257.94** (Python: 257.94) |
+| 160 random pages per request: total / p99 | 1.42 / 3.07 ms |
+| Decode CPU per request | 1.33 ms |
+| Major faults per request | 0.0002 |
+
+**Selection.** `se e13-select` is a Rust port of `lead_plus_evidence` (crates/se/src/evidence.rs). Each request decodes the candidates' stored 240 tokens and picks what the judge reads.
+
+| DL19 + DL20 document candidates (88 queries, 14,080 pairs) | Value |
+|---|---:|
+| Selections identical to Python | **14,080 of 14,080** (2,325 changed from the first 192 tokens in both) |
+| Selection CPU per 160-page request, 5 runs | 2.35-2.91 ms (p99 5.4-7.1 ms) |
+| Decode per 160-page request (long document pages) | 2.16-2.64 ms |
+| First version, analyzing every word again | 11.5 ms per request |
+
+Words are analyzed once and cached as interned stem ids. Query terms are then matched by scanning the query's few stem ids.
+
+**Cost.** A miss now costs about 2.41 + 2.6 + 2.6 = 7.6 ms of coordinator CPU. The price stays the same: at 50 q/s the router fleet is 3 servers at 2.41 ms and still 3 at 10 ms. The E13g bill is still **$29,525**.
+
+Python selection took about 3.7 ms per pair, which is why the Rust port was needed. Before it, the E13g price rested on code that would have needed about 590 ms per request.
