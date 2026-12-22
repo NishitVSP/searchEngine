@@ -8,6 +8,7 @@ usage:
   e10_models.py exchange POOLS OUT_DIR              L (literal pool) and E10 (after exchange) pre-judge runs
   e10_models.py judge QUERIES RUNS... --out SCORES  MiniLM logits for every unique (qid, page) of the runs
   e10_models.py rank SCORES RUN OUT                 a pre-judge run re-ordered by the judge (ties: earlier slot)
+  e10_models.py bench OUT.json                      judge pairs/s on the GPU (addendum section 4 protocol)
 """
 
 import argparse
@@ -233,6 +234,42 @@ def judge(queries, runs, out, batch=32):
                 print(f"{i + len(chunk):,}/{len(todo):,} pairs", flush=True)
 
 
+def bench(out, requests=100, trials=5, per_request=5, batch=32):
+    """Judge throughput per E10-ADDENDUM section 4: padded 128 tokens, fp16 CUDA, five batches of 32 per
+    request (160 pairs), 20 warm-up requests, then `trials` timed runs of `requests` requests, synchronized."""
+    import time
+    import torch
+    tok, model = load(JUDGE, JUDGE_REV, "AutoModelForSequenceClassification")
+    model = model.to("cuda").half()
+    g = torch.Generator().manual_seed(10101)
+    ids = torch.randint(1000, 29000, (batch, 128), generator=g).cuda()
+    ids[:, 0], ids[:, 30], ids[:, 127] = tok.cls_token_id, tok.sep_token_id, tok.sep_token_id
+    types = torch.zeros_like(ids)
+    types[:, 31:] = 1
+    mask = torch.ones_like(ids)
+
+    def request():
+        for _ in range(per_request):
+            model(input_ids=ids, attention_mask=mask, token_type_ids=types).logits.float().cpu()
+
+    with torch.inference_mode():
+        for _ in range(20):
+            request()
+        torch.cuda.synchronize()
+        rates = []
+        for _ in range(trials):
+            t = time.perf_counter()
+            for _ in range(requests):
+                request()
+            torch.cuda.synchronize()
+            rates.append(requests * per_request * batch / (time.perf_counter() - t))
+    rep = {"pairs_per_s_trials": rates, "pairs_per_s_median": float(np.median(rates)),
+           "gpu": torch.cuda.get_device_name(0), "batch": batch, "pairs_per_request": per_request * batch,
+           "ms_per_request_median": per_request * batch / float(np.median(rates)) * 1000}
+    Path(out).write_text(json.dumps(rep, indent=1))
+    print(json.dumps(rep), flush=True)
+
+
 def rank(scores, run, out):
     s = {}
     for l in open(scores):
@@ -267,6 +304,8 @@ if __name__ == "__main__":
         exchange(a.args[0], a.args[1])
     elif a.cmd == "judge":
         judge(a.queries, a.args, a.out)
+    elif a.cmd == "bench":
+        bench(a.args[0])
     elif a.cmd == "rank":
         rank(a.args[0], a.args[1], a.args[2])
     else:
