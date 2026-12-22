@@ -12,6 +12,7 @@
 pub mod analysis;
 pub mod build;
 pub mod codec;
+pub mod e10;
 pub mod format;
 pub mod index;
 pub mod merge;

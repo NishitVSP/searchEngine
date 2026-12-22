@@ -21,7 +21,7 @@ Status: **Phase 3 (GitHub part) done: 105M pages on 20 free runners.** Numbers i
 **Page vectors (E7, [REPRESENTATIONS.md](REPRESENTATIONS.md)):** a small embedding model beats BM25 by 0.16-0.22 nDCG@10 on all 8.8M MS MARCO passages, and re-ranking BM25's candidates with stored page vectors matches it without a vector index.
 - 1-bit vectors (48 bytes a page) re-ranking BM25's top 100 over 1/16 of the index beat *exhaustive* BM25 on every set, for $27,256/month at 50 queries/s, less than the base case.
 - Read like for like (routed vs the same ranker over the whole index), the hybrid costs $48.5k.
-- On 138M real passages (MS MARCO v2, E7f-E7g) it still beats BM25 by 0.16-0.19 nDCG@10, and re-ranking the top 200 keeps its lead above the pre-set bar out to 100B. Built into the engine (`se search --sketch`), it costs **$32,395/month at 50 queries/s** for 1/16 of the index: 8% over budget, and under $30k to 44 queries/s.
+- On 138M real passages (MS MARCO v2, E7f-E7g) it still beats BM25 by 0.16-0.19 nDCG@10, and re-ranking the top 200 keeps its lead above the pre-set bar out to 100B. Built into the engine (`se search --sketch`), it costs **$31,492/month at 50 queries/s** for 1/16 of the index: 5% over budget, and under $30k to 46 queries/s.
 
 Learned term weights score better (+0.10 nDCG@10 on TREC DL19 documents) at 0.43x the index bytes, but their query time grows faster with shard size (E4e), so they are not in the base case. The crawl inputs are now measured from Common Crawl ([CRAWL.md](CRAWL.md)): 50 KB per fetch, 80 outlinks and 180 bytes of link text per page, and parsing far from a bottleneck. Phase 4 ([LEARNED.md](LEARNED.md)):
 - Published learned sparse models (E4a) run in our engine.

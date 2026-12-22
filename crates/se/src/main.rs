@@ -188,6 +188,33 @@ enum Cmd {
         #[arg(long, default_value_t = 10)]
         k: usize,
     },
+    /// E10 stage 0: analyzed query stems (with spans and df) or vocabulary word stems, as JSONL.
+    E10Analyze {
+        #[arg(long)]
+        index: PathBuf,
+        /// Queries TSV (qid<TAB>text): one line per query with its stems.
+        #[arg(long)]
+        queries: Option<PathBuf>,
+        /// One word per line: its single stem (or null) and df.
+        #[arg(long)]
+        words: Option<PathBuf>,
+        #[arg(long)]
+        out: PathBuf,
+    },
+    /// E10 stage 0: exact literal and alternative pools (E10.md B3) for proposals
+    /// (JSONL: qid, stems, weights, t_index, x), by full decoding. JSONL out.
+    E10Pools {
+        #[arg(long)]
+        index: PathBuf,
+        #[arg(long)]
+        proposals: PathBuf,
+        #[arg(long, default_value_t = 160)]
+        k: usize,
+        #[arg(long)]
+        out: PathBuf,
+        #[arg(long, default_value_t = default_threads())]
+        threads: usize,
+    },
     /// Write sketch.bin: each page's 1-bit embedding code, in internal doc order, from packed codes
     /// (.npy uint8, rows x bytes; row r = external id r, or ids[r] with --ids).
     Sketch {
@@ -779,6 +806,91 @@ fn main() -> Result<()> {
         Cmd::Kth { index, k } => {
             let n = se::index::write_kth(&index, k)?;
             println!("{{\"lists\": {n}}}");
+        }
+        Cmd::E10Analyze {
+            index,
+            queries,
+            words,
+            out,
+        } => {
+            let ix = Index::open(&index)?;
+            let mut w = BufWriter::new(File::create(&out)?);
+            if let Some(q) = queries {
+                for (qid, text) in read_queries(&q)? {
+                    let stems = se::e10::analyze_query(&ix, &text);
+                    writeln!(
+                        w,
+                        "{}",
+                        serde_json::json!({"qid": qid, "text": text, "stems": stems})
+                    )?;
+                }
+            }
+            if let Some(words) = words {
+                for line in open_lines(&words)?.lines() {
+                    let word = line?;
+                    let r = se::e10::analyze_word(&ix, word.trim());
+                    writeln!(
+                        w,
+                        "{}",
+                        serde_json::json!({"word": word.trim(), "stem": r.as_ref().map(|x| &x.0), "df": r.map_or(0, |x| x.1)})
+                    )?;
+                }
+            }
+            w.flush()?;
+            println!("{{\"docs\": {}}}", ix.meta.docs);
+        }
+        Cmd::E10Pools {
+            index,
+            proposals,
+            k,
+            out,
+            threads,
+        } => {
+            let ix = Index::open(&index)?;
+            let props: Vec<serde_json::Value> = open_lines(&proposals)?
+                .lines()
+                .map(|l| Ok(serde_json::from_str(&l?)?))
+                .collect::<Result<_>>()?;
+            let pool = rayon::ThreadPoolBuilder::new()
+                .num_threads(threads)
+                .build()?;
+            let rows: Vec<String> = pool.install(|| {
+                props
+                    .par_iter()
+                    .map(|p| {
+                        let stems: Vec<String> = p["stems"].as_array().map_or(vec![], |a| {
+                            a.iter()
+                                .filter_map(|v| v.as_str().map(str::to_owned))
+                                .collect()
+                        });
+                        let weights: Vec<u32> = p["weights"].as_array().map_or(vec![], |a| {
+                            a.iter()
+                                .filter_map(|v| v.as_u64().map(|x| x as u32))
+                                .collect()
+                        });
+                        let t = p["t_index"].as_u64().map(|x| x as usize);
+                        let x = p["x"].as_str();
+                        let (pp, aa) = se::e10::pools(&ix, &stems, &weights, t, x, k);
+                        let enc = |v: &[se::e10::PoolEntry]| {
+                            v.iter()
+                                .map(|e| {
+                                    serde_json::json!([
+                                        e.ext, e.doc, e.score, e.mask, e.has_t, e.has_x
+                                    ])
+                                })
+                                .collect::<Vec<_>>()
+                        };
+                        serde_json::json!({"qid": p["qid"], "p": enc(&pp), "a": enc(&aa)})
+                            .to_string()
+                    })
+                    .collect()
+            });
+            let mut w = BufWriter::new(File::create(&out)?);
+            for r in rows {
+                writeln!(w, "{r}")?;
+            }
+            w.flush()?;
+            println!("{{\"queries\": {}}}", props.len());
         }
         Cmd::Sketch { index, codes, ids } => {
             let ix = Index::open(&index)?;

@@ -13,10 +13,10 @@ from ir_measures import nDCG, RR, R
 
 
 def quality(run, qrels, rel):
-    ms = [nDCG @ 10, RR(rel=rel) @ 10, RR(rel=rel) @ 100, R(rel=rel) @ 100, R(rel=rel) @ 1000]
+    ms = [nDCG @ 10, RR(rel=rel) @ 10, RR(rel=rel) @ 100, R(rel=rel) @ 100, R(rel=rel) @ 160, R(rel=rel) @ 1000]
     agg = ir_measures.calc_aggregate(ms, ir_measures.read_trec_qrels(qrels), ir_measures.read_trec_run(run))
     return {"nDCG@10": agg[nDCG @ 10], "MRR@10": agg[RR(rel=rel) @ 10], "MRR@100": agg[RR(rel=rel) @ 100],
-            "R@100": agg[R(rel=rel) @ 100], "R@1000": agg[R(rel=rel) @ 1000]}
+            "R@100": agg[R(rel=rel) @ 100], "R@160": agg[R(rel=rel) @ 160], "R@1000": agg[R(rel=rel) @ 1000]}
 
 
 def nav_hit_at_1(run, qrels):
