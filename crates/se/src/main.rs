@@ -49,7 +49,7 @@ enum Cmd {
         #[arg(long, default_value_t = 2048)]
         mem_mb: usize,
         /// BM25F field as name:weight:b, or name:weight:b:sep for a separately scored field
-        /// (repeatable). Fields: text (or body), url, title, anchor, site, home.
+        /// (repeatable). Fields: text (or body), url, title, anchor, site, home, homet, concepts.
         #[arg(long = "field", default_values = ["text:1:0.4", "url:10:0.75"])]
         fields: Vec<String>,
         #[arg(long, default_value_t = 0.9)]

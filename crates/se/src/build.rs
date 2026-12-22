@@ -95,6 +95,10 @@ struct RawDoc<'a> {
     /// The site name's words on a site's root page (for per-term matching).
     #[serde(default, borrow)]
     homet: Cow<'a, str>,
+    /// Concept tokens from a page's embedding, each repeated by its quantized activation
+    /// (CONCEPTS.md), scored as a separate field next to the words.
+    #[serde(default, borrow)]
+    concepts: Cow<'a, str>,
     /// Learned sparse vector, term -> weight (Anserini's JsonVectorCollection).
     #[serde(default)]
     vector: Option<std::collections::HashMap<String, f64>>,
@@ -124,6 +128,7 @@ impl RawDoc<'_> {
             "site" => &self.site,
             "home" => &self.home,
             "homet" => &self.homet,
+            "concepts" => &self.concepts,
             _ => "",
         }
     }
