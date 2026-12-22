@@ -1,0 +1,1256 @@
+[
+ {
+  "pairs_s": 1683,
+  "label": "laptop measured",
+  "avg_qps": 50,
+  "load": "average",
+  "misses_s": 30.0,
+  "gpus": 7,
+  "one_down": false,
+  "arrivals": "Poisson",
+  "rho": 0.41476427298192003,
+  "wait_ms": [
+   0.0,
+   0.0,
+   20.60882873940955
+  ],
+  "total_ms": [
+   96.77833036244802,
+   96.77833036244802,
+   117.38715910185756
+  ],
+  "queue_mean": 0.015064902903605258,
+  "queue_p99": 1.0,
+  "queue_max": 7,
+  "stable": true
+ },
+ {
+  "pairs_s": 1683,
+  "label": "laptop measured",
+  "avg_qps": 50,
+  "load": "average",
+  "misses_s": 30.0,
+  "gpus": 7,
+  "one_down": false,
+  "arrivals": "bursty (c2=4)",
+  "rho": 0.41476427298192003,
+  "wait_ms": [
+   0.0,
+   28.75882581118676,
+   55.65125849765658
+  ],
+  "total_ms": [
+   96.77833036244802,
+   125.53715617363478,
+   152.4295888601046
+  ],
+  "queue_mean": 0.15904711140268155,
+  "queue_p99": 3.0,
+  "queue_max": 9,
+  "stable": true
+ },
+ {
+  "pairs_s": 1683,
+  "label": "laptop measured",
+  "avg_qps": 50,
+  "load": "average",
+  "misses_s": 30.0,
+  "gpus": 6,
+  "one_down": true,
+  "arrivals": "Poisson",
+  "rho": 0.48389165181224003,
+  "wait_ms": [
+   0.0,
+   10.660503054305053,
+   41.0884114789383
+  ],
+  "total_ms": [
+   96.77833036244802,
+   107.43883341675307,
+   137.8667418413863
+  ],
+  "queue_mean": 0.048537878944218585,
+  "queue_p99": 2.0,
+  "queue_max": 9,
+  "stable": true
+ },
+ {
+  "pairs_s": 1683,
+  "label": "laptop measured",
+  "avg_qps": 50,
+  "load": "average",
+  "misses_s": 30.0,
+  "gpus": 6,
+  "one_down": true,
+  "arrivals": "bursty (c2=4)",
+  "rho": 0.48389165181224003,
+  "wait_ms": [
+   0.0,
+   53.63384603791134,
+   92.64992462491739
+  ],
+  "total_ms": [
+   96.77833036244802,
+   150.41217640035936,
+   189.4282549873654
+  ],
+  "queue_mean": 0.4026200336217147,
+  "queue_p99": 5.0,
+  "queue_max": 12,
+  "stable": true
+ },
+ {
+  "pairs_s": 1683,
+  "label": "laptop measured",
+  "avg_qps": 50,
+  "load": "design peak (2x)",
+  "misses_s": 60.0,
+  "gpus": 7,
+  "one_down": false,
+  "arrivals": "Poisson",
+  "rho": 0.8295285459638401,
+  "wait_ms": [
+   2.74318386232153,
+   95.26991998416179,
+   150.8114174069491
+  ],
+  "total_ms": [
+   99.52151422476955,
+   192.0482503466098,
+   247.5897477693971
+  ],
+  "queue_mean": 1.3491771618761943,
+  "queue_p99": 10.0,
+  "queue_max": 19,
+  "stable": true
+ },
+ {
+  "pairs_s": 1683,
+  "label": "laptop measured",
+  "avg_qps": 50,
+  "load": "design peak (2x)",
+  "misses_s": 60.0,
+  "gpus": 7,
+  "one_down": false,
+  "arrivals": "bursty (c2=4)",
+  "rho": 0.8295285459638401,
+  "wait_ms": [
+   69.698121610827,
+   397.7655757524758,
+   701.7611021832234
+  ],
+  "total_ms": [
+   166.476451973275,
+   494.5439061149238,
+   798.5394325456715
+  ],
+  "queue_mean": 7.992162253659838,
+  "queue_p99": 50.0,
+  "queue_max": 87,
+  "stable": true
+ },
+ {
+  "pairs_s": 1683,
+  "label": "laptop measured",
+  "avg_qps": 50,
+  "load": "design peak (2x)",
+  "misses_s": 60.0,
+  "gpus": 6,
+  "one_down": true,
+  "arrivals": "Poisson",
+  "rho": 0.9677833036244801,
+  "wait_ms": [
+   162.2611557785234,
+   805.6077383407683,
+   1300.122789847694
+  ],
+  "total_ms": [
+   259.0394861409714,
+   902.3860687032163,
+   1396.9011202101422
+  ],
+  "queue_mean": 15.131530828179894,
+  "queue_p99": 80.0,
+  "queue_max": 104,
+  "stable": true
+ },
+ {
+  "pairs_s": 1683,
+  "label": "laptop measured",
+  "avg_qps": 50,
+  "load": "design peak (2x)",
+  "misses_s": 60.0,
+  "gpus": 6,
+  "one_down": true,
+  "arrivals": "bursty (c2=4)",
+  "rho": 0.9677833036244801,
+  "wait_ms": [
+   723.2688073970621,
+   2626.7279511259853,
+   3859.205570866097
+  ],
+  "total_ms": [
+   820.0471377595102,
+   2723.506281488433,
+   3955.9839012285447
+  ],
+  "queue_mean": 56.5236312155688,
+  "queue_p99": 239.0,
+  "queue_max": 318,
+  "stable": true
+ },
+ {
+  "pairs_s": 1683,
+  "label": "laptop measured",
+  "avg_qps": 50,
+  "summary": true,
+  "gpus_billed": 7,
+  "min_gpus_stable_at_peak": 6,
+  "min_gpus_p99_under_250ms_bursty_peak": 9
+ },
+ {
+  "pairs_s": 1683,
+  "label": "laptop measured",
+  "avg_qps": 100,
+  "load": "average",
+  "misses_s": 60.0,
+  "gpus": 13,
+  "one_down": false,
+  "arrivals": "Poisson",
+  "rho": 0.44666921705745233,
+  "wait_ms": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "total_ms": [
+   96.77833036244802,
+   96.77833036244802,
+   96.77833036244802
+  ],
+  "queue_mean": 0.005660222299837692,
+  "queue_p99": 0.0,
+  "queue_max": 8,
+  "stable": true
+ },
+ {
+  "pairs_s": 1683,
+  "label": "laptop measured",
+  "avg_qps": 100,
+  "load": "average",
+  "misses_s": 60.0,
+  "gpus": 13,
+  "one_down": false,
+  "arrivals": "bursty (c2=4)",
+  "rho": 0.44666921705745233,
+  "wait_ms": [
+   0.0,
+   9.67025816089516,
+   31.094215664306876
+  ],
+  "total_ms": [
+   96.77833036244802,
+   106.44858852334318,
+   127.87254602675489
+  ],
+  "queue_mean": 0.1121392738799922,
+  "queue_p99": 3.0,
+  "queue_max": 12,
+  "stable": true
+ },
+ {
+  "pairs_s": 1683,
+  "label": "laptop measured",
+  "avg_qps": 100,
+  "load": "average",
+  "misses_s": 60.0,
+  "gpus": 12,
+  "one_down": true,
+  "arrivals": "Poisson",
+  "rho": 0.48389165181224003,
+  "wait_ms": [
+   0.0,
+   0.0,
+   8.009880897304846
+  ],
+  "total_ms": [
+   96.77833036244802,
+   96.77833036244802,
+   104.78821125975287
+  ],
+  "queue_mean": 0.013826967723378464,
+  "queue_p99": 0.0,
+  "queue_max": 9,
+  "stable": true
+ },
+ {
+  "pairs_s": 1683,
+  "label": "laptop measured",
+  "avg_qps": 100,
+  "load": "average",
+  "misses_s": 60.0,
+  "gpus": 12,
+  "one_down": true,
+  "arrivals": "bursty (c2=4)",
+  "rho": 0.48389165181224003,
+  "wait_ms": [
+   0.0,
+   20.87130865152175,
+   41.885070947237224
+  ],
+  "total_ms": [
+   96.77833036244802,
+   117.64963901396978,
+   138.66340130968524
+  ],
+  "queue_mean": 0.21791807298131868,
+  "queue_p99": 4.0,
+  "queue_max": 16,
+  "stable": true
+ },
+ {
+  "pairs_s": 1683,
+  "label": "laptop measured",
+  "avg_qps": 100,
+  "load": "design peak (2x)",
+  "misses_s": 120.0,
+  "gpus": 13,
+  "one_down": false,
+  "arrivals": "Poisson",
+  "rho": 0.8933384341149047,
+  "wait_ms": [
+   6.904326024709917,
+   85.60404155923607,
+   135.36575303362497
+  ],
+  "total_ms": [
+   103.68265638715793,
+   182.38237192168407,
+   232.14408339607297
+  ],
+  "queue_mean": 2.572202713610727,
+  "queue_p99": 18.0,
+  "queue_max": 43,
+  "stable": true
+ },
+ {
+  "pairs_s": 1683,
+  "label": "laptop measured",
+  "avg_qps": 100,
+  "load": "design peak (2x)",
+  "misses_s": 120.0,
+  "gpus": 13,
+  "one_down": false,
+  "arrivals": "bursty (c2=4)",
+  "rho": 0.8933384341149047,
+  "wait_ms": [
+   72.65429456197126,
+   387.53865283702004,
+   547.1380934856096
+  ],
+  "total_ms": [
+   169.43262492441926,
+   484.31698319946804,
+   643.9164238480577
+  ],
+  "queue_mean": 14.686039694314017,
+  "queue_p99": 73.0,
+  "queue_max": 97,
+  "stable": true
+ },
+ {
+  "pairs_s": 1683,
+  "label": "laptop measured",
+  "avg_qps": 100,
+  "load": "design peak (2x)",
+  "misses_s": 120.0,
+  "gpus": 12,
+  "one_down": true,
+  "arrivals": "Poisson",
+  "rho": 0.9677833036244801,
+  "wait_ms": [
+   75.98613994150583,
+   427.8324153644917,
+   611.4607828365024
+  ],
+  "total_ms": [
+   172.76447030395383,
+   524.6107457269397,
+   708.2391131989505
+  ],
+  "queue_mean": 14.616320738710854,
+  "queue_p99": 75.0,
+  "queue_max": 104,
+  "stable": true
+ },
+ {
+  "pairs_s": 1683,
+  "label": "laptop measured",
+  "avg_qps": 100,
+  "load": "design peak (2x)",
+  "misses_s": 120.0,
+  "gpus": 12,
+  "one_down": true,
+  "arrivals": "bursty (c2=4)",
+  "rho": 0.9677833036244801,
+  "wait_ms": [
+   393.47405574596905,
+   2214.6872913943753,
+   2686.6815517602117
+  ],
+  "total_ms": [
+   490.25238610841706,
+   2311.465621756823,
+   2783.4598821226596
+  ],
+  "queue_mean": 76.9289060866994,
+  "queue_p99": 333.0,
+  "queue_max": 376,
+  "stable": false
+ },
+ {
+  "pairs_s": 1683,
+  "label": "laptop measured",
+  "avg_qps": 100,
+  "summary": true,
+  "gpus_billed": 13,
+  "min_gpus_stable_at_peak": 12,
+  "min_gpus_p99_under_250ms_bursty_peak": 16
+ },
+ {
+  "pairs_s": 2254,
+  "label": "GEX45 projected",
+  "avg_qps": 50,
+  "load": "average",
+  "misses_s": 30.0,
+  "gpus": 6,
+  "one_down": false,
+  "arrivals": "Poisson",
+  "rho": 0.363474578527063,
+  "wait_ms": [
+   0.0,
+   0.0,
+   14.329369813522266
+  ],
+  "total_ms": [
+   72.6949157054126,
+   72.6949157054126,
+   87.02428551893486
+  ],
+  "queue_mean": 0.01118517448459459,
+  "queue_p99": 0.0,
+  "queue_max": 5,
+  "stable": true
+ },
+ {
+  "pairs_s": 2254,
+  "label": "GEX45 projected",
+  "avg_qps": 50,
+  "load": "average",
+  "misses_s": 30.0,
+  "gpus": 6,
+  "one_down": false,
+  "arrivals": "bursty (c2=4)",
+  "rho": 0.363474578527063,
+  "wait_ms": [
+   0.0,
+   18.096516512935093,
+   38.686869397156556
+  ],
+  "total_ms": [
+   72.6949157054126,
+   90.7914322183477,
+   111.38178510256915
+  ],
+  "queue_mean": 0.09389478863422035,
+  "queue_p99": 2.0,
+  "queue_max": 6,
+  "stable": true
+ },
+ {
+  "pairs_s": 2254,
+  "label": "GEX45 projected",
+  "avg_qps": 50,
+  "load": "average",
+  "misses_s": 30.0,
+  "gpus": 5,
+  "one_down": true,
+  "arrivals": "Poisson",
+  "rho": 0.4361694942324756,
+  "wait_ms": [
+   0.0,
+   8.378694987413828,
+   32.24863847882944
+  ],
+  "total_ms": [
+   72.6949157054126,
+   81.07361069282642,
+   104.94355418424203
+  ],
+  "queue_mean": 0.03972594258827414,
+  "queue_p99": 1.0,
+  "queue_max": 7,
+  "stable": true
+ },
+ {
+  "pairs_s": 2254,
+  "label": "GEX45 projected",
+  "avg_qps": 50,
+  "load": "average",
+  "misses_s": 30.0,
+  "gpus": 5,
+  "one_down": true,
+  "arrivals": "bursty (c2=4)",
+  "rho": 0.4361694942324756,
+  "wait_ms": [
+   0.0,
+   39.35181145572674,
+   68.04462809913502
+  ],
+  "total_ms": [
+   72.6949157054126,
+   112.04672716113934,
+   140.73954380454762
+  ],
+  "queue_mean": 0.28049530526056826,
+  "queue_p99": 4.0,
+  "queue_max": 10,
+  "stable": true
+ },
+ {
+  "pairs_s": 2254,
+  "label": "GEX45 projected",
+  "avg_qps": 50,
+  "load": "design peak (2x)",
+  "misses_s": 60.0,
+  "gpus": 6,
+  "one_down": false,
+  "arrivals": "Poisson",
+  "rho": 0.726949157054126,
+  "wait_ms": [
+   0.0,
+   46.81094052739354,
+   78.50099240634465
+  ],
+  "total_ms": [
+   72.6949157054126,
+   119.50585623280614,
+   151.19590811175726
+  ],
+  "queue_mean": 0.5352351406323834,
+  "queue_p99": 6.0,
+  "queue_max": 12,
+  "stable": true
+ },
+ {
+  "pairs_s": 2254,
+  "label": "GEX45 projected",
+  "avg_qps": 50,
+  "load": "design peak (2x)",
+  "misses_s": 60.0,
+  "gpus": 6,
+  "one_down": false,
+  "arrivals": "bursty (c2=4)",
+  "rho": 0.726949157054126,
+  "wait_ms": [
+   26.9713792318953,
+   165.06840489412298,
+   270.29381528126595
+  ],
+  "total_ms": [
+   99.6662949373079,
+   237.76332059953558,
+   342.98873098667855
+  ],
+  "queue_mean": 3.3981862388050517,
+  "queue_p99": 22.0,
+  "queue_max": 43,
+  "stable": true
+ },
+ {
+  "pairs_s": 2254,
+  "label": "GEX45 projected",
+  "avg_qps": 50,
+  "load": "design peak (2x)",
+  "misses_s": 60.0,
+  "gpus": 5,
+  "one_down": true,
+  "arrivals": "Poisson",
+  "rho": 0.8723389884649512,
+  "wait_ms": [
+   22.0743110637045,
+   145.9860645790343,
+   224.6317697499195
+  ],
+  "total_ms": [
+   94.7692267691171,
+   218.6809802844469,
+   297.3266854553321
+  ],
+  "queue_mean": 2.3923838678528138,
+  "queue_p99": 15.0,
+  "queue_max": 33,
+  "stable": true
+ },
+ {
+  "pairs_s": 2254,
+  "label": "GEX45 projected",
+  "avg_qps": 50,
+  "load": "design peak (2x)",
+  "misses_s": 60.0,
+  "gpus": 5,
+  "one_down": true,
+  "arrivals": "bursty (c2=4)",
+  "rho": 0.8723389884649512,
+  "wait_ms": [
+   117.22991431838636,
+   615.516458482125,
+   967.5263288115186
+  ],
+  "total_ms": [
+   189.92483002379896,
+   688.2113741875376,
+   1040.2212445169312
+  ],
+  "queue_mean": 12.426798116478759,
+  "queue_p99": 66.0,
+  "queue_max": 132,
+  "stable": true
+ },
+ {
+  "pairs_s": 2254,
+  "label": "GEX45 projected",
+  "avg_qps": 50,
+  "summary": true,
+  "gpus_billed": 6,
+  "min_gpus_stable_at_peak": 5,
+  "min_gpus_p99_under_250ms_bursty_peak": 7
+ },
+ {
+  "pairs_s": 2254,
+  "label": "GEX45 projected",
+  "avg_qps": 100,
+  "load": "average",
+  "misses_s": 60.0,
+  "gpus": 10,
+  "one_down": false,
+  "arrivals": "Poisson",
+  "rho": 0.4361694942324756,
+  "wait_ms": [
+   0.0,
+   0.0,
+   5.231165492006117
+  ],
+  "total_ms": [
+   72.6949157054126,
+   72.6949157054126,
+   77.92608119741871
+  ],
+  "queue_mean": 0.01024181784562283,
+  "queue_p99": 0.0,
+  "queue_max": 7,
+  "stable": true
+ },
+ {
+  "pairs_s": 2254,
+  "label": "GEX45 projected",
+  "avg_qps": 100,
+  "load": "average",
+  "misses_s": 60.0,
+  "gpus": 10,
+  "one_down": false,
+  "arrivals": "bursty (c2=4)",
+  "rho": 0.4361694942324756,
+  "wait_ms": [
+   0.0,
+   13.289340980827546,
+   30.65198439123612
+  ],
+  "total_ms": [
+   72.6949157054126,
+   85.98425668624014,
+   103.34690009664872
+  ],
+  "queue_mean": 0.139376468295085,
+  "queue_p99": 3.0,
+  "queue_max": 11,
+  "stable": true
+ },
+ {
+  "pairs_s": 2254,
+  "label": "GEX45 projected",
+  "avg_qps": 100,
+  "load": "average",
+  "misses_s": 60.0,
+  "gpus": 9,
+  "one_down": true,
+  "arrivals": "Poisson",
+  "rho": 0.48463277136941735,
+  "wait_ms": [
+   0.0,
+   0.0,
+   15.926630091257772
+  ],
+  "total_ms": [
+   72.6949157054126,
+   72.6949157054126,
+   88.62154579667038
+  ],
+  "queue_mean": 0.026482854970928442,
+  "queue_p99": 1.0,
+  "queue_max": 8,
+  "stable": true
+ },
+ {
+  "pairs_s": 2254,
+  "label": "GEX45 projected",
+  "avg_qps": 100,
+  "load": "average",
+  "misses_s": 60.0,
+  "gpus": 9,
+  "one_down": true,
+  "arrivals": "bursty (c2=4)",
+  "rho": 0.48463277136941735,
+  "wait_ms": [
+   0.0,
+   24.61906810469826,
+   43.01600001476804
+  ],
+  "total_ms": [
+   72.6949157054126,
+   97.31398381011086,
+   115.71091572018064
+  ],
+  "queue_mean": 0.29855247904633914,
+  "queue_p99": 5.0,
+  "queue_max": 15,
+  "stable": true
+ },
+ {
+  "pairs_s": 2254,
+  "label": "GEX45 projected",
+  "avg_qps": 100,
+  "load": "design peak (2x)",
+  "misses_s": 120.0,
+  "gpus": 10,
+  "one_down": false,
+  "arrivals": "Poisson",
+  "rho": 0.8723389884649512,
+  "wait_ms": [
+   4.689429349582497,
+   69.32330581821589,
+   107.65094654539098
+  ],
+  "total_ms": [
+   77.3843450549951,
+   142.01822152362848,
+   180.34586225080358
+  ],
+  "queue_mean": 2.0424727893429853,
+  "queue_p99": 14.0,
+  "queue_max": 37,
+  "stable": true
+ },
+ {
+  "pairs_s": 2254,
+  "label": "GEX45 projected",
+  "avg_qps": 100,
+  "load": "design peak (2x)",
+  "misses_s": 120.0,
+  "gpus": 10,
+  "one_down": false,
+  "arrivals": "bursty (c2=4)",
+  "rho": 0.8723389884649512,
+  "wait_ms": [
+   56.5283585058296,
+   308.59770295128357,
+   437.6307016510866
+  ],
+  "total_ms": [
+   129.2232742112422,
+   381.29261865669616,
+   510.3256173564992
+  ],
+  "queue_mean": 11.872041152389254,
+  "queue_p99": 60.0,
+  "queue_max": 87,
+  "stable": true
+ },
+ {
+  "pairs_s": 2254,
+  "label": "GEX45 projected",
+  "avg_qps": 100,
+  "load": "design peak (2x)",
+  "misses_s": 120.0,
+  "gpus": 9,
+  "one_down": true,
+  "arrivals": "Poisson",
+  "rho": 0.9692655427388347,
+  "wait_ms": [
+   83.19048706471222,
+   449.2678377444008,
+   634.278297094852
+  ],
+  "total_ms": [
+   155.8854027701248,
+   521.9627534498134,
+   706.9732128002645
+  ],
+  "queue_mean": 15.748566845414677,
+  "queue_p99": 78.0,
+  "queue_max": 106,
+  "stable": true
+ },
+ {
+  "pairs_s": 2254,
+  "label": "GEX45 projected",
+  "avg_qps": 100,
+  "load": "design peak (2x)",
+  "misses_s": 120.0,
+  "gpus": 9,
+  "one_down": true,
+  "arrivals": "bursty (c2=4)",
+  "rho": 0.9692655427388347,
+  "wait_ms": [
+   425.0026722233997,
+   2334.290872421252,
+   2816.002290691866
+  ],
+  "total_ms": [
+   497.6975879288123,
+   2406.985788126665,
+   2888.697206397279
+  ],
+  "queue_mean": 81.82450076217569,
+  "queue_p99": 348.0,
+  "queue_max": 395,
+  "stable": false
+ },
+ {
+  "pairs_s": 2254,
+  "label": "GEX45 projected",
+  "avg_qps": 100,
+  "summary": true,
+  "gpus_billed": 10,
+  "min_gpus_stable_at_peak": 9,
+  "min_gpus_p99_under_250ms_bursty_peak": 12
+ },
+ {
+  "pairs_s": 10098,
+  "label": "x6 spec, optimistic",
+  "avg_qps": 50,
+  "load": "average",
+  "misses_s": 30.0,
+  "gpus": 2,
+  "one_down": false,
+  "arrivals": "Poisson",
+  "rho": 0.26332082590612,
+  "wait_ms": [
+   0.0,
+   6.38966004598841,
+   13.702860646924385
+  ],
+  "total_ms": [
+   17.554721727074668,
+   23.94438177306308,
+   31.257582373999053
+  ],
+  "queue_mean": 0.020884495532121263,
+  "queue_p99": 1.0,
+  "queue_max": 5,
+  "stable": true
+ },
+ {
+  "pairs_s": 10098,
+  "label": "x6 spec, optimistic",
+  "avg_qps": 50,
+  "load": "average",
+  "misses_s": 30.0,
+  "gpus": 2,
+  "one_down": false,
+  "arrivals": "bursty (c2=4)",
+  "rho": 0.26332082590612,
+  "wait_ms": [
+   0.0,
+   12.453492625320454,
+   20.806027954884033
+  ],
+  "total_ms": [
+   17.554721727074668,
+   30.00821435239512,
+   38.360749681958694
+  ],
+  "queue_mean": 0.08840050842592972,
+  "queue_p99": 2.0,
+  "queue_max": 5,
+  "stable": true
+ },
+ {
+  "pairs_s": 10098,
+  "label": "x6 spec, optimistic",
+  "avg_qps": 50,
+  "load": "average",
+  "misses_s": 30.0,
+  "gpus": 1,
+  "one_down": true,
+  "arrivals": "Poisson",
+  "rho": 0.52664165181224,
+  "wait_ms": [
+   1.4509535512843286,
+   38.856861353269764,
+   62.28967344321519
+  ],
+  "total_ms": [
+   19.005675278358996,
+   56.41158308034443,
+   79.84439517028986
+  ],
+  "queue_mean": 0.2869760818870339,
+  "queue_p99": 3.0,
+  "queue_max": 10,
+  "stable": true
+ },
+ {
+  "pairs_s": 10098,
+  "label": "x6 spec, optimistic",
+  "avg_qps": 50,
+  "load": "average",
+  "misses_s": 30.0,
+  "gpus": 1,
+  "one_down": true,
+  "arrivals": "bursty (c2=4)",
+  "rho": 0.52664165181224,
+  "wait_ms": [
+   16.196313755813208,
+   86.6238905810178,
+   137.67804663068839
+  ],
+  "total_ms": [
+   33.75103548288787,
+   104.17861230809247,
+   155.23276835776306
+  ],
+  "queue_mean": 1.0974414695149453,
+  "queue_p99": 7.0,
+  "queue_max": 15,
+  "stable": true
+ },
+ {
+  "pairs_s": 10098,
+  "label": "x6 spec, optimistic",
+  "avg_qps": 50,
+  "load": "design peak (2x)",
+  "misses_s": 60.0,
+  "gpus": 2,
+  "one_down": false,
+  "arrivals": "Poisson",
+  "rho": 0.52664165181224,
+  "wait_ms": [
+   0.0,
+   17.565877870197255,
+   30.371049881529192
+  ],
+  "total_ms": [
+   17.554721727074668,
+   35.12059959727192,
+   47.92577160860386
+  ],
+  "queue_mean": 0.21511926530109096,
+  "queue_p99": 3.0,
+  "queue_max": 10,
+  "stable": true
+ },
+ {
+  "pairs_s": 10098,
+  "label": "x6 spec, optimistic",
+  "avg_qps": 50,
+  "load": "design peak (2x)",
+  "misses_s": 60.0,
+  "gpus": 2,
+  "one_down": false,
+  "arrivals": "bursty (c2=4)",
+  "rho": 0.52664165181224,
+  "wait_ms": [
+   5.980905311389506,
+   42.64711610435938,
+   67.50054194331832
+  ],
+  "total_ms": [
+   23.535627038464174,
+   60.20183783143404,
+   85.05526367039299
+  ],
+  "queue_mean": 0.9754506191204079,
+  "queue_p99": 7.0,
+  "queue_max": 20,
+  "stable": true
+ },
+ {
+  "pairs_s": 10098,
+  "label": "x6 spec, optimistic",
+  "avg_qps": 50,
+  "load": "design peak (2x)",
+  "misses_s": 60.0,
+  "gpus": 1,
+  "one_down": true,
+  "arrivals": "Poisson",
+  "rho": 1.05328330362448,
+  "wait_ms": [
+   51431.9462716154,
+   94158.67714120282,
+   98269.93992255164
+  ],
+  "total_ms": [
+   51449.50099334247,
+   94176.2318629299,
+   98287.49464427872
+  ],
+  "queue_mean": 2971.150658475952,
+  "queue_p99": 5597.0,
+  "queue_max": 5646,
+  "stable": false
+ },
+ {
+  "pairs_s": 10098,
+  "label": "x6 spec, optimistic",
+  "avg_qps": 50,
+  "load": "design peak (2x)",
+  "misses_s": 60.0,
+  "gpus": 1,
+  "one_down": true,
+  "arrivals": "bursty (c2=4)",
+  "rho": 1.05328330362448,
+  "wait_ms": [
+   43290.25438407223,
+   93699.31658802643,
+   100829.19741266359
+  ],
+  "total_ms": [
+   43307.8091057993,
+   93716.87130975351,
+   100846.75213439067
+  ],
+  "queue_mean": 2676.9019461001058,
+  "queue_p99": 5743.0,
+  "queue_max": 5786,
+  "stable": false
+ },
+ {
+  "pairs_s": 10098,
+  "label": "x6 spec, optimistic",
+  "avg_qps": 50,
+  "summary": true,
+  "gpus_billed": 2,
+  "min_gpus_stable_at_peak": 2,
+  "min_gpus_p99_under_250ms_bursty_peak": 2
+ },
+ {
+  "pairs_s": 10098,
+  "label": "x6 spec, optimistic",
+  "avg_qps": 100,
+  "load": "average",
+  "misses_s": 60.0,
+  "gpus": 3,
+  "one_down": false,
+  "arrivals": "Poisson",
+  "rho": 0.3510944345414933,
+  "wait_ms": [
+   0.0,
+   4.643335959883643,
+   11.373623424174191
+  ],
+  "total_ms": [
+   17.554721727074668,
+   22.19805768695831,
+   28.92834515124886
+  ],
+  "queue_mean": 0.032913524952232244,
+  "queue_p99": 1.0,
+  "queue_max": 5,
+  "stable": true
+ },
+ {
+  "pairs_s": 10098,
+  "label": "x6 spec, optimistic",
+  "avg_qps": 100,
+  "load": "average",
+  "misses_s": 60.0,
+  "gpus": 3,
+  "one_down": false,
+  "arrivals": "bursty (c2=4)",
+  "rho": 0.3510944345414933,
+  "wait_ms": [
+   0.0,
+   11.534872828315201,
+   19.250285320968047
+  ],
+  "total_ms": [
+   17.554721727074668,
+   29.08959455538987,
+   36.80500704804271
+  ],
+  "queue_mean": 0.16864491110723556,
+  "queue_p99": 3.0,
+  "queue_max": 9,
+  "stable": true
+ },
+ {
+  "pairs_s": 10098,
+  "label": "x6 spec, optimistic",
+  "avg_qps": 100,
+  "load": "average",
+  "misses_s": 60.0,
+  "gpus": 2,
+  "one_down": true,
+  "arrivals": "Poisson",
+  "rho": 0.52664165181224,
+  "wait_ms": [
+   0.0,
+   17.565877870197255,
+   30.371049881529192
+  ],
+  "total_ms": [
+   17.554721727074668,
+   35.12059959727192,
+   47.92577160860386
+  ],
+  "queue_mean": 0.21511926530109096,
+  "queue_p99": 3.0,
+  "queue_max": 10,
+  "stable": true
+ },
+ {
+  "pairs_s": 10098,
+  "label": "x6 spec, optimistic",
+  "avg_qps": 100,
+  "load": "average",
+  "misses_s": 60.0,
+  "gpus": 2,
+  "one_down": true,
+  "arrivals": "bursty (c2=4)",
+  "rho": 0.52664165181224,
+  "wait_ms": [
+   5.980905311389506,
+   42.64711610435938,
+   67.50054194331832
+  ],
+  "total_ms": [
+   23.535627038464174,
+   60.20183783143404,
+   85.05526367039299
+  ],
+  "queue_mean": 0.9754506191204079,
+  "queue_p99": 7.0,
+  "queue_max": 20,
+  "stable": true
+ },
+ {
+  "pairs_s": 10098,
+  "label": "x6 spec, optimistic",
+  "avg_qps": 100,
+  "load": "design peak (2x)",
+  "misses_s": 120.0,
+  "gpus": 3,
+  "one_down": false,
+  "arrivals": "Poisson",
+  "rho": 0.7021888690829866,
+  "wait_ms": [
+   0.0,
+   22.063350684220495,
+   36.09617528047693
+  ],
+  "total_ms": [
+   17.554721727074668,
+   39.61807241129516,
+   53.65089700755159
+  ],
+  "queue_mean": 0.6089428846124184,
+  "queue_p99": 6.0,
+  "queue_max": 17,
+  "stable": true
+ },
+ {
+  "pairs_s": 10098,
+  "label": "x6 spec, optimistic",
+  "avg_qps": 100,
+  "load": "design peak (2x)",
+  "misses_s": 120.0,
+  "gpus": 3,
+  "one_down": false,
+  "arrivals": "bursty (c2=4)",
+  "rho": 0.7021888690829866,
+  "wait_ms": [
+   13.465214704240225,
+   75.54363861986533,
+   114.50155994492421
+  ],
+  "total_ms": [
+   31.019936431314893,
+   93.09836034694,
+   132.0562816719989
+  ],
+  "queue_mean": 3.335754961789252,
+  "queue_p99": 19.0,
+  "queue_max": 36,
+  "stable": true
+ },
+ {
+  "pairs_s": 10098,
+  "label": "x6 spec, optimistic",
+  "avg_qps": 100,
+  "load": "design peak (2x)",
+  "misses_s": 120.0,
+  "gpus": 2,
+  "one_down": true,
+  "arrivals": "Poisson",
+  "rho": 1.05328330362448,
+  "wait_ms": [
+   55012.05423719853,
+   91924.82834487373,
+   96277.7387368053
+  ],
+  "total_ms": [
+   55029.6089589256,
+   91942.38306660081,
+   96295.29345853238
+  ],
+  "queue_mean": 6093.382846360687,
+  "queue_p99": 10968.0,
+  "queue_max": 11068,
+  "stable": false
+ },
+ {
+  "pairs_s": 10098,
+  "label": "x6 spec, optimistic",
+  "avg_qps": 100,
+  "load": "design peak (2x)",
+  "misses_s": 120.0,
+  "gpus": 2,
+  "one_down": true,
+  "arrivals": "bursty (c2=4)",
+  "rho": 1.05328330362448,
+  "wait_ms": [
+   55976.82555921517,
+   107283.68388650798,
+   111285.08522627219
+  ],
+  "total_ms": [
+   55994.38028094224,
+   107301.23860823506,
+   111302.63994799927
+  ],
+  "queue_mean": 6643.749741268118,
+  "queue_p99": 12678.0,
+  "queue_max": 12902,
+  "stable": false
+ },
+ {
+  "pairs_s": 10098,
+  "label": "x6 spec, optimistic",
+  "avg_qps": 100,
+  "summary": true,
+  "gpus_billed": 3,
+  "min_gpus_stable_at_peak": 3,
+  "min_gpus_p99_under_250ms_bursty_peak": 3
+ }
+]

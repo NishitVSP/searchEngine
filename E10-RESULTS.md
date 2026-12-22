@@ -674,3 +674,38 @@ Run data: [runs/phase10-e10/stage5](runs/phase10-e10/stage5), per-repetition fil
 **Predictions (the second review's):**
 - Body-only 96 loses more than .010 on at least one set.
 - Body-only 192 is within .020 of body-only 480 on both sets.
+
+## W192 judge queues (second review, section 5): simulated, not measured
+
+[python/e10_queue.py](python/e10_queue.py); full table in [runs/phase10-e10/queue/w192.md](runs/phase10-e10/queue/w192.md).
+
+**Model:**
+- **Scheduling:** query-level. One GPU takes all 160 pairs of a miss as 5 batches of 32. There is no cross-query batching and no batching delay. A miss goes to the GPU with the least queued work, and each GPU serves in order.
+- **Service:** 160 / pairs per s + 1.71 ms of host work, deterministic.
+  - Pairs per s is GPU compute only, as the bench measures it: token ids already on the GPU.
+  - The 1.71 ms covers query tokenization, assembling 160 rows from stored token ids, and the transfer to the GPU. It was measured on the laptop at 192 tokens, p99 2.25 ms.
+- **Arrivals:** Poisson, plus a bursty case with hyperexponential gaps (c² = 4).
+- **GPU counts:** e10_cost.py's rule (average misses at 50% utilization, + 1 spare), and one fewer ("one down").
+- **Throughputs:**
+  - 1,683 pairs/s, laptop measured: a floor;
+  - 2,254, GEX45 projected;
+  - 10,098, the ×6 spec factor the cost model uses for page encoders: optimistic, unverified.
+
+| Judge pairs/s at 192 tokens | Average load | GPUs | Design peak (2×), Poisson: ρ, total p99 | Peak, bursty: total p99 | Peak, one GPU down, Poisson / bursty: total p99 |
+|---|---|---:|---|---:|---|
+| 1,683 (laptop) | 50 q/s | 7 | 0.83, 248 ms | 799 ms | 1.4 s / 4.0 s (ρ 0.97) |
+| **2,254 (projected)** | **50 q/s** | **6** | **0.73, 151 ms** | **343 ms** | **297 ms / 1.0 s (ρ 0.87)** |
+| 10,098 (optimistic) | 50 q/s | 2 | 0.53, 48 ms | 85 ms | **unstable (ρ 1.05)** |
+| 1,683 | 100 q/s | 13 | 0.89, 232 ms | 644 ms | 708 ms / **unstable** |
+| 2,254 | 100 q/s | 10 | 0.87, 180 ms | 510 ms | 707 ms / **unstable** |
+| 10,098 | 100 q/s | 3 | 0.70, 54 ms | 132 ms | **unstable (ρ 1.05)** |
+
+At the average load (no peak), every configuration has total p99 ≤ 189 ms, one GPU down included.
+
+**Reading:**
+- **At the projected speed and 50 q/s, the billed 6 GPUs are stable at the design peak, including with one GPU down.**
+- Its p99 under bursty peak traffic is 343 ms. Keeping that under 250 ms takes 7 GPUs (+$301/month), which the $33,195 / $29,525 prices do not include.
+- **At 100 q/s**, peak traffic with one GPU down is unstable under bursts at the billed count. One more GPU is needed for that failure case.
+- **In the optimistic scenario the fleet is so small** (2-3 GPUs) that losing one at peak is unstable. A larger spare would be needed.
+- The 250 ms line is a reporting threshold chosen here, not a gate.
+- All of this is a projection. No GEX45 has been measured.
