@@ -15,11 +15,12 @@ SE="$CARGO_TARGET_DIR/release/se"
 score() { local rel=2; [ "$1" = dev ] && rel=1; python -I python/score.py "$2" "$QDIR/$1.qrels" --rel $rel; }
 for s in dl19 dl20 dev; do
   mkdir -p "$OUT/$s"
+  [ -f "$OUT/$s/routed-pre.trec" ] && continue
   "$SE" search --index "$I" --queries "$QDIR/$s.tsv" --threads 8 --k 160 --run "$OUT/$s/full-pre.trec" > /dev/null
   "$SE" search --index "$I" --queries "$QDIR/$s.tsv" --threads 8 --k 160 --ranges 64 --budget 4 \
     --route "$ROUTES/$s.ltr.route" --run "$OUT/$s/routed-pre.trec" > /dev/null
 done
-python -I python/e10_models.py bench "$OUT/judge-bench.json"
+[ -f "$OUT/judge-bench.json" ] || python -I python/e10_models.py bench "$OUT/judge-bench.json"
 python -I python/e10_models.py judge --queries "$QDIR"/dl19.tsv "$QDIR"/dl20.tsv "$QDIR"/dev.tsv --out "$OUT/judge.txt" "$OUT"/*/*-pre.trec
 for s in dl19 dl20 dev; do
   for m in full routed; do

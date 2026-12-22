@@ -293,7 +293,7 @@ if __name__ == "__main__":
     ap.add_argument("args", nargs="*")
     ap.add_argument("--out")
     ap.add_argument("--queries", nargs="*", default=[])
-    a = ap.parse_args()
+    a = ap.parse_intermixed_args()  # positionals may follow --queries / --out
     if a.cmd == "vocab":
         vocab(a.args[0])
     elif a.cmd == "propose":
