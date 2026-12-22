@@ -133,6 +133,8 @@ An outside design review (E10, [E10.md](E10.md)) proposed a new word-exchange ru
 
 **The review's follow-up idea, E11,** re-picks the last 32 of the 160 judged pages, using words that pages from other shards put near the query words. It was retired at its first gate: recall rose only +0.004 / +0.001, and a simpler variant without the cross-shard rule did better.
 
+**On long web pages, 96 tokens are not enough.** On judged MS MARCO documents (Test 1), 96-token prefixes lose 0.042 nDCG@10 to longer ones on DL20; 192 tokens pass. By the frozen rule, the $30k claim for W is suspended. W192 costs $33,195/month at 50 q/s, because its stored prefixes make the index fleet storage-bound, so FINAL stays the default.
+
 **Its formal verdict:** E10's own pre-registered gates (D3) did not pass W: own-ranker parity fails, and its lead over BM25 shrinks with size on three of eight series. The review ([E10-REVIEW.md](E10-REVIEW.md)) keeps that verdict, and makes W the working architecture with deployment adoption withheld until three tests pass:
 1. 96-token prefixes are enough on judged long documents;
 2. routed W holds at 138M;

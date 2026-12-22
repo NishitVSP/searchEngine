@@ -372,3 +372,23 @@ E11 is retired by its own rule, and stages C and D do not run.
 | Prefix gather at 5% | 0.9-1.0 disk reads per record |
 | r\* | 0.85-1.30 |
 | Outcome | Uncertain, leaning toward rejection at 5% |
+
+## Test 1 results: prefix length on judged long documents (22 Dec 2026, run 51024789565)
+
+Run data: [runs/phase10-e10/prefix-docs](runs/phase10-e10/prefix-docs). Setup: all 3.2M MS MARCO documents, BM25 top 160 (text:1:0.4, url:10:0.75), re-ranked by MiniLM on each document's first 96, 192 or 480 WordPieces. CPU judge, nDCG@10.
+
+| Set | BM25 | W 96 | W 192 | W 480 | 96 − max(192, 480) | 192 − 480 |
+|---|---:|---:|---:|---:|---:|---:|
+| DL19 documents | 0.525 | 0.620 | 0.630 | 0.622 | −0.0095 | +0.0073 |
+| DL20 documents | 0.533 | 0.557 | 0.596 | 0.600 | **−0.0421** | −0.0035 |
+
+**Rule (E10-REVIEW Test 1):**
+- **96 fails on DL20**, so **the $30k adoption claim for W is suspended.**
+- **192 passes on both sets** (S_192 ≥ S_480 − .010), so it is the shortest passing length.
+- Priced by the review's rule ([python/e10_cost.py](python/e10_cost.py) `--ratio 0.911 --extra 386 --throughput 2254`): **W192 costs $33,195/month at 50 q/s**, with 56 servers (storage-bound) and 6 judge GPUs. At 100 q/s it is $46,880.
+- **FINAL stays the default.** The addendum's prediction (96 loses 0-0.04 to 480) missed on DL20, by 0.002.
+
+**What it means:**
+- On web-length pages, the judge needs more than the first 96 tokens: DL20's relevant documents often state the answer later in the page.
+- At 192 tokens the stored prefixes add 386 B/page, which makes the index fleet storage-bound.
+- So W's quality lead holds at 138M passages, but on long pages it costs more than the budget allows.
