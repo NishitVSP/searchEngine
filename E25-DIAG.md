@@ -84,3 +84,12 @@ The same MiniLM judge code (`e19v2.py judge`) was run on 11,276 new pairs, ranks
 - It does nothing on DL21.
 - It was measured for the exhaustive H domain only. The routed Q at depth 320, the v1 sets (dev, DL19, DL20) and the judge cost (about twice the GPU work per miss) are unmeasured.
 - So it is a candidate Pareto point, not an adoption.
+
+### D7: the depth lever for the deployed routed policy (registered before the run)
+
+The same procedure as D6, on E21-Q's own routed pools: Q's per-shard top-160 runs, a certified merged top 320, and the same MiniLM judge.
+
+**Forecast:**
+- DL22 J_Q at depth 320 − J_Q at 160 is **+0.000 to +0.035**;
+- DL21 is **−0.010 to +0.020**;
+- on certified queries only.
