@@ -1,0 +1,182 @@
+{
+ "A: E13g as frozen (store 257.94)": {
+  "nominal": {
+   "A": {
+    "total": 29525,
+    "servers": 46,
+    "judge_gpus": 6
+   },
+   "B": {
+    "total": 29525,
+    "servers": 46,
+    "judge_gpus": 6,
+    "limit": "storage",
+    "ram_bpp": 29.44
+   }
+  },
+  "cache 30%": {
+   "A": {
+    "total": 32028,
+    "servers": 52,
+    "judge_gpus": 7
+   },
+   "B": {
+    "total": 29826,
+    "servers": 46,
+    "judge_gpus": 7,
+    "limit": "storage",
+    "ram_bpp": 29.44
+   }
+  },
+  "SMT 1.15": {
+   "A": {
+    "total": 31727,
+    "servers": 52,
+    "judge_gpus": 6
+   },
+   "B": {
+    "total": 29525,
+    "servers": 46,
+    "judge_gpus": 6,
+    "limit": "storage",
+    "ram_bpp": 29.44
+   }
+  },
+  "q100": {
+   "A": {
+    "total": 46880,
+    "servers": 90,
+    "judge_gpus": 10
+   },
+   "B": {
+    "total": 34400,
+    "servers": 56,
+    "judge_gpus": 10,
+    "limit": "compute",
+    "ram_bpp": 35.84
+   }
+  },
+  "max_qps_A": 52.1,
+  "max_qps_B": 67.0
+ },
+ "C: store as measured at 105M (217.02)": {
+  "nominal": {
+   "A": {
+    "total": 29525,
+    "servers": 46,
+    "judge_gpus": 6
+   },
+   "B": {
+    "total": 28790,
+    "servers": 44,
+    "judge_gpus": 6,
+    "limit": "storage",
+    "ram_bpp": 28.16
+   }
+  },
+  "cache 30%": {
+   "A": {
+    "total": 32028,
+    "servers": 52,
+    "judge_gpus": 7
+   },
+   "B": {
+    "total": 29092,
+    "servers": 44,
+    "judge_gpus": 7,
+    "limit": "storage",
+    "ram_bpp": 28.16
+   }
+  },
+  "SMT 1.15": {
+   "A": {
+    "total": 31727,
+    "servers": 52,
+    "judge_gpus": 6
+   },
+   "B": {
+    "total": 28790,
+    "servers": 44,
+    "judge_gpus": 6,
+    "limit": "storage",
+    "ram_bpp": 28.16
+   }
+  },
+  "q100": {
+   "A": {
+    "total": 46880,
+    "servers": 90,
+    "judge_gpus": 10
+   },
+   "B": {
+    "total": 34400,
+    "servers": 56,
+    "judge_gpus": 10,
+    "limit": "compute",
+    "ram_bpp": 35.84
+   }
+  },
+  "max_qps_A": 52.1,
+  "max_qps_B": 77.1
+ },
+ "C+: and index as measured at 105M (-22.08)": {
+  "nominal": {
+   "A": {
+    "total": 29525,
+    "servers": 46,
+    "judge_gpus": 6
+   },
+   "B": {
+    "total": 28056,
+    "servers": 42,
+    "judge_gpus": 6,
+    "limit": "RAM (no measurement at less RAM per page), storage",
+    "ram_bpp": 26.88
+   }
+  },
+  "cache 30%": {
+   "A": {
+    "total": 32028,
+    "servers": 52,
+    "judge_gpus": 7
+   },
+   "B": {
+    "total": 28357,
+    "servers": 42,
+    "judge_gpus": 7,
+    "limit": "RAM (no measurement at less RAM per page), storage",
+    "ram_bpp": 26.88
+   }
+  },
+  "SMT 1.15": {
+   "A": {
+    "total": 31727,
+    "servers": 52,
+    "judge_gpus": 6
+   },
+   "B": {
+    "total": 28056,
+    "servers": 42,
+    "judge_gpus": 6,
+    "limit": "RAM (no measurement at less RAM per page), storage",
+    "ram_bpp": 26.88
+   }
+  },
+  "q100": {
+   "A": {
+    "total": 46880,
+    "servers": 90,
+    "judge_gpus": 10
+   },
+   "B": {
+    "total": 34400,
+    "servers": 56,
+    "judge_gpus": 10,
+    "limit": "compute",
+    "ram_bpp": 35.84
+   }
+  },
+  "max_qps_A": 52.1,
+  "max_qps_B": 77.1
+ }
+}
