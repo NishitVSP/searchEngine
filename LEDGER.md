@@ -218,16 +218,16 @@ Key to the "Category" column: **E10** = the original matched-substitution method
 | 226 | E19 ladder | L2 E's gap to H at 3M and 10M | each 0-0.030 | 0.006-0.024 |  | held | Ours | 0ce5bcb / 466e31b |
 | 227 | E19 ladder | L3 E21-Q − D at 3M and 10M | each −0.010-+0.050 | −0.004 to +0.024 |  | held | Ours | 0ce5bcb / 466e31b |
 | 228 | E19 ladder | L4 E per decade, DL21 / DL22 | −0.040-+0.010 / −0.070-−0.020 | −0.009 / −0.061 |  | held | Ours | 0ce5bcb / 466e31b |
-| 229 | E17 pilot C | K1 reads, lookahead vs default | 0.45-0.85× | 0.49-0.64× |  | held | Ours | 78b9c80 / this commit |
-| 230 | E17 pilot C | K2 CPU | 0.97-1.08× | 0.79-1.05× | below | missed | Ours | 78b9c80 / this commit |
-| 231 | E17 pilot C | K3 mean latency | 0.9-1.3× | 1.23-1.96× | above | missed | Ours | 78b9c80 / this commit |
-| 232 | E17 pilot C | K4 p99 | 0.9-1.3× | 1.37-3.44× | above | missed | Ours | 78b9c80 / this commit |
-| 233 | E17 pilot C | K5 identical results | yes | yes |  | held | Ours | 78b9c80 / this commit |
-| 234 | E17 pilot C | K6 E21-Q reads with lookahead | 2.2-3.9 MB | 2.58 |  | held | Ours | 78b9c80 / this commit |
-| 235 | E17 pilot C | K7 reads, C2 vs default | 0.50-0.90× | 0.56-0.66× |  | held | Ours | 78b9c80 / this commit |
-| 236 | E17 pilot C | K8 CPU, C2 | 0.90-1.08× | 0.873-1.008× | below | missed | Ours | 78b9c80 / this commit |
-| 237 | E17 pilot C | K9 p99, C2 | 0.8-1.3× | 0.99-1.28× |  | held | Ours | 78b9c80 / this commit |
-| 238 | E17 pilot C | K10 E21-Q reads with C2 | 2.4-4.1 MB | 2.66 |  | held | Ours | 78b9c80 / this commit |
+| 229 | E17 pilot C | K1 reads, lookahead vs default | 0.45-0.85× | 0.49-0.64× |  | held | Ours | 78b9c80 / 0f9f2bc |
+| 230 | E17 pilot C | K2 CPU | 0.97-1.08× | 0.79-1.05× | below | missed | Ours | 78b9c80 / 0f9f2bc |
+| 231 | E17 pilot C | K3 mean latency | 0.9-1.3× | 1.23-1.96× | above | missed | Ours | 78b9c80 / 0f9f2bc |
+| 232 | E17 pilot C | K4 p99 | 0.9-1.3× | 1.37-3.44× | above | missed | Ours | 78b9c80 / 0f9f2bc |
+| 233 | E17 pilot C | K5 identical results | yes | yes |  | held | Ours | 78b9c80 / 0f9f2bc |
+| 234 | E17 pilot C | K6 E21-Q reads with lookahead | 2.2-3.9 MB | 2.58 |  | held | Ours | 78b9c80 / 0f9f2bc |
+| 235 | E17 pilot C | K7 reads, C2 vs default | 0.50-0.90× | 0.56-0.66× |  | held | Ours | 78b9c80 / 0f9f2bc |
+| 236 | E17 pilot C | K8 CPU, C2 | 0.90-1.08× | 0.873-1.008× | below | missed | Ours | 78b9c80 / 0f9f2bc |
+| 237 | E17 pilot C | K9 p99, C2 | 0.8-1.3× | 0.99-1.28× |  | held | Ours | 78b9c80 / 0f9f2bc |
+| 238 | E17 pilot C | K10 E21-Q reads with C2 | 2.4-4.1 MB | 2.66 |  | held | Ours | 78b9c80 / 0f9f2bc |
 
 \* The review set the size intervals before the sizes were measured; the sizes were measured before E13.md was committed, in the same commit.
 
