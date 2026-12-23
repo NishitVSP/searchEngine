@@ -1,0 +1,34 @@
+{
+ "requests": 1000,
+ "pairs": 160000,
+ "configs": {
+  "base": {
+   "seconds": 116.74395452399995,
+   "inputs_identical_first_50_requests": true,
+   "compile_s": 0.0,
+   "max_abs_diff": 0.0,
+   "mean_abs_diff": 0.0,
+   "rmse": 0.0,
+   "identical": true,
+   "top1_agreement": 1.0,
+   "top10_overlap": 1.0,
+   "max_rank_displacement": 0,
+   "metrics": {},
+   "metric_change_vs_first": {}
+  },
+  "vec+pad=len8+b=160+compile": {
+   "seconds": 98.57190232300036,
+   "inputs_identical_first_50_requests": true,
+   "compile_s": 0.0,
+   "max_abs_diff": 0.017578125,
+   "mean_abs_diff": 0.0011173929087817669,
+   "rmse": 0.0023229157086461782,
+   "identical": false,
+   "top1_agreement": 0.999,
+   "top10_overlap": 1.0,
+   "max_rank_displacement": 12,
+   "metrics": {},
+   "metric_change_vs_first": {}
+  }
+ }
+}
