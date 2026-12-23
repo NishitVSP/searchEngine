@@ -73,6 +73,23 @@ impl TopK {
         }
     }
 
+    /// Tie-safe pruning threshold for candidates with doc id >= `lo` (directive 24 Dec §5.2). The heap's key is
+    /// (score, lowest doc id), so once full, a candidate scoring exactly the k-th score still enters when its id is
+    /// below the held minimum's: equality must then be kept (threshold - 1). Not full: the floor.
+    #[inline]
+    pub fn tie_threshold(&self, lo: u32) -> u32 {
+        if self.heap.len() < self.k {
+            self.floor
+        } else {
+            let (s, Reverse(d)) = self.heap.peek().unwrap().0;
+            if d > lo {
+                s.saturating_sub(1)
+            } else {
+                s
+            }
+        }
+    }
+
     #[inline]
     pub fn insert(&mut self, score: u32, doc: u32) -> bool {
         let item = (score, Reverse(doc));
@@ -157,9 +174,29 @@ pub fn maxscore_into(
     block_max: bool,
     st: &mut QueryStats,
 ) {
+    maxscore_into_ties(cursors, top, hi, block_max, false, st)
+}
+
+/// [`maxscore_into`]; with `tie_safe`, every early stop keeps candidates scoring exactly the k-th score while they
+/// can still win the tie by a lower doc id (E17's B0 and repairs: results then follow the global key exactly).
+pub fn maxscore_into_ties(
+    cursors: &mut [Cursor],
+    top: &mut TopK,
+    hi: u32,
+    block_max: bool,
+    tie_safe: bool,
+    st: &mut QueryStats,
+) {
     if cursors.is_empty() {
         return;
     }
+    let thr = |top: &TopK, lo: u32| {
+        if tie_safe {
+            top.tie_threshold(lo)
+        } else {
+            top.threshold()
+        }
+    };
     cursors.sort_by_key(|c| c.max_score());
     let n = cursors.len();
     let mut ub = Vec::with_capacity(n);
@@ -169,7 +206,8 @@ pub fn maxscore_into(
         ub.push(acc);
     }
     let mut bm = vec![0u32; n];
-    let mut theta = top.threshold();
+    let start = cursors.iter().map(|c| c.doc).min().unwrap_or(END);
+    let mut theta = thr(top, start);
     let mut ne = 0usize; // lists [0, ne) are non-essential
     while ne < n && ub[ne] <= theta {
         ne += 1;
@@ -221,7 +259,7 @@ pub fn maxscore_into(
             }
         }
         if top.insert(score, cur) {
-            theta = top.threshold();
+            theta = thr(top, cur);
             while ne < n && ub[ne] <= theta {
                 ne += 1;
             }
@@ -424,13 +462,14 @@ pub fn exact_ranges(
     let rl = ndocs.div_ceil(nranges.max(1));
     let ub = range_bounds(lists, ndocs, nranges);
     for &r in ranges {
-        if r >= ub.len() || ub[r] <= top.threshold() {
+        // tie-safe: a range whose bound equals the k-th score is kept while its first doc id can win the tie
+        if r >= ub.len() || ub[r] <= top.tie_threshold(r as u32 * rl) {
             continue;
         }
         st.ranges += 1;
         let lo = r as u32 * rl;
         let mut cursors = range_cursors(lists, lo);
-        maxscore_into(&mut cursors, &mut top, (lo + rl).min(ndocs), true, st);
+        maxscore_into_ties(&mut cursors, &mut top, (lo + rl).min(ndocs), true, true, st);
     }
     top
 }

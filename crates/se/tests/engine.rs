@@ -558,3 +558,50 @@ fn stored_range_stats_give_the_same_router_features() {
     }
     std::fs::remove_dir_all(out).unwrap();
 }
+
+/// Directive 24 Dec §5.2: more than E17_TIE_CAP (65,536) documents tied at the k-th score, ranges visited in reverse
+/// route order. With the global key (score desc, shard ordinal, internal id asc), the winners among ties are the
+/// lowest internal ids; a tie-complete repair (bounded at the cap) and B0 must both keep them.
+#[test]
+fn e17_huge_ties_keep_the_global_winners() {
+    let n = Index::E17_TIE_CAP + 4_464; // 70,000 documents, all "tie" once: identical scores
+    let out = tmp("huge-ties");
+    let lines: Vec<std::io::Result<String>> = (0..n)
+        .map(|i| Ok(serde_json::json!({"id": 1000 + i, "text": "tie", "url": ""}).to_string()))
+        .collect();
+    let mut cfg = BuildConfig::new(&out);
+    cfg.threads = 4;
+    cfg.chunk_docs = 8192;
+    cfg.mem_mb = 64;
+    cfg.quiet = true;
+    build(&cfg, lines.into_iter()).unwrap();
+    let ix = Index::open(&out).unwrap();
+    let ranges: Vec<usize> = (0..64).rev().collect();
+    let key = |h: &se::query::Hit| (std::cmp::Reverse(h.score), h.doc);
+    // B0 over the whole shard in reverse route order: exactly the 160 lowest ids
+    let (b0, _) = ix.e17_exact("tie", 160, 64, &ranges);
+    assert_eq!(b0.len(), 160);
+    let s0 = b0[0].score;
+    assert!(b0.iter().all(|h| h.score == s0), "all tied");
+    let mut ids: Vec<u32> = b0.iter().map(|h| h.doc).collect();
+    ids.sort_unstable();
+    assert_eq!(
+        ids,
+        (0..160).collect::<Vec<u32>>(),
+        "B0 keeps the lowest ids among ties"
+    );
+    // tie-complete repair: bounded at the cap, and the global top 160 by full key are inside it
+    let (rep, _) = ix.e17_repair("tie", 160, 64, &ranges, 0);
+    assert!(rep.len() <= Index::E17_TIE_CAP, "bounded");
+    assert!(rep.len() >= 160);
+    let mut r = rep.clone();
+    r.sort_by_key(key);
+    let top: Vec<u32> = r.iter().take(160).map(|h| h.doc).collect();
+    assert_eq!(
+        top,
+        (0..160).collect::<Vec<u32>>(),
+        "repair keeps the global winners among {} ties",
+        n
+    );
+    let _ = std::fs::remove_dir_all(&out);
+}
