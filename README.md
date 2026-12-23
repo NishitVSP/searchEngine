@@ -11,6 +11,28 @@ Status: **Phase 3 (GitHub part) done: 105M pages on 20 free runners.** Numbers i
 - **Phase 3:** 105M pages as 20 shards on free GitHub runners, in 43 minutes. The laws hold on server CPUs, and waiting for the slowest shard raises p99 only 1.19x. Navigational search broke at this scale (hit@1 0.13).
 - **Navigation fixed at scale:** a separately scored homepage field with site popularity puts the homepage first for 97% of site-name queries over 105M pages. On real Bing queries, link text is what works (MRR@10 2.4x, ordinary queries unharmed). See [NAVIGATION.md](NAVIGATION.md).
 
+**Where the claim stands (23 Dec 2026, directive 23c)** ([DECISION-REPORT-23C.md](DECISION-REPORT-23C.md)): **under budget at 50 q/s with every constraint enforced, in both cost views. Not robust, and not at own-ranker parity.**
+
+**The design:** E13g + E17 (certified shallow retrieval) + E21-Q (routing under the measured production envelope) + E20 (a separate coordinator process).
+
+**The bill:** **$29,826 a month for 100B pages: 46 AX102 + 7 GEX45** at 50 q/s. Highest nominal load under $30k: 53.4 q/s.
+
+**Quality** (8.8M): dev MRR@10 0.3272, DL19 0.7094, DL20 0.6251. At 138M on v2: DL21 0.6059, DL22 0.4647.
+
+**Measured on the production shard** (104.9M pages under the RAM cap):
+- the CPU and disk of every routing policy;
+- E17's ratios;
+- the RAM floor;
+- the coordinator's real preparation;
+- the two-stage judge queue.
+
+**Not met:**
+- a 30% cache needs $31,595, because of disk;
+- no transfer of E16's speedup needs $30,127;
+- the gap to the same judge over the whole index is 0.03-0.07.
+
+**Rejected at production size:** E19's broader routing, whose quality transfers but which needs about 102 servers ($50k) for its disk reads.
+
 **Where the claim stands (23 Dec 2026)** ([DECISION-REPORT.md](DECISION-REPORT.md), [SCALING.md](SCALING.md), [CAPACITY.md](CAPACITY.md)): **$127 over budget with every constraint enforced, and under it in one secondary reading.**
 
 **The best design:** E13g plus three measured improvements:

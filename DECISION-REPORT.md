@@ -1,3 +1,5 @@
+> **Superseded on 23 Dec 2026 by [DECISION-REPORT-23C.md](DECISION-REPORT-23C.md).** With E20 serving and E21-Q routing, measured at production shard size, the bill at 50 q/s is **$29,826 (46 + 7) in both views**, and the highest nominal load under $30k is 53.4 q/s. The text below is the earlier report, kept as written.
+
 # Decision report: distributed retrieval, scaling laws, maximum q/s and deployment economics (23 Dec 2026)
 
 **Scope.** This answers Astra's final directive ([docs/astra-directive-2026-12-23b.md](docs/astra-directive-2026-12-23b.md)), section 25.

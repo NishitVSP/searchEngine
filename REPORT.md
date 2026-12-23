@@ -1,3 +1,8 @@
+> **Update, 23 Dec 2026 (directive 23c):** see [DECISION-REPORT-23C.md](DECISION-REPORT-23C.md).
+> - **The bill:** $29,826 (46 AX102 + 7 GEX45) at 50 q/s in both cost views, with every constraint enforced. It uses E21-Q routing and E20's separate coordinator, measured on the 104.9M-page shard under the production RAM cap.
+> - **Quality:** dev MRR@10 0.327.
+> - **Not robust:** a 30% cache costs $31,595.
+
 > **Update, 23 Dec 2026:** see [DECISION-REPORT.md](DECISION-REPORT.md).
 > - **The bill:** with every constraint enforced, including the frozen judge queue rule and whole-shard placement, the best measured design (E13g + E15 + E16 + E17) costs **$30,127** at 50 q/s (46 + 8 GPUs). That is $127 over the budget. Under the queue rule's secondary reading it costs $29,826.
 > - **Storage:** the evidence store measured over all 104.9M pages is 258.34 B/page (the 218 B/page figure was a truncation artifact, retracted).
