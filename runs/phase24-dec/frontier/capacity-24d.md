@@ -36,21 +36,21 @@
 | legacy | m4d320 | disk 3 GB/s | 26.7 | 26.7 |
 | legacy | m4d320 | disk 4 GB/s | 26.7 | 26.7 |
 | legacy | m4d320 | combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143) | 17.7 | 17.7 |
-| legacy | m4b | nominal | 53.4 | 53.4 |
-| legacy | m4b | cache 0% | 32.0 | 32.0 |
-| legacy | m4b | cache 20% | 40.0 | 40.0 |
-| legacy | m4b | cache 30% | 45.8 | 45.8 |
-| legacy | m4b | cache 50% | 64.1 | 64.1 |
-| legacy | m4b | disk 2 GB/s | 29.6 | 53.4 |
-| legacy | m4b | disk 3 GB/s | 42.5 | 53.4 |
-| legacy | m4b | disk 4 GB/s | 53.4 | 53.4 |
+| legacy | m4b | nominal | 50.6 | 53.4 |
+| legacy | m4b | cache 0% | 30.3 | 32.0 |
+| legacy | m4b | cache 20% | 37.9 | 40.0 |
+| legacy | m4b | cache 30% | 43.3 | 45.8 |
+| legacy | m4b | cache 50% | 60.7 | 64.1 |
+| legacy | m4b | disk 2 GB/s | 27.7 | 53.4 |
+| legacy | m4b | disk 3 GB/s | 39.8 | 53.4 |
+| legacy | m4b | disk 4 GB/s | 50.6 | 53.4 |
 | legacy | m4b | combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143) | 35.4 | 35.4 |
 | legacy | m4b320 | nominal | 26.7 | 26.7 |
 | legacy | m4b320 | cache 0% | 16.0 | 16.0 |
 | legacy | m4b320 | cache 20% | 20.0 | 20.0 |
 | legacy | m4b320 | cache 30% | 22.9 | 22.9 |
 | legacy | m4b320 | cache 50% | 32.0 | 32.0 |
-| legacy | m4b320 | disk 2 GB/s | 26.7 | 26.7 |
+| legacy | m4b320 | disk 2 GB/s | 26.5 | 26.7 |
 | legacy | m4b320 | disk 3 GB/s | 26.7 | 26.7 |
 | legacy | m4b320 | disk 4 GB/s | 26.7 | 26.7 |
 | legacy | m4b320 | combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143) | 17.7 | 17.7 |
@@ -99,24 +99,24 @@
 | fixed | m4d320 | disk 3 GB/s | 54.7 | 80.9 |
 | fixed | m4d320 | disk 4 GB/s | 61.1 | 80.9 |
 | fixed | m4d320 | combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143) | 44.1 | 56.1 |
-| fixed | m4b | nominal | 64.8 | 92.4 |
-| fixed | m4b | cache 0% | 38.9 | 55.4 |
-| fixed | m4b | cache 20% | 48.6 | 69.3 |
-| fixed | m4b | cache 30% | 55.5 | 79.2 |
-| fixed | m4b | cache 50% | 77.7 | 110.8 |
-| fixed | m4b | disk 2 GB/s | 33.2 | 92.4 |
-| fixed | m4b | disk 3 GB/s | 49.9 | 92.4 |
-| fixed | m4b | disk 4 GB/s | 64.8 | 92.4 |
-| fixed | m4b | combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143) | 48.4 | 71.5 |
-| fixed | m4b320 | nominal | 52.0 | 74.1 |
-| fixed | m4b320 | cache 0% | 31.2 | 44.4 |
-| fixed | m4b320 | cache 20% | 39.0 | 55.5 |
-| fixed | m4b320 | cache 30% | 44.6 | 63.5 |
-| fixed | m4b320 | cache 50% | 62.4 | 80 |
-| fixed | m4b320 | disk 2 GB/s | 32.4 | 74.1 |
-| fixed | m4b320 | disk 3 GB/s | 46.2 | 74.1 |
-| fixed | m4b320 | disk 4 GB/s | 52.0 | 74.1 |
-| fixed | m4b320 | combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143) | 39.1 | 54.1 |
+| fixed | m4b | nominal | 59.4 | 87.6 |
+| fixed | m4b | cache 0% | 35.6 | 52.5 |
+| fixed | m4b | cache 20% | 44.5 | 65.7 |
+| fixed | m4b | cache 30% | 50.9 | 75.1 |
+| fixed | m4b | cache 50% | 71.2 | 105.1 |
+| fixed | m4b | disk 2 GB/s | 31.1 | 87.6 |
+| fixed | m4b | disk 3 GB/s | 46.7 | 87.6 |
+| fixed | m4b | disk 4 GB/s | 59.4 | 87.6 |
+| fixed | m4b | combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143) | 43.2 | 63.5 |
+| fixed | m4b320 | nominal | 46.1 | 69.0 |
+| fixed | m4b320 | cache 0% | 27.7 | 41.4 |
+| fixed | m4b320 | cache 20% | 34.6 | 51.7 |
+| fixed | m4b320 | cache 30% | 39.5 | 59.1 |
+| fixed | m4b320 | cache 50% | 55.3 | 80 |
+| fixed | m4b320 | disk 2 GB/s | 31.1 | 69.0 |
+| fixed | m4b320 | disk 3 GB/s | 43.8 | 69.0 |
+| fixed | m4b320 | disk 4 GB/s | 46.1 | 69.0 |
+| fixed | m4b320 | combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143) | 34.7 | 50.5 |
 | fixed | m4@44 | nominal | 76.4 | 107.4 |
 | fixed | m4@44 | cache 0% | 45.8 | 64.4 |
 | fixed | m4@44 | cache 20% | 57.3 | 80.5 |
@@ -162,24 +162,24 @@
 | reserve | m4d320 | disk 3 GB/s | 52.5 | 74.1 |
 | reserve | m4d320 | disk 4 GB/s | 58.7 | 74.1 |
 | reserve | m4d320 | combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143) | 42.8 | 51.6 |
-| reserve | m4b | nominal | 64.4 | 88.7 |
-| reserve | m4b | cache 0% | 38.6 | 53.2 |
-| reserve | m4b | cache 20% | 48.3 | 66.5 |
-| reserve | m4b | cache 30% | 55.2 | 76.0 |
-| reserve | m4b | cache 50% | 77.3 | 106.4 |
-| reserve | m4b | disk 2 GB/s | 32.0 | 88.7 |
-| reserve | m4b | disk 3 GB/s | 48.0 | 88.7 |
-| reserve | m4b | disk 4 GB/s | 64.0 | 88.7 |
-| reserve | m4b | combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143) | 46.6 | 67.8 |
-| reserve | m4b320 | nominal | 49.9 | 74.0 |
-| reserve | m4b320 | cache 0% | 29.9 | 44.4 |
-| reserve | m4b320 | cache 20% | 37.4 | 55.5 |
-| reserve | m4b320 | cache 30% | 42.8 | 63.4 |
-| reserve | m4b320 | cache 50% | 59.9 | 80 |
-| reserve | m4b320 | disk 2 GB/s | 32.0 | 74.0 |
-| reserve | m4b320 | disk 3 GB/s | 44.3 | 74.0 |
-| reserve | m4b320 | disk 4 GB/s | 49.9 | 74.0 |
-| reserve | m4b320 | combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143) | 37.6 | 51.6 |
+| reserve | m4b | nominal | 57.2 | 86.2 |
+| reserve | m4b | cache 0% | 34.3 | 51.7 |
+| reserve | m4b | cache 20% | 42.9 | 64.6 |
+| reserve | m4b | cache 30% | 49.0 | 73.9 |
+| reserve | m4b | cache 50% | 68.6 | 103.4 |
+| reserve | m4b | disk 2 GB/s | 30.6 | 86.2 |
+| reserve | m4b | disk 3 GB/s | 45.0 | 86.2 |
+| reserve | m4b | disk 4 GB/s | 57.2 | 86.2 |
+| reserve | m4b | combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143) | 43.0 | 60.2 |
+| reserve | m4b320 | nominal | 44.3 | 65.7 |
+| reserve | m4b320 | cache 0% | 26.6 | 39.4 |
+| reserve | m4b320 | cache 20% | 33.2 | 49.2 |
+| reserve | m4b320 | cache 30% | 38.0 | 56.3 |
+| reserve | m4b320 | cache 50% | 53.1 | 75 |
+| reserve | m4b320 | disk 2 GB/s | 30.0 | 65.7 |
+| reserve | m4b320 | disk 3 GB/s | 43.2 | 65.7 |
+| reserve | m4b320 | disk 4 GB/s | 44.3 | 65.7 |
+| reserve | m4b320 | combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143) | 33.3 | 48.0 |
 | reserve | m4@44 | nominal | 73.4 | 103.1 |
 | reserve | m4@44 | cache 0% | 44.1 | 61.8 |
 | reserve | m4@44 | cache 20% | 55.1 | 77.3 |

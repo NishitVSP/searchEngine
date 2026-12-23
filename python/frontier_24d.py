@@ -45,10 +45,10 @@ def archs():
         "m4d320: m4+C2, judge depth 320 (D7; 2x judge pairs and coordinator evidence work; index CPU +20% labelled)":
             {"cpu_mult": (c4 / B0_MS + BOUND4) * 1.20, "read_mb": r4 + BOUND4 * B0_MB, "queue_tables": qt, "judge_mult": 2.0,
              "coord_ms": 2.41 + 2 * (2.64 + 2.91)},
-        "m4b: m4+C2 with the C-prefix routing budget (v1 trial: dev +0.015, DL19 +0.021, DL20 +0.013; +19.5% CPU and reads, transfer assumed)":
-            {"cpu_mult": (c4 / B0_MS) * 1.195 + BOUND4, "read_mb": r4 * 1.195 + BOUND4 * B0_MB, "queue_tables": qt},
-        "m4b320: m4+C2, larger budget + judge depth 320 (D8; +19.5% work, K = 320 CPU +20% labelled, 2x judge and evidence)":
-            {"cpu_mult": (c4 / B0_MS) * 1.195 * 1.20 + BOUND4, "read_mb": r4 * 1.195 + BOUND4 * B0_MB, "queue_tables": qt,
+        "m4b: m4+C2 with the larger routing budget Q+3 (v1: dev +0.0125, DL19 +0.016, DL20 +0.018; v2: DL21 +0.027, DL22 +0.002; measured on the merged shard: CPU x1.353, reads x1.280)":
+            {"cpu_mult": (c4 / B0_MS) * 1.353 + BOUND4, "read_mb": r4 * 1.280 + BOUND4 * B0_MB, "queue_tables": qt},
+        "m4b320: m4+C2, Q+3 + judge depth 320 (D8; Q+3 measured x1.353 CPU, x1.280 reads; K = 320 CPU +20% labelled; 2x judge and evidence)":
+            {"cpu_mult": (c4 / B0_MS) * 1.353 * 1.20 + BOUND4, "read_mb": r4 * 1.280 + BOUND4 * B0_MB, "queue_tables": qt,
              "judge_mult": 2.0, "coord_ms": 2.41 + 2 * (2.64 + 2.91)},
         "m4@44: m4 at the 44-host cap, E24 placement (conditional)": {"cpu_mult": c44 / B0_MS + BOUND4, "read_mb": r44 + BOUND4 * B0_MB,
                                                                       "queue_tables": qt, "placement_hosts": 44,
