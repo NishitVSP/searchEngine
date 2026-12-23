@@ -62,3 +62,25 @@ DL21 (53 queries) has the same shape and is smaller:
 **D6, the depth lever's judged value** (registered here at 19:45 UTC, before the run):
 - Running the same MiniLM judge on H's certified ranks 161-320 at 138M (all texts are present) will move DL22 J_H by **+0.000 to +0.030** and DL21 J_H by **−0.010 to +0.020** at depth 320.
 - A depth-320 judge doubles GPU work per miss, about 7 more GPUs (≈ $2.5k/month in view A). So it is a Pareto point, not a free gain.
+
+### D6 result (20:05 UTC)
+
+The same MiniLM judge code (`e19v2.py judge`) was run on 11,276 new pairs, ranks 161-320 of H's certified pools at 138M, on CPU in 2 min 54 s. 300 already-judged control pairs reproduce their logits within 6e-6. Data: [runs/phase24-dec/dl22/e25-depth.json](runs/phase24-dec/dl22/e25-depth.json).
+
+| Set (certified queries) | J_H, depth 160 | J_H, depth 320 | Gain [95% CI] | Wins / losses |
+|---|---:|---:|---:|---:|
+| DL22 (75 of 76) | 0.5036 | **0.5400** | **+0.036 [+0.016, +0.058]** | 38 / 23 |
+| DL21 (52 of 53) | 0.6584 | 0.6580 | −0.000 [−0.022, +0.019] | 16 / 12 |
+
+**Forecasts:**
+
+| # | Forecast | Result |
+|---|---|---|
+| D6 | DL22 +0.000 to +0.030 | **missed** (larger) |
+| D6 | DL21 −0.010 to +0.020 | held |
+
+**Reading:**
+- A deeper judge pool recovers part of DL22's candidate shortfall at 138M.
+- It does nothing on DL21.
+- It was measured for the exhaustive H domain only. The routed Q at depth 320, the v1 sets (dev, DL19, DL20) and the judge cost (about twice the GPU work per miss) are unmeasured.
+- So it is a candidate Pareto point, not an adoption.

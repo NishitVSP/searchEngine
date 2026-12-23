@@ -223,5 +223,87 @@ def run(root):
     print(json.dumps(res.get("lengths_Q160_138M")))
 
 
-if __name__ == "__main__":
-    {"run": run}[sys.argv[1]](*sys.argv[2:])
+if __name__ == "__main__" and sys.argv[1] == "run":
+    run(*sys.argv[2:])
+
+
+def depth_prepare(root, out):
+    """D6: pairs for H's certified 320-deep pools at 138M not already judged, plus 300 already-judged control pairs."""
+    root, out = Path(root), Path(out)
+    out.mkdir(parents=True, exist_ok=True)
+    res = root / "full" / "results"
+    for f in ("df.json", "dl21.tsv", "dl22.tsv"):
+        (out / f).write_bytes((res / f).read_bytes())
+    have = set()
+    for l in open(res / "judge.tsv"):
+        s, q, d, _ = l.split()
+        have.add((s, q, d))
+    new, pools = set(), {}
+    for s in ("dl21", "dl22"):
+        P, _ = certified_pools(root, "full", s)
+        pools[s] = {q: {"certified": P[q][320][0], "pool": P[q][320][1]} for q in P}
+        for q, v in pools[s].items():
+            for d in v["pool"]:
+                if (s, q, d) not in have:
+                    new.add((s, q, d))
+    rng = np.random.default_rng(2402)
+    have_l = sorted(have)
+    control = [have_l[i] for i in rng.choice(len(have_l), 300, replace=False)]
+    with open(out / "pairs.tsv", "w") as f:
+        for p in sorted(new) + control:
+            f.write("\t".join(p) + "\n")
+    need = {d for _, _, d in new} | {d for _, _, d in control}
+    with open(out / "texts.jsonl", "w", encoding="utf-8") as g:
+        seen = set()
+        for p in [root / "full/merged/all-texts.jsonl"] + sorted((root / "full/shards").glob("*/texts.jsonl")):
+            for l in open(p, encoding="utf-8"):
+                o = json.loads(l)
+                if str(o["id"]) in need and str(o["id"]) not in seen:
+                    seen.add(str(o["id"]))
+                    g.write(l if l.endswith("\n") else l + "\n")
+    (out / "pools.json").write_text(json.dumps(pools))
+    (out / "control.json").write_text(json.dumps(control))
+    print(json.dumps({"new_pairs": len(new), "control": len(control), "texts": len(seen)}))
+
+
+def depth_report(root, out):
+    root, out = Path(root), Path(out)
+    res = root / "full" / "results"
+    logit = {}
+    for l in open(res / "judge.tsv"):
+        s, q, d, z = l.split()
+        logit[(s, q, d)] = float(z)
+    old = dict(logit)
+    new = {}
+    for l in open(out / "judge-0.tsv"):
+        s, q, d, z = l.split()
+        new[(s, q, d)] = float(z)
+    control = [tuple(x) for x in json.loads((out / "control.json").read_text())]
+    dev = max(abs(new[c] - old[c]) for c in control)
+    logit.update({k: v for k, v in new.items() if k not in old})
+    pools = json.loads((out / "pools.json").read_text())
+    rng = np.random.default_rng(2403)
+    rec = {"control_pairs": len(control), "control_max_abs_logit_diff": dev}
+    for s in ("dl21", "dl22"):
+        rel = qrels(res / f"{s}.qrels")
+        qs = sorted(q for q in rel if q in pools[s] and pools[s][q]["certified"])
+        j = {}
+        for dep in (160, 320):
+            vals = []
+            for q in qs:
+                pool = pools[s][q]["pool"][:dep]
+                order = [pool[i] for i in sorted(range(len(pool)), key=lambda x: (-logit[(s, q, pool[x])], x))]
+                vals.append(ndcg10(order, rel[q]))
+            j[dep] = np.array(vals)
+        d = j[320] - j[160]
+        bs = [d[rng.integers(0, len(d), len(d))].mean() for _ in range(10000)]
+        rec[s] = {"certified_queries": len(qs), "of": len(rel), "J_H160": float(j[160].mean()), "J_H320": float(j[320].mean()),
+                  "gain": float(d.mean()), "gain_ci95": [float(np.quantile(bs, .025)), float(np.quantile(bs, .975))],
+                  "wins": int((d > 0).sum()), "losses": int((d < 0).sum())}
+    o = REPO / "runs/phase24-dec/dl22"
+    (o / "e25-depth.json").write_text(json.dumps(rec, indent=1))
+    print(json.dumps(rec, indent=1))
+
+
+if __name__ == "__main__" and sys.argv[1] in ("depth_prepare", "depth_report"):
+    {"depth_prepare": depth_prepare, "depth_report": depth_report}[sys.argv[1]](*sys.argv[2:])
