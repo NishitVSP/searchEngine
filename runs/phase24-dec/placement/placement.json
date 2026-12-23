@@ -1,0 +1,796 @@
+{
+ "L_bytes": 39574245336,
+ "V_bytes": 27110121015,
+ "host_bytes": 2880000000000,
+ "reserve": 10000000000,
+ "results": [
+  {
+   "S": 46,
+   "coordinator_free_TB": 0.0,
+   "inflation": 0.0,
+   "feasible": true,
+   "coordinator_used_TB": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "backups_on_coordinators": 0,
+   "min_index_host_free_GB": 96.4,
+   "ok": true,
+   "max_extra_primaries_on_one_host": 1,
+   "max_primaries": 21,
+   "mean_primaries": 20.717391304347824
+  },
+  {
+   "S": 46,
+   "coordinator_free_TB": 0.0,
+   "inflation": 0.01,
+   "feasible": true,
+   "coordinator_used_TB": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "backups_on_coordinators": 0,
+   "min_index_host_free_GB": 68.6,
+   "ok": true,
+   "max_extra_primaries_on_one_host": 1,
+   "max_primaries": 21,
+   "mean_primaries": 20.717391304347824
+  },
+  {
+   "S": 46,
+   "coordinator_free_TB": 0.0,
+   "inflation": 0.03,
+   "feasible": true,
+   "coordinator_used_TB": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "backups_on_coordinators": 0,
+   "min_index_host_free_GB": 13.2,
+   "ok": true,
+   "max_extra_primaries_on_one_host": 1,
+   "max_primaries": 21,
+   "mean_primaries": 20.717391304347824
+  },
+  {
+   "S": 46,
+   "coordinator_free_TB": 0.0,
+   "inflation": 0.05,
+   "feasible": false
+  },
+  {
+   "S": 46,
+   "coordinator_free_TB": 0.5,
+   "inflation": 0.0,
+   "feasible": true,
+   "coordinator_used_TB": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "backups_on_coordinators": 0,
+   "min_index_host_free_GB": 96.4,
+   "ok": true,
+   "max_extra_primaries_on_one_host": 1,
+   "max_primaries": 21,
+   "mean_primaries": 20.717391304347824
+  },
+  {
+   "S": 46,
+   "coordinator_free_TB": 0.5,
+   "inflation": 0.01,
+   "feasible": true,
+   "coordinator_used_TB": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "backups_on_coordinators": 0,
+   "min_index_host_free_GB": 68.6,
+   "ok": true,
+   "max_extra_primaries_on_one_host": 1,
+   "max_primaries": 21,
+   "mean_primaries": 20.717391304347824
+  },
+  {
+   "S": 46,
+   "coordinator_free_TB": 0.5,
+   "inflation": 0.03,
+   "feasible": true,
+   "coordinator_used_TB": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "backups_on_coordinators": 0,
+   "min_index_host_free_GB": 13.2,
+   "ok": true,
+   "max_extra_primaries_on_one_host": 1,
+   "max_primaries": 21,
+   "mean_primaries": 20.717391304347824
+  },
+  {
+   "S": 46,
+   "coordinator_free_TB": 0.5,
+   "inflation": 0.05,
+   "feasible": false
+  },
+  {
+   "S": 46,
+   "coordinator_free_TB": 1.0,
+   "inflation": 0.0,
+   "feasible": true,
+   "coordinator_used_TB": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "backups_on_coordinators": 0,
+   "min_index_host_free_GB": 96.4,
+   "ok": true,
+   "max_extra_primaries_on_one_host": 1,
+   "max_primaries": 21,
+   "mean_primaries": 20.717391304347824
+  },
+  {
+   "S": 46,
+   "coordinator_free_TB": 1.0,
+   "inflation": 0.01,
+   "feasible": true,
+   "coordinator_used_TB": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "backups_on_coordinators": 0,
+   "min_index_host_free_GB": 68.6,
+   "ok": true,
+   "max_extra_primaries_on_one_host": 1,
+   "max_primaries": 21,
+   "mean_primaries": 20.717391304347824
+  },
+  {
+   "S": 46,
+   "coordinator_free_TB": 1.0,
+   "inflation": 0.03,
+   "feasible": true,
+   "coordinator_used_TB": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "backups_on_coordinators": 0,
+   "min_index_host_free_GB": 13.2,
+   "ok": true,
+   "max_extra_primaries_on_one_host": 1,
+   "max_primaries": 21,
+   "mean_primaries": 20.717391304347824
+  },
+  {
+   "S": 46,
+   "coordinator_free_TB": 1.0,
+   "inflation": 0.05,
+   "feasible": true,
+   "coordinator_used_TB": [
+    0.826,
+    0.826,
+    0.797
+   ],
+   "backups_on_coordinators": 86,
+   "min_index_host_free_GB": 14.6,
+   "ok": true,
+   "max_extra_primaries_on_one_host": 2,
+   "max_primaries": 21,
+   "mean_primaries": 20.717391304347824
+  },
+  {
+   "S": 46,
+   "coordinator_free_TB": 2.0,
+   "inflation": 0.0,
+   "feasible": true,
+   "coordinator_used_TB": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "backups_on_coordinators": 0,
+   "min_index_host_free_GB": 96.4,
+   "ok": true,
+   "max_extra_primaries_on_one_host": 1,
+   "max_primaries": 21,
+   "mean_primaries": 20.717391304347824
+  },
+  {
+   "S": 46,
+   "coordinator_free_TB": 2.0,
+   "inflation": 0.01,
+   "feasible": true,
+   "coordinator_used_TB": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "backups_on_coordinators": 0,
+   "min_index_host_free_GB": 68.6,
+   "ok": true,
+   "max_extra_primaries_on_one_host": 1,
+   "max_primaries": 21,
+   "mean_primaries": 20.717391304347824
+  },
+  {
+   "S": 46,
+   "coordinator_free_TB": 2.0,
+   "inflation": 0.03,
+   "feasible": true,
+   "coordinator_used_TB": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "backups_on_coordinators": 0,
+   "min_index_host_free_GB": 13.2,
+   "ok": true,
+   "max_extra_primaries_on_one_host": 1,
+   "max_primaries": 21,
+   "mean_primaries": 20.717391304347824
+  },
+  {
+   "S": 46,
+   "coordinator_free_TB": 2.0,
+   "inflation": 0.05,
+   "feasible": true,
+   "coordinator_used_TB": [
+    0.826,
+    0.826,
+    0.797
+   ],
+   "backups_on_coordinators": 86,
+   "min_index_host_free_GB": 14.6,
+   "ok": true,
+   "max_extra_primaries_on_one_host": 2,
+   "max_primaries": 21,
+   "mean_primaries": 20.717391304347824
+  },
+  {
+   "S": 46,
+   "coordinator_free_TB": 2.4,
+   "inflation": 0.0,
+   "feasible": true,
+   "coordinator_used_TB": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "backups_on_coordinators": 0,
+   "min_index_host_free_GB": 96.4,
+   "ok": true,
+   "max_extra_primaries_on_one_host": 1,
+   "max_primaries": 21,
+   "mean_primaries": 20.717391304347824
+  },
+  {
+   "S": 46,
+   "coordinator_free_TB": 2.4,
+   "inflation": 0.01,
+   "feasible": true,
+   "coordinator_used_TB": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "backups_on_coordinators": 0,
+   "min_index_host_free_GB": 68.6,
+   "ok": true,
+   "max_extra_primaries_on_one_host": 1,
+   "max_primaries": 21,
+   "mean_primaries": 20.717391304347824
+  },
+  {
+   "S": 46,
+   "coordinator_free_TB": 2.4,
+   "inflation": 0.03,
+   "feasible": true,
+   "coordinator_used_TB": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "backups_on_coordinators": 0,
+   "min_index_host_free_GB": 13.2,
+   "ok": true,
+   "max_extra_primaries_on_one_host": 1,
+   "max_primaries": 21,
+   "mean_primaries": 20.717391304347824
+  },
+  {
+   "S": 46,
+   "coordinator_free_TB": 2.4,
+   "inflation": 0.05,
+   "feasible": true,
+   "coordinator_used_TB": [
+    0.826,
+    0.826,
+    0.797
+   ],
+   "backups_on_coordinators": 86,
+   "min_index_host_free_GB": 14.6,
+   "ok": true,
+   "max_extra_primaries_on_one_host": 2,
+   "max_primaries": 21,
+   "mean_primaries": 20.717391304347824
+  },
+  {
+   "S": 44,
+   "coordinator_free_TB": 0.0,
+   "inflation": 0.0,
+   "feasible": false
+  },
+  {
+   "S": 44,
+   "coordinator_free_TB": 0.0,
+   "inflation": 0.01,
+   "feasible": false
+  },
+  {
+   "S": 44,
+   "coordinator_free_TB": 0.0,
+   "inflation": 0.03,
+   "feasible": false
+  },
+  {
+   "S": 44,
+   "coordinator_free_TB": 0.0,
+   "inflation": 0.05,
+   "feasible": false
+  },
+  {
+   "S": 44,
+   "coordinator_free_TB": 0.5,
+   "inflation": 0.0,
+   "feasible": true,
+   "coordinator_used_TB": [
+    0.38,
+    0.38,
+    0.38
+   ],
+   "backups_on_coordinators": 42,
+   "min_index_host_free_GB": 2.6,
+   "ok": true,
+   "max_extra_primaries_on_one_host": 2,
+   "max_primaries": 22,
+   "mean_primaries": 21.65909090909091
+  },
+  {
+   "S": 44,
+   "coordinator_free_TB": 0.5,
+   "inflation": 0.01,
+   "feasible": false
+  },
+  {
+   "S": 44,
+   "coordinator_free_TB": 0.5,
+   "inflation": 0.03,
+   "feasible": false
+  },
+  {
+   "S": 44,
+   "coordinator_free_TB": 0.5,
+   "inflation": 0.05,
+   "feasible": false
+  },
+  {
+   "S": 44,
+   "coordinator_free_TB": 1.0,
+   "inflation": 0.0,
+   "feasible": true,
+   "coordinator_used_TB": [
+    0.38,
+    0.38,
+    0.38
+   ],
+   "backups_on_coordinators": 42,
+   "min_index_host_free_GB": 2.6,
+   "ok": true,
+   "max_extra_primaries_on_one_host": 2,
+   "max_primaries": 22,
+   "mean_primaries": 21.65909090909091
+  },
+  {
+   "S": 44,
+   "coordinator_free_TB": 1.0,
+   "inflation": 0.01,
+   "feasible": true,
+   "coordinator_used_TB": [
+    0.794,
+    0.767,
+    0.794
+   ],
+   "backups_on_coordinators": 86,
+   "min_index_host_free_GB": 1.3,
+   "ok": true,
+   "max_extra_primaries_on_one_host": 1,
+   "max_primaries": 22,
+   "mean_primaries": 21.65909090909091
+  },
+  {
+   "S": 44,
+   "coordinator_free_TB": 1.0,
+   "inflation": 0.03,
+   "feasible": false
+  },
+  {
+   "S": 44,
+   "coordinator_free_TB": 1.0,
+   "inflation": 0.05,
+   "feasible": false
+  },
+  {
+   "S": 44,
+   "coordinator_free_TB": 2.0,
+   "inflation": 0.0,
+   "feasible": true,
+   "coordinator_used_TB": [
+    0.38,
+    0.38,
+    0.38
+   ],
+   "backups_on_coordinators": 42,
+   "min_index_host_free_GB": 2.6,
+   "ok": true,
+   "max_extra_primaries_on_one_host": 2,
+   "max_primaries": 22,
+   "mean_primaries": 21.65909090909091
+  },
+  {
+   "S": 44,
+   "coordinator_free_TB": 2.0,
+   "inflation": 0.01,
+   "feasible": true,
+   "coordinator_used_TB": [
+    0.794,
+    0.767,
+    0.794
+   ],
+   "backups_on_coordinators": 86,
+   "min_index_host_free_GB": 1.3,
+   "ok": true,
+   "max_extra_primaries_on_one_host": 1,
+   "max_primaries": 22,
+   "mean_primaries": 21.65909090909091
+  },
+  {
+   "S": 44,
+   "coordinator_free_TB": 2.0,
+   "inflation": 0.03,
+   "feasible": true,
+   "coordinator_used_TB": [
+    1.647,
+    1.62,
+    1.592
+   ],
+   "backups_on_coordinators": 174,
+   "min_index_host_free_GB": 0.3,
+   "ok": true,
+   "max_extra_primaries_on_one_host": 2,
+   "max_primaries": 22,
+   "mean_primaries": 21.65909090909091
+  },
+  {
+   "S": 44,
+   "coordinator_free_TB": 2.0,
+   "inflation": 0.05,
+   "feasible": false
+  },
+  {
+   "S": 44,
+   "coordinator_free_TB": 2.4,
+   "inflation": 0.0,
+   "feasible": true,
+   "coordinator_used_TB": [
+    0.38,
+    0.38,
+    0.38
+   ],
+   "backups_on_coordinators": 42,
+   "min_index_host_free_GB": 2.6,
+   "ok": true,
+   "max_extra_primaries_on_one_host": 2,
+   "max_primaries": 22,
+   "mean_primaries": 21.65909090909091
+  },
+  {
+   "S": 44,
+   "coordinator_free_TB": 2.4,
+   "inflation": 0.01,
+   "feasible": true,
+   "coordinator_used_TB": [
+    0.794,
+    0.767,
+    0.794
+   ],
+   "backups_on_coordinators": 86,
+   "min_index_host_free_GB": 1.3,
+   "ok": true,
+   "max_extra_primaries_on_one_host": 1,
+   "max_primaries": 22,
+   "mean_primaries": 21.65909090909091
+  },
+  {
+   "S": 44,
+   "coordinator_free_TB": 2.4,
+   "inflation": 0.03,
+   "feasible": true,
+   "coordinator_used_TB": [
+    1.647,
+    1.62,
+    1.592
+   ],
+   "backups_on_coordinators": 174,
+   "min_index_host_free_GB": 0.3,
+   "ok": true,
+   "max_extra_primaries_on_one_host": 2,
+   "max_primaries": 22,
+   "mean_primaries": 21.65909090909091
+  },
+  {
+   "S": 44,
+   "coordinator_free_TB": 2.4,
+   "inflation": 0.05,
+   "feasible": false
+  },
+  {
+   "S": 42,
+   "coordinator_free_TB": 0.0,
+   "inflation": 0.0,
+   "feasible": false
+  },
+  {
+   "S": 42,
+   "coordinator_free_TB": 0.0,
+   "inflation": 0.01,
+   "feasible": false
+  },
+  {
+   "S": 42,
+   "coordinator_free_TB": 0.0,
+   "inflation": 0.03,
+   "feasible": false
+  },
+  {
+   "S": 42,
+   "coordinator_free_TB": 0.0,
+   "inflation": 0.05,
+   "feasible": false
+  },
+  {
+   "S": 42,
+   "coordinator_free_TB": 0.5,
+   "inflation": 0.0,
+   "feasible": false
+  },
+  {
+   "S": 42,
+   "coordinator_free_TB": 0.5,
+   "inflation": 0.01,
+   "feasible": false
+  },
+  {
+   "S": 42,
+   "coordinator_free_TB": 0.5,
+   "inflation": 0.03,
+   "feasible": false
+  },
+  {
+   "S": 42,
+   "coordinator_free_TB": 0.5,
+   "inflation": 0.05,
+   "feasible": false
+  },
+  {
+   "S": 42,
+   "coordinator_free_TB": 1.0,
+   "inflation": 0.0,
+   "feasible": false
+  },
+  {
+   "S": 42,
+   "coordinator_free_TB": 1.0,
+   "inflation": 0.01,
+   "feasible": false
+  },
+  {
+   "S": 42,
+   "coordinator_free_TB": 1.0,
+   "inflation": 0.03,
+   "feasible": false
+  },
+  {
+   "S": 42,
+   "coordinator_free_TB": 1.0,
+   "inflation": 0.05,
+   "feasible": false
+  },
+  {
+   "S": 42,
+   "coordinator_free_TB": 2.0,
+   "inflation": 0.0,
+   "feasible": false
+  },
+  {
+   "S": 42,
+   "coordinator_free_TB": 2.0,
+   "inflation": 0.01,
+   "feasible": false
+  },
+  {
+   "S": 42,
+   "coordinator_free_TB": 2.0,
+   "inflation": 0.03,
+   "feasible": false
+  },
+  {
+   "S": 42,
+   "coordinator_free_TB": 2.0,
+   "inflation": 0.05,
+   "feasible": false
+  },
+  {
+   "S": 42,
+   "coordinator_free_TB": 2.4,
+   "inflation": 0.0,
+   "feasible": true,
+   "coordinator_used_TB": [
+    2.331,
+    2.331,
+    2.331
+   ],
+   "backups_on_coordinators": 258,
+   "min_index_host_free_GB": 4.8,
+   "ok": true,
+   "max_extra_primaries_on_one_host": 3,
+   "max_primaries": 23,
+   "mean_primaries": 22.69047619047619
+  },
+  {
+   "S": 42,
+   "coordinator_free_TB": 2.4,
+   "inflation": 0.01,
+   "feasible": false
+  },
+  {
+   "S": 42,
+   "coordinator_free_TB": 2.4,
+   "inflation": 0.03,
+   "feasible": false
+  },
+  {
+   "S": 42,
+   "coordinator_free_TB": 2.4,
+   "inflation": 0.05,
+   "feasible": false
+  },
+  {
+   "S": 40,
+   "coordinator_free_TB": 0.0,
+   "inflation": 0.0,
+   "feasible": false
+  },
+  {
+   "S": 40,
+   "coordinator_free_TB": 0.0,
+   "inflation": 0.01,
+   "feasible": false
+  },
+  {
+   "S": 40,
+   "coordinator_free_TB": 0.0,
+   "inflation": 0.03,
+   "feasible": false
+  },
+  {
+   "S": 40,
+   "coordinator_free_TB": 0.0,
+   "inflation": 0.05,
+   "feasible": false
+  },
+  {
+   "S": 40,
+   "coordinator_free_TB": 0.5,
+   "inflation": 0.0,
+   "feasible": false
+  },
+  {
+   "S": 40,
+   "coordinator_free_TB": 0.5,
+   "inflation": 0.01,
+   "feasible": false
+  },
+  {
+   "S": 40,
+   "coordinator_free_TB": 0.5,
+   "inflation": 0.03,
+   "feasible": false
+  },
+  {
+   "S": 40,
+   "coordinator_free_TB": 0.5,
+   "inflation": 0.05,
+   "feasible": false
+  },
+  {
+   "S": 40,
+   "coordinator_free_TB": 1.0,
+   "inflation": 0.0,
+   "feasible": false
+  },
+  {
+   "S": 40,
+   "coordinator_free_TB": 1.0,
+   "inflation": 0.01,
+   "feasible": false
+  },
+  {
+   "S": 40,
+   "coordinator_free_TB": 1.0,
+   "inflation": 0.03,
+   "feasible": false
+  },
+  {
+   "S": 40,
+   "coordinator_free_TB": 1.0,
+   "inflation": 0.05,
+   "feasible": false
+  },
+  {
+   "S": 40,
+   "coordinator_free_TB": 2.0,
+   "inflation": 0.0,
+   "feasible": false
+  },
+  {
+   "S": 40,
+   "coordinator_free_TB": 2.0,
+   "inflation": 0.01,
+   "feasible": false
+  },
+  {
+   "S": 40,
+   "coordinator_free_TB": 2.0,
+   "inflation": 0.03,
+   "feasible": false
+  },
+  {
+   "S": 40,
+   "coordinator_free_TB": 2.0,
+   "inflation": 0.05,
+   "feasible": false
+  },
+  {
+   "S": 40,
+   "coordinator_free_TB": 2.4,
+   "inflation": 0.0,
+   "feasible": false
+  },
+  {
+   "S": 40,
+   "coordinator_free_TB": 2.4,
+   "inflation": 0.01,
+   "feasible": false
+  },
+  {
+   "S": 40,
+   "coordinator_free_TB": 2.4,
+   "inflation": 0.03,
+   "feasible": false
+  },
+  {
+   "S": 40,
+   "coordinator_free_TB": 2.4,
+   "inflation": 0.05,
+   "feasible": false
+  }
+ ]
+}
