@@ -399,6 +399,7 @@ impl Index {
     /// route order (route positions < `max_pos`), each query term's weighted range bound, its blocks, an estimate of
     /// its postings and the absolute 4 KiB page interval of those blocks (payload and table); plus the pages C2's head
     /// prefetch requests on the domain and each term's full domain span. Also the time to build the domain.
+    #[allow(clippy::too_many_arguments)]
     pub fn e23_trace(
         &self,
         q: &str,
