@@ -1,0 +1,22 @@
+{
+ "D (E15 policy, E17 m=16), E16 frozen queue": {
+  "cpu_mult": 0.6613965744400525,
+  "read_mb": 3.0423941119999998,
+  "thr": 2552.6
+ },
+ "E (E19 policy, E17 m=16), E16 frozen queue": {
+  "cpu_mult": 2.148880105401844,
+  "read_mb": 10.68990464,
+  "thr": 2552.6
+ },
+ "F (fixed 16, E17 m=16), E16 frozen queue": {
+  "cpu_mult": 1.8194993412384715,
+  "read_mb": 9.105764352,
+  "thr": 2552.6
+ },
+ "fixed 4, E17 m=16, E16 frozen queue": {
+  "cpu_mult": 0.6903820816864293,
+  "read_mb": 2.9696901120000003,
+  "thr": 2552.6
+ }
+}
