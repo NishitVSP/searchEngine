@@ -1,0 +1,120 @@
+name: e20
+
+# E20 (E20.md): coordinator-separated judge serving. The coordinator (se e20-coord) gathers and decodes E13h's real
+# 240-token stores for the 104.9M FineWeb pages, runs E13g's evidence selection and sends versioned binary frames over
+# loopback TCP to separate judge-worker processes (python/e20_worker.py), which validate, unpack and assemble E16's
+# rows. Sequential: per-request timings, exactness against E13h's Rust selection export. Live load tests: the
+# frozen check's bursty peak against sleeping workers holding E16's per-request GPU times (GEX45, full transfer).
+# Then the two-stage queue model (python/e20_queue.py) with the measured, correlated per-request costs.
+#   gh workflow run e20
+on:
+  workflow_dispatch:
+    inputs:
+      e13h_run:
+        default: "51286933606"
+      live_seconds:
+        default: "600"
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL; df -h /
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy transformers
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo build --release -q -p se
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: e13prefix-*
+          path: /home/runner/pfx
+          run-id: ${{ inputs.e13h_run }}
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: e13h-results
+          path: e13h
+          run-id: ${{ inputs.e13h_run }}
+          github-token: ${{ github.token }}
+      - name: Inputs (vocabulary, query tokens, per-request GPU times by trace index)
+        run: |
+          set -euo pipefail
+          R=$PWD/results; mkdir -p $R
+          { lscpu | grep -E "^Model name|^CPU\(s\)"; free -g | head -2; } > $R/machine.txt
+          python - <<'PY'
+          import json, sys
+          sys.path.insert(0, "python")
+          from transformers import AutoTokenizer
+          from e10_models import JUDGE, JUDGE_REV
+          tok = AutoTokenizer.from_pretrained(JUDGE, revision=JUDGE_REV)
+          open("vocab.txt", "w", encoding="utf-8").write("\n".join(tok.convert_ids_to_tokens(list(range(tok.vocab_size)))) + "\n")
+          text = dict(l.rstrip("\n").split("\t", 1) for l in open("e13h/dev.tsv", encoding="utf-8"))
+          order = [l.split("\t")[0] for l in open("e13h/requests.tsv")]
+          with open("qtok.tsv", "w") as f:
+              for q in order:
+                  f.write(q + "\t" + " ".join(map(str, tok(text[q], add_special_tokens=False)["input_ids"][:29])) + "\n")
+          spec = json.load(open("runs/phase16-e16/queue-spec.json"))
+          web = [l.strip() for l in open("runs/phase20-e20/web-qids.txt")]
+          out = {}
+          for key in ("GEX45, full transfer", "GEX45, half transfer", "GEX45, none transfer"):
+              ms = spec["dists"][key]["request_ms"]
+              first = len(web) - len(ms)
+              at = {q: ms[i] for i, q in enumerate(web[first:])}
+              # aligned with requests.tsv (the coordinator's trace index); requests E16 did not time take the median
+              med = sorted(ms)[len(ms) // 2]
+              out[key] = [at.get(q, med) for q in order]
+              print(key, "matched", sum(q in at for q in order), "of", len(order))
+          json.dump(out, open("service.json", "w"))
+          PY
+          ls -l /home/runner/pfx | head -3; du -sh /home/runner/pfx
+      - name: Sequential (exactness, per-request costs), uncapped and under the production cap
+        run: |
+          set -euo pipefail
+          SE=$PWD/target/release/se; R=$PWD/results
+          stores=(); for i in $(seq 0 19); do stores+=("/home/runner/pfx/e13prefix-$i/prefix.sepx"); done
+          C="--store ${stores[@]} --vocab vocab.txt --qterms e13h/qterms.jsonl --requests e13h/requests.tsv --qtok qtok.tsv"
+          for cap in none capped; do
+            python python/e20_worker.py 7100 --gpu none > $R/worker-seq-$cap.log 2>&1 &
+            sleep 2
+            sync; sudo sh -c 'echo 3 > /proc/sys/vm/drop_caches'
+            if [ $cap = none ]; then
+              $SE e20-coord $C --worker 127.0.0.1:7100 --mode sequential --selected selected-$cap.txt --out $R/seq-$cap.jsonl
+            else
+              sudo systemd-run --scope --quiet -p MemoryMax=2946M -p MemorySwapMax=0 --uid="$(id -u)" --gid="$(id -g)" --setenv=PATH="$PATH" \
+                $SE e20-coord $C --worker 127.0.0.1:7100 --mode sequential --selected selected-$cap.txt --out $R/seq-$cap.jsonl
+            fi
+            wait
+            zcat e13h/selected-dev.txt.gz | cmp - selected-$cap.txt && echo "$cap: selected sequences identical to E13h's export" | tee -a $R/exactness.txt
+          done
+      - name: Live load tests (bursty design peak, sleeping workers with E16's per-request GPU times)
+        run: |
+          set -euo pipefail
+          SE=$PWD/target/release/se; R=$PWD/results; L=$R/live; mkdir -p $L
+          stores=(); for i in $(seq 0 19); do stores+=("/home/runner/pfx/e13prefix-$i/prefix.sepx"); done
+          C="--store ${stores[@]} --vocab vocab.txt --qterms e13h/qterms.jsonl --requests e13h/requests.tsv --qtok qtok.tsv"
+          for spec in "A 6 60" "B 7 60" "C 6 70"; do
+            set -- $spec; name=$1; n=$2; rate=$3
+            ws=(); for k in $(seq 1 $n); do p=$((7200 + k)); python python/e20_worker.py $p --gpu sleep --service service.json > $L/w-$name-$k.log 2>&1 & ws+=("127.0.0.1:$p"); done
+            sleep 3
+            $SE e20-coord $C --worker "${ws[@]}" --mode load --rate $rate --seconds ${{ inputs.live_seconds }} --bursty --seed 7 --threads 3 --out $L/load-$name.jsonl
+            wait
+            echo "{\"key\": \"GEX45, full transfer\", \"rate\": $rate, \"workers\": $n, \"threads\": 3, \"seconds\": ${{ inputs.live_seconds }}}" > $L/load-$name.json
+            echo "$(date -u +%T) live $name done" | tee -a $R/stages.log
+          done
+      - name: Two-stage queue model with the measured costs
+        run: |
+          python python/e20_queue.py results/seq-capped.jsonl results/queue.json results/live | tee results/queue.txt
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e20-results
+          path: results
+          retention-days: 30

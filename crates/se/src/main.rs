@@ -266,6 +266,42 @@ enum Cmd {
         #[arg(long)]
         out: PathBuf,
     },
+    /// E20: the coordinator process (crate::e20). Sequential mode times one request at a time against the first worker
+    /// and writes the selected sequences; load mode replays an arrival schedule against every worker.
+    E20Coord {
+        #[arg(long, required = true, num_args = 1..)]
+        store: Vec<PathBuf>,
+        #[arg(long)]
+        vocab: PathBuf,
+        #[arg(long)]
+        qterms: PathBuf,
+        #[arg(long)]
+        requests: PathBuf,
+        /// The judge's query token ids, lines "qid<TAB>ids"
+        #[arg(long)]
+        qtok: PathBuf,
+        /// Judge workers, host:port
+        #[arg(long, required = true, num_args = 1..)]
+        worker: Vec<String>,
+        /// "sequential" or "load"
+        #[arg(long, default_value = "sequential")]
+        mode: String,
+        #[arg(long, default_value_t = 0.0)]
+        rate: f64,
+        #[arg(long, default_value_t = 60.0)]
+        seconds: f64,
+        #[arg(long, default_value_t = 7)]
+        seed: u64,
+        #[arg(long)]
+        bursty: bool,
+        #[arg(long, default_value_t = 4)]
+        threads: usize,
+        /// Sequential mode: write the selected sequences here (se e13-select's format)
+        #[arg(long)]
+        selected: Option<PathBuf>,
+        #[arg(long)]
+        out: PathBuf,
+    },
     /// E17: repairs. Requests JSONL {qid, floor, ranges}: exact top k of those ranges among documents scoring above
     /// `floor` (impact units), timed over `reps` passes. JSONL out: qid, hits, times (us).
     E17Repair {
@@ -1232,6 +1268,44 @@ fn main() -> Result<()> {
             println!(
                 "{}",
                 serde_json::json!({"queries": n, "m": m, "k": k, "budget": budget, "score_unit": ix.meta.score_unit})
+            );
+        }
+        Cmd::E20Coord {
+            store,
+            vocab,
+            qterms,
+            requests,
+            qtok,
+            worker,
+            mode,
+            rate,
+            seconds,
+            seed,
+            bursty,
+            threads,
+            selected,
+            out,
+        } => {
+            let vocab: Vec<String> = std::fs::read_to_string(&vocab)?
+                .lines()
+                .map(|l| l.to_owned())
+                .collect();
+            let c = std::sync::Arc::new(se::e20::Coord::open(&store, vocab)?);
+            let jobs = std::sync::Arc::new(se::e20::read_jobs(&requests, &qterms, &qtok)?);
+            let recs = if mode == "sequential" {
+                se::e20::sequential(&c, &jobs, &worker[0], selected.as_ref())?
+            } else {
+                let arr = se::e20::schedule(rate, seconds, bursty, seed);
+                se::e20::load(c.clone(), jobs.clone(), &worker, &arr, threads)?
+            };
+            let mut w = BufWriter::new(File::create(&out)?);
+            for r in &recs {
+                writeln!(w, "{r}")?;
+            }
+            w.flush()?;
+            println!(
+                "{}",
+                serde_json::json!({"mode": mode, "requests": recs.len(), "jobs": jobs.len(), "workers": worker.len()})
             );
         }
         Cmd::E17Repair {
