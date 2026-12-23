@@ -10,6 +10,7 @@
 """
 import json
 import math
+import os
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -20,9 +21,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import router as R  # noqa: E402
 
 NR, BUDGETS, K = 64, (2, 4, 6, 8, 12), 160
-import os
 JUDGE_BUDGETS = tuple(int(x) for x in os.environ.get("E15_JUDGE_BUDGETS", "2,4,6,8,12").split(","))
-SETS = ("train2k", "dev1k", "dl19", "dl20")
+SETS = tuple(os.environ.get("E15_SETS", "train2k,dev1k,dl19,dl20").split(","))
+JUDGE_FILE = os.environ.get("E15_JUDGE_FILE", "judge.tsv")        # judge.tsv: compile config; judge-exact.tsv: graphs (= base)
+SUFFIX = os.environ.get("E15_SUFFIX", "")                          # table / eval outputs for another judge file
 FOLDS = 5
 
 
@@ -55,6 +57,15 @@ def oof(work):
         write_scores(W, s, {q: frozen.predict(R.features(*v)) for q, v in fs.items()})
 
 
+def frozen(work, s):
+    """Frozen-router scores and routes for one more set (its features must exist)."""
+    import lightgbm as lgb
+    W = Path(work)
+    m = lgb.Booster(model_file=str(W / "router.lgb"))
+    fs, _ = R.load(W, s, NR)
+    write_scores(W, s, {q: m.predict(R.features(*v)) for q, v in fs.items()})
+
+
 def write_scores(W, s, scores):
     with open(W / f"{s}.scores.jsonl", "w") as fo, open(W / f"{s}.route", "w") as fr:
         for q, sc in scores.items():
@@ -63,6 +74,7 @@ def write_scores(W, s, scores):
 
 
 def judge(work, config):
+    """Judges every not-yet-judged (query, passage) of the sets' runs, streaming blocks of queries (bounded memory)."""
     import ir_datasets
     import e13
     import e16
@@ -78,10 +90,11 @@ def judge(work, config):
             for st in json.loads(l)["stems"]:
                 df[st["stem"]] = st["df"]
     store = ir_datasets.load("msmarco-passage").docs_store()
+    out = W / JUDGE_FILE
     done = set()
-    if (W / "judge.tsv").exists():
-        done = {tuple(l.split()[:2]) for l in open(W / "judge.tsv")}
-    reqs = []
+    if out.exists():
+        done = {tuple(l.split()[:2]) for l in open(out)}
+    j = e16.Judge(config, e16.models_for([config]))
     for s in SETS:
         queries = dict(l.rstrip("\n").split("\t", 1) for l in open(W / f"{s}.tsv", encoding="utf-8"))
         cand = defaultdict(list)
@@ -90,32 +103,32 @@ def judge(work, config):
                 continue
             for l in open(W / f"{s}.b{b}.trec"):
                 q, _, d, *_ = l.split()
-                if d not in cand[q] and (q, d) not in done:
+                if (q, d) not in done and d not in cand[q]:
                     cand[q].append(d)
-        for q, ds in cand.items():
-            if not ds:
-                continue
-            t = queries[q]
-            qidf = {st: e13.bm25_idf(df.get(st, 1), N) for w in e13.lex_tokens(t) if w not in e13.STOP for st in [e13.STEM.stemWord(w)]}
-            enc = tok([store.get(d).text[:12000] for d in ds], add_special_tokens=False)["input_ids"]
-            docs = []
-            for x in enc:
-                x = x[:240]
-                docs.append(list(e13.lead_plus_evidence(tok.convert_ids_to_tokens(x), x, qidf, sep)[0]) if len(x) > 192 else x)
-            qi = tok(t, add_special_tokens=False)["input_ids"][:29]
-            for i in range(0, len(ds), 160):
-                reqs.append(e16.Req({"set": s, "qid": q, "q": qi, "keys": ds[i:i + 160], "docs": docs[i:i + 160]}))
-        print(s, "requests so far", len(reqs), flush=True)
-    j = e16.Judge(config, e16.models_for([config]))
-    with open(W / "judge.tsv", "a") as f:
-        for n, r in enumerate(reqs):
-            for d, z in zip(r.keys, j.score(r)):
-                f.write(f"{r.qid} {d} {float(z):.6f}\n")
-            if n % 500 == 0:
-                print("judged", n, "of", len(reqs), flush=True)
+        qs = [q for q, ds in cand.items() if ds]
+        n = 0
+        with open(out, "a") as f:
+            for i in range(0, len(qs), 200):
+                block = qs[i:i + 200]
+                for q in block:
+                    ds, t = cand[q], queries[q]
+                    qidf = {st: e13.bm25_idf(df.get(st, 1), N) for w in e13.lex_tokens(t) if w not in e13.STOP for st in [e13.STEM.stemWord(w)]}
+                    enc = tok([store.get(d).text[:12000] for d in ds], add_special_tokens=False)["input_ids"]
+                    docs = []
+                    for x in enc:
+                        x = x[:240]
+                        docs.append(list(e13.lead_plus_evidence(tok.convert_ids_to_tokens(x), x, qidf, sep)[0]) if len(x) > 192 else x)
+                    qi = tok(t, add_special_tokens=False)["input_ids"][:29]
+                    for k in range(0, len(ds), 160):
+                        r = e16.Req({"set": s, "qid": q, "q": qi, "keys": ds[k:k + 160], "docs": docs[k:k + 160]})
+                        for d, z in zip(r.keys, j.score(r)):
+                            f.write(f"{q} {d} {float(z):.6f}\n")
+                            done.add((q, d))
+                n += len(block)
+                print(s, "judged queries", n, "of", len(qs), flush=True)
 
 
-QRELS = {"train2k": "train2k.qrels", "dev1k": "dev.qrels", "dl19": "dl19.qrels", "dl20": "dl20.qrels"}
+QRELS = {"train2k": "train2k.qrels", "dev1k": "dev.qrels", "devfull": "dev.qrels", "dl19": "dl19.qrels", "dl20": "dl20.qrels"}
 
 
 def softmax(x):
@@ -145,7 +158,7 @@ def table(work):
     W = Path(work)
     M = Path.home() / "se-data/msmarco"
     logit = {}
-    for l in open(W / "judge.tsv"):
+    for l in open(W / JUDGE_FILE):
         q, d, z = l.split()
         logit[(q, d)] = float(z)
     out = {}
@@ -186,7 +199,7 @@ def table(work):
         out[s] = {"metric": str(metric), "queries": sorted(judged & set(feats)), "rows": rows, "features": feats}
         print(s, len(out[s]["queries"]), "queries;", " ".join(f"b{b}: q {np.mean([rows[q][b]['q'] for q in out[s]['queries']]):.4f} "
               f"ms {np.mean([rows[q][b]['ms'] for q in out[s]['queries']]):.2f}" for b in BUDGETS), flush=True)
-    (W / "table.json").write_text(json.dumps(out))
+    (W / f"table{SUFFIX}.json").write_text(json.dumps(out))
 
 
 def apply(policy, feats, rows, qs):
@@ -300,10 +313,10 @@ def full_index(work):
     from ir_measures import nDCG, RR
     W = Path(work); M = Path.home() / "se-data/msmarco"
     logit = {}
-    for l in open(W / "judge.tsv"):
+    for l in open(W / JUDGE_FILE):
         q, d, z = l.split(); logit[(q, d)] = float(z)
     out = {}
-    for s in SETS[1:]:
+    for s in [x for x in SETS if x != "train2k"]:
         qrels = list(ir_measures.read_trec_qrels(str(M / QRELS[s])))
         metric = nDCG @ 10 if s.startswith("dl") else RR @ 10
         by = defaultdict(list)
@@ -316,16 +329,16 @@ def full_index(work):
             lines += [ir_measures.ScoredDoc(q, ds[i], float(len(ds) - k)) for k, i in enumerate(o)]
         qrels = [r for r in qrels if r.query_id in by]      # dev.qrels covers all dev queries: keep dev1k's
         out[s] = ir_measures.calc_aggregate([metric], qrels, lines)[metric]
-    (W / "full.json").write_text(json.dumps(out, indent=1))
+    (W / f"full{SUFFIX}.json").write_text(json.dumps(out, indent=1))
     print(json.dumps(out))
 
 
 def evaluate(work):
     W = Path(work)
-    T = json.loads((W / "table.json").read_text())
+    T = json.loads((W / f"table{SUFFIX}.json").read_text())
     P = json.loads((W / "policies.json").read_text())
     out = {}
-    for s in SETS[1:]:
+    for s in [x for x in SETS if x != "train2k"]:
         rows, feats, qs = {q: {int(b): v for b, v in d.items()} for q, d in T[s]["rows"].items()}, T[s]["features"], T[s]["queries"]
         q4 = np.array([rows[q][4]["q"] for q in qs]); c4 = np.array([rows[q][4]["ms"] for q in qs])
         rec = {"fixed4": {"quality": float(q4.mean()), "ms": float(c4.mean()), "p99_ms": float(np.percentile(c4, 99))}}
@@ -358,8 +371,8 @@ def evaluate(work):
                          "lost": sum(rows[q][b[q]]["hit"] < rows[q][4]["hit"] for q in qs)}
         out[s] = rec
         print(s, json.dumps({k: (round(v["quality"], 4), round(v.get("delta", 0), 4), round(v["ms"], 3)) for k, v in rec.items()}), flush=True)
-    (W / "eval.json").write_text(json.dumps(out, indent=1))
+    (W / f"eval{SUFFIX}.json").write_text(json.dumps(out, indent=1))
 
 
 if __name__ == "__main__":
-    {"oof": oof, "judge": judge, "table": table, "fit": fit, "eval": evaluate, "full": full_index}[sys.argv[1]](*sys.argv[2:])
+    {"oof": oof, "frozen": frozen, "judge": judge, "table": table, "fit": fit, "eval": evaluate, "full": full_index}[sys.argv[1]](*sys.argv[2:])

@@ -1,0 +1,71 @@
+name: e17a
+
+# E17a (E17.md): the opportunity for certified shallow distributed retrieval, on real partitions. Each of Stage 5's 20
+# FineWeb shard indexes (5.25M pages, its own 64 ranges and statistics) routes 1,000 MS MARCO dev queries to 4/64 of its
+# ranges with the frozen train2k router and searches them at local depths 2, 4, 8, 16, 32 and 160 (3 interleaved
+# repetitions, single thread, per-query times). The runs give each shard's exact local top lists; the times give each
+# shard's CPU as a function of depth. No engine change.
+#   gh workflow run e17a
+on:
+  workflow_dispatch:
+    inputs:
+      index_run:
+        default: "51045355503"
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  shard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install ir_datasets numpy lightgbm
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo build --release -q -p se
+      - uses: actions/download-artifact@v4
+        with:
+          name: s5idx-${{ matrix.shard }}
+          path: idx
+          run-id: ${{ inputs.index_run }}
+          github-token: ${{ github.token }}
+      - name: Route, then search at each depth
+        run: |
+          set -euo pipefail
+          SE=$PWD/target/release/se; O=$PWD/out; mkdir -p $O rt
+          { lscpu | grep -E "^Model name|^CPU\(s\)"; } > $O/machine.txt
+          python -I -c '
+          import ir_datasets
+          with open("dev.tsv", "w") as f, open("warm.tsv", "w") as w:
+              for i, q in enumerate(ir_datasets.load("msmarco-passage/dev/small").queries_iter()):
+                  if i == 2000: break
+                  (f if i < 1000 else w).write(f"{q.query_id}\t{q.text}\n")'
+          $SE kth --index idx --k 10 > /dev/null; $SE kth --index idx --k 200 > /dev/null
+          $SE range-stats --index idx --ranges 64 --min-df 4096 > /dev/null
+          for s in dev warm; do $SE route-features --index idx --queries $s.tsv --ranges 64 --out rt/$s.feat.jsonl --threads 4 > /dev/null; done
+          cp runs/phase10-e10/router/router.lgb rt/ && python python/router.py predict rt --ranges 64
+          cp idx/meta.json $O/meta.json; cp rt/dev.ltr.route $O/dev.route
+          $SE search --index idx --queries warm.tsv --threads 1 --k 160 --latency-k 160 --floor --ranges 64 --budget 4 --route rt/warm.ltr.route > /dev/null
+          K=(2 4 8 16 32 160)
+          for r in 1 2 3; do
+            for i in 0 1 2 3 4 5; do
+              k=${K[$(( (i + r) % 6 ))]}
+              $SE search --index idx --queries dev.tsv --threads 1 --k $k --latency-k $k --floor --ranges 64 --budget 4 \
+                --route rt/dev.ltr.route --times $O/k$k.r$r.times $( [ $r = 1 ] && echo --run $O/k$k.trec ) > $O/k$k.r$r.json
+            done
+          done
+          ls -l $O | head -40
+      - uses: actions/upload-artifact@v4
+        with:
+          name: e17a-shard-${{ matrix.shard }}
+          path: out
+          retention-days: 30
