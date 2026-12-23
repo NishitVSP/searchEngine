@@ -307,5 +307,14 @@ def prefix(plans, wdir, part, cap):
             fb.write(f"{q}\t{b + n}\n")
 
 
+def plus(wdir, n, name):
+    """Control Q+n: E21-Q's budget + n for every query (budgets-<name>.tsv in WDIR)."""
+    w, n = Path(wdir), int(n)
+    with open(w / f"budgets-{name}.tsv", "w") as fb:
+        for l in open(w / "budgets-E21-Q.tsv"):
+            q, b = l.split()
+            fb.write(f"{q}\t{int(b) + n}\n")
+
+
 if __name__ == "__main__":
-    {"test": test, "offline": offline, "routes": routes, "prefix": prefix, "compare": compare, "relevance": relevance}[sys.argv[1]](*sys.argv[2:])
+    {"test": test, "offline": offline, "routes": routes, "prefix": prefix, "plus": plus, "compare": compare, "relevance": relevance}[sys.argv[1]](*sys.argv[2:])
