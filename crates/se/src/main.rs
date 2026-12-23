@@ -256,6 +256,10 @@ enum Cmd {
         reps: usize,
         #[arg(long)]
         floor: bool,
+        /// Run only "b0" or only "shallow" (separate processes for I/O accounting); also skips the untimed
+        /// reference. Default: both, interleaved.
+        #[arg(long)]
+        only: Option<String>,
         #[arg(long)]
         out: PathBuf,
     },
@@ -1142,8 +1146,11 @@ fn main() -> Result<()> {
             k,
             reps,
             floor,
+            only,
             out,
         } => {
+            let run_b0 = only.as_deref() != Some("shallow");
+            let run_sh = only.as_deref() != Some("b0");
             let mut ix = Index::open(&index)?;
             ix.opts.floor = floor;
             let qs = read_queries(&queries)?;
@@ -1161,6 +1168,9 @@ fn main() -> Result<()> {
             for rep in 0..reps {
                 for pass in 0..2 {
                     let shallow_first = (rep % 2 == 1) ^ (pass == 1);
+                    if (shallow_first && !run_sh) || (!shallow_first && !run_b0) {
+                        continue;
+                    }
                     for (i, (_, q)) in qs.iter().enumerate() {
                         let t = std::time::Instant::now();
                         if shallow_first {
@@ -1182,11 +1192,17 @@ fn main() -> Result<()> {
                     .collect()
             };
             for i in 0..n {
-                let (bh, bst) = b0[i].as_ref().unwrap();
-                let (rh, certs, sst) = sh[i].as_ref().unwrap();
+                let empty_b0 = (Vec::new(), se::query::QueryStats::default());
+                let empty_sh = (Vec::new(), Vec::new(), se::query::QueryStats::default());
+                let (bh, bst) = b0[i].as_ref().unwrap_or(&empty_b0);
+                let (rh, certs, sst) = sh[i].as_ref().unwrap_or(&empty_sh);
                 // tie-complete reference (untimed): every document of the domain scoring at least B0's k-th score, so
                 // the coordinator can take the top k under the total order (score, then the lower external id)
-                let tie_ref = ix.e17_repair(&qs[i].1, k, ranges, &doms[i], 0).0;
+                let tie_ref = if only.is_some() {
+                    bh.clone()
+                } else {
+                    ix.e17_repair(&qs[i].1, k, ranges, &doms[i], 0).0
+                };
                 writeln!(
                     w,
                     "{}",
