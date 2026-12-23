@@ -19,7 +19,8 @@ import v7_cost  # noqa: E402
 
 COORD = 2.41 + 2.64 + 2.91
 GPU = cm.PRICE["GEX45"] * 1.2
-STORE_SAMPLE, STORE_105M, INDEX_DELTA = 257.94, 213.846 + 2.0 + 1.0 + 0.094 + 7844676 / 104_938_071 * 20 / 20, 367.2 - 345.12
+# E13h re-run at 240 tokens (run 51286933606): 258.344 B/page with one context model per 105M shard
+STORE_SAMPLE, STORE_105M, INDEX_DELTA = 257.94, 258.344, 367.2 - 345.12
 RAM_FLOOR = math.ceil(26.50 * 2 * 100e9 / 128e9); RAM_FLOOR += RAM_FLOOR % 2
 
 
@@ -56,7 +57,7 @@ def main():
     thr = float(sys.argv[1]) if len(sys.argv) > 1 else 2143.0
     rob = {0.40: int(sys.argv[2]) if len(sys.argv) > 2 else None, 0.30: int(sys.argv[3]) if len(sys.argv) > 3 else None}
     archs = {"A: E13g as frozen (store 257.94)": (STORE_SAMPLE, 2143.0, False),
-             "C: store as measured at 105M (217.02)": (STORE_105M, 2143.0, False),
+             "C: store as measured at 105M (258.34)": (STORE_105M, 2143.0, False),
              "C+: and index as measured at 105M (-22.08)": (STORE_105M - INDEX_DELTA, 2143.0, False)}
     if len(sys.argv) > 1:
         archs["B: A + E16 judge"] = (STORE_SAMPLE, thr, True)

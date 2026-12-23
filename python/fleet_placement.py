@@ -71,8 +71,9 @@ def main():
            "partition_spread": {"index_cv": float(idx_rel.std() / idx_rel.mean()), "store_cv": float(store_rel.std() / store_rel.mean()),
                                 "index_max_rel": float(idx_rel.max()), "store_max_rel": float(store_rel.max())}, "cases": []}
     rng = np.random.default_rng(2303)
-    designs = {"cost model index + E13h store as built (617.63 B)": (367.2, 22 + 10, 218.43),
-               "measured index + E13h store, one model per shard (594.14 B)": (345.12, 22 + 10, 217.02)}
+    # E13h re-run (240 tokens, run 51286933606): 258.344 B/page with one context model per shard
+    designs = {"cost-model index + 240-token store (657.54 B)": (367.2, 22 + 10, 258.344),
+               "measured index + 240-token store (635.46 B)": (345.12, 22 + 10, 258.344)}
     for dname, (ib, other, sb) in designs.items():
         for case in ("mean", "spread (parts mixed)", "upper quantile (largest part everywhere)", "+5%", "+10%"):
             n = NSHARDS

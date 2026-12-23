@@ -235,3 +235,22 @@ Astra's 23 Dec decision ([docs/astra-directive-2026-12-23.md](docs/astra-directi
 - If E13h's measured CPU for gather + decode + selection, (user + sys) / requests, is at most twice that, 11.1 ms, the charge stands. The coordinator-×2 robustness case already showed no change in price.
 - Otherwise, every design that uses selection is re-priced with the measured CPU.
 - The read latency, capped and prefetched, is added to the query's latency budget, not to the cost.
+
+
+## E13h results, part 1: the stores (23 Dec 2026)
+
+**The first run (51268528667) was a configuration error.**
+- Its stores held 192 tokens: 218.43 B/page.
+- Its timing describes a 192-token store, where E13g selects nothing (0 pairs changed).
+- Those results are kept, labelled, and not used for E13g.
+
+**The re-run (51286933606) at 240 tokens, with the guard:**
+
+| # | Prediction | Result | Held? |
+|---|---|---|---|
+| H1 | all 20 stores exact; 0 tokenizer-shortcut differences | 104,938,071 / 104,938,071 exact; 0 differences in 2,098,770 pages re-tokenized in full; the guard confirms every token stored | yes |
+| H2 | 250-266 B/page | 258.34 with one model per shard (259.77 as built) | yes |
+
+H3-H8 (selection, gather and decode timing, disk reads, W search) come from the re-run's timing job.
+
+**The audit.** [runs/phase13-e13/audit.json](runs/phase13-e13/audit.json) compares the 100k sample and the corpus at 192 and 240 tokens. Same mean length: 211.5 vs 211.7 tokens per page at 240. Same bits per token: 9.64 vs 9.66.

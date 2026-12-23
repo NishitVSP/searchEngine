@@ -119,13 +119,13 @@ def main():
     rates = sorted(set(rates))
     tables = {t: queue_table(t, rates=rates) for t in thrs}
     archs = {
-        "E13g as frozen (cost-model index, store 257.94)": {"store": 257.94, "index": 367.2, "thr": 2143.0, "cpu_mult": 1.0},
-        "E13g, index measured at 105M (345.12)": {"store": 257.94, "index": 345.12, "thr": 2143.0, "cpu_mult": 1.0},
-        "E13g, half-size shards (cost-model index)": {"store": 257.94, "index": 367.2, "thr": 2143.0, "cpu_mult": 1.0, "shard_pages": SHARD / 2},
+        "E13g, cost-model index, store 258.34 (measured at 105M)": {"store": 258.344, "index": 367.2, "thr": 2143.0, "cpu_mult": 1.0},
+        "E13g, index and store measured at 105M": {"store": 258.344, "index": 345.12, "thr": 2143.0, "cpu_mult": 1.0},
+        "E13g, half-size shards (cost-model index)": {"store": 258.344, "index": 367.2, "thr": 2143.0, "cpu_mult": 1.0, "shard_pages": SHARD / 2},
     }
     for t in thrs:
         if t != 2143.0:
-            archs[f"E13g + E16 judge ({t:,.0f} pairs/s), measured index"] = {"store": 257.94, "index": 345.12, "thr": t, "cpu_mult": 1.0}
+            archs[f"E13g + E16 judge ({t:,.0f} pairs/s), measured index"] = {"store": 258.344, "index": 345.12, "thr": t, "cpu_mult": 1.0}
     scen = {"nominal": {}, "cache 30%": {"cache": 0.30}, "SMT 1.15": {"smt": 1.15}, "90% usable RAM": {"ram_use": 0.90},
             "judge at 2,143 (no E16 transfer)": {"thr": 2143.0},
             "combined (cache 30%, SMT 1.15, 90% RAM, 2,143)": {"cache": 0.30, "smt": 1.15, "ram_use": 0.90, "thr": 2143.0}}

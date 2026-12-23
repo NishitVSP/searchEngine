@@ -59,7 +59,7 @@
   "max_qps_A": 52.1,
   "max_qps_B": 67.0
  },
- "C: store as measured at 105M (217.02)": {
+ "C: store as measured at 105M (258.34)": {
   "nominal": {
    "A": {
     "total": 29525,
@@ -67,11 +67,11 @@
     "judge_gpus": 6
    },
    "B": {
-    "total": 28790,
-    "servers": 44,
+    "total": 29525,
+    "servers": 46,
     "judge_gpus": 6,
     "limit": "storage",
-    "ram_bpp": 28.16
+    "ram_bpp": 29.44
    }
   },
   "cache 30%": {
@@ -81,11 +81,11 @@
     "judge_gpus": 7
    },
    "B": {
-    "total": 29092,
-    "servers": 44,
+    "total": 29826,
+    "servers": 46,
     "judge_gpus": 7,
     "limit": "storage",
-    "ram_bpp": 28.16
+    "ram_bpp": 29.44
    }
   },
   "SMT 1.15": {
@@ -95,11 +95,11 @@
     "judge_gpus": 6
    },
    "B": {
-    "total": 28790,
-    "servers": 44,
+    "total": 29525,
+    "servers": 46,
     "judge_gpus": 6,
     "limit": "storage",
-    "ram_bpp": 28.16
+    "ram_bpp": 29.44
    }
   },
   "q100": {
@@ -117,7 +117,7 @@
    }
   },
   "max_qps_A": 52.1,
-  "max_qps_B": 77.1
+  "max_qps_B": 67.0
  },
  "C+: and index as measured at 105M (-22.08)": {
   "nominal": {
@@ -127,11 +127,11 @@
     "judge_gpus": 6
    },
    "B": {
-    "total": 28056,
-    "servers": 42,
+    "total": 29525,
+    "servers": 46,
     "judge_gpus": 6,
-    "limit": "RAM (no measurement at less RAM per page), storage",
-    "ram_bpp": 26.88
+    "limit": "storage",
+    "ram_bpp": 29.44
    }
   },
   "cache 30%": {
@@ -141,11 +141,11 @@
     "judge_gpus": 7
    },
    "B": {
-    "total": 28357,
-    "servers": 42,
+    "total": 29826,
+    "servers": 46,
     "judge_gpus": 7,
-    "limit": "RAM (no measurement at less RAM per page), storage",
-    "ram_bpp": 26.88
+    "limit": "storage",
+    "ram_bpp": 29.44
    }
   },
   "SMT 1.15": {
@@ -155,11 +155,11 @@
     "judge_gpus": 6
    },
    "B": {
-    "total": 28056,
-    "servers": 42,
+    "total": 29525,
+    "servers": 46,
     "judge_gpus": 6,
-    "limit": "RAM (no measurement at less RAM per page), storage",
-    "ram_bpp": 26.88
+    "limit": "storage",
+    "ram_bpp": 29.44
    }
   },
   "q100": {
@@ -177,6 +177,6 @@
    }
   },
   "max_qps_A": 52.1,
-  "max_qps_B": 77.1
+  "max_qps_B": 67.0
  }
 }
