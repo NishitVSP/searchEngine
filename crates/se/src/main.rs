@@ -216,9 +216,14 @@ enum Cmd {
     /// E13g: query-time evidence selection over a prefix store, timed. `requests`: qid<TAB>page page ...;
     /// `qterms`: JSONL {"qid", "terms": [[stem, idf], ...]} (the query's analyzed terms and BM25 IDF, as the shard
     /// index gives them); `vocab`: WordPiece strings, one per id. Writes "qid page changed id id ..." to `out`.
+    /// Several stores are read as one, in the order given (page ids run on from one store to the next, as
+    /// `se merge` numbers docs). Stores are read as random access (no read-around); `--prefetch` first asks the
+    /// kernel to read all of a request's pages at once.
     E13Select {
+        #[arg(long, required = true, num_args = 1..)]
+        store: Vec<PathBuf>,
         #[arg(long)]
-        store: PathBuf,
+        prefetch: bool,
         #[arg(long)]
         vocab: PathBuf,
         #[arg(long)]
@@ -963,12 +968,34 @@ fn main() -> Result<()> {
         }
         Cmd::E13Select {
             store,
+            prefetch,
             vocab,
             qterms,
             requests,
             out,
         } => {
-            let s = se::prefix::PrefixStore::open(&store)?;
+            let parts: Vec<se::prefix::PrefixStore> = store
+                .iter()
+                .map(|p| se::prefix::PrefixStore::open(p))
+                .collect::<Result<_>>()?;
+            for p in &parts {
+                p.advise_random()?;
+            }
+            let mut firsts = Vec::with_capacity(parts.len() + 1);
+            firsts.push(0usize);
+            for p in &parts {
+                firsts.push(firsts.last().unwrap() + p.pages);
+            }
+            // global page id -> (store, page in that store)
+            let at = |d: usize| -> Result<(&se::prefix::PrefixStore, usize)> {
+                anyhow::ensure!(
+                    d < *firsts.last().unwrap(),
+                    "page {d} out of range ({} pages)",
+                    firsts.last().unwrap()
+                );
+                let i = firsts.partition_point(|&f| f <= d) - 1;
+                Ok((&parts[i], d - firsts[i]))
+            };
             let vocab: Vec<String> = std::fs::read_to_string(&vocab)?
                 .lines()
                 .map(|l| l.to_owned())
@@ -1005,9 +1032,16 @@ fn main() -> Result<()> {
                     .map(|x| x.parse())
                     .collect::<Result<_, _>>()?;
                 let t0 = std::time::Instant::now();
+                if prefetch {
+                    for &d in &pages {
+                        let (s, i) = at(d)?;
+                        s.prefetch(i)?;
+                    }
+                }
                 let mut decoded = Vec::with_capacity(pages.len());
                 for &d in &pages {
-                    s.get(d, &mut buf)?;
+                    let (s, i) = at(d)?;
+                    s.get(i, &mut buf)?;
                     decoded.push(buf.clone());
                 }
                 let t1 = std::time::Instant::now();
@@ -1029,13 +1063,21 @@ fn main() -> Result<()> {
             }
             w.flush()?;
             let mean = |v: &[f64]| v.iter().sum::<f64>() / v.len().max(1) as f64;
-            let mut sorted = sel_ms.clone();
-            sorted.sort_by(|a, b| a.total_cmp(b));
+            let pct = |v: &[f64], p: f64| {
+                let mut s = v.to_vec();
+                s.sort_by(|a, b| a.total_cmp(b));
+                percentile(&s, p)
+            };
+            let tot: Vec<f64> = dec_ms.iter().zip(&sel_ms).map(|(a, b)| a + b).collect();
             println!(
                 "{}",
-                serde_json::json!({"requests": reqs, "pairs": pairs, "changed": changed,
+                serde_json::json!({"requests": reqs, "pairs": pairs, "changed": changed, "stores": parts.len(),
+                "pages": firsts.last(), "prefetch": prefetch,
                 "decode_ms_per_request": mean(&dec_ms), "select_ms_per_request": mean(&sel_ms),
-                "select_ms_p99": percentile(&sorted, 99.0)})
+                "select_ms_p99": pct(&sel_ms, 99.0),
+                "decode_ms": {"p50": pct(&dec_ms, 50.0), "p95": pct(&dec_ms, 95.0), "p99": pct(&dec_ms, 99.0)},
+                "select_ms": {"p50": pct(&sel_ms, 50.0), "p95": pct(&sel_ms, 95.0), "p99": pct(&sel_ms, 99.0)},
+                "total_ms": {"mean": mean(&tot), "p50": pct(&tot, 50.0), "p95": pct(&tot, 95.0), "p99": pct(&tot, 99.0)}})
             );
         }
         Cmd::PrefixCat { stores, out } => {

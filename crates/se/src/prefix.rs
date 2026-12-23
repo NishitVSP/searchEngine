@@ -649,6 +649,29 @@ impl PrefixStore {
         Ok((a, b))
     }
 
+    /// Asks the kernel to start reading page `d`'s payload (MADV_WILLNEED) without waiting, so the reads of many
+    /// pages overlap. A no-op where the advice is not available.
+    pub fn prefetch(&self, d: usize) -> Result<()> {
+        let (a, b) = self.span(d)?;
+        #[cfg(unix)]
+        {
+            let off = self.payload_at + a;
+            self.map
+                .advise_range(memmap2::Advice::WillNeed, off, (b - a).max(1))?;
+        }
+        #[cfg(not(unix))]
+        let _ = (a, b);
+        Ok(())
+    }
+
+    /// Tells the kernel that pages are read at random (MADV_RANDOM): a fault reads only its own memory page, without
+    /// read-around, as a server reading single records would. A no-op where the advice is not available.
+    pub fn advise_random(&self) -> Result<()> {
+        #[cfg(unix)]
+        self.map.advise(memmap2::Advice::Random)?;
+        Ok(())
+    }
+
     /// Token count of page `d`.
     pub fn count(&self, d: usize) -> usize {
         self.map[self.counts_at + d] as usize

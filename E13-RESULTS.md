@@ -182,3 +182,50 @@ Disk read at the 2× peak with cache 30%: 3.15 GB/s per server, under the 6 GB/s
 - Under current measurements (view B) the servers are already enough. The remaining gap is GPU capacity for bursty peaks with a GPU down.
 
 **Statement for the report:** E13g is a nominal model-projected candidate at $29,525. It is not robust to the stated sensitivities. A robust version costs about $30.4k (view B) to $32.6k (view A).
+
+## E13c: E13g end to end at 105M pages (rule and predictions fixed 23 Dec 2026, before the run)
+
+Astra's 23 Dec decision ([docs/astra-directive-2026-12-23.md](docs/astra-directive-2026-12-23.md), section 2) asks for one production-representative end-to-end check before the Stage 5 shard indexes expire (25 Dec, about 11:50 UTC), or none.
+
+**What exists so far:** E13g was measured piece by piece:
+- search at 105M (Stage 5);
+- the store on a 100k-page sample (cache-resident);
+- selection on 88 DL document requests;
+- the judge on the laptop.
+
+**What is missing:** the CPU side run together, on real web candidates, with a store too large for memory.
+
+**What E13c runs.** The workflow is [.github/workflows/e13c.yml](.github/workflows/e13c.yml).
+- **Stores.** Each of the 20 shard runners re-streams its FineWeb files. It tokenizes each page exactly as E13g stores it, `tok(text[:12000])[:240]`, in the shard index's internal order. It codes the tokens with the frozen 255-context model ([runs/phase13-e13/context-model-255.bin](runs/phase13-e13/context-model-255.bin)) and checks every page.
+- **Tokenizer shortcut.** To save time, a page is first tokenized only up to the last whitespace before character 3,000. That prefix is exact because the tokenizer splits on whitespace first. 1 in 50 pages is also tokenized in full and compared; any difference stops the job. Locally, 26,155 FineWeb pages gave 0 differences against full tokenization.
+- **Search.** One runner merges the index, routes the 1,000 MS MARCO dev queries and takes W's top 160 with `--floor`, 4/64 routing and the frozen router.
+- **Timing.** It times W's search, then E13g's gather + decode + evidence selection of those 160 pages. The selection is `se e13-select`, the Rust code that matched Python on 14,080 pairs. The 20 stores sit side by side and are read as random access.
+- **Runs.** Each (repetition, cap, read mode) runs in its own memory group after the page cache is dropped, with warm-up on 1,000 other queries first:
+  - 3 repetitions;
+  - caps: none, and the RAM of 46 AX102 at 29.44 B/page (3.09 GB);
+  - read modes: serial (a page is read when it is decoded) and prefetch (all 160 requested at once with MADV_WILLNEED, as a server would issue them).
+- **Exports.** The selected judge inputs of the dev requests are exported, untimed, as real web requests for E16's profiling.
+
+**Not covered:**
+- No GPU: the judge is not run here.
+- No relevance labels: FineWeb has none, so this is a systems check, not a quality check.
+- The runner's disk is not a production NVMe drive: read latencies are the runner's.
+
+**Predictions:**
+
+| # | Quantity | Prediction |
+|---|---|---|
+| C1 | All 20 stores exact (`prefix-check`) and 0 tokenizer-shortcut differences | yes |
+| C2 | Store size over 104.9M pages | 250-266 B/page |
+| C3 | Share of the 160,000 dev pairs whose selection differs from the plain first tokens | 8-30% |
+| C4 | Selection CPU per request (runner EPYC), mean / p99 | 1.5-4 ms / 3-9 ms |
+| C5 | Gather + decode per request, capped, prefetch: mean / p99 | 4-30 ms / 10-80 ms |
+| C6 | Gather + decode per request, capped, serial: mean | 20-120 ms |
+| C7 | 4 KB disk reads per request, capped, prefetch (from `fs_in`) | 100-170 |
+| C8 | W search per query, capped, median of repetitions | 10-20 ms (Stage 5 at its 5% cap: 14.71 ms) |
+
+**Decision rule:**
+- The cost model charges 2.64 + 2.91 ms of coordinator CPU per miss for decode and selection.
+- If E13c's measured CPU for gather + decode + selection, (user + sys) / requests, is at most twice that, 11.1 ms, the charge stands. The coordinator-×2 robustness case already showed no change in price.
+- Otherwise, every design that uses selection is re-priced with the measured CPU.
+- The read latency, capped and prefetched, is added to the query's latency budget, not to the cost.
