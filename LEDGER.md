@@ -148,14 +148,27 @@ Key to the "Category" column: **E10** = the original matched-substitution method
 | 156 | E16 queue | G15 the same, no transfer | 9 | 9 | | held | Ours | af3e8a0 / 73123fb |
 | 157 | E16 queue | G16 arch 2 vs arch 1: p99 lower by / robust count lower by | 20-60% / 0-1 | 12% (at 8 GPUs) / 0 | below | missed | Ours | af3e8a0 / 73123fb |
 | 158 | E16 | G18 primary success: not met by arch 1, met by arch 2 | as stated | met by neither (8 GPUs, $30,127) | | missed | Ours | af3e8a0 / 73123fb |
-
 | 159 | E18 | fixed depth 96: every passage set within 0.010 of 160; DOC DL20 gate fails | as stated | DL20 −0.0117; gate holds (0.5981) | | missed | Ours | be0cf0f / b00b313 |
+| 160 | E19 | Q1 r_local(16) / r_local(4) | 0.85-1.10 | 0.971 |  | held | Ours | 0ca88a5 / E19 results commit |
+| 161 | E19 | Q2 F's budget | 16 | 16 |  | held | Ours | 0ca88a5 / E19 results commit |
+| 162 | E19 | Q3 E's mean budget on dev | 12-20 | 20.9 | above | missed | Ours | 0ca88a5 / E19 results commit |
+| 163 | E19 | Q4 E − C, dev MRR@10 | +0.045 to +0.075 | +0.064 |  | held | Ours | 0ca88a5 / E19 results commit |
+| 164 | E19 | Q5 E − A, dev MRR@10 | +0.070 to +0.100 | +0.088 |  | held | Ours | 0ca88a5 / E19 results commit |
+| 165 | E19 | Q6 E's gap to the whole index, dev | 0.008-0.030 | 0.016 |  | held | Ours | 0ca88a5 / E19 results commit |
+| 166 | E19 | Q7 E − C, DL19 and DL20 | each −0.010 to +0.060 | +0.072, +0.100 | above | missed | Ours | 0ca88a5 / E19 results commit |
+| 167 | E19 | Q8 E's first-stage CPU with E17 vs A, dev | 0.90-1.05 | 1.028 |  | held | Ours | 0ca88a5 / E19 results commit |
+| 168 | E19 | Q9 E − F, dev | 0 to +0.015 | +0.007 |  | held | Ours | 0ca88a5 / E19 results commit |
+| 169 | E19 | Q10 highest nominal q/s under $30k | 47.9 | 47.8 | below | missed | Ours | 0ca88a5 / E19 results commit |
+| 170 | E17 cap | I1 blocks read, (shallow + repair) / B0 | 0.50-1.00 | 1.032 | above | missed | Ours | 1b6909a / b4ce243 |
+| 171 | E17 cap | I2 CPU, (shallow + repair) / B0 | 0.45-0.75 | 0.717 |  | held | Ours | 1b6909a / b4ce243 |
+| 172 | E17 cap | I3 median per-query wall ratio | 0.50-0.85 | 0.854 | above | missed | Ours | 1b6909a / b4ce243 |
+| 173 | E17 cap | I4 B0 capped vs uncapped per shard-query | 1.0-2.5× | 3.34× (different CPUs) | above | missed | Ours | 1b6909a / b4ce243 |
 
 \* The review set the size intervals before the sizes were measured; the sizes were measured before E13.md was committed, in the same commit.
 
-**Totals of evaluated predictions: 159, of which 115 held and 44 missed.**
+**Totals of evaluated predictions: 173, of which 123 held and 50 missed.**
 - Rows 1-115: 89 held.
-- This round's rows 116-159: 26 of 44 held. They cover E13h, E15, E16 and E17, with Astra's predictions marked Review.
+- This round's rows 116-173: 34 of 58 held. They cover E13h, E15, E16, E17 (with its capped run), E18 and E19, with Astra's predictions marked Review.
 - Most of this round's misses are results better than predicted: E17's CPU savings, E13h's timings and E15's dev gain.
 - The unfavourable misses:
   - E16's laptop throughput (G12);
