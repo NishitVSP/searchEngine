@@ -42,6 +42,9 @@ def archs():
         "m16: E21-Q m16, measured repairs (+4.7%)": {"cpu_mult": c16 / B0_MS * (1 + REP16), "read_mb": r16 * (1 + REP16), "queue_tables": qt},
         "m4: E21-Q m4+C2, count-bound repairs (4.2% of shards at B0)": {"cpu_mult": c4 / B0_MS + BOUND4, "read_mb": r4 + BOUND4 * B0_MB, "queue_tables": qt},
         "m4s: E21-Q m4+C2, stress-sim repairs (labelled)": {"cpu_mult": c4 / B0_MS * (1 + SIM4), "read_mb": r4 * (1 + SIM4), "queue_tables": qt},
+        "m4d320: m4+C2, judge depth 320 (D7; 2x judge pairs and coordinator evidence work; index CPU +20% labelled)":
+            {"cpu_mult": (c4 / B0_MS + BOUND4) * 1.20, "read_mb": r4 + BOUND4 * B0_MB, "queue_tables": qt, "judge_mult": 2.0,
+             "coord_ms": 2.41 + 2 * (2.64 + 2.91)},
         "m4@44: m4 at the 44-host cap, E24 placement (conditional)": {"cpu_mult": c44 / B0_MS + BOUND4, "read_mb": r44 + BOUND4 * B0_MB,
                                                                       "queue_tables": qt, "placement_hosts": 44,
                                                                       "offload_tb": 42 * 27_110_121_015 / 1e12},

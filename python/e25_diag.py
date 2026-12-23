@@ -95,14 +95,14 @@ def dup_pairs(docs, text):
     return n
 
 
-def certified_pools(root, label, s, depths=(160, 320, 640)):
+def certified_pools(root, label, s, depths=(160, 320, 640), policy="H"):
     """Union of the 14 shards' local H160 lists; the global top-d is certified for a query when every full local list's
     160th score is strictly below the d-th merged score (no shard can hold an unreturned document above the cutoff)."""
     shards = sorted((root / label / "shards").glob("*/"))
     sub = "" if label == "full" else label
     local = []
     for sd in shards:
-        p = sd / sub / "runs" / f"H-{s}.trec" if sub else sd / "runs" / f"H-{s}.trec"
+        p = sd / sub / "runs" / f"{policy}-{s}.trec" if sub else sd / "runs" / f"{policy}-{s}.trec"
         if p.exists():
             local.append(read_run(p))
     out = {}
@@ -227,7 +227,7 @@ if __name__ == "__main__" and sys.argv[1] == "run":
     run(*sys.argv[2:])
 
 
-def depth_prepare(root, out):
+def depth_prepare(root, out, policy="H"):
     """D6: pairs for H's certified 320-deep pools at 138M not already judged, plus 300 already-judged control pairs."""
     root, out = Path(root), Path(out)
     out.mkdir(parents=True, exist_ok=True)
@@ -240,7 +240,7 @@ def depth_prepare(root, out):
         have.add((s, q, d))
     new, pools = set(), {}
     for s in ("dl21", "dl22"):
-        P, _ = certified_pools(root, "full", s)
+        P, _ = certified_pools(root, "full", s, policy=policy)
         pools[s] = {q: {"certified": P[q][320][0], "pool": P[q][320][1]} for q in P}
         for q, v in pools[s].items():
             for d in v["pool"]:
@@ -266,7 +266,7 @@ def depth_prepare(root, out):
     print(json.dumps({"new_pairs": len(new), "control": len(control), "texts": len(seen)}))
 
 
-def depth_report(root, out):
+def depth_report(root, out, policy="H"):
     root, out = Path(root), Path(out)
     res = root / "full" / "results"
     logit = {}
@@ -301,7 +301,8 @@ def depth_report(root, out):
                   "gain": float(d.mean()), "gain_ci95": [float(np.quantile(bs, .025)), float(np.quantile(bs, .975))],
                   "wins": int((d > 0).sum()), "losses": int((d < 0).sum())}
     o = REPO / "runs/phase24-dec/dl22"
-    (o / "e25-depth.json").write_text(json.dumps(rec, indent=1))
+    rec["policy"] = policy
+    (o / ("e25-depth.json" if policy == "H" else f"e25-depth-{policy}.json")).write_text(json.dumps(rec, indent=1))
     print(json.dumps(rec, indent=1))
 
 

@@ -248,10 +248,12 @@ Key to the "Category" column: **E10** = the original matched-substitution method
 | 256 | E25-DIAG | D6 DL22 J_H gain at depth 320 | +0.000 to +0.030 | +0.036 | above | missed | Ours | a052a67 / 27a7054 |
 | 257 | E25-DIAG | D6 DL21 J_H gain at depth 320 | −0.010 to +0.020 | −0.000 |  | held | Ours | a052a67 / 27a7054 |
 | 258 | E23b replay | X3 queries whose top 160 changes | 8-55% | 88-90% | above | missed | Ours | 2cca935 / 7bb91af |
+| 259 | E25-DIAG | D7 DL22 J_Q gain at depth 320 | +0.000 to +0.035 | +0.025 |  | held | Ours | 899d29a / (D7 commit) |
+| 260 | E25-DIAG | D7 DL21 J_Q gain at depth 320 | −0.010 to +0.020 | +0.014 |  | held | Ours | 899d29a / (D7 commit) |
 
 \* The review set the size intervals before the sizes were measured; the sizes were measured before E13.md was committed, in the same commit.
 
-**Totals of evaluated predictions: 258, of which 182 held and 76 missed.** Rows 239-258 are the 24 Dec round: 12 held, 8 missed. Code facts (A1-A3, X1) and the regression invariant R1 are not counted.
+**Totals of evaluated predictions: 260, of which 184 held and 76 missed.** Rows 239-260 are the 24 Dec round: 14 held, 8 missed. Code facts (A1-A3, X1) and the regression invariant R1 are not counted.
 - Rows 1-115: 89 held.
 - This round's rows 116-238: 81 of 123 held. They cover E13h, E15, E16, E17 (with its capped run), E18 and E19, with Astra's predictions marked Review.
 - Most of this round's misses are results better than predicted: E17's CPU savings, E13h's timings and E15's dev gain.

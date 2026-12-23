@@ -96,7 +96,7 @@ def bill(arch, view, q, sc, tables):
         # storage-dense AX162-4 option would otherwise win once compute stops binding, with no RAM measurement behind it.
         saved = dict(cm.INDEX_HW); cm.INDEX_HW.clear(); cm.INDEX_HW["AX102"] = saved["AX102"]
         try:
-            r = e10_cost.quote(q, 0.911 * arch["cpu_mult"], extra=extra, throughput=thr, router_ms=COORD, ns=0.322, cache=cache, smt=smt,
+            r = e10_cost.quote(q, 0.911 * arch["cpu_mult"], extra=extra, throughput=thr / arch.get("judge_mult", 1.0), router_ms=arch.get("coord_ms", COORD), ns=0.322, cache=cache, smt=smt,
                                profile=PROFILE, offload_tb=arch.get("offload_tb", 0.0))
         finally:
             cm.INDEX_HW.clear(); cm.INDEX_HW.update(saved)
@@ -137,7 +137,7 @@ def bill(arch, view, q, sc, tables):
         total += (pmin - servers) * SERVER; servers = pmin
     qt = arch.get("queue_tables", {}).get(str(thr)) if arch.get("queue_tables") else None   # E20: measured two-stage tables
     table = {int(k): v for k, v in qt.items()} if qt else tables[(thr, arch.get("host_ms", HOST_FROZEN), arch.get("latency_ms", 0.0))]
-    need = robust_gpus(table, 2 * q * (1 - cache))
+    need = robust_gpus(table, 2 * q * (1 - cache) * arch.get("judge_mult", 1.0))   # judge_mult: pairs per miss / 160
     if need is None:
         return None
     diag["gpus_billed_by_model"], diag["gpus_queue_need"] = gpus, need

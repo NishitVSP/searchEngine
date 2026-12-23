@@ -93,3 +93,27 @@ The same procedure as D6, on E21-Q's own routed pools: Q's per-shard top-160 run
 - DL22 J_Q at depth 320 − J_Q at 160 is **+0.000 to +0.035**;
 - DL21 is **−0.010 to +0.020**;
 - on certified queries only.
+
+### D7 result
+
+11k new pairs were judged; 300 controls reproduce their logits within 6e-6. Data: [runs/phase24-dec/dl22/e25-depth-Q.json](runs/phase24-dec/dl22/e25-depth-Q.json).
+
+| Set (certified queries) | J_Q, depth 160 | J_Q, depth 320 | Gain [95% CI] | Wins / losses | Forecast |
+|---|---:|---:|---:|---:|---|
+| DL22 (75 of 76) | 0.4684 | **0.4937** | **+0.025 [+0.008, +0.045]** | 35 / 17 | held |
+| DL21 (53 of 53) | 0.6066 | **0.6202** | **+0.014 [+0.0003, +0.028]** | 15 / 11 | held |
+
+For the deployed routed policy, a 320-deep judge pool improves both v2 sets at 138M, and both intervals exclude zero.
+
+**Price** (frontier arch `m4d320`):
+- twice the judge pairs and the coordinator's evidence work;
+- index CPU +20% as a labelled assumption: K = 320 per shard is unmeasured.
+
+| Profile | 50 q/s, nominal | Max q/s under $30k (A / B) | Combined stress at 50 q/s |
+|---|---:|---:|---:|
+| fixed | **$28,202.56 (46 + 12)**, +$1,505.53 over depth 160 | 61.1 / 80.9 | $32,776 |
+| legacy | $31,331.56 | | |
+
+**This is a Pareto point, not a replacement.** Before adoption it needs:
+- the v1 sets (dev, DL19, DL20);
+- a measured K = 320 shard cost.
