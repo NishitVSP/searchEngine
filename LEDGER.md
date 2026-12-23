@@ -188,12 +188,27 @@ Key to the "Category" column: **E10** = the original matched-substitution method
 | 196 | V8 | V8.2 at 26.00 | 1.00-1.10 | 1.024 |  | held | Ours | 2c92295 / this round |
 | 197 | V8 | V8.3 at 25.00 | 1.01-1.15 | 1.029 |  | held | Ours | 2c92295 / this round |
 | 198 | V8 | V8.4 oom_kill in every capped pass | 0 | 0 |  | held | Ours | 2c92295 / this round |
+| 199 | E17 pilot | P1 reads, random vs default | −5% to −35% | −50% to −72% | below | missed | Review | this round |
+| 200 | E17 pilot | P2 CPU, random vs default | −15% to +15% | −3% to +19% | above | missed | Review | this round |
+| 201 | E17 pilot | P3 added bytes per page | 0 | 0 |  | held | Review | this round |
+| 202 | E17 pilot | P4 read I/Os | 1.5-4× | 0.28-0.50× | below | missed | Ours | this round |
+| 203 | E17 pilot | P5 identical hits | yes | yes |  | held | Ours | this round |
+| 204 | E20 | C1 coordinator preparation median | 3-10 ms | 6.22 |  | held | Review | this round |
+| 205 | E20 | C2 preparation p99 | 6-25 ms | 15.44 |  | held | Review | this round |
+| 206 | E20 | C3 transport p99 | 0.1-3 ms | 0.15 |  | held | Review | this round |
+| 207 | E20 | C4 7 GPUs worst-seed p99 | 195-249 ms | 220.5 |  | held | Review | this round |
+| 208 | E20 | C5 8 GPUs worst-seed p99 | 125-190 ms | 147.7 |  | held | Review | this round |
+| 209 | E20 | C6 GPUs: 7 nominal, 8+ at 30% cache / incomplete transfer | as stated | 7; 8, 8, 9 |  | held | Review | this round |
+| 210 | E20 | C7 added bytes per page | 0 | 0 |  | held | Review | this round |
+| 211 | E20 | C8 ranking changes | 0 | 0 |  | held | Review | this round |
+| 212 | E20 | C9 worker parse + assembly | 0.3-1.5 ms | 0.71 |  | held | Ours | this round |
+| 213 | E20 | C10 live A p99 vs simulated | ±20% | +15.8% |  | held | Ours | this round |
 
 \* The review set the size intervals before the sizes were measured; the sizes were measured before E13.md was committed, in the same commit.
 
-**Totals of evaluated predictions: 198, of which 143 held and 55 missed.**
+**Totals of evaluated predictions: 213, of which 155 held and 58 missed.**
 - Rows 1-115: 89 held.
-- This round's rows 116-198: 54 of 83 held. They cover E13h, E15, E16, E17 (with its capped run), E18 and E19, with Astra's predictions marked Review.
+- This round's rows 116-213: 66 of 98 held. They cover E13h, E15, E16, E17 (with its capped run), E18 and E19, with Astra's predictions marked Review.
 - Most of this round's misses are results better than predicted: E17's CPU savings, E13h's timings and E15's dev gain.
 - The unfavourable misses:
   - E16's laptop throughput (G12);

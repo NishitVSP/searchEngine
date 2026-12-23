@@ -1,0 +1,9 @@
+out-fixed4-b0-default.jsonl identical
+out-fixed4-m16-default.jsonl identical
+out-fixed4-m4-default.jsonl identical
+out-fixed16-b0-default.jsonl identical
+out-fixed16-m16-default.jsonl identical
+out-fixed16-m4-default.jsonl identical
+out-fixed24-b0-default.jsonl identical
+out-fixed24-m16-default.jsonl identical
+out-fixed24-m4-default.jsonl identical

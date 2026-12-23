@@ -1,0 +1,44 @@
+GEX45, full transfer   cache 40% billed 7 coord 45: p99 worst   220.5 rho_gpu 0.634 PASS
+GEX45, full transfer   cache 40% billed 7 coord  4: p99 worst   220.5 rho_gpu 0.634 PASS
+GEX45, full transfer   cache 40% billed 8 coord 45: p99 worst   147.7 rho_gpu 0.543 PASS
+GEX45, full transfer   cache 40% billed 8 coord  4: p99 worst   147.7 rho_gpu 0.543 PASS
+GEX45, full transfer   cache 40% billed 9 coord 45: p99 worst   115.3 rho_gpu 0.475 PASS
+GEX45, full transfer   cache 40% billed 9 coord  4: p99 worst   115.2 rho_gpu 0.475 PASS
+GEX45, half transfer   cache 40% billed 7 coord 45: p99 worst   289.6 rho_gpu 0.689 fail
+GEX45, half transfer   cache 40% billed 7 coord  4: p99 worst   289.6 rho_gpu 0.689 fail
+GEX45, half transfer   cache 40% billed 8 coord 45: p99 worst   187.5 rho_gpu 0.590 PASS
+GEX45, half transfer   cache 40% billed 8 coord  4: p99 worst   187.4 rho_gpu 0.590 PASS
+GEX45, half transfer   cache 40% billed 9 coord 45: p99 worst   138.1 rho_gpu 0.516 PASS
+GEX45, half transfer   cache 40% billed 9 coord  4: p99 worst   138.1 rho_gpu 0.516 PASS
+GEX45, none transfer   cache 40% billed 7 coord 45: p99 worst   410.0 rho_gpu 0.754 fail
+GEX45, none transfer   cache 40% billed 7 coord  4: p99 worst   410.1 rho_gpu 0.754 fail
+GEX45, none transfer   cache 40% billed 8 coord 45: p99 worst   243.5 rho_gpu 0.646 PASS
+GEX45, none transfer   cache 40% billed 8 coord  4: p99 worst   243.5 rho_gpu 0.646 PASS
+GEX45, none transfer   cache 40% billed 9 coord 45: p99 worst   172.8 rho_gpu 0.565 PASS
+GEX45, none transfer   cache 40% billed 9 coord  4: p99 worst   172.7 rho_gpu 0.565 PASS
+GEX45, full transfer   cache 30% billed 7 coord 45: p99 worst   332.8 rho_gpu 0.740 fail
+GEX45, full transfer   cache 30% billed 7 coord  4: p99 worst   332.8 rho_gpu 0.740 fail
+GEX45, full transfer   cache 30% billed 8 coord 45: p99 worst   187.7 rho_gpu 0.634 PASS
+GEX45, full transfer   cache 30% billed 8 coord  4: p99 worst   187.7 rho_gpu 0.634 PASS
+GEX45, full transfer   cache 30% billed 9 coord 45: p99 worst   137.6 rho_gpu 0.555 PASS
+GEX45, full transfer   cache 30% billed 9 coord  4: p99 worst   137.7 rho_gpu 0.555 PASS
+GEX45, half transfer   cache 30% billed 7 coord 45: p99 worst   512.2 rho_gpu 0.803 fail
+GEX45, half transfer   cache 30% billed 7 coord  4: p99 worst   512.2 rho_gpu 0.803 fail
+GEX45, half transfer   cache 30% billed 8 coord 45: p99 worst   249.5 rho_gpu 0.689 PASS
+GEX45, half transfer   cache 30% billed 8 coord  4: p99 worst   249.5 rho_gpu 0.689 PASS
+GEX45, half transfer   cache 30% billed 9 coord 45: p99 worst   169.3 rho_gpu 0.603 PASS
+GEX45, half transfer   cache 30% billed 9 coord  4: p99 worst   169.3 rho_gpu 0.603 PASS
+GEX45, none transfer   cache 30% billed 7 coord 45: p99 worst  1013.2 rho_gpu 0.879 fail
+GEX45, none transfer   cache 30% billed 7 coord  4: p99 worst  1013.2 rho_gpu 0.879 fail
+GEX45, none transfer   cache 30% billed 8 coord 45: p99 worst   379.1 rho_gpu 0.754 fail
+GEX45, none transfer   cache 30% billed 8 coord  4: p99 worst   379.1 rho_gpu 0.754 fail
+GEX45, none transfer   cache 30% billed 9 coord 45: p99 worst   222.0 rho_gpu 0.659 PASS
+GEX45, none transfer   cache 30% billed 9 coord  4: p99 worst   222.0 rho_gpu 0.659 PASS
+{
+ "GEX45, full transfer | cache 40%": 7,
+ "GEX45, half transfer | cache 40%": 8,
+ "GEX45, none transfer | cache 40%": 8,
+ "GEX45, full transfer | cache 30%": 8,
+ "GEX45, half transfer | cache 30%": 8,
+ "GEX45, none transfer | cache 30%": 9
+}

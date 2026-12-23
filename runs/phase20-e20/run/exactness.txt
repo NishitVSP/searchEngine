@@ -1,0 +1,2 @@
+none: selected sequences identical to E13h's export
+capped: selected sequences identical to E13h's export

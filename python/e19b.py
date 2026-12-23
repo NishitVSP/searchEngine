@@ -89,17 +89,18 @@ def tfile(p):
 
 
 def iostat(p):
-    """Sum of rbytes / rios over the devices in a cgroup io.stat dump."""
-    rb = ri = 0
+    """Read bytes / read I/Os in a cgroup io.stat dump. Where a device-mapper volume (major 252/253) is stacked on
+    the disk, only the mapper lines count (summing both would count every read twice); otherwise all devices."""
+    lines = []
     if p.exists():
         for l in open(p):
-            for kv in l.split()[1:]:
-                k, _, v = kv.partition("=")
-                if k == "rbytes":
-                    rb += int(v)
-                elif k == "rios":
-                    ri += int(v)
-    return rb, ri
+            f = l.split()
+            if not f:
+                continue
+            kv = dict(x.partition("=")[::2] for x in f[1:])
+            lines.append((int(f[0].split(":")[0]), int(kv.get("rbytes", 0)), int(kv.get("rios", 0))))
+    top = [x for x in lines if x[0] in (252, 253)] or lines
+    return sum(x[1] for x in top), sum(x[2] for x in top)
 
 
 def pressure(p):

@@ -1,0 +1,2277 @@
+{
+ "inputs": {
+  "e16_gpu_speedup": 1.191,
+  "e17_cpu": 1.0,
+  "e15_cpu": 1.0
+ },
+ "queue_tables": {
+  "2143.0|6.34|0.0": {
+   "2": 2.3772697589828016,
+   "3": 9.15689092348931,
+   "4": 17.64376543794281,
+   "5": 26.855059403191433,
+   "6": 36.192339359882695,
+   "7": 46.2483121313944,
+   "8": 55.91558948612572,
+   "9": 66.5148768457338,
+   "10": 77.5479568804227,
+   "11": 87.4958393979126,
+   "12": 99.04073752283722,
+   "13": 110.5698873988315,
+   "14": 122.08257319639863,
+   "15": 132.10490198155915,
+   "16": 145.8574182747171,
+   "17": 156.69221353878328,
+   "18": 168.98014268142066,
+   "19": 179.49997296688025,
+   "20": 191.94753208731146,
+   "21": 202.47953147421714,
+   "22": 215.5949595151936,
+   "23": 229.32600092344654,
+   "24": 240.1121197817281,
+   "25": 251.63411136275403,
+   "26": 263.37156762232667,
+   "27": 276.28871089268046,
+   "28": 287.63031344050444,
+   "29": 298.22315833464097,
+   "30": 312.1539161725104,
+   "31": 321.5864014522805,
+   "32": 335.1463596107902
+  },
+  "2552.6|6.34|0.0": {
+   "2": 3.783725474082676,
+   "3": 12.360953957738118,
+   "4": 22.783000634352163,
+   "5": 33.60996642253545,
+   "6": 44.82252945596828,
+   "7": 57.46155027248113,
+   "8": 69.71413376260011,
+   "9": 82.84544212969298,
+   "10": 96.89831951212079,
+   "11": 108.86611549431038,
+   "12": 122.29397250535337,
+   "13": 137.10124275539357,
+   "14": 150.2846361534352,
+   "15": 163.95023612832483,
+   "16": 177.85357906706116,
+   "17": 191.4309705217956,
+   "18": 205.7518337892662,
+   "19": 219.9265229376225,
+   "20": 235.0337021561902,
+   "21": 247.30308726919583,
+   "22": 260.7620272825792,
+   "23": 274.32513735785994,
+   "24": 290.91001930931213,
+   "25": 303.4574712810924,
+   "26": 317.1936380721062,
+   "27": 332.06559457026015,
+   "28": 348.443816560206,
+   "29": 358.9969158953362,
+   "30": 373.01198962626904,
+   "31": 387.4370229556371,
+   "32": 403.32043715156976
+  }
+ },
+ "archs": {
+  "D (E15 policy, E17 m=16), E16 frozen queue": {
+   "A | nominal": {
+    "max_qps": 47.9,
+    "monotone": true,
+    "at50": {
+     "total": 30127,
+     "servers": 46,
+     "gpus": 8,
+     "placement_min": 46
+    },
+    "at100": {
+     "total": 36470,
+     "servers": 60,
+     "gpus": 12,
+     "placement_min": 46
+    }
+   },
+   "A | cache 30%": {
+    "max_qps": 41.0,
+    "monotone": true,
+    "at50": {
+     "total": 30428,
+     "servers": 46,
+     "gpus": 9,
+     "placement_min": 46
+    },
+    "at100": {
+     "total": 40743,
+     "servers": 70,
+     "gpus": 14,
+     "placement_min": 46
+    }
+   },
+   "A | SMT 1.15": {
+    "max_qps": 47.9,
+    "monotone": true,
+    "at50": {
+     "total": 30127,
+     "servers": 46,
+     "gpus": 8,
+     "placement_min": 46
+    },
+    "at100": {
+     "total": 39407,
+     "servers": 68,
+     "gpus": 12,
+     "placement_min": 46
+    }
+   },
+   "A | 90% usable RAM": {
+    "max_qps": 47.9,
+    "monotone": true,
+    "at50": {
+     "total": 30127,
+     "servers": 46,
+     "gpus": 8,
+     "placement_min": 46
+    },
+    "at100": {
+     "total": 36470,
+     "servers": 60,
+     "gpus": 12,
+     "placement_min": 46
+    }
+   },
+   "A | judge at 2,143 (no E16 transfer)": {
+    "max_qps": 38.5,
+    "monotone": true,
+    "at50": {
+     "total": 30428,
+     "servers": 46,
+     "gpus": 9,
+     "placement_min": 46
+    },
+    "at100": {
+     "total": 37072,
+     "servers": 60,
+     "gpus": 14,
+     "placement_min": 46
+    }
+   },
+   "A | combined (cache 30%, SMT 1.15, 90% RAM, 2,143)": {
+    "max_qps": 33.0,
+    "monotone": true,
+    "at50": {
+     "total": 30729,
+     "servers": 46,
+     "gpus": 10,
+     "placement_min": 46
+    },
+    "at100": {
+     "total": 44282,
+     "servers": 78,
+     "gpus": 16,
+     "placement_min": 46
+    }
+   },
+   "B | nominal": {
+    "max_qps": 47.9,
+    "monotone": true,
+    "at50": {
+     "total": 30127,
+     "servers": 46,
+     "gpus": 8,
+     "placement_min": 46
+    },
+    "at100": {
+     "total": 35736,
+     "servers": 58,
+     "gpus": 12,
+     "placement_min": 46
+    }
+   },
+   "B | cache 30%": {
+    "max_qps": 41.0,
+    "monotone": true,
+    "at50": {
+     "total": 30428,
+     "servers": 46,
+     "gpus": 9,
+     "placement_min": 46
+    },
+    "at100": {
+     "total": 40009,
+     "servers": 68,
+     "gpus": 14,
+     "placement_min": 46
+    }
+   },
+   "B | SMT 1.15": {
+    "max_qps": 47.9,
+    "monotone": true,
+    "at50": {
+     "total": 30127,
+     "servers": 46,
+     "gpus": 8,
+     "placement_min": 46
+    },
+    "at100": {
+     "total": 35736,
+     "servers": 58,
+     "gpus": 12,
+     "placement_min": 46
+    }
+   },
+   "B | 90% usable RAM": {
+    "max_qps": 47.9,
+    "monotone": true,
+    "at50": {
+     "total": 30127,
+     "servers": 46,
+     "gpus": 8,
+     "placement_min": 46
+    },
+    "at100": {
+     "total": 35736,
+     "servers": 58,
+     "gpus": 12,
+     "placement_min": 46
+    }
+   },
+   "B | judge at 2,143 (no E16 transfer)": {
+    "max_qps": 38.5,
+    "monotone": true,
+    "at50": {
+     "total": 30428,
+     "servers": 46,
+     "gpus": 9,
+     "placement_min": 46
+    },
+    "at100": {
+     "total": 36338,
+     "servers": 58,
+     "gpus": 14,
+     "placement_min": 46
+    }
+   },
+   "B | combined (cache 30%, SMT 1.15, 90% RAM, 2,143)": {
+    "max_qps": 33.0,
+    "monotone": true,
+    "at50": {
+     "total": 30729,
+     "servers": 46,
+     "gpus": 10,
+     "placement_min": 46
+    },
+    "at100": {
+     "total": 40611,
+     "servers": 68,
+     "gpus": 16,
+     "placement_min": 46
+    }
+   },
+   "both | nominal": {
+    "at50": {
+     "total": 30127,
+     "servers": 46,
+     "gpus": 8
+    },
+    "at100": {
+     "total": 36470,
+     "servers": 60,
+     "gpus": 12
+    },
+    "max_qps": 47.9
+   },
+   "both | cache 30%": {
+    "at50": {
+     "total": 30428,
+     "servers": 46,
+     "gpus": 9
+    },
+    "at100": {
+     "total": 40743,
+     "servers": 70,
+     "gpus": 14
+    },
+    "max_qps": 41.0
+   },
+   "both | SMT 1.15": {
+    "at50": {
+     "total": 30127,
+     "servers": 46,
+     "gpus": 8
+    },
+    "at100": {
+     "total": 39407,
+     "servers": 68,
+     "gpus": 12
+    },
+    "max_qps": 47.9
+   },
+   "both | 90% usable RAM": {
+    "at50": {
+     "total": 30127,
+     "servers": 46,
+     "gpus": 8
+    },
+    "at100": {
+     "total": 36470,
+     "servers": 60,
+     "gpus": 12
+    },
+    "max_qps": 47.9
+   },
+   "both | judge at 2,143 (no E16 transfer)": {
+    "at50": {
+     "total": 30428,
+     "servers": 46,
+     "gpus": 9
+    },
+    "at100": {
+     "total": 37072,
+     "servers": 60,
+     "gpus": 14
+    },
+    "max_qps": 38.5
+   },
+   "both | combined (cache 30%, SMT 1.15, 90% RAM, 2,143)": {
+    "at50": {
+     "total": 30729,
+     "servers": 46,
+     "gpus": 10
+    },
+    "at100": {
+     "total": 44282,
+     "servers": 78,
+     "gpus": 16
+    },
+    "max_qps": 33.0
+   },
+   "conservative_max_qps_A": 33.0,
+   "conservative_max_qps_B": 33.0,
+   "nominal_max_qps_both": 47.9
+  },
+  "D (E15 policy, E17 m=16), E20 measured queue": {
+   "A | nominal": {
+    "max_qps": 53.4,
+    "monotone": true,
+    "at50": {
+     "total": 29826,
+     "servers": 46,
+     "gpus": 7,
+     "placement_min": 46
+    },
+    "at100": {
+     "total": 36470,
+     "servers": 60,
+     "gpus": 12,
+     "placement_min": 46
+    }
+   },
+   "A | cache 30%": {
+    "max_qps": 45.8,
+    "monotone": true,
+    "at50": {
+     "total": 30127,
+     "servers": 46,
+     "gpus": 8,
+     "placement_min": 46
+    },
+    "at100": {
+     "total": 40442,
+     "servers": 70,
+     "gpus": 13,
+     "placement_min": 46
+    }
+   },
+   "A | SMT 1.15": {
+    "max_qps": 53.4,
+    "monotone": true,
+    "at50": {
+     "total": 29826,
+     "servers": 46,
+     "gpus": 7,
+     "placement_min": 46
+    },
+    "at100": {
+     "total": 39407,
+     "servers": 68,
+     "gpus": 12,
+     "placement_min": 46
+    }
+   },
+   "A | 90% usable RAM": {
+    "max_qps": 53.4,
+    "monotone": true,
+    "at50": {
+     "total": 29826,
+     "servers": 46,
+     "gpus": 7,
+     "placement_min": 46
+    },
+    "at100": {
+     "total": 36470,
+     "servers": 60,
+     "gpus": 12,
+     "placement_min": 46
+    }
+   },
+   "A | judge at 2,143 (no E16 transfer)": {
+    "max_qps": 41.3,
+    "monotone": true,
+    "at50": {
+     "total": 30127,
+     "servers": 46,
+     "gpus": 8,
+     "placement_min": 46
+    },
+    "at100": {
+     "total": 37072,
+     "servers": 60,
+     "gpus": 14,
+     "placement_min": 46
+    }
+   },
+   "A | combined (cache 30%, SMT 1.15, 90% RAM, 2,143)": {
+    "max_qps": 35.4,
+    "monotone": true,
+    "at50": {
+     "total": 30428,
+     "servers": 46,
+     "gpus": 9,
+     "placement_min": 46
+    },
+    "at100": {
+     "total": 43981,
+     "servers": 78,
+     "gpus": 15,
+     "placement_min": 46
+    }
+   },
+   "B | nominal": {
+    "max_qps": 53.4,
+    "monotone": true,
+    "at50": {
+     "total": 29826,
+     "servers": 46,
+     "gpus": 7,
+     "placement_min": 46
+    },
+    "at100": {
+     "total": 35736,
+     "servers": 58,
+     "gpus": 12,
+     "placement_min": 46
+    }
+   },
+   "B | cache 30%": {
+    "max_qps": 45.8,
+    "monotone": true,
+    "at50": {
+     "total": 30127,
+     "servers": 46,
+     "gpus": 8,
+     "placement_min": 46
+    },
+    "at100": {
+     "total": 39708,
+     "servers": 68,
+     "gpus": 13,
+     "placement_min": 46
+    }
+   },
+   "B | SMT 1.15": {
+    "max_qps": 53.4,
+    "monotone": true,
+    "at50": {
+     "total": 29826,
+     "servers": 46,
+     "gpus": 7,
+     "placement_min": 46
+    },
+    "at100": {
+     "total": 35736,
+     "servers": 58,
+     "gpus": 12,
+     "placement_min": 46
+    }
+   },
+   "B | 90% usable RAM": {
+    "max_qps": 53.4,
+    "monotone": true,
+    "at50": {
+     "total": 29826,
+     "servers": 46,
+     "gpus": 7,
+     "placement_min": 46
+    },
+    "at100": {
+     "total": 35736,
+     "servers": 58,
+     "gpus": 12,
+     "placement_min": 46
+    }
+   },
+   "B | judge at 2,143 (no E16 transfer)": {
+    "max_qps": 41.3,
+    "monotone": true,
+    "at50": {
+     "total": 30127,
+     "servers": 46,
+     "gpus": 8,
+     "placement_min": 46
+    },
+    "at100": {
+     "total": 36338,
+     "servers": 58,
+     "gpus": 14,
+     "placement_min": 46
+    }
+   },
+   "B | combined (cache 30%, SMT 1.15, 90% RAM, 2,143)": {
+    "max_qps": 35.4,
+    "monotone": true,
+    "at50": {
+     "total": 30428,
+     "servers": 46,
+     "gpus": 9,
+     "placement_min": 46
+    },
+    "at100": {
+     "total": 40310,
+     "servers": 68,
+     "gpus": 15,
+     "placement_min": 46
+    }
+   },
+   "both | nominal": {
+    "at50": {
+     "total": 29826,
+     "servers": 46,
+     "gpus": 7
+    },
+    "at100": {
+     "total": 36470,
+     "servers": 60,
+     "gpus": 12
+    },
+    "max_qps": 53.4
+   },
+   "both | cache 30%": {
+    "at50": {
+     "total": 30127,
+     "servers": 46,
+     "gpus": 8
+    },
+    "at100": {
+     "total": 40442,
+     "servers": 70,
+     "gpus": 13
+    },
+    "max_qps": 45.8
+   },
+   "both | SMT 1.15": {
+    "at50": {
+     "total": 29826,
+     "servers": 46,
+     "gpus": 7
+    },
+    "at100": {
+     "total": 39407,
+     "servers": 68,
+     "gpus": 12
+    },
+    "max_qps": 53.4
+   },
+   "both | 90% usable RAM": {
+    "at50": {
+     "total": 29826,
+     "servers": 46,
+     "gpus": 7
+    },
+    "at100": {
+     "total": 36470,
+     "servers": 60,
+     "gpus": 12
+    },
+    "max_qps": 53.4
+   },
+   "both | judge at 2,143 (no E16 transfer)": {
+    "at50": {
+     "total": 30127,
+     "servers": 46,
+     "gpus": 8
+    },
+    "at100": {
+     "total": 37072,
+     "servers": 60,
+     "gpus": 14
+    },
+    "max_qps": 41.3
+   },
+   "both | combined (cache 30%, SMT 1.15, 90% RAM, 2,143)": {
+    "at50": {
+     "total": 30428,
+     "servers": 46,
+     "gpus": 9
+    },
+    "at100": {
+     "total": 43981,
+     "servers": 78,
+     "gpus": 15
+    },
+    "max_qps": 35.4
+   },
+   "conservative_max_qps_A": 35.4,
+   "conservative_max_qps_B": 35.4,
+   "nominal_max_qps_both": 53.4
+  },
+  "E (E19 policy, E17 m=16), E16 frozen queue": {
+   "A | nominal": {
+    "max_qps": 23.6,
+    "monotone": true,
+    "at50": {
+     "total": 50683,
+     "servers": 102,
+     "gpus": 8,
+     "placement_min": 46
+    },
+    "at100": {
+     "total": 89330,
+     "servers": 204,
+     "gpus": 12,
+     "placement_min": 46
+    }
+   },
+   "A | cache 30%": {
+    "max_qps": 20.2,
+    "monotone": true,
+    "at50": {
+     "total": 57592,
+     "servers": 120,
+     "gpus": 9,
+     "placement_min": 46
+    },
+    "at100": {
+     "total": 102413,
+     "servers": 238,
+     "gpus": 14,
+     "placement_min": 46
+    }
+   },
+   "A | SMT 1.15": {
+    "max_qps": 22.2,
+    "monotone": true,
+    "at50": {
+     "total": 53620,
+     "servers": 110,
+     "gpus": 8,
+     "placement_min": 46
+    },
+    "at100": {
+     "total": 94469,
+     "servers": 218,
+     "gpus": 12,
+     "placement_min": 46
+    }
+   },
+   "A | 90% usable RAM": {
+    "max_qps": 23.6,
+    "monotone": true,
+    "at50": {
+     "total": 50683,
+     "servers": 102,
+     "gpus": 8,
+     "placement_min": 46
+    },
+    "at100": {
+     "total": 89330,
+     "servers": 204,
+     "gpus": 12,
+     "placement_min": 46
+    }
+   },
+   "A | judge at 2,143 (no E16 transfer)": {
+    "max_qps": 22.6,
+    "monotone": true,
+    "at50": {
+     "total": 50984,
+     "servers": 102,
+     "gpus": 9,
+     "placement_min": 46
+    },
+    "at100": {
+     "total": 89932,
+     "servers": 204,
+     "gpus": 14,
+     "placement_min": 46
+    }
+   },
+   "A | combined (cache 30%, SMT 1.15, 90% RAM, 2,143)": {
+    "max_qps": 19.0,
+    "monotone": true,
+    "at50": {
+     "total": 60829,
+     "servers": 128,
+     "gpus": 10,
+     "placement_min": 46
+    },
+    "at100": {
+     "total": 108888,
+     "servers": 254,
+     "gpus": 16,
+     "placement_min": 46
+    }
+   },
+   "B | nominal": {
+    "max_qps": 23.6,
+    "monotone": true,
+    "at50": {
+     "total": 50683,
+     "servers": 102,
+     "gpus": 8,
+     "placement_min": 46
+    },
+    "at100": {
+     "total": 89329,
+     "servers": 204,
+     "gpus": 12,
+     "placement_min": 46
+    }
+   },
+   "B | cache 30%": {
+    "max_qps": 20.2,
+    "monotone": true,
+    "at50": {
+     "total": 57592,
+     "servers": 120,
+     "gpus": 9,
+     "placement_min": 46
+    },
+    "at100": {
+     "total": 102412,
+     "servers": 238,
+     "gpus": 14,
+     "placement_min": 46
+    }
+   },
+   "B | SMT 1.15": {
+    "max_qps": 23.6,
+    "monotone": true,
+    "at50": {
+     "total": 50683,
+     "servers": 102,
+     "gpus": 8,
+     "placement_min": 46
+    },
+    "at100": {
+     "total": 89329,
+     "servers": 204,
+     "gpus": 12,
+     "placement_min": 46
+    }
+   },
+   "B | 90% usable RAM": {
+    "max_qps": 23.6,
+    "monotone": true,
+    "at50": {
+     "total": 50683,
+     "servers": 102,
+     "gpus": 8,
+     "placement_min": 46
+    },
+    "at100": {
+     "total": 89329,
+     "servers": 204,
+     "gpus": 12,
+     "placement_min": 46
+    }
+   },
+   "B | judge at 2,143 (no E16 transfer)": {
+    "max_qps": 22.6,
+    "monotone": true,
+    "at50": {
+     "total": 50984,
+     "servers": 102,
+     "gpus": 9,
+     "placement_min": 46
+    },
+    "at100": {
+     "total": 89932,
+     "servers": 204,
+     "gpus": 14,
+     "placement_min": 46
+    }
+   },
+   "B | combined (cache 30%, SMT 1.15, 90% RAM, 2,143)": {
+    "max_qps": 19.4,
+    "monotone": true,
+    "at50": {
+     "total": 57893,
+     "servers": 120,
+     "gpus": 10,
+     "placement_min": 46
+    },
+    "at100": {
+     "total": 103014,
+     "servers": 238,
+     "gpus": 16,
+     "placement_min": 46
+    }
+   },
+   "both | nominal": {
+    "at50": {
+     "total": 50683,
+     "servers": 102,
+     "gpus": 8
+    },
+    "at100": {
+     "total": 89330,
+     "servers": 204,
+     "gpus": 12
+    },
+    "max_qps": 23.6
+   },
+   "both | cache 30%": {
+    "at50": {
+     "total": 57592,
+     "servers": 120,
+     "gpus": 9
+    },
+    "at100": {
+     "total": 102413,
+     "servers": 238,
+     "gpus": 14
+    },
+    "max_qps": 20.2
+   },
+   "both | SMT 1.15": {
+    "at50": {
+     "total": 53620,
+     "servers": 110,
+     "gpus": 8
+    },
+    "at100": {
+     "total": 94469,
+     "servers": 218,
+     "gpus": 12
+    },
+    "max_qps": 22.2
+   },
+   "both | 90% usable RAM": {
+    "at50": {
+     "total": 50683,
+     "servers": 102,
+     "gpus": 8
+    },
+    "at100": {
+     "total": 89330,
+     "servers": 204,
+     "gpus": 12
+    },
+    "max_qps": 23.6
+   },
+   "both | judge at 2,143 (no E16 transfer)": {
+    "at50": {
+     "total": 50984,
+     "servers": 102,
+     "gpus": 9
+    },
+    "at100": {
+     "total": 89932,
+     "servers": 204,
+     "gpus": 14
+    },
+    "max_qps": 22.6
+   },
+   "both | combined (cache 30%, SMT 1.15, 90% RAM, 2,143)": {
+    "at50": {
+     "total": 60830,
+     "servers": 128,
+     "gpus": 10
+    },
+    "at100": {
+     "total": 108888,
+     "servers": 254,
+     "gpus": 16
+    },
+    "max_qps": 19.0
+   },
+   "conservative_max_qps_A": 19.0,
+   "conservative_max_qps_B": 19.4,
+   "nominal_max_qps_both": 23.6
+  },
+  "E (E19 policy, E17 m=16), E20 measured queue": {
+   "A | nominal": {
+    "max_qps": 23.6,
+    "monotone": true,
+    "at50": {
+     "total": 50382,
+     "servers": 102,
+     "gpus": 7,
+     "placement_min": 46
+    },
+    "at100": {
+     "total": 89330,
+     "servers": 204,
+     "gpus": 12,
+     "placement_min": 46
+    }
+   },
+   "A | cache 30%": {
+    "max_qps": 20.2,
+    "monotone": true,
+    "at50": {
+     "total": 57291,
+     "servers": 120,
+     "gpus": 8,
+     "placement_min": 46
+    },
+    "at100": {
+     "total": 102112,
+     "servers": 238,
+     "gpus": 13,
+     "placement_min": 46
+    }
+   },
+   "A | SMT 1.15": {
+    "max_qps": 22.2,
+    "monotone": true,
+    "at50": {
+     "total": 53319,
+     "servers": 110,
+     "gpus": 7,
+     "placement_min": 46
+    },
+    "at100": {
+     "total": 94469,
+     "servers": 218,
+     "gpus": 12,
+     "placement_min": 46
+    }
+   },
+   "A | 90% usable RAM": {
+    "max_qps": 23.6,
+    "monotone": true,
+    "at50": {
+     "total": 50382,
+     "servers": 102,
+     "gpus": 7,
+     "placement_min": 46
+    },
+    "at100": {
+     "total": 89330,
+     "servers": 204,
+     "gpus": 12,
+     "placement_min": 46
+    }
+   },
+   "A | judge at 2,143 (no E16 transfer)": {
+    "max_qps": 23.6,
+    "monotone": true,
+    "at50": {
+     "total": 50683,
+     "servers": 102,
+     "gpus": 8,
+     "placement_min": 46
+    },
+    "at100": {
+     "total": 89932,
+     "servers": 204,
+     "gpus": 14,
+     "placement_min": 46
+    }
+   },
+   "A | combined (cache 30%, SMT 1.15, 90% RAM, 2,143)": {
+    "max_qps": 19.0,
+    "monotone": true,
+    "at50": {
+     "total": 60528,
+     "servers": 128,
+     "gpus": 9,
+     "placement_min": 46
+    },
+    "at100": {
+     "total": 108587,
+     "servers": 254,
+     "gpus": 15,
+     "placement_min": 46
+    }
+   },
+   "B | nominal": {
+    "max_qps": 23.6,
+    "monotone": true,
+    "at50": {
+     "total": 50382,
+     "servers": 102,
+     "gpus": 7,
+     "placement_min": 46
+    },
+    "at100": {
+     "total": 89329,
+     "servers": 204,
+     "gpus": 12,
+     "placement_min": 46
+    }
+   },
+   "B | cache 30%": {
+    "max_qps": 20.2,
+    "monotone": true,
+    "at50": {
+     "total": 57291,
+     "servers": 120,
+     "gpus": 8,
+     "placement_min": 46
+    },
+    "at100": {
+     "total": 102111,
+     "servers": 238,
+     "gpus": 13,
+     "placement_min": 46
+    }
+   },
+   "B | SMT 1.15": {
+    "max_qps": 23.6,
+    "monotone": true,
+    "at50": {
+     "total": 50382,
+     "servers": 102,
+     "gpus": 7,
+     "placement_min": 46
+    },
+    "at100": {
+     "total": 89329,
+     "servers": 204,
+     "gpus": 12,
+     "placement_min": 46
+    }
+   },
+   "B | 90% usable RAM": {
+    "max_qps": 23.6,
+    "monotone": true,
+    "at50": {
+     "total": 50382,
+     "servers": 102,
+     "gpus": 7,
+     "placement_min": 46
+    },
+    "at100": {
+     "total": 89329,
+     "servers": 204,
+     "gpus": 12,
+     "placement_min": 46
+    }
+   },
+   "B | judge at 2,143 (no E16 transfer)": {
+    "max_qps": 23.6,
+    "monotone": true,
+    "at50": {
+     "total": 50683,
+     "servers": 102,
+     "gpus": 8,
+     "placement_min": 46
+    },
+    "at100": {
+     "total": 89932,
+     "servers": 204,
+     "gpus": 14,
+     "placement_min": 46
+    }
+   },
+   "B | combined (cache 30%, SMT 1.15, 90% RAM, 2,143)": {
+    "max_qps": 20.2,
+    "monotone": true,
+    "at50": {
+     "total": 57592,
+     "servers": 120,
+     "gpus": 9,
+     "placement_min": 46
+    },
+    "at100": {
+     "total": 102713,
+     "servers": 238,
+     "gpus": 15,
+     "placement_min": 46
+    }
+   },
+   "both | nominal": {
+    "at50": {
+     "total": 50382,
+     "servers": 102,
+     "gpus": 7
+    },
+    "at100": {
+     "total": 89330,
+     "servers": 204,
+     "gpus": 12
+    },
+    "max_qps": 23.6
+   },
+   "both | cache 30%": {
+    "at50": {
+     "total": 57291,
+     "servers": 120,
+     "gpus": 8
+    },
+    "at100": {
+     "total": 102112,
+     "servers": 238,
+     "gpus": 13
+    },
+    "max_qps": 20.2
+   },
+   "both | SMT 1.15": {
+    "at50": {
+     "total": 53319,
+     "servers": 110,
+     "gpus": 7
+    },
+    "at100": {
+     "total": 94469,
+     "servers": 218,
+     "gpus": 12
+    },
+    "max_qps": 22.2
+   },
+   "both | 90% usable RAM": {
+    "at50": {
+     "total": 50382,
+     "servers": 102,
+     "gpus": 7
+    },
+    "at100": {
+     "total": 89330,
+     "servers": 204,
+     "gpus": 12
+    },
+    "max_qps": 23.6
+   },
+   "both | judge at 2,143 (no E16 transfer)": {
+    "at50": {
+     "total": 50683,
+     "servers": 102,
+     "gpus": 8
+    },
+    "at100": {
+     "total": 89932,
+     "servers": 204,
+     "gpus": 14
+    },
+    "max_qps": 23.6
+   },
+   "both | combined (cache 30%, SMT 1.15, 90% RAM, 2,143)": {
+    "at50": {
+     "total": 60529,
+     "servers": 128,
+     "gpus": 9
+    },
+    "at100": {
+     "total": 108587,
+     "servers": 254,
+     "gpus": 15
+    },
+    "max_qps": 19.0
+   },
+   "conservative_max_qps_A": 19.0,
+   "conservative_max_qps_B": 20.2,
+   "nominal_max_qps_both": 23.6
+  },
+  "F (fixed 16, E17 m=16), E16 frozen queue": {
+   "A | nominal": {
+    "max_qps": 27.7,
+    "monotone": true,
+    "at50": {
+     "total": 45544,
+     "servers": 88,
+     "gpus": 8,
+     "placement_min": 46
+    },
+    "at100": {
+     "total": 78317,
+     "servers": 174,
+     "gpus": 12,
+     "placement_min": 46
+    }
+   },
+   "A | cache 30%": {
+    "max_qps": 23.7,
+    "monotone": true,
+    "at50": {
+     "total": 50984,
+     "servers": 102,
+     "gpus": 9,
+     "placement_min": 46
+    },
+    "at100": {
+     "total": 89932,
+     "servers": 204,
+     "gpus": 14,
+     "placement_min": 46
+    }
+   },
+   "A | SMT 1.15": {
+    "max_qps": 26.2,
+    "monotone": true,
+    "at50": {
+     "total": 47012,
+     "servers": 92,
+     "gpus": 8,
+     "placement_min": 46
+    },
+    "at100": {
+     "total": 81988,
+     "servers": 184,
+     "gpus": 12,
+     "placement_min": 46
+    }
+   },
+   "A | 90% usable RAM": {
+    "max_qps": 27.7,
+    "monotone": true,
+    "at50": {
+     "total": 45544,
+     "servers": 88,
+     "gpus": 8,
+     "placement_min": 46
+    },
+    "at100": {
+     "total": 78317,
+     "servers": 174,
+     "gpus": 12,
+     "placement_min": 46
+    }
+   },
+   "A | judge at 2,143 (no E16 transfer)": {
+    "max_qps": 26.5,
+    "monotone": true,
+    "at50": {
+     "total": 45845,
+     "servers": 88,
+     "gpus": 9,
+     "placement_min": 46
+    },
+    "at100": {
+     "total": 78919,
+     "servers": 174,
+     "gpus": 14,
+     "placement_min": 46
+    }
+   },
+   "A | combined (cache 30%, SMT 1.15, 90% RAM, 2,143)": {
+    "max_qps": 21.5,
+    "monotone": true,
+    "at50": {
+     "total": 53488,
+     "servers": 108,
+     "gpus": 10,
+     "placement_min": 46
+    },
+    "at100": {
+     "total": 94205,
+     "servers": 214,
+     "gpus": 16,
+     "placement_min": 46
+    }
+   },
+   "B | nominal": {
+    "max_qps": 27.7,
+    "monotone": true,
+    "at50": {
+     "total": 45544,
+     "servers": 88,
+     "gpus": 8,
+     "placement_min": 46
+    },
+    "at100": {
+     "total": 78317,
+     "servers": 174,
+     "gpus": 12,
+     "placement_min": 46
+    }
+   },
+   "B | cache 30%": {
+    "max_qps": 23.7,
+    "monotone": true,
+    "at50": {
+     "total": 50984,
+     "servers": 102,
+     "gpus": 9,
+     "placement_min": 46
+    },
+    "at100": {
+     "total": 89932,
+     "servers": 204,
+     "gpus": 14,
+     "placement_min": 46
+    }
+   },
+   "B | SMT 1.15": {
+    "max_qps": 27.7,
+    "monotone": true,
+    "at50": {
+     "total": 45544,
+     "servers": 88,
+     "gpus": 8,
+     "placement_min": 46
+    },
+    "at100": {
+     "total": 78317,
+     "servers": 174,
+     "gpus": 12,
+     "placement_min": 46
+    }
+   },
+   "B | 90% usable RAM": {
+    "max_qps": 27.7,
+    "monotone": true,
+    "at50": {
+     "total": 45544,
+     "servers": 88,
+     "gpus": 8,
+     "placement_min": 46
+    },
+    "at100": {
+     "total": 78317,
+     "servers": 174,
+     "gpus": 12,
+     "placement_min": 46
+    }
+   },
+   "B | judge at 2,143 (no E16 transfer)": {
+    "max_qps": 26.5,
+    "monotone": true,
+    "at50": {
+     "total": 45845,
+     "servers": 88,
+     "gpus": 9,
+     "placement_min": 46
+    },
+    "at100": {
+     "total": 78919,
+     "servers": 174,
+     "gpus": 14,
+     "placement_min": 46
+    }
+   },
+   "B | combined (cache 30%, SMT 1.15, 90% RAM, 2,143)": {
+    "max_qps": 22.7,
+    "monotone": true,
+    "at50": {
+     "total": 51285,
+     "servers": 102,
+     "gpus": 10,
+     "placement_min": 46
+    },
+    "at100": {
+     "total": 90534,
+     "servers": 204,
+     "gpus": 16,
+     "placement_min": 46
+    }
+   },
+   "both | nominal": {
+    "at50": {
+     "total": 45544,
+     "servers": 88,
+     "gpus": 8
+    },
+    "at100": {
+     "total": 78317,
+     "servers": 174,
+     "gpus": 12
+    },
+    "max_qps": 27.7
+   },
+   "both | cache 30%": {
+    "at50": {
+     "total": 50984,
+     "servers": 102,
+     "gpus": 9
+    },
+    "at100": {
+     "total": 89932,
+     "servers": 204,
+     "gpus": 14
+    },
+    "max_qps": 23.7
+   },
+   "both | SMT 1.15": {
+    "at50": {
+     "total": 47012,
+     "servers": 92,
+     "gpus": 8
+    },
+    "at100": {
+     "total": 81988,
+     "servers": 184,
+     "gpus": 12
+    },
+    "max_qps": 26.2
+   },
+   "both | 90% usable RAM": {
+    "at50": {
+     "total": 45544,
+     "servers": 88,
+     "gpus": 8
+    },
+    "at100": {
+     "total": 78317,
+     "servers": 174,
+     "gpus": 12
+    },
+    "max_qps": 27.7
+   },
+   "both | judge at 2,143 (no E16 transfer)": {
+    "at50": {
+     "total": 45845,
+     "servers": 88,
+     "gpus": 9
+    },
+    "at100": {
+     "total": 78919,
+     "servers": 174,
+     "gpus": 14
+    },
+    "max_qps": 26.5
+   },
+   "both | combined (cache 30%, SMT 1.15, 90% RAM, 2,143)": {
+    "at50": {
+     "total": 53488,
+     "servers": 108,
+     "gpus": 10
+    },
+    "at100": {
+     "total": 94205,
+     "servers": 214,
+     "gpus": 16
+    },
+    "max_qps": 21.5
+   },
+   "conservative_max_qps_A": 21.5,
+   "conservative_max_qps_B": 22.7,
+   "nominal_max_qps_both": 27.7
+  },
+  "F (fixed 16, E17 m=16), E20 measured queue": {
+   "A | nominal": {
+    "max_qps": 27.7,
+    "monotone": true,
+    "at50": {
+     "total": 45243,
+     "servers": 88,
+     "gpus": 7,
+     "placement_min": 46
+    },
+    "at100": {
+     "total": 78317,
+     "servers": 174,
+     "gpus": 12,
+     "placement_min": 46
+    }
+   },
+   "A | cache 30%": {
+    "max_qps": 23.7,
+    "monotone": true,
+    "at50": {
+     "total": 50683,
+     "servers": 102,
+     "gpus": 8,
+     "placement_min": 46
+    },
+    "at100": {
+     "total": 89631,
+     "servers": 204,
+     "gpus": 13,
+     "placement_min": 46
+    }
+   },
+   "A | SMT 1.15": {
+    "max_qps": 26.2,
+    "monotone": true,
+    "at50": {
+     "total": 46711,
+     "servers": 92,
+     "gpus": 7,
+     "placement_min": 46
+    },
+    "at100": {
+     "total": 81988,
+     "servers": 184,
+     "gpus": 12,
+     "placement_min": 46
+    }
+   },
+   "A | 90% usable RAM": {
+    "max_qps": 27.7,
+    "monotone": true,
+    "at50": {
+     "total": 45243,
+     "servers": 88,
+     "gpus": 7,
+     "placement_min": 46
+    },
+    "at100": {
+     "total": 78317,
+     "servers": 174,
+     "gpus": 12,
+     "placement_min": 46
+    }
+   },
+   "A | judge at 2,143 (no E16 transfer)": {
+    "max_qps": 26.5,
+    "monotone": true,
+    "at50": {
+     "total": 45544,
+     "servers": 88,
+     "gpus": 8,
+     "placement_min": 46
+    },
+    "at100": {
+     "total": 78919,
+     "servers": 174,
+     "gpus": 14,
+     "placement_min": 46
+    }
+   },
+   "A | combined (cache 30%, SMT 1.15, 90% RAM, 2,143)": {
+    "max_qps": 21.5,
+    "monotone": true,
+    "at50": {
+     "total": 53187,
+     "servers": 108,
+     "gpus": 9,
+     "placement_min": 46
+    },
+    "at100": {
+     "total": 93904,
+     "servers": 214,
+     "gpus": 15,
+     "placement_min": 46
+    }
+   },
+   "B | nominal": {
+    "max_qps": 27.7,
+    "monotone": true,
+    "at50": {
+     "total": 45243,
+     "servers": 88,
+     "gpus": 7,
+     "placement_min": 46
+    },
+    "at100": {
+     "total": 78317,
+     "servers": 174,
+     "gpus": 12,
+     "placement_min": 46
+    }
+   },
+   "B | cache 30%": {
+    "max_qps": 23.7,
+    "monotone": true,
+    "at50": {
+     "total": 50683,
+     "servers": 102,
+     "gpus": 8,
+     "placement_min": 46
+    },
+    "at100": {
+     "total": 89631,
+     "servers": 204,
+     "gpus": 13,
+     "placement_min": 46
+    }
+   },
+   "B | SMT 1.15": {
+    "max_qps": 27.7,
+    "monotone": true,
+    "at50": {
+     "total": 45243,
+     "servers": 88,
+     "gpus": 7,
+     "placement_min": 46
+    },
+    "at100": {
+     "total": 78317,
+     "servers": 174,
+     "gpus": 12,
+     "placement_min": 46
+    }
+   },
+   "B | 90% usable RAM": {
+    "max_qps": 27.7,
+    "monotone": true,
+    "at50": {
+     "total": 45243,
+     "servers": 88,
+     "gpus": 7,
+     "placement_min": 46
+    },
+    "at100": {
+     "total": 78317,
+     "servers": 174,
+     "gpus": 12,
+     "placement_min": 46
+    }
+   },
+   "B | judge at 2,143 (no E16 transfer)": {
+    "max_qps": 26.5,
+    "monotone": true,
+    "at50": {
+     "total": 45544,
+     "servers": 88,
+     "gpus": 8,
+     "placement_min": 46
+    },
+    "at100": {
+     "total": 78919,
+     "servers": 174,
+     "gpus": 14,
+     "placement_min": 46
+    }
+   },
+   "B | combined (cache 30%, SMT 1.15, 90% RAM, 2,143)": {
+    "max_qps": 22.7,
+    "monotone": true,
+    "at50": {
+     "total": 50984,
+     "servers": 102,
+     "gpus": 9,
+     "placement_min": 46
+    },
+    "at100": {
+     "total": 90233,
+     "servers": 204,
+     "gpus": 15,
+     "placement_min": 46
+    }
+   },
+   "both | nominal": {
+    "at50": {
+     "total": 45243,
+     "servers": 88,
+     "gpus": 7
+    },
+    "at100": {
+     "total": 78317,
+     "servers": 174,
+     "gpus": 12
+    },
+    "max_qps": 27.7
+   },
+   "both | cache 30%": {
+    "at50": {
+     "total": 50683,
+     "servers": 102,
+     "gpus": 8
+    },
+    "at100": {
+     "total": 89631,
+     "servers": 204,
+     "gpus": 13
+    },
+    "max_qps": 23.7
+   },
+   "both | SMT 1.15": {
+    "at50": {
+     "total": 46711,
+     "servers": 92,
+     "gpus": 7
+    },
+    "at100": {
+     "total": 81988,
+     "servers": 184,
+     "gpus": 12
+    },
+    "max_qps": 26.2
+   },
+   "both | 90% usable RAM": {
+    "at50": {
+     "total": 45243,
+     "servers": 88,
+     "gpus": 7
+    },
+    "at100": {
+     "total": 78317,
+     "servers": 174,
+     "gpus": 12
+    },
+    "max_qps": 27.7
+   },
+   "both | judge at 2,143 (no E16 transfer)": {
+    "at50": {
+     "total": 45544,
+     "servers": 88,
+     "gpus": 8
+    },
+    "at100": {
+     "total": 78919,
+     "servers": 174,
+     "gpus": 14
+    },
+    "max_qps": 26.5
+   },
+   "both | combined (cache 30%, SMT 1.15, 90% RAM, 2,143)": {
+    "at50": {
+     "total": 53187,
+     "servers": 108,
+     "gpus": 9
+    },
+    "at100": {
+     "total": 93904,
+     "servers": 214,
+     "gpus": 15
+    },
+    "max_qps": 21.5
+   },
+   "conservative_max_qps_A": 21.5,
+   "conservative_max_qps_B": 22.7,
+   "nominal_max_qps_both": 27.7
+  },
+  "fixed 4, E17 m=16, E16 frozen queue": {
+   "A | nominal": {
+    "max_qps": 47.9,
+    "monotone": true,
+    "at50": {
+     "total": 30127,
+     "servers": 46,
+     "gpus": 8,
+     "placement_min": 46
+    },
+    "at100": {
+     "total": 37204,
+     "servers": 62,
+     "gpus": 12,
+     "placement_min": 46
+    }
+   },
+   "A | cache 30%": {
+    "max_qps": 41.0,
+    "monotone": true,
+    "at50": {
+     "total": 30428,
+     "servers": 46,
+     "gpus": 9,
+     "placement_min": 46
+    },
+    "at100": {
+     "total": 41477,
+     "servers": 72,
+     "gpus": 14,
+     "placement_min": 46
+    }
+   },
+   "A | SMT 1.15": {
+    "max_qps": 47.9,
+    "monotone": true,
+    "at50": {
+     "total": 30127,
+     "servers": 46,
+     "gpus": 8,
+     "placement_min": 46
+    },
+    "at100": {
+     "total": 40141,
+     "servers": 70,
+     "gpus": 12,
+     "placement_min": 46
+    }
+   },
+   "A | 90% usable RAM": {
+    "max_qps": 47.9,
+    "monotone": true,
+    "at50": {
+     "total": 30127,
+     "servers": 46,
+     "gpus": 8,
+     "placement_min": 46
+    },
+    "at100": {
+     "total": 37204,
+     "servers": 62,
+     "gpus": 12,
+     "placement_min": 46
+    }
+   },
+   "A | judge at 2,143 (no E16 transfer)": {
+    "max_qps": 38.5,
+    "monotone": true,
+    "at50": {
+     "total": 30428,
+     "servers": 46,
+     "gpus": 9,
+     "placement_min": 46
+    },
+    "at100": {
+     "total": 37807,
+     "servers": 62,
+     "gpus": 14,
+     "placement_min": 46
+    }
+   },
+   "A | combined (cache 30%, SMT 1.15, 90% RAM, 2,143)": {
+    "max_qps": 33.0,
+    "monotone": true,
+    "at50": {
+     "total": 30729,
+     "servers": 46,
+     "gpus": 10,
+     "placement_min": 46
+    },
+    "at100": {
+     "total": 45750,
+     "servers": 82,
+     "gpus": 16,
+     "placement_min": 46
+    }
+   },
+   "B | nominal": {
+    "max_qps": 47.9,
+    "monotone": true,
+    "at50": {
+     "total": 30127,
+     "servers": 46,
+     "gpus": 8,
+     "placement_min": 46
+    },
+    "at100": {
+     "total": 35736,
+     "servers": 58,
+     "gpus": 12,
+     "placement_min": 46
+    }
+   },
+   "B | cache 30%": {
+    "max_qps": 41.0,
+    "monotone": true,
+    "at50": {
+     "total": 30428,
+     "servers": 46,
+     "gpus": 9,
+     "placement_min": 46
+    },
+    "at100": {
+     "total": 40009,
+     "servers": 68,
+     "gpus": 14,
+     "placement_min": 46
+    }
+   },
+   "B | SMT 1.15": {
+    "max_qps": 47.9,
+    "monotone": true,
+    "at50": {
+     "total": 30127,
+     "servers": 46,
+     "gpus": 8,
+     "placement_min": 46
+    },
+    "at100": {
+     "total": 35736,
+     "servers": 58,
+     "gpus": 12,
+     "placement_min": 46
+    }
+   },
+   "B | 90% usable RAM": {
+    "max_qps": 47.9,
+    "monotone": true,
+    "at50": {
+     "total": 30127,
+     "servers": 46,
+     "gpus": 8,
+     "placement_min": 46
+    },
+    "at100": {
+     "total": 35736,
+     "servers": 58,
+     "gpus": 12,
+     "placement_min": 46
+    }
+   },
+   "B | judge at 2,143 (no E16 transfer)": {
+    "max_qps": 38.5,
+    "monotone": true,
+    "at50": {
+     "total": 30428,
+     "servers": 46,
+     "gpus": 9,
+     "placement_min": 46
+    },
+    "at100": {
+     "total": 36338,
+     "servers": 58,
+     "gpus": 14,
+     "placement_min": 46
+    }
+   },
+   "B | combined (cache 30%, SMT 1.15, 90% RAM, 2,143)": {
+    "max_qps": 33.0,
+    "monotone": true,
+    "at50": {
+     "total": 30729,
+     "servers": 46,
+     "gpus": 10,
+     "placement_min": 46
+    },
+    "at100": {
+     "total": 40611,
+     "servers": 68,
+     "gpus": 16,
+     "placement_min": 46
+    }
+   },
+   "both | nominal": {
+    "at50": {
+     "total": 30127,
+     "servers": 46,
+     "gpus": 8
+    },
+    "at100": {
+     "total": 37204,
+     "servers": 62,
+     "gpus": 12
+    },
+    "max_qps": 47.9
+   },
+   "both | cache 30%": {
+    "at50": {
+     "total": 30428,
+     "servers": 46,
+     "gpus": 9
+    },
+    "at100": {
+     "total": 41477,
+     "servers": 72,
+     "gpus": 14
+    },
+    "max_qps": 41.0
+   },
+   "both | SMT 1.15": {
+    "at50": {
+     "total": 30127,
+     "servers": 46,
+     "gpus": 8
+    },
+    "at100": {
+     "total": 40141,
+     "servers": 70,
+     "gpus": 12
+    },
+    "max_qps": 47.9
+   },
+   "both | 90% usable RAM": {
+    "at50": {
+     "total": 30127,
+     "servers": 46,
+     "gpus": 8
+    },
+    "at100": {
+     "total": 37204,
+     "servers": 62,
+     "gpus": 12
+    },
+    "max_qps": 47.9
+   },
+   "both | judge at 2,143 (no E16 transfer)": {
+    "at50": {
+     "total": 30428,
+     "servers": 46,
+     "gpus": 9
+    },
+    "at100": {
+     "total": 37807,
+     "servers": 62,
+     "gpus": 14
+    },
+    "max_qps": 38.5
+   },
+   "both | combined (cache 30%, SMT 1.15, 90% RAM, 2,143)": {
+    "at50": {
+     "total": 30729,
+     "servers": 46,
+     "gpus": 10
+    },
+    "at100": {
+     "total": 45750,
+     "servers": 82,
+     "gpus": 16
+    },
+    "max_qps": 33.0
+   },
+   "conservative_max_qps_A": 33.0,
+   "conservative_max_qps_B": 33.0,
+   "nominal_max_qps_both": 47.9
+  },
+  "fixed 4, E17 m=16, E20 measured queue": {
+   "A | nominal": {
+    "max_qps": 53.4,
+    "monotone": true,
+    "at50": {
+     "total": 29826,
+     "servers": 46,
+     "gpus": 7,
+     "placement_min": 46
+    },
+    "at100": {
+     "total": 37204,
+     "servers": 62,
+     "gpus": 12,
+     "placement_min": 46
+    }
+   },
+   "A | cache 30%": {
+    "max_qps": 45.8,
+    "monotone": true,
+    "at50": {
+     "total": 30127,
+     "servers": 46,
+     "gpus": 8,
+     "placement_min": 46
+    },
+    "at100": {
+     "total": 41176,
+     "servers": 72,
+     "gpus": 13,
+     "placement_min": 46
+    }
+   },
+   "A | SMT 1.15": {
+    "max_qps": 53.4,
+    "monotone": true,
+    "at50": {
+     "total": 29826,
+     "servers": 46,
+     "gpus": 7,
+     "placement_min": 46
+    },
+    "at100": {
+     "total": 40141,
+     "servers": 70,
+     "gpus": 12,
+     "placement_min": 46
+    }
+   },
+   "A | 90% usable RAM": {
+    "max_qps": 53.4,
+    "monotone": true,
+    "at50": {
+     "total": 29826,
+     "servers": 46,
+     "gpus": 7,
+     "placement_min": 46
+    },
+    "at100": {
+     "total": 37204,
+     "servers": 62,
+     "gpus": 12,
+     "placement_min": 46
+    }
+   },
+   "A | judge at 2,143 (no E16 transfer)": {
+    "max_qps": 41.3,
+    "monotone": true,
+    "at50": {
+     "total": 30127,
+     "servers": 46,
+     "gpus": 8,
+     "placement_min": 46
+    },
+    "at100": {
+     "total": 37807,
+     "servers": 62,
+     "gpus": 14,
+     "placement_min": 46
+    }
+   },
+   "A | combined (cache 30%, SMT 1.15, 90% RAM, 2,143)": {
+    "max_qps": 35.4,
+    "monotone": true,
+    "at50": {
+     "total": 30428,
+     "servers": 46,
+     "gpus": 9,
+     "placement_min": 46
+    },
+    "at100": {
+     "total": 45449,
+     "servers": 82,
+     "gpus": 15,
+     "placement_min": 46
+    }
+   },
+   "B | nominal": {
+    "max_qps": 53.4,
+    "monotone": true,
+    "at50": {
+     "total": 29826,
+     "servers": 46,
+     "gpus": 7,
+     "placement_min": 46
+    },
+    "at100": {
+     "total": 35736,
+     "servers": 58,
+     "gpus": 12,
+     "placement_min": 46
+    }
+   },
+   "B | cache 30%": {
+    "max_qps": 45.8,
+    "monotone": true,
+    "at50": {
+     "total": 30127,
+     "servers": 46,
+     "gpus": 8,
+     "placement_min": 46
+    },
+    "at100": {
+     "total": 39708,
+     "servers": 68,
+     "gpus": 13,
+     "placement_min": 46
+    }
+   },
+   "B | SMT 1.15": {
+    "max_qps": 53.4,
+    "monotone": true,
+    "at50": {
+     "total": 29826,
+     "servers": 46,
+     "gpus": 7,
+     "placement_min": 46
+    },
+    "at100": {
+     "total": 35736,
+     "servers": 58,
+     "gpus": 12,
+     "placement_min": 46
+    }
+   },
+   "B | 90% usable RAM": {
+    "max_qps": 53.4,
+    "monotone": true,
+    "at50": {
+     "total": 29826,
+     "servers": 46,
+     "gpus": 7,
+     "placement_min": 46
+    },
+    "at100": {
+     "total": 35736,
+     "servers": 58,
+     "gpus": 12,
+     "placement_min": 46
+    }
+   },
+   "B | judge at 2,143 (no E16 transfer)": {
+    "max_qps": 41.3,
+    "monotone": true,
+    "at50": {
+     "total": 30127,
+     "servers": 46,
+     "gpus": 8,
+     "placement_min": 46
+    },
+    "at100": {
+     "total": 36338,
+     "servers": 58,
+     "gpus": 14,
+     "placement_min": 46
+    }
+   },
+   "B | combined (cache 30%, SMT 1.15, 90% RAM, 2,143)": {
+    "max_qps": 35.4,
+    "monotone": true,
+    "at50": {
+     "total": 30428,
+     "servers": 46,
+     "gpus": 9,
+     "placement_min": 46
+    },
+    "at100": {
+     "total": 40310,
+     "servers": 68,
+     "gpus": 15,
+     "placement_min": 46
+    }
+   },
+   "both | nominal": {
+    "at50": {
+     "total": 29826,
+     "servers": 46,
+     "gpus": 7
+    },
+    "at100": {
+     "total": 37204,
+     "servers": 62,
+     "gpus": 12
+    },
+    "max_qps": 53.4
+   },
+   "both | cache 30%": {
+    "at50": {
+     "total": 30127,
+     "servers": 46,
+     "gpus": 8
+    },
+    "at100": {
+     "total": 41176,
+     "servers": 72,
+     "gpus": 13
+    },
+    "max_qps": 45.8
+   },
+   "both | SMT 1.15": {
+    "at50": {
+     "total": 29826,
+     "servers": 46,
+     "gpus": 7
+    },
+    "at100": {
+     "total": 40141,
+     "servers": 70,
+     "gpus": 12
+    },
+    "max_qps": 53.4
+   },
+   "both | 90% usable RAM": {
+    "at50": {
+     "total": 29826,
+     "servers": 46,
+     "gpus": 7
+    },
+    "at100": {
+     "total": 37204,
+     "servers": 62,
+     "gpus": 12
+    },
+    "max_qps": 53.4
+   },
+   "both | judge at 2,143 (no E16 transfer)": {
+    "at50": {
+     "total": 30127,
+     "servers": 46,
+     "gpus": 8
+    },
+    "at100": {
+     "total": 37807,
+     "servers": 62,
+     "gpus": 14
+    },
+    "max_qps": 41.3
+   },
+   "both | combined (cache 30%, SMT 1.15, 90% RAM, 2,143)": {
+    "at50": {
+     "total": 30428,
+     "servers": 46,
+     "gpus": 9
+    },
+    "at100": {
+     "total": 45449,
+     "servers": 82,
+     "gpus": 15
+    },
+    "max_qps": 35.4
+   },
+   "conservative_max_qps_A": 35.4,
+   "conservative_max_qps_B": 35.4,
+   "nominal_max_qps_both": 53.4
+  }
+ }
+}
