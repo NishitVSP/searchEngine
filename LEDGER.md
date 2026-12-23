@@ -144,6 +144,11 @@ Key to the "Category" column: **E10** = the original matched-substitution method
 | 153 | E17c | share of shards repaired | 0-35% | 2.1% | | held | Review | e2480b8 / 48b9256 |
 | 154 | E17c | fewer fully scored documents | 5-40% | 53.7% | above | missed | Review | e2480b8 / 48b9256 |
 
+| 155 | E16 queue | G14 robust GPUs, cache 40%, frozen, full transfer, arch 1 | 8 (7-9) | 8 | | held | Ours | af3e8a0 / this commit |
+| 156 | E16 queue | G15 the same, no transfer | 9 | 9 | | held | Ours | af3e8a0 / this commit |
+| 157 | E16 queue | G16 arch 2 vs arch 1: p99 lower by / robust count lower by | 20-60% / 0-1 | 12% (at 8 GPUs) / 0 | below | missed | Ours | af3e8a0 / this commit |
+| 158 | E16 | G18 primary success: not met by arch 1, met by arch 2 | as stated | met by neither (8 GPUs, $30,127) | | missed | Ours | af3e8a0 / this commit |
+
 \* The review set the size intervals before the sizes were measured; the sizes were measured before E13.md was committed, in the same commit.
 
 **Totals of evaluated predictions: 115, of which 89 held and 26 missed.** By category:

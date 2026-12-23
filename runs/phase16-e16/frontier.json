@@ -699,7 +699,7 @@
   },
   "C: A + E17 (first stage x0.522)": {
    "A | nominal": {
-    "max_qps": 0.0,
+    "max_qps": 37.7,
     "monotone": true,
     "at50": {
      "total": 30428,
@@ -715,7 +715,7 @@
     }
    },
    "A | cache 30%": {
-    "max_qps": 0.0,
+    "max_qps": 32.3,
     "monotone": true,
     "at50": {
      "total": 30729,
@@ -731,7 +731,7 @@
     }
    },
    "A | SMT 1.15": {
-    "max_qps": 0.0,
+    "max_qps": 37.7,
     "monotone": true,
     "at50": {
      "total": 30428,
@@ -763,7 +763,7 @@
     }
    },
    "A | judge at 2,143 (no E16 transfer)": {
-    "max_qps": 0.0,
+    "max_qps": 37.7,
     "monotone": true,
     "at50": {
      "total": 30428,
@@ -892,11 +892,11 @@
    },
    "conservative_max_qps_A": 0.0,
    "conservative_max_qps_B": 32.3,
-   "nominal_max_qps_both": 0.0
+   "nominal_max_qps_both": 37.7
   },
   "D: A + E16 + E17 + E15 (x0.528)": {
    "A | nominal": {
-    "max_qps": 0.0,
+    "max_qps": 47.9,
     "monotone": true,
     "at50": {
      "total": 30127,
@@ -912,7 +912,7 @@
     }
    },
    "A | cache 30%": {
-    "max_qps": 0.0,
+    "max_qps": 41.0,
     "monotone": true,
     "at50": {
      "total": 30428,
@@ -928,7 +928,7 @@
     }
    },
    "A | SMT 1.15": {
-    "max_qps": 0.0,
+    "max_qps": 47.9,
     "monotone": true,
     "at50": {
      "total": 30127,
@@ -944,7 +944,7 @@
     }
    },
    "A | 90% usable RAM": {
-    "max_qps": 0.0,
+    "max_qps": 28.0,
     "monotone": true,
     "at50": {
      "total": 30861,
@@ -960,7 +960,7 @@
     }
    },
    "A | judge at 2,143 (no E16 transfer)": {
-    "max_qps": 0.0,
+    "max_qps": 38.5,
     "monotone": true,
     "at50": {
      "total": 30428,
@@ -1089,7 +1089,7 @@
    },
    "conservative_max_qps_A": 0.0,
    "conservative_max_qps_B": 33.0,
-   "nominal_max_qps_both": 0.0
+   "nominal_max_qps_both": 47.9
   }
  }
 }

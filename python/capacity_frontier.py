@@ -43,27 +43,29 @@ def placement_min(bpp, shard_pages=SHARD):
 
 def _passes(args):
     import e10_queue
-    rate, svc, billed = args
-    return all(r["stable"] and r["rho"] < 1 and r["total_ms"][2] < 250
+    rate, svc, billed, p99 = args
+    return all(r["stable"] and r["rho"] < 1 and r["total_ms"][2] < p99
                for r in (e10_queue.sim(rate, svc, billed - 1, True, seed=s) for s in (7, 8, 9)))
 
 
 def _rate_max(args):
     """Highest peak miss rate (per s) that `billed` GPUs (one down) carry under the frozen check 3."""
-    svc, billed = args
+    svc, billed, p99 = args
     lo, hi = 0.0, 0.95 * (billed - 1) / svc
     for _ in range(14):
         mid = (lo + hi) / 2
-        lo, hi = (mid, hi) if _passes((mid, svc, billed)) else (lo, mid)
+        lo, hi = (mid, hi) if _passes((mid, svc, billed, p99)) else (lo, mid)
     return billed, lo
 
 
-def queue_table(thr, host_ms=1.71 + 2.64 + 2.91, max_billed=32):
-    """{billed GPUs: highest peak miss rate passing the frozen check 3}, simulated (e10_queue.py), in parallel."""
+def queue_table(thr, host_ms=1.71 + 2.64 + 2.91, max_billed=32, latency_ms=0.0):
+    """{billed GPUs: highest peak miss rate passing the frozen check 3}, simulated (e10_queue.py), in parallel.
+    latency_ms: work before the GPU that adds latency but does not occupy it (the coordinator reading): the p99 bound
+    is lowered by it."""
     from multiprocessing import Pool
     svc = 160 / thr + host_ms / 1000
     with Pool(8) as pool:
-        return dict(pool.map(_rate_max, [(svc, b) for b in range(2, max_billed + 1)]))
+        return dict(pool.map(_rate_max, [(svc, b, 250.0 - latency_ms) for b in range(2, max_billed + 1)]))
 
 
 def robust_gpus(table, peak_misses):
@@ -79,7 +81,13 @@ def bill(arch, view, q, sc, tables):
     thr = sc.get("thr", arch["thr"])
     ram_floor = 26.50 / sc.get("ram_use", 1.0)
     if view == "A":
-        r = e10_cost.quote(q, 0.911 * arch["cpu_mult"], extra=extra, throughput=thr, router_ms=COORD, ns=0.322, cache=cache, smt=smt)
+        # AX102 only, as view B: the measured RAM per page (V6/V7) is for 128 GB AX102 servers. The cost model's
+        # storage-dense AX162-4 option would otherwise win once compute stops binding, with no RAM measurement behind it.
+        saved = dict(cm.INDEX_HW); cm.INDEX_HW.clear(); cm.INDEX_HW["AX102"] = saved["AX102"]
+        try:
+            r = e10_cost.quote(q, 0.911 * arch["cpu_mult"], extra=extra, throughput=thr, router_ms=COORD, ns=0.322, cache=cache, smt=smt)
+        finally:
+            cm.INDEX_HW.clear(); cm.INDEX_HW.update(saved)
         floor = math.ceil(ram_floor * 2 * PAGES / 128e9); floor += floor % 2
         servers, total, gpus = r["servers"], r["total"], r["judge_gpus"]
         if servers < floor:
@@ -94,7 +102,7 @@ def bill(arch, view, q, sc, tables):
     pmin = placement_min(arch["index"] + 22 + 10 + arch["store"], arch.get("shard_pages", SHARD))
     if pmin and servers < pmin:
         total += (pmin - servers) * SERVER; servers = pmin
-    need = robust_gpus(tables[(thr, arch.get("host_ms", HOST_FROZEN))], 2 * q * (1 - cache))
+    need = robust_gpus(tables[(thr, arch.get("host_ms", HOST_FROZEN), arch.get("latency_ms", 0.0))], 2 * q * (1 - cache))
     if need is None:
         return None
     if need > gpus:
@@ -137,22 +145,25 @@ def main():
         f"B: A + E16 judge ({full:,.0f} pairs/s, full transfer)": {**base, "thr": full, "host_ms": HOST_E16, "cpu_mult": 1.0},
         f"C: A + E17 (first stage x{e17})": {**base, "thr": 2143.0, "host_ms": HOST_FROZEN, "cpu_mult": e17},
         f"D: A + E16 + E17 + E15 (x{e17 * e15:.3f})": {**base, "thr": full, "host_ms": HOST_E16, "cpu_mult": e17 * e15},
+        "D': D with decode + selection on the coordinator (secondary queue reading)": {**base, "thr": full, "host_ms": 0.79,
+                                                                                         "latency_ms": 2.64 + 2.91, "cpu_mult": e17 * e15},
     }
-    keys = {(a["thr"], a["host_ms"]) for a in archs.values()} | {(2143.0, HOST_E16)}
-    tables = {k: queue_table(k[0], host_ms=k[1]) for k in sorted(keys)}
+    keys = {(a["thr"], a["host_ms"], a.get("latency_ms", 0.0)) for a in archs.values()}
+    keys |= {(2143.0, a["host_ms"], a.get("latency_ms", 0.0)) for a in archs.values()}
+    tables = {k: queue_table(k[0], host_ms=k[1], latency_ms=k[2]) for k in sorted(keys)}
     scen = {"nominal": {}, "cache 30%": {"cache": 0.30}, "SMT 1.15": {"smt": 1.15}, "90% usable RAM": {"ram_use": 0.90},
             "judge at 2,143 (no E16 transfer)": {"thr": 2143.0},
             "combined (cache 30%, SMT 1.15, 90% RAM, 2,143)": {"cache": 0.30, "smt": 1.15, "ram_use": 0.90, "thr": 2143.0}}
-    out = {"inputs": {"e16_gpu_speedup": s_gpu, "e17_cpu": e17, "e15_cpu": e15}, "queue_tables": {f"{k[0]}|{k[1]}": v for k, v in tables.items()}, "archs": {}}
+    out = {"inputs": {"e16_gpu_speedup": s_gpu, "e17_cpu": e17, "e15_cpu": e15}, "queue_tables": {f"{k[0]}|{k[1]}|{k[2]}": v for k, v in tables.items()}, "archs": {}}
     for an, a in archs.items():
         rec = {}
         for view in ("A", "B"):
             for sn, sc in scen.items():
                 a2 = dict(a)
                 if "thr" in sc and sc["thr"] != a["thr"]:
-                    a2["host_ms"] = a["host_ms"]                     # same host work, slower judge
-                    if (sc["thr"], a["host_ms"]) not in tables:
-                        tables[(sc["thr"], a["host_ms"])] = queue_table(sc["thr"], host_ms=a["host_ms"])
+                    k = (sc["thr"], a["host_ms"], a.get("latency_ms", 0.0))
+                    if k not in tables:
+                        tables[k] = queue_table(k[0], host_ms=k[1], latency_ms=k[2])
                 m, mono, rows = max_qps(a2, view, sc, tables)
                 at50 = bill(a2, view, 50, sc, tables)
                 at100 = bill(a2, view, 100, sc, tables)
