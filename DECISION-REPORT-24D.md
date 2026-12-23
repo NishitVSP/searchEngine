@@ -14,7 +14,9 @@ Written 23-24 Dec 2026 (UTC), while Astra was away. The directive is [docs/astra
     - It lowers the under-$30k capacity to 64.8 q/s.
     - A flat +3 ranges (Q+3, no planner) does about as well (dev +0.0125, DL19 +0.016, DL20 +0.018) at the same work.
     - Its v2 transfer is the next registered test. v2's existing policies show the same direction.
-- E21-Q's own-ranker gaps on v1 are unchanged: dev 0.047, DL19 0.032, DL20 0.071.
+- **Combined** (larger budget + depth 320, D8): on v2 at 138M it reaches DL21 0.650 and DL22 0.495, against the whole-shard ranker's 0.660 and 0.503. That is about 0.01 from own-ranker parity, for **$29,671 (50 + 12)** at 50 q/s, fixed profile. The price is labelled: it assumes +19.5% routing work and +20% CPU for K = 320.
+- The larger budget passed its v2 transfer test: DL21 +0.0265, DL22 +0.002.
+- The E21-λ controls (penalties × 0.5 and × 0.75) do not beat the flat +3 rule.
 
 ## 1. What completed, failed, was stopped, remains running or is blocked?
 
@@ -226,6 +228,7 @@ The fleet must satisfy both cost views, with the reliability contract throughout
 | m16, fixed | $26,697 | $35,375 | $44,354 | 60.4 / 60.4 | $30,970 | 206 / 171 |
 | m4+C2 + judge depth 320, fixed (D7 quality; K = 320 shard CPU assumed +20%) | $28,203 (46+12) | $35,280 | | 61.1 / 80.9 | $32,776 | 218 / |
 | **m4+C2 + larger routing budget, fixed** (v1: dev +0.015, DL19 +0.021, DL20 +0.013; +19.5% work) | **$26,697 (46+7)** | $33,172 | $41,417 | 64.8 / 92.4 | $30,236 | 206 / 160 |
+| **m4+C2 + larger budget + judge depth 320, fixed** (v2: DL21 0.650, DL22 0.495; labelled CPU assumptions) | **$29,671 (50+12)** | $39,685 | | 52.0 / 74.1 | $35,713 | 229 / |
 
 **Binding resources:**
 - at 50 q/s: storage/placement for servers, and the bursty-peak queue with one GPU down for GPUs;
@@ -238,7 +241,7 @@ The quality axis is unchanged: E21-Q's dev MRR@10 is 0.327.
 
 ## 10. Predictions, reproduction, follow-up
 
-**Predictions this round:** 33 evaluated, 23 held and 10 missed (LEDGER.md rows 239-271). Ledger totals are 271 / 193 / 78.
+**Predictions this round:** 42 evaluated, 30 held and 12 missed (LEDGER.md rows 239-280). Ledger totals are 280 / 200 / 80.
 
 | Status | Predictions |
 |---|---|

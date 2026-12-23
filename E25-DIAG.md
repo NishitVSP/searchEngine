@@ -127,3 +127,36 @@ The same procedure as D7, on Q3's routed pools (E21-Q + 3, from the e23v2 run 51
 - DL21 **−0.010 to +0.020**.
 
 The combined point (Q3, depth 320) − Q at depth 160 is reported descriptively.
+
+### D8 result
+
+11k pairs; controls within 8e-6. Data: [runs/phase24-dec/dl22/e25-depth-Q3.json](runs/phase24-dec/dl22/e25-depth-Q3.json).
+
+| Set (certified) | Q at 160 | Q3 at 160 | **Q3 at 320** | Q3 320 − Q3 160 [95% CI] | H at 160 (whole shard) |
+|---|---:|---:|---:|---:|---:|
+| DL21 (53) | 0.6066 | 0.6327 | **0.6500** | +0.0173 [+0.0019, +0.0357] | 0.6604 |
+| DL22 (75) | 0.4684 | 0.4707 | **0.4954** | +0.0246 [+0.0080, +0.0433] | 0.5027 (76 queries) |
+
+**The two levers add up.** Against the deployed Q, the combined point gains DL21 +0.043 and DL22 +0.027. It comes within about 0.010 (DL21) and 0.007 (DL22) of the whole-shard judged ranker.
+- That approaches the original own-ranker target (within 0.01 of exhaustive) on v2, measured on certified queries.
+- v1 (dev, DL19, DL20) has not been measured at depth 320.
+
+**Price** (frontier arch `m4b320`, fixed profile):
+
+| Load | Bill |
+|---|---|
+| 50 q/s nominal | **$29,670.88 (50 + 12)** |
+| combined stress | $35,713 |
+
+Max q/s under $30k: 52.0 / 74.1.
+
+**Labelled assumptions:**
+- +19.5% routing work (the v1 measurement; production measurement e19b 51458133055 is running);
+- +20% CPU for K = 320 per shard (unmeasured).
+
+**Forecasts:**
+
+| Forecast | Measured | Result |
+|---|---|---|
+| DL22 +0.000 to +0.035 | +0.0246 | held |
+| DL21 −0.010 to +0.020 | +0.0173 | held |
