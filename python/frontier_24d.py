@@ -26,6 +26,10 @@ TA = {"m16": (7.98, 4.478), "m4c2": (6.35, 2.269), "m4c2@2774": (6.34, 2.314)}
 REP16 = 0.0473           # E23a hybrid m16 repair CPU / shallow
 BOUND4 = 40 / 953        # count bound, B0 cost per repaired shard
 SIM4 = 0.0001
+# R6: per-shard online routing work outside e17-shard's CPU, measured on the merged shard (Tier A): route features
+# 0.34 ms per query (1 thread, 1,000 dev queries, user + sys including process start) + policy inference 0.172 ms (E19/E21
+# LightGBM, policies.json); charged to every architecture
+ROUTER_MS = 0.34 + 0.172
 QUALITY = "E21-Q: dev 0.327 (MRR@10); gaps to exhaustive dev 0.047, DL19 0.032, DL20 0.071 (DECISION-REPORT-23C)"
 
 
@@ -33,6 +37,7 @@ def archs():
     base = json.loads((ROOT / "runs/phase23c/frontier/archs.json").read_text())["E21-Q, E17 m=16, E20 measured queue"]
     qt = base["queue_tables"]
     c16, r16 = TA["m16"]; c4, r4 = TA["m4c2"]; c44, r44 = TA["m4c2@2774"]
+    c16, c4, c44 = c16 + ROUTER_MS, c4 + ROUTER_MS, c44 + ROUTER_MS
     return {
         "m16: E21-Q m16, measured repairs (+4.7%)": {"cpu_mult": c16 / B0_MS * (1 + REP16), "read_mb": r16 * (1 + REP16), "queue_tables": qt},
         "m4: E21-Q m4+C2, count-bound repairs (4.2% of shards at B0)": {"cpu_mult": c4 / B0_MS + BOUND4, "read_mb": r4 + BOUND4 * B0_MB, "queue_tables": qt},
@@ -65,7 +70,7 @@ def binding(b, view):
 
 def main(out):
     out = Path(out); out.mkdir(parents=True, exist_ok=True)
-    res = {"quality": QUALITY, "inputs": {"tierA": TA, "b0": [B0_MS, B0_MB], "repair_m16": REP16, "bound_m4": BOUND4, "sim_m4": SIM4}, "rows": []}
+    res = {"quality": QUALITY, "inputs": {"tierA": TA, "b0": [B0_MS, B0_MB], "repair_m16": REP16, "bound_m4": BOUND4, "sim_m4": SIM4, "router_ms": ROUTER_MS}, "rows": []}
     for prof in ("legacy", "fixed", "reserve"):
         os.environ["FRONTIER_PROFILE"] = prof
         import capacity_frontier as cf

@@ -37,30 +37,30 @@
 | legacy | m16 | disk 4 GB/s | 100 | $64,368.27 (136+12) | $47,482.24 (90+12) | **$64,368.27** (136+12) | $248.33 | servers: disk bandwidth; GPUs: queue (bursty peak, one GPU down) |
 | legacy | m16 | disk 4 GB/s | 150 | $89,799.87 (202+16) | $65,572.24 (136+16) | **$89,799.87** (202+16) | $230.97 | servers: disk bandwidth; GPUs: queue (bursty peak, one GPU down) |
 | legacy | m16 | combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143) | 25 | $29,524.59 (46+6) | $29,524.16 (46+6) | **$29,524.59** (46+6) | $455.63 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
-| legacy | m16 | combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143) | 50 | $33,364.47 (54+9) | $33,364.16 (54+9) | **$33,364.47** (54+9) | $257.44 | servers: CPU/storage model/disk bandwidth; GPUs: queue (bursty peak, one GPU down) |
-| legacy | m16 | combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143) | 75 | $43,811.79 (80+12) | $43,812.24 (80+12) | **$43,812.24** (80+12) | $225.37 | servers: CPU/storage model/disk bandwidth; GPUs: queue (bursty peak, one GPU down) |
-| legacy | m16 | combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143) | 100 | $54,259.11 (106+15) | $54,259.24 (106+15) | **$54,259.24** (106+15) | $209.33 | servers: CPU/storage model/disk bandwidth; GPUs: queue (bursty peak, one GPU down) |
+| legacy | m16 | combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143) | 50 | $34,098.63 (56+9) | $33,364.16 (54+9) | **$34,098.63** (56+9) | $263.11 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| legacy | m16 | combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143) | 75 | $45,280.11 (84+12) | $43,812.24 (80+12) | **$45,280.56** (84+12) | $232.92 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| legacy | m16 | combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143) | 100 | $56,461.59 (112+15) | $54,259.24 (106+15) | **$56,461.72** (112+15) | $217.83 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
 | legacy | m4 | nominal | 25 | $29,223.51 (46+5) | $29,223.16 (46+5) | **$29,223.51** (46+5) | $450.98 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
 | legacy | m4 | nominal | 50 | $29,825.67 (46+7) | $29,826.16 (46+7) | **$29,826.16** (46+7) | $230.14 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
-| legacy | m4 | nominal | 75 | $31,161.99 (48+9) | $30,428.16 (46+9) | **$31,162.32** (48+9) | $160.30 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
-| legacy | m4 | nominal | 100 | $37,938.51 (64+12) | $31,331.24 (46+12) | **$37,938.68** (64+12) | $146.37 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
-| legacy | m4 | nominal | 150 | $50,889.39 (96+16) | $41,345.24 (70+16) | **$50,889.39** (96+16) | $130.89 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| legacy | m4 | nominal | 75 | $32,630.31 (52+9) | $30,428.16 (46+9) | **$32,630.64** (52+9) | $167.85 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| legacy | m4 | nominal | 100 | $40,140.99 (70+12) | $31,331.24 (46+12) | **$40,141.16** (70+12) | $154.87 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| legacy | m4 | nominal | 150 | $53,826.03 (104+16) | $41,345.24 (70+16) | **$53,826.03** (104+16) | $138.44 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
 | legacy | m4 | cache 0% | 25 | $29,825.67 (46+7) | $29,826.16 (46+7) | **$29,826.16** (46+7) | $460.28 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
-| legacy | m4 | cache 0% | 50 | $33,665.55 (54+10) | $30,729.16 (46+10) | **$33,665.80** (54+10) | $259.77 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
-| legacy | m4 | cache 0% | 75 | $44,112.87 (80+13) | $36,037.16 (58+13) | **$44,112.92** (80+13) | $226.92 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| legacy | m4 | cache 0% | 50 | $35,133.87 (58+10) | $30,729.16 (46+10) | **$35,134.12** (58+10) | $271.10 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| legacy | m4 | cache 0% | 75 | $46,315.35 (86+13) | $36,037.16 (58+13) | **$46,315.40** (86+13) | $238.25 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
 | legacy | m4 | cache 20% | 25 | $29,524.59 (46+6) | $29,524.16 (46+6) | **$29,524.59** (46+6) | $455.63 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
 | legacy | m4 | cache 20% | 50 | $30,427.83 (46+9) | $30,428.16 (46+9) | **$30,428.16** (46+9) | $234.79 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
-| legacy | m4 | cache 20% | 75 | $37,938.51 (64+12) | $31,331.24 (46+12) | **$37,938.68** (64+12) | $195.16 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
-| legacy | m4 | cache 20% | 100 | $46,616.43 (86+14) | $37,806.16 (62+14) | **$46,616.43** (86+14) | $179.85 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| legacy | m4 | cache 20% | 75 | $40,140.99 (70+12) | $31,331.24 (46+12) | **$40,141.16** (70+12) | $206.49 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| legacy | m4 | cache 20% | 100 | $48,818.91 (92+14) | $37,806.16 (62+14) | **$48,818.91** (92+14) | $188.34 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
 | legacy | m4 | cache 30% | 25 | $29,223.51 (46+5) | $29,223.08 (46+5) | **$29,223.51** (46+5) | $450.98 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
 | legacy | m4 | cache 30% | 50 | $30,126.75 (46+8) | $30,127.16 (46+8) | **$30,127.16** (46+8) | $232.46 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
-| legacy | m4 | cache 30% | 75 | $34,399.71 (56+10) | $30,729.16 (46+10) | **$34,399.96** (56+10) | $176.95 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
-| legacy | m4 | cache 30% | 100 | $41,910.39 (74+13) | $34,569.24 (54+13) | **$41,910.84** (74+13) | $161.69 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| legacy | m4 | cache 30% | 75 | $35,868.03 (60+10) | $30,729.16 (46+10) | **$35,868.28** (60+10) | $184.51 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| legacy | m4 | cache 30% | 100 | $44,112.87 (80+13) | $34,569.24 (54+13) | **$44,113.32** (80+13) | $170.19 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
 | legacy | m4 | cache 50% | 25 | $28,922.43 (46+4) | $28,922.08 (46+4) | **$28,922.43** (46+4) | $446.33 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
 | legacy | m4 | cache 50% | 50 | $29,825.67 (46+7) | $29,826.16 (46+7) | **$29,826.16** (46+7) | $230.14 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
 | legacy | m4 | cache 50% | 75 | $30,126.75 (46+8) | $30,127.16 (46+8) | **$30,127.16** (46+8) | $154.98 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
-| legacy | m4 | cache 50% | 100 | $33,665.55 (54+10) | $30,729.16 (46+10) | **$33,665.80** (54+10) | $129.88 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
-| legacy | m4 | cache 50% | 150 | $44,112.87 (80+13) | $36,037.16 (58+13) | **$44,112.92** (80+13) | $113.46 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| legacy | m4 | cache 50% | 100 | $35,133.87 (58+10) | $30,729.16 (46+10) | **$35,134.12** (58+10) | $135.55 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| legacy | m4 | cache 50% | 150 | $46,315.35 (86+13) | $36,037.16 (58+13) | **$46,315.40** (86+13) | $119.12 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
 | legacy | m4 | disk 2 GB/s | 25 | $29,223.51 (46+5) | $29,223.16 (46+5) | **$29,223.51** (46+5) | $450.98 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
 | legacy | m4 | disk 2 GB/s | 50 | $38,635.59 (70+7) | $29,826.16 (46+7) | **$38,636.08** (70+7) | $298.12 | servers: disk bandwidth; GPUs: queue (bursty peak, one GPU down) |
 | legacy | m4 | disk 2 GB/s | 75 | $51,718.47 (104+9) | $30,428.16 (46+9) | **$51,718.80** (104+9) | $266.04 | servers: disk bandwidth; GPUs: queue (bursty peak, one GPU down) |
@@ -73,34 +73,34 @@
 | legacy | m4 | disk 3 GB/s | 150 | $66,306.75 (138+16) | $41,345.24 (70+16) | **$66,306.75** (138+16) | $170.54 | servers: disk bandwidth; GPUs: queue (bursty peak, one GPU down) |
 | legacy | m4 | disk 4 GB/s | 25 | $29,223.51 (46+5) | $29,223.16 (46+5) | **$29,223.51** (46+5) | $450.98 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
 | legacy | m4 | disk 4 GB/s | 50 | $29,825.67 (46+7) | $29,826.16 (46+7) | **$29,826.16** (46+7) | $230.14 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
-| legacy | m4 | disk 4 GB/s | 75 | $32,630.31 (52+9) | $30,428.16 (46+9) | **$32,630.64** (52+9) | $167.85 | servers: disk bandwidth; GPUs: queue (bursty peak, one GPU down) |
-| legacy | m4 | disk 4 GB/s | 100 | $40,140.99 (70+12) | $31,331.24 (46+12) | **$40,141.16** (70+12) | $154.87 | servers: disk bandwidth; GPUs: queue (bursty peak, one GPU down) |
-| legacy | m4 | disk 4 GB/s | 150 | $53,826.03 (104+16) | $41,345.24 (70+16) | **$53,826.03** (104+16) | $138.44 | servers: disk bandwidth; GPUs: queue (bursty peak, one GPU down) |
+| legacy | m4 | disk 4 GB/s | 75 | $32,630.31 (52+9) | $30,428.16 (46+9) | **$32,630.64** (52+9) | $167.85 | servers: CPU/storage model/disk bandwidth; GPUs: queue (bursty peak, one GPU down) |
+| legacy | m4 | disk 4 GB/s | 100 | $40,140.99 (70+12) | $31,331.24 (46+12) | **$40,141.16** (70+12) | $154.87 | servers: CPU/storage model/disk bandwidth; GPUs: queue (bursty peak, one GPU down) |
+| legacy | m4 | disk 4 GB/s | 150 | $53,826.03 (104+16) | $41,345.24 (70+16) | **$53,826.03** (104+16) | $138.44 | servers: CPU/storage model/disk bandwidth; GPUs: queue (bursty peak, one GPU down) |
 | legacy | m4 | combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143) | 25 | $29,524.59 (46+6) | $29,524.16 (46+6) | **$29,524.59** (46+6) | $455.63 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
 | legacy | m4 | combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143) | 50 | $30,427.83 (46+9) | $30,428.16 (46+9) | **$30,428.16** (46+9) | $234.79 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
-| legacy | m4 | combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143) | 75 | $37,938.51 (64+12) | $31,331.24 (46+12) | **$37,938.68** (64+12) | $195.16 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
-| legacy | m4 | combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143) | 100 | $46,917.51 (86+15) | $35,171.24 (54+15) | **$46,917.80** (86+15) | $181.01 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| legacy | m4 | combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143) | 75 | $39,406.83 (68+12) | $31,331.24 (46+12) | **$39,407.00** (68+12) | $202.71 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| legacy | m4 | combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143) | 100 | $49,119.99 (92+15) | $36,639.24 (58+15) | **$49,119.99** (92+15) | $189.51 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
 | legacy | m4s | nominal | 25 | $29,223.51 (46+5) | $29,223.16 (46+5) | **$29,223.51** (46+5) | $450.98 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
 | legacy | m4s | nominal | 50 | $29,825.67 (46+7) | $29,826.16 (46+7) | **$29,826.16** (46+7) | $230.14 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
-| legacy | m4s | nominal | 75 | $30,427.83 (46+9) | $30,428.16 (46+9) | **$30,428.16** (46+9) | $156.52 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
-| legacy | m4s | nominal | 100 | $36,470.19 (60+12) | $31,331.24 (46+12) | **$36,470.36** (60+12) | $140.70 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
-| legacy | m4s | nominal | 150 | $48,686.91 (90+16) | $39,877.24 (66+16) | **$48,687.16** (90+16) | $125.22 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| legacy | m4s | nominal | 75 | $31,896.15 (50+9) | $30,428.16 (46+9) | **$31,896.48** (50+9) | $164.08 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| legacy | m4s | nominal | 100 | $38,672.67 (66+12) | $31,331.24 (46+12) | **$38,672.84** (66+12) | $149.20 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| legacy | m4s | nominal | 150 | $51,623.55 (98+16) | $39,877.24 (66+16) | **$51,623.80** (98+16) | $132.78 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
 | legacy | m4s | cache 0% | 25 | $29,825.67 (46+7) | $29,826.16 (46+7) | **$29,826.16** (46+7) | $460.28 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
-| legacy | m4s | cache 0% | 50 | $32,197.23 (50+10) | $30,729.16 (46+10) | **$32,197.48** (50+10) | $248.44 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
-| legacy | m4s | cache 0% | 75 | $42,644.55 (76+13) | $35,303.16 (56+13) | **$42,644.76** (76+13) | $219.37 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| legacy | m4s | cache 0% | 50 | $33,665.55 (54+10) | $30,729.16 (46+10) | **$33,665.80** (54+10) | $259.77 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| legacy | m4s | cache 0% | 75 | $44,847.03 (82+13) | $35,303.16 (56+13) | **$44,847.24** (82+13) | $230.70 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
 | legacy | m4s | cache 20% | 25 | $29,524.59 (46+6) | $29,524.16 (46+6) | **$29,524.59** (46+6) | $455.63 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
 | legacy | m4s | cache 20% | 50 | $30,427.83 (46+9) | $30,428.16 (46+9) | **$30,428.16** (46+9) | $234.79 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
-| legacy | m4s | cache 20% | 75 | $36,470.19 (60+12) | $31,331.24 (46+12) | **$36,470.36** (60+12) | $187.60 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
-| legacy | m4s | cache 20% | 100 | $44,413.95 (80+14) | $36,338.16 (58+14) | **$44,413.95** (80+14) | $171.35 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| legacy | m4s | cache 20% | 75 | $38,672.67 (66+12) | $31,331.24 (46+12) | **$38,672.84** (66+12) | $198.93 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| legacy | m4s | cache 20% | 100 | $46,616.43 (86+14) | $36,338.16 (58+14) | **$46,616.43** (86+14) | $179.85 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
 | legacy | m4s | cache 30% | 25 | $29,223.51 (46+5) | $29,223.08 (46+5) | **$29,223.51** (46+5) | $450.98 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
 | legacy | m4s | cache 30% | 50 | $30,126.75 (46+8) | $30,127.16 (46+8) | **$30,127.16** (46+8) | $232.46 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
-| legacy | m4s | cache 30% | 75 | $33,665.55 (54+10) | $30,729.16 (46+10) | **$33,665.80** (54+10) | $173.18 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
-| legacy | m4s | cache 30% | 100 | $40,442.07 (70+13) | $33,834.24 (52+13) | **$40,442.07** (70+13) | $156.03 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| legacy | m4s | cache 30% | 75 | $35,133.87 (58+10) | $30,729.16 (46+10) | **$35,134.12** (58+10) | $180.73 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| legacy | m4s | cache 30% | 100 | $42,644.55 (76+13) | $33,834.24 (52+13) | **$42,644.55** (76+13) | $164.52 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
 | legacy | m4s | cache 50% | 25 | $28,922.43 (46+4) | $28,922.08 (46+4) | **$28,922.43** (46+4) | $446.33 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
 | legacy | m4s | cache 50% | 50 | $29,825.67 (46+7) | $29,826.16 (46+7) | **$29,826.16** (46+7) | $230.14 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
 | legacy | m4s | cache 50% | 75 | $30,126.75 (46+8) | $30,127.16 (46+8) | **$30,127.16** (46+8) | $154.98 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
-| legacy | m4s | cache 50% | 100 | $32,197.23 (50+10) | $30,729.16 (46+10) | **$32,197.48** (50+10) | $124.22 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
-| legacy | m4s | cache 50% | 150 | $42,644.55 (76+13) | $35,303.16 (56+13) | **$42,644.76** (76+13) | $109.68 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| legacy | m4s | cache 50% | 100 | $33,665.55 (54+10) | $30,729.16 (46+10) | **$33,665.80** (54+10) | $129.88 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| legacy | m4s | cache 50% | 150 | $44,847.03 (82+13) | $35,303.16 (56+13) | **$44,847.24** (82+13) | $115.35 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
 | legacy | m4s | disk 2 GB/s | 25 | $29,223.51 (46+5) | $29,223.16 (46+5) | **$29,223.51** (46+5) | $450.98 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
 | legacy | m4s | disk 2 GB/s | 50 | $37,167.27 (66+7) | $29,826.16 (46+7) | **$37,167.76** (66+7) | $286.79 | servers: disk bandwidth; GPUs: queue (bursty peak, one GPU down) |
 | legacy | m4s | disk 2 GB/s | 75 | $49,515.99 (98+9) | $30,428.16 (46+9) | **$49,516.32** (98+9) | $254.71 | servers: disk bandwidth; GPUs: queue (bursty peak, one GPU down) |
@@ -113,34 +113,34 @@
 | legacy | m4s | disk 3 GB/s | 150 | $63,370.11 (130+16) | $39,877.24 (66+16) | **$63,370.36** (130+16) | $162.99 | servers: disk bandwidth; GPUs: queue (bursty peak, one GPU down) |
 | legacy | m4s | disk 4 GB/s | 25 | $29,223.51 (46+5) | $29,223.16 (46+5) | **$29,223.51** (46+5) | $450.98 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
 | legacy | m4s | disk 4 GB/s | 50 | $29,825.67 (46+7) | $29,826.16 (46+7) | **$29,826.16** (46+7) | $230.14 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
-| legacy | m4s | disk 4 GB/s | 75 | $31,896.15 (50+9) | $30,428.16 (46+9) | **$31,896.48** (50+9) | $164.08 | servers: disk bandwidth; GPUs: queue (bursty peak, one GPU down) |
-| legacy | m4s | disk 4 GB/s | 100 | $38,672.67 (66+12) | $31,331.24 (46+12) | **$38,672.84** (66+12) | $149.20 | servers: disk bandwidth; GPUs: queue (bursty peak, one GPU down) |
-| legacy | m4s | disk 4 GB/s | 150 | $51,623.55 (98+16) | $39,877.24 (66+16) | **$51,623.80** (98+16) | $132.78 | servers: disk bandwidth; GPUs: queue (bursty peak, one GPU down) |
+| legacy | m4s | disk 4 GB/s | 75 | $31,896.15 (50+9) | $30,428.16 (46+9) | **$31,896.48** (50+9) | $164.08 | servers: CPU/storage model/disk bandwidth; GPUs: queue (bursty peak, one GPU down) |
+| legacy | m4s | disk 4 GB/s | 100 | $38,672.67 (66+12) | $31,331.24 (46+12) | **$38,672.84** (66+12) | $149.20 | servers: CPU/storage model/disk bandwidth; GPUs: queue (bursty peak, one GPU down) |
+| legacy | m4s | disk 4 GB/s | 150 | $51,623.55 (98+16) | $39,877.24 (66+16) | **$51,623.80** (98+16) | $132.78 | servers: CPU/storage model/disk bandwidth; GPUs: queue (bursty peak, one GPU down) |
 | legacy | m4s | combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143) | 25 | $29,524.59 (46+6) | $29,524.16 (46+6) | **$29,524.59** (46+6) | $455.63 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
 | legacy | m4s | combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143) | 50 | $30,427.83 (46+9) | $30,428.16 (46+9) | **$30,428.16** (46+9) | $234.79 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
-| legacy | m4s | combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143) | 75 | $36,470.19 (60+12) | $31,331.24 (46+12) | **$36,470.36** (60+12) | $187.60 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
-| legacy | m4s | combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143) | 100 | $44,715.03 (80+15) | $34,437.24 (52+15) | **$44,715.48** (80+15) | $172.51 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| legacy | m4s | combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143) | 75 | $38,672.67 (66+12) | $31,331.24 (46+12) | **$38,672.84** (66+12) | $198.93 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| legacy | m4s | combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143) | 100 | $46,917.51 (86+15) | $35,905.24 (56+15) | **$46,917.64** (86+15) | $181.01 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
 | legacy | m4@44 | nominal | 25 | $28,489.35 (44+5) | $28,489.16 (44+5) | **$28,489.35** (44+5) | $439.65 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
 | legacy | m4@44 | nominal | 50 | $29,091.51 (44+7) | $29,091.16 (44+7) | **$29,091.51** (44+7) | $224.47 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
-| legacy | m4@44 | nominal | 75 | $31,161.99 (48+9) | $29,694.16 (44+9) | **$31,162.48** (48+9) | $160.30 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
-| legacy | m4@44 | nominal | 100 | $37,938.51 (64+12) | $32,065.24 (48+12) | **$37,938.52** (64+12) | $146.37 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
-| legacy | m4@44 | nominal | 150 | $50,889.39 (96+16) | $41,345.24 (70+16) | **$50,889.39** (96+16) | $130.89 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| legacy | m4@44 | nominal | 75 | $32,630.31 (52+9) | $29,694.16 (44+9) | **$32,630.80** (52+9) | $167.85 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| legacy | m4@44 | nominal | 100 | $40,140.99 (70+12) | $32,065.24 (48+12) | **$40,141.00** (70+12) | $154.86 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| legacy | m4@44 | nominal | 150 | $53,826.03 (104+16) | $41,345.24 (70+16) | **$53,826.03** (104+16) | $138.44 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
 | legacy | m4@44 | cache 0% | 25 | $29,091.51 (44+7) | $29,091.16 (44+7) | **$29,091.51** (44+7) | $448.94 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
-| legacy | m4@44 | cache 0% | 50 | $33,665.55 (54+10) | $29,995.16 (44+10) | **$33,665.96** (54+10) | $259.77 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
-| legacy | m4@44 | cache 0% | 75 | $44,112.87 (80+13) | $36,771.16 (60+13) | **$44,112.87** (80+13) | $226.92 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| legacy | m4@44 | cache 0% | 50 | $35,133.87 (58+10) | $29,995.16 (44+10) | **$35,134.28** (58+10) | $271.10 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| legacy | m4@44 | cache 0% | 75 | $46,315.35 (86+13) | $36,771.16 (60+13) | **$46,315.35** (86+13) | $238.25 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
 | legacy | m4@44 | cache 20% | 25 | $28,790.43 (44+6) | $28,790.16 (44+6) | **$28,790.43** (44+6) | $444.30 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
-| legacy | m4@44 | cache 20% | 50 | $29,693.67 (44+9) | $29,694.16 (44+9) | **$29,694.16** (44+9) | $229.12 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
-| legacy | m4@44 | cache 20% | 75 | $37,938.51 (64+12) | $32,065.24 (48+12) | **$37,938.52** (64+12) | $195.16 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
-| legacy | m4@44 | cache 20% | 100 | $46,616.43 (86+14) | $38,541.16 (64+14) | **$46,616.92** (86+14) | $179.85 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| legacy | m4@44 | cache 20% | 50 | $30,427.83 (46+9) | $29,694.16 (44+9) | **$30,428.32** (46+9) | $234.79 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| legacy | m4@44 | cache 20% | 75 | $40,140.99 (70+12) | $32,065.24 (48+12) | **$40,141.00** (70+12) | $206.49 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| legacy | m4@44 | cache 20% | 100 | $48,818.91 (92+14) | $38,541.16 (64+14) | **$48,819.40** (92+14) | $188.35 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
 | legacy | m4@44 | cache 30% | 25 | $28,489.35 (44+5) | $28,489.08 (44+5) | **$28,489.35** (44+5) | $439.65 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
 | legacy | m4@44 | cache 30% | 50 | $29,392.59 (44+8) | $29,392.16 (44+8) | **$29,392.59** (44+8) | $226.79 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
-| legacy | m4@44 | cache 30% | 75 | $34,399.71 (56+10) | $29,995.16 (44+10) | **$34,400.12** (56+10) | $176.96 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
-| legacy | m4@44 | cache 30% | 100 | $41,910.39 (74+13) | $35,303.24 (56+13) | **$41,910.68** (74+13) | $161.69 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| legacy | m4@44 | cache 30% | 75 | $35,868.03 (60+10) | $29,995.16 (44+10) | **$35,868.44** (60+10) | $184.51 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| legacy | m4@44 | cache 30% | 100 | $44,112.87 (80+13) | $35,303.24 (56+13) | **$44,113.16** (80+13) | $170.19 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
 | legacy | m4@44 | cache 50% | 25 | $28,188.27 (44+4) | $28,188.08 (44+4) | **$28,188.27** (44+4) | $435.00 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
 | legacy | m4@44 | cache 50% | 50 | $29,091.51 (44+7) | $29,091.16 (44+7) | **$29,091.51** (44+7) | $224.47 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
 | legacy | m4@44 | cache 50% | 75 | $29,392.59 (44+8) | $29,392.16 (44+8) | **$29,392.59** (44+8) | $151.20 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
-| legacy | m4@44 | cache 50% | 100 | $33,665.55 (54+10) | $29,995.16 (44+10) | **$33,665.96** (54+10) | $129.88 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
-| legacy | m4@44 | cache 50% | 150 | $44,112.87 (80+13) | $36,771.16 (60+13) | **$44,112.87** (80+13) | $113.46 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| legacy | m4@44 | cache 50% | 100 | $35,133.87 (58+10) | $29,995.16 (44+10) | **$35,134.28** (58+10) | $135.55 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| legacy | m4@44 | cache 50% | 150 | $46,315.35 (86+13) | $36,771.16 (60+13) | **$46,315.35** (86+13) | $119.12 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
 | legacy | m4@44 | disk 2 GB/s | 25 | $28,489.35 (44+5) | $28,489.16 (44+5) | **$28,489.35** (44+5) | $439.65 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
 | legacy | m4@44 | disk 2 GB/s | 50 | $38,635.59 (70+7) | $29,091.16 (44+7) | **$38,635.59** (70+7) | $298.11 | servers: disk bandwidth; GPUs: queue (bursty peak, one GPU down) |
 | legacy | m4@44 | disk 2 GB/s | 75 | $52,452.63 (106+9) | $29,694.16 (44+9) | **$52,453.12** (106+9) | $269.82 | servers: disk bandwidth; GPUs: queue (bursty peak, one GPU down) |
@@ -154,12 +154,12 @@
 | legacy | m4@44 | disk 4 GB/s | 25 | $28,489.35 (44+5) | $28,489.16 (44+5) | **$28,489.35** (44+5) | $439.65 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
 | legacy | m4@44 | disk 4 GB/s | 50 | $29,091.51 (44+7) | $29,091.16 (44+7) | **$29,091.51** (44+7) | $224.47 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
 | legacy | m4@44 | disk 4 GB/s | 75 | $33,364.47 (54+9) | $29,694.16 (44+9) | **$33,364.96** (54+9) | $171.63 | servers: disk bandwidth; GPUs: queue (bursty peak, one GPU down) |
-| legacy | m4@44 | disk 4 GB/s | 100 | $40,140.99 (70+12) | $32,065.24 (48+12) | **$40,141.00** (70+12) | $154.86 | servers: disk bandwidth; GPUs: queue (bursty peak, one GPU down) |
+| legacy | m4@44 | disk 4 GB/s | 100 | $40,140.99 (70+12) | $32,065.24 (48+12) | **$40,141.00** (70+12) | $154.86 | servers: CPU/storage model/disk bandwidth; GPUs: queue (bursty peak, one GPU down) |
 | legacy | m4@44 | disk 4 GB/s | 150 | $54,560.19 (106+16) | $41,345.24 (70+16) | **$54,560.19** (106+16) | $140.33 | servers: disk bandwidth; GPUs: queue (bursty peak, one GPU down) |
 | legacy | m4@44 | combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143) | 25 | $28,790.43 (44+6) | $28,790.16 (44+6) | **$28,790.43** (44+6) | $444.30 | servers: CPU/storage model/RAM floor/placement; GPUs: queue (bursty peak, one GPU down) |
-| legacy | m4@44 | combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143) | 50 | $29,693.67 (44+9) | $29,694.16 (44+9) | **$29,694.16** (44+9) | $229.12 | servers: CPU/storage model/RAM floor/placement; GPUs: queue (bursty peak, one GPU down) |
-| legacy | m4@44 | combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143) | 75 | $37,938.51 (64+12) | $30,597.24 (44+12) | **$37,938.84** (64+12) | $195.16 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
-| legacy | m4@44 | combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143) | 100 | $46,917.51 (86+15) | $35,905.24 (56+15) | **$46,917.64** (86+15) | $181.01 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| legacy | m4@44 | combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143) | 50 | $30,427.83 (46+9) | $29,694.16 (44+9) | **$30,428.32** (46+9) | $234.79 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| legacy | m4@44 | combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143) | 75 | $39,406.83 (68+12) | $31,331.24 (46+12) | **$39,407.00** (68+12) | $202.71 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| legacy | m4@44 | combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143) | 100 | $49,119.99 (92+15) | $36,639.24 (58+15) | **$49,119.99** (92+15) | $189.51 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
 | fixed | m16 | nominal | 25 | $26,094.87 (46+5) | $26,095.16 (46+5) | **$26,095.16** (46+5) | $402.70 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
 | fixed | m16 | nominal | 50 | $26,697.03 (46+7) | $26,697.16 (46+7) | **$26,697.16** (46+7) | $206.00 | servers: CPU/storage model/disk bandwidth/placement; GPUs: queue (bursty peak, one GPU down) |
 | fixed | m16 | nominal | 75 | $35,374.95 (68+9) | $35,375.16 (68+9) | **$35,375.16** (68+9) | $181.97 | servers: disk bandwidth; GPUs: queue (bursty peak, one GPU down) |
@@ -197,30 +197,30 @@
 | fixed | m16 | disk 4 GB/s | 100 | $61,239.63 (136+12) | $44,354.24 (90+12) | **$61,239.92** (136+12) | $236.27 | servers: disk bandwidth; GPUs: queue (bursty peak, one GPU down) |
 | fixed | m16 | disk 4 GB/s | 150 | $86,671.23 (202+16) | $62,444.24 (136+16) | **$86,671.52** (202+16) | $222.92 | servers: disk bandwidth; GPUs: queue (bursty peak, one GPU down) |
 | fixed | m16 | combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143) | 25 | $26,395.95 (46+6) | $26,396.16 (46+6) | **$26,396.16** (46+6) | $407.35 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
-| fixed | m16 | combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143) | 50 | $30,235.83 (54+9) | $30,236.16 (54+9) | **$30,236.16** (54+9) | $233.30 | servers: CPU/storage model/disk bandwidth; GPUs: queue (bursty peak, one GPU down) |
-| fixed | m16 | combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143) | 75 | $40,683.15 (80+12) | $40,683.24 (80+12) | **$40,683.24** (80+12) | $209.28 | servers: CPU/storage model/disk bandwidth; GPUs: queue (bursty peak, one GPU down) |
-| fixed | m16 | combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143) | 100 | $51,130.47 (106+15) | $51,130.24 (106+15) | **$51,130.47** (106+15) | $197.26 | servers: CPU/storage model/disk bandwidth; GPUs: queue (bursty peak, one GPU down) |
+| fixed | m16 | combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143) | 50 | $30,969.99 (56+9) | $30,236.16 (54+9) | **$30,970.32** (56+9) | $238.97 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| fixed | m16 | combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143) | 75 | $42,151.47 (84+12) | $40,683.24 (80+12) | **$42,151.56** (84+12) | $216.83 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| fixed | m16 | combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143) | 100 | $53,332.95 (112+15) | $51,130.24 (106+15) | **$53,332.95** (112+15) | $205.76 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
 | fixed | m4 | nominal | 25 | $26,094.87 (46+5) | $26,095.16 (46+5) | **$26,095.16** (46+5) | $402.70 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
 | fixed | m4 | nominal | 50 | $26,697.03 (46+7) | $26,697.16 (46+7) | **$26,697.16** (46+7) | $206.00 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
-| fixed | m4 | nominal | 75 | $28,033.35 (48+9) | $27,299.16 (46+9) | **$28,033.35** (48+9) | $144.20 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
-| fixed | m4 | nominal | 100 | $34,809.87 (64+12) | $28,202.24 (46+12) | **$34,809.87** (64+12) | $134.30 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
-| fixed | m4 | nominal | 150 | $47,760.75 (96+16) | $38,216.24 (70+16) | **$47,760.75** (96+16) | $122.84 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| fixed | m4 | nominal | 75 | $29,501.67 (52+9) | $27,299.16 (46+9) | **$29,501.67** (52+9) | $151.76 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| fixed | m4 | nominal | 100 | $37,012.35 (70+12) | $28,202.24 (46+12) | **$37,012.35** (70+12) | $142.79 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| fixed | m4 | nominal | 150 | $50,697.39 (104+16) | $38,216.24 (70+16) | **$50,697.39** (104+16) | $130.39 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
 | fixed | m4 | cache 0% | 25 | $26,697.03 (46+7) | $26,697.16 (46+7) | **$26,697.16** (46+7) | $411.99 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
-| fixed | m4 | cache 0% | 50 | $30,536.91 (54+10) | $27,600.16 (46+10) | **$30,536.91** (54+10) | $235.62 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
-| fixed | m4 | cache 0% | 75 | $40,984.23 (80+13) | $32,908.16 (58+13) | **$40,984.23** (80+13) | $210.82 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| fixed | m4 | cache 0% | 50 | $32,005.23 (58+10) | $27,600.16 (46+10) | **$32,005.23** (58+10) | $246.95 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| fixed | m4 | cache 0% | 75 | $43,186.71 (86+13) | $32,908.16 (58+13) | **$43,186.71** (86+13) | $222.15 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
 | fixed | m4 | cache 20% | 25 | $26,395.95 (46+6) | $26,396.16 (46+6) | **$26,396.16** (46+6) | $407.35 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
 | fixed | m4 | cache 20% | 50 | $27,299.19 (46+9) | $27,299.16 (46+9) | **$27,299.19** (46+9) | $210.64 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
-| fixed | m4 | cache 20% | 75 | $34,809.87 (64+12) | $28,202.24 (46+12) | **$34,809.87** (64+12) | $179.06 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
-| fixed | m4 | cache 20% | 100 | $43,487.79 (86+14) | $34,678.16 (62+14) | **$43,488.08** (86+14) | $167.78 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| fixed | m4 | cache 20% | 75 | $37,012.35 (70+12) | $28,202.24 (46+12) | **$37,012.35** (70+12) | $190.39 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| fixed | m4 | cache 20% | 100 | $45,690.27 (92+14) | $34,678.16 (62+14) | **$45,690.56** (92+14) | $176.28 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
 | fixed | m4 | cache 30% | 25 | $26,094.87 (46+5) | $26,095.08 (46+5) | **$26,095.08** (46+5) | $402.70 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
 | fixed | m4 | cache 30% | 50 | $26,998.11 (46+8) | $26,998.16 (46+8) | **$26,998.16** (46+8) | $208.32 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
-| fixed | m4 | cache 30% | 75 | $31,271.07 (56+10) | $27,600.16 (46+10) | **$31,271.07** (56+10) | $160.86 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
-| fixed | m4 | cache 30% | 100 | $38,781.75 (74+13) | $31,440.24 (54+13) | **$38,781.84** (74+13) | $149.62 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| fixed | m4 | cache 30% | 75 | $32,739.39 (60+10) | $27,600.16 (46+10) | **$32,739.39** (60+10) | $168.41 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| fixed | m4 | cache 30% | 100 | $40,984.23 (80+13) | $31,440.24 (54+13) | **$40,984.32** (80+13) | $158.12 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
 | fixed | m4 | cache 50% | 25 | $25,793.79 (46+4) | $25,794.08 (46+4) | **$25,794.08** (46+4) | $398.06 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
 | fixed | m4 | cache 50% | 50 | $26,697.03 (46+7) | $26,697.16 (46+7) | **$26,697.16** (46+7) | $206.00 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
 | fixed | m4 | cache 50% | 75 | $26,998.11 (46+8) | $26,998.16 (46+8) | **$26,998.16** (46+8) | $138.88 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
-| fixed | m4 | cache 50% | 100 | $30,536.91 (54+10) | $27,600.16 (46+10) | **$30,536.91** (54+10) | $117.81 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
-| fixed | m4 | cache 50% | 150 | $40,984.23 (80+13) | $32,908.16 (58+13) | **$40,984.23** (80+13) | $105.41 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| fixed | m4 | cache 50% | 100 | $32,005.23 (58+10) | $27,600.16 (46+10) | **$32,005.23** (58+10) | $123.48 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| fixed | m4 | cache 50% | 150 | $43,186.71 (86+13) | $32,908.16 (58+13) | **$43,186.71** (86+13) | $111.08 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
 | fixed | m4 | disk 2 GB/s | 25 | $26,094.87 (46+5) | $26,095.16 (46+5) | **$26,095.16** (46+5) | $402.70 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
 | fixed | m4 | disk 2 GB/s | 50 | $35,506.95 (70+7) | $26,697.16 (46+7) | **$35,507.08** (70+7) | $273.97 | servers: disk bandwidth; GPUs: queue (bursty peak, one GPU down) |
 | fixed | m4 | disk 2 GB/s | 75 | $48,589.83 (104+9) | $27,299.16 (46+9) | **$48,589.83** (104+9) | $249.95 | servers: disk bandwidth; GPUs: queue (bursty peak, one GPU down) |
@@ -233,34 +233,34 @@
 | fixed | m4 | disk 3 GB/s | 150 | $63,178.11 (138+16) | $38,216.24 (70+16) | **$63,178.11** (138+16) | $162.50 | servers: disk bandwidth; GPUs: queue (bursty peak, one GPU down) |
 | fixed | m4 | disk 4 GB/s | 25 | $26,094.87 (46+5) | $26,095.16 (46+5) | **$26,095.16** (46+5) | $402.70 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
 | fixed | m4 | disk 4 GB/s | 50 | $26,697.03 (46+7) | $26,697.16 (46+7) | **$26,697.16** (46+7) | $206.00 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
-| fixed | m4 | disk 4 GB/s | 75 | $29,501.67 (52+9) | $27,299.16 (46+9) | **$29,501.67** (52+9) | $151.76 | servers: disk bandwidth; GPUs: queue (bursty peak, one GPU down) |
-| fixed | m4 | disk 4 GB/s | 100 | $37,012.35 (70+12) | $28,202.24 (46+12) | **$37,012.35** (70+12) | $142.79 | servers: disk bandwidth; GPUs: queue (bursty peak, one GPU down) |
-| fixed | m4 | disk 4 GB/s | 150 | $50,697.39 (104+16) | $38,216.24 (70+16) | **$50,697.39** (104+16) | $130.39 | servers: disk bandwidth; GPUs: queue (bursty peak, one GPU down) |
+| fixed | m4 | disk 4 GB/s | 75 | $29,501.67 (52+9) | $27,299.16 (46+9) | **$29,501.67** (52+9) | $151.76 | servers: CPU/storage model/disk bandwidth; GPUs: queue (bursty peak, one GPU down) |
+| fixed | m4 | disk 4 GB/s | 100 | $37,012.35 (70+12) | $28,202.24 (46+12) | **$37,012.35** (70+12) | $142.79 | servers: CPU/storage model/disk bandwidth; GPUs: queue (bursty peak, one GPU down) |
+| fixed | m4 | disk 4 GB/s | 150 | $50,697.39 (104+16) | $38,216.24 (70+16) | **$50,697.39** (104+16) | $130.39 | servers: CPU/storage model/disk bandwidth; GPUs: queue (bursty peak, one GPU down) |
 | fixed | m4 | combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143) | 25 | $26,395.95 (46+6) | $26,396.16 (46+6) | **$26,396.16** (46+6) | $407.35 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
 | fixed | m4 | combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143) | 50 | $27,299.19 (46+9) | $27,299.16 (46+9) | **$27,299.19** (46+9) | $210.64 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
-| fixed | m4 | combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143) | 75 | $34,809.87 (64+12) | $28,202.24 (46+12) | **$34,809.87** (64+12) | $179.06 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
-| fixed | m4 | combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143) | 100 | $43,788.87 (86+15) | $32,042.24 (54+15) | **$43,788.87** (86+15) | $168.94 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| fixed | m4 | combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143) | 75 | $36,278.19 (68+12) | $28,202.24 (46+12) | **$36,278.19** (68+12) | $186.62 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| fixed | m4 | combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143) | 100 | $45,991.35 (92+15) | $33,510.24 (58+15) | **$45,991.35** (92+15) | $177.44 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
 | fixed | m4s | nominal | 25 | $26,094.87 (46+5) | $26,095.16 (46+5) | **$26,095.16** (46+5) | $402.70 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
 | fixed | m4s | nominal | 50 | $26,697.03 (46+7) | $26,697.16 (46+7) | **$26,697.16** (46+7) | $206.00 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
-| fixed | m4s | nominal | 75 | $27,299.19 (46+9) | $27,299.16 (46+9) | **$27,299.19** (46+9) | $140.43 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
-| fixed | m4s | nominal | 100 | $33,341.55 (60+12) | $28,202.24 (46+12) | **$33,341.55** (60+12) | $128.63 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
-| fixed | m4s | nominal | 150 | $45,558.27 (90+16) | $36,748.24 (66+16) | **$45,558.27** (90+16) | $117.18 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| fixed | m4s | nominal | 75 | $28,767.51 (50+9) | $27,299.16 (46+9) | **$28,767.51** (50+9) | $147.98 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| fixed | m4s | nominal | 100 | $35,544.03 (66+12) | $28,202.24 (46+12) | **$35,544.03** (66+12) | $137.13 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| fixed | m4s | nominal | 150 | $48,494.91 (98+16) | $36,748.24 (66+16) | **$48,494.91** (98+16) | $124.73 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
 | fixed | m4s | cache 0% | 25 | $26,697.03 (46+7) | $26,697.16 (46+7) | **$26,697.16** (46+7) | $411.99 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
-| fixed | m4s | cache 0% | 50 | $29,068.59 (50+10) | $27,600.16 (46+10) | **$29,068.59** (50+10) | $224.29 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
-| fixed | m4s | cache 0% | 75 | $39,515.91 (76+13) | $32,174.16 (56+13) | **$39,515.91** (76+13) | $203.27 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| fixed | m4s | cache 0% | 50 | $30,536.91 (54+10) | $27,600.16 (46+10) | **$30,536.91** (54+10) | $235.62 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| fixed | m4s | cache 0% | 75 | $41,718.39 (82+13) | $32,174.16 (56+13) | **$41,718.39** (82+13) | $214.60 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
 | fixed | m4s | cache 20% | 25 | $26,395.95 (46+6) | $26,396.16 (46+6) | **$26,396.16** (46+6) | $407.35 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
 | fixed | m4s | cache 20% | 50 | $27,299.19 (46+9) | $27,299.16 (46+9) | **$27,299.19** (46+9) | $210.64 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
-| fixed | m4s | cache 20% | 75 | $33,341.55 (60+12) | $28,202.24 (46+12) | **$33,341.55** (60+12) | $171.51 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
-| fixed | m4s | cache 20% | 100 | $41,285.31 (80+14) | $33,209.16 (58+14) | **$41,285.31** (80+14) | $159.28 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| fixed | m4s | cache 20% | 75 | $35,544.03 (66+12) | $28,202.24 (46+12) | **$35,544.03** (66+12) | $182.84 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| fixed | m4s | cache 20% | 100 | $43,487.79 (86+14) | $33,209.16 (58+14) | **$43,487.79** (86+14) | $167.78 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
 | fixed | m4s | cache 30% | 25 | $26,094.87 (46+5) | $26,095.08 (46+5) | **$26,095.08** (46+5) | $402.70 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
 | fixed | m4s | cache 30% | 50 | $26,998.11 (46+8) | $26,998.16 (46+8) | **$26,998.16** (46+8) | $208.32 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
-| fixed | m4s | cache 30% | 75 | $30,536.91 (54+10) | $27,600.16 (46+10) | **$30,536.91** (54+10) | $157.08 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
-| fixed | m4s | cache 30% | 100 | $37,313.43 (70+13) | $30,706.24 (52+13) | **$37,313.68** (70+13) | $143.96 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| fixed | m4s | cache 30% | 75 | $32,005.23 (58+10) | $27,600.16 (46+10) | **$32,005.23** (58+10) | $164.64 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| fixed | m4s | cache 30% | 100 | $39,515.91 (76+13) | $30,706.24 (52+13) | **$39,516.16** (76+13) | $152.45 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
 | fixed | m4s | cache 50% | 25 | $25,793.79 (46+4) | $25,794.08 (46+4) | **$25,794.08** (46+4) | $398.06 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
 | fixed | m4s | cache 50% | 50 | $26,697.03 (46+7) | $26,697.16 (46+7) | **$26,697.16** (46+7) | $206.00 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
 | fixed | m4s | cache 50% | 75 | $26,998.11 (46+8) | $26,998.16 (46+8) | **$26,998.16** (46+8) | $138.88 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
-| fixed | m4s | cache 50% | 100 | $29,068.59 (50+10) | $27,600.16 (46+10) | **$29,068.59** (50+10) | $112.15 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
-| fixed | m4s | cache 50% | 150 | $39,515.91 (76+13) | $32,174.16 (56+13) | **$39,515.91** (76+13) | $101.64 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| fixed | m4s | cache 50% | 100 | $30,536.91 (54+10) | $27,600.16 (46+10) | **$30,536.91** (54+10) | $117.81 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| fixed | m4s | cache 50% | 150 | $41,718.39 (82+13) | $32,174.16 (56+13) | **$41,718.39** (82+13) | $107.30 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
 | fixed | m4s | disk 2 GB/s | 25 | $26,094.87 (46+5) | $26,095.16 (46+5) | **$26,095.16** (46+5) | $402.70 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
 | fixed | m4s | disk 2 GB/s | 50 | $34,038.63 (66+7) | $26,697.16 (46+7) | **$34,038.76** (66+7) | $262.64 | servers: disk bandwidth; GPUs: queue (bursty peak, one GPU down) |
 | fixed | m4s | disk 2 GB/s | 75 | $46,387.35 (98+9) | $27,299.16 (46+9) | **$46,387.35** (98+9) | $238.62 | servers: disk bandwidth; GPUs: queue (bursty peak, one GPU down) |
@@ -273,34 +273,34 @@
 | fixed | m4s | disk 3 GB/s | 150 | $60,241.47 (130+16) | $36,748.24 (66+16) | **$60,241.47** (130+16) | $154.94 | servers: disk bandwidth; GPUs: queue (bursty peak, one GPU down) |
 | fixed | m4s | disk 4 GB/s | 25 | $26,094.87 (46+5) | $26,095.16 (46+5) | **$26,095.16** (46+5) | $402.70 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
 | fixed | m4s | disk 4 GB/s | 50 | $26,697.03 (46+7) | $26,697.16 (46+7) | **$26,697.16** (46+7) | $206.00 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
-| fixed | m4s | disk 4 GB/s | 75 | $28,767.51 (50+9) | $27,299.16 (46+9) | **$28,767.51** (50+9) | $147.98 | servers: disk bandwidth; GPUs: queue (bursty peak, one GPU down) |
-| fixed | m4s | disk 4 GB/s | 100 | $35,544.03 (66+12) | $28,202.24 (46+12) | **$35,544.03** (66+12) | $137.13 | servers: disk bandwidth; GPUs: queue (bursty peak, one GPU down) |
-| fixed | m4s | disk 4 GB/s | 150 | $48,494.91 (98+16) | $36,748.24 (66+16) | **$48,494.91** (98+16) | $124.73 | servers: disk bandwidth; GPUs: queue (bursty peak, one GPU down) |
+| fixed | m4s | disk 4 GB/s | 75 | $28,767.51 (50+9) | $27,299.16 (46+9) | **$28,767.51** (50+9) | $147.98 | servers: CPU/storage model/disk bandwidth; GPUs: queue (bursty peak, one GPU down) |
+| fixed | m4s | disk 4 GB/s | 100 | $35,544.03 (66+12) | $28,202.24 (46+12) | **$35,544.03** (66+12) | $137.13 | servers: CPU/storage model/disk bandwidth; GPUs: queue (bursty peak, one GPU down) |
+| fixed | m4s | disk 4 GB/s | 150 | $48,494.91 (98+16) | $36,748.24 (66+16) | **$48,494.91** (98+16) | $124.73 | servers: CPU/storage model/disk bandwidth; GPUs: queue (bursty peak, one GPU down) |
 | fixed | m4s | combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143) | 25 | $26,395.95 (46+6) | $26,396.16 (46+6) | **$26,396.16** (46+6) | $407.35 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
 | fixed | m4s | combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143) | 50 | $27,299.19 (46+9) | $27,299.16 (46+9) | **$27,299.19** (46+9) | $210.64 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
-| fixed | m4s | combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143) | 75 | $33,341.55 (60+12) | $28,202.24 (46+12) | **$33,341.55** (60+12) | $171.51 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
-| fixed | m4s | combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143) | 100 | $41,586.39 (80+15) | $31,308.24 (52+15) | **$41,586.48** (80+15) | $160.44 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| fixed | m4s | combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143) | 75 | $35,544.03 (66+12) | $28,202.24 (46+12) | **$35,544.03** (66+12) | $182.84 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| fixed | m4s | combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143) | 100 | $43,788.87 (86+15) | $32,776.24 (56+15) | **$43,788.87** (86+15) | $168.94 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
 | fixed | m4@44 | nominal | 25 | $25,360.71 (44+5) | $25,361.16 (44+5) | **$25,361.16** (44+5) | $391.38 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
 | fixed | m4@44 | nominal | 50 | $25,962.87 (44+7) | $25,963.16 (44+7) | **$25,963.16** (44+7) | $200.33 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
-| fixed | m4@44 | nominal | 75 | $28,033.35 (48+9) | $26,565.16 (44+9) | **$28,033.48** (48+9) | $144.21 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
-| fixed | m4@44 | nominal | 100 | $34,809.87 (64+12) | $28,936.24 (48+12) | **$34,809.87** (64+12) | $134.30 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
-| fixed | m4@44 | nominal | 150 | $47,760.75 (96+16) | $38,216.24 (70+16) | **$47,760.75** (96+16) | $122.84 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| fixed | m4@44 | nominal | 75 | $29,501.67 (52+9) | $26,565.16 (44+9) | **$29,501.80** (52+9) | $151.76 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| fixed | m4@44 | nominal | 100 | $37,012.35 (70+12) | $28,936.24 (48+12) | **$37,012.35** (70+12) | $142.79 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| fixed | m4@44 | nominal | 150 | $50,697.39 (104+16) | $38,216.24 (70+16) | **$50,697.39** (104+16) | $130.39 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
 | fixed | m4@44 | cache 0% | 25 | $25,962.87 (44+7) | $25,963.16 (44+7) | **$25,963.16** (44+7) | $400.67 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
-| fixed | m4@44 | cache 0% | 50 | $30,536.91 (54+10) | $26,866.16 (44+10) | **$30,536.96** (54+10) | $235.62 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
-| fixed | m4@44 | cache 0% | 75 | $40,984.23 (80+13) | $33,642.16 (60+13) | **$40,984.23** (80+13) | $210.82 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| fixed | m4@44 | cache 0% | 50 | $32,005.23 (58+10) | $26,866.16 (44+10) | **$32,005.28** (58+10) | $246.95 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| fixed | m4@44 | cache 0% | 75 | $43,186.71 (86+13) | $33,642.16 (60+13) | **$43,186.71** (86+13) | $222.15 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
 | fixed | m4@44 | cache 20% | 25 | $25,661.79 (44+6) | $25,662.16 (44+6) | **$25,662.16** (44+6) | $396.02 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
-| fixed | m4@44 | cache 20% | 50 | $26,565.03 (44+9) | $26,565.16 (44+9) | **$26,565.16** (44+9) | $204.98 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
-| fixed | m4@44 | cache 20% | 75 | $34,809.87 (64+12) | $28,936.24 (48+12) | **$34,809.87** (64+12) | $179.06 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
-| fixed | m4@44 | cache 20% | 100 | $43,487.79 (86+14) | $35,412.16 (64+14) | **$43,487.92** (86+14) | $167.78 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| fixed | m4@44 | cache 20% | 50 | $27,299.19 (46+9) | $26,565.16 (44+9) | **$27,299.32** (46+9) | $210.64 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| fixed | m4@44 | cache 20% | 75 | $37,012.35 (70+12) | $28,936.24 (48+12) | **$37,012.35** (70+12) | $190.39 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| fixed | m4@44 | cache 20% | 100 | $45,690.27 (92+14) | $35,412.16 (64+14) | **$45,690.40** (92+14) | $176.27 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
 | fixed | m4@44 | cache 30% | 25 | $25,360.71 (44+5) | $25,361.08 (44+5) | **$25,361.08** (44+5) | $391.37 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
 | fixed | m4@44 | cache 30% | 50 | $26,263.95 (44+8) | $26,264.16 (44+8) | **$26,264.16** (44+8) | $202.66 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
-| fixed | m4@44 | cache 30% | 75 | $31,271.07 (56+10) | $26,866.16 (44+10) | **$31,271.12** (56+10) | $160.86 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
-| fixed | m4@44 | cache 30% | 100 | $38,781.75 (74+13) | $32,174.24 (56+13) | **$38,781.75** (74+13) | $149.62 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| fixed | m4@44 | cache 30% | 75 | $32,739.39 (60+10) | $26,866.16 (44+10) | **$32,739.44** (60+10) | $168.41 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| fixed | m4@44 | cache 30% | 100 | $40,984.23 (80+13) | $32,174.24 (56+13) | **$40,984.23** (80+13) | $158.12 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
 | fixed | m4@44 | cache 50% | 25 | $25,059.63 (44+4) | $25,060.08 (44+4) | **$25,060.08** (44+4) | $386.73 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
 | fixed | m4@44 | cache 50% | 50 | $25,962.87 (44+7) | $25,963.16 (44+7) | **$25,963.16** (44+7) | $200.33 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
 | fixed | m4@44 | cache 50% | 75 | $26,263.95 (44+8) | $26,264.16 (44+8) | **$26,264.16** (44+8) | $135.10 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
-| fixed | m4@44 | cache 50% | 100 | $30,536.91 (54+10) | $26,866.16 (44+10) | **$30,536.96** (54+10) | $117.81 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
-| fixed | m4@44 | cache 50% | 150 | $40,984.23 (80+13) | $33,642.16 (60+13) | **$40,984.23** (80+13) | $105.41 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| fixed | m4@44 | cache 50% | 100 | $32,005.23 (58+10) | $26,866.16 (44+10) | **$32,005.28** (58+10) | $123.48 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| fixed | m4@44 | cache 50% | 150 | $43,186.71 (86+13) | $33,642.16 (60+13) | **$43,186.71** (86+13) | $111.08 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
 | fixed | m4@44 | disk 2 GB/s | 25 | $25,360.71 (44+5) | $25,361.16 (44+5) | **$25,361.16** (44+5) | $391.38 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
 | fixed | m4@44 | disk 2 GB/s | 50 | $35,506.95 (70+7) | $25,963.16 (44+7) | **$35,507.24** (70+7) | $273.98 | servers: disk bandwidth; GPUs: queue (bursty peak, one GPU down) |
 | fixed | m4@44 | disk 2 GB/s | 75 | $49,323.99 (106+9) | $26,565.16 (44+9) | **$49,324.12** (106+9) | $253.72 | servers: disk bandwidth; GPUs: queue (bursty peak, one GPU down) |
@@ -314,12 +314,12 @@
 | fixed | m4@44 | disk 4 GB/s | 25 | $25,360.71 (44+5) | $25,361.16 (44+5) | **$25,361.16** (44+5) | $391.38 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
 | fixed | m4@44 | disk 4 GB/s | 50 | $25,962.87 (44+7) | $25,963.16 (44+7) | **$25,963.16** (44+7) | $200.33 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
 | fixed | m4@44 | disk 4 GB/s | 75 | $30,235.83 (54+9) | $26,565.16 (44+9) | **$30,235.96** (54+9) | $155.53 | servers: disk bandwidth; GPUs: queue (bursty peak, one GPU down) |
-| fixed | m4@44 | disk 4 GB/s | 100 | $37,012.35 (70+12) | $28,936.24 (48+12) | **$37,012.35** (70+12) | $142.79 | servers: disk bandwidth; GPUs: queue (bursty peak, one GPU down) |
+| fixed | m4@44 | disk 4 GB/s | 100 | $37,012.35 (70+12) | $28,936.24 (48+12) | **$37,012.35** (70+12) | $142.79 | servers: CPU/storage model/disk bandwidth; GPUs: queue (bursty peak, one GPU down) |
 | fixed | m4@44 | disk 4 GB/s | 150 | $51,431.55 (106+16) | $38,216.24 (70+16) | **$51,431.55** (106+16) | $132.28 | servers: disk bandwidth; GPUs: queue (bursty peak, one GPU down) |
 | fixed | m4@44 | combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143) | 25 | $25,661.79 (44+6) | $25,662.16 (44+6) | **$25,662.16** (44+6) | $396.02 | servers: CPU/storage model/RAM floor/placement; GPUs: queue (bursty peak, one GPU down) |
-| fixed | m4@44 | combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143) | 50 | $26,565.03 (44+9) | $26,565.16 (44+9) | **$26,565.16** (44+9) | $204.98 | servers: CPU/storage model/RAM floor/placement; GPUs: queue (bursty peak, one GPU down) |
-| fixed | m4@44 | combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143) | 75 | $34,809.87 (64+12) | $27,468.24 (44+12) | **$34,809.87** (64+12) | $179.06 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
-| fixed | m4@44 | combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143) | 100 | $43,788.87 (86+15) | $32,776.24 (56+15) | **$43,788.87** (86+15) | $168.94 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| fixed | m4@44 | combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143) | 50 | $27,299.19 (46+9) | $26,565.16 (44+9) | **$27,299.32** (46+9) | $210.64 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| fixed | m4@44 | combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143) | 75 | $36,278.19 (68+12) | $28,202.24 (46+12) | **$36,278.19** (68+12) | $186.62 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| fixed | m4@44 | combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143) | 100 | $45,991.35 (92+15) | $33,510.24 (58+15) | **$45,991.35** (92+15) | $177.44 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
 | reserve | m16 | nominal | 25 | $26,814.87 (46+5) | $26,815.16 (46+5) | **$26,815.16** (46+5) | $413.81 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
 | reserve | m16 | nominal | 50 | $27,417.03 (46+7) | $27,417.16 (46+7) | **$27,417.16** (46+7) | $211.55 | servers: CPU/storage model/disk bandwidth/placement; GPUs: queue (bursty peak, one GPU down) |
 | reserve | m16 | nominal | 75 | $36,094.95 (68+9) | $36,095.16 (68+9) | **$36,095.16** (68+9) | $185.67 | servers: disk bandwidth; GPUs: queue (bursty peak, one GPU down) |
@@ -357,30 +357,30 @@
 | reserve | m16 | disk 4 GB/s | 100 | $61,959.63 (136+12) | $45,074.24 (90+12) | **$61,959.92** (136+12) | $239.04 | servers: disk bandwidth; GPUs: queue (bursty peak, one GPU down) |
 | reserve | m16 | disk 4 GB/s | 150 | $87,391.23 (202+16) | $63,164.24 (136+16) | **$87,391.52** (202+16) | $224.77 | servers: disk bandwidth; GPUs: queue (bursty peak, one GPU down) |
 | reserve | m16 | combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143) | 25 | $27,115.95 (46+6) | $27,116.16 (46+6) | **$27,116.16** (46+6) | $418.46 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
-| reserve | m16 | combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143) | 50 | $30,955.83 (54+9) | $30,956.16 (54+9) | **$30,956.16** (54+9) | $238.86 | servers: CPU/storage model/disk bandwidth; GPUs: queue (bursty peak, one GPU down) |
-| reserve | m16 | combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143) | 75 | $41,403.15 (80+12) | $41,403.24 (80+12) | **$41,403.24** (80+12) | $212.98 | servers: CPU/storage model/disk bandwidth; GPUs: queue (bursty peak, one GPU down) |
-| reserve | m16 | combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143) | 100 | $51,850.47 (106+15) | $51,850.24 (106+15) | **$51,850.47** (106+15) | $200.04 | servers: CPU/storage model/disk bandwidth; GPUs: queue (bursty peak, one GPU down) |
+| reserve | m16 | combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143) | 50 | $31,689.99 (56+9) | $30,956.16 (54+9) | **$31,690.32** (56+9) | $244.52 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| reserve | m16 | combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143) | 75 | $42,871.47 (84+12) | $41,403.24 (80+12) | **$42,871.56** (84+12) | $220.53 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| reserve | m16 | combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143) | 100 | $54,052.95 (112+15) | $51,850.24 (106+15) | **$54,052.95** (112+15) | $208.54 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
 | reserve | m4 | nominal | 25 | $26,814.87 (46+5) | $26,815.16 (46+5) | **$26,815.16** (46+5) | $413.81 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
 | reserve | m4 | nominal | 50 | $27,417.03 (46+7) | $27,417.16 (46+7) | **$27,417.16** (46+7) | $211.55 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
-| reserve | m4 | nominal | 75 | $28,753.35 (48+9) | $28,019.16 (46+9) | **$28,753.35** (48+9) | $147.91 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
-| reserve | m4 | nominal | 100 | $35,529.87 (64+12) | $28,922.24 (46+12) | **$35,529.87** (64+12) | $137.08 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
-| reserve | m4 | nominal | 150 | $48,480.75 (96+16) | $38,936.24 (70+16) | **$48,480.75** (96+16) | $124.69 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| reserve | m4 | nominal | 75 | $30,221.67 (52+9) | $28,019.16 (46+9) | **$30,221.67** (52+9) | $155.46 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| reserve | m4 | nominal | 100 | $37,732.35 (70+12) | $28,922.24 (46+12) | **$37,732.35** (70+12) | $145.57 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| reserve | m4 | nominal | 150 | $51,417.39 (104+16) | $38,936.24 (70+16) | **$51,417.39** (104+16) | $132.25 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
 | reserve | m4 | cache 0% | 25 | $27,417.03 (46+7) | $27,417.16 (46+7) | **$27,417.16** (46+7) | $423.10 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
-| reserve | m4 | cache 0% | 50 | $31,256.91 (54+10) | $28,320.16 (46+10) | **$31,256.91** (54+10) | $241.18 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
-| reserve | m4 | cache 0% | 75 | $41,704.23 (80+13) | $33,628.16 (58+13) | **$41,704.23** (80+13) | $214.53 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| reserve | m4 | cache 0% | 50 | $32,725.23 (58+10) | $28,320.16 (46+10) | **$32,725.23** (58+10) | $252.51 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| reserve | m4 | cache 0% | 75 | $43,906.71 (86+13) | $33,628.16 (58+13) | **$43,906.71** (86+13) | $225.86 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
 | reserve | m4 | cache 20% | 25 | $27,115.95 (46+6) | $27,116.16 (46+6) | **$27,116.16** (46+6) | $418.46 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
 | reserve | m4 | cache 20% | 50 | $28,019.19 (46+9) | $28,019.16 (46+9) | **$28,019.19** (46+9) | $216.20 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
-| reserve | m4 | cache 20% | 75 | $35,529.87 (64+12) | $28,922.24 (46+12) | **$35,529.87** (64+12) | $182.77 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
-| reserve | m4 | cache 20% | 100 | $44,207.79 (86+14) | $35,398.16 (62+14) | **$44,208.08** (86+14) | $170.56 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| reserve | m4 | cache 20% | 75 | $37,732.35 (70+12) | $28,922.24 (46+12) | **$37,732.35** (70+12) | $194.10 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| reserve | m4 | cache 20% | 100 | $46,410.27 (92+14) | $35,398.16 (62+14) | **$46,410.56** (92+14) | $179.05 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
 | reserve | m4 | cache 30% | 25 | $26,814.87 (46+5) | $26,815.08 (46+5) | **$26,815.08** (46+5) | $413.81 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
 | reserve | m4 | cache 30% | 50 | $27,718.11 (46+8) | $27,718.16 (46+8) | **$27,718.16** (46+8) | $213.87 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
-| reserve | m4 | cache 30% | 75 | $31,991.07 (56+10) | $28,320.16 (46+10) | **$31,991.07** (56+10) | $164.56 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
-| reserve | m4 | cache 30% | 100 | $39,501.75 (74+13) | $32,160.24 (54+13) | **$39,501.84** (74+13) | $152.40 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| reserve | m4 | cache 30% | 75 | $33,459.39 (60+10) | $28,320.16 (46+10) | **$33,459.39** (60+10) | $172.12 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| reserve | m4 | cache 30% | 100 | $41,704.23 (80+13) | $32,160.24 (54+13) | **$41,704.32** (80+13) | $160.90 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
 | reserve | m4 | cache 50% | 25 | $26,513.79 (46+4) | $26,514.08 (46+4) | **$26,514.08** (46+4) | $409.17 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
 | reserve | m4 | cache 50% | 50 | $27,417.03 (46+7) | $27,417.16 (46+7) | **$27,417.16** (46+7) | $211.55 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
 | reserve | m4 | cache 50% | 75 | $27,718.11 (46+8) | $27,718.16 (46+8) | **$27,718.16** (46+8) | $142.58 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
-| reserve | m4 | cache 50% | 100 | $31,256.91 (54+10) | $28,320.16 (46+10) | **$31,256.91** (54+10) | $120.59 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
-| reserve | m4 | cache 50% | 150 | $41,704.23 (80+13) | $33,628.16 (58+13) | **$41,704.23** (80+13) | $107.26 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| reserve | m4 | cache 50% | 100 | $32,725.23 (58+10) | $28,320.16 (46+10) | **$32,725.23** (58+10) | $126.25 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| reserve | m4 | cache 50% | 150 | $43,906.71 (86+13) | $33,628.16 (58+13) | **$43,906.71** (86+13) | $112.93 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
 | reserve | m4 | disk 2 GB/s | 25 | $26,814.87 (46+5) | $26,815.16 (46+5) | **$26,815.16** (46+5) | $413.81 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
 | reserve | m4 | disk 2 GB/s | 50 | $36,226.95 (70+7) | $27,417.16 (46+7) | **$36,227.08** (70+7) | $279.53 | servers: disk bandwidth; GPUs: queue (bursty peak, one GPU down) |
 | reserve | m4 | disk 2 GB/s | 75 | $49,309.83 (104+9) | $28,019.16 (46+9) | **$49,309.83** (104+9) | $253.65 | servers: disk bandwidth; GPUs: queue (bursty peak, one GPU down) |
@@ -393,34 +393,34 @@
 | reserve | m4 | disk 3 GB/s | 150 | $63,898.11 (138+16) | $38,936.24 (70+16) | **$63,898.11** (138+16) | $164.35 | servers: disk bandwidth; GPUs: queue (bursty peak, one GPU down) |
 | reserve | m4 | disk 4 GB/s | 25 | $26,814.87 (46+5) | $26,815.16 (46+5) | **$26,815.16** (46+5) | $413.81 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
 | reserve | m4 | disk 4 GB/s | 50 | $27,417.03 (46+7) | $27,417.16 (46+7) | **$27,417.16** (46+7) | $211.55 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
-| reserve | m4 | disk 4 GB/s | 75 | $30,221.67 (52+9) | $28,019.16 (46+9) | **$30,221.67** (52+9) | $155.46 | servers: disk bandwidth; GPUs: queue (bursty peak, one GPU down) |
-| reserve | m4 | disk 4 GB/s | 100 | $37,732.35 (70+12) | $28,922.24 (46+12) | **$37,732.35** (70+12) | $145.57 | servers: disk bandwidth; GPUs: queue (bursty peak, one GPU down) |
-| reserve | m4 | disk 4 GB/s | 150 | $51,417.39 (104+16) | $38,936.24 (70+16) | **$51,417.39** (104+16) | $132.25 | servers: disk bandwidth; GPUs: queue (bursty peak, one GPU down) |
+| reserve | m4 | disk 4 GB/s | 75 | $30,221.67 (52+9) | $28,019.16 (46+9) | **$30,221.67** (52+9) | $155.46 | servers: CPU/storage model/disk bandwidth; GPUs: queue (bursty peak, one GPU down) |
+| reserve | m4 | disk 4 GB/s | 100 | $37,732.35 (70+12) | $28,922.24 (46+12) | **$37,732.35** (70+12) | $145.57 | servers: CPU/storage model/disk bandwidth; GPUs: queue (bursty peak, one GPU down) |
+| reserve | m4 | disk 4 GB/s | 150 | $51,417.39 (104+16) | $38,936.24 (70+16) | **$51,417.39** (104+16) | $132.25 | servers: CPU/storage model/disk bandwidth; GPUs: queue (bursty peak, one GPU down) |
 | reserve | m4 | combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143) | 25 | $27,115.95 (46+6) | $27,116.16 (46+6) | **$27,116.16** (46+6) | $418.46 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
 | reserve | m4 | combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143) | 50 | $28,019.19 (46+9) | $28,019.16 (46+9) | **$28,019.19** (46+9) | $216.20 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
-| reserve | m4 | combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143) | 75 | $35,529.87 (64+12) | $28,922.24 (46+12) | **$35,529.87** (64+12) | $182.77 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
-| reserve | m4 | combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143) | 100 | $44,508.87 (86+15) | $32,762.24 (54+15) | **$44,508.87** (86+15) | $171.72 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| reserve | m4 | combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143) | 75 | $36,998.19 (68+12) | $28,922.24 (46+12) | **$36,998.19** (68+12) | $190.32 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| reserve | m4 | combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143) | 100 | $46,711.35 (92+15) | $34,230.24 (58+15) | **$46,711.35** (92+15) | $180.21 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
 | reserve | m4s | nominal | 25 | $26,814.87 (46+5) | $26,815.16 (46+5) | **$26,815.16** (46+5) | $413.81 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
 | reserve | m4s | nominal | 50 | $27,417.03 (46+7) | $27,417.16 (46+7) | **$27,417.16** (46+7) | $211.55 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
-| reserve | m4s | nominal | 75 | $28,019.19 (46+9) | $28,019.16 (46+9) | **$28,019.19** (46+9) | $144.13 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
-| reserve | m4s | nominal | 100 | $34,061.55 (60+12) | $28,922.24 (46+12) | **$34,061.55** (60+12) | $131.41 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
-| reserve | m4s | nominal | 150 | $46,278.27 (90+16) | $37,468.24 (66+16) | **$46,278.27** (90+16) | $119.03 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| reserve | m4s | nominal | 75 | $29,487.51 (50+9) | $28,019.16 (46+9) | **$29,487.51** (50+9) | $151.68 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| reserve | m4s | nominal | 100 | $36,264.03 (66+12) | $28,922.24 (46+12) | **$36,264.03** (66+12) | $139.91 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| reserve | m4s | nominal | 150 | $49,214.91 (98+16) | $37,468.24 (66+16) | **$49,214.91** (98+16) | $126.58 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
 | reserve | m4s | cache 0% | 25 | $27,417.03 (46+7) | $27,417.16 (46+7) | **$27,417.16** (46+7) | $423.10 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
-| reserve | m4s | cache 0% | 50 | $29,788.59 (50+10) | $28,320.16 (46+10) | **$29,788.59** (50+10) | $229.85 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
-| reserve | m4s | cache 0% | 75 | $40,235.91 (76+13) | $32,894.16 (56+13) | **$40,235.91** (76+13) | $206.97 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| reserve | m4s | cache 0% | 50 | $31,256.91 (54+10) | $28,320.16 (46+10) | **$31,256.91** (54+10) | $241.18 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| reserve | m4s | cache 0% | 75 | $42,438.39 (82+13) | $32,894.16 (56+13) | **$42,438.39** (82+13) | $218.30 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
 | reserve | m4s | cache 20% | 25 | $27,115.95 (46+6) | $27,116.16 (46+6) | **$27,116.16** (46+6) | $418.46 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
 | reserve | m4s | cache 20% | 50 | $28,019.19 (46+9) | $28,019.16 (46+9) | **$28,019.19** (46+9) | $216.20 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
-| reserve | m4s | cache 20% | 75 | $34,061.55 (60+12) | $28,922.24 (46+12) | **$34,061.55** (60+12) | $175.21 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
-| reserve | m4s | cache 20% | 100 | $42,005.31 (80+14) | $33,929.16 (58+14) | **$42,005.31** (80+14) | $162.06 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| reserve | m4s | cache 20% | 75 | $36,264.03 (66+12) | $28,922.24 (46+12) | **$36,264.03** (66+12) | $186.54 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| reserve | m4s | cache 20% | 100 | $44,207.79 (86+14) | $33,929.16 (58+14) | **$44,207.79** (86+14) | $170.55 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
 | reserve | m4s | cache 30% | 25 | $26,814.87 (46+5) | $26,815.08 (46+5) | **$26,815.08** (46+5) | $413.81 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
 | reserve | m4s | cache 30% | 50 | $27,718.11 (46+8) | $27,718.16 (46+8) | **$27,718.16** (46+8) | $213.87 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
-| reserve | m4s | cache 30% | 75 | $31,256.91 (54+10) | $28,320.16 (46+10) | **$31,256.91** (54+10) | $160.79 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
-| reserve | m4s | cache 30% | 100 | $38,033.43 (70+13) | $31,426.24 (52+13) | **$38,033.68** (70+13) | $146.73 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| reserve | m4s | cache 30% | 75 | $32,725.23 (58+10) | $28,320.16 (46+10) | **$32,725.23** (58+10) | $168.34 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| reserve | m4s | cache 30% | 100 | $40,235.91 (76+13) | $31,426.24 (52+13) | **$40,236.16** (76+13) | $155.23 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
 | reserve | m4s | cache 50% | 25 | $26,513.79 (46+4) | $26,514.08 (46+4) | **$26,514.08** (46+4) | $409.17 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
 | reserve | m4s | cache 50% | 50 | $27,417.03 (46+7) | $27,417.16 (46+7) | **$27,417.16** (46+7) | $211.55 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
 | reserve | m4s | cache 50% | 75 | $27,718.11 (46+8) | $27,718.16 (46+8) | **$27,718.16** (46+8) | $142.58 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
-| reserve | m4s | cache 50% | 100 | $29,788.59 (50+10) | $28,320.16 (46+10) | **$29,788.59** (50+10) | $114.93 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
-| reserve | m4s | cache 50% | 150 | $40,235.91 (76+13) | $32,894.16 (56+13) | **$40,235.91** (76+13) | $103.49 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| reserve | m4s | cache 50% | 100 | $31,256.91 (54+10) | $28,320.16 (46+10) | **$31,256.91** (54+10) | $120.59 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| reserve | m4s | cache 50% | 150 | $42,438.39 (82+13) | $32,894.16 (56+13) | **$42,438.39** (82+13) | $109.15 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
 | reserve | m4s | disk 2 GB/s | 25 | $26,814.87 (46+5) | $26,815.16 (46+5) | **$26,815.16** (46+5) | $413.81 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
 | reserve | m4s | disk 2 GB/s | 50 | $34,758.63 (66+7) | $27,417.16 (46+7) | **$34,758.76** (66+7) | $268.20 | servers: disk bandwidth; GPUs: queue (bursty peak, one GPU down) |
 | reserve | m4s | disk 2 GB/s | 75 | $47,107.35 (98+9) | $28,019.16 (46+9) | **$47,107.35** (98+9) | $242.32 | servers: disk bandwidth; GPUs: queue (bursty peak, one GPU down) |
@@ -433,34 +433,34 @@
 | reserve | m4s | disk 3 GB/s | 150 | $60,961.47 (130+16) | $37,468.24 (66+16) | **$60,961.47** (130+16) | $156.79 | servers: disk bandwidth; GPUs: queue (bursty peak, one GPU down) |
 | reserve | m4s | disk 4 GB/s | 25 | $26,814.87 (46+5) | $26,815.16 (46+5) | **$26,815.16** (46+5) | $413.81 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
 | reserve | m4s | disk 4 GB/s | 50 | $27,417.03 (46+7) | $27,417.16 (46+7) | **$27,417.16** (46+7) | $211.55 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
-| reserve | m4s | disk 4 GB/s | 75 | $29,487.51 (50+9) | $28,019.16 (46+9) | **$29,487.51** (50+9) | $151.68 | servers: disk bandwidth; GPUs: queue (bursty peak, one GPU down) |
-| reserve | m4s | disk 4 GB/s | 100 | $36,264.03 (66+12) | $28,922.24 (46+12) | **$36,264.03** (66+12) | $139.91 | servers: disk bandwidth; GPUs: queue (bursty peak, one GPU down) |
-| reserve | m4s | disk 4 GB/s | 150 | $49,214.91 (98+16) | $37,468.24 (66+16) | **$49,214.91** (98+16) | $126.58 | servers: disk bandwidth; GPUs: queue (bursty peak, one GPU down) |
+| reserve | m4s | disk 4 GB/s | 75 | $29,487.51 (50+9) | $28,019.16 (46+9) | **$29,487.51** (50+9) | $151.68 | servers: CPU/storage model/disk bandwidth; GPUs: queue (bursty peak, one GPU down) |
+| reserve | m4s | disk 4 GB/s | 100 | $36,264.03 (66+12) | $28,922.24 (46+12) | **$36,264.03** (66+12) | $139.91 | servers: CPU/storage model/disk bandwidth; GPUs: queue (bursty peak, one GPU down) |
+| reserve | m4s | disk 4 GB/s | 150 | $49,214.91 (98+16) | $37,468.24 (66+16) | **$49,214.91** (98+16) | $126.58 | servers: CPU/storage model/disk bandwidth; GPUs: queue (bursty peak, one GPU down) |
 | reserve | m4s | combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143) | 25 | $27,115.95 (46+6) | $27,116.16 (46+6) | **$27,116.16** (46+6) | $418.46 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
 | reserve | m4s | combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143) | 50 | $28,019.19 (46+9) | $28,019.16 (46+9) | **$28,019.19** (46+9) | $216.20 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
-| reserve | m4s | combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143) | 75 | $34,061.55 (60+12) | $28,922.24 (46+12) | **$34,061.55** (60+12) | $175.21 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
-| reserve | m4s | combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143) | 100 | $42,306.39 (80+15) | $32,028.24 (52+15) | **$42,306.48** (80+15) | $163.22 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| reserve | m4s | combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143) | 75 | $36,264.03 (66+12) | $28,922.24 (46+12) | **$36,264.03** (66+12) | $186.54 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| reserve | m4s | combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143) | 100 | $44,508.87 (86+15) | $33,496.24 (56+15) | **$44,508.87** (86+15) | $171.72 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
 | reserve | m4@44 | nominal | 25 | $26,080.71 (44+5) | $26,081.16 (44+5) | **$26,081.16** (44+5) | $402.49 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
 | reserve | m4@44 | nominal | 50 | $26,682.87 (44+7) | $26,683.16 (44+7) | **$26,683.16** (44+7) | $205.89 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
-| reserve | m4@44 | nominal | 75 | $28,753.35 (48+9) | $27,285.16 (44+9) | **$28,753.48** (48+9) | $147.91 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
-| reserve | m4@44 | nominal | 100 | $35,529.87 (64+12) | $29,656.24 (48+12) | **$35,529.87** (64+12) | $137.08 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
-| reserve | m4@44 | nominal | 150 | $48,480.75 (96+16) | $38,936.24 (70+16) | **$48,480.75** (96+16) | $124.69 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| reserve | m4@44 | nominal | 75 | $30,221.67 (52+9) | $27,285.16 (44+9) | **$30,221.80** (52+9) | $155.46 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| reserve | m4@44 | nominal | 100 | $37,732.35 (70+12) | $29,656.24 (48+12) | **$37,732.35** (70+12) | $145.57 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| reserve | m4@44 | nominal | 150 | $51,417.39 (104+16) | $38,936.24 (70+16) | **$51,417.39** (104+16) | $132.25 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
 | reserve | m4@44 | cache 0% | 25 | $26,682.87 (44+7) | $26,683.16 (44+7) | **$26,683.16** (44+7) | $411.78 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
-| reserve | m4@44 | cache 0% | 50 | $31,256.91 (54+10) | $27,586.16 (44+10) | **$31,256.96** (54+10) | $241.18 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
-| reserve | m4@44 | cache 0% | 75 | $41,704.23 (80+13) | $34,362.16 (60+13) | **$41,704.23** (80+13) | $214.53 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| reserve | m4@44 | cache 0% | 50 | $32,725.23 (58+10) | $27,586.16 (44+10) | **$32,725.28** (58+10) | $252.51 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| reserve | m4@44 | cache 0% | 75 | $43,906.71 (86+13) | $34,362.16 (60+13) | **$43,906.71** (86+13) | $225.86 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
 | reserve | m4@44 | cache 20% | 25 | $26,381.79 (44+6) | $26,382.16 (44+6) | **$26,382.16** (44+6) | $407.13 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
-| reserve | m4@44 | cache 20% | 50 | $27,285.03 (44+9) | $27,285.16 (44+9) | **$27,285.16** (44+9) | $210.53 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
-| reserve | m4@44 | cache 20% | 75 | $35,529.87 (64+12) | $29,656.24 (48+12) | **$35,529.87** (64+12) | $182.77 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
-| reserve | m4@44 | cache 20% | 100 | $44,207.79 (86+14) | $36,132.16 (64+14) | **$44,207.92** (86+14) | $170.56 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| reserve | m4@44 | cache 20% | 50 | $28,019.19 (46+9) | $27,285.16 (44+9) | **$28,019.32** (46+9) | $216.20 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| reserve | m4@44 | cache 20% | 75 | $37,732.35 (70+12) | $29,656.24 (48+12) | **$37,732.35** (70+12) | $194.10 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| reserve | m4@44 | cache 20% | 100 | $46,410.27 (92+14) | $36,132.16 (64+14) | **$46,410.40** (92+14) | $179.05 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
 | reserve | m4@44 | cache 30% | 25 | $26,080.71 (44+5) | $26,081.08 (44+5) | **$26,081.08** (44+5) | $402.49 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
 | reserve | m4@44 | cache 30% | 50 | $26,983.95 (44+8) | $26,984.16 (44+8) | **$26,984.16** (44+8) | $208.21 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
-| reserve | m4@44 | cache 30% | 75 | $31,991.07 (56+10) | $27,586.16 (44+10) | **$31,991.12** (56+10) | $164.56 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
-| reserve | m4@44 | cache 30% | 100 | $39,501.75 (74+13) | $32,894.24 (56+13) | **$39,501.75** (74+13) | $152.40 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| reserve | m4@44 | cache 30% | 75 | $33,459.39 (60+10) | $27,586.16 (44+10) | **$33,459.44** (60+10) | $172.12 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| reserve | m4@44 | cache 30% | 100 | $41,704.23 (80+13) | $32,894.24 (56+13) | **$41,704.23** (80+13) | $160.90 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
 | reserve | m4@44 | cache 50% | 25 | $25,779.63 (44+4) | $25,780.08 (44+4) | **$25,780.08** (44+4) | $397.84 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
 | reserve | m4@44 | cache 50% | 50 | $26,682.87 (44+7) | $26,683.16 (44+7) | **$26,683.16** (44+7) | $205.89 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
 | reserve | m4@44 | cache 50% | 75 | $26,983.95 (44+8) | $26,984.16 (44+8) | **$26,984.16** (44+8) | $138.81 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
-| reserve | m4@44 | cache 50% | 100 | $31,256.91 (54+10) | $27,586.16 (44+10) | **$31,256.96** (54+10) | $120.59 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
-| reserve | m4@44 | cache 50% | 150 | $41,704.23 (80+13) | $34,362.16 (60+13) | **$41,704.23** (80+13) | $107.26 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| reserve | m4@44 | cache 50% | 100 | $32,725.23 (58+10) | $27,586.16 (44+10) | **$32,725.28** (58+10) | $126.25 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| reserve | m4@44 | cache 50% | 150 | $43,906.71 (86+13) | $34,362.16 (60+13) | **$43,906.71** (86+13) | $112.93 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
 | reserve | m4@44 | disk 2 GB/s | 25 | $26,080.71 (44+5) | $26,081.16 (44+5) | **$26,081.16** (44+5) | $402.49 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
 | reserve | m4@44 | disk 2 GB/s | 50 | $36,226.95 (70+7) | $26,683.16 (44+7) | **$36,227.24** (70+7) | $279.53 | servers: disk bandwidth; GPUs: queue (bursty peak, one GPU down) |
 | reserve | m4@44 | disk 2 GB/s | 75 | $50,043.99 (106+9) | $27,285.16 (44+9) | **$50,044.12** (106+9) | $257.43 | servers: disk bandwidth; GPUs: queue (bursty peak, one GPU down) |
@@ -474,9 +474,9 @@
 | reserve | m4@44 | disk 4 GB/s | 25 | $26,080.71 (44+5) | $26,081.16 (44+5) | **$26,081.16** (44+5) | $402.49 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
 | reserve | m4@44 | disk 4 GB/s | 50 | $26,682.87 (44+7) | $26,683.16 (44+7) | **$26,683.16** (44+7) | $205.89 | servers: CPU/storage model/placement; GPUs: queue (bursty peak, one GPU down) |
 | reserve | m4@44 | disk 4 GB/s | 75 | $30,955.83 (54+9) | $27,285.16 (44+9) | **$30,955.96** (54+9) | $159.24 | servers: disk bandwidth; GPUs: queue (bursty peak, one GPU down) |
-| reserve | m4@44 | disk 4 GB/s | 100 | $37,732.35 (70+12) | $29,656.24 (48+12) | **$37,732.35** (70+12) | $145.57 | servers: disk bandwidth; GPUs: queue (bursty peak, one GPU down) |
+| reserve | m4@44 | disk 4 GB/s | 100 | $37,732.35 (70+12) | $29,656.24 (48+12) | **$37,732.35** (70+12) | $145.57 | servers: CPU/storage model/disk bandwidth; GPUs: queue (bursty peak, one GPU down) |
 | reserve | m4@44 | disk 4 GB/s | 150 | $52,151.55 (106+16) | $38,936.24 (70+16) | **$52,151.55** (106+16) | $134.13 | servers: disk bandwidth; GPUs: queue (bursty peak, one GPU down) |
 | reserve | m4@44 | combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143) | 25 | $26,381.79 (44+6) | $26,382.16 (44+6) | **$26,382.16** (44+6) | $407.13 | servers: CPU/storage model/RAM floor/placement; GPUs: queue (bursty peak, one GPU down) |
-| reserve | m4@44 | combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143) | 50 | $27,285.03 (44+9) | $27,285.16 (44+9) | **$27,285.16** (44+9) | $210.53 | servers: CPU/storage model/RAM floor/placement; GPUs: queue (bursty peak, one GPU down) |
-| reserve | m4@44 | combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143) | 75 | $35,529.87 (64+12) | $28,188.24 (44+12) | **$35,529.87** (64+12) | $182.77 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
-| reserve | m4@44 | combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143) | 100 | $44,508.87 (86+15) | $33,496.24 (56+15) | **$44,508.87** (86+15) | $171.72 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| reserve | m4@44 | combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143) | 50 | $28,019.19 (46+9) | $27,285.16 (44+9) | **$28,019.32** (46+9) | $216.20 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| reserve | m4@44 | combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143) | 75 | $36,998.19 (68+12) | $28,922.24 (46+12) | **$36,998.19** (68+12) | $190.32 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
+| reserve | m4@44 | combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143) | 100 | $46,711.35 (92+15) | $34,230.24 (58+15) | **$46,711.35** (92+15) | $180.21 | servers: CPU/storage model; GPUs: queue (bursty peak, one GPU down) |
