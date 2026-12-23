@@ -11,6 +11,8 @@ document tokens (at most 192). Reference logits, where stored, go beside it as "
       whose input is W192's
   e16_requests.py web  E13C_RESULTS OUT.jsonl
       FineWeb at 105M: E13c's selected-dev.txt.gz with dev.tsv and requests.tsv (candidate order)
+  e16_requests.py chunk IN.jsonl OUT.jsonl SIZE
+      every request split into microbatches of SIZE candidates (architecture 2)
 """
 import gzip
 import json
@@ -122,5 +124,18 @@ def web(res, out):
     print(json.dumps({"requests": n, "pairs": sum(len(v) for v in order.values())}))
 
 
+def chunk(src, out, size):
+    """Architecture 2's microbatches: each request split into consecutive pieces of SIZE candidates."""
+    size, n = int(size), 0
+    with open(out, "w") as f:
+        for l in open(src):
+            r = json.loads(l)
+            for i in range(0, len(r["docs"]), size):
+                f.write(json.dumps({"set": r["set"], "qid": f"{r['qid']}#{i // size}", "q": r["q"], "keys": r["keys"][i:i + size],
+                                    "docs": r["docs"][i:i + size]}) + "\n")
+                n += 1
+    print(json.dumps({"microbatches": n}))
+
+
 if __name__ == "__main__":
-    {"doc": doc, "pass": passages, "web": web}[sys.argv[1]](*sys.argv[2:])
+    {"doc": doc, "pass": passages, "web": web, "chunk": chunk}[sys.argv[1]](*sys.argv[2:])

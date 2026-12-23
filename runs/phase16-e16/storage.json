@@ -1,0 +1,89 @@
+{
+ "bytes_model": {
+  "index (cost model: 347 at 1M pages x 1.057 + 0.2)": 367.2,
+  "navigation fields": 22,
+  "head tier (5B pages x 200 B, spread)": 10.0,
+  "E13g evidence store (100k sample)": 257.94
+ },
+ "total_model": 657.14,
+ "index_measured_105M": {
+  "doc_ids": 159.5662403495105,
+  "impacts": 147.56571459179958,
+  "list_meta": 22.47675310326602,
+  "dictionary": 6.765960582599236,
+  "doc_table": 8.0,
+  "kth tables": 0.5311672252866169,
+  "router range table": 0.21537014912347682
+ },
+ "index_measured_total": 345.12120600158545,
+ "store_sample": {
+  "payload": 254.77271,
+  "offsets": 2.0,
+  "counts": 1.0,
+  "group table": 0.09384,
+  "context model (one per 105M shard)": 0.07475529067043743
+ },
+ "fleet": [
+  {
+   "servers": 40,
+   "storage_bpp": 576.0,
+   "ram_bpp": 25.6,
+   "ram_bpp_95": 24.32,
+   "ram_bpp_90": 23.04,
+   "bytes_to_remove_model": 81.13999999999999,
+   "disk_gbs_peak_cache40": 3.108124437942857,
+   "disk_gbs_peak_cache30": 3.6261451775999998
+  },
+  {
+   "servers": 42,
+   "storage_bpp": 604.8,
+   "ram_bpp": 26.88,
+   "ram_bpp_95": 25.536,
+   "ram_bpp_90": 24.192,
+   "bytes_to_remove_model": 52.34000000000003,
+   "disk_gbs_peak_cache40": 2.960118512326531,
+   "disk_gbs_peak_cache30": 3.453471597714286
+  },
+  {
+   "servers": 44,
+   "storage_bpp": 633.5999999999998,
+   "ram_bpp": 28.16,
+   "ram_bpp_95": 26.752,
+   "ram_bpp_90": 25.344,
+   "bytes_to_remove_model": 23.54000000000019,
+   "disk_gbs_peak_cache40": 2.825567670857143,
+   "disk_gbs_peak_cache30": 3.296495616
+  },
+  {
+   "servers": 46,
+   "storage_bpp": 662.4,
+   "ram_bpp": 29.44,
+   "ram_bpp_95": 27.968,
+   "ram_bpp_90": 26.496,
+   "bytes_to_remove_model": 0.0,
+   "disk_gbs_peak_cache40": 2.7027169025590063,
+   "disk_gbs_peak_cache30": 3.153169719652174
+  },
+  {
+   "servers": 48,
+   "storage_bpp": 691.2,
+   "ram_bpp": 30.72,
+   "ram_bpp_95": 29.184,
+   "ram_bpp_90": 27.648,
+   "bytes_to_remove_model": 0.0,
+   "disk_gbs_peak_cache40": 2.5901036982857146,
+   "disk_gbs_peak_cache30": 3.021787648
+  }
+ ],
+ "compute_servers": {
+  "A nominal": 46,
+  "A cache 30%": 52,
+  "A SMT 1.15": 52,
+  "A cache 30% + SMT 1.15": 60,
+  "B nominal": 30,
+  "B cache 30%": 34,
+  "B SMT 1.15": 34,
+  "B cache 30% + SMT 1.15": 38
+ },
+ "v6_lowest_measured_ram_bpp": 26.5
+}

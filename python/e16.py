@@ -155,6 +155,20 @@ class Judge:
                 out += self.model(input_ids=t(ids), attention_mask=t(m), token_type_ids=t(ty)).logits.float().squeeze(-1).cpu().tolist()
         return np.asarray(out, dtype=np.float32)
 
+    def precompile(self, rows_set=(160,), widths=range(8, WIDTH + 1, 8)):
+        """Compile (or capture) every (rows, width) shape a request can produce, before serving; returns seconds."""
+        if not (self.c["compile"] or self.c["graphs"]):
+            return 0.0
+        t0 = time.perf_counter()
+        with torch.inference_mode():
+            for k in rows_set:
+                for w in widths:
+                    a = torch.zeros((k, w), dtype=torch.int64, device="cuda"); a[:, 0] = CLS
+                    m = torch.ones_like(a); t = torch.zeros_like(a)
+                    self.run_graph(a, m, t) if self.c["graphs"] else self.fwd(input_ids=a, attention_mask=m, token_type_ids=t)
+        torch.cuda.synchronize()
+        return time.perf_counter() - t0
+
     def run_graph(self, ids, mask, ty):
         key = tuple(ids.shape)
         g = self.graphs.get(key)
@@ -344,16 +358,20 @@ def bench(reqs_path, out, first, count, reps, *cfgs):
     seq, warm = reqs[first:first + count], reqs[max(0, first - 20):first] or reqs[-20:]
     models = models_for(cfgs)
     judges = {}
+    rows_set = sorted({len(x) for r in reqs for x, _ in [(r.dlen, 0)] if len(x)} | {min(len(r.dlen), 160) for r in reqs})
     for c in cfgs:
         t0 = time.perf_counter()
         j = Judge(c, models)
-        for r in warm[:3] + seq[:3]:          # first calls: compilation and graph capture, timed apart
+        pre = j.precompile(rows_set=[k for k in rows_set if k >= 1][:4] if len(rows_set) <= 4 else (160,))
+        for r in warm[:3] + seq[:3]:          # first calls: any shape left, timed apart
             j.score(r)
         torch.cuda.synchronize()
         j.compile_s = time.perf_counter() - t0
+        j.precompile_s = pre
         judges[c] = j
     res = {"gpu": torch.cuda.get_device_name(0), "torch": torch.__version__, "requests": count, "first": first,
-           "pairs_per_rep": int(sum(len(r.dlen) for r in seq)), "setup_s": {c: j.compile_s for c, j in judges.items()}, "runs": []}
+           "pairs_per_rep": int(sum(len(r.dlen) for r in seq)), "setup_s": {c: j.compile_s for c, j in judges.items()},
+           "precompile_s": {c: j.precompile_s for c, j in judges.items()}, "rows_per_request": rows_set, "runs": []}
     rl = np.concatenate([r.rlen for r in seq])
     res["row_lengths"] = {"mean": float(rl.mean()), "p50": float(np.median(rl)), "max": int(rl.max()), "share_at_most_128": float((rl <= 128).mean())}
     for c, j in judges.items():
