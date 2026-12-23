@@ -1,4 +1,4 @@
-# Prediction ledger: E10-E17 and their tests (as of 23 Dec 2026)
+# Prediction ledger: E10-E25 and their tests (as of 24 Dec 2026)
 
 Every numeric prediction made before a run in the E10 series and after, with its outcome.
 - **Predictions are not gates.** A method can beat its prediction interval and miss its gate, and the other way round. Gates are listed separately below.
@@ -228,10 +228,29 @@ Key to the "Category" column: **E10** = the original matched-substitution method
 | 236 | E17 pilot C | K8 CPU, C2 | 0.90-1.08× | 0.873-1.008× | below | missed | Ours | 78b9c80 / 0f9f2bc |
 | 237 | E17 pilot C | K9 p99, C2 | 0.8-1.3× | 0.99-1.28× |  | held | Ours | 78b9c80 / 0f9f2bc |
 | 238 | E17 pilot C | K10 E21-Q reads with C2 | 2.4-4.1 MB | 2.66 |  | held | Ours | 78b9c80 / 0f9f2bc |
+| 239 | E22 build | A4 complete / lexical build pages/s | 0.40-0.95× | 0.351-0.394 | below | missed | Ours | 2cca935 / 35a6d2c |
+| 240 | E22 audit | A5 net saving after builder resizing | $1,300-3,129 | $3,128.64 |  | held | Ours | 2cca935 / 35a6d2c |
+| 241 | E23a capture | R2 m4 repaired share, 20 partitions | 1-35% | 95.6% | above | missed | Ours | 2cca935 / 3cb7697 |
+| 242 | E23a capture | R3 m16 repaired share | 0-8% | 3.4% |  | held | Ours | 2cca935 / 3cb7697 |
+| 243 | E23a capture | R4 m4 replay CPU / shallow | 1-35% | 101% | above | missed | Ours | 2cca935 / 3cb7697 |
+| 244 | E23a Tier A | R5 Q+C2 m4 CPU / paired B0, 42-host cap | 0.60-0.90 | 0.722 |  | held | Ours | 2cca935 / 9716b6d |
+| 245 | E23a Tier A | R5 Q+C2 m4 physical read, 42-host cap | 1.8-3.6 MB | 2.27 |  | held | Ours | 2cca935 / 9716b6d |
+| 246 | E23a Tier A | R6 online router/domain work per shard | 0.25-1.8 ms | 0.51 |  | held | Ours | 2cca935 / d7efcea |
+| 247 | E23b offline | X2 admitted ranges per shard-query | 0.2-2.5 | 2.51-3.13 | above | missed | Ours | 2cca935 / 549ab6e |
+| 248 | E24 solver | S1 coordinator space at 44 hosts | 0.25-0.70 TB | 0.38 |  | held | Ours | 2cca935 / 46eb134 |
+| 249 | E24 solver | S2 coordinator space at 42 hosts | 2.0-2.6 TB | 2.331 |  | held | Ours | 2cca935 / 46eb134 |
+| 250 | E20b screen | J-P3 GPUs saved at 70 misses/s | 0 or 1 | 0 |  | held | Ours | 2cca935 / 3f0349c |
+| 251 | E20b screen | J-P4 GPUs, no transfer + 30% cache | ≥ 8 | 9 |  | held | Ours | 2cca935 / 3f0349c |
+| 252 | E25-DIAG | D1 DL22 H oracle decline 3M → 138M | 0.025-0.13 | 0.175 | above | missed | Ours | 2cca935 / a052a67 |
+| 253 | E25-DIAG | D2 H ordering-loss change | −0.04 to +0.08 | −0.088 | below | missed | Ours | 2cca935 / a052a67 |
+| 254 | E25-DIAG | D3 Q160 candidates > 240 WordPieces | < 10% | 0.04% |  | held | Ours | 2cca935 / a052a67 |
+| 255 | E25-DIAG | D5 138M DL22 O320 − O160 | 0.005-0.080 | 0.068 |  | held | Ours | 2cca935 / a052a67 |
+| 256 | E25-DIAG | D6 DL22 J_H gain at depth 320 | +0.000 to +0.030 | +0.036 | above | missed | Ours | a052a67 / 27a7054 |
+| 257 | E25-DIAG | D6 DL21 J_H gain at depth 320 | −0.010 to +0.020 | −0.000 |  | held | Ours | a052a67 / 27a7054 |
 
 \* The review set the size intervals before the sizes were measured; the sizes were measured before E13.md was committed, in the same commit.
 
-**Totals of evaluated predictions: 238, of which 170 held and 68 missed.**
+**Totals of evaluated predictions: 257, of which 182 held and 75 missed.** Rows 239-257 are the 24 Dec round: 12 held, 7 missed. Code facts (A1-A3, X1) and the regression invariant R1 are not counted.
 - Rows 1-115: 89 held.
 - This round's rows 116-238: 81 of 123 held. They cover E13h, E15, E16, E17 (with its capped run), E18 and E19, with Astra's predictions marked Review.
 - Most of this round's misses are results better than predicted: E17's CPU savings, E13h's timings and E15's dev gain.
@@ -275,7 +294,13 @@ By category (rows 1-115):
 
 ## Pending (pre-registered, not yet measured)
 
-None.
+| Experiment | Predictions | State |
+|---|---|---|
+| E24 store path | S3 sequence changes 0; S4 secondary reads +0-8 ms p99 with one lost primary; S5 nominal 42-46 hosts | e24-store run 51429726897 in progress |
+| E23b production replay | X3 changed sets on 8-55% of queries; X4 CPU 1.02-1.18× | e23b-replay run 51428007884 in progress (B0 CPU is an upper bound) |
+| E23b v1 pilot | X5-X9 quality and slopes | not started: needs the 14-shard v1 layout |
+
+Not evaluated in the 24 Dec round: J-P1 and J-P2 (E20b's J2 was not built, since its optimistic bound already failed the bar), D4 (no official duplicate-class mapping), and X4 reads (a requested page is not a physical read).
 
 ## Gates and decision rules (not predictions)
 
