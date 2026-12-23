@@ -5,11 +5,6 @@ name: e23b-replay
 # global T of E23a's round one). The global top 160 merged across partitions shows how often the pool changes (X3);
 # B0 timing over the wider domain is an upper bound on the expansion's CPU (the planned execution scans generators only).
 #   gh workflow run e23b-replay
-on: tables, routes and E21-Q's
-# frozen budgets from partition-local features; se e17-shard (B0, shallow m, tie-complete reference) at m = 4 and 16,
-# with and without the k-th floor. Then four planners (original, corrected on the floor run, corrected on the
-# no-floor run, hybrid), each replayed with se e17-repair and checked against the canonical reference.
-#   gh workflow run e23-repair
 on:
   workflow_dispatch:
     inputs:
