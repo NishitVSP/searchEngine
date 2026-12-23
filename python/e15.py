@@ -20,6 +20,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import router as R  # noqa: E402
 
 NR, BUDGETS, K = 64, (2, 4, 6, 8, 12), 160
+import os
+JUDGE_BUDGETS = tuple(int(x) for x in os.environ.get("E15_JUDGE_BUDGETS", "2,4,6,8,12").split(","))
 SETS = ("train2k", "dev1k", "dl19", "dl20")
 FOLDS = 5
 
@@ -83,12 +85,16 @@ def judge(work, config):
     for s in SETS:
         queries = dict(l.rstrip("\n").split("\t", 1) for l in open(W / f"{s}.tsv", encoding="utf-8"))
         cand = defaultdict(list)
-        for b in BUDGETS:
+        for b in JUDGE_BUDGETS:
+            if not (W / f"{s}.b{b}.trec").exists():
+                continue
             for l in open(W / f"{s}.b{b}.trec"):
                 q, _, d, *_ = l.split()
                 if d not in cand[q] and (q, d) not in done:
                     cand[q].append(d)
         for q, ds in cand.items():
+            if not ds:
+                continue
             t = queries[q]
             qidf = {st: e13.bm25_idf(df.get(st, 1), N) for w in e13.lex_tokens(t) if w not in e13.STOP for st in [e13.STEM.stemWord(w)]}
             enc = tok([store.get(d).text[:12000] for d in ds], add_special_tokens=False)["input_ids"]
@@ -288,6 +294,32 @@ def fit(work):
     print(json.dumps(res, indent=1))
 
 
+def full_index(work):
+    """The same judge over the whole index (all 64 ranges): the own-ranker reference for the remaining gap."""
+    import ir_measures
+    from ir_measures import nDCG, RR
+    W = Path(work); M = Path.home() / "se-data/msmarco"
+    logit = {}
+    for l in open(W / "judge.tsv"):
+        q, d, z = l.split(); logit[(q, d)] = float(z)
+    out = {}
+    for s in SETS[1:]:
+        qrels = list(ir_measures.read_trec_qrels(str(M / QRELS[s])))
+        metric = nDCG @ 10 if s.startswith("dl") else RR @ 10
+        by = defaultdict(list)
+        for l in open(W / f"{s}.b64.trec"):
+            q, _, d, r, *_ = l.split(); by[q].append((int(r), d))
+        lines = []
+        for q, v in by.items():
+            ds = [d for _, d in sorted(v)][:K]
+            o = sorted(range(len(ds)), key=lambda i: (-logit[(q, ds[i])], i))
+            lines += [ir_measures.ScoredDoc(q, ds[i], float(len(ds) - k)) for k, i in enumerate(o)]
+        qrels = [r for r in qrels if r.query_id in by]      # dev.qrels covers all dev queries: keep dev1k's
+        out[s] = ir_measures.calc_aggregate([metric], qrels, lines)[metric]
+    (W / "full.json").write_text(json.dumps(out, indent=1))
+    print(json.dumps(out))
+
+
 def evaluate(work):
     W = Path(work)
     T = json.loads((W / "table.json").read_text())
@@ -330,4 +362,4 @@ def evaluate(work):
 
 
 if __name__ == "__main__":
-    {"oof": oof, "judge": judge, "table": table, "fit": fit, "eval": evaluate}[sys.argv[1]](*sys.argv[2:])
+    {"oof": oof, "judge": judge, "table": table, "fit": fit, "eval": evaluate, "full": full_index}[sys.argv[1]](*sys.argv[2:])
