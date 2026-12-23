@@ -11,7 +11,13 @@ Status: **Phase 3 (GitHub part) done: 105M pages on 20 free runners.** Numbers i
 - **Phase 3:** 105M pages as 20 shards on free GitHub runners, in 43 minutes. The laws hold on server CPUs, and waiting for the slowest shard raises p99 only 1.19x. Navigational search broke at this scale (hit@1 0.13).
 - **Navigation fixed at scale:** a separately scored homepage field with site popularity puts the homepage first for 97% of site-name queries over 105M pages. On real Bing queries, link text is what works (MRR@10 2.4x, ordinary queries unharmed). See [NAVIGATION.md](NAVIGATION.md).
 
-**Where the claim stands (23 Dec 2026, directive 23c)** ([DECISION-REPORT-23C.md](DECISION-REPORT-23C.md)): **under budget at 50 q/s with every constraint enforced, in both cost views. Not robust, and not at own-ranker parity.**
+**Update, 24 Dec 2026 (directive 24D)** ([DECISION-REPORT-24D.md](DECISION-REPORT-24D.md)):
+- **Bill:** the measured pipeline never calls the 6 page-encoder or 2 navigation GPUs, nor the GPU training line, that the legacy bill carried. With them removed (a code fact, checked by tests), E21-Q m4+C2 costs **$26,697 a month (46 AX102 + 7 GEX45) at 50 q/s**. The legacy bill is $29,826.
+- **Capacity:** it serves up to **76.3 average q/s under $30k** (view A; 109.4 in view B; 57.4 under combined stress). Routing work and repairs are charged explicitly.
+- **Not yet adopted:** a 44-host layout with independent evidence copies ($25,963) waits on its store-path test.
+- **Quality:** unchanged this round. The DL22 decline with corpus size is candidate-side, and largely an artefact of the judged-enriched ladder.
+
+**Where the claim stood (23 Dec 2026, directive 23c)** ([DECISION-REPORT-23C.md](DECISION-REPORT-23C.md)): **under budget at 50 q/s with every constraint enforced, in both cost views. Not robust, and not at own-ranker parity.**
 
 **The design:** E13g + E17 (certified shallow retrieval) + E21-Q (routing under the measured production envelope) + E20 (a separate coordinator process).
 
