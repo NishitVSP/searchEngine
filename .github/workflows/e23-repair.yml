@@ -1,0 +1,114 @@
+name: e23-repair
+
+# E23a (E23.md): bounded certified repair on Stage 5's 20 real partitions. Per partition: tables, routes and E21-Q's
+# frozen budgets from partition-local features; se e17-shard (B0, shallow m, tie-complete reference) at m = 4 and 16,
+# with and without the k-th floor. Then four planners (original, corrected on the floor run, corrected on the
+# no-floor run, hybrid), each replayed with se e17-repair and checked against the canonical reference.
+#   gh workflow run e23-repair
+on:
+  workflow_dispatch:
+    inputs:
+      index_run:
+        default: "51045355503"
+      queries:
+        default: "1000"
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL; df -h /
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install ir_datasets numpy lightgbm
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo build --release -q -p se
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: s5idx-*
+          path: /home/runner/big
+          run-id: ${{ inputs.index_run }}
+          github-token: ${{ github.token }}
+      - name: Per partition - tables, routes, frozen E21-Q budgets
+        run: |
+          set -euo pipefail
+          SE=$PWD/target/release/se; R=$PWD/results; mkdir -p $R
+          { lscpu | grep -E "^Model name|^CPU\(s\)"; free -g | head -2; } > $R/machine.txt
+          python -I -c '
+          import ir_datasets
+          with open("q.tsv", "w") as f:
+              for i, q in enumerate(ir_datasets.load("msmarco-passage/dev/small").queries_iter()):
+                  if i == ${{ inputs.queries }}: break
+                  f.write(f"{q.query_id}\t{q.text}\n")'
+          ls -d /home/runner/big/s5idx-* | sed 's#.*/##' > $R/order.txt
+          for d in /home/runner/big/s5idx-*; do
+            n=${d##*-}; W=$HOME/w/$n; mkdir -p $W
+            cp q.tsv $W/q.tsv; cp $d/meta.json $W/
+            $SE kth --index $d --k 10 > /dev/null; $SE kth --index $d --k 200 > /dev/null
+            $SE range-stats --index $d --ranges 64 --min-df 4096 > /dev/null
+            $SE route-features --index $d --queries $W/q.tsv --ranges 64 --out $W/q.feat.jsonl --threads 4 > /dev/null
+            $SE e10-analyze --index $d --queries $W/q.tsv --out $W/q.qt.jsonl
+            cp runs/phase10-e10/router/router.lgb $W/
+            python python/e19b.py policies $W > $W/policies-stdout.json
+            ( cd $d && sha256sum meta.json ) > $W/meta.sha256
+            echo "$(date -u +%T) partition $n: E21-Q mean budget $(python3 -c 'import json,sys; print(round(json.load(open(sys.argv[1]))["E21-Q"]["budget_mean"],2))' $W/policies.json)" | tee -a $R/stages.log
+          done
+      - name: Round one at m = 4 and 16, with and without the floor
+        run: |
+          set -euo pipefail
+          SE=$PWD/target/release/se; R=$PWD/results
+          for m in 4 16; do
+            for fl in floor nofloor; do
+              F=""; [ $fl = floor ] && F="--floor"
+              for d in /home/runner/big/s5idx-*; do
+                n=${d##*-}; W=$HOME/w/$n; D=$HOME/r1/m$m-$fl/$n; mkdir -p $D; cp $W/meta.json $D/
+                $SE e17-shard --index $d --queries $W/q.tsv --route $W/q.route --ranges 64 --budget 4 --budgets $W/budgets-E21-Q.tsv \
+                  --m $m --k 160 --reps 1 $F --out $D/e17.jsonl > /dev/null
+              done
+              echo "$(date -u +%T) round one m=$m $fl" | tee -a $R/stages.log
+            done
+          done
+      - name: Planners, repair replays, exactness
+        run: |
+          set -euo pipefail
+          SE=$PWD/target/release/se; R=$PWD/results
+          for m in 4 16; do
+            dirs_f=(); dirs_n=()
+            for d in /home/runner/big/s5idx-*; do n=${d##*-}; dirs_f+=("$HOME/r1/m$m-floor/$n"); dirs_n+=("$HOME/r1/m$m-nofloor/$n"); done
+            for p in original corrected corrected-nofloor hybrid; do
+              O=$HOME/plan/m$m-$p
+              case $p in
+                original) python python/e23_repair.py plan original $m $O "${dirs_f[@]}" ;;
+                corrected) python python/e23_repair.py plan corrected $m $O "${dirs_f[@]}" ;;
+                corrected-nofloor) python python/e23_repair.py plan corrected $m $O "${dirs_n[@]}" ;;
+                hybrid) python python/e23_repair.py plan hybrid $m $O "${dirs_f[@]}" -- "${dirs_n[@]}" ;;
+              esac
+              odirs=()
+              for d in /home/runner/big/s5idx-*; do
+                n=${d##*-}; P=$O/$n; odirs+=("$P")
+                $SE e17-repair --index $d --queries $HOME/w/$n/q.tsv --requests $P/repair-requests.jsonl --ranges 64 --k 160 --reps 1 \
+                  --out $P/repairs.jsonl > /dev/null
+              done
+              python python/e23_repair.py final $O "${odirs[@]}" | tee $R/final-m$m-$p.json
+              cp $O/plan.json $R/plan-m$m-$p.json
+              echo "$(date -u +%T) m=$m $p done" | tee -a $R/stages.log
+            done
+          done
+          # compact per (query, shard) round-one records for offline planning (no text, no tokens)
+          for m in 4 16; do for fl in floor nofloor; do
+            for d in $HOME/r1/m$m-$fl/*/; do n=$(basename $d); mkdir -p $R/r1/m$m-$fl/$n; gzip -c $d/e17.jsonl > $R/r1/m$m-$fl/$n/e17.jsonl.gz; cp $d/meta.json $R/r1/m$m-$fl/$n/; done
+          done; done
+          for d in $HOME/w/*/; do n=$(basename $d); mkdir -p $R/w/$n; cp $d/budgets-*.tsv $d/policies.json $d/q.route $d/meta.sha256 $R/w/$n/; done
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e23-repair-results
+          path: results
+          retention-days: 30
