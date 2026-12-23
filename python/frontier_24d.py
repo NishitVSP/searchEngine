@@ -45,6 +45,8 @@ def archs():
         "m4d320: m4+C2, judge depth 320 (D7; 2x judge pairs and coordinator evidence work; index CPU +20% labelled)":
             {"cpu_mult": (c4 / B0_MS + BOUND4) * 1.20, "read_mb": r4 + BOUND4 * B0_MB, "queue_tables": qt, "judge_mult": 2.0,
              "coord_ms": 2.41 + 2 * (2.64 + 2.91)},
+        "m4b: m4+C2 with the C-prefix routing budget (v1 trial: dev +0.015, DL19 +0.021, DL20 +0.013; +19.5% CPU and reads, transfer assumed)":
+            {"cpu_mult": (c4 / B0_MS) * 1.195 + BOUND4, "read_mb": r4 * 1.195 + BOUND4 * B0_MB, "queue_tables": qt},
         "m4@44: m4 at the 44-host cap, E24 placement (conditional)": {"cpu_mult": c44 / B0_MS + BOUND4, "read_mb": r44 + BOUND4 * B0_MB,
                                                                       "queue_tables": qt, "placement_hosts": 44,
                                                                       "offload_tb": 42 * 27_110_121_015 / 1e12},
