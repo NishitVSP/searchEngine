@@ -1,0 +1,467 @@
+{
+ "shards": 20,
+ "queries": 1000,
+ "I1_blocks_ratio": 1.0321404380493393,
+ "I2_cpu_ratio": 0.7174927761724827,
+ "I3_median_query_wall_ratio": 0.8544949483708661,
+ "p95_query_wall_ratio": 1.011907604997533,
+ "total_in_process_ratio": 0.8334041940073257,
+ "I4_b0_capped_vs_uncapped": 3.3367572381035533,
+ "b0_capped_ms_per_shard_query": 4.0944981702,
+ "b0_uncapped_ms_per_shard_query": 1.2270890202749987,
+ "blocks_read_MB": {
+  "b0": 24307.87109375,
+  "e17": 25089.13671875
+ },
+ "major_faults": {
+  "b0": 182051,
+  "e17": 191702
+ },
+ "cpu_s": {
+  "b0": 44.99,
+  "e17": 32.28
+ },
+ "repaired_shard_share": 0.02405,
+ "per_shard": [
+  {
+   "shard": "shard-0",
+   "cap": "148M",
+   "b0": {
+    "blocks": 2370584,
+    "cpu_s": 2.3600000000000003,
+    "major": 8825
+   },
+   "e17": {
+    "blocks": 2485584,
+    "cpu_s": 1.6800000000000002,
+    "major": 9410
+   },
+   "rss_kb": {
+    "setup": 106288,
+    "b0": 120460,
+    "shallow": 119368,
+    "repair": 76656
+   },
+   "repaired_queries": 65,
+   "b0_ms_per_query": 4.219747775000001
+  },
+  {
+   "shard": "shard-1",
+   "cap": "148M",
+   "b0": {
+    "blocks": 2403832,
+    "cpu_s": 2.1900000000000004,
+    "major": 8854
+   },
+   "e17": {
+    "blocks": 2520792,
+    "cpu_s": 1.58,
+    "major": 9501
+   },
+   "rss_kb": {
+    "setup": 105828,
+    "b0": 118292,
+    "shallow": 117776,
+    "repair": 79328
+   },
+   "repaired_queries": 58,
+   "b0_ms_per_query": 3.9759453139999996
+  },
+  {
+   "shard": "shard-2",
+   "cap": "147M",
+   "b0": {
+    "blocks": 2529000,
+    "cpu_s": 2.2099999999999995,
+    "major": 9284
+   },
+   "e17": {
+    "blocks": 2649448,
+    "cpu_s": 1.6700000000000002,
+    "major": 9965
+   },
+   "rss_kb": {
+    "setup": 105812,
+    "b0": 118292,
+    "shallow": 119348,
+    "repair": 69928
+   },
+   "repaired_queries": 37,
+   "b0_ms_per_query": 3.9990793229999997
+  },
+  {
+   "shard": "shard-3",
+   "cap": "147M",
+   "b0": {
+    "blocks": 2502800,
+    "cpu_s": 2.2700000000000005,
+    "major": 9186
+   },
+   "e17": {
+    "blocks": 2604112,
+    "cpu_s": 1.62,
+    "major": 9727
+   },
+   "rss_kb": {
+    "setup": 105900,
+    "b0": 118292,
+    "shallow": 118668,
+    "repair": 69816
+   },
+   "repaired_queries": 42,
+   "b0_ms_per_query": 4.258863213
+  },
+  {
+   "shard": "shard-4",
+   "cap": "147M",
+   "b0": {
+    "blocks": 2444184,
+    "cpu_s": 2.18,
+    "major": 9055
+   },
+   "e17": {
+    "blocks": 2561624,
+    "cpu_s": 1.6400000000000001,
+    "major": 9641
+   },
+   "rss_kb": {
+    "setup": 104712,
+    "b0": 118208,
+    "shallow": 120412,
+    "repair": 72084
+   },
+   "repaired_queries": 44,
+   "b0_ms_per_query": 4.026170603
+  },
+  {
+   "shard": "shard-5",
+   "cap": "147M",
+   "b0": {
+    "blocks": 2380432,
+    "cpu_s": 2.14,
+    "major": 8620
+   },
+   "e17": {
+    "blocks": 2518768,
+    "cpu_s": 1.5700000000000003,
+    "major": 9292
+   },
+   "rss_kb": {
+    "setup": 105572,
+    "b0": 118484,
+    "shallow": 119488,
+    "repair": 58140
+   },
+   "repaired_queries": 29,
+   "b0_ms_per_query": 3.84656536
+  },
+  {
+   "shard": "shard-6",
+   "cap": "147M",
+   "b0": {
+    "blocks": 2469560,
+    "cpu_s": 2.1799999999999997,
+    "major": 9075
+   },
+   "e17": {
+    "blocks": 2541088,
+    "cpu_s": 1.5400000000000003,
+    "major": 9522
+   },
+   "rss_kb": {
+    "setup": 106508,
+    "b0": 117812,
+    "shallow": 118576,
+    "repair": 54736
+   },
+   "repaired_queries": 26,
+   "b0_ms_per_query": 3.9774609570000004
+  },
+  {
+   "shard": "shard-7",
+   "cap": "147M",
+   "b0": {
+    "blocks": 2539152,
+    "cpu_s": 2.3099999999999996,
+    "major": 9319
+   },
+   "e17": {
+    "blocks": 2608440,
+    "cpu_s": 1.6400000000000001,
+    "major": 9772
+   },
+   "rss_kb": {
+    "setup": 105140,
+    "b0": 118104,
+    "shallow": 119816,
+    "repair": 43444
+   },
+   "repaired_queries": 18,
+   "b0_ms_per_query": 4.160854857
+  },
+  {
+   "shard": "shard-8",
+   "cap": "147M",
+   "b0": {
+    "blocks": 2543920,
+    "cpu_s": 2.27,
+    "major": 9215
+   },
+   "e17": {
+    "blocks": 2602704,
+    "cpu_s": 1.58,
+    "major": 9584
+   },
+   "rss_kb": {
+    "setup": 105784,
+    "b0": 117884,
+    "shallow": 118380,
+    "repair": 41896
+   },
+   "repaired_queries": 13,
+   "b0_ms_per_query": 4.122206307000001
+  },
+  {
+   "shard": "shard-9",
+   "cap": "147M",
+   "b0": {
+    "blocks": 2460528,
+    "cpu_s": 2.1799999999999997,
+    "major": 8926
+   },
+   "e17": {
+    "blocks": 2524664,
+    "cpu_s": 1.56,
+    "major": 9349
+   },
+   "rss_kb": {
+    "setup": 105752,
+    "b0": 117436,
+    "shallow": 117784,
+    "repair": 39272
+   },
+   "repaired_queries": 12,
+   "b0_ms_per_query": 3.9994559709999997
+  },
+  {
+   "shard": "shard-10",
+   "cap": "147M",
+   "b0": {
+    "blocks": 2538232,
+    "cpu_s": 2.21,
+    "major": 9219
+   },
+   "e17": {
+    "blocks": 2612256,
+    "cpu_s": 1.6600000000000001,
+    "major": 9806
+   },
+   "rss_kb": {
+    "setup": 105712,
+    "b0": 118036,
+    "shallow": 117120,
+    "repair": 46804
+   },
+   "repaired_queries": 22,
+   "b0_ms_per_query": 3.9868744510000003
+  },
+  {
+   "shard": "shard-11",
+   "cap": "147M",
+   "b0": {
+    "blocks": 2564312,
+    "cpu_s": 2.29,
+    "major": 9370
+   },
+   "e17": {
+    "blocks": 2669776,
+    "cpu_s": 1.63,
+    "major": 9917
+   },
+   "rss_kb": {
+    "setup": 105420,
+    "b0": 116028,
+    "shallow": 116984,
+    "repair": 56880
+   },
+   "repaired_queries": 26,
+   "b0_ms_per_query": 4.145389863
+  },
+  {
+   "shard": "shard-12",
+   "cap": "147M",
+   "b0": {
+    "blocks": 2389024,
+    "cpu_s": 2.29,
+    "major": 8673
+   },
+   "e17": {
+    "blocks": 2473688,
+    "cpu_s": 1.5999999999999999,
+    "major": 9164
+   },
+   "rss_kb": {
+    "setup": 104880,
+    "b0": 117476,
+    "shallow": 120092,
+    "repair": 45020
+   },
+   "repaired_queries": 15,
+   "b0_ms_per_query": 4.201503458
+  },
+  {
+   "shard": "shard-13",
+   "cap": "147M",
+   "b0": {
+    "blocks": 2473976,
+    "cpu_s": 2.29,
+    "major": 8927
+   },
+   "e17": {
+    "blocks": 2533696,
+    "cpu_s": 1.6300000000000003,
+    "major": 9347
+   },
+   "rss_kb": {
+    "setup": 105920,
+    "b0": 117400,
+    "shallow": 119120,
+    "repair": 42080
+   },
+   "repaired_queries": 13,
+   "b0_ms_per_query": 4.121852836
+  },
+  {
+   "shard": "shard-14",
+   "cap": "147M",
+   "b0": {
+    "blocks": 2559328,
+    "cpu_s": 2.25,
+    "major": 9402
+   },
+   "e17": {
+    "blocks": 2610976,
+    "cpu_s": 1.6200000000000003,
+    "major": 9774
+   },
+   "rss_kb": {
+    "setup": 105520,
+    "b0": 117060,
+    "shallow": 119308,
+    "repair": 39400
+   },
+   "repaired_queries": 8,
+   "b0_ms_per_query": 4.148395822
+  },
+  {
+   "shard": "shard-15",
+   "cap": "146M",
+   "b0": {
+    "blocks": 2493328,
+    "cpu_s": 2.29,
+    "major": 8993
+   },
+   "e17": {
+    "blocks": 2536960,
+    "cpu_s": 1.6,
+    "major": 9317
+   },
+   "rss_kb": {
+    "setup": 104268,
+    "b0": 116516,
+    "shallow": 117436,
+    "repair": 42008
+   },
+   "repaired_queries": 10,
+   "b0_ms_per_query": 4.127395624
+  },
+  {
+   "shard": "shard-16",
+   "cap": "146M",
+   "b0": {
+    "blocks": 2564592,
+    "cpu_s": 2.3,
+    "major": 9455
+   },
+   "e17": {
+    "blocks": 2586920,
+    "cpu_s": 1.6300000000000001,
+    "major": 9726
+   },
+   "rss_kb": {
+    "setup": 104068,
+    "b0": 116516,
+    "shallow": 116096,
+    "repair": 35712
+   },
+   "repaired_queries": 8,
+   "b0_ms_per_query": 4.224069115
+  },
+  {
+   "shard": "shard-17",
+   "cap": "146M",
+   "b0": {
+    "blocks": 2514200,
+    "cpu_s": 2.27,
+    "major": 9239
+   },
+   "e17": {
+    "blocks": 2578672,
+    "cpu_s": 1.64,
+    "major": 9688
+   },
+   "rss_kb": {
+    "setup": 104696,
+    "b0": 117252,
+    "shallow": 119684,
+    "repair": 37008
+   },
+   "repaired_queries": 9,
+   "b0_ms_per_query": 4.091470241000001
+  },
+  {
+   "shard": "shard-18",
+   "cap": "146M",
+   "b0": {
+    "blocks": 2469056,
+    "cpu_s": 2.31,
+    "major": 8966
+   },
+   "e17": {
+    "blocks": 2548304,
+    "cpu_s": 1.57,
+    "major": 9406
+   },
+   "rss_kb": {
+    "setup": 105716,
+    "b0": 116784,
+    "shallow": 117372,
+    "repair": 43944
+   },
+   "repaired_queries": 15,
+   "b0_ms_per_query": 4.1689854539999995
+  },
+  {
+   "shard": "shard-19",
+   "cap": "146M",
+   "b0": {
+    "blocks": 2572480,
+    "cpu_s": 2.2,
+    "major": 9448
+   },
+   "e17": {
+    "blocks": 2614080,
+    "cpu_s": 1.62,
+    "major": 9794
+   },
+   "rss_kb": {
+    "setup": 104424,
+    "b0": 116176,
+    "shallow": 117524,
+    "repair": 38520
+   },
+   "repaired_queries": 11,
+   "b0_ms_per_query": 4.08767686
+  }
+ ]
+}

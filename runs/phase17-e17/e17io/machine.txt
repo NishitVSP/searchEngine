@@ -1,0 +1,5 @@
+CPU(s):                                  4
+Model name:                              Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
+CPU(s) scaling MHz:                      112%
+               total        used        free      shared  buff/cache   available
+Mem:              15           0           0           0          14          14

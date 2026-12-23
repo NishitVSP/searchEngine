@@ -14,6 +14,7 @@ after checking the bill rises with q/s on the grid.
 """
 import json
 import math
+import os
 import sys
 from pathlib import Path
 
@@ -136,6 +137,7 @@ def main():
     s_gpu = float(sys.argv[1]) if len(sys.argv) > 1 else 1.0          # E16's measured GPU-part speedup on WEB
     e17 = float(sys.argv[2]) if len(sys.argv) > 2 else 1.0            # E17's measured first-stage CPU ratio
     e15 = float(sys.argv[3]) if len(sys.argv) > 3 else 1.0            # E15's pooled first-stage CPU ratio
+    e19 = float(sys.argv[4]) if len(sys.argv) > 4 else None           # E19's pooled first-stage CPU vs fixed 4 B0 (E17 included)
     full = round(2143.0 * s_gpu, 1)
     base = {"store": 258.344, "index": 345.12}
     archs = {
@@ -148,6 +150,10 @@ def main():
         "D': D with decode + selection on the coordinator (secondary queue reading)": {**base, "thr": full, "host_ms": 0.79,
                                                                                          "latency_ms": 2.64 + 2.91, "cpu_mult": e17 * e15},
     }
+    if e19 is not None:     # E19: D with the routing budget reinvested (only E and E' are computed, into runs/phase19-e19)
+        archs = {f"E: A + E16 + E17 + E19 routing (x{e19:.3f})": {**base, "thr": full, "host_ms": HOST_E16, "cpu_mult": e19},
+                 "E': E with decode + selection on the coordinator (secondary queue reading)": {**base, "thr": full, "host_ms": 0.79,
+                                                                                                 "latency_ms": 2.64 + 2.91, "cpu_mult": e19}}
     keys = {(a["thr"], a["host_ms"], a.get("latency_ms", 0.0)) for a in archs.values()}
     keys |= {(2143.0, a["host_ms"], a.get("latency_ms", 0.0)) for a in archs.values()}
     tables = {k: queue_table(k[0], host_ms=k[1], latency_ms=k[2]) for k in sorted(keys)}
@@ -172,8 +178,9 @@ def main():
         rec["conservative_max_qps_B"] = min(v["max_qps"] for k, v in rec.items() if k.startswith("B |"))
         rec["nominal_max_qps_both"] = min(rec["A | nominal"]["max_qps"], rec["B | nominal"]["max_qps"])
         out["archs"][an] = rec
-    (ROOT / "runs/phase16-e16").mkdir(parents=True, exist_ok=True)
-    (ROOT / "runs/phase16-e16/frontier.json").write_text(json.dumps(out, indent=1))
+    od = ROOT / os.environ.get("FRONTIER_OUT", "runs/phase19-e19" if e19 is not None else "runs/phase16-e16")
+    od.mkdir(parents=True, exist_ok=True)
+    (od / "frontier.json").write_text(json.dumps(out, indent=1))
     for an, rec in out["archs"].items():
         print(f"\n### {an}")
         print("| View | Scenario | Bill at 50 q/s (servers + GPUs) | Bill at 100 q/s | Highest average q/s under $30k |")
