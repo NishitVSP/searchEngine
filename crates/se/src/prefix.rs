@@ -672,6 +672,23 @@ impl PrefixStore {
         Ok(())
     }
 
+    /// Sections of the file in bytes: (header + model, group table, offsets, counts, payload).
+    pub fn sections(&self) -> (usize, usize, usize, usize, usize) {
+        (
+            self.table_at,
+            self.offs_at - self.table_at,
+            self.counts_at - self.offs_at,
+            self.payload_at - self.counts_at,
+            self.payload_len,
+        )
+    }
+
+    /// Payload bytes of page `d` (its coded tokens, whole bytes).
+    pub fn payload_bytes(&self, d: usize) -> Result<usize> {
+        let (a, b) = self.span(d)?;
+        Ok(b - a)
+    }
+
     /// Token count of page `d`.
     pub fn count(&self, d: usize) -> usize {
         self.map[self.counts_at + d] as usize

@@ -240,6 +240,11 @@ enum Cmd {
         #[arg(long)]
         out: PathBuf,
     },
+    /// E13h audit: a prefix store's page-length histogram, payload bytes by length, and its section sizes (JSON).
+    PrefixStats {
+        #[arg(long)]
+        store: PathBuf,
+    },
     /// E12: decode every page of a prefix store and compare it with a token file, id for id.
     PrefixCheck {
         #[arg(long)]
@@ -1112,6 +1117,26 @@ fn main() -> Result<()> {
                 }
             }
             println!("{}", serde_json::to_string_pretty(&w.finish(&out)?)?);
+        }
+        Cmd::PrefixStats { store } => {
+            let s = se::prefix::PrefixStore::open(&store)?;
+            let mut hist = vec![0u64; 256];
+            let mut bytes_by_len = vec![0u64; 256];
+            for d in 0..s.pages {
+                let n = s.count(d);
+                hist[n] += 1;
+                bytes_by_len[n] += s.payload_bytes(d)? as u64;
+            }
+            let (head, table, offs, counts, payload) = s.sections();
+            let tokens: u64 = hist.iter().enumerate().map(|(n, c)| n as u64 * c).sum();
+            println!(
+                "{}",
+                serde_json::json!({"pages": s.pages, "max_tokens": s.max_tokens, "tokens": tokens,
+                "header_and_model": head, "group_table": table, "offsets": offs, "counts": counts, "payload": payload,
+                "file_bytes": head + table + offs + counts + payload,
+                "payload_bits_per_token": payload as f64 * 8.0 / tokens.max(1) as f64,
+                "count_histogram": hist, "payload_bytes_by_count": bytes_by_len})
+            );
         }
         Cmd::PrefixCheck { store, tokens } => {
             let s = se::prefix::PrefixStore::open(&store)?;

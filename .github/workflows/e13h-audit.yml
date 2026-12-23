@@ -1,0 +1,93 @@
+name: e13h-audit
+
+# E13h audit (docs/astra-directive-2026-12-23b.md, section 2.1): why the 104.9M-page store is 218.43 B/page when the
+# 100k-page sample said 257.94. Per shard: the store's page-length histogram, payload by length and section sizes
+# (se prefix-stats). The sample: rows 200k-300k of FineWeb sample-100BT file 000_00000 tokenized exactly as E13g stores
+# pages, coded with the same frozen 255-context model, and the same statistics.
+#   gh workflow run e13h-audit
+on:
+  workflow_dispatch:
+    inputs:
+      store_run:
+        description: run whose e13prefix-* artifacts to audit
+        default: "51268528667"
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  shard:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo build --release -q -p se
+      - uses: actions/download-artifact@v4
+        with:
+          name: e13prefix-${{ matrix.shard }}
+          path: pfx
+          run-id: ${{ inputs.store_run }}
+          github-token: ${{ github.token }}
+      - run: |
+          mkdir -p out
+          ls -l pfx/prefix.sepx | tee out/file.txt
+          ./target/release/se prefix-stats --store pfx/prefix.sepx > out/stats.json
+          head -c 400 out/stats.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: audit-shard-${{ matrix.shard }}
+          path: out
+          retention-days: 30
+
+  sample:
+    runs-on: ubuntu-latest
+    env:
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyarrow huggingface_hub numpy transformers
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo build --release -q -p se
+      - name: The 100k sample, tokenized and coded as E14b measured it
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          python -I - <<'PY'
+          import struct, sys
+          from huggingface_hub import hf_hub_download
+          import pyarrow.parquet as pq
+          from transformers import AutoTokenizer
+          p = hf_hub_download("HuggingFaceFW/fineweb", "sample/100BT/000_00000.parquet", repo_type="dataset")
+          pf = pq.ParquetFile(p)
+          texts = []
+          for b in pf.iter_batches(batch_size=4096, columns=["text"]):
+              texts += b.column("text").to_pylist()
+              if len(texts) >= 300_000:
+                  break
+          texts = texts[200_000:300_000]
+          tok = AutoTokenizer.from_pretrained("cross-encoder/ms-marco-MiniLM-L6-v2", revision="fbf9045f293a58fa68636213c5e0cb8a2de5d45e")
+          with open("sample.setk", "wb") as f:
+              f.write(b"SETK" + struct.pack("<I", len(texts)))
+              for i in range(0, len(texts), 2048):
+                  for e in tok([t[:12000] for t in texts[i:i + 2048]], add_special_tokens=False)["input_ids"]:
+                      e = e[:240]; f.write(bytes([len(e)]) + struct.pack(f"<{len(e)}H", *e))
+          print("pages", len(texts), "empty", sum(1 for t in texts if not t.strip()))
+          PY
+          ./target/release/se prefix-build --context-model runs/phase13-e13/context-model-255.bin --tokens sample.setk --out sample.sepx \
+            --tokenizer "cross-encoder/ms-marco-MiniLM-L6-v2@fbf9045f293a58fa68636213c5e0cb8a2de5d45e" --max-tokens 240 > out/build.json
+          ./target/release/se prefix-check --store sample.sepx --tokens sample.setk > out/check.json
+          ./target/release/se prefix-stats --store sample.sepx > out/stats.json
+          cat out/build.json out/check.json; head -c 400 out/stats.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: audit-sample
+          path: out
+          retention-days: 30
