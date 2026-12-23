@@ -105,33 +105,39 @@ def run_cell(arch, rate, dist, gpus, bursty, host, cfg):
     return med
 
 
+def combo(args):
+    """One (distribution, architecture, host reading, cache) search over billed GPU counts."""
+    spec, name, arch, host, cache = args
+    dist = spec["dists"][name]
+    avg = spec["avg_qps"] * (1 - cache)
+    cells, found = [], None
+    for billed in range(5, 14):
+        for load, rate in (("average", avg), ("peak", 2 * avg)):
+            for down in (False, True):
+                for bursty in (False, True):
+                    robust_cell = load == "peak" and down and bursty
+                    if not robust_cell and (billed > 9 or name not in spec.get("full_grid", [])):
+                        continue
+                    r = run_cell(arch, rate, dist, billed - down, bursty, host, spec)
+                    cells.append({"dist": name, "arch": arch, "host": host, "cache": cache, "billed": billed, "load": load,
+                                  "one_down": down, "arrivals": "bursty" if bursty else "Poisson", **r})
+                    if robust_cell and r["passes"] and found is None:
+                        found = billed
+        if found is not None and billed >= 9:
+            break
+    return cells, {"dist": name, "arch": arch, "host": host, "cache": cache, "min_billed_gpus": found}
+
+
 def main():
+    from multiprocessing import Pool
     spec = json.load(open(sys.argv[1]))
-    out = {"spec": {k: v for k, v in spec.items() if k != "dists"}, "cells": [], "min_robust": []}
-    for name, dist in spec["dists"].items():          # each: a service distribution at one projected speed
-        for arch in (1, 2):
-            if arch == 2 and "microbatch_ms" not in dist:
-                continue
-            for host in ("frozen", "coordinator"):
-                for cache in (0.40, 0.30):
-                    avg = spec["avg_qps"] * (1 - cache)
-                    found = None
-                    for billed in range(5, 13):
-                        for load, rate in (("average", avg), ("peak", 2 * avg)):
-                            for down in (False, True):
-                                for bursty in (False, True):
-                                    robust_cell = load == "peak" and down and bursty
-                                    if not robust_cell and (billed > 9 or name not in spec.get("full_grid", [])):
-                                        continue
-                                    r = run_cell(arch, rate, dist, billed - down, bursty, host, spec)
-                                    out["cells"].append({"dist": name, "arch": arch, "host": host, "cache": cache, "billed": billed,
-                                                         "load": load, "one_down": down, "arrivals": "bursty" if bursty else "Poisson", **r})
-                                    if load == "peak" and down and bursty and r["passes"] and found is None:
-                                        found = billed
-                        if found is not None and billed >= 9:
-                            break
-                    out["min_robust"].append({"dist": name, "arch": arch, "host": host, "cache": cache, "min_billed_gpus": found})
-                    print(name, "arch", arch, host, f"cache {cache:.0%}", "->", found, flush=True)
+    jobs = [(spec, name, arch, host, cache) for name, dist in spec["dists"].items() for arch in (1, 2)
+            if not (arch == 2 and "microbatch_ms" not in dist) for host in ("frozen", "coordinator") for cache in (0.40, 0.30)]
+    with Pool(8) as pool:
+        res = pool.map(combo, jobs)
+    out = {"spec": {k: v for k, v in spec.items() if k != "dists"}, "cells": [c for cs, _ in res for c in cs], "min_robust": [m for _, m in res]}
+    for m in out["min_robust"]:
+        print(m["dist"], "arch", m["arch"], m["host"], f"cache {m['cache']:.0%}", "->", m["min_billed_gpus"], flush=True)
     json.dump(out, open(sys.argv[2], "w"), indent=1)
 
 

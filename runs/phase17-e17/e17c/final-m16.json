@@ -1,0 +1,20 @@
+{
+ "queries": 2000,
+ "shards": 20,
+ "e17_equals_canonical": 2000,
+ "b0_equals_canonical": 1979,
+ "e17_canonical_mismatches": [],
+ "identical_ids_and_scores": 1979,
+ "identical_scores": 2000,
+ "ties_only_differences": 21,
+ "score_mismatch_queries": 0,
+ "first_mismatches": [],
+ "b0_cpu_ms": 49083.560810999945,
+ "shallow_cpu_ms": 25188.117225999984,
+ "repair_cpu_ms": 424.0091189999999,
+ "total_cpu_ratio": 0.5218066073816743,
+ "median_query_cpu_ratio": 0.5621354234396523,
+ "p95_query_cpu_ratio": 0.7907758310483034,
+ "repaired_shard_share": 0.02125,
+ "repaired_ranges": 1531
+}
