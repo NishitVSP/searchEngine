@@ -73,8 +73,11 @@ jobs:
           mkdir -p prefix
           /usr/bin/time -v ./target/release/se prefix-build --context-model runs/phase13-e13/context-model-255.bin --tokens "$HOME/tokens.setk" \
             --out prefix/prefix.sepx --tokenizer "cross-encoder/ms-marco-MiniLM-L6-v2@fbf9045f293a58fa68636213c5e0cb8a2de5d45e" \
-            > out/build.json 2> out/build.log
+            --max-tokens 240 > out/build.json 2> out/build.log
           ./target/release/se prefix-check --store prefix/prefix.sepx --tokens "$HOME/tokens.setk" > out/check.json
+          # guard: the store must hold every stored token (prefix-check compares only up to the store's own maximum)
+          ./target/release/se prefix-stats --store prefix/prefix.sepx > out/stats.json
+          python3 -c 'import json; t = json.load(open("out/tokens.json")); s = json.load(open("out/stats.json")); assert s["max_tokens"] == 240, s["max_tokens"]; assert s["tokens"] == t["tokens"], (s["tokens"], t["tokens"]); print("store holds all", s["tokens"], "tokens")'
           sha256sum prefix/prefix.sepx > out/sha256.txt
           cat out/tokens.json out/build.json out/check.json out/sha256.txt
       - uses: actions/upload-artifact@v4

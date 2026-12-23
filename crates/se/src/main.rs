@@ -245,12 +245,15 @@ enum Cmd {
         #[arg(long)]
         store: PathBuf,
     },
-    /// E12: decode every page of a prefix store and compare it with a token file, id for id.
+    /// E12: decode every page of a prefix store and compare it with a token file, id for id. Fails if the token file
+    /// holds pages longer than the store keeps, unless `--allow-truncation` (a deliberately shorter store).
     PrefixCheck {
         #[arg(long)]
         store: PathBuf,
         #[arg(long)]
         tokens: PathBuf,
+        #[arg(long)]
+        allow_truncation: bool,
     },
     /// E12: time page lookups and decodes: sequential, `k` uniform random pages per request, or the pages listed in
     /// `ids` (one request per line, space-separated page numbers).
@@ -1138,7 +1141,11 @@ fn main() -> Result<()> {
                 "count_histogram": hist, "payload_bytes_by_count": bytes_by_len})
             );
         }
-        Cmd::PrefixCheck { store, tokens } => {
+        Cmd::PrefixCheck {
+            store,
+            tokens,
+            allow_truncation,
+        } => {
             let s = se::prefix::PrefixStore::open(&store)?;
             let want = se::prefix::read_tokens(&tokens)?;
             anyhow::ensure!(
@@ -1147,18 +1154,26 @@ fn main() -> Result<()> {
                 s.pages,
                 want.len()
             );
-            let (mut out, mut exact) = (Vec::new(), 0usize);
+            let (mut out, mut exact, mut truncated) = (Vec::new(), 0usize, 0usize);
             for (d, p) in want.iter().enumerate() {
                 s.get(d, &mut out)?;
+                truncated += (p.len() > s.max_tokens) as usize;
                 if out == p[..p.len().min(s.max_tokens)] {
                     exact += 1;
                 }
             }
             println!(
                 "{}",
-                serde_json::json!({"pages": want.len(), "exact": exact, "all_exact": exact == want.len()})
+                serde_json::json!({"pages": want.len(), "exact": exact, "all_exact": exact == want.len(),
+                "max_tokens": s.max_tokens, "pages_longer_than_store": truncated})
             );
             anyhow::ensure!(exact == want.len(), "{} pages differ", want.len() - exact);
+            // a store shorter than its token file would pass the comparison above on a truncated prefix
+            anyhow::ensure!(
+                truncated == 0 || allow_truncation,
+                "{truncated} pages have more tokens than the store keeps ({}); rebuild with --max-tokens or pass --allow-truncation",
+                s.max_tokens
+            );
         }
         Cmd::PrefixBench {
             store,
