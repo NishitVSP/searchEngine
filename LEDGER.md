@@ -257,10 +257,10 @@ Key to the "Category" column: **E10** = the original matched-substitution method
 | 265 | E23b control | E23b − C-prefix dev MRR@10 | −0.003 to +0.006 | −0.0026 |  | held | Ours | 8460101 / aad2940 |
 | 266 | E23b control | E23b − C-prefix DL19 nDCG@10 | −0.015 to +0.020 | +0.0023 |  | held | Ours | 8460101 / aad2940 |
 | 267 | E23b control | E23b − C-prefix DL20 nDCG@10 | −0.015 to +0.020 | +0.0029 |  | held | Ours | 8460101 / aad2940 |
-| 268 | E23b control | Q+3 − C-prefix dev MRR@10 | −0.004 to +0.004 | −0.0024 |  | held | Ours | b72486e / (q3 commit) |
-| 269 | E23b control | Q+3 − C-prefix DL19 nDCG@10 | −0.015 to +0.015 | −0.0058 |  | held | Ours | b72486e / (q3 commit) |
-| 270 | E23b control | Q+3 − C-prefix DL20 nDCG@10 | −0.015 to +0.015 | +0.0053 |  | held | Ours | b72486e / (q3 commit) |
-| 271 | E23b control | Q+3 B0 evaluated vs Q | 1.15-1.35× | 1.195× |  | held | Ours | b72486e / (q3 commit) |
+| 268 | E23b control | Q+3 − C-prefix dev MRR@10 | −0.004 to +0.004 | −0.0024 |  | held | Ours | b72486e / 506c6fc |
+| 269 | E23b control | Q+3 − C-prefix DL19 nDCG@10 | −0.015 to +0.015 | −0.0058 |  | held | Ours | b72486e / 506c6fc |
+| 270 | E23b control | Q+3 − C-prefix DL20 nDCG@10 | −0.015 to +0.015 | +0.0053 |  | held | Ours | b72486e / 506c6fc |
+| 271 | E23b control | Q+3 B0 evaluated vs Q | 1.15-1.35× | 1.195× |  | held | Ours | b72486e / 506c6fc |
 
 \* The review set the size intervals before the sizes were measured; the sizes were measured before E13.md was committed, in the same commit.
 
