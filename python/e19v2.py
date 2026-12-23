@@ -21,7 +21,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 ROOT = Path(__file__).resolve().parents[1]
 BUDGETS = (2, 4, 6, 8, 12, 16, 24)
-CONFIGS = ("A", "D", "E", "F", "G", "H")
+CONFIGS = ("A", "D", "E", "F", "G", "H", "Q", "Q30")       # Q, Q30: E21-Q, E21-Q30 (E21.md)
 FIXED = {"A": 4, "F": 16, "G": 24}
 K = 160
 
@@ -57,6 +57,17 @@ def budgets(rt, shard_docs, *sets):
                 for q, b in ch.items():
                     f.write(f"{q}\t{b}\n")
             out[f"{name}-{s}"] = {"queries": len(ch), "mean": float(np.mean(list(ch.values()))) if ch else None}
+        spec21 = ROOT / "runs/phase21-e21/policies-e21.json"
+        if spec21.exists():
+            import e21
+            spec = json.loads(spec21.read_text())
+            feats = {q: E15.features_of(sc[q], *ft[q], queries[q], stems.get(q, []), n_docs=n_docs) for q in queries if q in sc and q in ft}
+            for name, key in (("Q", "E21-Q"), ("Q30", "E21-Q30")):
+                ch = e21.policy_choices(spec, key, feats, list(feats))
+                with open(rt / f"budgets-{name}-{s}.tsv", "w") as f:
+                    for q, b in ch.items():
+                        f.write(f"{q}\t{b}\n")
+                out[f"{name}-{s}"] = {"queries": len(ch), "mean": float(np.mean(list(ch.values()))) if ch else None}
     (rt / "budgets.json").write_text(json.dumps(out, indent=1))
     print(json.dumps(out))
 
@@ -66,7 +77,7 @@ def compose(runs, rt, *sets):
     for s in sets:
         per_b = {b: read_run(runs / f"b{b}-{s}.trec") for b in BUDGETS}
         choice = {}
-        for name in ("D", "E"):
+        for name in ("D", "E", "Q", "Q30"):
             choice[name] = dict(l.split() for l in open(rt / f"budgets-{name}-{s}.tsv"))
         for c in CONFIGS:
             if c == "H":
@@ -205,10 +216,11 @@ def report(out, judge_file, *sets):
                       "bm25_order": float(np.mean([pb.get(q, 0.0) for q in qs])),
                       "recall160": float(np.mean([sum(rel[q].get(d, 0) >= 2 for _, d, _ in run[q][:K]) / nrel[q] for q in qs if nrel[q]])),
                       "queries": len(qs)}
-        for a in ("A", "D", "H"):
-            d = per["E"] - per[a]
-            rec["E"][f"minus_{a}"] = float(d.mean())
-            rec["E"][f"minus_{a}_ci95"] = boot(d)
+        for x in ("E", "Q", "Q30"):
+            for a in ("A", "D", "H"):
+                d = per[x] - per[a]
+                rec[x][f"minus_{a}"] = float(d.mean())
+                rec[x][f"minus_{a}_ci95"] = boot(d)
         if s in ("dl21", "dl22"):
             rec["E"]["minus_FINAL_routed_historic"] = rec["E"]["quality"] - hist["full-Frouted"][("dl21", "dl22").index(s)]
         rec["E"]["minus_BM25_exhaustive"] = rec["E"]["quality"] - rec["H"]["bm25_order"]
