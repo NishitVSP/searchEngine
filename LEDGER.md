@@ -250,10 +250,13 @@ Key to the "Category" column: **E10** = the original matched-substitution method
 | 258 | E23b replay | X3 queries whose top 160 changes | 8-55% | 88-90% | above | missed | Ours | 2cca935 / 7bb91af |
 | 259 | E25-DIAG | D7 DL22 J_Q gain at depth 320 | +0.000 to +0.035 | +0.025 |  | held | Ours | 899d29a / 0c1f860 |
 | 260 | E25-DIAG | D7 DL21 J_Q gain at depth 320 | −0.010 to +0.020 | +0.014 |  | held | Ours | 899d29a / 0c1f860 |
+| 261 | E23b v1 trial | X5 dev MRR@10 gain | +0.001 to +0.012 | +0.0123 | above | missed | Ours | 2cca935 / (trial commit) |
+| 262 | E23b v1 trial | X6 DL19 nDCG@10 gain | −0.008 to +0.025 | +0.024 |  | held | Ours | 2cca935 / (trial commit) |
+| 263 | E23b v1 trial | X6 DL20 nDCG@10 gain | −0.008 to +0.025 | +0.016 |  | held | Ours | 2cca935 / (trial commit) |
 
 \* The review set the size intervals before the sizes were measured; the sizes were measured before E13.md was committed, in the same commit.
 
-**Totals of evaluated predictions: 260, of which 184 held and 76 missed.** Rows 239-260 are the 24 Dec round: 14 held, 8 missed. Code facts (A1-A3, X1) and the regression invariant R1 are not counted.
+**Totals of evaluated predictions: 263, of which 186 held and 77 missed.** Rows 239-263 are the 24 Dec round: 16 held, 9 missed. Code facts (A1-A3, X1) and the regression invariant R1 are not counted.
 - Rows 1-115: 89 held.
 - This round's rows 116-238: 81 of 123 held. They cover E13h, E15, E16, E17 (with its capped run), E18 and E19, with Astra's predictions marked Review.
 - Most of this round's misses are results better than predicted: E17's CPU savings, E13h's timings and E15's dev gain.
@@ -301,7 +304,7 @@ By category (rows 1-115):
 |---|---|---|
 | E24 store path | S3 sequence changes 0; S4 secondary reads +0-8 ms p99 with one lost primary; S5 nominal 42-46 hosts | e24-store run 51429726897 in progress |
 | E23b planned execution | X4 CPU 1.02-1.18× | the generator execution (expand.rs) is not built; the replay's B0 ratio 0.94-1.02 is an order-confounded upper bound |
-| E23b v1 pilot | X5-X9 quality and slopes | not started: needs the 14-shard v1 layout |
+| E23b v2 transfer | X7-X9 (DL21/DL22, R@160, slope) | not started: needs a 14-shard v2 run with the expansion |
 
 Not evaluated in the 24 Dec round: J-P1 and J-P2 (E20b's J2 was not built, since its optimistic bound already failed the bar), D4 (no official duplicate-class mapping), and X4 reads (a requested page is not a physical read).
 
