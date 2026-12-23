@@ -126,7 +126,7 @@ def judge(work, config):
                             done.add((q, d))
                 n += len(block)
                 print(s, "judged queries", n, "of", len(qs), flush=True)
-                if n >= int(os.environ.get("E15_MAX_QUERIES", "0") or 10 ** 9):
+                if n >= int(os.environ.get("E15_MAX_QUERIES") or 10 ** 9):   # unset: no limit (the old default "0" stopped after every block)
                     print("stopping after", n, "queries (E15_MAX_QUERIES); run again to continue", flush=True)
                     return
 

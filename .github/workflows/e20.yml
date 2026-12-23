@@ -79,7 +79,7 @@ jobs:
         run: |
           set -euo pipefail
           SE=$PWD/target/release/se; R=$PWD/results
-          stores=(); for i in $(seq 0 19); do stores+=("/home/runner/pfx/e13prefix-$i/prefix.sepx"); done
+          stores=(); while read -r n; do stores+=("/home/runner/pfx/e13prefix-${n##*-}/prefix.sepx"); done < e13h/order.txt   # E13h's store order (glob order of its partitions)
           C="--store ${stores[@]} --vocab vocab.txt --qterms e13h/qterms.jsonl --requests e13h/requests.tsv --qtok qtok.tsv"
           for cap in none capped; do
             python python/e20_worker.py 7100 --gpu none > $R/worker-seq-$cap.log 2>&1 &
@@ -98,7 +98,7 @@ jobs:
         run: |
           set -euo pipefail
           SE=$PWD/target/release/se; R=$PWD/results; L=$R/live; mkdir -p $L
-          stores=(); for i in $(seq 0 19); do stores+=("/home/runner/pfx/e13prefix-$i/prefix.sepx"); done
+          stores=(); while read -r n; do stores+=("/home/runner/pfx/e13prefix-${n##*-}/prefix.sepx"); done < e13h/order.txt   # E13h's store order (glob order of its partitions)
           C="--store ${stores[@]} --vocab vocab.txt --qterms e13h/qterms.jsonl --requests e13h/requests.tsv --qtok qtok.tsv"
           for spec in "A 6 60" "B 7 60" "C 6 70"; do
             set -- $spec; name=$1; n=$2; rate=$3
