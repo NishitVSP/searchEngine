@@ -11,3 +11,54 @@ Directive: [docs/astra-directive-2026-12-24.md](docs/astra-directive-2026-12-24.
 **Forecasts** (quoted): D1 DL22 H oracle decline 0.025-0.13 over 3M → 138M; D2 H ordering-loss change −0.04 to +0.08; D3 under 10% of Q160 candidates exceed 240 WordPieces at 138M; D4 the class-collapse change in the DL22 Q slope −0.020 to +0.020 per decade; D5 138M DL22 O320 − O160 0.005-0.080.
 
 **Untestable cells stay untested.** For example, the duplicate-class mapping if absent, or O320 if the deeper pools were deleted.
+
+## Results (23 Dec 2026, 19:40 UTC)
+
+[python/e25_diag.py](python/e25_diag.py) reproduces e19v2's reported quality for every policy, size and set (difference 0.0000 in all 24 cells). Data: [runs/phase24-dec/dl22/e25.json](runs/phase24-dec/dl22/e25.json).
+
+**DL22, 76 queries (3M → 10M → 138M; slope per decade, 95% bootstrap interval):**
+
+| Term | 3M | 10M | 138M | Slope |
+|---|---:|---:|---:|---:|
+| J_Q (deployed policy, judged) | 0.5807 | 0.5574 | 0.4647 | −0.072 [−0.097, −0.047] |
+| 1 − O_H: candidate shortfall of the full-domain top 160 | 0.1125 | 0.1518 | 0.2871 | **+0.107 [+0.085, +0.131]** |
+| O_H − O_Q: routing-induced opportunity change | 0.0271 | 0.0390 | 0.0566 | +0.017 [−0.003, +0.039] |
+| O_Q − J_Q: ordering loss on Q's pool | 0.2797 | 0.2518 | 0.1917 | −0.053 [−0.073, −0.034] |
+| Recall of grade ≥ 2 in H's top 160 | 0.355 | 0.294 | 0.163 | |
+| Judged share of Q's pool (top 160) | 0.631 | 0.513 | 0.290 | |
+| Judged share of Q's judged top 10 | 0.999 | 0.988 | 0.904 | |
+
+DL21 (53 queries) has the same shape and is smaller:
+- J_Q −0.017 per decade;
+- candidate shortfall +0.057 [+0.041, +0.074];
+- routing −0.005 (not significant);
+- ordering −0.036.
+
+**Reading:**
+1. **The decline is entirely on the candidate side.** As the corpus grows, relevant passages are pushed out of the BM25 top 160 by more lexical competitors. Routing's share is small and not significant. The judge's ordering loss shrinks, because there is less left to order.
+2. **The ladder overstates the production loss.** It holds every judged passage plus random filler, so judged passages are a much larger share of the 3M corpus than of the 138M one. At 138M:
+   - 71% of Q's pool and 9.6% of its judged top 10 are unjudged, and score as non-relevant;
+   - so absolute 138M nDCG is a lower bound;
+   - so slopes over judged-enriched subsets are not a production scaling law.
+   The quality contract compares routed with exhaustive at a fixed corpus, and is unaffected.
+3. **Duplicates are not a driver.** Near-duplicate pairs (5-word shingle Jaccard ≥ 0.85) in Q's top 10 are about 1 per query at all three sizes (0.92, 1.09, 1.09).
+4. **Evidence length is not a driver.** At 138M, 0.04% of DL22 Q160 candidates exceed 240 WordPieces, 0.17% exceed 192 and none exceed 480. MS MARCO v2 passages are short.
+5. **Depth is the largest candidate-side lever.** The H pool's oracle at 138M rises with depth (certified pools, where every shard's 160th local score lies below the merged cutoff: 98.7% of queries at 320, 93.4% at 640):
+
+| Depth | 160 | 320 | 640 |
+|---|---:|---:|---:|
+| O_H | 0.713 | 0.781 | 0.827 |
+
+**Forecasts:**
+
+| # | Forecast | Measured | Result |
+|---|---|---|---|
+| D1 | DL22 H oracle decline 3M → 138M of 0.025-0.13 | 0.175 | **missed** (larger) |
+| D2 | H ordering-loss change of −0.04 to +0.08 | −0.088 | **missed** (shrank more) |
+| D3 | under 10% of Q160 candidates > 240 WordPieces at 138M | 0.04% | held |
+| D4 | class-collapse change in the Q slope | | not evaluated: no official duplicate-class mapping (shingle proxy flat) |
+| D5 | 138M DL22 O320 − O160 of 0.005-0.080 | +0.068 | held |
+
+**D6, the depth lever's judged value** (registered here at 19:45 UTC, before the run):
+- Running the same MiniLM judge on H's certified ranks 161-320 at 138M (all texts are present) will move DL22 J_H by **+0.000 to +0.030** and DL21 J_H by **−0.010 to +0.020** at depth 320.
+- A depth-320 judge doubles GPU work per miss, about 7 more GPUs (≈ $2.5k/month in view A). So it is a Pareto point, not a free gain.
