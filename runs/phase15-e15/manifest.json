@@ -1,0 +1,302 @@
+{
+ "index": {
+  "path": "/home/nishit/se-data/idx/p2-mm-bp",
+  "meta_sha256": "1c4974bee6222f58246e9cf2b7ef3db0b9d2e7d1a1bd85f4f632ce650d0b2b8d",
+  "docs_bin_sha256": "92d15d8382c7f5dbac30410c9ea53439f0d590b395bcfe98c78f93f454961b0c",
+  "rstats_sha256": "8674ababecf2bbce2003591c58655ab7d319560565d6873a283c67879fce6e69"
+ },
+ "router": {
+  "model": "runs/phase10-e10/router/router.lgb",
+  "sha256": "62df5be5cb02ba083565a4e08f4467c5dc7e5e2c9e2821a2be8d9ad9d4b3ec22"
+ },
+ "judge_scores_file": "judge-exact.tsv",
+ "judge": {
+  "model": "cross-encoder/ms-marco-MiniLM-L6-v2",
+  "revision": "fbf9045f293a58fa68636213c5e0cb8a2de5d45e",
+  "tokenizer_revision": "fbf9045f293a58fa68636213c5e0cb8a2de5d45e",
+  "query_tokens": 29,
+  "doc_tokens": 192,
+  "evidence": "e13.lead_plus_evidence within 240 tokens for passages over 192 tokens",
+  "precision": "fp16"
+ },
+ "search": {
+  "k": 160,
+  "floor": true,
+  "ranges": 64,
+  "scoring": "BM25, 8-bit impacts, ties by internal doc id"
+ },
+ "sets": {
+  "train2k": {
+   "queries": 2000,
+   "query_ids_sha256": "538d27680ff01d35413c81bd18cffdce68d300b1bb231508ff1d1927cced0844",
+   "query_tsv_sha256": "8296befdacd1866de927932e953de84cf1a4c0b29993bdd8e8995173387df32a",
+   "routes_sha256": "9e1cc3933a0a5f263820d9c4ff5132cc89d737594aa3cb1c1c88b8dc513ec75c",
+   "runs": {
+    "b2": {
+     "queries_with_candidates": 2000,
+     "queries_without_candidates": 0,
+     "candidates": 320000,
+     "unjudged_pairs": 0,
+     "candidate_lists_sha256": "ae823e96033a420ded5f600cc61fb1dd90477fb08e00b7e2ffec548346d44170",
+     "trec_sha256": "5ca76af2ebd5578d616e3af57734c4ad94bed15850855b4a306dccd0f3a89e80"
+    },
+    "b4": {
+     "queries_with_candidates": 2000,
+     "queries_without_candidates": 0,
+     "candidates": 320000,
+     "unjudged_pairs": 0,
+     "candidate_lists_sha256": "94170be87af4a087d7525166b96e2728fb647fc5a107c64f2d159efdff8bf9ea",
+     "trec_sha256": "f2266d01bafae3af0f32d5611774211adb357a9f8b6d2400ccba04209e0227d9"
+    },
+    "b6": {
+     "queries_with_candidates": 2000,
+     "queries_without_candidates": 0,
+     "candidates": 320000,
+     "unjudged_pairs": 0,
+     "candidate_lists_sha256": "18e50227311fee9488fab20a62e6acb50fab4e89770ac1260fc2507ef205ed42",
+     "trec_sha256": "94bec9caa7934842e709b737226f40c8e58cc15fc81c91ce968477906091728e"
+    },
+    "b8": {
+     "queries_with_candidates": 2000,
+     "queries_without_candidates": 0,
+     "candidates": 320000,
+     "unjudged_pairs": 0,
+     "candidate_lists_sha256": "b0964af6041fc693552d7eb498f58fee5a1514944d855bbabfb4cd110c6b3964",
+     "trec_sha256": "ce7ec8b8191e1dba7ecc2a0307eb1b72083d9ebc6ed2e5179e07782c175f45e8"
+    },
+    "b12": {
+     "queries_with_candidates": 2000,
+     "queries_without_candidates": 0,
+     "candidates": 320000,
+     "unjudged_pairs": 0,
+     "candidate_lists_sha256": "74472cd474294ba0f949c670ca03cee2bc0b490f1543696fb73ec33b3fa56def",
+     "trec_sha256": "f4a1ade83091abddc7359d6d48e559a462b7d9c95a80dfc9f381759d8ae8e8ee"
+    }
+   }
+  },
+  "dev1k": {
+   "queries": 1000,
+   "query_ids_sha256": "d0d362f9074d47ed7a6c76f4448538ed7bbfdeee2f4538df4f19d41a7e084610",
+   "query_tsv_sha256": "fffd25c36eacf8810538ab82e287504afeeab80aabc5473374b8e05af1d2d890",
+   "routes_sha256": "46942f166b8528f8dc0ceaf72100b7444fc2ee00617ce82ca05868ac3d3c2bb6",
+   "runs": {
+    "b2": {
+     "queries_with_candidates": 1000,
+     "queries_without_candidates": 0,
+     "candidates": 159868,
+     "unjudged_pairs": 0,
+     "candidate_lists_sha256": "39d5df698aa5f77413db19657669dae379f64609c3348ea3cb9da787048756ba",
+     "trec_sha256": "9f206ebc51f17aba145ed891e83f488226057522e930e6bcb302799c3dfb31e2"
+    },
+    "b4": {
+     "queries_with_candidates": 1000,
+     "queries_without_candidates": 0,
+     "candidates": 159905,
+     "unjudged_pairs": 0,
+     "candidate_lists_sha256": "5d3f4933e397881aee0dd8b4d5c8a063edfcb6adc1edbdf92b05b3c0a3902760",
+     "trec_sha256": "678eb83a3517da2bffd44c70a92468387814a0d6274a5965413395ab47144923"
+    },
+    "b6": {
+     "queries_with_candidates": 1000,
+     "queries_without_candidates": 0,
+     "candidates": 159923,
+     "unjudged_pairs": 0,
+     "candidate_lists_sha256": "5dd1698581612e637dddc71b251ae5518074263d8160fcfcd7206c25fed9a63c",
+     "trec_sha256": "cfba480e0e31743856ae5704c2ecacef0622c2f58397e42228246b35bb794858"
+    },
+    "b8": {
+     "queries_with_candidates": 1000,
+     "queries_without_candidates": 0,
+     "candidates": 159935,
+     "unjudged_pairs": 0,
+     "candidate_lists_sha256": "682381aacac567ab37674c9ccb57df71204e78869009ecf3e104269409193078",
+     "trec_sha256": "32def0acdf52dd06b1d2cd689bd4b79f234ffc5a0012760fa45dca0e69669d8e"
+    },
+    "b12": {
+     "queries_with_candidates": 1000,
+     "queries_without_candidates": 0,
+     "candidates": 159949,
+     "unjudged_pairs": 0,
+     "candidate_lists_sha256": "566215adb5875c19d94301cbd23455894f248b0b48f5df503d00bc01962c482e",
+     "trec_sha256": "ed46a85641a3b38d0516aad28c1b7e50202f77d1cccf543830f86a34de2792d6"
+    },
+    "b64": {
+     "queries_with_candidates": 1000,
+     "queries_without_candidates": 0,
+     "candidates": 159957,
+     "unjudged_pairs": 0,
+     "candidate_lists_sha256": "b9a2ece2b67285035ed8faeb835e756b58bffd93670e94ce8386aff0fc0b9c10",
+     "trec_sha256": "175872730d4edf3aecc2295b21edea201bd2e2ea5aa089c6ae93742432e962e6"
+    }
+   }
+  },
+  "devfull": {
+   "queries": 6980,
+   "query_ids_sha256": "273639784b53dc12d853f89f489558183f754b4c5b36d4f5a8486a08f8ae5134",
+   "query_tsv_sha256": "c692ec1e133203d826d569a305543582bf89cb25a7a20ef15f0382b9029e46e8",
+   "routes_sha256": "a739e6809c1cb419b46344baea0f161a5ea030737a2c062e277b595016441eee",
+   "runs": {
+    "b2": {
+     "queries_with_candidates": 6980,
+     "queries_without_candidates": 0,
+     "candidates": 1115858,
+     "unjudged_pairs": 0,
+     "candidate_lists_sha256": "d606bd941c01c45d8979dd861fc750f66383ff3662134429f53f3478dc34d598",
+     "trec_sha256": "33276042b99fcb70129c0a5ead405b2ca1446a075f3f050c66d000885c6aa60b"
+    },
+    "b4": {
+     "queries_with_candidates": 6980,
+     "queries_without_candidates": 0,
+     "candidates": 1116125,
+     "unjudged_pairs": 0,
+     "candidate_lists_sha256": "b343b281e50364ec795c4afae61262dbe5b0c900eabb575060de5cf4c28d2ff8",
+     "trec_sha256": "20d5c139de45eb9db22771ce320baadf22c2c30ea36a1cd447661618c2aeb498"
+    },
+    "b6": {
+     "queries_with_candidates": 6980,
+     "queries_without_candidates": 0,
+     "candidates": 1116324,
+     "unjudged_pairs": 0,
+     "candidate_lists_sha256": "add27e2c2f6b057d1a261fa47258f9921678df519a9b83b8a810e26979ac8140",
+     "trec_sha256": "338acbe049347711e842d20f5dcdababd475d8590a4e0ca2779a68ee47f52a71"
+    },
+    "b8": {
+     "queries_with_candidates": 6980,
+     "queries_without_candidates": 0,
+     "candidates": 1116380,
+     "unjudged_pairs": 0,
+     "candidate_lists_sha256": "192687a7e49f2baa4d72b859210a68789e257fd73b3a5b4ad583d09be82689c0",
+     "trec_sha256": "f43226a9beb8fb8caf9950510913803cec5ae8909bc4950523c2ee8ba55c53c9"
+    },
+    "b12": {
+     "queries_with_candidates": 6980,
+     "queries_without_candidates": 0,
+     "candidates": 1116429,
+     "unjudged_pairs": 0,
+     "candidate_lists_sha256": "6af0a6843e5fb75a1c3469a72de43256774110e8370a7be3f53744e8a3e3f9a3",
+     "trec_sha256": "ab5da0b3ed2ebcc410af8e084452dd3f194fc226adef7def1d0415b44fdd885d"
+    },
+    "b64": {
+     "queries_with_candidates": 6980,
+     "queries_without_candidates": 0,
+     "candidates": 1116447,
+     "unjudged_pairs": 0,
+     "candidate_lists_sha256": "fbfba5fc5f2453ae41dffbe5bf829d8b25c03663f24f7d992dbe145bad911b20",
+     "trec_sha256": "5027fdfff07b719e18e7425c3c930899c90bc079adcf730a8d77f31f911eaedc"
+    }
+   }
+  },
+  "dl19": {
+   "queries": 43,
+   "query_ids_sha256": "6113ece5f3d7f27f5a7f1d726ffabee8944ddf3877bd10284140f336f19b5b7e",
+   "query_tsv_sha256": "3a2d9da4496ad17447e1f42b1dfb4b9838330864bf6e2a92638f17df7cff0f2c",
+   "routes_sha256": "df1d6162286ef9f69d566a2c72a5b1dfcb2a44b0f6a30e56310e54d8684ada27",
+   "runs": {
+    "b2": {
+     "queries_with_candidates": 43,
+     "queries_without_candidates": 0,
+     "candidates": 6880,
+     "unjudged_pairs": 0,
+     "candidate_lists_sha256": "6c8791fd128435948f49f3fba1556369082b275107ed67863c2d4aa58d00db15",
+     "trec_sha256": "fd50d71c0aa5df7d44ce57d088e6b33360c9fde498a3b972a9108986bfe99974"
+    },
+    "b4": {
+     "queries_with_candidates": 43,
+     "queries_without_candidates": 0,
+     "candidates": 6880,
+     "unjudged_pairs": 0,
+     "candidate_lists_sha256": "8470290b57c31150667162708ee0cc68e790a6c559ce57cba86f7b87f0244714",
+     "trec_sha256": "4a494e1597e07b1be43ec35a0827919a96cd9f0da2a84b90d965da7f28268699"
+    },
+    "b6": {
+     "queries_with_candidates": 43,
+     "queries_without_candidates": 0,
+     "candidates": 6880,
+     "unjudged_pairs": 0,
+     "candidate_lists_sha256": "b0dcbd5cda343fef9861a28727b1522a78c106a9d389e444b7e2a4697ac1e55b",
+     "trec_sha256": "8a911f21a838d9b1703c6a5063188dbaea0c638944b6b87e73bd85033874dad1"
+    },
+    "b8": {
+     "queries_with_candidates": 43,
+     "queries_without_candidates": 0,
+     "candidates": 6880,
+     "unjudged_pairs": 0,
+     "candidate_lists_sha256": "5bd8e5b10c4ebdb0173b4a39561a4b1634799750a27aa28f5a4029b5c79de403",
+     "trec_sha256": "2b9750cccfcf0daf14c65ef477a1a017ea5a0d1ce7da7a89000e07791caec23b"
+    },
+    "b12": {
+     "queries_with_candidates": 43,
+     "queries_without_candidates": 0,
+     "candidates": 6880,
+     "unjudged_pairs": 0,
+     "candidate_lists_sha256": "70bccf4e78f5a64b9e0912052c47d0705727f6b2a2bc63c437c6b13480b9d42f",
+     "trec_sha256": "e9a39abc9ecb487ea77a1b68a8cbaa4bcd8b4f15604a6b83b686ad72ff95ecbb"
+    },
+    "b64": {
+     "queries_with_candidates": 43,
+     "queries_without_candidates": 0,
+     "candidates": 6880,
+     "unjudged_pairs": 0,
+     "candidate_lists_sha256": "de3360751300978a620578c70a310bacb2a87d57f6c273682eaf230f158012f0",
+     "trec_sha256": "d25df64775ced895272e2b6e09d15b71849580f17bab6c31657f75f1c2682ce9"
+    }
+   }
+  },
+  "dl20": {
+   "queries": 54,
+   "query_ids_sha256": "c217cf68cb232bf2d67a0036222a2f6f45dbff3138c85d655ce3f054dc7bbc99",
+   "query_tsv_sha256": "688c6ad16f81549e5fabbd0251b705426cee6cffad9ae3026bdb51d8ac350119",
+   "routes_sha256": "caad53ee4903c4d63a3c895f0b0e753371cbfe0abab0de06d687e369ae83fd09",
+   "runs": {
+    "b2": {
+     "queries_with_candidates": 54,
+     "queries_without_candidates": 0,
+     "candidates": 8640,
+     "unjudged_pairs": 0,
+     "candidate_lists_sha256": "7a86f9cb0e82c365a65315bd2a92a54945e03b3d333cea19af693c6737bc2fcc",
+     "trec_sha256": "023c60e5e9121100f4fde0b15c62b08d749e485f9a4d684518fd0c33cbbb187f"
+    },
+    "b4": {
+     "queries_with_candidates": 54,
+     "queries_without_candidates": 0,
+     "candidates": 8640,
+     "unjudged_pairs": 0,
+     "candidate_lists_sha256": "c24692cf4b2165985f43070ef9fc02611bd2653f0a747efdad390789abeca2f3",
+     "trec_sha256": "f39438a865604a6d6a55de70a2af76290935e418efaa99299291c2a5f8b269bf"
+    },
+    "b6": {
+     "queries_with_candidates": 54,
+     "queries_without_candidates": 0,
+     "candidates": 8640,
+     "unjudged_pairs": 0,
+     "candidate_lists_sha256": "1f49e15a5c2c54999f5dbc1b730a1b1dfac87617d1ac3030c19e8efad07b451c",
+     "trec_sha256": "5541d3f751df6ecbcffc1ca2d807fec8fe9ed12b272e79d4afe6832c1159af1d"
+    },
+    "b8": {
+     "queries_with_candidates": 54,
+     "queries_without_candidates": 0,
+     "candidates": 8640,
+     "unjudged_pairs": 0,
+     "candidate_lists_sha256": "4b5e2b9e7c25de72e79bb982bdfcdd0f139434fc49cdc28deee6f3caf70907f0",
+     "trec_sha256": "63b4a5987ba06896feee4311a96464ec5e225afe58a4326aeff0622850d4b747"
+    },
+    "b12": {
+     "queries_with_candidates": 54,
+     "queries_without_candidates": 0,
+     "candidates": 8640,
+     "unjudged_pairs": 0,
+     "candidate_lists_sha256": "6f4a43481c6e20b3c6498086fc2b2a7246d07571acfbcd400b7723311e06f2f9",
+     "trec_sha256": "99f8e7fb77cd9c8c34a020dca49733feaf923ce9ad8c3939bb4cb92e9c5120b9"
+    },
+    "b64": {
+     "queries_with_candidates": 54,
+     "queries_without_candidates": 0,
+     "candidates": 8640,
+     "unjudged_pairs": 0,
+     "candidate_lists_sha256": "f7008bbb5da211c9bb79957723bf284e01a846f0dac6a5e0fce19f8eaa68fd2a",
+     "trec_sha256": "0c8cbe595725637dd9326f09fd2aafde08c3e8762c94172cdffc043968aa309a"
+    }
+   }
+  }
+ }
+}

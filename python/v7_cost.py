@@ -48,7 +48,7 @@ DESIGNS = {
 }
 
 
-def price(name, q, cache=0.40, smt=1.31, judge_thr=None, coord_mult=1.0):
+def price(name, q, cache=0.40, smt=1.31, judge_thr=None, coord_mult=1.0, cpu_mult=1.0, ram_floor_bpp=26.50):
     c, extra, judge, gpu, coord, add = DESIGNS[name]
     judge = judge_thr if (judge and judge_thr) else judge
     coord *= coord_mult
@@ -59,7 +59,7 @@ def price(name, q, cache=0.40, smt=1.31, judge_thr=None, coord_mult=1.0):
             bpp = S * 128e9 / (2 * 100e9)
             fails = []
             t = interp(c, "model", bpp)
-            if t is None and c == "W" and bpp >= 26.50:
+            if t is None and c == "W" and bpp >= ram_floor_bpp:
                 t = V7["W-bpp2944"]["model"]  # V6 measured W flat down to 26.50 B/page
             if t is None:
                 fails.append("RAM (no measurement at less RAM per page)")
@@ -68,7 +68,7 @@ def price(name, q, cache=0.40, smt=1.31, judge_thr=None, coord_mult=1.0):
             disk_peak = SHARDS * rd * 1e6 * 2 * q * (1 - cache) / S / 1e9
             if disk_peak > DISK_GBS:
                 fails.append("disk bandwidth")
-            ns = (t + add) * 1e6 / (0.526 * DOCS)  # V7's model ms already includes routing (0.126 ms)
+            ns = (t * cpu_mult + add) * 1e6 / (0.526 * DOCS)  # V7's model ms already includes routing (0.126 ms)
             if judge is None:
                 p = replace(cm.Inputs(), qps=q, ns_per_doc=ns, index_bytes=cm.Inputs().index_bytes + extra,
                             gpu_docs_s=gpu or cm.Inputs().gpu_docs_s, cache_hit=cache, smt_gain=smt)

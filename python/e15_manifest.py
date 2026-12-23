@@ -42,13 +42,16 @@ def main():
     W, out = Path(sys.argv[1]), Path(sys.argv[2])
     idx = Path.home() / "se-data/idx/p2-mm-bp"
     root = Path(__file__).resolve().parents[1]
+    import os
+    jf = os.environ.get("E15_JUDGE_FILE", "judge.tsv")
     judged = set()
-    for l in open(W / "judge.tsv"):
+    for l in open(W / jf):
         q, d, _ = l.split()
         judged.add((q, d))
     man = {"index": {"path": str(idx), "meta_sha256": file_sha(idx / "meta.json"), "docs_bin_sha256": file_sha(idx / "docs.bin"),
                      "rstats_sha256": file_sha(idx / "rstats-64.bin")},
            "router": {"model": "runs/phase10-e10/router/router.lgb", "sha256": file_sha(root / "runs/phase10-e10/router/router.lgb")},
+           "judge_scores_file": jf,
            "judge": {"model": "cross-encoder/ms-marco-MiniLM-L6-v2", "revision": "fbf9045f293a58fa68636213c5e0cb8a2de5d45e",
                      "tokenizer_revision": "fbf9045f293a58fa68636213c5e0cb8a2de5d45e", "query_tokens": 29, "doc_tokens": 192,
                      "evidence": "e13.lead_plus_evidence within 240 tokens for passages over 192 tokens", "precision": "fp16"},
