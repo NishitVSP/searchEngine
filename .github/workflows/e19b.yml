@@ -62,7 +62,7 @@ jobs:
           $SE e10-analyze --index $HOME/m --queries $W/q.tsv --out $W/q.qt.jsonl
           cp runs/phase10-e10/router/router.lgb $HOME/m/meta.json $W/
           python python/e19b.py policies $W | tee $R/policies-stdout.json
-          awk '{print $1 "\t" $2 + 3}' $W/budgets-E21-Q.tsv > $W/budgets-E21-Q3.tsv   # E23: the larger routing budget
+          for n in 1 2 3; do awk -v n=$n '{print $1 "\t" $2 + n}' $W/budgets-E21-Q.tsv > $W/budgets-E21-Q$n.tsv; done   # E23: larger routing budgets
           cp $W/policies.json $W/budgets-*.tsv $R/
           du -sh $HOME/m | tee -a $R/machine.txt
       - name: Capped passes
