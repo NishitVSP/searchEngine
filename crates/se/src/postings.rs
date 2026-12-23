@@ -9,10 +9,13 @@ pub const END: u32 = u32::MAX;
 /// E17 I/O pilot option C (E17.md section 10): with SE_POSTINGS_ADVICE=lookahead the postings map is read without
 /// kernel readahead, and each cursor asks for its own list's next SE_LOOKAHEAD_KB (default 32) when decoding passes
 /// what it asked for before (MADV_WILLNEED: asynchronous). 0 = off (every earlier measurement).
-fn lookahead_bytes() -> usize {
+pub fn lookahead_bytes() -> usize {
     static L: std::sync::OnceLock<usize> = std::sync::OnceLock::new();
     *L.get_or_init(|| {
-        if std::env::var("SE_POSTINGS_ADVICE").as_deref() == Ok("lookahead") {
+        if matches!(
+            std::env::var("SE_POSTINGS_ADVICE").as_deref(),
+            Ok("lookahead") | Ok("lookahead-heads")
+        ) {
             std::env::var("SE_LOOKAHEAD_KB")
                 .ok()
                 .and_then(|v| v.parse().ok())
@@ -109,6 +112,31 @@ impl<'a> PostingList<'a> {
             }
             first = last + 1;
         }
+    }
+
+    /// Option C2: asks the kernel to start reading `bytes` of this list's data from the first block that can hold
+    /// `doc` (the block table is resident metadata; a binary search on the blocks' last doc ids).
+    pub fn prefetch_from(&self, doc: u32, bytes: usize) {
+        if self.single() {
+            will_need(self.data);
+            return;
+        }
+        let (mut lo, mut hi) = (0u32, self.blocks());
+        while lo < hi {
+            let mid = (lo + hi) / 2;
+            if self.block_last(mid) < doc {
+                lo = mid + 1;
+            } else {
+                hi = mid;
+            }
+        }
+        if lo >= self.blocks() {
+            return;
+        }
+        let e = self.entry(lo);
+        let off = u32::from_le_bytes([e[4], e[5], e[6], e[7]]) as usize;
+        let end = (off + bytes).min(self.data.len());
+        will_need(&self.data[off..end]);
     }
 
     pub fn blocks(&self) -> u32 {

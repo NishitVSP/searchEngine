@@ -89,6 +89,7 @@ jobs:
             case $adv in
               random) envs="export SE_POSTINGS_ADVICE=random" ;;
               lookahead) envs="export SE_POSTINGS_ADVICE=lookahead" ;;
+              lookahead-heads) envs="export SE_POSTINGS_ADVICE=lookahead-heads" ;;
               lookahead*) envs="export SE_POSTINGS_ADVICE=lookahead SE_LOOKAHEAD_KB=${adv#lookahead}" ;;
             esac
             m=16; only=shallow; [ $mode = b0 ] && only=b0; [ $mode = m4 ] && m=4

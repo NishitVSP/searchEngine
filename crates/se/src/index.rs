@@ -360,6 +360,24 @@ impl Index {
     /// E17: the most documents a tie-complete repair or reference may return (ties at the k-th score included).
     pub const E17_TIE_CAP: usize = 1 << 16;
 
+    /// E17 I/O pilot option C2 (E17.md section 11): with SE_POSTINGS_ADVICE=lookahead-heads, the first
+    /// SE_LOOKAHEAD_KB of every list at the start of every routed range is requested before the search starts.
+    fn prefetch_heads(&self, lists: &[(PostingList<'_>, u32)], nranges: u32, domain: &[usize]) {
+        static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+        if !*ON
+            .get_or_init(|| std::env::var("SE_POSTINGS_ADVICE").as_deref() == Ok("lookahead-heads"))
+        {
+            return;
+        }
+        let bytes = crate::postings::lookahead_bytes();
+        let rl = self.meta.docs.div_ceil(nranges.max(1));
+        for (l, _) in lists {
+            for &r in domain {
+                l.prefetch_from(r as u32 * rl, bytes);
+            }
+        }
+    }
+
     /// E17: the query's lists (with weights) and list offsets.
     #[allow(clippy::type_complexity)]
     fn e17_lists(&self, q: &str) -> (Vec<(PostingList<'_>, u32)>, Vec<(u64, u32)>) {
@@ -395,6 +413,7 @@ impl Index {
     ) -> (Vec<Hit>, QueryStats) {
         let mut st = QueryStats::default();
         let (lists, offs) = self.e17_lists(q);
+        self.prefetch_heads(&lists, nranges, domain);
         let floor = self.floor_of(k.max(1), offs.into_iter());
         let top = query::exact_ranges(
             &lists,
@@ -432,6 +451,7 @@ impl Index {
     ) -> (Vec<Hit>, Vec<(usize, query::Certificate)>, QueryStats) {
         let mut st = QueryStats::default();
         let (lists, offs) = self.e17_lists(q);
+        self.prefetch_heads(&lists, nranges, domain);
         let floor = self.floor_of(m.max(1), offs.into_iter());
         let (retained, certs) = query::certified_shallow(
             &lists,
