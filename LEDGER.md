@@ -103,6 +103,36 @@ Key to the "Category" column: **E10** = the original matched-substitution method
 | 114 | E13g robustness | disk at peak, cache 30% | passes, 3-3.5 GB/s | 3.15 GB/s | | held | Ours | cbb320e / 1d51457 |
 | 115 | E13g robustness | classification | nominal | nominal | | held | Ours | cbb320e / 1d51457 |
 
+| 116 | E13h (105M, 240 tokens) | H1 stores exact, 0 shortcut differences | yes | yes (104,938,071 pages) | | held | Ours | a1ad307 / dd7b46f |
+| 117 | E13h | H2 store bytes/page | 250-266 | 258.34 | | held | Ours | a1ad307 / dd7b46f |
+| 118 | E13h | H3 pairs changed by selection | 8-30% | 19.0% | | held | Ours | a1ad307 / e91ce56 |
+| 119 | E13h | H4 selection mean / p99 ms | 1.5-4 / 3-9 | 1.34 / 3.03 | below | missed | Ours | a1ad307 / e91ce56 |
+| 120 | E13h | H5 capped prefetch gather+decode mean / p99 | 4-30 / 10-80 ms | 3.45 / 5.08 | below | missed | Ours | a1ad307 / e91ce56 |
+| 121 | E13h | H6 capped serial gather+decode mean | 20-120 ms | 18.08 | below | missed | Ours | a1ad307 / e91ce56 |
+| 122 | E13h | H7 4 KB reads per request, capped prefetch | 100-170 | 266 | above | missed | Ours | a1ad307 / e91ce56 |
+| 123 | E13h | H8 W search capped | 10-20 ms | 10.72 | | held | Ours | a1ad307 / e91ce56 |
+| 124 | E15 | dev MRR@10 over fixed 4 | +0.003 to +0.020 | +0.0242 (dev1k); +0.0244 (all 6,980) | above | missed | Review | 677dd49 / b9637e3 |
+| 125 | E15 | DL19 nDCG@10 | −0.010 to +0.030 | +0.0282 | | held | Review | 677dd49 / b9637e3 |
+| 126 | E15 | DL20 nDCG@10 | −0.010 to +0.030 | +0.0197 | | held | Review | 677dd49 / b9637e3 |
+| 127 | E15 | first-stage CPU | 0.95-1.05× | 1.011 pooled | | held | Review | 677dd49 / b9637e3 |
+| 128 | E15 | new page bytes | 0 | 0 | | held | Review | 677dd49 / a0d57c2 |
+| 129 | E15 | policy overhead | ≤ 0.1 ms | 0.015 ms models; 0.18 ms in Python | above | missed | Review | 677dd49 / a0d57c2 |
+| 130 | E15 | oracle gain on train2k (diagnostic) | +0.01 to +0.04 | +0.098 | above | missed | Review | 677dd49 / e04f4de |
+| 131 | E17 | P1 reference mismatches | 0 | 0 (10,000 random + 15 adversarial) | | held | Review | e2480b8 / 1200243 |
+| 132 | E17a | P2 T(4)/T(160) per shard | 0.55-0.85 | 0.343 | below | missed | Review | e2480b8 / f25dc57 |
+| 133 | E17a | P3 T(16)/T(160) per shard | 0.65-0.90 | 0.463 | below | missed | Review | e2480b8 / f25dc57 |
+| 134 | E17a | P4 repair share at m = 16 | 0-35% | 2.4% | | held | Review | e2480b8 / f25dc57 |
+| 135 | E17a | P5 projected CPU at m = 16 | 0.70-1.05 | 0.534 | below | missed | Review | e2480b8 / f25dc57 |
+| 136 | E17a | P6 m = 4 regime (projection) | 0.55-0.95 | ≈ 0.43 | below | missed | Review | e2480b8 / f25dc57 |
+| 137 | E17a | P7 shards with a global winner | 8-20 of 20 | 19.88 | | held | Ours | e2480b8 / f25dc57 |
+| 138 | E16 | G1 base reproduces stored DOC logits | bit for bit | 14,080 / 14,080 at the stored 6 decimals | | held | Ours | af3e8a0 / 7284338 |
+| 139 | E16 | G4 len8 max logit diff / metric change on DOC | ≤ 0.02 / ≤ 0.001 | 0.0078 / 0 | | held | Ours | af3e8a0 / 7284338 |
+| 140 | E16 | G6 best batch / gain over 32 | ≥ 48 / 1.00-1.10× | 160 / 1.057 | | held | Ours | af3e8a0 / 7284338 |
+| 141 | E16 | G7 eager vs SDPA | 0.85-1.00× | 0.71 | below | missed | Ours | af3e8a0 / 7284338 |
+| 142 | E16 | G8 CUDA graphs speedup; logits | 1.00-1.15×; identical | 1.021; identical | | held | Ours | af3e8a0 / 7284338 |
+| 143 | E16 | G9 compile speedup / compile time / max diff | 1.00-1.30× / 30-300 s / ≤ 0.05 | 1.11 / 163 s cold / 0.0195 | | held | Ours | af3e8a0 / 7284338 |
+| 144 | E16 | G10 overlap sustained speedup | 1.00-1.12× | 1.017 | | held | Ours | af3e8a0 / 7284338 |
+
 \* The review set the size intervals before the sizes were measured; the sizes were measured before E13.md was committed, in the same commit.
 
 **Totals of evaluated predictions: 115, of which 89 held and 26 missed.** By category:
