@@ -195,6 +195,12 @@ Astra's 23 Dec decision ([docs/astra-directive-2026-12-23.md](docs/astra-directi
 
 **What is missing:** the CPU side run together, on real web candidates, with a store too large for memory.
 
+> **Configuration error found by the audit (23 Dec 2026).**
+> - The first E13h run (51268528667) built 192-token stores: `--max-tokens 240` was missing, and `prefix-check` compared only up to the store's maximum.
+> - Its sizes (218.43 B/page) and its gather / decode / selection timings describe a 192-token store, not E13g.
+> - The workflow was fixed, a guard added, and E13h re-run (51286933606).
+> - The first run's results are kept, labelled "192-token store (configuration error)".
+
 **What E13h runs.** (This run was first committed as "E13c", a name already used above for the 16-token stored span; it was renamed before its results. Its GitHub artifacts keep the e13c / e13prefix / e13shard names.) The workflow is [.github/workflows/e13h.yml](.github/workflows/e13h.yml).
 - **Stores.** Each of the 20 shard runners re-streams its FineWeb files. It tokenizes each page exactly as E13g stores it, `tok(text[:12000])[:240]`, in the shard index's internal order. It codes the tokens with the frozen 255-context model ([runs/phase13-e13/context-model-255.bin](runs/phase13-e13/context-model-255.bin)) and checks every page.
 - **Tokenizer shortcut.** To save time, a page is first tokenized only up to the last whitespace before character 3,000. That prefix is exact because the tokenizer splits on whitespace first. 1 in 50 pages is also tokenized in full and compared; any difference stops the job. Locally, 26,155 FineWeb pages gave 0 differences against full tokenization.
