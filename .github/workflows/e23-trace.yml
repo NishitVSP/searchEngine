@@ -1,0 +1,85 @@
+name: e23-trace
+
+# E23b production trace (E23.md): on Stage 5's 20 partitions, then on the merged 104.9M shard, E21-Q's frozen budgets and
+# se e23-trace: per query, the eight eligible tail ranges' term bounds, blocks, posting estimates and absolute page
+# intervals, C2's head requests, each term's domain span and the domain-construction time. Compact JSONL only.
+#   gh workflow run e23-trace
+on:
+  workflow_dispatch:
+    inputs:
+      index_run:
+        default: "51045355503"
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL; df -h /
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install ir_datasets numpy lightgbm
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo build --release -q -p se
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: s5idx-*
+          path: /home/runner/big
+          run-id: ${{ inputs.index_run }}
+          github-token: ${{ github.token }}
+      - name: Queries; per partition - tables, routes, budgets, trace
+        run: |
+          set -euo pipefail
+          SE=$PWD/target/release/se; R=$PWD/results; mkdir -p $R
+          { lscpu | grep -E "^Model name|^CPU\(s\)"; free -g | head -2; df -h / | tail -1; } > $R/machine.txt
+          python -I -c '
+          import ir_datasets
+          with open("q.tsv", "w") as f:
+              for i, q in enumerate(ir_datasets.load("msmarco-passage/dev/small").queries_iter()):
+                  if i == 2000: break
+                  f.write(f"{q.query_id}\t{q.text}\n")'
+          ls -d /home/runner/big/s5idx-* | sed 's#.*/##' > $R/order.txt
+          for d in /home/runner/big/s5idx-*; do
+            n=${d##*-}; W=$HOME/w/$n; mkdir -p $W $R/part/$n
+            cp q.tsv $W/q.tsv; cp $d/meta.json $W/
+            $SE kth --index $d --k 10 > /dev/null; $SE kth --index $d --k 200 > /dev/null
+            $SE range-stats --index $d --ranges 64 --min-df 4096 > /dev/null
+            $SE route-features --index $d --queries $W/q.tsv --ranges 64 --out $W/q.feat.jsonl --threads 4 > /dev/null
+            $SE e10-analyze --index $d --queries $W/q.tsv --out $W/q.qt.jsonl
+            cp runs/phase10-e10/router/router.lgb $W/
+            python python/e19b.py policies $W > /dev/null
+            $SE e23-trace --index $d --queries $W/q.tsv --route $W/q.route --budgets $W/budgets-E21-Q.tsv --out $W/trace.jsonl > /dev/null
+            gzip -c $W/trace.jsonl > $R/part/$n/trace.jsonl.gz; cp $W/budgets-E21-Q.tsv $W/q.route $d/meta.json $R/part/$n/
+            ls -l $d > $R/part/$n/files.txt
+            echo "$(date -u +%T) partition $n traced" | tee -a $R/stages.log
+          done
+      - name: Merged shard - merge, tables, routes, budgets, trace
+        run: |
+          set -euo pipefail
+          SE=$PWD/target/release/se; R=$PWD/results; W=$HOME/wm; mkdir -p $W $R/merged
+          srcs=(); for d in /home/runner/big/s5idx-*; do srcs+=("$d"); done
+          $SE merge --index "${srcs[@]}" --out $HOME/m --codec hybrid > $R/merged/index.json
+          rm -rf /home/runner/big
+          $SE kth --index $HOME/m --k 10 > /dev/null; $SE kth --index $HOME/m --k 200 > /dev/null
+          $SE range-stats --index $HOME/m --ranges 64 --min-df 4096 > /dev/null
+          cp q.tsv $W/q.tsv
+          $SE route-features --index $HOME/m --queries $W/q.tsv --ranges 64 --out $W/q.feat.jsonl --threads 4 > /dev/null
+          $SE e10-analyze --index $HOME/m --queries $W/q.tsv --out $W/q.qt.jsonl
+          cp runs/phase10-e10/router/router.lgb $HOME/m/meta.json $W/
+          python python/e19b.py policies $W > $R/merged/policies-stdout.json
+          $SE e23-trace --index $HOME/m --queries $W/q.tsv --route $W/q.route --budgets $W/budgets-E21-Q.tsv --out $W/trace.jsonl > /dev/null
+          gzip -c $W/trace.jsonl > $R/merged/trace.jsonl.gz; cp $W/budgets-*.tsv $W/q.route $W/policies.json $R/merged/
+          ls -l $HOME/m > $R/merged/files.txt
+          echo "$(date -u +%T) merged traced" | tee -a $R/stages.log
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e23-trace-results
+          path: results
+          retention-days: 30

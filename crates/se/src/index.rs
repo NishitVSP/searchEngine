@@ -395,6 +395,92 @@ impl Index {
         (lists, offs)
     }
 
+    /// E23 trace (E23.md, directive 24 Dec §6): for the first `tail` positive-bound ranges after the frozen domain in
+    /// route order (route positions < `max_pos`), each query term's weighted range bound, its blocks, an estimate of
+    /// its postings and the absolute 4 KiB page interval of those blocks (payload and table); plus the pages C2's head
+    /// prefetch requests on the domain and each term's full domain span. Also the time to build the domain.
+    pub fn e23_trace(
+        &self,
+        q: &str,
+        nranges: u32,
+        budget: u32,
+        route: &[u32],
+        tail: usize,
+        max_pos: usize,
+        la: usize,
+    ) -> serde_json::Value {
+        let t0 = std::time::Instant::now();
+        let (lists, _) = self.e17_lists(q);
+        let ub = query::range_bounds(&lists, self.meta.docs, nranges);
+        let domain = query::frozen_domain(&ub, route, budget);
+        let dom_us = t0.elapsed().as_secs_f64() * 1e6;
+        let rl = self.meta.docs.div_ceil(nranges.max(1));
+        let nr = ub.len();
+        let mut tmax: Vec<Vec<u32>> = Vec::with_capacity(lists.len());
+        for (l, _) in &lists {
+            let mut v = vec![0u32; nr];
+            l.range_max(rl, &mut v);
+            tmax.push(v);
+        }
+        let page = |x: usize| x / 4096;
+        let term_pages =
+            |l: &PostingList<'_>, lo: u32, hi: u32| -> Option<(u32, [usize; 2], [usize; 2])> {
+                let (nb, a, z, b0) = l.span(lo, hi)?;
+                let (dabs, tabs) = l.abs_offsets(&self.postings);
+                let t = l.table_bytes(nb);
+                let tstart = tabs + b0 as usize * crate::format::TABLE_ENTRY;
+                Some((
+                    nb,
+                    [page(dabs + a), page(dabs + z.max(a + 1) - 1)],
+                    [page(tstart), page(tstart + t.max(1) - 1)],
+                ))
+            };
+        let mut tail_rows = Vec::new();
+        for (pos, &r) in route.iter().enumerate().take(max_pos) {
+            let r = r as usize;
+            if tail_rows.len() >= tail {
+                break;
+            }
+            if r >= nr || ub[r] == 0 || domain.contains(&r) {
+                continue;
+            }
+            let (lo, hi) = (r as u32 * rl, ((r as u32 + 1) * rl).min(self.meta.docs));
+            let mut terms = Vec::new();
+            for (i, (l, w)) in lists.iter().enumerate() {
+                let u = tmax[i][r] as u64 * *w as u64;
+                match term_pages(l, lo, hi) {
+                    Some((nb, pg, tp)) if u > 0 => terms.push(serde_json::json!({"t": i, "u": u,
+                        "postings": (nb as u64 * crate::codec::BLOCK as u64).min(l.df as u64), "blocks": nb, "pages": pg, "table": tp})),
+                    _ => {}
+                }
+            }
+            tail_rows.push(serde_json::json!({"pos": pos, "r": r, "ub": ub[r], "terms": terms}));
+        }
+        let mut c2 = Vec::new();
+        let mut dom_span = Vec::new();
+        for (i, (l, _)) in lists.iter().enumerate() {
+            for &r in &domain {
+                let (lo, hi) = (r as u32 * rl, ((r as u32 + 1) * rl).min(self.meta.docs));
+                if let Some((_, a, _, _)) = l.span(lo, hi) {
+                    let (dabs, _) = l.abs_offsets(&self.postings);
+                    c2.push(serde_json::json!([
+                        i,
+                        page(dabs + a),
+                        page(dabs + a + la.max(1) - 1)
+                    ]));
+                }
+                if let Some((nb, pg, _)) = term_pages(l, lo, hi) {
+                    dom_span.push(serde_json::json!([i, r, nb, pg]));
+                }
+            }
+        }
+        let terms: Vec<serde_json::Value> = lists
+            .iter()
+            .map(|(l, w)| serde_json::json!({"w": w, "df": l.df, "max": l.max}))
+            .collect();
+        serde_json::json!({"domain": domain, "domain_us": dom_us, "terms": terms, "tail": tail_rows, "c2_heads": c2, "domain_spans": dom_span})
+    }
+
     /// E17: the frozen routed domain of a query (first `budget` route ranges with a non-zero bound).
     pub fn e17_domain(&self, q: &str, nranges: u32, budget: u32, route: &[u32]) -> Vec<usize> {
         let (lists, _) = self.e17_lists(q);

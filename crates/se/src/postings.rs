@@ -114,6 +114,73 @@ impl<'a> PostingList<'a> {
         }
     }
 
+    /// E23 trace: the blocks whose conservative doc interval [previous last + 1, last] meets [lo, hi): their
+    /// count, their payload byte span (offsets into this list's data) and the first such block. A single-block list
+    /// is one block covering everything. None when no block meets the interval.
+    pub fn span(&self, lo: u32, hi: u32) -> Option<(u32, usize, usize, u32)> {
+        if self.df == 0 || lo >= hi {
+            return None;
+        }
+        if self.single() {
+            return Some((1, 0, self.data.len(), 0));
+        }
+        let nb = self.blocks();
+        let (mut a, mut z) = (0u32, nb);
+        while a < z {
+            let mid = (a + z) / 2;
+            if self.block_last(mid) < lo {
+                a = mid + 1;
+            } else {
+                z = mid;
+            }
+        }
+        if a >= nb {
+            return None;
+        }
+        let first_doc = |b: u32| {
+            if b == 0 {
+                0
+            } else {
+                self.block_last(b - 1) + 1
+            }
+        };
+        let mut b = a;
+        while b + 1 < nb && first_doc(b + 1) < hi {
+            b += 1;
+        }
+        if first_doc(a) >= hi {
+            return None;
+        }
+        let off = |b: u32| {
+            let e = self.entry(b);
+            u32::from_le_bytes([e[4], e[5], e[6], e[7]]) as usize
+        };
+        let end = if b + 1 < nb {
+            off(b + 1)
+        } else {
+            self.data.len()
+        };
+        Some((b - a + 1, off(a), end, a))
+    }
+
+    /// The byte offset of this list's data (and of its block table) inside the mapped postings file.
+    pub fn abs_offsets(&self, base: &[u8]) -> (usize, usize) {
+        let b = base.as_ptr() as usize;
+        (
+            self.data.as_ptr() as usize - b,
+            self.table.as_ptr() as usize - b,
+        )
+    }
+
+    /// The size of a block-table entry, for page accounting.
+    pub fn table_bytes(&self, blocks: u32) -> usize {
+        if self.single() {
+            0
+        } else {
+            blocks as usize * TABLE_ENTRY
+        }
+    }
+
     /// Option C2: asks the kernel to start reading `bytes` of this list's data from the first block that can hold
     /// `doc` (the block table is resident metadata; a binary search on the blocks' last doc ids).
     pub fn prefetch_from(&self, doc: u32, bytes: usize) {

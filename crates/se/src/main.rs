@@ -266,6 +266,31 @@ enum Cmd {
         #[arg(long)]
         out: PathBuf,
     },
+    /// E23 trace (crate index e23_trace): per query, the tail ranges' term bounds, blocks and page intervals.
+    E23Trace {
+        #[arg(long)]
+        index: PathBuf,
+        #[arg(long)]
+        queries: PathBuf,
+        #[arg(long)]
+        route: PathBuf,
+        #[arg(long, default_value_t = 64)]
+        ranges: u32,
+        #[arg(long, default_value_t = 4)]
+        budget: u32,
+        /// Per-query budgets ("qid<TAB>budget"), overriding --budget
+        #[arg(long)]
+        budgets: Option<PathBuf>,
+        #[arg(long, default_value_t = 8)]
+        tail: usize,
+        #[arg(long, default_value_t = 24)]
+        max_pos: usize,
+        /// C2's head prefetch size in KB (as SE_LOOKAHEAD_KB)
+        #[arg(long, default_value_t = 32)]
+        lookahead_kb: usize,
+        #[arg(long)]
+        out: PathBuf,
+    },
     /// E20: the coordinator process (crate::e20). Sequential mode times one request at a time against the first worker
     /// and writes the selected sequences; load mode replays an arrival schedule against every worker.
     E20Coord {
@@ -1268,6 +1293,45 @@ fn main() -> Result<()> {
             println!(
                 "{}",
                 serde_json::json!({"queries": n, "m": m, "k": k, "budget": budget, "score_unit": ix.meta.score_unit})
+            );
+        }
+        Cmd::E23Trace {
+            index,
+            queries,
+            route,
+            ranges,
+            budget,
+            budgets,
+            tail,
+            max_pos,
+            lookahead_kb,
+            out,
+        } => {
+            let ix = Index::open(&index)?;
+            let qs = read_queries(&queries)?;
+            let routes = read_routes(&route)?;
+            let mut per_query: HashMap<String, u32> = HashMap::new();
+            if let Some(p) = &budgets {
+                for line in open_lines(p)?.lines() {
+                    let line = line?;
+                    if let Some((qid, b)) = line.split_once('\t') {
+                        per_query.insert(qid.to_string(), b.trim().parse::<u32>()?);
+                    }
+                }
+            }
+            let mut w = BufWriter::new(File::create(&out)?);
+            for (qid, q) in &qs {
+                let r = routes.get(qid).cloned().unwrap_or_default();
+                let b = *per_query.get(qid).unwrap_or(&budget);
+                let mut v = ix.e23_trace(q, ranges, b, &r, tail, max_pos, lookahead_kb * 1024);
+                v["qid"] = serde_json::json!(qid);
+                v["budget"] = serde_json::json!(b);
+                writeln!(w, "{v}")?;
+            }
+            w.flush()?;
+            println!(
+                "{}",
+                serde_json::json!({"queries": qs.len(), "tail": tail, "max_pos": max_pos})
             );
         }
         Cmd::E20Coord {
