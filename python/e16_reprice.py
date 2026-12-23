@@ -1,7 +1,7 @@
 """E13g re-priced with this round's measurements (docs/astra-directive-2026-12-23.md, section 14), in both cost views.
 
 Architectures: A existing E13g (store 257.94 B/page from the 100k sample); C store as measured over all 104.9M pages
-(E13c: 217.02 B/page with one context model per 105M shard); C+ the same plus the index as measured at the
+(E13h: 217.02 B/page with one context model per 105M shard); C+ the same plus the index as measured at the
 production shard size (Stage 5: 345.12 instead of the cost model's 367.2 B/page); B and D add E16's judge (pairs/s and
 the smallest robust GPU count from runs/phase16-e16/price inputs) when given.
   python -B python/e16_reprice.py [JUDGE_PAIRS_S ROBUST_GPUS_CACHE40 ROBUST_GPUS_CACHE30]  -> runs/phase16-e16/reprice.json

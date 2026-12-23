@@ -183,7 +183,7 @@ Disk read at the 2× peak with cache 30%: 3.15 GB/s per server, under the 6 GB/s
 
 **Statement for the report:** E13g is a nominal model-projected candidate at $29,525. It is not robust to the stated sensitivities. A robust version costs about $30.4k (view B) to $32.6k (view A).
 
-## E13c: E13g end to end at 105M pages (rule and predictions fixed 23 Dec 2026, before the run)
+## E13h: E13g end to end at 105M pages (rule and predictions fixed 23 Dec 2026, before the run)
 
 Astra's 23 Dec decision ([docs/astra-directive-2026-12-23.md](docs/astra-directive-2026-12-23.md), section 2) asks for one production-representative end-to-end check before the Stage 5 shard indexes expire (25 Dec, about 11:50 UTC), or none.
 
@@ -195,7 +195,7 @@ Astra's 23 Dec decision ([docs/astra-directive-2026-12-23.md](docs/astra-directi
 
 **What is missing:** the CPU side run together, on real web candidates, with a store too large for memory.
 
-**What E13c runs.** The workflow is [.github/workflows/e13c.yml](.github/workflows/e13c.yml).
+**What E13h runs.** (This run was first committed as "E13c", a name already used above for the 16-token stored span; it was renamed before its results. Its GitHub artifacts keep the e13c / e13prefix / e13shard names.) The workflow is [.github/workflows/e13h.yml](.github/workflows/e13h.yml).
 - **Stores.** Each of the 20 shard runners re-streams its FineWeb files. It tokenizes each page exactly as E13g stores it, `tok(text[:12000])[:240]`, in the shard index's internal order. It codes the tokens with the frozen 255-context model ([runs/phase13-e13/context-model-255.bin](runs/phase13-e13/context-model-255.bin)) and checks every page.
 - **Tokenizer shortcut.** To save time, a page is first tokenized only up to the last whitespace before character 3,000. That prefix is exact because the tokenizer splits on whitespace first. 1 in 50 pages is also tokenized in full and compared; any difference stops the job. Locally, 26,155 FineWeb pages gave 0 differences against full tokenization.
 - **Search.** One runner merges the index, routes the 1,000 MS MARCO dev queries and takes W's top 160 with `--floor`, 4/64 routing and the frozen router.
@@ -215,17 +215,17 @@ Astra's 23 Dec decision ([docs/astra-directive-2026-12-23.md](docs/astra-directi
 
 | # | Quantity | Prediction |
 |---|---|---|
-| C1 | All 20 stores exact (`prefix-check`) and 0 tokenizer-shortcut differences | yes |
-| C2 | Store size over 104.9M pages | 250-266 B/page |
-| C3 | Share of the 160,000 dev pairs whose selection differs from the plain first tokens | 8-30% |
-| C4 | Selection CPU per request (runner EPYC), mean / p99 | 1.5-4 ms / 3-9 ms |
-| C5 | Gather + decode per request, capped, prefetch: mean / p99 | 4-30 ms / 10-80 ms |
-| C6 | Gather + decode per request, capped, serial: mean | 20-120 ms |
-| C7 | 4 KB disk reads per request, capped, prefetch (from `fs_in`) | 100-170 |
-| C8 | W search per query, capped, median of repetitions | 10-20 ms (Stage 5 at its 5% cap: 14.71 ms) |
+| H1 | All 20 stores exact (`prefix-check`) and 0 tokenizer-shortcut differences | yes |
+| H2 | Store size over 104.9M pages | 250-266 B/page |
+| H3 | Share of the 160,000 dev pairs whose selection differs from the plain first tokens | 8-30% |
+| H4 | Selection CPU per request (runner EPYC), mean / p99 | 1.5-4 ms / 3-9 ms |
+| H5 | Gather + decode per request, capped, prefetch: mean / p99 | 4-30 ms / 10-80 ms |
+| H6 | Gather + decode per request, capped, serial: mean | 20-120 ms |
+| H7 | 4 KB disk reads per request, capped, prefetch (from `fs_in`) | 100-170 |
+| H8 | W search per query, capped, median of repetitions | 10-20 ms (Stage 5 at its 5% cap: 14.71 ms) |
 
 **Decision rule:**
 - The cost model charges 2.64 + 2.91 ms of coordinator CPU per miss for decode and selection.
-- If E13c's measured CPU for gather + decode + selection, (user + sys) / requests, is at most twice that, 11.1 ms, the charge stands. The coordinator-×2 robustness case already showed no change in price.
+- If E13h's measured CPU for gather + decode + selection, (user + sys) / requests, is at most twice that, 11.1 ms, the charge stands. The coordinator-×2 robustness case already showed no change in price.
 - Otherwise, every design that uses selection is re-priced with the measured CPU.
 - The read latency, capped and prefetched, is added to the query's latency budget, not to the cost.

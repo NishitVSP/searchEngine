@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# E13c timing: W's search, then E13g's gather + decode + evidence selection of its top 160 pages from the real
+# E13h timing: W's search, then E13g's gather + decode + evidence selection of its top 160 pages from the real
 # context-coded stores, each (repetition, cap, read mode) in its own memory group after the page cache is dropped.
 # Warm-up on other queries (warm.tsv, in-warm/), measured on dev.tsv (in-dev/). Read modes: "serial" reads each page
 # when it is decoded; "prefetch" first asks the kernel for all 160 pages at once (MADV_WILLNEED), as a server would
 # issue them together.
-#   bash scripts/e13c-time.sh SE IDX OUT STORE...   (expects dev.tsv, warm.tsv, rt/{dev,warm}.ltr.route, in-{dev,warm}/)
+#   bash scripts/e13h-time.sh SE IDX OUT STORE...   (expects dev.tsv, warm.tsv, rt/{dev,warm}.ltr.route, in-{dev,warm}/)
 set -euo pipefail
 SE=$1 IDX=$2 OUT=$3; shift 3
 STORES="$*"

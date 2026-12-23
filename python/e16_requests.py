@@ -9,8 +9,8 @@ document tokens (at most 192). Reference logits, where stored, go beside it as "
       v1 passages: W's routed top 160 for DL19, DL20 and the first DEV_QUERIES (300) dev queries; E13g inputs (first
       192 tokens, or lead + evidence within 240 for passages over 192 tokens); reference = W192 logits for the pairs
       whose input is W192's
-  e16_requests.py web  E13C_RESULTS OUT.jsonl
-      FineWeb at 105M: E13c's selected-dev.txt.gz with dev.tsv and requests.tsv (candidate order)
+  e16_requests.py web  E13H_RESULTS OUT.jsonl
+      FineWeb at 105M: E13h's selected-dev.txt.gz with dev.tsv and requests.tsv (candidate order)
   e16_requests.py chunk IN.jsonl OUT.jsonl SIZE
       every request split into microbatches of SIZE candidates (architecture 2)
 """
@@ -124,6 +124,18 @@ def web(res, out):
     print(json.dumps({"requests": n, "pairs": sum(len(v) for v in order.values())}))
 
 
+def syn(out, n="200"):
+    """judge_bench.py's synthetic rows as requests: 29 query and 192 document ids drawn at random, every row full."""
+    import numpy as np
+    rng = np.random.default_rng(10101)
+    with open(out, "w") as f:
+        for i in range(int(n)):
+            q = rng.integers(1000, 29000, 29).tolist()
+            docs = [rng.integers(1000, 29000, 192).tolist() for _ in range(160)]
+            f.write(json.dumps({"set": "syn", "qid": f"s{i}", "q": q, "keys": list(range(160)), "docs": docs}) + "\n")
+    print(json.dumps({"requests": int(n)}))
+
+
 def chunk(src, out, size):
     """Architecture 2's microbatches: each request split into consecutive pieces of SIZE candidates."""
     size, n = int(size), 0
@@ -138,4 +150,4 @@ def chunk(src, out, size):
 
 
 if __name__ == "__main__":
-    {"doc": doc, "pass": passages, "web": web, "chunk": chunk}[sys.argv[1]](*sys.argv[2:])
+    {"doc": doc, "pass": passages, "web": web, "chunk": chunk, "syn": syn}[sys.argv[1]](*sys.argv[2:])

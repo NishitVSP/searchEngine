@@ -1,12 +1,12 @@
-name: e13c
+name: e13h
 
-# E13c (E13-RESULTS.md, "E13c"): E13g end to end at 105M FineWeb pages, on Stage 5's shard indexes. Each shard runner
+# E13h (E13-RESULTS.md, "E13h"): E13g end to end at 105M FineWeb pages, on Stage 5's shard indexes. Each shard runner
 # tokenizes its pages exactly as E13g stores them (first 240 MiniLM tokens), in the index's internal order, builds the
 # context-coded store with the frozen 255-context model and checks every page. One runner joins the index, keeps the 20
 # stores side by side (page ids run on from one to the next, as the merge numbers docs), routes and searches 1,000 MS
 # MARCO dev queries, then times W's search and E13g's gather + decode + evidence selection of the top 160, in one memory
 # group per run capped at the RAM of 46 AX102 (29.44 B/page), page cache dropped first. No GPU: the judge is not run.
-#   gh workflow run e13c                      (-f shards=2 -f limit=20000 for a smoke test of the shard jobs)
+#   gh workflow run e13h                      (-f shards=2 -f limit=20000 for a smoke test of the shard jobs)
 on:
   workflow_dispatch:
     inputs:
@@ -69,7 +69,7 @@ jobs:
           if [ "${{ inputs.limit }}" != 0 ]; then export ALLOW_MISSING=1; fi   # smoke run: unstreamed pages stored empty
           python -I python/fineweb_stream.py --first $(( ${{ matrix.shard }} * 5 )) --count 5 --limit ${{ inputs.limit }} \
               --tmp "$HOME/fwtmp" --homepages /dev/null --stats out/stream.json \
-            | /usr/bin/time -v python python/e13c.py tokens "$HOME/docs.bin" "$HOME/tokens.setk" > out/tokens.json 2> out/tokens.log
+            | /usr/bin/time -v python python/e13h.py tokens "$HOME/docs.bin" "$HOME/tokens.setk" > out/tokens.json 2> out/tokens.log
           mkdir -p prefix
           /usr/bin/time -v ./target/release/se prefix-build --context-model runs/phase13-e13/context-model-255.bin --tokens "$HOME/tokens.setk" \
             --out prefix/prefix.sepx --tokenizer "cross-encoder/ms-marco-MiniLM-L6-v2@fbf9045f293a58fa68636213c5e0cb8a2de5d45e" \
@@ -133,7 +133,7 @@ jobs:
           for s in dev warm; do
             "$SE" search --index "$HOME/m" --queries $s.tsv --threads 4 --k 160 --floor --ranges 64 --budget 4 --route rt/$s.ltr.route --run w160-$s.trec > /dev/null
             "$SE" e10-analyze --index "$HOME/m" --queries $s.tsv --out qt-$s.jsonl
-            python python/e13c.py inputs "$HOME/m" w160-$s.trec qt-$s.jsonl $s.tsv in-$s | tee "$R/inputs-$s.json"
+            python python/e13h.py inputs "$HOME/m" w160-$s.trec qt-$s.jsonl $s.tsv in-$s | tee "$R/inputs-$s.json"
           done
           df -h / | tee -a "$R/machine.txt"
       - uses: actions/download-artifact@v4
@@ -146,15 +146,15 @@ jobs:
           R=$PWD/results; stores=()
           while read -r n; do stores+=("/home/runner/pfx/e13prefix-${n##*-}/prefix.sepx"); done < "$R/order.txt"
           ls -l "$HOME/m" "${stores[@]}" > "$R/files.txt"; df -h / | tee -a "$R/machine.txt"
-          REPS=${{ inputs.reps }} CAPSET="${{ inputs.capset }}" bash scripts/e13c-time.sh "$PWD/target/release/se" "$HOME/m" "$R" "${stores[@]}"
+          REPS=${{ inputs.reps }} CAPSET="${{ inputs.capset }}" bash scripts/e13h-time.sh "$PWD/target/release/se" "$HOME/m" "$R" "${stores[@]}"
           # the selected judge inputs for the dev queries (untimed), for E16's profiling on real web candidates
           ./target/release/se e13-select --store "${stores[@]}" --prefetch --vocab in-dev/vocab.txt --qterms in-dev/qterms.jsonl \
             --requests in-dev/requests.tsv --out selected-dev.txt > "$R/select-export.json"
           gzip -c selected-dev.txt > "$R/selected-dev.txt.gz"; cp in-dev/qterms.jsonl in-dev/requests.tsv dev.tsv "$R/"
-          python python/e13c.py report "$R"
+          python python/e13h.py report "$R"
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: e13c-results
+          name: e13h-results
           path: results
           retention-days: 30

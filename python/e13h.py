@@ -1,4 +1,4 @@
-"""E13c (E13-RESULTS.md, "E13c"): E13g end to end on the 105M-page Stage 5 shard indexes.
+"""E13h (E13-RESULTS.md, "E13h"): E13g end to end on the 105M-page Stage 5 shard indexes.
 
   fineweb_stream.py ... | e13c.py tokens DOCS_BIN OUT.setk     one shard's stored E13g tokens, in the index's doc order
   e13c.py inputs IDX RUN.trec QUERY_TERMS.jsonl QUERIES.tsv OUT_DIR   requests.tsv, qterms.jsonl, vocab.txt

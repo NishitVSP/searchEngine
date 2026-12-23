@@ -1,8 +1,8 @@
 """Storage feasibility (docs/astra-directive-2026-12-23.md, section 10): can E13g's index fleet shrink from 46 AX102 to 44?
 Bytes per page against each fleet size's storage, RAM per page, compute in both cost views and disk bandwidth; and the
 component audit of the bytes per page, as the cost model counts them and as measured.
-  python -B python/e16_storage.py [E13C_SHARD_DIR]  -> runs/phase16-e16/storage.json + tables
-E13C_SHARD_DIR (optional) holds the e13shard-* artifacts (build.json each) for the store's measured size at 105M.
+  python -B python/e16_storage.py [E13H_SHARD_DIR]  -> runs/phase16-e16/storage.json + tables
+E13H_SHARD_DIR (optional) holds the e13shard-* artifacts (build.json each) for the store's measured size at 105M.
 """
 import json
 import math
@@ -85,7 +85,7 @@ def main():
     print("Index measured at 104.9M pages (Stage 5):", {k: round(v, 2) for k, v in meas.items()}, "total", round(out["index_measured_total"], 2))
     print("Store, 100k sample:", {k: round(v, 3) for k, v in store.items()})
     if "store_measured_105M" in out:
-        print("Store measured at 105M (E13c):", {k: round(v, 3) if isinstance(v, float) else v for k, v in out["store_measured_105M"].items()})
+        print("Store measured at 105M (E13h):", {k: round(v, 3) if isinstance(v, float) else v for k, v in out["store_measured_105M"].items()})
     print()
     print("| AX102 | Storage B/page | RAM B/page (100 / 95 / 90%) | Bytes to remove (model) | Disk GB/s/server at peak, cache 40 / 30% |")
     print("|---:|---:|---|---:|---|")
