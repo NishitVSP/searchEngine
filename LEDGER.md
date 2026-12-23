@@ -247,10 +247,11 @@ Key to the "Category" column: **E10** = the original matched-substitution method
 | 255 | E25-DIAG | D5 138M DL22 O320 − O160 | 0.005-0.080 | 0.068 |  | held | Ours | 2cca935 / a052a67 |
 | 256 | E25-DIAG | D6 DL22 J_H gain at depth 320 | +0.000 to +0.030 | +0.036 | above | missed | Ours | a052a67 / 27a7054 |
 | 257 | E25-DIAG | D6 DL21 J_H gain at depth 320 | −0.010 to +0.020 | −0.000 |  | held | Ours | a052a67 / 27a7054 |
+| 258 | E23b replay | X3 queries whose top 160 changes | 8-55% | 88-90% | above | missed | Ours | 2cca935 / (this commit) |
 
 \* The review set the size intervals before the sizes were measured; the sizes were measured before E13.md was committed, in the same commit.
 
-**Totals of evaluated predictions: 257, of which 182 held and 75 missed.** Rows 239-257 are the 24 Dec round: 12 held, 7 missed. Code facts (A1-A3, X1) and the regression invariant R1 are not counted.
+**Totals of evaluated predictions: 258, of which 182 held and 76 missed.** Rows 239-258 are the 24 Dec round: 12 held, 8 missed. Code facts (A1-A3, X1) and the regression invariant R1 are not counted.
 - Rows 1-115: 89 held.
 - This round's rows 116-238: 81 of 123 held. They cover E13h, E15, E16, E17 (with its capped run), E18 and E19, with Astra's predictions marked Review.
 - Most of this round's misses are results better than predicted: E17's CPU savings, E13h's timings and E15's dev gain.
@@ -297,7 +298,7 @@ By category (rows 1-115):
 | Experiment | Predictions | State |
 |---|---|---|
 | E24 store path | S3 sequence changes 0; S4 secondary reads +0-8 ms p99 with one lost primary; S5 nominal 42-46 hosts | e24-store run 51429726897 in progress |
-| E23b production replay | X3 changed sets on 8-55% of queries; X4 CPU 1.02-1.18× | e23b-replay run 51428007884 in progress (B0 CPU is an upper bound) |
+| E23b planned execution | X4 CPU 1.02-1.18× | the generator execution (expand.rs) is not built; the replay's B0 ratio 0.94-1.02 is an order-confounded upper bound |
 | E23b v1 pilot | X5-X9 quality and slopes | not started: needs the 14-shard v1 layout |
 
 Not evaluated in the 24 Dec round: J-P1 and J-P2 (E20b's J2 was not built, since its optimistic bound already failed the bar), D4 (no official duplicate-class mapping), and X4 reads (a requested page is not a physical read).
