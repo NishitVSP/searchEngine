@@ -31,7 +31,15 @@ SERVER, GPU = cm.PRICE["AX102"] * 1.2, cm.PRICE["GEX45"] * 1.2
 COORD = 2.41 + 2.64 + 2.91
 HOST_FROZEN = 1.71 + 2.64 + 2.91          # judge host work in series, frozen reading
 HOST_E16 = 0.79 + 2.64 + 2.91             # with E16's measured assembly (0.79 ms on WEB)
-GRID = (25, 35, 40, 50, 60, 65, 70, 75, 80, 90, 100, 110, 120, 135, 150)
+GRID = (5, 10, 15, 20, 25, 35, 40, 50, 60, 65, 70, 75, 80, 90, 100, 110, 120, 135, 150)   # from 5 (directive 23c section 3.2)
+# directive 23c section 3.3 / 11 corrections (AUDIT-23C.md): FRONTIER_CORRECTED=1 reads time and disk at the effective
+# RAM per page, uses the exact lowest measured RAM cap (FLOOR_BPP, FLOOR_MODEL, FLOOR_READS from V8 if it lowered it),
+# applies each architecture's own read volume, and checks disk bandwidth in view A too
+CORRECTED = os.environ.get("FRONTIER_CORRECTED") == "1"
+FLOOR_BPP = float(os.environ.get("FLOOR_BPP", "26.4996"))
+FLOOR_MODEL = float(os.environ["FLOOR_MODEL"]) if "FLOOR_MODEL" in os.environ else None
+FLOOR_READS = float(os.environ["FLOOR_READS"]) if "FLOOR_READS" in os.environ else None
+DISK_GBS = 6.0
 
 
 def placement_min(bpp, shard_pages=SHARD):
@@ -89,21 +97,37 @@ def bill(arch, view, q, sc, tables):
             r = e10_cost.quote(q, 0.911 * arch["cpu_mult"], extra=extra, throughput=thr, router_ms=COORD, ns=0.322, cache=cache, smt=smt)
         finally:
             cm.INDEX_HW.clear(); cm.INDEX_HW.update(saved)
-        floor = math.ceil(ram_floor * 2 * PAGES / 128e9); floor += floor % 2
+        if CORRECTED:
+            floor = math.ceil(FLOOR_BPP / sc.get("ram_use", 1.0) * 2 * PAGES / 128e9 - 1e-9)
+        else:
+            floor = math.ceil(ram_floor * 2 * PAGES / 128e9)
+        floor += floor % 2
         servers, total, gpus = r["servers"], r["total"], r["judge_gpus"]
         if servers < floor:
             total += (floor - servers) * SERVER; servers = floor
+        if CORRECTED:   # the same physical disk limit as view B, with this architecture's own reads
+            rd = arch.get("read_mb") or v7_cost.V7["W-bpp2944"]["read_mb"] * arch.get("read_mult", 1.0)
+            dneed = math.ceil(NSH * rd * 1e6 * 2 * q * (1 - cache) / 1e9 / DISK_GBS); dneed += dneed % 2
+            if servers < dneed:
+                total += (dneed - servers) * SERVER; servers = dneed
     else:
         name = f"arch {arch['store']:.2f}/{arch['index']:.2f}"
         v7_cost.DESIGNS[name] = ("W", extra, 2143, None, COORD, 0.0)
-        r = v7_cost.price(name, q, cache=cache, smt=smt, judge_thr=thr, cpu_mult=arch["cpu_mult"], ram_floor_bpp=ram_floor)
+        if CORRECTED:
+            r = v7_cost.price(name, q, cache=cache, smt=smt, judge_thr=thr, cpu_mult=arch["cpu_mult"], ram_use=sc.get("ram_use", 1.0),
+                              read_mult=arch.get("read_mult", 1.0), measured_read_mb=arch.get("read_mb"), floor_bpp=FLOOR_BPP,
+                              floor_model=FLOOR_MODEL, floor_reads=FLOOR_READS)
+        else:
+            r = v7_cost.price(name, q, cache=cache, smt=smt, judge_thr=thr, cpu_mult=arch["cpu_mult"], ram_floor_bpp=ram_floor)
         if r is None:
             return None
         servers, total, gpus = r["servers"], r["total"], r["judge_gpus"]
     pmin = placement_min(arch["index"] + 22 + 10 + arch["store"], arch.get("shard_pages", SHARD))
     if pmin and servers < pmin:
         total += (pmin - servers) * SERVER; servers = pmin
-    need = robust_gpus(tables[(thr, arch.get("host_ms", HOST_FROZEN), arch.get("latency_ms", 0.0))], 2 * q * (1 - cache))
+    qt = arch.get("queue_tables", {}).get(str(thr)) if arch.get("queue_tables") else None   # E20: measured two-stage tables
+    table = {int(k): v for k, v in qt.items()} if qt else tables[(thr, arch.get("host_ms", HOST_FROZEN), arch.get("latency_ms", 0.0))]
+    need = robust_gpus(table, 2 * q * (1 - cache))
     if need is None:
         return None
     if need > gpus:
@@ -154,8 +178,16 @@ def main():
         archs = {f"E: A + E16 + E17 + E19 routing (x{e19:.3f})": {**base, "thr": full, "host_ms": HOST_E16, "cpu_mult": e19},
                  "E': E with decode + selection on the coordinator (secondary queue reading)": {**base, "thr": full, "host_ms": 0.79,
                                                                                                  "latency_ms": 2.64 + 2.91, "cpu_mult": e19}}
-    keys = {(a["thr"], a["host_ms"], a.get("latency_ms", 0.0)) for a in archs.values()}
-    keys |= {(2143.0, a["host_ms"], a.get("latency_ms", 0.0)) for a in archs.values()}
+    if os.environ.get("FRONTIER_ARCHS"):   # architectures from a JSON file: name -> overrides of `base` (+ full judge speed)
+        spec = json.loads(Path(os.environ["FRONTIER_ARCHS"]).read_text())
+        archs = {}
+        for n, a in spec.items():
+            a = {**base, "thr": full, "host_ms": HOST_E16, **a}
+            if a.get("thr") == "full":
+                a["thr"] = full
+            archs[n] = a
+    keys = {(a["thr"], a["host_ms"], a.get("latency_ms", 0.0)) for a in archs.values() if not a.get("queue_tables")}
+    keys |= {(2143.0, a["host_ms"], a.get("latency_ms", 0.0)) for a in archs.values() if not a.get("queue_tables")}
     tables = {k: queue_table(k[0], host_ms=k[1], latency_ms=k[2]) for k in sorted(keys)}
     scen = {"nominal": {}, "cache 30%": {"cache": 0.30}, "SMT 1.15": {"smt": 1.15}, "90% usable RAM": {"ram_use": 0.90},
             "judge at 2,143 (no E16 transfer)": {"thr": 2143.0},
@@ -166,7 +198,7 @@ def main():
         for view in ("A", "B"):
             for sn, sc in scen.items():
                 a2 = dict(a)
-                if "thr" in sc and sc["thr"] != a["thr"]:
+                if "thr" in sc and sc["thr"] != a["thr"] and not a.get("queue_tables"):
                     k = (sc["thr"], a["host_ms"], a.get("latency_ms", 0.0))
                     if k not in tables:
                         tables[k] = queue_table(k[0], host_ms=k[1], latency_ms=k[2])
@@ -174,6 +206,15 @@ def main():
                 at50 = bill(a2, view, 50, sc, tables)
                 at100 = bill(a2, view, 100, sc, tables)
                 rec[f"{view} | {sn}"] = {"max_qps": m, "monotone": mono, "at50": at50, "at100": at100}
+        for sn in scen:   # one physical fleet satisfying both views (directive 23c section 3)
+            for at in ("at50", "at100"):
+                xa, xb = rec[f"A | {sn}"][at], rec[f"B | {sn}"][at]
+                if xa and xb:
+                    S, G = max(xa["servers"], xb["servers"]), max(xa["gpus"], xb["gpus"])
+                    tot = max(xa["total"] + (S - xa["servers"]) * SERVER + (G - xa["gpus"]) * GPU,
+                              xb["total"] + (S - xb["servers"]) * SERVER + (G - xb["gpus"]) * GPU)
+                    rec.setdefault(f"both | {sn}", {})[at] = {"total": round(tot), "servers": S, "gpus": G}
+            rec.setdefault(f"both | {sn}", {})["max_qps"] = min(rec[f"A | {sn}"]["max_qps"], rec[f"B | {sn}"]["max_qps"])
         rec["conservative_max_qps_A"] = min(v["max_qps"] for k, v in rec.items() if k.startswith("A |"))
         rec["conservative_max_qps_B"] = min(v["max_qps"] for k, v in rec.items() if k.startswith("B |"))
         rec["nominal_max_qps_both"] = min(rec["A | nominal"]["max_qps"], rec["B | nominal"]["max_qps"])
@@ -190,7 +231,8 @@ def main():
                 continue
             view, sn = k.split(" | ")
             f = lambda b: f"${b['total']:,} ({b['servers']} + {b['gpus']})" if b else "n/a"
-            print(f"| {view} | {sn} | {f(v['at50'])} | {f(v['at100'])} | {v['max_qps']} |")
+            m = v["max_qps"] if v["max_qps"] > 0 else f"< {GRID[0]}"
+            print(f"| {view} | {sn} | {f(v.get('at50'))} | {f(v.get('at100'))} | {m} |")
         print(f"conservative max q/s: A {rec['conservative_max_qps_A']}, B {rec['conservative_max_qps_B']}; nominal (both views) {rec['nominal_max_qps_both']}")
 
 
