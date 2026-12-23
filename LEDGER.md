@@ -163,12 +163,24 @@ Key to the "Category" column: **E10** = the original matched-substitution method
 | 171 | E17 cap | I2 CPU, (shallow + repair) / B0 | 0.45-0.75 | 0.717 |  | held | Ours | 1b6909a / b4ce243 |
 | 172 | E17 cap | I3 median per-query wall ratio | 0.50-0.85 | 0.854 | above | missed | Ours | 1b6909a / b4ce243 |
 | 173 | E17 cap | I4 B0 capped vs uncapped per shard-query | 1.0-2.5× | 3.34× (different CPUs) | above | missed | Ours | 1b6909a / b4ce243 |
+| 174 | E17 105M | J1 m4 CPU ratio, budget 4, capped | 0.40-0.70 | 0.635 |  | held | Ours | b4ce243 / 9706040 |
+| 175 | E17 105M | J2 m16 CPU ratio, budget 4, capped | 0.50-0.75 | 0.698 |  | held | Ours | b4ce243 / 9706040 |
+| 176 | E17 105M | J3 blocks ratio, both m | 0.90-1.05 | 0.781 (m4), 0.944 (m16) | below | missed | Ours | b4ce243 / 9706040 |
+| 177 | E17 105M | J4 B0 CPU vs V7's 8.8 ms | 0.8-1.3× | 1.22× |  | held | Ours | b4ce243 / 9706040 |
+| 178 | E17 105M | J5 m16 ratio, budget 16 / budget 4 | 0.90-1.10 | 1.061 |  | held | Ours | b4ce243 / 9706040 |
+| 179 | E17 105M | J6 B0 CPU, budget 16 / budget 4 | 1.6-2.2 | 2.648 | above | missed | Ours | b4ce243 / 9706040 |
+| 180 | E19 v2 | T1 E, DL21 | 0.620-0.665 | 0.6497 |  | held | Review | f1dee15 / this round |
+| 181 | E19 v2 | T2 E, DL22 | 0.455-0.510 | 0.4837 |  | held | Review | f1dee15 / this round |
+| 182 | E19 v2 | T3 E − A, DL21 / DL22 | +0.015-0.070 / +0.015-0.075 | +0.051 / +0.047 |  | held | Review | f1dee15 / this round |
+| 183 | E19 v2 | T4 E − D, DL21 / DL22 | −0.005-+0.050 / −0.005-+0.060 | +0.087 / +0.041 | above | missed | Review | f1dee15 / this round |
+| 184 | E19 v2 | T5 gap to the whole index | 0.003-0.040 / 0.003-0.045 | 0.0106 / 0.0187 |  | held | Review | f1dee15 / this round |
+| 185 | E19 v2 | T6 E's mean budget per shard-query | 15-23 | 19.6 / 20.7 |  | held | Ours | f1dee15 / this round |
 
 \* The review set the size intervals before the sizes were measured; the sizes were measured before E13.md was committed, in the same commit.
 
-**Totals of evaluated predictions: 173, of which 123 held and 50 missed.**
+**Totals of evaluated predictions: 185, of which 132 held and 53 missed.**
 - Rows 1-115: 89 held.
-- This round's rows 116-173: 34 of 58 held. They cover E13h, E15, E16, E17 (with its capped run), E18 and E19, with Astra's predictions marked Review.
+- This round's rows 116-185: 43 of 70 held. They cover E13h, E15, E16, E17 (with its capped run), E18 and E19, with Astra's predictions marked Review.
 - Most of this round's misses are results better than predicted: E17's CPU savings, E13h's timings and E15's dev gain.
 - The unfavourable misses:
   - E16's laptop throughput (G12);
