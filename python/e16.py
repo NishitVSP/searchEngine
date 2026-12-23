@@ -358,11 +358,11 @@ def bench(reqs_path, out, first, count, reps, *cfgs):
     seq, warm = reqs[first:first + count], reqs[max(0, first - 20):first] or reqs[-20:]
     models = models_for(cfgs)
     judges = {}
-    rows_set = sorted({len(x) for r in reqs for x, _ in [(r.dlen, 0)] if len(x)} | {min(len(r.dlen), 160) for r in reqs})
+    rows_set = sorted({min(len(r.dlen), 160) for r in reqs})     # microbatch row counts a request can give (b = 160)
     for c in cfgs:
         t0 = time.perf_counter()
         j = Judge(c, models)
-        pre = j.precompile(rows_set=[k for k in rows_set if k >= 1][:4] if len(rows_set) <= 4 else (160,))
+        pre = j.precompile(rows_set=rows_set if len(rows_set) <= 4 else rows_set[-1:])
         for r in warm[:3] + seq[:3]:          # first calls: any shape left, timed apart
             j.score(r)
         torch.cuda.synchronize()

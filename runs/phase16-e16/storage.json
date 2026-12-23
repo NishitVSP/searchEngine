@@ -23,6 +23,16 @@
   "group table": 0.09384,
   "context model (one per 105M shard)": 0.07475529067043743
  },
+ "store_measured_105M": {
+  "shards": 20,
+  "pages": 104938071,
+  "bytes_per_page": 218.43449919143262,
+  "payload": 213.8456301145463,
+  "offsets": 2.0,
+  "counts": 1.0,
+  "table": 0.09375106580718451,
+  "context model, once per shard": 1.4951058134087485
+ },
  "fleet": [
   {
    "servers": 40,
