@@ -1,0 +1,20 @@
+{
+ "queries": 400,
+ "caps": {
+  "16": {
+   "changed_queries": 0.7925,
+   "new_entrants_per_query": 17.55,
+   "b0_cpu_ratio_upper_bound": 1.2027091540063695
+  },
+  "48": {
+   "changed_queries": 0.7925,
+   "new_entrants_per_query": 17.6875,
+   "b0_cpu_ratio_upper_bound": 1.199567145327354
+  },
+  "96": {
+   "changed_queries": 0.7925,
+   "new_entrants_per_query": 17.6875,
+   "b0_cpu_ratio_upper_bound": 1.194027423222582
+  }
+ }
+}

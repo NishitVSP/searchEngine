@@ -1,0 +1,28 @@
+{
+ "queries": 400,
+ "relevant": 422,
+ "caps": {
+  "16": {
+   "relevant_entered": 17,
+   "relevant_left": 2,
+   "net": 15,
+   "recall160": 0.6421800947867299,
+   "changed_pools": 0.7925
+  },
+  "48": {
+   "relevant_entered": 17,
+   "relevant_left": 2,
+   "net": 15,
+   "recall160": 0.6421800947867299,
+   "changed_pools": 0.7925
+  },
+  "96": {
+   "relevant_entered": 17,
+   "relevant_left": 2,
+   "net": 15,
+   "recall160": 0.6421800947867299,
+   "changed_pools": 0.7925
+  }
+ },
+ "base_recall160": 0.6066350710900474
+}
