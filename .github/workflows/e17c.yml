@@ -14,6 +14,10 @@ on:
         default: "51045355503"
       depths:
         default: "2 4 8 16 32"
+      budget:
+        default: "4"
+      queries:
+        default: "2000"
 
 permissions:
   contents: read
@@ -47,7 +51,7 @@ jobs:
           import ir_datasets
           with open("q.tsv", "w") as f:
               for i, q in enumerate(ir_datasets.load("msmarco-passage/dev/small").queries_iter()):
-                  if i == 2000: break
+                  if i == ${{ inputs.queries }}: break
                   f.write(f"{q.query_id}\t{q.text}\n")'
           for d in /home/runner/big/s5idx-*; do
             n=${d##*-}; W=$HOME/w/$n; mkdir -p $W
@@ -66,7 +70,7 @@ jobs:
             dirs=()
             for d in /home/runner/big/s5idx-*; do
               n=${d##*-}; W=$HOME/w/$n; D=$HOME/m$m/$n; mkdir -p $D; cp $W/meta.json $D/
-              $SE e17-shard --index $d --queries q.tsv --route $W/q.ltr.route --ranges 64 --budget 4 --m $m --k 160 --reps 3 --floor \
+              $SE e17-shard --index $d --queries q.tsv --route $W/q.ltr.route --ranges 64 --budget ${{ inputs.budget }} --m $m --k 160 --reps 3 --floor \
                 --out $D/e17.jsonl > /dev/null
               dirs+=("$D")
             done
