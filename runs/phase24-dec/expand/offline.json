@@ -1,0 +1,37 @@
+{
+ "partitions": 20,
+ "queries": 1000,
+ "eligible_tail_ranges": 131432,
+ "defect_ranges": 9837,
+ "domain_spans_with_defect": 46526,
+ "tail_ranges_with_ub_at_least_L": 120970,
+ "caps": {
+  "16": {
+   "admitted_per_shard_query": 2.5055,
+   "share_with_admission": 0.76315,
+   "queries_with_any_admission": 0.913,
+   "est_cost_units_per_shard_query": 8.53345,
+   "new_pages_per_shard_query": 1.5266,
+   "page_overlap_share": 0.7937152470457878,
+   "requested_page_ratio_est": 1.0074481408677334
+  },
+  "48": {
+   "admitted_per_shard_query": 3.0275,
+   "share_with_admission": 0.79215,
+   "queries_with_any_admission": 0.935,
+   "est_cost_units_per_shard_query": 14.33965,
+   "new_pages_per_shard_query": 3.22275,
+   "page_overlap_share": 0.689316597738381,
+   "requested_page_ratio_est": 1.0157235005774188
+  },
+  "96": {
+   "admitted_per_shard_query": 3.13245,
+   "share_with_admission": 0.7937,
+   "queries_with_any_admission": 0.935,
+   "est_cost_units_per_shard_query": 16.8787,
+   "new_pages_per_shard_query": 3.97865,
+   "page_overlap_share": 0.6502085833476199,
+   "requested_page_ratio_est": 1.0194114670924979
+  }
+ }
+}

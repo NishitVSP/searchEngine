@@ -87,6 +87,7 @@ def robust_gpus(table, peak_misses):
 
 def bill(arch, view, q, sc, tables):
     extra = arch["store"] + (arch["index"] - cm.Inputs().index_bytes)
+    diag = {}
     cache, smt = sc.get("cache", 0.40), sc.get("smt", 1.31)
     thr = sc.get("thr", arch["thr"])
     ram_floor = 26.50 / sc.get("ram_use", 1.0)
@@ -96,7 +97,7 @@ def bill(arch, view, q, sc, tables):
         saved = dict(cm.INDEX_HW); cm.INDEX_HW.clear(); cm.INDEX_HW["AX102"] = saved["AX102"]
         try:
             r = e10_cost.quote(q, 0.911 * arch["cpu_mult"], extra=extra, throughput=thr, router_ms=COORD, ns=0.322, cache=cache, smt=smt,
-                               profile=PROFILE)
+                               profile=PROFILE, offload_tb=arch.get("offload_tb", 0.0))
         finally:
             cm.INDEX_HW.clear(); cm.INDEX_HW.update(saved)
         if CORRECTED:
@@ -105,11 +106,13 @@ def bill(arch, view, q, sc, tables):
             floor = math.ceil(ram_floor * 2 * PAGES / 128e9)
         floor += floor % 2
         servers, total, gpus = r["servers"], r["total"], r["judge_gpus"]
+        diag.update({"quote_servers": servers, "ram_floor": floor, "routers": r["routers"]})
         if servers < floor:
             total += (floor - servers) * SERVER; servers = floor
         if CORRECTED:   # the same physical disk limit as view B, with this architecture's own reads
             rd = arch.get("read_mb") or v7_cost.V7["W-bpp2944"]["read_mb"] * arch.get("read_mult", 1.0)
             dneed = math.ceil(NSH * rd * 1e6 * 2 * q * (1 - cache) / 1e9 / DISK_GBS); dneed += dneed % 2
+            diag["disk_need"] = dneed
             if servers < dneed:
                 total += (dneed - servers) * SERVER; servers = dneed
     else:
@@ -118,14 +121,18 @@ def bill(arch, view, q, sc, tables):
         if CORRECTED:
             r = v7_cost.price(name, q, cache=cache, smt=smt, judge_thr=thr, cpu_mult=arch["cpu_mult"], ram_use=sc.get("ram_use", 1.0),
                               read_mult=arch.get("read_mult", 1.0), measured_read_mb=arch.get("read_mb"), floor_bpp=FLOOR_BPP,
-                              floor_model=FLOOR_MODEL, floor_reads=FLOOR_READS, profile=PROFILE)
+                              floor_model=FLOOR_MODEL, floor_reads=FLOOR_READS, profile=PROFILE, offload_tb=arch.get("offload_tb", 0.0))
         else:
             r = v7_cost.price(name, q, cache=cache, smt=smt, judge_thr=thr, cpu_mult=arch["cpu_mult"], ram_floor_bpp=ram_floor,
                               profile=PROFILE)
         if r is None:
             return None
         servers, total, gpus = r["servers"], r["total"], r["judge_gpus"]
+        diag.update({k: r[k] for k in ("binding", "cpu_servers", "ram_servers", "disk_servers") if k in r})
     pmin = placement_min(arch["index"] + 22 + 10 + arch["store"], arch.get("shard_pages", SHARD))
+    if arch.get("placement_hosts"):          # E24: independent evidence placement (backups on the coordinators)
+        pmin = arch["placement_hosts"]
+    diag["servers_before_placement"] = servers
     if pmin and servers < pmin:
         total += (pmin - servers) * SERVER; servers = pmin
     qt = arch.get("queue_tables", {}).get(str(thr)) if arch.get("queue_tables") else None   # E20: measured two-stage tables
@@ -133,9 +140,10 @@ def bill(arch, view, q, sc, tables):
     need = robust_gpus(table, 2 * q * (1 - cache))
     if need is None:
         return None
+    diag["gpus_billed_by_model"], diag["gpus_queue_need"] = gpus, need
     if need > gpus:
         total += (need - gpus) * GPU; gpus = need
-    return {"total": round(total), "total_exact": total, "servers": servers, "gpus": gpus, "placement_min": pmin}
+    return {"total": round(total), "total_exact": total, "servers": servers, "gpus": gpus, "placement_min": pmin, **diag}
 
 
 def max_qps(arch, view, sc, tables):

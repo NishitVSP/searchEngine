@@ -49,6 +49,7 @@ class Inputs:
                                     # a 4-vCPU runner, x2 for 16 cores
     replicas: int = 2
     nvme_fill: float = 0.75
+    offload_tb: float = 0.0     # E24: index-fleet bytes held instead on the (already billed) coordinators' NVMe
     hdd_fill: float = 0.80
     refresh_days: float = 180
     head_refresh_days: float = 30
@@ -135,7 +136,7 @@ def bill(p: Inputs):
     cores = p.qps * (1 - p.cache_hit) * p.probe_frac * p.pages * p.ns_per_doc * p.lsr_ns_mult * 1e-9 / p.cpu_util
     options = []
     for hw, (tb, c) in INDEX_HW.items():
-        by_disk = math.ceil(index_tb / (tb * p.nvme_fill))
+        by_disk = math.ceil(max(0.0, index_tb - p.offload_tb) / (tb * p.nvme_fill))
         by_cpu = math.ceil(cores / (c * p.smt_gain))
         n = max(by_disk, by_cpu)
         n += (-n) % p.replicas
