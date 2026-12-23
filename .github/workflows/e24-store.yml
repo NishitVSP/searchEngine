@@ -63,7 +63,7 @@ jobs:
                   d.append(h.hexdigest())
               print(s["id"], s["name"], d[0], d[1], "same" if d[0] == d[1] else "DIFFERENT", sep="\t")
           PY
-          ! grep -q DIFFERENT $R/digests.tsv
+          if grep -q DIFFERENT $R/digests.tsv; then echo 'copy digest mismatch'; exit 1; fi
           python3 - $R/manifest.json $SE <<'PY' > $R/pages.json
           import json, subprocess, sys
           m = json.load(open(sys.argv[1]))
@@ -106,9 +106,9 @@ jobs:
           done
           # rebuild / scan contention: two copies streamed and a 4 GB rebuild write during the run
           start_all; cold
-          ( cat /home/runner/copy/3.sepx /home/runner/copy/8.sepx > /dev/null; dd if=/dev/zero of=/home/runner/rebuild.tmp bs=16M count=256 oflag=direct status=none ) &
+          ( cat /home/runner/copy/3.sepx /home/runner/copy/8.sepx > /dev/null; dd if=/dev/zero of=/home/runner/rebuild.tmp bs=16M count=256 oflag=direct status=none || dd if=/dev/zero of=/home/runner/rebuild.tmp bs=16M count=256 status=none || true ) &
           run e13h-healthy-rebuild e13h
-          wait; rm -f /home/runner/rebuild.tmp
+          wait || true; rm -f /home/runner/rebuild.tmp
           # the coordinator-held backup: store 19's primary owner (4) down, served by owner 5
           kill ${PID[4]}; cold; run e13h-primary4-down-coordinator-backup e13h
           stop_all
