@@ -133,6 +133,17 @@ Key to the "Category" column: **E10** = the original matched-substitution method
 | 143 | E16 | G9 compile speedup / compile time / max diff | 1.00-1.30× / 30-300 s / ≤ 0.05 | 1.11 / 163 s cold / 0.0195 | | held | Ours | af3e8a0 / 7284338 |
 | 144 | E16 | G10 overlap sustained speedup | 1.00-1.12× | 1.017 | | held | Ours | af3e8a0 / 7284338 |
 
+| 145 | E16 (WEB, held out) | G11 opt vs base, sustained | 1.10-1.45× | 1.267 | | held | Ours | af3e8a0 / f1b0105 |
+| 146 | E16 (WEB) | G12 laptop pairs/s: base / opt | 1,500-1,700 / 1,750-2,350 | 1,347 / 1,706 | below | missed | Ours | af3e8a0 / f1b0105 |
+| 147 | E16 (WEB) | G13 opt p99 per request vs base | ≤ 10% worse | 97.6 vs 125.3 ms (better) | | held | Ours | af3e8a0 / f1b0105 |
+| 148 | E16 | G17 every kept config within 0.001; DL20 document gate holds | yes | DOC: DL20 −0.00015; PASS: DL19 +0.00046; gate holds (0.59130 > 0.5896) | | held | Ours | af3e8a0 / 7284338 |
+| 149 | E17c | exact agreement with the routed reference | 100% | 10,000 / 10,000 (canonical reference) | | held | Review | e2480b8 / 48b9256 |
+| 150 | E17c | ranked doc-id mismatches | 0 | 0 against the canonical reference | | held | Review | e2480b8 / 48b9256 |
+| 151 | E17c | extra judge evaluations / page passes / persistent bytes | 0 / 0 / 0 | 0 / 0 / 0 | | held | Review | e2480b8 / 48b9256 |
+| 152 | E17c | first-stage CPU vs local 160 (about 14 shards, m near 23) | 0.70-1.05× | 0.522 (20 shards, m = 16) | below | missed | Review | e2480b8 / 48b9256 |
+| 153 | E17c | share of shards repaired | 0-35% | 2.1% | | held | Review | e2480b8 / 48b9256 |
+| 154 | E17c | fewer fully scored documents | 5-40% | 53.7% | above | missed | Review | e2480b8 / 48b9256 |
+
 \* The review set the size intervals before the sizes were measured; the sizes were measured before E13.md was committed, in the same commit.
 
 **Totals of evaluated predictions: 115, of which 89 held and 26 missed.** By category:

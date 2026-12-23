@@ -28,6 +28,8 @@ NSH = math.ceil(PAGES / SHARD)
 USABLE = 3.84e12 * 0.75
 SERVER, GPU = cm.PRICE["AX102"] * 1.2, cm.PRICE["GEX45"] * 1.2
 COORD = 2.41 + 2.64 + 2.91
+HOST_FROZEN = 1.71 + 2.64 + 2.91          # judge host work in series, frozen reading
+HOST_E16 = 0.79 + 2.64 + 2.91             # with E16's measured assembly (0.79 ms on WEB)
 GRID = (25, 35, 40, 50, 60, 65, 70, 75, 80, 90, 100, 110, 120, 135, 150)
 
 
@@ -92,7 +94,7 @@ def bill(arch, view, q, sc, tables):
     pmin = placement_min(arch["index"] + 22 + 10 + arch["store"], arch.get("shard_pages", SHARD))
     if pmin and servers < pmin:
         total += (pmin - servers) * SERVER; servers = pmin
-    need = robust_gpus(tables[thr], 2 * q * (1 - cache))
+    need = robust_gpus(tables[(thr, arch.get("host_ms", HOST_FROZEN))], 2 * q * (1 - cache))
     if need is None:
         return None
     if need > gpus:
@@ -123,27 +125,38 @@ def max_qps(arch, view, sc, tables):
 
 
 def main():
-    thrs = sorted({2143.0, *[float(x) for x in sys.argv[1:]]})
-    tables = {t: queue_table(t) for t in thrs}
+    s_gpu = float(sys.argv[1]) if len(sys.argv) > 1 else 1.0          # E16's measured GPU-part speedup on WEB
+    e17 = float(sys.argv[2]) if len(sys.argv) > 2 else 1.0            # E17's measured first-stage CPU ratio
+    e15 = float(sys.argv[3]) if len(sys.argv) > 3 else 1.0            # E15's pooled first-stage CPU ratio
+    full = round(2143.0 * s_gpu, 1)
+    base = {"store": 258.344, "index": 345.12}
     archs = {
-        "E13g, cost-model index, store 258.34 (measured at 105M)": {"store": 258.344, "index": 367.2, "thr": 2143.0, "cpu_mult": 1.0},
-        "E13g, index and store measured at 105M": {"store": 258.344, "index": 345.12, "thr": 2143.0, "cpu_mult": 1.0},
-        "E13g, half-size shards (cost-model index)": {"store": 258.344, "index": 367.2, "thr": 2143.0, "cpu_mult": 1.0, "shard_pages": SHARD / 2},
+        "A: E13g (index and store measured at 105M), judge 2,143": {**base, "thr": 2143.0, "host_ms": HOST_FROZEN, "cpu_mult": 1.0},
+        "A': E13g, cost-model index (367.2), half-size shards": {"store": 258.344, "index": 367.2, "thr": 2143.0, "host_ms": HOST_FROZEN,
+                                                                "cpu_mult": 1.0, "shard_pages": SHARD / 2},
+        f"B: A + E16 judge ({full:,.0f} pairs/s, full transfer)": {**base, "thr": full, "host_ms": HOST_E16, "cpu_mult": 1.0},
+        f"C: A + E17 (first stage x{e17})": {**base, "thr": 2143.0, "host_ms": HOST_FROZEN, "cpu_mult": e17},
+        f"D: A + E16 + E17 + E15 (x{e17 * e15:.3f})": {**base, "thr": full, "host_ms": HOST_E16, "cpu_mult": e17 * e15},
     }
-    for t in thrs:
-        if t != 2143.0:
-            archs[f"E13g + E16 judge ({t:,.0f} pairs/s), measured index"] = {"store": 258.344, "index": 345.12, "thr": t, "cpu_mult": 1.0}
+    keys = {(a["thr"], a["host_ms"]) for a in archs.values()} | {(2143.0, HOST_E16)}
+    tables = {k: queue_table(k[0], host_ms=k[1]) for k in sorted(keys)}
     scen = {"nominal": {}, "cache 30%": {"cache": 0.30}, "SMT 1.15": {"smt": 1.15}, "90% usable RAM": {"ram_use": 0.90},
             "judge at 2,143 (no E16 transfer)": {"thr": 2143.0},
             "combined (cache 30%, SMT 1.15, 90% RAM, 2,143)": {"cache": 0.30, "smt": 1.15, "ram_use": 0.90, "thr": 2143.0}}
-    out = {"queue_tables": {str(t): v for t, v in tables.items()}, "archs": {}}
+    out = {"inputs": {"e16_gpu_speedup": s_gpu, "e17_cpu": e17, "e15_cpu": e15}, "queue_tables": {f"{k[0]}|{k[1]}": v for k, v in tables.items()}, "archs": {}}
     for an, a in archs.items():
         rec = {}
         for view in ("A", "B"):
             for sn, sc in scen.items():
-                m, mono, rows = max_qps(a, view, sc, tables)
-                at50 = bill(a, view, 50, sc, tables)
-                rec[f"{view} | {sn}"] = {"max_qps": m, "monotone": mono, "at50": at50}
+                a2 = dict(a)
+                if "thr" in sc and sc["thr"] != a["thr"]:
+                    a2["host_ms"] = a["host_ms"]                     # same host work, slower judge
+                    if (sc["thr"], a["host_ms"]) not in tables:
+                        tables[(sc["thr"], a["host_ms"])] = queue_table(sc["thr"], host_ms=a["host_ms"])
+                m, mono, rows = max_qps(a2, view, sc, tables)
+                at50 = bill(a2, view, 50, sc, tables)
+                at100 = bill(a2, view, 100, sc, tables)
+                rec[f"{view} | {sn}"] = {"max_qps": m, "monotone": mono, "at50": at50, "at100": at100}
         rec["conservative_max_qps_A"] = min(v["max_qps"] for k, v in rec.items() if k.startswith("A |"))
         rec["conservative_max_qps_B"] = min(v["max_qps"] for k, v in rec.items() if k.startswith("B |"))
         rec["nominal_max_qps_both"] = min(rec["A | nominal"]["max_qps"], rec["B | nominal"]["max_qps"])
@@ -152,15 +165,14 @@ def main():
     (ROOT / "runs/phase16-e16/frontier.json").write_text(json.dumps(out, indent=1))
     for an, rec in out["archs"].items():
         print(f"\n### {an}")
-        print("| View | Scenario | Bill at 50 q/s (servers + GPUs) | Highest average q/s under $30k |")
-        print("|---|---|---|---:|")
+        print("| View | Scenario | Bill at 50 q/s (servers + GPUs) | Bill at 100 q/s | Highest average q/s under $30k |")
+        print("|---|---|---|---|---:|")
         for k, v in rec.items():
             if " | " not in k:
                 continue
             view, sn = k.split(" | ")
-            b = v["at50"]
-            bs = f"${b['total']:,} ({b['servers']} + {b['gpus']})" if b else "n/a"
-            print(f"| {view} | {sn} | {bs} | {v['max_qps']} |")
+            f = lambda b: f"${b['total']:,} ({b['servers']} + {b['gpus']})" if b else "n/a"
+            print(f"| {view} | {sn} | {f(v['at50'])} | {f(v['at100'])} | {v['max_qps']} |")
         print(f"conservative max q/s: A {rec['conservative_max_qps_A']}, B {rec['conservative_max_qps_B']}; nominal (both views) {rec['nominal_max_qps_both']}")
 
 
