@@ -131,7 +131,7 @@ def judge(out, texts, part, parts):
     from e10_models import JUDGE, JUDGE_REV
     out = Path(out)
     part, parts = int(part), int(parts)
-    torch.set_num_threads(4)
+    torch.set_num_threads(int(__import__('os').environ.get('JUDGE_THREADS', '4')))
     tok = AutoTokenizer.from_pretrained(JUDGE, revision=JUDGE_REV)
     model = AutoModelForSequenceClassification.from_pretrained(JUDGE, revision=JUDGE_REV).eval()
     sep = tok.convert_tokens_to_ids(e13.SEP_TOKEN)
