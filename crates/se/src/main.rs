@@ -256,8 +256,8 @@ enum Cmd {
         reps: usize,
         #[arg(long)]
         floor: bool,
-        /// Run only "b0" or only "shallow" (separate processes for I/O accounting); also skips the untimed
-        /// reference. Default: both, interleaved.
+        /// Run only "b0" or only "shallow" (separate processes for I/O accounting); any other value runs both,
+        /// interleaved. Any value skips the untimed tie-complete reference. Default: both, with the reference.
         #[arg(long)]
         only: Option<String>,
         #[arg(long)]
