@@ -263,11 +263,11 @@ Key to the "Category" column: **E10** = the original matched-substitution method
 | 271 | E23b control | Q+3 B0 evaluated vs Q | 1.15-1.35× | 1.195× |  | held | Ours | b72486e / 506c6fc |
 | 272 | E23 v2 transfer | Q3 − Q DL21 nDCG@10 | +0.000 to +0.025 | +0.0265 | above | missed | Ours | 988c793 / 89a7a81 |
 | 273 | E23 v2 transfer | Q3 − Q DL22 nDCG@10 | −0.005 to +0.015 | +0.0020 |  | held | Ours | 988c793 / 89a7a81 |
-| 274 | E21-λ control | mean budget over Q at λ×0.5 | +1 to +6 | +4.49 |  | held | Ours | 87bc5ba / (lambda commit) |
-| 275 | E21-λ control | mean budget over Q at λ×0.75 | +0.5 to +4 | +2.04 |  | held | Ours | 87bc5ba / (lambda commit) |
-| 276 | E21-λ control | (λ×0.5) − (Q+3) dev MRR@10 | −0.006 to +0.006 | −0.0056 |  | held | Ours | 87bc5ba / (lambda commit) |
-| 277 | E21-λ control | (λ×0.5) − (Q+3) DL19 nDCG@10 | −0.015 to +0.015 | +0.0153 | above | missed | Ours | 87bc5ba / (lambda commit) |
-| 278 | E21-λ control | (λ×0.5) − (Q+3) DL20 nDCG@10 | −0.015 to +0.015 | +0.0019 |  | held | Ours | 87bc5ba / (lambda commit) |
+| 274 | E21-λ control | mean budget over Q at λ×0.5 | +1 to +6 | +4.49 |  | held | Ours | 87bc5ba / 0f3355a |
+| 275 | E21-λ control | mean budget over Q at λ×0.75 | +0.5 to +4 | +2.04 |  | held | Ours | 87bc5ba / 0f3355a |
+| 276 | E21-λ control | (λ×0.5) − (Q+3) dev MRR@10 | −0.006 to +0.006 | −0.0056 |  | held | Ours | 87bc5ba / 0f3355a |
+| 277 | E21-λ control | (λ×0.5) − (Q+3) DL19 nDCG@10 | −0.015 to +0.015 | +0.0153 | above | missed | Ours | 87bc5ba / 0f3355a |
+| 278 | E21-λ control | (λ×0.5) − (Q+3) DL20 nDCG@10 | −0.015 to +0.015 | +0.0019 |  | held | Ours | 87bc5ba / 0f3355a |
 
 \* The review set the size intervals before the sizes were measured; the sizes were measured before E13.md was committed, in the same commit.
 
