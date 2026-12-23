@@ -123,5 +123,61 @@ def report(out, s, cap, qrels):
     print(json.dumps(rec))
 
 
+def gather_one(out, s, name, *xdirs):
+    """Runs for one more pool (b0-<name>.jsonl) and the pairs not judged yet (pairs-new.tsv)."""
+    out = Path(out)
+    meta = [json.loads((Path(d) / "meta.json").read_text()) for d in xdirs]
+    sets = [load(d, f"b0-{name}.jsonl") for d in xdirs]
+    have = {tuple(l.rstrip("\n").split("\t")) for l in open(out / "pairs.tsv")}
+    new = set()
+    with open(out / "runs" / f"{name}-{s}.trec", "w") as f:
+        for q in sorted(sets[0]):
+            for r, d in enumerate(top(sets, meta, q)):
+                f.write(f"{q} Q0 {d} {r + 1} {K - r} {name}\n")
+                if (s, q, d) not in have:
+                    new.add((s, q, d))
+    with open(out / "pairs-new.tsv", "a") as f:
+        for p in sorted(new):
+            f.write("\t".join(p) + "\n")
+    print(json.dumps({"set": s, "pool": name, "new_pairs": len(new)}))
+
+
+def compare_pools(out, s, a_name, b_name, qrels):
+    """Paired judged difference b - a (as report), into trial-<b>-vs-<a>.json."""
+    out = Path(out)
+    rel = defaultdict(dict)
+    for l in open(qrels):
+        q, _, d, g = l.split()
+        rel[q][d] = int(g)
+    logit = {}
+    for f in sorted(out.glob("judge-*.tsv")):
+        for l in open(f):
+            ss, q, d, z = l.split()
+            if ss == s:
+                logit[(q, d)] = float(z)
+    def runs(name):
+        r = defaultdict(list)
+        for l in open(out / "runs" / f"{name}-{s}.trec"):
+            q, _, d, rank, *_ = l.split()
+            r[q].append((int(rank), d))
+        return {q: [d for _, d in sorted(v)] for q, v in r.items()}
+    A, B = runs(a_name), runs(b_name)
+    qs = sorted(q for q in A if q in rel)
+    judged = lambda pool, q: [pool[i] for i in sorted(range(len(pool)), key=lambda j: (-logit[(q, pool[j])], j))]
+    ja = np.array([metric(judged(A[q], q), rel[q], s) for q in qs])
+    jb = np.array([metric(judged(B[q], q), rel[q], s) for q in qs])
+    d = jb - ja
+    rng = np.random.default_rng(2405)
+    bs = [d[rng.integers(0, len(d), len(d))].mean() for _ in range(10000)]
+    rec = {"set": s, "a": a_name, "b": b_name, "queries": len(qs), "a_mean": float(ja.mean()), "b_mean": float(jb.mean()),
+           "diff": float(d.mean()), "ci95": [float(np.quantile(bs, .025)), float(np.quantile(bs, .975))],
+           "wins": int((d > 0).sum()), "losses": int((d < 0).sum())}
+    p = out / f"trial-{b_name}-vs-{a_name}.json"
+    allr = json.loads(p.read_text()) if p.exists() else {}
+    allr[s] = rec
+    p.write_text(json.dumps(allr, indent=1))
+    print(json.dumps(rec))
+
+
 if __name__ == "__main__":
-    {"gather": gather, "texts": texts, "report": report}[sys.argv[1]](*sys.argv[2:])
+    {"gather": gather, "gather_one": gather_one, "texts": texts, "report": report, "compare_pools": compare_pools}[sys.argv[1]](*sys.argv[2:])

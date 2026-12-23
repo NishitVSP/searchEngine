@@ -287,5 +287,25 @@ def relevance(out, qrels, *dirs):
     print(json.dumps(res, indent=1))
 
 
+def prefix(plans, wdir, part, cap):
+    """Control C-prefix: the same number of extra ranges as `routes` admits, taken in plain route order (original
+    route, budget b + n): budgets-p<cap>.tsv in WDIR."""
+    w, cap = Path(wdir), int(cap)
+    adm = {}
+    with gzip.open(plans, "rt") as f:
+        for l in f:
+            r = json.loads(l)
+            if r["p"] == str(part) and r["cap"] == cap:
+                adm[r["q"]] = r["ranges"]
+    bud = dict(l.split() for l in open(w / "budgets-E21-Q.tsv"))
+    with open(w / f"budgets-p{cap}.tsv", "w") as fb:
+        for l in open(w / "q.route"):
+            q, rs = l.rstrip("\n").split("\t")
+            order = [int(x) for x in rs.split(",")]
+            b = int(bud.get(q, 4))
+            n = len([r for r in adm.get(q, []) if r not in order[:b]])
+            fb.write(f"{q}\t{b + n}\n")
+
+
 if __name__ == "__main__":
-    {"test": test, "offline": offline, "routes": routes, "compare": compare, "relevance": relevance}[sys.argv[1]](*sys.argv[2:])
+    {"test": test, "offline": offline, "routes": routes, "prefix": prefix, "compare": compare, "relevance": relevance}[sys.argv[1]](*sys.argv[2:])
