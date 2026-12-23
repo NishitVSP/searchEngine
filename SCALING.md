@@ -171,9 +171,10 @@ Below 10B pages, the bill is mostly the parts that do not grow with N: judge GPU
 **Routing budget (B0), CPU and physical reads against the budget b:**
 - CPU(b) / CPU(4) = 1.006 (b/4)^0.669 (fitted on b ∈ {4, 16, 24, 32, 48}). Memory-resident at 8.8M, the exponent was 0.46.
 - Physical reads (memory group, readahead included): R(b) = 1.06 × 3.07 MB × (b/4)^0.747.
-- So **reads, not CPU, bind first**:
-  - the 46-server disk ceiling of 4.83 MB per shard-query at a 40% cache is reached near b ≈ 6.5;
-  - CPU reaches its 1.04× ceiling near b ≈ 7.8 with E17 m = 16.
+- With E17 m = 16, **reads and CPU reach their 46-server ceilings at about the same budget, b ≈ 7**:
+  - the disk ceiling of 4.83 MB per shard-query (at a 40% cache) at b ≈ 7.3;
+  - the 1.04× CPU ceiling at b ≈ 7.2.
+  - Measured at fixed 8: 1.068× CPU and 5.22 MB, both just over.
 
 **E17 (certified shallow), against B0 at the same budget:**
 
