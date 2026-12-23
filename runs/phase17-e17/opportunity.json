@@ -1,0 +1,75 @@
+{
+ "shards": 20,
+ "queries": 1000,
+ "depth_ratio": {
+  "2": {
+   "median_over_shards_of_median_ratio": 0.2973943277849671,
+   "total_cpu_ratio": 0.34112601113060176,
+   "ms_per_shard_query": 0.40258845499999996
+  },
+  "4": {
+   "median_over_shards_of_median_ratio": 0.3425286451450657,
+   "total_cpu_ratio": 0.38988805551826594,
+   "ms_per_shard_query": 0.46013621000000005
+  },
+  "8": {
+   "median_over_shards_of_median_ratio": 0.40478031876887777,
+   "total_cpu_ratio": 0.4561740871709056,
+   "ms_per_shard_query": 0.53836534
+  },
+  "16": {
+   "median_over_shards_of_median_ratio": 0.4634929996591566,
+   "total_cpu_ratio": 0.5163158530726273,
+   "ms_per_shard_query": 0.60934316
+  },
+  "32": {
+   "median_over_shards_of_median_ratio": 0.5605238669514974,
+   "total_cpu_ratio": 0.6089253409911117,
+   "ms_per_shard_query": 0.71863858
+  },
+  "160": {
+   "median_over_shards_of_median_ratio": 1.0,
+   "total_cpu_ratio": 1.0,
+   "ms_per_shard_query": 1.18017519
+  }
+ },
+ "m": {
+  "2": {
+   "repair_share_mean": 1.0,
+   "repair_share_p95": 1.0,
+   "projected_cpu_ratio": 1.3411260111306018,
+   "projected_cpu_ratio_median_query": 1.3554664008707258,
+   "no_repair_lower_bound_ratio": 0.34112601113060176
+  },
+  "4": {
+   "repair_share_mean": 1.0,
+   "repair_share_p95": 1.0,
+   "projected_cpu_ratio": 1.3898880555182656,
+   "projected_cpu_ratio_median_query": 1.4111004455583829,
+   "no_repair_lower_bound_ratio": 0.38988805551826594
+  },
+  "8": {
+   "repair_share_mean": 1.0,
+   "repair_share_p95": 1.0,
+   "projected_cpu_ratio": 1.4561740871709052,
+   "projected_cpu_ratio_median_query": 1.486287778380658,
+   "no_repair_lower_bound_ratio": 0.4561740871709056
+  },
+  "16": {
+   "repair_share_mean": 0.024149999999999998,
+   "repair_share_p95": 0.1,
+   "projected_cpu_ratio": 0.5338133442713704,
+   "projected_cpu_ratio_median_query": 0.5773784305884422,
+   "no_repair_lower_bound_ratio": 0.5163158530726273
+  },
+  "32": {
+   "repair_share_mean": 0.0034500000000000004,
+   "repair_share_p95": 0.0,
+   "projected_cpu_ratio": 0.6101834296313244,
+   "projected_cpu_ratio_median_query": 0.6643510420599437,
+   "no_repair_lower_bound_ratio": 0.6089253409911117
+  }
+ },
+ "shards_with_a_global_winner_mean": 19.878,
+ "heuristic_m": 16
+}
