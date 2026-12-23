@@ -21,7 +21,8 @@ def main():
     tables = {str(FULL): q20["GEX45, full transfer"], str(HALF): q20["GEX45, half transfer"], str(NONE): q20["GEX45, none transfer"]} if q20 else None
     archs = {}
     for label, cfg in (("D (E15 policy, E17 m=16)", "D-m16"), ("E (E19 policy, E17 m=16)", "E-m16"), ("F (fixed 16, E17 m=16)", "fixed16-m16"),
-                       ("fixed 4, E17 m=16", "fixed4-m16"), ("E21-Q, E17 m=16", "E21-Q-m16"), ("E21-Q30, E17 m=16", "E21-Q30-m16")):
+                       ("fixed 4, E17 m=16", "fixed4-m16"), ("E21-Q, E17 m=16", "E21-Q-m16"), ("E21-Q30, E17 m=16", "E21-Q30-m16"),
+                       ("E21-Q, E17 m=4", "E21-Q-m4"), ("E21-Q, E17 m=4, C2 lookahead-heads", "E21-Q-m4@lookahead-heads")):
         if cfg not in e19b:
             continue
         c = e19b[cfg]

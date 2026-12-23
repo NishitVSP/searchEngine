@@ -28,6 +28,8 @@ Its highest nominal load under $30k is **53.4 q/s**.
 
 **Not robust:** a 30% cache costs $31,595 (disk), and no transfer of E16's speedup to the GEX45 costs $30,127.
 
+**Update after the I/O pilot** (E17.md §11a). At m = 4, the production heuristic for 953 shards, with option C2 prefetch adopted for it, E21-Q reads 2.26 MB per shard-query (CPU 0.89×, p99 unchanged). A 30% cache then costs **$30,127 (46 + 8)**: the 8th GPU, not disk. The frozen m = 16 pricing stays primary.
+
 **Not met:** the 0.01 own-ranker parity target. Only configuration E comes close: 0.016 / 0.025 / 0.003. At production size E costs 2.15× the CPU and 4.4× the reads, about $50k.
 
 ## Answers
@@ -122,7 +124,7 @@ Its highest nominal load under $30k is **53.4 q/s**.
     - E20 at GEX45 scale (the queue used E16's per-request GPU times; a real-GPU run on the laptop, E20.md §7, returned identical logits through the protocol);
     - CPU differences between runners (each ratio is taken within one run).
 
-18. **Predictions:** **228 evaluated, 164 held, 64 missed, none pending** ([LEDGER.md](LEDGER.md)). In this round's E17-E21 work, the misses are mostly wider effects than predicted: E21's gains, E19b's costs, and the pilot's read savings.
+18. **Predictions:** **238 evaluated, 170 held, 68 missed, none pending** ([LEDGER.md](LEDGER.md)). In this round's E17-E21 work, the misses are mostly wider effects than predicted: E21's gains, E19b's costs, and the pilot's read savings.
 
 19. **The latest commit** follows this report. CI runs on every push: Rust fmt, clippy and tests (26 unit + 12 integration, including the protocol's malformed-frame tests), and the cost model with its new regression tests.
 

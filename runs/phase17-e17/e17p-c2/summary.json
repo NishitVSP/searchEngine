@@ -1,0 +1,306 @@
+{
+ "configs": {
+  "D-m16": {
+   "queries": 1000,
+   "cpu_ms_per_query": 5.109999999999999,
+   "user_ms": 3.72,
+   "sys_ms": 1.3900000000000001,
+   "read_MB_per_query": 2.096746496,
+   "major_faults_per_query": 16.438,
+   "cgroup_read_MB_per_query": 3.042177024,
+   "cgroup_read_ios_per_query": 32.275,
+   "rss_MB": 2549.25,
+   "wall_ms_per_query": 8.27,
+   "lat_ms": {
+    "p50": 6.3291965,
+    "p95": 20.144254650000004,
+    "p99": 28.179474329999973,
+    "mean": 7.9130467719999995
+   },
+   "evaluated_per_query": 77293.584,
+   "memory_pressure_stall_ms_per_query": 0.350098,
+   "cpu_vs_fixed4_b0": 0.6859060402684563,
+   "read_vs_fixed4_b0": 0.9720463634257589
+  },
+  "D-m16@lookahead-heads": {
+   "queries": 1000,
+   "cpu_ms_per_query": 4.840000000000001,
+   "user_ms": 3.74,
+   "sys_ms": 1.0999999999999999,
+   "read_MB_per_query": 1.1796684800000001,
+   "major_faults_per_query": 3.62,
+   "cgroup_read_MB_per_query": 1.819521024,
+   "cgroup_read_ios_per_query": 47.394,
+   "rss_MB": 2732.04296875,
+   "wall_ms_per_query": 9.2,
+   "lat_ms": {
+    "p50": 6.6927005,
+    "p95": 21.406508999999996,
+    "p99": 35.99281778,
+    "mean": 8.512902523000001
+   },
+   "evaluated_per_query": 77293.584,
+   "memory_pressure_stall_ms_per_query": 0.141481,
+   "cpu_vs_fixed4_b0": 0.6496644295302013,
+   "read_vs_fixed4_b0": 0.5468913186308206
+  },
+  "E21-Q-m16": {
+   "queries": 1000,
+   "cpu_ms_per_query": 6.680000000000001,
+   "user_ms": 4.56,
+   "sys_ms": 2.12,
+   "read_MB_per_query": 3.682861056,
+   "major_faults_per_query": 27.797,
+   "cgroup_read_MB_per_query": 4.630597632,
+   "cgroup_read_ios_per_query": 53.083,
+   "rss_MB": 2505.53515625,
+   "wall_ms_per_query": 11.74,
+   "lat_ms": {
+    "p50": 9.414620500000002,
+    "p95": 28.05683669999999,
+    "p99": 38.70802216,
+    "mean": 11.315502414
+   },
+   "evaluated_per_query": 106836.027,
+   "memory_pressure_stall_ms_per_query": 0.435824,
+   "cpu_vs_fixed4_b0": 0.8966442953020134,
+   "read_vs_fixed4_b0": 1.7073650550109947
+  },
+  "E21-Q-m16@lookahead-heads": {
+   "queries": 1000,
+   "cpu_ms_per_query": 5.829999999999999,
+   "user_ms": 4.08,
+   "sys_ms": 1.75,
+   "read_MB_per_query": 1.902829568,
+   "major_faults_per_query": 4.148,
+   "cgroup_read_MB_per_query": 2.656751616,
+   "cgroup_read_ios_per_query": 72.095,
+   "rss_MB": 2708.19921875,
+   "wall_ms_per_query": 12.48,
+   "lat_ms": {
+    "p50": 9.2463875,
+    "p95": 30.266162999999985,
+    "p99": 47.718109649999995,
+    "mean": 11.720653156000001
+   },
+   "evaluated_per_query": 106836.027,
+   "memory_pressure_stall_ms_per_query": 0.29012400000000005,
+   "cpu_vs_fixed4_b0": 0.7825503355704696,
+   "read_vs_fixed4_b0": 0.8821469668946607
+  },
+  "E21-Q-m4": {
+   "queries": 1000,
+   "cpu_ms_per_query": 5.74,
+   "user_ms": 3.9699999999999998,
+   "sys_ms": 1.77,
+   "read_MB_per_query": 2.956464128,
+   "major_faults_per_query": 24.15,
+   "cgroup_read_MB_per_query": 3.896774656,
+   "cgroup_read_ios_per_query": 43.99,
+   "rss_MB": 2509.06640625,
+   "wall_ms_per_query": 10.64,
+   "lat_ms": {
+    "p50": 8.623146499999999,
+    "p95": 25.78233155,
+    "p99": 36.06386788999999,
+    "mean": 10.46854832
+   },
+   "evaluated_per_query": 82411.989,
+   "memory_pressure_stall_ms_per_query": 0.38941699999999996,
+   "cpu_vs_fixed4_b0": 0.770469798657718,
+   "read_vs_fixed4_b0": 1.3706092795211744
+  },
+  "E21-Q-m4@lookahead-heads": {
+   "queries": 1000,
+   "cpu_ms_per_query": 5.1,
+   "user_ms": 3.6399999999999997,
+   "sys_ms": 1.46,
+   "read_MB_per_query": 1.60600064,
+   "major_faults_per_query": 3.29,
+   "cgroup_read_MB_per_query": 2.264989696,
+   "cgroup_read_ios_per_query": 59.864,
+   "rss_MB": 2741.046875,
+   "wall_ms_per_query": 10.07,
+   "lat_ms": {
+    "p50": 7.679967500000001,
+    "p95": 23.474486849999995,
+    "p99": 35.66158298,
+    "mean": 9.497007893
+   },
+   "evaluated_per_query": 82411.989,
+   "memory_pressure_stall_ms_per_query": 0.247425,
+   "cpu_vs_fixed4_b0": 0.6845637583892616,
+   "read_vs_fixed4_b0": 0.7445378278917325
+  },
+  "fixed16-m16": {
+   "queries": 1000,
+   "cpu_ms_per_query": 14.27,
+   "user_ms": 9.56,
+   "sys_ms": 4.71,
+   "read_MB_per_query": 8.058351616,
+   "major_faults_per_query": 54.318,
+   "cgroup_read_MB_per_query": 9.15068928,
+   "cgroup_read_ios_per_query": 111.244,
+   "rss_MB": 2503.640625,
+   "wall_ms_per_query": 25.89,
+   "lat_ms": {
+    "p50": 19.787958,
+    "p95": 71.5131393499999,
+    "p99": 109.10929076999993,
+    "mean": 25.822819372
+   },
+   "evaluated_per_query": 341503.524,
+   "memory_pressure_stall_ms_per_query": 1.038003,
+   "cpu_vs_fixed4_b0": 1.915436241610738,
+   "read_vs_fixed4_b0": 3.7358313932953804
+  },
+  "fixed16-m16@lookahead-heads": {
+   "queries": 1000,
+   "cpu_ms_per_query": 13.690000000000001,
+   "user_ms": 9.67,
+   "sys_ms": 4.0200000000000005,
+   "read_MB_per_query": 3.723030528,
+   "major_faults_per_query": 2.65,
+   "cgroup_read_MB_per_query": 5.106167808,
+   "cgroup_read_ios_per_query": 167.063,
+   "rss_MB": 2826.62109375,
+   "wall_ms_per_query": 27.39,
+   "lat_ms": {
+    "p50": 19.273045,
+    "p95": 80.49309565,
+    "p99": 121.23136454,
+    "mean": 27.27457609
+   },
+   "evaluated_per_query": 341503.524,
+   "memory_pressure_stall_ms_per_query": 0.735967,
+   "cpu_vs_fixed4_b0": 1.8375838926174495,
+   "read_vs_fixed4_b0": 1.725987520460596
+  },
+  "fixed4-b0": {
+   "queries": 1000,
+   "cpu_ms_per_query": 7.450000000000001,
+   "user_ms": 6.260000000000001,
+   "sys_ms": 1.19,
+   "read_MB_per_query": 2.157043712,
+   "major_faults_per_query": 14.866,
+   "cgroup_read_MB_per_query": 3.072028672,
+   "cgroup_read_ios_per_query": 32.333,
+   "rss_MB": 2532.89453125,
+   "wall_ms_per_query": 10.13,
+   "lat_ms": {
+    "p50": 7.1008145,
+    "p95": 24.91319505,
+    "p99": 40.38105274999996,
+    "mean": 9.598951165999999
+   },
+   "evaluated_per_query": 211806.575,
+   "memory_pressure_stall_ms_per_query": 0.210532,
+   "cpu_vs_fixed4_b0": 1.0,
+   "read_vs_fixed4_b0": 1.0
+  },
+  "fixed4-b0@lookahead-heads": {
+   "queries": 1000,
+   "cpu_ms_per_query": 7.510000000000002,
+   "user_ms": 6.290000000000001,
+   "sys_ms": 1.22,
+   "read_MB_per_query": 1.390809088,
+   "major_faults_per_query": 4.16,
+   "cgroup_read_MB_per_query": 2.0308992,
+   "cgroup_read_ios_per_query": 50.037,
+   "rss_MB": 2740.93359375,
+   "wall_ms_per_query": 12.01,
+   "lat_ms": {
+    "p50": 8.3579095,
+    "p95": 30.821469799999985,
+    "p99": 50.94122677999997,
+    "mean": 11.149257827
+   },
+   "evaluated_per_query": 211806.575,
+   "memory_pressure_stall_ms_per_query": 0.159539,
+   "cpu_vs_fixed4_b0": 1.0080536912751679,
+   "read_vs_fixed4_b0": 0.644775569573622
+  }
+ },
+ "router_features": {
+  "cpu_ms_per_query": 0.54,
+  "read_MB_per_query": 0.089161728
+ },
+ "disk_ceiling_MB_per_shard_query": {
+  "cache 40% (60 q/s uncached peak)": 4.826862539349423,
+  "cache 30% (70 q/s)": 4.137310748013791
+ },
+ "policies": {
+  "n_docs": 104938071,
+  "queries": 2000,
+  "with_features": 2000,
+  "D": {
+   "queries": 2000,
+   "budget_mean": 5.508,
+   "budget_median": 4.0,
+   "budgets": {
+    "2": 876,
+    "4": 134,
+    "6": 46,
+    "8": 719,
+    "12": 225
+   },
+   "inference_us_mean": 173.09319400339973,
+   "inference_us_p99": 328.1114101082494
+  },
+  "E": {
+   "queries": 2000,
+   "budget_mean": 21.518,
+   "budget_median": 24.0,
+   "budgets": {
+    "2": 0,
+    "4": 0,
+    "6": 0,
+    "8": 1,
+    "12": 205,
+    "16": 311,
+    "24": 1483
+   },
+   "inference_us_mean": 153.7831349980934,
+   "inference_us_p99": 258.99241011302365
+  },
+  "E21-Q": {
+   "queries": 2000,
+   "budget_mean": 10.823,
+   "budgets": {
+    "2": 410,
+    "4": 333,
+    "6": 41,
+    "8": 166,
+    "12": 514,
+    "16": 139,
+    "24": 397
+   }
+  },
+  "E21-Q30": {
+   "queries": 2000,
+   "budget_mean": 8.986,
+   "budgets": {
+    "2": 572,
+    "4": 352,
+    "6": 62,
+    "8": 226,
+    "12": 414,
+    "16": 88,
+    "24": 286
+   }
+  },
+  "E21-T": {
+   "queries": 2000,
+   "budget_mean": 6.228,
+   "budgets": {
+    "2": 811,
+    "4": 367,
+    "6": 117,
+    "8": 229,
+    "12": 348,
+    "16": 52,
+    "24": 76
+   }
+  }
+ }
+}

@@ -310,25 +310,25 @@
   },
   "E21-Q-m4": {
    "queries": 1000,
-   "cpu_ms_per_query": 8.26,
-   "user_ms": 5.76,
-   "sys_ms": 2.5,
-   "read_MB_per_query": 2.954379264,
-   "major_faults_per_query": 24.147,
-   "cgroup_read_MB_per_query": 3.89410816,
-   "cgroup_read_ios_per_query": 43.959,
-   "rss_MB": 2511.75,
-   "wall_ms_per_query": 11.84,
+   "cpu_ms_per_query": 5.74,
+   "user_ms": 3.9699999999999998,
+   "sys_ms": 1.77,
+   "read_MB_per_query": 2.956464128,
+   "major_faults_per_query": 24.15,
+   "cgroup_read_MB_per_query": 3.896774656,
+   "cgroup_read_ios_per_query": 43.99,
+   "rss_MB": 2509.06640625,
+   "wall_ms_per_query": 10.64,
    "lat_ms": {
-    "p50": 9.749058499999999,
-    "p95": 27.318892949999988,
-    "p99": 36.75609001999998,
-    "mean": 11.510451812
+    "p50": 8.623146499999999,
+    "p95": 25.78233155,
+    "p99": 36.06386788999999,
+    "mean": 10.46854832
    },
    "evaluated_per_query": 82411.989,
-   "memory_pressure_stall_ms_per_query": 0.492949,
-   "cpu_vs_fixed4_b0": 0.7258347978910369,
-   "read_vs_fixed4_b0": 1.369109783667124
+   "memory_pressure_stall_ms_per_query": 0.38941699999999996,
+   "cpu_vs_fixed4_b0": 0.770469798657718,
+   "read_vs_fixed4_b0": 1.3706092795211744
   },
   "E21-Q30-m16": {
    "queries": 1000,
@@ -373,6 +373,50 @@
    "memory_pressure_stall_ms_per_query": 0.260291,
    "cpu_vs_fixed4_b0": 0.6309314586994726,
    "read_vs_fixed4_b0": 0.9757225806574074
+  },
+  "E21-Q-m4@lookahead-heads": {
+   "queries": 1000,
+   "cpu_ms_per_query": 5.1,
+   "user_ms": 3.6399999999999997,
+   "sys_ms": 1.46,
+   "read_MB_per_query": 1.60600064,
+   "major_faults_per_query": 3.29,
+   "cgroup_read_MB_per_query": 2.264989696,
+   "cgroup_read_ios_per_query": 59.864,
+   "rss_MB": 2741.046875,
+   "wall_ms_per_query": 10.07,
+   "lat_ms": {
+    "p50": 7.679967500000001,
+    "p95": 23.474486849999995,
+    "p99": 35.66158298,
+    "mean": 9.497007893
+   },
+   "evaluated_per_query": 82411.989,
+   "memory_pressure_stall_ms_per_query": 0.247425,
+   "cpu_vs_fixed4_b0": 0.6845637583892616,
+   "read_vs_fixed4_b0": 0.7445378278917325
+  },
+  "E21-Q-m16@lookahead-heads": {
+   "queries": 1000,
+   "cpu_ms_per_query": 5.829999999999999,
+   "user_ms": 4.08,
+   "sys_ms": 1.75,
+   "read_MB_per_query": 1.902829568,
+   "major_faults_per_query": 4.148,
+   "cgroup_read_MB_per_query": 2.656751616,
+   "cgroup_read_ios_per_query": 72.095,
+   "rss_MB": 2708.19921875,
+   "wall_ms_per_query": 12.48,
+   "lat_ms": {
+    "p50": 9.2463875,
+    "p95": 30.266162999999985,
+    "p99": 47.718109649999995,
+    "mean": 11.720653156000001
+   },
+   "evaluated_per_query": 106836.027,
+   "memory_pressure_stall_ms_per_query": 0.29012400000000005,
+   "cpu_vs_fixed4_b0": 0.7825503355704696,
+   "read_vs_fixed4_b0": 0.8821469668946607
   }
  }
 }
