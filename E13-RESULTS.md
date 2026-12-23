@@ -254,3 +254,43 @@ Astra's 23 Dec decision ([docs/astra-directive-2026-12-23.md](docs/astra-directi
 H3-H8 (selection, gather and decode timing, disk reads, W search) come from the re-run's timing job.
 
 **The audit.** [runs/phase13-e13/audit.json](runs/phase13-e13/audit.json) compares the 100k sample and the corpus at 192 and 240 tokens. Same mean length: 211.5 vs 211.7 tokens per page at 240. Same bits per token: 9.64 vs 9.66.
+
+## E13h results, part 2: timing at 105M (240-token stores, run 51286933606)
+
+Data: [runs/phase13-e13/e13h](runs/phase13-e13/e13h). Setup:
+- 1,000 MS MARCO dev queries; W's top 160 over the merged 104.9M-page index;
+- E13g's gather + decode + selection from the 20 real stores;
+- 3 repetitions per (cap, read mode), page cache dropped before each;
+- a 4-vCPU AMD EPYC 9V74 runner.
+
+| RAM cap | Read mode | Gather + decode mean / p99 ms | Selection mean / p99 ms | Total p50 / p99 ms | 512 B blocks read per request |
+|---|---|---|---|---|---:|
+| 46 AX102 (29.44 B/page) | prefetch | 3.45 / 5.08 | 1.34 / 3.03 | 4.72 / 9.04 | 2,126 |
+| 46 AX102 | serial | 18.08 / 21.80 | 1.49 / 3.49 | 19.73 / 24.07 | 2,179 |
+| none | prefetch | 3.48 / 4.65 | 1.36 / 2.71 | 4.78 / 6.95 | 879 |
+| none | serial | 12.77 / 18.24 | 1.32 / 3.13 | 14.52 / 20.25 | 879 |
+
+- Selection changed 30,390 of the 160,000 dev pairs (19.0%).
+- W's search at the cap: 10.72 ms mean per query, 4 threads; V7 measured 10.47. Uncapped: 9.28 ms.
+
+**Predictions:** 4 of 8 held. Every miss is the result doing better than predicted, except H7, which reads more.
+
+| # | Prediction | Result | Held? |
+|---|---|---|---|
+| H1 | all stores exact, 0 shortcut differences | yes | yes |
+| H2 | 250-266 B/page | 258.34 | yes |
+| H3 | 8-30% of pairs changed | 19.0% | yes |
+| H4 | selection mean / p99: 1.5-4 / 3-9 ms | 1.34 / 3.03 | **no** (mean lower) |
+| H5 | capped prefetch gather + decode: mean 4-30 / p99 10-80 ms | 3.45 / 5.08 | **no** (lower) |
+| H6 | capped serial gather + decode mean: 20-120 ms | 18.08 | **no** (lower) |
+| H7 | 100-170 4 KB reads per request, capped prefetch | 266 (2,126 blocks of 512 B) | **no** (higher) |
+| H8 | W capped: 10-20 ms | 10.72 | yes |
+
+**Decision rule** ((user + sys) / requests at most 11.1 ms, or re-price):
+- The process-level CPU is 11.4-13.0 ms per request capped and 11.0-11.9 ms uncapped, so the rule as written fails.
+- That figure includes opening the 20 stores, which builds 257 decode tables each. Inside the request loop, the wall time per request is 4.7 ms (p50).
+- **Re-priced as the rule requires**, with 2.41 + 12.3 ms of coordinator CPU per miss. The router fleet stays at 3 servers at 50 and 100 q/s, so **no price changes**: the same result as the earlier coordinator-×2 sensitivity.
+
+**Disk.**
+- Capped, a request reads about 1.09 MB: 266 pages of 4 KB for 160 records of about 258 B. Most of that is the store's offset and count tables, faulted in whole pages.
+- At the 2× peak, 60 misses/s, that is about 65 MB/s per serving fleet: negligible against 6 GB/s per server.

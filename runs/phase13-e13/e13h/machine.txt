@@ -1,0 +1,9 @@
+CPU(s):                                  4
+Model name:                              Intel(R) Xeon(R) 6975P-C
+               total        used        free      shared  buff/cache   available
+Mem:              15           0           0           0          14          14
+/dev/mapper/cow-root  145G   73G   72G  51% /
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G   73G   73G  50% /
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G   98G   47G  68% /

@@ -1,0 +1,30 @@
+-rw-r--r-- 1 runner runner 1369351456 Dec 23 09:39 /home/runner/pfx/e13prefix-0/prefix.sepx
+-rw-r--r-- 1 runner runner 1368706216 Dec 23 09:39 /home/runner/pfx/e13prefix-1/prefix.sepx
+-rw-r--r-- 1 runner runner 1364758042 Dec 23 09:39 /home/runner/pfx/e13prefix-10/prefix.sepx
+-rw-r--r-- 1 runner runner 1364794345 Dec 23 09:39 /home/runner/pfx/e13prefix-11/prefix.sepx
+-rw-r--r-- 1 runner runner 1364356704 Dec 23 09:39 /home/runner/pfx/e13prefix-12/prefix.sepx
+-rw-r--r-- 1 runner runner 1363361019 Dec 23 09:39 /home/runner/pfx/e13prefix-13/prefix.sepx
+-rw-r--r-- 1 runner runner 1361110239 Dec 23 09:39 /home/runner/pfx/e13prefix-14/prefix.sepx
+-rw-r--r-- 1 runner runner 1360552165 Dec 23 09:39 /home/runner/pfx/e13prefix-15/prefix.sepx
+-rw-r--r-- 1 runner runner 1354388584 Dec 23 09:39 /home/runner/pfx/e13prefix-16/prefix.sepx
+-rw-r--r-- 1 runner runner 1353867909 Dec 23 09:39 /home/runner/pfx/e13prefix-17/prefix.sepx
+-rw-r--r-- 1 runner runner 1354438417 Dec 23 09:39 /home/runner/pfx/e13prefix-18/prefix.sepx
+-rw-r--r-- 1 runner runner 1357181459 Dec 23 09:39 /home/runner/pfx/e13prefix-19/prefix.sepx
+-rw-r--r-- 1 runner runner 1365791449 Dec 23 09:39 /home/runner/pfx/e13prefix-2/prefix.sepx
+-rw-r--r-- 1 runner runner 1366278387 Dec 23 09:38 /home/runner/pfx/e13prefix-3/prefix.sepx
+-rw-r--r-- 1 runner runner 1367686722 Dec 23 09:39 /home/runner/pfx/e13prefix-4/prefix.sepx
+-rw-r--r-- 1 runner runner 1366630255 Dec 23 09:39 /home/runner/pfx/e13prefix-5/prefix.sepx
+-rw-r--r-- 1 runner runner 1366942836 Dec 23 09:39 /home/runner/pfx/e13prefix-6/prefix.sepx
+-rw-r--r-- 1 runner runner 1364797928 Dec 23 09:39 /home/runner/pfx/e13prefix-7/prefix.sepx
+-rw-r--r-- 1 runner runner 1362898055 Dec 23 09:39 /home/runner/pfx/e13prefix-8/prefix.sepx
+-rw-r--r-- 1 runner runner 1361321374 Dec 23 09:38 /home/runner/pfx/e13prefix-9/prefix.sepx
+
+/home/runner/m:
+total 35367560
+-rw-r--r-- 1 runner runner   839504568 Dec 23 09:29 docs.bin
+-rw-r--r-- 1 runner runner     4808601 Dec 23 09:34 kth-200.bin
+-rw-r--r-- 1 runner runner    50931063 Dec 23 09:31 kth.bin
+-rw-r--r-- 1 runner runner        1740 Dec 23 09:29 meta.json
+-rw-r--r-- 1 runner runner 34588502007 Dec 23 09:29 postings.bin
+-rw-r--r-- 1 runner runner    22600528 Dec 23 09:36 rstats-64.bin
+-rw-r--r-- 1 runner runner   710006852 Dec 23 09:29 terms.fst
