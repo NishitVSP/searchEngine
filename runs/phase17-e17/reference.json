@@ -1,0 +1,130 @@
+{
+ "random_cases": 10000,
+ "mismatches": 0,
+ "repair_bound_checked": 10000,
+ "total_repaired_shards": 684,
+ "max_repaired_share": 1.0,
+ "adversarial": [
+  {
+   "case": "empty shards",
+   "exact": true,
+   "repaired_shards": 0,
+   "bound_k_over_m": 5,
+   "bound_applies": true,
+   "bound_holds": true
+  },
+  {
+   "case": "empty ranges",
+   "exact": true,
+   "repaired_shards": 0,
+   "bound_k_over_m": 5,
+   "bound_applies": true,
+   "bound_holds": true
+  },
+  {
+   "case": "one document",
+   "exact": true,
+   "repaired_shards": 0,
+   "bound_k_over_m": 40,
+   "bound_applies": true,
+   "bound_holds": true
+  },
+  {
+   "case": "fewer than K global documents",
+   "exact": true,
+   "repaired_shards": 0,
+   "bound_k_over_m": 40,
+   "bound_applies": true,
+   "bound_holds": true
+  },
+  {
+   "case": "every score identical",
+   "exact": true,
+   "repaired_shards": 0,
+   "bound_k_over_m": 6,
+   "bound_applies": true,
+   "bound_holds": true
+  },
+  {
+   "case": "all global winners on one shard",
+   "exact": true,
+   "repaired_shards": 0,
+   "bound_k_over_m": 5,
+   "bound_applies": true,
+   "bound_holds": true
+  },
+  {
+   "case": "every document a different score",
+   "exact": true,
+   "repaired_shards": 2,
+   "bound_k_over_m": 9,
+   "bound_applies": true,
+   "bound_holds": true
+  },
+  {
+   "case": "extremely imbalanced shard sizes",
+   "exact": true,
+   "repaired_shards": 1,
+   "bound_k_over_m": 20,
+   "bound_applies": true,
+   "bound_holds": true
+  },
+  {
+   "case": "very loose upper bounds",
+   "exact": true,
+   "repaired_shards": 0,
+   "bound_k_over_m": 5,
+   "bound_applies": true,
+   "bound_holds": true
+  },
+  {
+   "case": "nearly exact upper bounds",
+   "exact": true,
+   "repaired_shards": 0,
+   "bound_k_over_m": 5,
+   "bound_applies": true,
+   "bound_holds": true
+  },
+  {
+   "case": "shuffled document identifiers",
+   "exact": true,
+   "repaired_shards": 0,
+   "bound_k_over_m": 12,
+   "bound_applies": true,
+   "bound_holds": true
+  },
+  {
+   "case": "reverse score order",
+   "exact": true,
+   "repaired_shards": 0,
+   "bound_k_over_m": 7,
+   "bound_applies": true,
+   "bound_holds": true
+  },
+  {
+   "case": "ascending score order",
+   "exact": true,
+   "repaired_shards": 0,
+   "bound_k_over_m": 7,
+   "bound_applies": true,
+   "bound_holds": true
+  },
+  {
+   "case": "quantized score ties",
+   "exact": true,
+   "repaired_shards": 0,
+   "bound_k_over_m": 12,
+   "bound_applies": true,
+   "bound_holds": true
+  },
+  {
+   "case": "missing certificate (unknown -> replay)",
+   "exact": true,
+   "repaired_shards": 5,
+   "bound_k_over_m": 12,
+   "bound_applies": false,
+   "bound_holds": true
+  }
+ ],
+ "corrupted_bound_rejected": true
+}
