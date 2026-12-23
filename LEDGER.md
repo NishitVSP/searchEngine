@@ -261,8 +261,8 @@ Key to the "Category" column: **E10** = the original matched-substitution method
 | 269 | E23b control | Q+3 − C-prefix DL19 nDCG@10 | −0.015 to +0.015 | −0.0058 |  | held | Ours | b72486e / 506c6fc |
 | 270 | E23b control | Q+3 − C-prefix DL20 nDCG@10 | −0.015 to +0.015 | +0.0053 |  | held | Ours | b72486e / 506c6fc |
 | 271 | E23b control | Q+3 B0 evaluated vs Q | 1.15-1.35× | 1.195× |  | held | Ours | b72486e / 506c6fc |
-| 272 | E23 v2 transfer | Q3 − Q DL21 nDCG@10 | +0.000 to +0.025 | +0.0265 | above | missed | Ours | 988c793 / (v2 commit) |
-| 273 | E23 v2 transfer | Q3 − Q DL22 nDCG@10 | −0.005 to +0.015 | +0.0020 |  | held | Ours | 988c793 / (v2 commit) |
+| 272 | E23 v2 transfer | Q3 − Q DL21 nDCG@10 | +0.000 to +0.025 | +0.0265 | above | missed | Ours | 988c793 / 89a7a81 |
+| 273 | E23 v2 transfer | Q3 − Q DL22 nDCG@10 | −0.005 to +0.015 | +0.0020 |  | held | Ours | 988c793 / 89a7a81 |
 
 \* The review set the size intervals before the sizes were measured; the sizes were measured before E13.md was committed, in the same commit.
 
