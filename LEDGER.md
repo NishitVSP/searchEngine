@@ -263,10 +263,15 @@ Key to the "Category" column: **E10** = the original matched-substitution method
 | 271 | E23b control | Q+3 B0 evaluated vs Q | 1.15-1.35× | 1.195× |  | held | Ours | b72486e / 506c6fc |
 | 272 | E23 v2 transfer | Q3 − Q DL21 nDCG@10 | +0.000 to +0.025 | +0.0265 | above | missed | Ours | 988c793 / 89a7a81 |
 | 273 | E23 v2 transfer | Q3 − Q DL22 nDCG@10 | −0.005 to +0.015 | +0.0020 |  | held | Ours | 988c793 / 89a7a81 |
+| 274 | E21-λ control | mean budget over Q at λ×0.5 | +1 to +6 | +4.49 |  | held | Ours | 87bc5ba / (lambda commit) |
+| 275 | E21-λ control | mean budget over Q at λ×0.75 | +0.5 to +4 | +2.04 |  | held | Ours | 87bc5ba / (lambda commit) |
+| 276 | E21-λ control | (λ×0.5) − (Q+3) dev MRR@10 | −0.006 to +0.006 | −0.0056 |  | held | Ours | 87bc5ba / (lambda commit) |
+| 277 | E21-λ control | (λ×0.5) − (Q+3) DL19 nDCG@10 | −0.015 to +0.015 | +0.0153 | above | missed | Ours | 87bc5ba / (lambda commit) |
+| 278 | E21-λ control | (λ×0.5) − (Q+3) DL20 nDCG@10 | −0.015 to +0.015 | +0.0019 |  | held | Ours | 87bc5ba / (lambda commit) |
 
 \* The review set the size intervals before the sizes were measured; the sizes were measured before E13.md was committed, in the same commit.
 
-**Totals of evaluated predictions: 273, of which 194 held and 79 missed.** Rows 239-273 are the 24 Dec round: 24 held, 11 missed. Code facts (A1-A3, X1) and the regression invariant R1 are not counted.
+**Totals of evaluated predictions: 278, of which 198 held and 80 missed.** Rows 239-278 are the 24 Dec round: 28 held, 12 missed. Code facts (A1-A3, X1) and the regression invariant R1 are not counted.
 - Rows 1-115: 89 held.
 - This round's rows 116-238: 81 of 123 held. They cover E13h, E15, E16, E17 (with its capped run), E18 and E19, with Astra's predictions marked Review.
 - Most of this round's misses are results better than predicted: E17's CPU savings, E13h's timings and E15's dev gain.
