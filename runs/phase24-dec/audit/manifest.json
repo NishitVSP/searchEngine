@@ -1,0 +1,137 @@
+{
+ "commit_basis": "this repository at the E22 commit",
+ "steps": [
+  {
+   "step": "crawl / fetch",
+   "executable": "crawler (cost line: Crawlers, AX42)",
+   "model": null,
+   "gpu_calls_per_page": 0,
+   "gpu_pairs_per_miss": 0,
+   "evidence": "not implemented here; priced by the cost model"
+  },
+  {
+   "step": "stream / parse",
+   "executable": "python python/fineweb_stream.py",
+   "model": null,
+   "gpu_calls_per_page": 0,
+   "gpu_pairs_per_miss": 0,
+   "evidence": "FineWeb parquet -> JSONL; CPU"
+  },
+  {
+   "step": "index (BM25F impacts)",
+   "executable": "se index --corpus ... (text 1.0/b 0.4, url 10.0/b 0.75)",
+   "model": null,
+   "gpu_calls_per_page": 0,
+   "gpu_pairs_per_miss": 0,
+   "evidence": "impacts are BM25F quantized on CPU (crates/se/src/build.rs); no learned term weights"
+  },
+  {
+   "step": "graph bisection + codec",
+   "executable": "se rewrite --order bp --bp-chunk 1000000 --codec hybrid",
+   "model": null,
+   "gpu_calls_per_page": 0,
+   "gpu_pairs_per_miss": 0,
+   "evidence": "CPU (crates/se/src/rewrite.rs)"
+  },
+  {
+   "step": "shard assignment",
+   "executable": "corpus file order: 5 FineWeb files per partition, partitions merged into 104.9M-page shards",
+   "model": null,
+   "gpu_calls_per_page": 0,
+   "gpu_pairs_per_miss": 0,
+   "evidence": "no model assigns shards"
+  },
+  {
+   "step": "k-th tables, range stats",
+   "executable": "se kth --k 10 / 200; se range-stats --ranges 64 --min-df 4096",
+   "model": null,
+   "gpu_calls_per_page": 0,
+   "gpu_pairs_per_miss": 0,
+   "evidence": "CPU"
+  },
+  {
+   "step": "evidence tokens",
+   "executable": "python python/e13h.py tokens docs.bin tokens.setk",
+   "model": "WordPiece tokenizer of cross-encoder/ms-marco-MiniLM-L6-v2@fbf9045 (tokenizer only, no model weights)",
+   "gpu_calls_per_page": 0,
+   "gpu_pairs_per_miss": 0,
+   "evidence": "CPU"
+  },
+  {
+   "step": "evidence store",
+   "executable": "se prefix-build --context-model runs/phase13-e13/context-model-255.bin --max-tokens 240",
+   "model": "static 255-context code (trained once)",
+   "gpu_calls_per_page": 0,
+   "gpu_pairs_per_miss": 0,
+   "evidence": "CPU (crates/se/src/prefix.rs)"
+  },
+  {
+   "step": "router features + route",
+   "executable": "se route-features; LightGBM runs/phase10-e10/router/router.lgb",
+   "model": "LightGBM (CPU)",
+   "gpu_calls_per_page": 0,
+   "gpu_pairs_per_miss": 0,
+   "evidence": "per miss, coordinator CPU"
+  },
+  {
+   "step": "routing budget (E21-Q)",
+   "executable": "python/e19b.py choose (LightGBM policy-e19-*.lgb)",
+   "model": "LightGBM (CPU)",
+   "gpu_calls_per_page": 0,
+   "gpu_pairs_per_miss": 0,
+   "evidence": "per shard-query, CPU"
+  },
+  {
+   "step": "first stage (E17)",
+   "executable": "se e17-shard / certified_shallow",
+   "model": null,
+   "gpu_calls_per_page": 0,
+   "gpu_pairs_per_miss": 0,
+   "evidence": "index-server CPU"
+  },
+  {
+   "step": "evidence decode + selection (E20 coordinator)",
+   "executable": "se e20-coord",
+   "model": null,
+   "gpu_calls_per_page": 0,
+   "gpu_pairs_per_miss": 0,
+   "evidence": "coordinator CPU"
+  },
+  {
+   "step": "judge",
+   "executable": "python/e20_worker.py (E16 vec+pad=len8+b=160)",
+   "model": "MiniLM-L6 fbf9045 (frozen)",
+   "gpu_calls_per_page": 0,
+   "gpu_pairs_per_miss": 160,
+   "evidence": "the only neural work in the deployed path: 160 pairs per miss on the judge GPUs (billed separately)"
+  },
+  {
+   "step": "navigation",
+   "executable": "lexical fields only (NAVIGATION.md: homepage field, site popularity, link text)",
+   "model": null,
+   "gpu_calls_per_page": 0,
+   "gpu_pairs_per_miss": 0,
+   "evidence": "no generative decoder exists in the code; the measured production index has text and url fields only, the bill keeps 22 B/page for the navigation fields"
+  },
+  {
+   "step": "retraining",
+   "executable": "router / policy LightGBM fits (python/router.py, e21.py fit) on CPU; context code built once; judge frozen",
+   "model": null,
+   "gpu_calls_per_page": 0,
+   "gpu_pairs_per_miss": 0,
+   "evidence": "no scheduled GPU training in the code"
+  }
+ ],
+ "missing_functionality": [
+  "spam / quality filtering (none in the pipeline)",
+  "near-duplicate detection (none)",
+  "link-text and homepage fields in the measured production index (priced at 22 B/page, not built in Stage 5)",
+  "incremental updates (refresh is priced as full rebuilds by the builders)",
+  "snippet serving (page text priced on SX135)"
+ ],
+ "code_facts": {
+  "page_encoder_calls_per_page": 0,
+  "generative_calls_per_query": 0,
+  "scheduled_gpu_training_hours": 0
+ }
+}

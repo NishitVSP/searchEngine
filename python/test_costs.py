@@ -60,5 +60,35 @@ class Corrected(unittest.TestCase):
         self.assertIsNone(v7_cost.v6_ratio(v7_cost.V6_MODEL, 26.0))
 
 
+class Profiles(unittest.TestCase):
+    """E22: billing profiles. Legacy unchanged; the fixed-model profile removes exactly the 8 GPUs and the training line."""
+    def test_zero_pass_and_invalid(self):
+        import cost_model as cm
+        from dataclasses import replace
+        p = replace(cm.Inputs(), page_gpu_passes=())
+        lines, _, _ = cm.bill(p)
+        self.assertEqual([l for l in lines if l[0].startswith("Page encoder")][0][2], 0)
+        with self.assertRaises(ValueError):
+            cm.bill(replace(cm.Inputs(), page_gpu_passes=(0,)))
+        legacy = cm.bill(cm.Inputs())[0]
+        self.assertEqual([l for l in legacy if l[0].startswith("Page encoder")][0][2], 6)
+
+    def test_headline_and_fixed_profile(self):
+        import importlib, os
+        os.environ.update({"FRONTIER_CORRECTED": "1", "FLOOR_BPP": "24.9908", "FLOOR_MODEL": "1.030", "FLOOR_READS": "1.131"})
+        archs = json.loads((ROOT / "runs/phase23c/frontier/archs.json").read_text())
+        totals = {}
+        for prof in ("legacy", "fixed"):
+            os.environ["FRONTIER_PROFILE"] = prof
+            importlib.reload(cf)
+            a = {"store": 258.344, "index": 345.12, "host_ms": cf.HOST_E16, **archs["E21-Q, E17 m=16, E20 measured queue"]}
+            totals[prof] = cf.bill(a, "A", 50, {}, {})
+        os.environ["FRONTIER_PROFILE"] = "legacy"
+        importlib.reload(cf)
+        self.assertAlmostEqual(totals["legacy"]["total_exact"], 29825.67, places=2)
+        self.assertEqual((totals["legacy"]["servers"], totals["legacy"]["gpus"]), (46, 7))
+        self.assertAlmostEqual(totals["legacy"]["total_exact"] - totals["fixed"]["total_exact"], 8 * 250.9 * 1.2 + 720, places=2)
+
+
 if __name__ == "__main__":
     unittest.main()

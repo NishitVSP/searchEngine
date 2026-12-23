@@ -66,7 +66,8 @@ def v6_ratio(vals, bpp):
 
 
 def price(name, q, cache=0.40, smt=1.31, judge_thr=None, coord_mult=1.0, cpu_mult=1.0, ram_floor_bpp=26.50,
-          ram_use=None, read_mult=1.0, measured_read_mb=None, floor_bpp=None, floor_model=None, floor_reads=None):
+          ram_use=None, read_mult=1.0, measured_read_mb=None, floor_bpp=None, floor_model=None, floor_reads=None,
+          profile=None):
     """ram_use=None: the historical calculation (time and reads at the physical RAM per page; the floor divided by
     usable RAM). ram_use=f: directive 23c's correction: time and reads at the effective RAM per page (physical x f),
     W below V7's lowest cap scaled by V6's measured ratios, the floor at the lowest measured cap (`floor_bpp`, default
@@ -109,13 +110,15 @@ def price(name, q, cache=0.40, smt=1.31, judge_thr=None, coord_mult=1.0, cpu_mul
             if judge is None:
                 p = replace(cm.Inputs(), qps=q, ns_per_doc=ns, index_bytes=cm.Inputs().index_bytes + extra,
                             gpu_docs_s=gpu or cm.Inputs().gpu_docs_s, cache_hit=cache, smt_gain=smt)
+                if profile is not None:
+                    p = profile.apply(p)
                 lines, _, _ = cm.bill(p)
                 need, tot, gpus = lines[0][2], cm.total(p), 0
                 store = cm.bill(replace(p, ns_per_doc=1e-12))[0][0][2]
             else:
-                r = e10_cost.quote(q, 1.0, extra=extra, throughput=judge, router_ms=coord, ns=ns, cache=cache, smt=smt)
+                r = e10_cost.quote(q, 1.0, extra=extra, throughput=judge, router_ms=coord, ns=ns, cache=cache, smt=smt, profile=profile)
                 need, tot, gpus = r["servers"], r["total"], r["judge_gpus"]
-                store = e10_cost.quote(q, 1.0, extra=extra, throughput=judge, router_ms=coord, ns=1e-12, cache=cache, smt=smt)["servers"]
+                store = e10_cost.quote(q, 1.0, extra=extra, throughput=judge, router_ms=coord, ns=1e-12, cache=cache, smt=smt, profile=profile)["servers"]
             if S < store:
                 fails.append("storage")
             if S < need and need > store:

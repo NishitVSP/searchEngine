@@ -1,0 +1,318 @@
+{
+ "refresh_pages_s": 8359.053497942386,
+ "builders_e10_quote": 3,
+ "builder_rate_e10": 8000,
+ "builder_rate_generic": 12000,
+ "legacy": {
+  "A@50": {
+   "total_exact": 29825.67,
+   "servers": 46,
+   "gpus": 7
+  },
+  "A@100": {
+   "total_exact": 46014.27,
+   "servers": 86,
+   "gpus": 12
+  },
+  "B@50": {
+   "total_exact": 29826.16,
+   "servers": 46,
+   "gpus": 7
+  },
+  "B@100": {
+   "total_exact": 46014.24,
+   "servers": 86,
+   "gpus": 12
+  },
+  "line_items_view_A_50": [
+   [
+    "Search index, 2 replicas (storage-bound)",
+    "AX102",
+    46,
+    16885.68
+   ],
+   [
+    "Page text + link text, 2 copies",
+    "SX135",
+    2,
+    1274.16
+   ],
+   [
+    "URL frontier + seen-set",
+    "SX135",
+    1,
+    637.08
+   ],
+   [
+    "Crawlers",
+    "AX42",
+    11,
+    1595.88
+   ],
+   [
+    "Page encoder GPUs (weights, quality, codes, shard)",
+    "GEX45",
+    6,
+    1806.48
+   ],
+   [
+    "Generative navigational index, serving",
+    "GEX45",
+    2,
+    602.16
+   ],
+   [
+    "Model retraining, rented GPU hours",
+    "GPU",
+    "-",
+    720.0
+   ],
+   [
+    "Index builders (+1 spare)",
+    "AX102",
+    3,
+    1101.24
+   ],
+   [
+    "Link text: outlinks sorted to their targets",
+    "AX102",
+    1,
+    367.08
+   ],
+   [
+    "Query routers + reranker",
+    "AX102",
+    3,
+    1101.24
+   ],
+   [
+    "Staging",
+    "AX102",
+    1,
+    367.08
+   ],
+   [
+    "Off-site copy of page text + link text",
+    "B2",
+    "-",
+    1080.03
+   ],
+   [
+    "Monitoring, failover IPs",
+    "cloud",
+    "-",
+    180.0
+   ]
+  ]
+ },
+ "fixed": {
+  "A@50": {
+   "total_exact": 26697.03,
+   "servers": 46,
+   "gpus": 7
+  },
+  "A@100": {
+   "total_exact": 42885.63,
+   "servers": 86,
+   "gpus": 12
+  },
+  "B@50": {
+   "total_exact": 26697.16,
+   "servers": 46,
+   "gpus": 7
+  },
+  "B@100": {
+   "total_exact": 42885.24,
+   "servers": 86,
+   "gpus": 12
+  },
+  "line_items_view_A_50": [
+   [
+    "Search index, 2 replicas (storage-bound)",
+    "AX102",
+    46,
+    16885.68
+   ],
+   [
+    "Page text + link text, 2 copies",
+    "SX135",
+    2,
+    1274.16
+   ],
+   [
+    "URL frontier + seen-set",
+    "SX135",
+    1,
+    637.08
+   ],
+   [
+    "Crawlers",
+    "AX42",
+    11,
+    1595.88
+   ],
+   [
+    "Page encoder GPUs (weights, quality, codes, shard)",
+    "GEX45",
+    0,
+    0.0
+   ],
+   [
+    "Generative navigational index, serving",
+    "GEX45",
+    0,
+    0.0
+   ],
+   [
+    "Model retraining, rented GPU hours",
+    "GPU",
+    "-",
+    0.0
+   ],
+   [
+    "Index builders (+1 spare)",
+    "AX102",
+    3,
+    1101.24
+   ],
+   [
+    "Link text: outlinks sorted to their targets",
+    "AX102",
+    1,
+    367.08
+   ],
+   [
+    "Query routers + reranker",
+    "AX102",
+    3,
+    1101.24
+   ],
+   [
+    "Staging",
+    "AX102",
+    1,
+    367.08
+   ],
+   [
+    "Off-site copy of page text + link text",
+    "B2",
+    "-",
+    1080.03
+   ],
+   [
+    "Monitoring, failover IPs",
+    "cloud",
+    "-",
+    180.0
+   ]
+  ]
+ },
+ "reserve": {
+  "A@50": {
+   "total_exact": 27417.03,
+   "servers": 46,
+   "gpus": 7
+  },
+  "A@100": {
+   "total_exact": 43605.63,
+   "servers": 86,
+   "gpus": 12
+  },
+  "B@50": {
+   "total_exact": 27417.16,
+   "servers": 46,
+   "gpus": 7
+  },
+  "B@100": {
+   "total_exact": 43605.24,
+   "servers": 86,
+   "gpus": 12
+  },
+  "line_items_view_A_50": [
+   [
+    "Search index, 2 replicas (storage-bound)",
+    "AX102",
+    46,
+    16885.68
+   ],
+   [
+    "Page text + link text, 2 copies",
+    "SX135",
+    2,
+    1274.16
+   ],
+   [
+    "URL frontier + seen-set",
+    "SX135",
+    1,
+    637.08
+   ],
+   [
+    "Crawlers",
+    "AX42",
+    11,
+    1595.88
+   ],
+   [
+    "Page encoder GPUs (weights, quality, codes, shard)",
+    "GEX45",
+    0,
+    0.0
+   ],
+   [
+    "Generative navigational index, serving",
+    "GEX45",
+    0,
+    0.0
+   ],
+   [
+    "Model retraining, rented GPU hours",
+    "GPU",
+    "-",
+    720.0
+   ],
+   [
+    "Index builders (+1 spare)",
+    "AX102",
+    3,
+    1101.24
+   ],
+   [
+    "Link text: outlinks sorted to their targets",
+    "AX102",
+    1,
+    367.08
+   ],
+   [
+    "Query routers + reranker",
+    "AX102",
+    3,
+    1101.24
+   ],
+   [
+    "Staging",
+    "AX102",
+    1,
+    367.08
+   ],
+   [
+    "Off-site copy of page text + link text",
+    "B2",
+    "-",
+    1080.03
+   ],
+   [
+    "Monitoring, failover IPs",
+    "cloud",
+    "-",
+    180.0
+   ]
+  ]
+ },
+ "identity_check": {
+  "legacy_exact": 29825.67,
+  "two_builder_variant": 29458.59,
+  "fixed_minus_legacy": -3128.64,
+  "expected_8_gpus_and_720": -3128.64
+ }
+}

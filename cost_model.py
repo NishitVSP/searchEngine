@@ -7,6 +7,7 @@ Prices: Hetzner live USD price feed and configurator, 17 Dec 2026, excl. VAT.
 import math
 import random
 from dataclasses import dataclass, replace
+from typing import Optional
 
 BUDGET = 30_000
 
@@ -99,6 +100,30 @@ class Inputs:
                                     # pages/s per 4-vCPU runner for build + bisection, x4 for 16 cores
     price_mult: float = 1.0
     contingency: float = 0.20
+    page_gpu_passes: Optional[tuple] = None   # E22: None = the legacy single page-encoder pass at gpu_docs_s;
+                                              # a tuple of measured pages/s rates, one GEX45 pool per pass; () = none
+
+
+@dataclass(frozen=True)
+class BillingProfile:
+    """E22 (directive 24 Dec §4.3): which build and maintenance work a deployment pays for. None keeps the Inputs value."""
+    name: str = "legacy"
+    page_gpu_passes: Optional[tuple] = None
+    gr_gpus: Optional[int] = None
+    training_usd: Optional[float] = None
+
+    def apply(self, p):
+        o = {k: getattr(self, k) for k in ("page_gpu_passes", "gr_gpus", "training_usd") if getattr(self, k) is not None}
+        return replace(p, **o)
+
+
+PROFILES = {
+    "legacy": BillingProfile(),
+    # the measured lexical pipeline: no neural page pass, no generative navigation, frozen weights (no GPU retraining)
+    "fixed": BillingProfile("fixed", (), 0, 0.0),
+    # the same, keeping the $600 (pre-contingency) training reserve for a maintained service
+    "reserve": BillingProfile("reserve", (), 0, 600.0),
+}
 
 
 def bill(p: Inputs):
@@ -130,7 +155,12 @@ def bill(p: Inputs):
             math.ceil(fetches_s / (p.crawler_cores * p.parse_pages_core_s * p.cpu_util)))
     lines.append(("Crawlers", "AX42", n, n * PRICE["AX42"] * m))
 
-    n = math.ceil(new_pages_s / p.gpu_docs_s)
+    if p.page_gpu_passes is None:
+        n = math.ceil(new_pages_s / p.gpu_docs_s)
+    else:
+        if any(r <= 0 for r in p.page_gpu_passes):
+            raise ValueError("invalid measured page-encoder rate")
+        n = sum(math.ceil(new_pages_s / r) for r in p.page_gpu_passes)
     lines.append(("Page encoder GPUs (weights, quality, codes, shard)", "GEX45", n, n * PRICE["GEX45"] * m))
     lines.append(("Generative navigational index, serving", "GEX45", p.gr_gpus, p.gr_gpus * PRICE["GEX45"] * m))
     lines.append(("Model retraining, rented GPU hours", "GPU", "-", p.training_usd * m))

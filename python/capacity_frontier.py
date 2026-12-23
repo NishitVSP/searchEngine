@@ -40,6 +40,7 @@ FLOOR_BPP = float(os.environ.get("FLOOR_BPP", "26.4996"))
 FLOOR_MODEL = float(os.environ["FLOOR_MODEL"]) if "FLOOR_MODEL" in os.environ else None
 FLOOR_READS = float(os.environ["FLOOR_READS"]) if "FLOOR_READS" in os.environ else None
 DISK_GBS = 6.0
+PROFILE = cm.PROFILES[os.environ.get("FRONTIER_PROFILE", "legacy")]   # E22: billing profile for both views
 
 
 def placement_min(bpp, shard_pages=SHARD):
@@ -94,7 +95,8 @@ def bill(arch, view, q, sc, tables):
         # storage-dense AX162-4 option would otherwise win once compute stops binding, with no RAM measurement behind it.
         saved = dict(cm.INDEX_HW); cm.INDEX_HW.clear(); cm.INDEX_HW["AX102"] = saved["AX102"]
         try:
-            r = e10_cost.quote(q, 0.911 * arch["cpu_mult"], extra=extra, throughput=thr, router_ms=COORD, ns=0.322, cache=cache, smt=smt)
+            r = e10_cost.quote(q, 0.911 * arch["cpu_mult"], extra=extra, throughput=thr, router_ms=COORD, ns=0.322, cache=cache, smt=smt,
+                               profile=PROFILE)
         finally:
             cm.INDEX_HW.clear(); cm.INDEX_HW.update(saved)
         if CORRECTED:
@@ -116,9 +118,10 @@ def bill(arch, view, q, sc, tables):
         if CORRECTED:
             r = v7_cost.price(name, q, cache=cache, smt=smt, judge_thr=thr, cpu_mult=arch["cpu_mult"], ram_use=sc.get("ram_use", 1.0),
                               read_mult=arch.get("read_mult", 1.0), measured_read_mb=arch.get("read_mb"), floor_bpp=FLOOR_BPP,
-                              floor_model=FLOOR_MODEL, floor_reads=FLOOR_READS)
+                              floor_model=FLOOR_MODEL, floor_reads=FLOOR_READS, profile=PROFILE)
         else:
-            r = v7_cost.price(name, q, cache=cache, smt=smt, judge_thr=thr, cpu_mult=arch["cpu_mult"], ram_floor_bpp=ram_floor)
+            r = v7_cost.price(name, q, cache=cache, smt=smt, judge_thr=thr, cpu_mult=arch["cpu_mult"], ram_floor_bpp=ram_floor,
+                              profile=PROFILE)
         if r is None:
             return None
         servers, total, gpus = r["servers"], r["total"], r["judge_gpus"]
@@ -132,7 +135,7 @@ def bill(arch, view, q, sc, tables):
         return None
     if need > gpus:
         total += (need - gpus) * GPU; gpus = need
-    return {"total": round(total), "servers": servers, "gpus": gpus, "placement_min": pmin}
+    return {"total": round(total), "total_exact": total, "servers": servers, "gpus": gpus, "placement_min": pmin}
 
 
 def max_qps(arch, view, sc, tables):

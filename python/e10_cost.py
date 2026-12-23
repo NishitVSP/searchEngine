@@ -16,13 +16,15 @@ CFG = REG["projection"]
 
 def quote(qps, ratio, *, extra=CFG["extra_bytes"], builder=CFG["builder_docs_s"],
           throughput=CFG["judge_pairs_s"], router_ms=CFG["extra_router_core_ms_per_miss"],
-          cache=0.40, ns=0.322, smt=1.31, depth=REG["query"]["k"]):
+          cache=0.40, ns=0.322, smt=1.31, depth=REG["query"]["k"], profile=None):
     if min(ratio, builder, throughput, qps, ns, smt, depth) <= 0 or not 0 <= cache < 1:
         raise ValueError("positive rates and 0 <= cache < 1 required")
     base = cm.Inputs()
     p = replace(base, qps=qps, probe_frac=base.probe_frac * ratio,
                 index_bytes=base.index_bytes + extra, builder_docs_s=builder,
                 cache_hit=cache, ns_per_doc=ns, smt_gain=smt)
+    if profile is not None:
+        p = profile.apply(p)
     lines, bill, info = cm.bill(p)
     misses = qps * (1 - cache)
     judges = math.ceil(misses * depth / (p.cpu_util * throughput)) + CFG["judge_spares"]
