@@ -117,3 +117,13 @@ For the deployed routed policy, a 320-deep judge pool improves both v2 sets at 1
 **This is a Pareto point, not a replacement.** Before adoption it needs:
 - the v1 sets (dev, DL19, DL20);
 - a measured K = 320 shard cost.
+
+### D8: depth 320 on top of the larger budget (registered before the run)
+
+The same procedure as D7, on Q3's routed pools (E21-Q + 3, from the e23v2 run 51450408776).
+
+**Forecasts** for Q3 at depth 320 − Q3 at 160, on certified queries:
+- DL22 **+0.000 to +0.035**;
+- DL21 **−0.010 to +0.020**.
+
+The combined point (Q3, depth 320) − Q at depth 160 is reported descriptively.
