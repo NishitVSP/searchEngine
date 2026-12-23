@@ -169,51 +169,51 @@ Key to the "Category" column: **E10** = the original matched-substitution method
 | 177 | E17 105M | J4 B0 CPU vs V7's 8.8 ms | 0.8-1.3× | 1.22× |  | held | Ours | b4ce243 / 9706040 |
 | 178 | E17 105M | J5 m16 ratio, budget 16 / budget 4 | 0.90-1.10 | 1.061 |  | held | Ours | b4ce243 / 9706040 |
 | 179 | E17 105M | J6 B0 CPU, budget 16 / budget 4 | 1.6-2.2 | 2.648 | above | missed | Ours | b4ce243 / 9706040 |
-| 180 | E19 v2 | T1 E, DL21 | 0.620-0.665 | 0.6497 |  | held | Review | f1dee15 / this round |
-| 181 | E19 v2 | T2 E, DL22 | 0.455-0.510 | 0.4837 |  | held | Review | f1dee15 / this round |
-| 182 | E19 v2 | T3 E − A, DL21 / DL22 | +0.015-0.070 / +0.015-0.075 | +0.051 / +0.047 |  | held | Review | f1dee15 / this round |
-| 183 | E19 v2 | T4 E − D, DL21 / DL22 | −0.005-+0.050 / −0.005-+0.060 | +0.087 / +0.041 | above | missed | Review | f1dee15 / this round |
-| 184 | E19 v2 | T5 gap to the whole index | 0.003-0.040 / 0.003-0.045 | 0.0106 / 0.0187 |  | held | Review | f1dee15 / this round |
-| 185 | E19 v2 | T6 E's mean budget per shard-query | 15-23 | 19.6 / 20.7 |  | held | Ours | f1dee15 / this round |
-| 186 | E19b | B1 E's mean budget on the web shard | 15-24 | 21.5 |  | held | Review | 9706040 / this round |
-| 187 | E19b | B2 B0 CPU, fixed 24 / fixed 4 | 1.8-2.8× | 3.31× | above | missed | Review | 9706040 / this round |
-| 188 | E19b | B3 E17 m16 / B0 CPU at fixed 24 | 0.45-0.80 | 0.743 |  | held | Review | 9706040 / this round |
-| 189 | E19b | B4 E with E17, CPU / fixed 4 B0 | 0.95-1.65× | 2.149× | above | missed | Review | 9706040 / this round |
-| 190 | E19b | B5 E with E17, reads / fixed 4 B0 | 1.5-4.5× | 4.42× |  | held | Review | 9706040 / this round |
-| 191 | E19b | B6 E with E17, MB per shard-query | 6-12 | 9.55 |  | held | Ours | 9706040 / this round |
-| 192 | E19b | B7 D with E17, CPU / fixed 4 B0 | 0.65-0.90 | 0.661 |  | held | Ours | 9706040 / this round |
-| 193 | E19b | B8 D with E17, reads / fixed 4 B0 | 0.9-1.6 | 0.971 |  | held | Ours | 9706040 / this round |
-| 194 | E19b | B9 fixed 16 with E17, CPU / fixed 4 B0 | 1.7-2.2 | 1.819 |  | held | Ours | 9706040 / this round |
-| 195 | V8 | V8.1 W model ms at 26.49 / at 29.44 | 1.00-1.06 | 1.030 |  | held | Ours | 2c92295 / this round |
-| 196 | V8 | V8.2 at 26.00 | 1.00-1.10 | 1.024 |  | held | Ours | 2c92295 / this round |
-| 197 | V8 | V8.3 at 25.00 | 1.01-1.15 | 1.029 |  | held | Ours | 2c92295 / this round |
-| 198 | V8 | V8.4 oom_kill in every capped pass | 0 | 0 |  | held | Ours | 2c92295 / this round |
-| 199 | E17 pilot | P1 reads, random vs default | −5% to −35% | −50% to −72% | below | missed | Review | this round |
-| 200 | E17 pilot | P2 CPU, random vs default | −15% to +15% | −3% to +19% | above | missed | Review | this round |
-| 201 | E17 pilot | P3 added bytes per page | 0 | 0 |  | held | Review | this round |
-| 202 | E17 pilot | P4 read I/Os | 1.5-4× | 0.28-0.50× | below | missed | Ours | this round |
-| 203 | E17 pilot | P5 identical hits | yes | yes |  | held | Ours | this round |
-| 204 | E20 | C1 coordinator preparation median | 3-10 ms | 6.22 |  | held | Review | this round |
-| 205 | E20 | C2 preparation p99 | 6-25 ms | 15.44 |  | held | Review | this round |
-| 206 | E20 | C3 transport p99 | 0.1-3 ms | 0.15 |  | held | Review | this round |
-| 207 | E20 | C4 7 GPUs worst-seed p99 | 195-249 ms | 220.5 |  | held | Review | this round |
-| 208 | E20 | C5 8 GPUs worst-seed p99 | 125-190 ms | 147.7 |  | held | Review | this round |
-| 209 | E20 | C6 GPUs: 7 nominal, 8+ at 30% cache / incomplete transfer | as stated | 7; 8, 8, 9 |  | held | Review | this round |
-| 210 | E20 | C7 added bytes per page | 0 | 0 |  | held | Review | this round |
-| 211 | E20 | C8 ranking changes | 0 | 0 |  | held | Review | this round |
-| 212 | E20 | C9 worker parse + assembly | 0.3-1.5 ms | 0.71 |  | held | Ours | this round |
-| 213 | E20 | C10 live A p99 vs simulated | ±20% | +15.8% |  | held | Ours | this round |
-| 214 | E21 | G1 E21-Q mean budget, dev | 6-10 | 11.1 | above | missed | Ours | e81afe3 / this round |
-| 215 | E21 | G2 E21-Q − D, dev | +0.005 to +0.025 | +0.033 | above | missed | Ours | e81afe3 / this round |
-| 216 | E21 | G3 E21-Q − D, DL19 / DL20 | each −0.010 to +0.030 | +0.065 / +0.032 | above | missed | Ours | e81afe3 / this round |
-| 217 | E21 | G4 E21-Q production CPU ×fixed 4 B0 | 0.80-1.04 | 0.854 |  | held | Ours | e81afe3 / this round |
-| 218 | E21 | G5 E21-Q physical reads per shard-query | 3.3-4.8 MB | 4.48 |  | held | Ours | e81afe3 / this round |
-| 219 | E21 | G6 E21-T CPU vs D | 0.80-1.00 | 1.01 | above | missed | Ours | e81afe3 / this round |
-| 220 | E21 | G7 E21-T − D, dev | −0.005 to +0.005 | −0.0001 |  | held | Ours | e81afe3 / this round |
-| 221 | E21 | G8 share of D's dev gap recovered | 10-35% | 42% | above | missed | Ours | e81afe3 / this round |
-| 222 | E21 v2 | G9 E21-Q − D, DL21 / DL22 | +0.020-0.090 / 0-0.050 | +0.043 / +0.021 |  | held | Ours | e81afe3 / this round |
-| 223 | E21 v2 | G10 E21-Q − A, DL21 / DL22 | each +0.005-0.050 | +0.007 / +0.028 |  | held | Ours | e81afe3 / this round |
-| 224 | E21 v2 | G11 E − E21-Q, DL21 / DL22 | each 0-0.040 | +0.044 / +0.019 | above | missed | Ours | e81afe3 / this round |
+| 180 | E19 v2 | T1 E, DL21 | 0.620-0.665 | 0.6497 |  | held | Review | f1dee15 / 1ed0a18 |
+| 181 | E19 v2 | T2 E, DL22 | 0.455-0.510 | 0.4837 |  | held | Review | f1dee15 / 1ed0a18 |
+| 182 | E19 v2 | T3 E − A, DL21 / DL22 | +0.015-0.070 / +0.015-0.075 | +0.051 / +0.047 |  | held | Review | f1dee15 / 1ed0a18 |
+| 183 | E19 v2 | T4 E − D, DL21 / DL22 | −0.005-+0.050 / −0.005-+0.060 | +0.087 / +0.041 | above | missed | Review | f1dee15 / 1ed0a18 |
+| 184 | E19 v2 | T5 gap to the whole index | 0.003-0.040 / 0.003-0.045 | 0.0106 / 0.0187 |  | held | Review | f1dee15 / 1ed0a18 |
+| 185 | E19 v2 | T6 E's mean budget per shard-query | 15-23 | 19.6 / 20.7 |  | held | Ours | f1dee15 / 1ed0a18 |
+| 186 | E19b | B1 E's mean budget on the web shard | 15-24 | 21.5 |  | held | Review | 9706040 / 1181d19 |
+| 187 | E19b | B2 B0 CPU, fixed 24 / fixed 4 | 1.8-2.8× | 3.31× | above | missed | Review | 9706040 / 1181d19 |
+| 188 | E19b | B3 E17 m16 / B0 CPU at fixed 24 | 0.45-0.80 | 0.743 |  | held | Review | 9706040 / 1181d19 |
+| 189 | E19b | B4 E with E17, CPU / fixed 4 B0 | 0.95-1.65× | 2.149× | above | missed | Review | 9706040 / 1181d19 |
+| 190 | E19b | B5 E with E17, reads / fixed 4 B0 | 1.5-4.5× | 4.42× |  | held | Review | 9706040 / 1181d19 |
+| 191 | E19b | B6 E with E17, MB per shard-query | 6-12 | 9.55 |  | held | Ours | 9706040 / 1181d19 |
+| 192 | E19b | B7 D with E17, CPU / fixed 4 B0 | 0.65-0.90 | 0.661 |  | held | Ours | 9706040 / 1181d19 |
+| 193 | E19b | B8 D with E17, reads / fixed 4 B0 | 0.9-1.6 | 0.971 |  | held | Ours | 9706040 / 1181d19 |
+| 194 | E19b | B9 fixed 16 with E17, CPU / fixed 4 B0 | 1.7-2.2 | 1.819 |  | held | Ours | 9706040 / 1181d19 |
+| 195 | V8 | V8.1 W model ms at 26.49 / at 29.44 | 1.00-1.06 | 1.030 |  | held | Ours | 2c92295 / e330121 |
+| 196 | V8 | V8.2 at 26.00 | 1.00-1.10 | 1.024 |  | held | Ours | 2c92295 / e330121 |
+| 197 | V8 | V8.3 at 25.00 | 1.01-1.15 | 1.029 |  | held | Ours | 2c92295 / e330121 |
+| 198 | V8 | V8.4 oom_kill in every capped pass | 0 | 0 |  | held | Ours | 2c92295 / e330121 |
+| 199 | E17 pilot | P1 reads, random vs default | −5% to −35% | −50% to −72% | below | missed | Review | 2c92295 / 6582730 |
+| 200 | E17 pilot | P2 CPU, random vs default | −15% to +15% | −3% to +19% | above | missed | Review | 2c92295 / 6582730 |
+| 201 | E17 pilot | P3 added bytes per page | 0 | 0 |  | held | Review | 2c92295 / 6582730 |
+| 202 | E17 pilot | P4 read I/Os | 1.5-4× | 0.28-0.50× | below | missed | Ours | 2c92295 / 6582730 |
+| 203 | E17 pilot | P5 identical hits | yes | yes |  | held | Ours | 2c92295 / 6582730 |
+| 204 | E20 | C1 coordinator preparation median | 3-10 ms | 6.22 |  | held | Review | 1ee88e4 / 6582730 |
+| 205 | E20 | C2 preparation p99 | 6-25 ms | 15.44 |  | held | Review | 1ee88e4 / 6582730 |
+| 206 | E20 | C3 transport p99 | 0.1-3 ms | 0.15 |  | held | Review | 1ee88e4 / 6582730 |
+| 207 | E20 | C4 7 GPUs worst-seed p99 | 195-249 ms | 220.5 |  | held | Review | 1ee88e4 / 6582730 |
+| 208 | E20 | C5 8 GPUs worst-seed p99 | 125-190 ms | 147.7 |  | held | Review | 1ee88e4 / 6582730 |
+| 209 | E20 | C6 GPUs: 7 nominal, 8+ at 30% cache / incomplete transfer | as stated | 7; 8, 8, 9 |  | held | Review | 1ee88e4 / 6582730 |
+| 210 | E20 | C7 added bytes per page | 0 | 0 |  | held | Review | 1ee88e4 / 6582730 |
+| 211 | E20 | C8 ranking changes | 0 | 0 |  | held | Review | 1ee88e4 / 6582730 |
+| 212 | E20 | C9 worker parse + assembly | 0.3-1.5 ms | 0.71 |  | held | Ours | 1ee88e4 / 6582730 |
+| 213 | E20 | C10 live A p99 vs simulated | ±20% | +15.8% |  | held | Ours | 1ee88e4 / 6582730 |
+| 214 | E21 | G1 E21-Q mean budget, dev | 6-10 | 11.1 | above | missed | Ours | e81afe3 / cc7960d |
+| 215 | E21 | G2 E21-Q − D, dev | +0.005 to +0.025 | +0.033 | above | missed | Ours | e81afe3 / cc7960d |
+| 216 | E21 | G3 E21-Q − D, DL19 / DL20 | each −0.010 to +0.030 | +0.065 / +0.032 | above | missed | Ours | e81afe3 / cc7960d |
+| 217 | E21 | G4 E21-Q production CPU ×fixed 4 B0 | 0.80-1.04 | 0.854 |  | held | Ours | e81afe3 / cc7960d |
+| 218 | E21 | G5 E21-Q physical reads per shard-query | 3.3-4.8 MB | 4.48 |  | held | Ours | e81afe3 / cc7960d |
+| 219 | E21 | G6 E21-T CPU vs D | 0.80-1.00 | 1.01 | above | missed | Ours | e81afe3 / cc7960d |
+| 220 | E21 | G7 E21-T − D, dev | −0.005 to +0.005 | −0.0001 |  | held | Ours | e81afe3 / cc7960d |
+| 221 | E21 | G8 share of D's dev gap recovered | 10-35% | 42% | above | missed | Ours | e81afe3 / cc7960d |
+| 222 | E21 v2 | G9 E21-Q − D, DL21 / DL22 | +0.020-0.090 / 0-0.050 | +0.043 / +0.021 |  | held | Ours | b635f3c / cc7960d |
+| 223 | E21 v2 | G10 E21-Q − A, DL21 / DL22 | each +0.005-0.050 | +0.007 / +0.028 |  | held | Ours | b635f3c / cc7960d |
+| 224 | E21 v2 | G11 E − E21-Q, DL21 / DL22 | each 0-0.040 | +0.044 / +0.019 | above | missed | Ours | b635f3c / cc7960d |
 
 \* The review set the size intervals before the sizes were measured; the sizes were measured before E13.md was committed, in the same commit.
 
