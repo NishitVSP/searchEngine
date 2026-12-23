@@ -1,0 +1,578 @@
+[
+ {
+  "arm": "C0",
+  "key": "GEX45, full transfer",
+  "rate": 60,
+  "billed": 7,
+  "p99_per_seed": [
+   202.4,
+   208.2,
+   220.5,
+   214.6,
+   201.8
+  ],
+  "p99_worst": 220.5,
+  "rho": 0.638,
+  "passes": true
+ },
+ {
+  "arm": "C1",
+  "key": "GEX45, full transfer",
+  "rate": 60,
+  "billed": 7,
+  "p99_per_seed": [
+   196.3,
+   201.6,
+   212.5,
+   207.1,
+   196.3
+  ],
+  "p99_worst": 212.5,
+  "rho": 0.663,
+  "passes": true
+ },
+ {
+  "arm": "J2*",
+  "key": "GEX45, full transfer",
+  "rate": 60,
+  "billed": 7,
+  "p99_per_seed": [
+   150.5,
+   155.2,
+   168.2,
+   160.9,
+   150.8
+  ],
+  "p99_worst": 168.2,
+  "rho": 0.621,
+  "passes": true
+ },
+ {
+  "arm": "C0",
+  "key": "GEX45, full transfer",
+  "rate": 60,
+  "billed": 8,
+  "p99_per_seed": [
+   140.6,
+   141.4,
+   147.7,
+   144.7,
+   139.7
+  ],
+  "p99_worst": 147.7,
+  "rho": 0.547,
+  "passes": true
+ },
+ {
+  "arm": "C1",
+  "key": "GEX45, full transfer",
+  "rate": 60,
+  "billed": 8,
+  "p99_per_seed": [
+   117.2,
+   119.2,
+   126.7,
+   122.5,
+   116.8
+  ],
+  "p99_worst": 126.7,
+  "rho": 0.569,
+  "passes": true
+ },
+ {
+  "arm": "J2*",
+  "key": "GEX45, full transfer",
+  "rate": 60,
+  "billed": 8,
+  "p99_per_seed": [
+   96.2,
+   97.2,
+   102.0,
+   98.0,
+   94.7
+  ],
+  "p99_worst": 102.0,
+  "rho": 0.532,
+  "passes": true
+ },
+ {
+  "arm": "C0",
+  "key": "GEX45, full transfer",
+  "rate": 60,
+  "billed": 9,
+  "p99_per_seed": [
+   112.8,
+   112.5,
+   115.3,
+   112.1,
+   111.4
+  ],
+  "p99_worst": 115.3,
+  "rho": 0.479,
+  "passes": true
+ },
+ {
+  "arm": "C1",
+  "key": "GEX45, full transfer",
+  "rate": 60,
+  "billed": 9,
+  "p99_per_seed": [
+   81.3,
+   81.7,
+   84.7,
+   81.3,
+   79.6
+  ],
+  "p99_worst": 84.7,
+  "rho": 0.498,
+  "passes": true
+ },
+ {
+  "arm": "J2*",
+  "key": "GEX45, full transfer",
+  "rate": 60,
+  "billed": 9,
+  "p99_per_seed": [
+   67.3,
+   67.2,
+   69.1,
+   66.6,
+   66.0
+  ],
+  "p99_worst": 69.1,
+  "rho": 0.466,
+  "passes": true
+ },
+ {
+  "arm": "C0",
+  "key": "GEX45, full transfer",
+  "rate": 70,
+  "billed": 7,
+  "p99_per_seed": [
+   305.3,
+   303.9,
+   314.7,
+   332.8,
+   315.8
+  ],
+  "p99_worst": 332.8,
+  "rho": 0.742,
+  "passes": false
+ },
+ {
+  "arm": "C1",
+  "key": "GEX45, full transfer",
+  "rate": 70,
+  "billed": 7,
+  "p99_per_seed": [
+   336.6,
+   318.1,
+   345.7,
+   369.5,
+   355.1
+  ],
+  "p99_worst": 369.5,
+  "rho": 0.771,
+  "passes": false
+ },
+ {
+  "arm": "J2*",
+  "key": "GEX45, full transfer",
+  "rate": 70,
+  "billed": 7,
+  "p99_per_seed": [
+   239.4,
+   238.0,
+   246.8,
+   257.9,
+   241.8
+  ],
+  "p99_worst": 257.9,
+  "rho": 0.722,
+  "passes": false
+ },
+ {
+  "arm": "C0",
+  "key": "GEX45, full transfer",
+  "rate": 70,
+  "billed": 8,
+  "p99_per_seed": [
+   175.2,
+   184.5,
+   187.7,
+   187.6,
+   183.5
+  ],
+  "p99_worst": 187.7,
+  "rho": 0.636,
+  "passes": true
+ },
+ {
+  "arm": "C1",
+  "key": "GEX45, full transfer",
+  "rate": 70,
+  "billed": 8,
+  "p99_per_seed": [
+   163.3,
+   172.4,
+   176.0,
+   176.7,
+   171.8
+  ],
+  "p99_worst": 176.7,
+  "rho": 0.661,
+  "passes": true
+ },
+ {
+  "arm": "J2*",
+  "key": "GEX45, full transfer",
+  "rate": 70,
+  "billed": 8,
+  "p99_per_seed": [
+   126.0,
+   135.4,
+   137.8,
+   136.6,
+   134.8
+  ],
+  "p99_worst": 137.8,
+  "rho": 0.619,
+  "passes": true
+ },
+ {
+  "arm": "C0",
+  "key": "GEX45, full transfer",
+  "rate": 70,
+  "billed": 9,
+  "p99_per_seed": [
+   131.9,
+   136.2,
+   137.6,
+   136.0,
+   137.3
+  ],
+  "p99_worst": 137.6,
+  "rho": 0.557,
+  "passes": true
+ },
+ {
+  "arm": "C1",
+  "key": "GEX45, full transfer",
+  "rate": 70,
+  "billed": 9,
+  "p99_per_seed": [
+   103.1,
+   109.9,
+   111.4,
+   109.1,
+   111.5
+  ],
+  "p99_worst": 111.5,
+  "rho": 0.578,
+  "passes": true
+ },
+ {
+  "arm": "J2*",
+  "key": "GEX45, full transfer",
+  "rate": 70,
+  "billed": 9,
+  "p99_per_seed": [
+   83.6,
+   88.2,
+   89.3,
+   87.8,
+   89.6
+  ],
+  "p99_worst": 89.6,
+  "rho": 0.541,
+  "passes": true
+ },
+ {
+  "arm": "C0",
+  "key": "GEX45, none transfer",
+  "rate": 60,
+  "billed": 7,
+  "p99_per_seed": [
+   397.8,
+   410.0,
+   406.4,
+   408.4,
+   400.6
+  ],
+  "p99_worst": 410.0,
+  "rho": 0.759,
+  "passes": false
+ },
+ {
+  "arm": "C1",
+  "key": "GEX45, none transfer",
+  "rate": 60,
+  "billed": 7,
+  "p99_per_seed": [
+   436.5,
+   466.7,
+   453.7,
+   449.6,
+   454.9
+  ],
+  "p99_worst": 466.7,
+  "rho": 0.789,
+  "passes": false
+ },
+ {
+  "arm": "J2*",
+  "key": "GEX45, none transfer",
+  "rate": 60,
+  "billed": 7,
+  "p99_per_seed": [
+   311.0,
+   320.3,
+   321.1,
+   318.6,
+   312.8
+  ],
+  "p99_worst": 321.1,
+  "rho": 0.738,
+  "passes": false
+ },
+ {
+  "arm": "C0",
+  "key": "GEX45, none transfer",
+  "rate": 60,
+  "billed": 8,
+  "p99_per_seed": [
+   225.5,
+   231.0,
+   243.5,
+   236.4,
+   224.4
+  ],
+  "p99_worst": 243.5,
+  "rho": 0.651,
+  "passes": true
+ },
+ {
+  "arm": "C1",
+  "key": "GEX45, none transfer",
+  "rate": 60,
+  "billed": 8,
+  "p99_per_seed": [
+   215.6,
+   222.2,
+   231.1,
+   224.6,
+   214.4
+  ],
+  "p99_worst": 231.1,
+  "rho": 0.676,
+  "passes": true
+ },
+ {
+  "arm": "J2*",
+  "key": "GEX45, none transfer",
+  "rate": 60,
+  "billed": 8,
+  "p99_per_seed": [
+   164.2,
+   170.1,
+   183.1,
+   175.4,
+   163.8
+  ],
+  "p99_worst": 183.1,
+  "rho": 0.633,
+  "passes": true
+ },
+ {
+  "arm": "C0",
+  "key": "GEX45, none transfer",
+  "rate": 60,
+  "billed": 9,
+  "p99_per_seed": [
+   163.1,
+   164.3,
+   172.8,
+   168.2,
+   162.1
+  ],
+  "p99_worst": 172.8,
+  "rho": 0.569,
+  "passes": true
+ },
+ {
+  "arm": "C1",
+  "key": "GEX45, none transfer",
+  "rate": 60,
+  "billed": 9,
+  "p99_per_seed": [
+   132.2,
+   135.5,
+   145.5,
+   140.0,
+   132.2
+  ],
+  "p99_worst": 145.5,
+  "rho": 0.591,
+  "passes": true
+ },
+ {
+  "arm": "J2*",
+  "key": "GEX45, none transfer",
+  "rate": 60,
+  "billed": 9,
+  "p99_per_seed": [
+   105.3,
+   106.5,
+   113.1,
+   109.5,
+   104.7
+  ],
+  "p99_worst": 113.1,
+  "rho": 0.554,
+  "passes": true
+ },
+ {
+  "arm": "C0",
+  "key": "GEX45, none transfer",
+  "rate": 70,
+  "billed": 7,
+  "p99_per_seed": [
+   955.3,
+   778.7,
+   792.2,
+   1013.2,
+   929.4
+  ],
+  "p99_worst": 1013.2,
+  "rho": 0.883,
+  "passes": false
+ },
+ {
+  "arm": "C1",
+  "key": "GEX45, none transfer",
+  "rate": 70,
+  "billed": 7,
+  "p99_per_seed": [
+   1206.4,
+   1026.7,
+   957.3,
+   1388.7,
+   1227.0
+  ],
+  "p99_worst": 1388.7,
+  "rho": 0.917,
+  "passes": false
+ },
+ {
+  "arm": "J2*",
+  "key": "GEX45, none transfer",
+  "rate": 70,
+  "billed": 7,
+  "p99_per_seed": [
+   742.8,
+   586.4,
+   632.9,
+   764.9,
+   688.9
+  ],
+  "p99_worst": 764.9,
+  "rho": 0.858,
+  "passes": false
+ },
+ {
+  "arm": "C0",
+  "key": "GEX45, none transfer",
+  "rate": 70,
+  "billed": 8,
+  "p99_per_seed": [
+   342.6,
+   335.8,
+   352.5,
+   379.1,
+   358.4
+  ],
+  "p99_worst": 379.1,
+  "rho": 0.756,
+  "passes": false
+ },
+ {
+  "arm": "C1",
+  "key": "GEX45, none transfer",
+  "rate": 70,
+  "billed": 8,
+  "p99_per_seed": [
+   380.5,
+   348.6,
+   387.3,
+   413.0,
+   399.4
+  ],
+  "p99_worst": 413.0,
+  "rho": 0.786,
+  "passes": false
+ },
+ {
+  "arm": "J2*",
+  "key": "GEX45, none transfer",
+  "rate": 70,
+  "billed": 8,
+  "p99_per_seed": [
+   263.0,
+   261.2,
+   271.7,
+   284.8,
+   270.0
+  ],
+  "p99_worst": 284.8,
+  "rho": 0.736,
+  "passes": false
+ },
+ {
+  "arm": "C0",
+  "key": "GEX45, none transfer",
+  "rate": 70,
+  "billed": 9,
+  "p99_per_seed": [
+   209.3,
+   216.9,
+   222.0,
+   221.8,
+   217.0
+  ],
+  "p99_worst": 222.0,
+  "rho": 0.662,
+  "passes": true
+ },
+ {
+  "arm": "C1",
+  "key": "GEX45, none transfer",
+  "rate": 70,
+  "billed": 9,
+  "p99_per_seed": [
+   195.9,
+   199.2,
+   206.5,
+   207.0,
+   201.0
+  ],
+  "p99_worst": 207.0,
+  "rho": 0.688,
+  "passes": true
+ },
+ {
+  "arm": "J2*",
+  "key": "GEX45, none transfer",
+  "rate": 70,
+  "billed": 9,
+  "p99_per_seed": [
+   143.3,
+   153.0,
+   156.4,
+   156.3,
+   151.9
+  ],
+  "p99_worst": 156.4,
+  "rho": 0.644,
+  "passes": true
+ }
+]
