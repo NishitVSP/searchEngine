@@ -250,9 +250,9 @@ Key to the "Category" column: **E10** = the original matched-substitution method
 | 258 | E23b replay | X3 queries whose top 160 changes | 8-55% | 88-90% | above | missed | Ours | 2cca935 / 7bb91af |
 | 259 | E25-DIAG | D7 DL22 J_Q gain at depth 320 | +0.000 to +0.035 | +0.025 |  | held | Ours | 899d29a / 0c1f860 |
 | 260 | E25-DIAG | D7 DL21 J_Q gain at depth 320 | −0.010 to +0.020 | +0.014 |  | held | Ours | 899d29a / 0c1f860 |
-| 261 | E23b v1 trial | X5 dev MRR@10 gain | +0.001 to +0.012 | +0.0123 | above | missed | Ours | 2cca935 / (trial commit) |
-| 262 | E23b v1 trial | X6 DL19 nDCG@10 gain | −0.008 to +0.025 | +0.024 |  | held | Ours | 2cca935 / (trial commit) |
-| 263 | E23b v1 trial | X6 DL20 nDCG@10 gain | −0.008 to +0.025 | +0.016 |  | held | Ours | 2cca935 / (trial commit) |
+| 261 | E23b v1 trial | X5 dev MRR@10 gain | +0.001 to +0.012 | +0.0123 | above | missed | Ours | 2cca935 / 8460101 |
+| 262 | E23b v1 trial | X6 DL19 nDCG@10 gain | −0.008 to +0.025 | +0.024 |  | held | Ours | 2cca935 / 8460101 |
+| 263 | E23b v1 trial | X6 DL20 nDCG@10 gain | −0.008 to +0.025 | +0.016 |  | held | Ours | 2cca935 / 8460101 |
 
 \* The review set the size intervals before the sizes were measured; the sizes were measured before E13.md was committed, in the same commit.
 
