@@ -1,0 +1,110 @@
+{
+ "m4": {
+  "cost_ms_per_repaired_range": 0.05379455531939338,
+  "cost_ms_per_shallow_shard_query": 0.38584885165000005,
+  "5": {
+   "samples": 20000,
+   "repaired_shard_share": 0.99989,
+   "repaired_shards_per_query": 4.99945,
+   "repaired_ranges_per_query": 49.63615,
+   "bound": 40,
+   "bound_violations": 0,
+   "repair_over_shallow_warm": 1.3840417591491398,
+   "repair_over_shallow_cold2x": 2.7680835182982797
+  },
+  "10": {
+   "samples": 20000,
+   "repaired_shard_share": 0.999125,
+   "repaired_shards_per_query": 9.99125,
+   "repaired_ranges_per_query": 94.0623,
+   "bound": 40,
+   "bound_violations": 0,
+   "repair_over_shallow_warm": 1.3114046029115283,
+   "repair_over_shallow_cold2x": 2.6228092058230565
+  },
+  "20": {
+   "samples": 1000,
+   "repaired_shard_share": 0.955,
+   "repaired_shards_per_query": 19.1,
+   "repaired_ranges_per_query": 139.264,
+   "bound": 40,
+   "bound_violations": 0,
+   "repair_over_shallow_warm": 0.9708004727710844,
+   "repair_over_shallow_cold2x": 1.9416009455421688
+  },
+  "953": {
+   "samples": 3000,
+   "repaired_shard_share": 8.184679958027282e-05,
+   "repaired_shards_per_query": 0.078,
+   "repaired_ranges_per_query": 0.7186666666666667,
+   "bound": 40,
+   "bound_violations": 0,
+   "repair_over_shallow_warm": 0.00010513703155693805,
+   "repair_over_shallow_cold2x": 0.0002102740631138761
+  },
+  "concentrated": {
+   "samples": 1000,
+   "repaired_shard_share": 0.0004921301154249737,
+   "repaired_shards_per_query": 0.469,
+   "repaired_ranges_per_query": 5.677,
+   "bound": 40,
+   "bound_violations": 0,
+   "repair_over_shallow_warm": 0.0008305142785000982,
+   "repair_over_shallow_cold2x": 0.0016610285570001963
+  }
+ },
+ "m16": {
+  "cost_ms_per_repaired_range": 0.14532948230088502,
+  "cost_ms_per_shallow_shard_query": 0.5549238405999998,
+  "5": {
+   "samples": 20000,
+   "repaired_shard_share": 0.98084,
+   "repaired_shards_per_query": 4.9042,
+   "repaired_ranges_per_query": 33.40975,
+   "bound": 10,
+   "bound_violations": 0,
+   "repair_over_shallow_warm": 1.7499416374153867,
+   "repair_over_shallow_cold2x": 3.4998832748307733
+  },
+  "10": {
+   "samples": 20000,
+   "repaired_shard_share": 0.52125,
+   "repaired_shards_per_query": 5.2125,
+   "repaired_ranges_per_query": 21.06685,
+   "bound": 10,
+   "bound_violations": 0,
+   "repair_over_shallow_warm": 0.5517215481137144,
+   "repair_over_shallow_cold2x": 1.1034430962274289
+  },
+  "20": {
+   "samples": 1000,
+   "repaired_shard_share": 0.0338,
+   "repaired_shards_per_query": 0.676,
+   "repaired_ranges_per_query": 3.616,
+   "bound": 10,
+   "bound_violations": 0,
+   "repair_over_shallow_warm": 0.047349867635151706,
+   "repair_over_shallow_cold2x": 0.09469973527030341
+  },
+  "953": {
+   "samples": 3000,
+   "repaired_shard_share": 6.2959076600209865e-06,
+   "repaired_shards_per_query": 0.006,
+   "repaired_ranges_per_query": 0.09333333333333334,
+   "bound": 10,
+   "bound_violations": 0,
+   "repair_over_shallow_warm": 2.5648632748474926e-05,
+   "repair_over_shallow_cold2x": 5.129726549694985e-05
+  },
+  "concentrated": {
+   "samples": 1000,
+   "repaired_shard_share": 5.771248688352571e-05,
+   "repaired_shards_per_query": 0.055,
+   "repaired_ranges_per_query": 1.122,
+   "bound": 10,
+   "bound_violations": 0,
+   "repair_over_shallow_warm": 0.000308333206540595,
+   "repair_over_shallow_cold2x": 0.00061666641308119
+  }
+ }
+}
