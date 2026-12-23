@@ -11,6 +11,29 @@ Status: **Phase 3 (GitHub part) done: 105M pages on 20 free runners.** Numbers i
 - **Phase 3:** 105M pages as 20 shards on free GitHub runners, in 43 minutes. The laws hold on server CPUs, and waiting for the slowest shard raises p99 only 1.19x. Navigational search broke at this scale (hit@1 0.13).
 - **Navigation fixed at scale:** a separately scored homepage field with site popularity puts the homepage first for 97% of site-name queries over 105M pages. On real Bing queries, link text is what works (MRR@10 2.4x, ordinary queries unharmed). See [NAVIGATION.md](NAVIGATION.md).
 
+**Where the claim stands (23 Dec 2026)** ([DECISION-REPORT.md](DECISION-REPORT.md), [SCALING.md](SCALING.md), [CAPACITY.md](CAPACITY.md)): **$127 over budget with every constraint enforced, and under it in one secondary reading.**
+
+**The best design:** E13g plus three measured improvements:
+- **E15** adaptive routing budgets: +0.024 MRR@10 on all 6,980 dev queries at 1.01× CPU.
+- **E16** compiled judge serving: 1.27× on held-out web requests.
+- **E17** certified shallow distributed retrieval: exact on 10,000 / 10,000 real-partition query-cases, at **0.52× the first-stage CPU**.
+
+**The bill at 50 q/s,** with whole-shard placement, the RAM floor, both cost views, and the frozen judge queue rule (2× bursty peak, one GPU down, p99 < 250 ms):
+- 46 AX102 + 8 GPUs = **$30,127**.
+- Under the rule's secondary reading (selection done by the coordinator): $29,826.
+- Highest average q/s under $30k: **47.9** (53.4 under the secondary reading).
+- With GPUs by the cost model's billing rule alone: $29,525.
+
+**Corrected this round:**
+- A reported 218 B/page evidence store was a 192-token truncation artifact. The real 240-token store over all 104.9M pages is 258.34 B/page.
+- Aggregate storage arithmetic hid a whole-shard placement limit. 46 servers fit with the index measured at 105M (79 GB headroom), not with the cost model's estimate.
+
+**Not met:**
+- own-ranker parity: the gap to the same judge over the whole index is 0.08-0.10;
+- robustness to 90% usable RAM in the frozen view.
+
+The rest of this section is the 22 Dec state, kept for the record.
+
 **Where the claim stands (22 Dec 2026, late)** ([REPORT.md](REPORT.md), [COSTS.md](COSTS.md)): **a nominal, model-projected pass at $29,525/month, not yet a robust one.** The quality bar is search within 0.01 nDCG@10 of exhaustive search on TREC DL19, DL20 and MS MARCO dev.
 
 **The design, E13g:**

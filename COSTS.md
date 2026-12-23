@@ -66,3 +66,28 @@ Every architecture the project has priced, recomputed by one script: [python/rec
 - View A stays the registered number.
 
 The W96 row uses an unmeasured judge speed (4,000 pairs/s, Stage 5's assumption). W96 is rejected on quality either way.
+
+
+## 23 Dec 2026: the four-way comparison with every constraint ([runs/phase16-e16/frontier.json](runs/phase16-e16/frontier.json))
+
+[python/capacity_frontier.py](python/capacity_frontier.py) searches discrete fleets in both views. Each bill includes:
+- whole-shard placement (953 shards × 2 copies on 3.84 TB × 75%);
+- the RAM floor (V6's 26.50 B/page);
+- AX102 index servers only;
+- judge GPUs set by the frozen queue rule (2× bursty peak, one GPU down, p99 < 250 ms), simulated per judge speed.
+
+Bytes per page are the measured 345.12 index + 22 + 10 + 258.34 store.
+
+| Architecture | 50 q/s, view A / B | 100 q/s, view A / B | Highest q/s under $30k, A / B | Conservative q/s, B |
+|---|---|---|---|---:|
+| A: E13g (judge 2,143) | $30,428 (46 + 9) / $30,428 | $48,085 (90 + 14) / $35,604 (56 + 14) | 37.7 / 37.7 | 32.3 |
+| B: A + E16 judge (2,553 projected) | $30,127 (46 + 8) / $30,127 | $47,483 / $35,002 | 47.9 / 47.9 | 33.0 |
+| C: A + E17 (first stage × 0.522) | $30,428 / $30,428 | $32,667 (48 + 14) / $31,933 (46 + 14) | 37.7 / 37.7 | 32.3 |
+| **D: A + E16 + E17 + E15** | **$30,127 (46 + 8)** / $30,127 | $32,065 (48 + 12) / $31,331 (46 + 12) | **47.9 / 47.9** | 33.0 |
+| D′: D, decode and selection on the coordinator | $29,826 (46 + 7) / $29,826 | $31,764 / $31,030 | 53.4 / 53.4 | 36.2 |
+
+**Reading:**
+- At 50 q/s, E17 makes the index fleet storage-bound in both views. Cache 30% and SMT 1.15 no longer add servers in architecture D (46 in both).
+- At 100 q/s, E17 saves 42 servers in the frozen view and 10 in the current one.
+- What is left above $30k at 50 q/s is the judge fleet at the bursty peak with a GPU down.
+- **Hardware fix:** once compute stops binding, the cost model's frozen view would choose its storage-dense AX162-4 option, which has no RAM-per-page measurement. The frontier now uses AX102 only in both views.

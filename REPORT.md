@@ -1,3 +1,10 @@
+> **Update, 23 Dec 2026:** see [DECISION-REPORT.md](DECISION-REPORT.md).
+> - **The bill:** with every constraint enforced, including the frozen judge queue rule and whole-shard placement, the best measured design (E13g + E15 + E16 + E17) costs **$30,127** at 50 q/s (46 + 8 GPUs). That is $127 over the budget. Under the queue rule's secondary reading it costs $29,826.
+> - **Storage:** the evidence store measured over all 104.9M pages is 258.34 B/page (the 218 B/page figure was a truncation artifact, retracted).
+> - **E17** cuts first-stage CPU to 0.52× with exact results on real partitions.
+> - **Scaling laws** with held-out errors are in [SCALING.md](SCALING.md).
+> - The text below is the 22 Dec report.
+
 # A web search engine for 100 billion pages: scaling laws and cost
 
 Report as of 22 December 2026, late (E13g, Rust selection, V7, robustness and cost reconciliation added). Every number links to the experiment that measured it; each experiment's predictions and decision rule were committed before it ran.
