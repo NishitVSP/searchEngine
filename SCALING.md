@@ -163,3 +163,33 @@ Below 10B pages, the bill is mostly the parts that do not grow with N: judge GPU
 5. **DL22-like decline** continuing beyond 138M at −0.07 per decade: W routed would fall below exhaustive BM25 before 100B.
 6. A **GEX45** slower than its projection (2,143 pairs/s from the laptop's 1,601).
 7. **Network:** server-local merging not done, or a coordinator link below 1 Gbit/s.
+
+## 8. Laws measured at production shard size under the production RAM cap (23 Dec 2026, directive 23c)
+
+**Basis.** All values are on the merged 104,938,071-page FineWeb shard, in a 2,946 MB memory group (29.44 B/page), with 1,000 fresh dev queries, warmed on others, net of setup. Data: [runs/phase19-e19/e19b](runs/phase19-e19/e19b), [runs/phase19-e19/e19b-budgets](runs/phase19-e19/e19b-budgets) and [runs/phase17-e17/e17io105](runs/phase17-e17/e17io105).
+
+**Routing budget (B0), CPU and physical reads against the budget b:**
+- CPU(b) / CPU(4) = 1.006 (b/4)^0.669 (fitted on b ∈ {4, 16, 24, 32, 48}). Memory-resident at 8.8M, the exponent was 0.46.
+- Physical reads (memory group, readahead included): R(b) = 1.06 × 3.07 MB × (b/4)^0.747.
+- So **reads, not CPU, bind first**:
+  - the 46-server disk ceiling of 4.83 MB per shard-query at a 40% cache is reached near b ≈ 6.5;
+  - CPU reaches its 1.04× ceiling near b ≈ 7.8 with E17 m = 16.
+
+**E17 (certified shallow), against B0 at the same budget:**
+
+| m | CPU, budget 4 | CPU, budget 16 | reads, budget 4 | reads, budget 16 |
+|---|---:|---:|---:|---:|
+| 16 | 0.698 | 0.740 | 0.944 | 0.898 |
+| 4 | 0.635 | 0.643 | 0.781 | 0.801 |
+
+The priced ratio is 0.698 + 0.024 (repairs). Memory-resident at 20 partitions it was 0.522: much of E17's saving is CPU that stops mattering once the work waits on page faults.
+
+**Quality against the budget** (E19, judged, 8.8M v1, dev): MRR@10 ≈ 0.182 + 0.061 ln b. It is concave: the residuals change sign at both ends and saturate above b = 16.
+
+**RAM.** W's time is flat from 29.44 down to 24.99 B/page (V8: 1.00-1.03×), so the RAM floor is 24.99 B/page.
+
+**Serving (E20).** The judge stage needs ⌈the rate passing the measured two-stage queue⌉ GPUs: 7 billed at 60 uncached requests/s, with one down and bursty arrivals. Table: [runs/phase20-e20/run/queue.json](runs/phase20-e20/run/queue.json).
+
+**Consequence for the cost law at 100B pages** (corrected pricing, [runs/phase23c/frontier](runs/phase23c/frontier/frontier.md)):
+- With E20 serving, routing that stays within ≈ 1.04× CPU and ≈ 4.8 MB reads per shard-query costs **$29,826 at 50 q/s** in both views (D; E21-Q pending its production check).
+- E-level routing (mean budget 21) needs about 102 index servers, roughly $50k, because of disk bandwidth.
