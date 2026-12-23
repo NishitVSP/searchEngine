@@ -149,11 +149,13 @@ Key to the "Category" column: **E10** = the original matched-substitution method
 | 157 | E16 queue | G16 arch 2 vs arch 1: p99 lower by / robust count lower by | 20-60% / 0-1 | 12% (at 8 GPUs) / 0 | below | missed | Ours | af3e8a0 / 73123fb |
 | 158 | E16 | G18 primary success: not met by arch 1, met by arch 2 | as stated | met by neither (8 GPUs, $30,127) | | missed | Ours | af3e8a0 / 73123fb |
 
+| 159 | E18 | fixed depth 96: every passage set within 0.010 of 160; DOC DL20 gate fails | as stated | DL20 −0.0117; gate holds (0.5981) | | missed | Ours | be0cf0f / this commit |
+
 \* The review set the size intervals before the sizes were measured; the sizes were measured before E13.md was committed, in the same commit.
 
-**Totals of evaluated predictions: 158, of which 115 held and 43 missed.**
+**Totals of evaluated predictions: 159, of which 115 held and 44 missed.**
 - Rows 1-115: 89 held.
-- This round's rows 116-158: 26 of 43 held. They cover E13h, E15, E16 and E17, with Astra's predictions marked Review.
+- This round's rows 116-159: 26 of 44 held. They cover E13h, E15, E16 and E17, with Astra's predictions marked Review.
 - Most of this round's misses are results better than predicted: E17's CPU savings, E13h's timings and E15's dev gain.
 - The unfavourable misses:
   - E16's laptop throughput (G12);

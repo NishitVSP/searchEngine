@@ -289,4 +289,7 @@ All four parts are measured. The combined fleet is modelled.
 | 2 | **Reinvest E17's CPU in routing quality**: a preregistered budget policy on train2k under 1.9× fixed-4 CPU, then v2 transfer on runners | **+0.05-0.09** (gap 0.08-0.10 → about 0.03) | 0 | 0 | high | 8-16 | $0 (runners) | medium |
 | 3 | **E17 in production terms**: I/O under the RAM cap, the second round's latency across machines, the 953-shard regime at m = 4, hedged requests for stragglers (p99 382 ms with one slow server) | 0 | +10-30% first-stage headroom | 0-$1,500 at higher q/s | medium | 10-20 | $0 | medium |
 
-E18 was not run in this round. E16 left the judge binding by one GPU, so E18 is the cheapest next step. The directive authorized it only conditionally, and it needs its own preregistration.
+**E18 was run afterwards, because the judge stayed binding** ([E18.md](E18.md)). It is a negative result at the opportunity stage:
+- fixed depth 128 saves 20% of judge work but loses 0.0078 on passage DL20 and 0.0052 on document DL19;
+- the train2k oracle only selects noise.
+Direction 1 is therefore cross-query batching, or a preregistered coordinator reading, not judge depth.
