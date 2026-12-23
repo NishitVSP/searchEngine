@@ -1,0 +1,220 @@
+# Decision report 24D: the 24 Dec directive's ten questions
+
+Written 23-24 Dec 2026 (UTC), while Astra was away. The directive is [docs/astra-directive-2026-12-24.md](docs/astra-directive-2026-12-24.md); the registry is E22.md, E23.md, E24.md, E20B.md and E25-DIAG.md, all frozen in 2cca935 before any run.
+
+**Headline:**
+- With the code-fact billing correction, E21-Q m4+C2 serves 100B pages at 50 q/s for **$26,697.03/month (46 + 7)**. The legacy bill is $29,825.67, and the correction removes 8 GPUs and the training line that the measured pipeline never calls.
+- The fixed-fleet capacity under $30k rises from 53.4 to **76.3 average q/s in view A** (109.4 in view B). Under the combined stress it is 57.4 q/s.
+- A 44-host variant with independent evidence placement prices at $25,963.16 nominal. It stays **conditional**: its store path is still running (e24-store) and it falls back to 46 hosts under the combined stress.
+- Quality has not moved this round: E21-Q's gaps to exhaustive remain dev 0.047, DL19 0.032, DL20 0.071. The best new quality lever found is a depth-320 judge pool, +0.036 on DL22 at 138M, measured for the exhaustive domain only.
+
+## 1. What completed, failed, was stopped, remains running or is blocked?
+
+**GitHub runs:**
+
+| Run | What | Commit | Duration | Result |
+|---|---|---|---:|---|
+| [51415028475](https://github.com/NishitVSP/searchEngine/actions/runs/51415028475) | E23a Tier A: 19 configs under the fleet RAM caps | 0ea1b6d | 32 min | success, analysed (9716b6d) |
+| [51415558061](https://github.com/NishitVSP/searchEngine/actions/runs/51415558061) | E23a 20-partition repair capture | bbc7d7e | 21 min | success, analysed (3cb7697) |
+| [51416246192](https://github.com/NishitVSP/searchEngine/actions/runs/51416246192) | E23 trace (partitions + merged shard) | 17ad1fc | 37 min | success, analysed (549ab6e, d7efcea) |
+| [51417216869](https://github.com/NishitVSP/searchEngine/actions/runs/51417216869) | E22 build benchmark | 47b9e36 | 24 min | success, analysed (35a6d2c) |
+| [51428007884](https://github.com/NishitVSP/searchEngine/actions/runs/51428007884) | E23b production replay | b4175c7 | | **running** |
+| [51429726897](https://github.com/NishitVSP/searchEngine/actions/runs/51429726897) | E24 store capture | 70d6eef | | **running**. The first launch, 51429625391, was cancelled by me for two workflow fixes. |
+
+**Local work:**
+- E22 reconcile and manifest (79b4483);
+- E24 placement solver (46eb134);
+- E20b screen (3f0349c);
+- E25 decomposition and D6 (a052a67, 27a7054);
+- 953-shard stress simulation (5d9dde4);
+- E23b offline planning (549ab6e);
+- frontier (f4035cf, d7efcea);
+- ledger (9a4ba6e).
+
+**Not started:**
+- the E23b v1 pilot, which needs a 14-shard v1 layout;
+- the Rust-level tie fixture and the E17_TIE_CAP 65,537 test;
+- Tier B's instrumented live loop.
+
+**Artifact deadlines:**
+- Stage 5 indexes: 25 Dec 11:48:03 UTC. Only the running replay needs them.
+- E13h prefix stores: 26 Dec 08:57:42 UTC. Only the running store capture needs them.
+- v2 results: 6 Jan.
+
+## 2. Which of the eight inherited GPUs and the training reserve are still required?
+
+**None, in the code as built** (E22, [runs/phase24-dec/audit](runs/phase24-dec/audit)). The pipeline makes 0 page-encoder calls per page and 0 generative calls per query, and schedules 0 GPU training.
+
+| Profile (view A, 50 q/s) | Bill |
+|---|---:|
+| legacy | $29,825.67 |
+| fixed (−6 page-encoder GPUs, −2 navigation GPUs, −$600 training, with contingency) | **$26,697.03** (−$3,128.64) |
+| maintained reserve (keeps the $600 training reserve) | $27,417.03 |
+
+The legacy headline used 3 builders. The 2-builder itemization is $29,458.59.
+
+**Build capacity** (measured on a 4-vCPU EPYC runner):
+- complete build (lexical + k-th tables + range stats + WordPiece store): 1,472 pages/s, against 3,735 for the lexical build;
+- 59% of the complete build is Python tokenization;
+- an AX102 projection of about 10,000 pages/s is labelled and unmeasured, so the 3-builder bill stays primary.
+
+**Missing functionality, named and unpriced unless stated:**
+- spam and quality filtering;
+- near-duplicate removal;
+- link-text and homepage fields (priced at 22 B/page, absent from the production index);
+- incremental updates;
+- snippet serving.
+
+## 3. What happened to the 40-shard repair bound?
+
+- **Adversarial case:** 953 shards each return four tied documents of score 7 with certificate 7. The original score-only planner requests all 953. The corrected full key (−score × unit, shard ordinal, internal id, with a range's best tied id lo = r · ceil(docs/64)) requests 40. The fixture passes.
+- **Proof conditions:**
+  - a shard counts as proven only if it retains ≥ m fully scored hits whose m-th score is at least every certificate it emitted;
+  - unproven shards are counted apart, and the hybrid planner reruns them without the floor (charged both passes).
+- **Real data, 20 partitions × 1,000 dev queries:**
+  - all eight planner replays are exact (1000/1000), with 0 bound violations;
+  - m16 repairs 3.4% of shard-queries, at 4.7% of shallow CPU;
+  - m4 repairs 95.6%: with 20 shards, S · m = 80 < K = 160;
+  - the hybrid planner is adopted.
+- **953-shard stress, a scenario rather than a measurement:**
+  - repairs fall to 0.078 shards per query at m4 and 0.006 at m16;
+  - a concentrated case gives 0.47 and 0.055;
+  - no bound violation in 98,000 fan-outs.
+- **Pricing charges:**
+  - m16 its measured +4.7%;
+  - m4 the count bound (40/953 shards at B0 cost);
+  - the stress result is never substituted for either.
+- **Not done:** the Rust-level tie fixture and the 65,537-tie test.
+
+## 4. What is Q+C2's actual online work under each cap?
+
+**Measured on the merged 105M shard, 1,000 dev queries, fresh cgroup per config, paired fixed4-B0 at the same cap** (E23.md Tier A):
+
+| Cap | Q+C2 CPU | Physical read | Read I/Os | p99 |
+|---|---:|---:|---:|---:|
+| 2,946 MiB | 6.35 ms | 2.27 MB | 554 | 30.3 ms |
+| 2,774 MiB (44 hosts) | 6.34 ms | 2.31 MB | 565 | 30.1 ms |
+| 2,653 MiB (42 hosts) | 6.60 ms | 2.27 MB | 553 | 31.9 ms |
+| 2,388 MiB (42 hosts at 90%) | 6.78 ms | 2.50 MB | 611 | 35.2 ms |
+
+**Measured, outside that CPU:** routing work of 0.51 ms per shard-query (features 0.34 ms, policy 0.172 ms). It is now charged.
+
+**Repair traffic:**
+- m4: a count-bound scenario;
+- m16: measured on 20 partitions.
+
+**Evidence fetch and retries:** measured by the running E24 capture.
+
+**Modelled, not measured:**
+- the AX102 per-core speed;
+- 953-way network fan-out;
+- builder throughput on AX102.
+
+## 5. How often did E23 find a new relevant document, displace one, or choose no expansion?
+
+**Not yet measured for relevance.** The offline plan on real production traces, with the global T from round one:
+- admits 2.5-3.1 tail ranges per shard-query;
+- admits none on 21-24% of shard-queries, and none for 6.5-8.7% of queries;
+- finds 65-79% of the needed posting pages already requested by C2 and the domain scan, so the reuse claim holds.
+
+Still to come:
+- whether the global top 160 changes, with CPU, from the running replay;
+- the quality metrics, which need the v1 pilot.
+
+No component has yet beaten an equal-resource control.
+
+## 6. Does E24 fit two full copies at 44 or 42 hosts with the actual other roles?
+
+**Arithmetic and per-host cost:**
+- 44 hosts fit with 0.38 TB per coordinator (42 backups), robust to +3% shard size;
+- 42 hosts need 2.331 TB per coordinator and fail at +1%;
+- 40 hosts are infeasible;
+- every single-host failure keeps a readable copy of every shard, with ≤ 3 extra primaries per surviving host;
+- per-shard CPU, reads and p99 at the 44-host cap equal the uncapped values.
+
+**What fails first:**
+- under the combined stress, the 90% RAM floor forces 46 hosts;
+- under +5% shard size, 44 hosts are infeasible.
+
+**Conditional:** the 44-host bill until e24-store reports:
+- 0 sequence changes;
+- both copies readable;
+- healthy evidence p99 ≤ 1.10× the control;
+- a failed-primary p99 increase ≤ 15 ms;
+- no drops.
+
+## 7. Can E20b save a GPU at 70 misses/s?
+
+**No. The eighth GPU remains preferable.**
+- C0 reproduces E20 exactly.
+- Measured four-way splitting (C1) is worse at the peak: 369.5 ms against 332.8 ms worst-seed p99 on 7 GPUs, and a sustainable rate 1-2% lower.
+- An optimistic packing/splitting bound (exact quarters, no barrier, all padding removed) still fails on 7 GPUs at 70/s (257.9 ms).
+- A real cross-request packer is bounded by the measured 2.7% padding, below the +5% bar.
+
+Per-seed values are in E20B.md.
+
+## 8. How much of DL22's decline comes from missing candidates, routing and ranking?
+
+From 3M to 138M, J_Q falls 0.116: −0.072 per decade [−0.097, −0.047].
+
+| Term | Change per decade |
+|---|---|
+| Candidate shortfall of the full-domain top 160 | **+0.107** [+0.085, +0.131] |
+| Routing | +0.017 [−0.003, +0.039] (not significant) |
+| Ordering loss | −0.053 (shrinks, with less to order) |
+
+**The ladder is judged-enriched:**
+- the judged share of Q's pool falls from 63% to 29%;
+- 9.6% of the 138M top 10 is unjudged;
+- so the slope overstates the production loss.
+
+**Ruled out:**
+- duplicates: about 1 near-duplicate pair per query at every size; the official class mapping is absent, so D4 is not evaluated;
+- evidence length: 0.04% of candidates exceed 240 WordPieces.
+
+**Depth:**
+- depth 320 raises the 138M oracle by 0.068;
+- the judge then gains **+0.036 on DL22** [+0.016, +0.058] and nothing on DL21.
+
+## 9. The frontier
+
+Full table: [runs/phase24-dec/frontier/frontier-24d.md](runs/phase24-dec/frontier/frontier-24d.md); capacity: [capacity-24d.md](runs/phase24-dec/frontier/capacity-24d.md).
+
+The fleet must satisfy both cost views, with the reliability contract throughout: 2 copies, 2× peak, one judge GPU down, bursty H2 arrivals, judge p99 < 250 ms. Routing work and repairs are charged.
+
+| Architecture, profile | 50 q/s | 75 q/s | 100 q/s | Max q/s < $30k (A / B) | Combined stress at 50 | $/M queries at 50 / 100 |
+|---|---:|---:|---:|---:|---:|---:|
+| m16, legacy (historical primary) | $29,826 (46+7) | $38,504 | $47,483 | 51.5 / 51.5 | $34,099 | 230 / 183 |
+| m4+C2, legacy | $29,826 (46+7) | $32,631 | $40,141 | 53.4 / 53.4 | $30,428 | 230 / 155 |
+| **m4+C2, fixed** | **$26,697 (46+7)** | **$29,502 (52+9)** | $37,012 | **76.3 / 109.4** | $27,299 | 206 / 143 |
+| m4+C2 at 44 hosts, fixed (conditional) | $25,963 (44+7) | $29,502 | $37,012 | 76.4 / 107.4 | $27,299 (46+9) | 200 / 143 |
+| m16, fixed | $26,697 | $35,375 | $44,354 | 60.4 / 60.4 | $30,970 | 206 / 171 |
+
+**Binding resources:**
+- at 50 q/s: storage/placement for servers, and the bursty-peak queue with one GPU down for GPUs;
+- at 75-100 q/s: CPU for m4, disk bandwidth for m16;
+- disk at 2 GB/s per host would cost +$8.8k at 50 q/s.
+
+**Smallest unresolved uncertainty:** the E24 store-path p99 under a lost primary, which decides 44 against 46 hosts.
+
+The quality axis is unchanged: E21-Q's dev MRR@10 is 0.327.
+
+## 10. Predictions, reproduction, follow-up
+
+**Predictions this round:** 19 evaluated, 12 held and 7 missed (LEDGER.md rows 239-257). Ledger totals are 257 / 182 / 75.
+
+| Status | Predictions |
+|---|---|
+| Missed | A4 (build ratio), R2 and R4 (m4 at 20 shards), X2 (admissions above the interval), D1 and D2 (the DL22 oracle fell more than forecast), D6 (DL22 depth gain larger than forecast) |
+| Pending | S3-S5, X3, X4 CPU, X5-X9 |
+| Not evaluated | J-P1, J-P2, D4, X4 reads |
+
+**Reproduction:** [docs/REPRODUCE-24D.md](docs/REPRODUCE-24D.md).
+
+**Recommended follow-up:** measure the depth-320 judge with the routed Q pool on v1 dev, DL19 and DL20 and on v2. It is the only measured quality lever this round, and its cost (about twice the judge work per miss) can be priced on the frontier directly.
+
+**For a hiring engineer.** Clone the repository and run `python -B -m unittest python/test_costs.py`, which checks the bill itself:
+- the legacy total is $29,825.67 for 46 servers and 7 GPUs;
+- the fixed profile is exactly $3,128.64 lower at the same counts.
+
+Then download the public artifacts of run 51415558061 and run `python python/e23_sim.py run …`. At S = 20 it reproduces the real planner's 19.10 and 0.676 repaired shards per query. Every number in this report traces to a committed script and a public run. Every forecast was committed before its run (2cca935, a052a67), and the 7 misses are published beside the 12 hits.
