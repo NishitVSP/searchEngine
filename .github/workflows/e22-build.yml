@@ -1,0 +1,76 @@
+name: e22-build
+
+# E22 (E22.md, directive 24 Dec §4.3): a CPU build from raw text on one runner. The corpus is streamed once (setup,
+# timed apart). Then, alternating L C C L L C: L = the production lexical build (se index + rewrite --order bp
+# --codec hybrid, as scripts/stage5-shard.sh); C = L + the k-th and range tables + E13g's evidence (WordPiece tokens
+# in index order with the existing tokenizer, the 255-context store at --max-tokens 240, its full check). Every stage
+# under /usr/bin/time. Then one L and one C at 1M pages.
+#   gh workflow run e22-build
+on:
+  workflow_dispatch:
+    inputs:
+      small:
+        default: "100000"
+      large:
+        default: "1000000"
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL; df -h / /mnt || true
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyarrow huggingface_hub tldextract numpy transformers
+      - run: command -v /usr/bin/time || (sudo apt-get update && sudo apt-get install -y time)
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo build --release -q -p se
+      - name: Build benchmark
+        run: |
+          set -euo pipefail
+          SE=$PWD/target/release/se; R=$PWD/results; mkdir -p $R; W=$HOME/work; mkdir -p $W
+          { lscpu | grep -E "^Model name|^CPU\(s\)"; free -g | head -2; df -h $W | tail -1; } > $R/machine.txt
+          TF="%e %U %S %M"
+          st() {  # label, command...
+            local l=$1; shift
+            /usr/bin/time -f "$TF" -o $R/t-$l.txt "$@"
+            echo "$l $(cat $R/t-$l.txt)" | tee -a $R/stages.log
+          }
+          build() {  # size label, repetition, kind (L or C)
+            local n=$1 rep=$2 k=$3 p="$1-$2-$3"
+            rm -rf $W/base $W/idx $W/tok.setk $W/pfx.sepx
+            st "$p-index" $SE index --corpus $W/corpus-$n.jsonl --out $W/base --threads $(nproc) --mem-mb 2048
+            st "$p-rewrite" $SE rewrite --index $W/base --out $W/idx --order bp --bp-chunk 1000000 --codec hybrid --threads $(nproc)
+            rm -rf $W/base
+            if [ $k = C ]; then
+              st "$p-kth10" $SE kth --index $W/idx --k 10
+              st "$p-kth200" $SE kth --index $W/idx --k 200
+              st "$p-rstats" $SE range-stats --index $W/idx --ranges 64 --min-df 4096
+              st "$p-tokens" bash -c "python python/e13h.py tokens $W/idx/docs.bin $W/tok.setk < $W/corpus-$n.jsonl > $R/tokens-$p.json"
+              st "$p-prefix" $SE prefix-build --context-model runs/phase13-e13/context-model-255.bin --tokens $W/tok.setk \
+                --out $W/pfx.sepx --tokenizer "cross-encoder/ms-marco-MiniLM-L6-v2@fbf9045f293a58fa68636213c5e0cb8a2de5d45e" --max-tokens 240
+              st "$p-check" $SE prefix-check --store $W/pfx.sepx --tokens $W/tok.setk
+              ls -l $W/pfx.sepx $W/tok.setk >> $R/sizes-$p.txt
+            fi
+            du -sb $W/idx >> $R/sizes-$p.txt
+          }
+          for n in ${{ inputs.small }} ${{ inputs.large }}; do
+            st "stream-$n" bash -c "python -I python/fineweb_stream.py --first 0 --count 1 --limit $n --tmp $W/tmp --homepages /dev/null --stats $R/stream-$n.json > $W/corpus-$n.jsonl"
+            rm -rf $W/tmp; ls -l $W/corpus-$n.jsonl | tee -a $R/stages.log
+          done
+          n=${{ inputs.small }}
+          build $n 1 L; build $n 1 C; build $n 2 C; build $n 2 L; build $n 3 L; build $n 3 C
+          n=${{ inputs.large }}
+          build $n 1 L; build $n 1 C
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e22-build-results
+          path: results
+          retention-days: 30
