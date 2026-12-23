@@ -180,6 +180,7 @@ def boot(d, seed=7):
 
 
 def report(out, judge_file, *sets):
+    """sets may start with "label=N" (a ladder size, e.g. label=n3000000) to compare with that size's historic controls."""
     import ir_measures
     from ir_measures import nDCG
     out = Path(out)
@@ -187,8 +188,12 @@ def report(out, judge_file, *sets):
     for l in open(judge_file):
         s, q, d, z = l.split()
         logit[(s, q, d)] = float(z)
-    hist = json.loads((ROOT / "runs/phase10-e10/wr-v2/summary.json").read_text())["quality"]
-    res = {"historic_138M_W96_judge": {k: v for k, v in hist.items() if k.startswith("full-")}}
+    label = "full"
+    if sets and sets[0].startswith("label="):
+        label, sets = sets[0].split("=", 1)[1], sets[1:]
+    hp = ROOT / ("runs/phase10-e10/wr-v2/summary.json" if label == "full" else "runs/phase10-e10/wr-v2-ladder/summary.json")
+    hist = {k.replace(f"{label}-", "full-"): v for k, v in json.loads(hp.read_text())["quality"].items() if k.startswith(f"{label}-")}
+    res = {"label": label, "historic_W96_judge": hist}
     for i, s in enumerate(sets or ("dl21", "dl22")):
         qrels = list(ir_measures.read_trec_qrels(str(out / f"{s}.qrels")))
         rel = defaultdict(dict)
