@@ -268,8 +268,8 @@ Key to the "Category" column: **E10** = the original matched-substitution method
 | 276 | E21-λ control | (λ×0.5) − (Q+3) dev MRR@10 | −0.006 to +0.006 | −0.0056 |  | held | Ours | 87bc5ba / 0f3355a |
 | 277 | E21-λ control | (λ×0.5) − (Q+3) DL19 nDCG@10 | −0.015 to +0.015 | +0.0153 | above | missed | Ours | 87bc5ba / 0f3355a |
 | 278 | E21-λ control | (λ×0.5) − (Q+3) DL20 nDCG@10 | −0.015 to +0.015 | +0.0019 |  | held | Ours | 87bc5ba / 0f3355a |
-| 279 | E25-DIAG | D8 DL22 Q3 depth-320 gain | +0.000 to +0.035 | +0.0246 |  | held | Ours | 7bac18c / (d8 commit) |
-| 280 | E25-DIAG | D8 DL21 Q3 depth-320 gain | −0.010 to +0.020 | +0.0173 |  | held | Ours | 7bac18c / (d8 commit) |
+| 279 | E25-DIAG | D8 DL22 Q3 depth-320 gain | +0.000 to +0.035 | +0.0246 |  | held | Ours | 7bac18c / c580b19 |
+| 280 | E25-DIAG | D8 DL21 Q3 depth-320 gain | −0.010 to +0.020 | +0.0173 |  | held | Ours | 7bac18c / c580b19 |
 
 \* The review set the size intervals before the sizes were measured; the sizes were measured before E13.md was committed, in the same commit.
 
