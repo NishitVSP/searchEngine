@@ -83,7 +83,12 @@ def policies(work):
         import e21
         spec = json.loads(spec21.read_text())
         feats = {q: E15.features_of(sc[q], *ft[q], t, stems.get(q, []), n_docs=n_docs) for q, t in queries.items() if q in sc and q in ft}
-        for n in ("E21-Q", "E21-Q30", "E21-T"):
+        for sc_ in [x for x in __import__("os").environ.get("E21_SCALES", "").split(",") if x]:   # E23 control E21-lambda
+            sp = dict(spec["E21-Q"])
+            sp["lambda_cpu"] *= float(sc_); sp["lambda_disk"] *= float(sc_)
+            spec[f"E21-Qs{sc_}"] = sp
+        names = ("E21-Q", "E21-Q30", "E21-T") + tuple(k for k in spec if k.startswith("E21-Qs"))
+        for n in names:
             if spec.get(n):
                 ch = e21.policy_choices(spec, n, feats, list(feats))
                 with open(W / f"budgets-{n}.tsv", "w") as fo:
