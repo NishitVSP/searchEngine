@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "docs": 10000000,
+  "terms": 1586669,
+  "postings": 280984001,
+  "fields": [
+    {
+      "name": "text",
+      "weight": 1.0,
+      "b": 0.4,
+      "separate": false,
+      "exact": false
+    }
+  ],
+  "avg_field_len": [
+    33.9445472
+  ],
+  "k1": 0.9,
+  "impact_bits": 8,
+  "score_unit": 0.06161815938372608,
+  "bytes": {
+    "doc_ids": 356369736,
+    "impacts": 223306423,
+    "list_meta": 33826396,
+    "dictionary": 13522385,
+    "doc_table": 80000000
+  },
+  "bytes_per_doc": 70.702494,
+  "build": {
+    "threads": 4,
+    "runs": 2,
+    "invert_seconds": 63.57068508,
+    "merge_seconds": 14.957915512,
+    "docs_per_second": 127342.13935576916
+  },
+  "doc_codec": "bp128",
+  "origin": true,
+  "rewrite": {
+    "codec": "bp128",
+    "impact_bits": 8,
+    "interpolative_doc_id_bytes": null,
+    "order": [
+      {
+        "chunk": 0,
+        "iters": 20,
+        "leaf": 16,
+        "max_depth": 40,
+        "min_df": 2,
+        "step": "bisection"
+      }
+    ],
+    "order_seconds": [
+      593.807465583
+    ],
+    "postings_after": 280984001,
+    "postings_before": 280984001,
+    "prune_mass": null,
+    "prune_seconds": 2.71e-7,
+    "source": "/home/runner/work/idx0",
+    "write_seconds": 13.188043353
+  },
+  "vectors": false
+}
