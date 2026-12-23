@@ -1,17 +1,17 @@
 # Astra's overnight research and implementation directive (received 23 Dec 2026, 19:00 UTC / 24 Dec IST, verbatim)
 
-Status: authorized; the owner is asleep. Work proceeds autonomously in the execution order of sections 2 and 13. The gates and forecasts below were committed before any experiment they govern.
+Status: authorized; the owner is asleep. The implementing assistant's name is replaced by [the implementer] (repository rule: no assistant names in files). Work proceeds autonomously in the execution order of sections 2 and 13. The gates and forecasts below were committed before any experiment they govern.
 
 ---
 
 # ASTRA — Overnight research and implementation directive
 
-**24 December 2026 IST · Copy this entire file to Claude.**  
+**24 December 2026 IST · Copy this entire file to [the implementer].**  
 Public baseline [NishitVSP/searchEngine at bdcddfe](https://github.com/NishitVSP/searchEngine/tree/bdcddfe88ee103dff840b0ff0edb56ce7434b557). Compare HEAD with this snapshot before changing anything. Preserve subsequent work. Pin the actual experimental commit and all model, artifact, dataset and query IDs.
 
 ## 1. Decisions for the night
 
-Claude, proceed autonomously while I sleep. Use this as the decision record. Implement, measure, interpret, and document as much as can be completed safely. Prioritize verified results over the number of experiments. Continue independent work while runners are busy. Do not ask me to choose between routine options. Work under the existing repository permissions, with one writer. No paid resources or new external services.
+[Implementer], proceed autonomously while I sleep. Use this as the decision record. Implement, measure, interpret, and document as much as can be completed safely. Prioritize verified results over the number of experiments. Continue independent work while runners are busy. Do not ask me to choose between routine options. Work under the existing repository permissions, with one writer. No paid resources or new external services.
 
 The owner wants **the best achievable trade-off among monthly cost, quality, and sustainable throughput at 100 billion searchable pages**. Retire the fixed dollar and quality targets as overall selection rules. Keep the historical $30k line, 50 and 100 average q/s, .010 parity, and all old verdicts visible for comparison. Keep the reliability contract for comparable configurations, including two copies, 2× peak, one unavailable judge GPU, bursty traffic and the historical sub-250 ms judge-stage p99. Report end-to-end latency separately.
 
