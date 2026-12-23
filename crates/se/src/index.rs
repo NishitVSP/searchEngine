@@ -348,6 +348,9 @@ impl Index {
         (hits, st)
     }
 
+    /// E17: the most documents a tie-complete repair or reference may return (ties at the k-th score included).
+    pub const E17_TIE_CAP: usize = 1 << 16;
+
     /// E17: the query's lists (with weights) and list offsets.
     #[allow(clippy::type_complexity)]
     fn e17_lists(&self, q: &str) -> (Vec<(PostingList<'_>, u32)>, Vec<(u64, u32)>) {
@@ -454,7 +457,23 @@ impl Index {
             floor,
             &mut st,
         );
-        (top.into_sorted(), st)
+        let hits = top.into_sorted();
+        if hits.len() < k.max(1) {
+            return (hits, st);
+        }
+        // tie-complete, but bounded: every document scoring at least the k-th (pruning drops equal scores once the
+        // heap is full, so ties at the k-th are collected in a second pass with the k-th score as floor)
+        let kth = hits[k.max(1) - 1].score;
+        let all = query::exact_ranges(
+            &lists,
+            self.meta.docs,
+            nranges,
+            ranges,
+            Self::E17_TIE_CAP,
+            kth.saturating_sub(1).max(floor),
+            &mut st,
+        );
+        (all.into_sorted(), st)
     }
 
     /// Router inputs for a query: per-range score bounds and per-range impact mass.

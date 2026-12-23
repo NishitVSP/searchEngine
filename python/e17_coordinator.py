@@ -132,5 +132,26 @@ def final(out, dirs):
     print(json.dumps(res, indent=1))
 
 
+def summary(out, dirs):
+    """Per-shard CPU and work: B0 vs shallow vs repair (median times), evaluated documents, certificate counts."""
+    shards = [load(d) for d in dirs]
+    med = lambda v: float(np.median(v))
+    rows = []
+    for d, (u, rr) in zip(dirs, shards):
+        reps = {}
+        p = Path(d) / "repairs.jsonl"
+        if p.exists():
+            for l in open(p):
+                r = json.loads(l); reps[r["qid"]] = r
+        b0 = sum(med(r["b0_us"]) for r in rr.values()); sh = sum(med(r["sh_us"]) for r in rr.values())
+        rp = sum(med(x["us"]) for x in reps.values())
+        ev_b0 = sum(r["b0_evaluated"] for r in rr.values()); ev_sh = sum(r["sh_evaluated"] for r in rr.values())
+        certs = sum(1 for r in rr.values() for _, c in r["certs"] if c is not None)
+        rows.append({"shard": Path(d).name, "b0_ms": b0 / 1e3, "shallow_ms": sh / 1e3, "repair_ms": rp / 1e3,
+                     "evaluated_b0": ev_b0, "evaluated_shallow": ev_sh, "ranges_with_certificates": certs,
+                     "queries_repaired": len(reps)})
+    print(json.dumps({"shards": rows}, indent=1))
+
+
 if __name__ == "__main__":
-    {"plan": plan, "final": final}[sys.argv[1]](sys.argv[2], sys.argv[3:])
+    {"plan": plan, "final": final, "summary": summary}[sys.argv[1]](sys.argv[2], sys.argv[3:])

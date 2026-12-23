@@ -1186,13 +1186,7 @@ fn main() -> Result<()> {
                 let (rh, certs, sst) = sh[i].as_ref().unwrap();
                 // tie-complete reference (untimed): every document of the domain scoring at least B0's k-th score, so
                 // the coordinator can take the top k under the total order (score, then the lower external id)
-                let tie_ref = if bh.len() == k {
-                    let kth = bh[k - 1].score;
-                    ix.e17_repair(&qs[i].1, 1 << 20, ranges, &doms[i], kth.saturating_sub(1))
-                        .0
-                } else {
-                    bh.clone()
-                };
+                let tie_ref = ix.e17_repair(&qs[i].1, k, ranges, &doms[i], 0).0;
                 writeln!(
                     w,
                     "{}",
