@@ -214,10 +214,10 @@ Key to the "Category" column: **E10** = the original matched-substitution method
 | 222 | E21 v2 | G9 E21-Q − D, DL21 / DL22 | +0.020-0.090 / 0-0.050 | +0.043 / +0.021 |  | held | Ours | b635f3c / cc7960d |
 | 223 | E21 v2 | G10 E21-Q − A, DL21 / DL22 | each +0.005-0.050 | +0.007 / +0.028 |  | held | Ours | b635f3c / cc7960d |
 | 224 | E21 v2 | G11 E − E21-Q, DL21 / DL22 | each 0-0.040 | +0.044 / +0.019 | above | missed | Ours | b635f3c / cc7960d |
-| 225 | E19 ladder | L1 E − A at 3M and 10M | each +0.010-0.070 | +0.027 to +0.046 |  | held | Ours | 0ce5bcb / this commit |
-| 226 | E19 ladder | L2 E's gap to H at 3M and 10M | each 0-0.030 | 0.006-0.024 |  | held | Ours | 0ce5bcb / this commit |
-| 227 | E19 ladder | L3 E21-Q − D at 3M and 10M | each −0.010-+0.050 | −0.004 to +0.024 |  | held | Ours | 0ce5bcb / this commit |
-| 228 | E19 ladder | L4 E per decade, DL21 / DL22 | −0.040-+0.010 / −0.070-−0.020 | −0.009 / −0.061 |  | held | Ours | 0ce5bcb / this commit |
+| 225 | E19 ladder | L1 E − A at 3M and 10M | each +0.010-0.070 | +0.027 to +0.046 |  | held | Ours | 0ce5bcb / 466e31b |
+| 226 | E19 ladder | L2 E's gap to H at 3M and 10M | each 0-0.030 | 0.006-0.024 |  | held | Ours | 0ce5bcb / 466e31b |
+| 227 | E19 ladder | L3 E21-Q − D at 3M and 10M | each −0.010-+0.050 | −0.004 to +0.024 |  | held | Ours | 0ce5bcb / 466e31b |
+| 228 | E19 ladder | L4 E per decade, DL21 / DL22 | −0.040-+0.010 / −0.070-−0.020 | −0.009 / −0.061 |  | held | Ours | 0ce5bcb / 466e31b |
 
 \* The review set the size intervals before the sizes were measured; the sizes were measured before E13.md was committed, in the same commit.
 
