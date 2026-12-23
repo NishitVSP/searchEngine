@@ -252,5 +252,40 @@ def compare(out, *dirs):
     print(json.dumps(res, indent=1))
 
 
+def relevance(out, qrels, *dirs):
+    """v1 pilot: train-relevant passages (grade >= 1) entering and leaving the global top 160, base versus each cap."""
+    import glob
+    rel = {}
+    for l in open(qrels):
+        q, _, d, g = l.split()
+        if int(g) >= 1:
+            rel.setdefault(q, set()).add(d)
+    meta = [json.loads((Path(d) / "meta.json").read_text()) for d in dirs]
+    def load(d, name):
+        return {json.loads(l)["qid"]: json.loads(l) for l in open(Path(d) / name)}
+    def top(sets, q):
+        keys = sorted((-(h[1] * meta[i]["score_unit"]), i, h[2], str(h[0])) for i, rows in enumerate(sets) for h in rows[q]["b0"])
+        return {k[3] for k in keys[:K]}
+    base = [load(d, "b0-base.jsonl") for d in dirs]
+    caps = sorted({int(Path(f).stem.split("-x")[1]) for d in dirs for f in glob.glob(str(Path(d) / "b0-x*.jsonl"))})
+    qs = sorted(base[0])
+    nrel = sum(len(rel.get(q, ())) for q in qs)
+    res = {"queries": len(qs), "relevant": nrel, "caps": {}}
+    tb = {q: top(base, q) for q in qs}
+    res["base_recall160"] = sum(len(tb[q] & rel.get(q, set())) for q in qs) / max(1, nrel)
+    for cap in caps:
+        x = [load(d, f"b0-x{cap}.jsonl") for d in dirs]
+        entered = left = changed = 0
+        for q in qs:
+            tx = top(x, q)
+            r = rel.get(q, set())
+            entered += len((tx - tb[q]) & r); left += len((tb[q] - tx) & r); changed += tx != tb[q]
+        res["caps"][cap] = {"relevant_entered": entered, "relevant_left": left, "net": entered - left,
+                            "recall160": (res["base_recall160"] * nrel + entered - left) / max(1, nrel),
+                            "changed_pools": changed / len(qs)}
+    Path(out).write_text(json.dumps(res, indent=1))
+    print(json.dumps(res, indent=1))
+
+
 if __name__ == "__main__":
-    {"test": test, "offline": offline, "routes": routes, "compare": compare}[sys.argv[1]](*sys.argv[2:])
+    {"test": test, "offline": offline, "routes": routes, "compare": compare, "relevance": relevance}[sys.argv[1]](*sys.argv[2:])
