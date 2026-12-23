@@ -31,21 +31,21 @@ GRID = np.concatenate([[0.0], np.geomspace(1e-4, 0.1, 11)])   # 12 values per mu
 
 
 def production(paths):
-    """Cprod(b), Dprod(b) at E17 m = 16 and fixed-4 B0's CPU, from one or more E19b summaries (later files win)."""
-    c, d, base = {}, {}, None
+    """Cprod(b) in units of the same run's fixed-4 B0 CPU (runs on different runner CPUs stay comparable) and Dprod(b)
+    in physical MB per query, at E17 m = 16, from one or more E19b summaries (later files win). Returns (C, D, 1.0)."""
+    c, d = {}, {}
     for p in paths:
         cfg = json.loads(Path(p).read_text())["configs"]
+        base = cfg["fixed4-b0"]["cpu_ms_per_query"]
         for b in BUDGETS:
             k = f"fixed{b}-m16"
             if k in cfg:
-                c[b] = cfg[k]["cpu_ms_per_query"]
+                c[b] = cfg[k]["cpu_ms_per_query"] / base
                 d[b] = cfg[k].get("cgroup_read_MB_per_query") or cfg[k]["read_MB_per_query"]
-        if "fixed4-b0" in cfg:
-            base = cfg["fixed4-b0"]["cpu_ms_per_query"]
     missing = [b for b in BUDGETS if b not in c]
     if missing:
         raise SystemExit(f"no production measurement for budgets {missing}")
-    return c, d, base
+    return c, d, 1.0
 
 
 def models():
