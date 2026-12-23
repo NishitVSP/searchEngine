@@ -1,4 +1,4 @@
-# Prediction ledger: E10-E14 and their tests (as of 22 Dec 2026, late)
+# Prediction ledger: E10-E17 and their tests (as of 23 Dec 2026)
 
 Every numeric prediction made before a run in the E10 series and after, with its outcome.
 - **Predictions are not gates.** A method can beat its prediction interval and miss its gate, and the other way round. Gates are listed separately below.
@@ -144,14 +144,26 @@ Key to the "Category" column: **E10** = the original matched-substitution method
 | 153 | E17c | share of shards repaired | 0-35% | 2.1% | | held | Review | e2480b8 / 48b9256 |
 | 154 | E17c | fewer fully scored documents | 5-40% | 53.7% | above | missed | Review | e2480b8 / 48b9256 |
 
-| 155 | E16 queue | G14 robust GPUs, cache 40%, frozen, full transfer, arch 1 | 8 (7-9) | 8 | | held | Ours | af3e8a0 / this commit |
-| 156 | E16 queue | G15 the same, no transfer | 9 | 9 | | held | Ours | af3e8a0 / this commit |
-| 157 | E16 queue | G16 arch 2 vs arch 1: p99 lower by / robust count lower by | 20-60% / 0-1 | 12% (at 8 GPUs) / 0 | below | missed | Ours | af3e8a0 / this commit |
-| 158 | E16 | G18 primary success: not met by arch 1, met by arch 2 | as stated | met by neither (8 GPUs, $30,127) | | missed | Ours | af3e8a0 / this commit |
+| 155 | E16 queue | G14 robust GPUs, cache 40%, frozen, full transfer, arch 1 | 8 (7-9) | 8 | | held | Ours | af3e8a0 / 73123fb |
+| 156 | E16 queue | G15 the same, no transfer | 9 | 9 | | held | Ours | af3e8a0 / 73123fb |
+| 157 | E16 queue | G16 arch 2 vs arch 1: p99 lower by / robust count lower by | 20-60% / 0-1 | 12% (at 8 GPUs) / 0 | below | missed | Ours | af3e8a0 / 73123fb |
+| 158 | E16 | G18 primary success: not met by arch 1, met by arch 2 | as stated | met by neither (8 GPUs, $30,127) | | missed | Ours | af3e8a0 / 73123fb |
 
 \* The review set the size intervals before the sizes were measured; the sizes were measured before E13.md was committed, in the same commit.
 
-**Totals of evaluated predictions: 115, of which 89 held and 26 missed.** By category:
+**Totals of evaluated predictions: 158, of which 115 held and 43 missed.**
+- Rows 1-115: 89 held.
+- This round's rows 116-158: 26 of 43 held. They cover E13h, E15, E16 and E17, with Astra's predictions marked Review.
+- Most of this round's misses are results better than predicted: E17's CPU savings, E13h's timings and E15's dev gain.
+- The unfavourable misses:
+  - E16's laptop throughput (G12);
+  - E16's arch-2 tail gain (G16);
+  - E16's primary success (G18);
+  - E13h's disk reads per request (H7);
+  - eager attention (G7);
+  - E15's Python policy overhead.
+
+By category (rows 1-115):
 
 | Category | Held / evaluated | Of which E13-E14 and after |
 |---|---|---|
