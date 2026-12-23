@@ -123,9 +123,15 @@ impl Index {
         if meta.version != format::VERSION {
             bail!("index version {} != {}", meta.version, format::VERSION);
         }
+        let postings = map(&dir.join(format::POSTINGS))?;
+        // E17 I/O pilot (directive 23c section 8): SE_POSTINGS_ADVICE=random asks for no readahead on the postings, so a
+        // fault reads only its own page; unset, the kernel's default readahead applies (every earlier measurement)
+        if std::env::var("SE_POSTINGS_ADVICE").as_deref() == Ok("random") {
+            postings.advise(memmap2::Advice::Random)?;
+        }
         Ok(Self {
             terms: fst::Map::new(map(&dir.join(format::TERMS))?)?,
-            postings: map(&dir.join(format::POSTINGS))?,
+            postings,
             docs: map(&dir.join(format::DOCS))?,
             origin: if meta.origin {
                 Some(map(&dir.join(format::ORIGIN))?)
