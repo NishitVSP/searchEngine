@@ -1,0 +1,121 @@
+name: e24-store
+
+# E24 store capture (E24.md, directive 24 Dec §7.2): E13h's 20 prefix stores (run 51286933606) as logical evidence
+# stores in E13h's merge order, each with a byte-copied second copy on another emulated owner; owners are separate
+# `se e24-owner` processes on one runner (not independent hosts). The coordinator (`se e24-fetch`) fetches each
+# request's 160 candidates with one call per owner, fails over to the secondary when an owner is down, decodes, and
+# checks every sequence against the monolithic stores (untimed). Traces: E13h's 1,000 x 160 dev requests and the
+# Q+C2 candidates on the merged shard (E23a Tier A); a skewed-concentration variant; rebuild/scan contention.
+#   gh workflow run e24-store
+on:
+  workflow_dispatch:
+    inputs:
+      prefix_run:
+        default: "51286933606"
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL; df -h /
+      - uses: actions/checkout@v4
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo build --release -q -p se
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: e13prefix-*
+          path: /home/runner/pfx
+          run-id: ${{ inputs.prefix_run }}
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: e13h-results
+          path: /home/runner/e13h
+          run-id: ${{ inputs.prefix_run }}
+          github-token: ${{ github.token }}
+      - name: Manifest, second copies, digests
+        run: |
+          set -euo pipefail
+          SE=$PWD/target/release/se; R=$PWD/results; mkdir -p $R /home/runner/copy /tmp/e24
+          { lscpu | grep -E "^Model name|^CPU\(s\)"; free -g | head -2; df -h / | tail -1; } > $R/machine.txt
+          cp /home/runner/e13h/order.txt $R/order.txt
+          python3 python/e24_store.py manifest $R/order.txt /home/runner/pfx /home/runner/copy $R/manifest.json
+          python3 - $R/manifest.json > $R/copies.sh <<'PY'
+          import json, sys
+          for s in json.load(open(sys.argv[1]))["stores"]:
+              print(f"cp {s['path']} {s['copy']}")
+          PY
+          bash $R/copies.sh
+          python3 - $R/manifest.json <<'PY' > $R/digests.tsv
+          import hashlib, json, sys
+          for s in json.load(open(sys.argv[1]))["stores"]:
+              d = []
+              for p in (s["path"], s["copy"]):
+                  h = hashlib.sha256()
+                  with open(p, "rb") as f:
+                      for b in iter(lambda: f.read(1 << 24), b""):
+                          h.update(b)
+                  d.append(h.hexdigest())
+              print(s["id"], s["name"], d[0], d[1], "same" if d[0] == d[1] else "DIFFERENT", sep="\t")
+          PY
+          ! grep -q DIFFERENT $R/digests.tsv
+          python3 - $R/manifest.json $SE <<'PY' > $R/pages.json
+          import json, subprocess, sys
+          m = json.load(open(sys.argv[1]))
+          print(json.dumps([json.loads(subprocess.check_output([sys.argv[2], "prefix-stats", "--store", s["path"]]))["pages"] for s in m["stores"]]))
+          PY
+          cp /home/runner/e13h/requests.tsv $R/req-e13h.tsv
+          zcat runs/phase24-dec/store/requests-q.tsv.gz > $R/req-q.tsv
+          python3 python/e24_store.py skew $R/req-e13h.tsv $R/pages.json $R/req-skew.tsv
+          # owner command lines: primaries from the originals, secondaries from the copies
+          python3 - $R/manifest.json $SE <<'PY' > $R/owners.sh
+          import json, sys
+          m = json.load(open(sys.argv[1]))
+          for o, sock in enumerate(m["socks"]):
+              args = [f"{s['id']}:{s['path']}" for s in m["stores"] if s["owners"][0] == o]
+              args += [f"{s['id']}:{s['copy']}" for s in m["stores"] if s["owners"][1] == o]
+              print(f"start_owner {o} {sys.argv[2]} e24-owner --sock {sock} --store {' '.join(args)}")
+          PY
+          echo "$(date -u +%T) manifest, copies, digests: $(grep -c same $R/digests.tsv) of 20 identical" | tee -a $R/stages.log
+      - name: Fetch runs (cold start, disjoint warm-up, timed with full verification)
+        run: |
+          set -euo pipefail
+          SE=$PWD/target/release/se; R=$PWD/results
+          declare -A PID
+          start_owner() { local o=$1; shift; "$@" > /dev/null 2>&1 & PID[$o]=$!; }
+          start_all() { source $R/owners.sh; sleep 2; }
+          stop_all() { for o in "${!PID[@]}"; do kill ${PID[$o]} 2>/dev/null || true; done; sleep 1; PID=(); }
+          cold() { sync; echo 3 | sudo tee /proc/sys/vm/drop_caches > /dev/null; }
+          run() {   # name trace [extra fetch args]
+            local name=$1 trace=$2; shift 2
+            head -200 $R/req-$trace.tsv > /tmp/warm.tsv; tail -n +201 $R/req-$trace.tsv > /tmp/timed.tsv
+            $SE e24-fetch --manifest $R/manifest.json --requests /tmp/warm.tsv --out /tmp/warm.json "$@" > /dev/null
+            $SE e24-fetch --manifest $R/manifest.json --requests /tmp/timed.tsv --verify --out $R/fetch-$name.json "$@" > /dev/null
+            echo "$(date -u +%T) $name: $(python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); print(round(d["lat_ms"]["p99"],2), "ms p99,", d["failovers"], "failovers,", d["drops"], "drops,", d["mismatches"], "mismatches of", d["checked"])' $R/fetch-$name.json)" | tee -a $R/stages.log
+          }
+          for trace in e13h q skew; do
+            cold; run $trace-control $trace --control
+            start_all; cold; run $trace-healthy $trace
+            kill ${PID[0]}; cold; run $trace-primary0-down $trace
+            stop_all
+          done
+          # rebuild / scan contention: two copies streamed and a 4 GB rebuild write during the run
+          start_all; cold
+          ( cat /home/runner/copy/3.sepx /home/runner/copy/8.sepx > /dev/null; dd if=/dev/zero of=/home/runner/rebuild.tmp bs=16M count=256 oflag=direct status=none ) &
+          run e13h-healthy-rebuild e13h
+          wait; rm -f /home/runner/rebuild.tmp
+          # the coordinator-held backup: store 19's primary owner (4) down, served by owner 5
+          kill ${PID[4]}; cold; run e13h-primary4-down-coordinator-backup e13h
+          stop_all
+          python3 python/e24_store.py report $R
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e24-store-results
+          path: results
+          retention-days: 30

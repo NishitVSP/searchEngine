@@ -14,6 +14,7 @@ pub mod build;
 pub mod codec;
 pub mod e10;
 pub mod e20;
+pub mod e24;
 pub mod evidence;
 pub mod format;
 pub mod frame;

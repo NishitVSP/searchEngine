@@ -293,6 +293,32 @@ enum Cmd {
     },
     /// E20: the coordinator process (crate::e20). Sequential mode times one request at a time against the first worker
     /// and writes the selected sequences; load mode replays an arrival schedule against every worker.
+    /// E24: evidence owner process: serve compressed pages of the given stores ("ID:PATH") on a Unix socket.
+    E24Owner {
+        #[arg(long, required = true, num_args = 1..)]
+        store: Vec<String>,
+        #[arg(long, default_value_t = 1)]
+        generation: u32,
+        #[arg(long)]
+        sock: PathBuf,
+    },
+    /// E24: coordinator fetch over owners (manifest JSON: generation, socks, stores in merged order with owners,
+    /// primary first), per request one call per owner, failover to the secondary, decode, untimed full check.
+    E24Fetch {
+        #[arg(long)]
+        manifest: PathBuf,
+        #[arg(long)]
+        requests: PathBuf,
+        #[arg(long, default_value_t = 2000)]
+        timeout_ms: u64,
+        /// read in-process from the stores instead of the owners (the monolithic control)
+        #[arg(long)]
+        control: bool,
+        #[arg(long)]
+        verify: bool,
+        #[arg(long)]
+        out: PathBuf,
+    },
     E20Coord {
         #[arg(long, required = true, num_args = 1..)]
         store: Vec<PathBuf>,
@@ -1333,6 +1359,81 @@ fn main() -> Result<()> {
                 "{}",
                 serde_json::json!({"queries": qs.len(), "tail": tail, "max_pos": max_pos})
             );
+        }
+        Cmd::E24Owner {
+            store,
+            generation,
+            sock,
+        } => {
+            let stores: Vec<(u32, PathBuf)> = store
+                .iter()
+                .map(|x| {
+                    let (i, p) = x.split_once(':').context("--store ID:PATH")?;
+                    Ok((i.parse()?, PathBuf::from(p)))
+                })
+                .collect::<Result<_>>()?;
+            se::e24::serve(&stores, generation, &sock)?;
+        }
+        Cmd::E24Fetch {
+            manifest,
+            requests,
+            timeout_ms,
+            control,
+            verify,
+            out,
+        } => {
+            let m: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(&manifest)?)?;
+            let generation = m["generation"].as_u64().context("generation")? as u32;
+            let socks: Vec<PathBuf> = m["socks"]
+                .as_array()
+                .context("socks")?
+                .iter()
+                .map(|v| PathBuf::from(v.as_str().unwrap_or_default()))
+                .collect();
+            let stores: Vec<se::e24::StoreSpec> = m["stores"]
+                .as_array()
+                .context("stores")?
+                .iter()
+                .map(|v| se::e24::StoreSpec {
+                    id: v["id"].as_u64().unwrap_or(0) as u32,
+                    path: PathBuf::from(v["path"].as_str().unwrap_or_default()),
+                    owners: v["owners"]
+                        .as_array()
+                        .map(|a| a.iter().map(|x| x.as_u64().unwrap_or(0) as usize).collect())
+                        .unwrap_or_default(),
+                })
+                .collect();
+            let reqs: Vec<Vec<usize>> = open_lines(&requests)?
+                .lines()
+                .map(|l| {
+                    let l = l?;
+                    let ids = l.split('\t').nth(1).unwrap_or("");
+                    Ok(ids
+                        .split_whitespace()
+                        .map(|x| x.parse())
+                        .collect::<Result<Vec<usize>, _>>()?)
+                })
+                .collect::<Result<_>>()?;
+            let mut r = se::e24::fetch(
+                &stores,
+                &socks,
+                &reqs,
+                generation,
+                std::time::Duration::from_millis(timeout_ms),
+                control,
+                verify,
+            )?;
+            r.latencies_ms.sort_by(|a, b| a.total_cmp(b));
+            let mean = r.latencies_ms.iter().sum::<f64>() / r.latencies_ms.len().max(1) as f64;
+            let j = serde_json::json!({
+                "control": control, "requests": r.requests, "pages": r.pages, "bytes": r.bytes, "owner_calls": r.owner_calls,
+                "failovers": r.failovers, "drops": r.drops, "owners_marked_down": r.owners_marked_down,
+                "checked": r.checked, "mismatches": r.mismatches,
+                "lat_ms": {"mean": mean, "p50": percentile(&r.latencies_ms, 50.0), "p95": percentile(&r.latencies_ms, 95.0),
+                           "p99": percentile(&r.latencies_ms, 99.0), "max": r.latencies_ms.last().copied().unwrap_or(0.0)}
+            });
+            std::fs::write(&out, serde_json::to_string_pretty(&j)?)?;
+            println!("{j}");
         }
         Cmd::E20Coord {
             store,
