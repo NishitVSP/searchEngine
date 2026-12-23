@@ -1,0 +1,1075 @@
+{
+ "storage_within_shard": {
+  "base_bytes": {
+   "fit_on": [
+    10000,
+    30000,
+    100000,
+    300000,
+    1000000,
+    3000000
+   ],
+   "a": 699.9694015614118,
+   "c": -20.5600485451634,
+   "held_out": [
+    {
+     "pages": 6000000,
+     "measured": 397.45051083333334,
+     "predicted": 379.0831721448638,
+     "rel_error": -0.04621289490849767
+    },
+    {
+     "pages": 14000000,
+     "measured": 390.6003705714286,
+     "predicted": 361.66268700308984,
+     "rel_error": -0.07408514110215614
+    }
+   ],
+   "phase3_5.25M": {
+    "measured": 398,
+    "predicted": 381.82858405952726,
+    "rel_error": -0.04063169834289637
+   }
+  },
+  "final_bytes": {
+   "fit_on": [
+    10000,
+    30000,
+    100000,
+    300000,
+    1000000,
+    3000000
+   ],
+   "a": 660.2625023908097,
+   "c": -23.28477536231035,
+   "held_out": [
+    {
+     "pages": 6000000,
+     "measured": 318.8947656666667,
+     "predicted": 296.85072578871694,
+     "rel_error": -0.06912637726074145
+    }
+   ],
+   "phase3_5.25M": {
+    "measured": 320,
+    "predicted": 299.95997426979545,
+    "rel_error": -0.06262508040688919
+   }
+  },
+  "hybrid_bytes": {
+   "fit_on": [
+    10000,
+    30000,
+    100000,
+    300000,
+    1000000,
+    3000000
+   ],
+   "a": 643.5596763464528,
+   "c": -24.420350842810777,
+   "held_out": [
+    {
+     "pages": 6000000,
+     "measured": 285.9071431666667,
+     "predicted": 262.4246665839312,
+     "rel_error": -0.08213322802168199
+    }
+   ],
+   "phase3_5.25M": {
+    "measured": 287,
+    "predicted": 265.68555004035113,
+    "rel_error": -0.07426637616602394
+   }
+  }
+ },
+ "latency_within_shard": {
+  "base_ms": {
+   "fit_on": [
+    300000,
+    1000000,
+    3000000
+   ],
+   "a_ms": 3.626051644339036e-05,
+   "beta": 0.714033618726338,
+   "held_out": [
+    {
+     "pages": 6000000,
+     "measured": 2.440527509455587,
+     "predicted": 2.5076207268634705,
+     "rel_error": 0.0274912768440172
+    },
+    {
+     "pages": 14000000,
+     "measured": 4.108454563896828,
+     "predicted": 4.592082125786766,
+     "rel_error": 0.117715202728498
+    }
+   ]
+  },
+  "final_ms": {
+   "fit_on": [
+    300000,
+    1000000,
+    3000000
+   ],
+   "a_ms": 4.578010780172107e-05,
+   "beta": 0.6743160707844403,
+   "held_out": [
+    {
+     "pages": 6000000,
+     "measured": 1.7432280777936942,
+     "predicted": 1.7033077770449319,
+     "rel_error": -0.02290021670560005
+    }
+   ]
+  }
+ },
+ "depth_law": {
+  "form": "T(k)/T(160) = c (k/160)^gamma",
+  "c": 0.8439794727793415,
+  "gamma": 0.2077115113085639,
+  "points": {
+   "2": 0.34112601113060176,
+   "4": 0.38988805551826594,
+   "8": 0.4561740871709056,
+   "16": 0.5163158530726273,
+   "32": 0.6089253409911117
+  }
+ },
+ "budget_law": {
+  "cpu": {
+   "form": "T(b)/T(4) = c (b/4)^delta",
+   "c": 1.0027831864625905,
+   "delta": 0.4590650799606687
+  },
+  "quality": {
+   "form": "MRR@10(b) = a + c ln b (dev, 6,980 queries)",
+   "a": 0.1671045036056917,
+   "c": 0.07075924077545576
+  },
+  "points": {
+   "2": [
+    0.5359918481375359,
+    0.21176484968390413
+   ],
+   "4": [
+    0.732863022922636,
+    0.2694609314594988
+   ],
+   "6": [
+    0.8834475787965617,
+    0.2975441169782144
+   ],
+   "8": [
+    1.0098472636103153,
+    0.31582548778823843
+   ],
+   "12": [
+    1.2201096131805156,
+    0.3378201892027107
+   ]
+  }
+ },
+ "fleet_vs_N": [
+  {
+   "pages": 300000.0,
+   "logical_shards": 1,
+   "index_tb": 0.00038127839999999995,
+   "index_servers": 2,
+   "placement_min": 2,
+   "judge_gpus_by_rule": 6,
+   "monthly_total": 8333,
+   "measured": true,
+   "lines": [
+    [
+     "Search index, 2 replicas (storage-bound)",
+     "AX102",
+     2,
+     612
+    ],
+    [
+     "Page text + link text, 2 copies",
+     "SX135",
+     1,
+     531
+    ],
+    [
+     "URL frontier + seen-set",
+     "SX135",
+     1,
+     531
+    ],
+    [
+     "Crawlers",
+     "AX42",
+     1,
+     121
+    ],
+    [
+     "Page encoder GPUs (weights, quality, codes, shard)",
+     "GEX45",
+     1,
+     251
+    ],
+    [
+     "Generative navigational index, serving",
+     "GEX45",
+     2,
+     502
+    ],
+    [
+     "Model retraining, rented GPU hours",
+     "GPU",
+     "-",
+     600
+    ],
+    [
+     "Index builders (+1 spare)",
+     "AX102",
+     2,
+     612
+    ],
+    [
+     "Link text: outlinks sorted to their targets",
+     "AX102",
+     1,
+     306
+    ],
+    [
+     "Query routers + reranker",
+     "AX102",
+     3,
+     918
+    ],
+    [
+     "Staging",
+     "AX102",
+     1,
+     306
+    ],
+    [
+     "Off-site copy of page text + link text",
+     "B2",
+     "-",
+     0
+    ],
+    [
+     "Monitoring, failover IPs",
+     "cloud",
+     "-",
+     150
+    ]
+   ]
+  },
+  {
+   "pages": 1000000.0,
+   "logical_shards": 1,
+   "index_tb": 0.001270928,
+   "index_servers": 2,
+   "placement_min": 2,
+   "judge_gpus_by_rule": 6,
+   "monthly_total": 8333,
+   "measured": true,
+   "lines": [
+    [
+     "Search index, 2 replicas (storage-bound)",
+     "AX102",
+     2,
+     612
+    ],
+    [
+     "Page text + link text, 2 copies",
+     "SX135",
+     1,
+     531
+    ],
+    [
+     "URL frontier + seen-set",
+     "SX135",
+     1,
+     531
+    ],
+    [
+     "Crawlers",
+     "AX42",
+     1,
+     121
+    ],
+    [
+     "Page encoder GPUs (weights, quality, codes, shard)",
+     "GEX45",
+     1,
+     251
+    ],
+    [
+     "Generative navigational index, serving",
+     "GEX45",
+     2,
+     502
+    ],
+    [
+     "Model retraining, rented GPU hours",
+     "GPU",
+     "-",
+     600
+    ],
+    [
+     "Index builders (+1 spare)",
+     "AX102",
+     2,
+     612
+    ],
+    [
+     "Link text: outlinks sorted to their targets",
+     "AX102",
+     1,
+     306
+    ],
+    [
+     "Query routers + reranker",
+     "AX102",
+     3,
+     918
+    ],
+    [
+     "Staging",
+     "AX102",
+     1,
+     306
+    ],
+    [
+     "Off-site copy of page text + link text",
+     "B2",
+     "-",
+     0
+    ],
+    [
+     "Monitoring, failover IPs",
+     "cloud",
+     "-",
+     150
+    ]
+   ]
+  },
+  {
+   "pages": 3000000.0,
+   "logical_shards": 1,
+   "index_tb": 0.0038127839999999996,
+   "index_servers": 2,
+   "placement_min": 2,
+   "judge_gpus_by_rule": 6,
+   "monthly_total": 8333,
+   "measured": true,
+   "lines": [
+    [
+     "Search index, 2 replicas (storage-bound)",
+     "AX102",
+     2,
+     612
+    ],
+    [
+     "Page text + link text, 2 copies",
+     "SX135",
+     1,
+     531
+    ],
+    [
+     "URL frontier + seen-set",
+     "SX135",
+     1,
+     531
+    ],
+    [
+     "Crawlers",
+     "AX42",
+     1,
+     121
+    ],
+    [
+     "Page encoder GPUs (weights, quality, codes, shard)",
+     "GEX45",
+     1,
+     251
+    ],
+    [
+     "Generative navigational index, serving",
+     "GEX45",
+     2,
+     502
+    ],
+    [
+     "Model retraining, rented GPU hours",
+     "GPU",
+     "-",
+     600
+    ],
+    [
+     "Index builders (+1 spare)",
+     "AX102",
+     2,
+     612
+    ],
+    [
+     "Link text: outlinks sorted to their targets",
+     "AX102",
+     1,
+     306
+    ],
+    [
+     "Query routers + reranker",
+     "AX102",
+     3,
+     918
+    ],
+    [
+     "Staging",
+     "AX102",
+     1,
+     306
+    ],
+    [
+     "Off-site copy of page text + link text",
+     "B2",
+     "-",
+     0
+    ],
+    [
+     "Monitoring, failover IPs",
+     "cloud",
+     "-",
+     150
+    ]
+   ]
+  },
+  {
+   "pages": 8800000.0,
+   "logical_shards": 1,
+   "index_tb": 0.011184166399999997,
+   "index_servers": 2,
+   "placement_min": 2,
+   "judge_gpus_by_rule": 6,
+   "monthly_total": 8333,
+   "measured": true,
+   "lines": [
+    [
+     "Search index, 2 replicas (storage-bound)",
+     "AX102",
+     2,
+     612
+    ],
+    [
+     "Page text + link text, 2 copies",
+     "SX135",
+     1,
+     531
+    ],
+    [
+     "URL frontier + seen-set",
+     "SX135",
+     1,
+     531
+    ],
+    [
+     "Crawlers",
+     "AX42",
+     1,
+     121
+    ],
+    [
+     "Page encoder GPUs (weights, quality, codes, shard)",
+     "GEX45",
+     1,
+     251
+    ],
+    [
+     "Generative navigational index, serving",
+     "GEX45",
+     2,
+     502
+    ],
+    [
+     "Model retraining, rented GPU hours",
+     "GPU",
+     "-",
+     600
+    ],
+    [
+     "Index builders (+1 spare)",
+     "AX102",
+     2,
+     612
+    ],
+    [
+     "Link text: outlinks sorted to their targets",
+     "AX102",
+     1,
+     306
+    ],
+    [
+     "Query routers + reranker",
+     "AX102",
+     3,
+     918
+    ],
+    [
+     "Staging",
+     "AX102",
+     1,
+     306
+    ],
+    [
+     "Off-site copy of page text + link text",
+     "B2",
+     "-",
+     0
+    ],
+    [
+     "Monitoring, failover IPs",
+     "cloud",
+     "-",
+     150
+    ]
+   ]
+  },
+  {
+   "pages": 10000000.0,
+   "logical_shards": 1,
+   "index_tb": 0.012709279999999998,
+   "index_servers": 2,
+   "placement_min": 2,
+   "judge_gpus_by_rule": 6,
+   "monthly_total": 8333,
+   "measured": true,
+   "lines": [
+    [
+     "Search index, 2 replicas (storage-bound)",
+     "AX102",
+     2,
+     612
+    ],
+    [
+     "Page text + link text, 2 copies",
+     "SX135",
+     1,
+     531
+    ],
+    [
+     "URL frontier + seen-set",
+     "SX135",
+     1,
+     531
+    ],
+    [
+     "Crawlers",
+     "AX42",
+     1,
+     121
+    ],
+    [
+     "Page encoder GPUs (weights, quality, codes, shard)",
+     "GEX45",
+     1,
+     251
+    ],
+    [
+     "Generative navigational index, serving",
+     "GEX45",
+     2,
+     502
+    ],
+    [
+     "Model retraining, rented GPU hours",
+     "GPU",
+     "-",
+     600
+    ],
+    [
+     "Index builders (+1 spare)",
+     "AX102",
+     2,
+     612
+    ],
+    [
+     "Link text: outlinks sorted to their targets",
+     "AX102",
+     1,
+     306
+    ],
+    [
+     "Query routers + reranker",
+     "AX102",
+     3,
+     918
+    ],
+    [
+     "Staging",
+     "AX102",
+     1,
+     306
+    ],
+    [
+     "Off-site copy of page text + link text",
+     "B2",
+     "-",
+     0
+    ],
+    [
+     "Monitoring, failover IPs",
+     "cloud",
+     "-",
+     150
+    ]
+   ]
+  },
+  {
+   "pages": 104938071,
+   "logical_shards": 1,
+   "index_tb": 0.133368732699888,
+   "index_servers": 2,
+   "placement_min": 2,
+   "judge_gpus_by_rule": 6,
+   "monthly_total": 8334,
+   "measured": true,
+   "lines": [
+    [
+     "Search index, 2 replicas (storage-bound)",
+     "AX102",
+     2,
+     612
+    ],
+    [
+     "Page text + link text, 2 copies",
+     "SX135",
+     1,
+     531
+    ],
+    [
+     "URL frontier + seen-set",
+     "SX135",
+     1,
+     531
+    ],
+    [
+     "Crawlers",
+     "AX42",
+     1,
+     121
+    ],
+    [
+     "Page encoder GPUs (weights, quality, codes, shard)",
+     "GEX45",
+     1,
+     251
+    ],
+    [
+     "Generative navigational index, serving",
+     "GEX45",
+     2,
+     502
+    ],
+    [
+     "Model retraining, rented GPU hours",
+     "GPU",
+     "-",
+     600
+    ],
+    [
+     "Index builders (+1 spare)",
+     "AX102",
+     2,
+     612
+    ],
+    [
+     "Link text: outlinks sorted to their targets",
+     "AX102",
+     1,
+     306
+    ],
+    [
+     "Query routers + reranker",
+     "AX102",
+     3,
+     918
+    ],
+    [
+     "Staging",
+     "AX102",
+     1,
+     306
+    ],
+    [
+     "Off-site copy of page text + link text",
+     "B2",
+     "-",
+     1
+    ],
+    [
+     "Monitoring, failover IPs",
+     "cloud",
+     "-",
+     150
+    ]
+   ]
+  },
+  {
+   "pages": 138400000.0,
+   "logical_shards": 2,
+   "index_tb": 0.17589643519999998,
+   "index_servers": 2,
+   "placement_min": 2,
+   "judge_gpus_by_rule": 6,
+   "monthly_total": 8334,
+   "measured": true,
+   "lines": [
+    [
+     "Search index, 2 replicas (storage-bound)",
+     "AX102",
+     2,
+     612
+    ],
+    [
+     "Page text + link text, 2 copies",
+     "SX135",
+     1,
+     531
+    ],
+    [
+     "URL frontier + seen-set",
+     "SX135",
+     1,
+     531
+    ],
+    [
+     "Crawlers",
+     "AX42",
+     1,
+     121
+    ],
+    [
+     "Page encoder GPUs (weights, quality, codes, shard)",
+     "GEX45",
+     1,
+     251
+    ],
+    [
+     "Generative navigational index, serving",
+     "GEX45",
+     2,
+     502
+    ],
+    [
+     "Model retraining, rented GPU hours",
+     "GPU",
+     "-",
+     600
+    ],
+    [
+     "Index builders (+1 spare)",
+     "AX102",
+     2,
+     612
+    ],
+    [
+     "Link text: outlinks sorted to their targets",
+     "AX102",
+     1,
+     306
+    ],
+    [
+     "Query routers + reranker",
+     "AX102",
+     3,
+     918
+    ],
+    [
+     "Staging",
+     "AX102",
+     1,
+     306
+    ],
+    [
+     "Off-site copy of page text + link text",
+     "B2",
+     "-",
+     1
+    ],
+    [
+     "Monitoring, failover IPs",
+     "cloud",
+     "-",
+     150
+    ]
+   ]
+  },
+  {
+   "pages": 1000000000.0,
+   "logical_shards": 10,
+   "index_tb": 1.270928,
+   "index_servers": 2,
+   "placement_min": 2,
+   "judge_gpus_by_rule": 6,
+   "monthly_total": 8343,
+   "measured": false,
+   "lines": [
+    [
+     "Search index, 2 replicas (storage-bound)",
+     "AX102",
+     2,
+     612
+    ],
+    [
+     "Page text + link text, 2 copies",
+     "SX135",
+     1,
+     531
+    ],
+    [
+     "URL frontier + seen-set",
+     "SX135",
+     1,
+     531
+    ],
+    [
+     "Crawlers",
+     "AX42",
+     1,
+     121
+    ],
+    [
+     "Page encoder GPUs (weights, quality, codes, shard)",
+     "GEX45",
+     1,
+     251
+    ],
+    [
+     "Generative navigational index, serving",
+     "GEX45",
+     2,
+     502
+    ],
+    [
+     "Model retraining, rented GPU hours",
+     "GPU",
+     "-",
+     600
+    ],
+    [
+     "Index builders (+1 spare)",
+     "AX102",
+     2,
+     612
+    ],
+    [
+     "Link text: outlinks sorted to their targets",
+     "AX102",
+     1,
+     306
+    ],
+    [
+     "Query routers + reranker",
+     "AX102",
+     3,
+     918
+    ],
+    [
+     "Staging",
+     "AX102",
+     1,
+     306
+    ],
+    [
+     "Off-site copy of page text + link text",
+     "B2",
+     "-",
+     9
+    ],
+    [
+     "Monitoring, failover IPs",
+     "cloud",
+     "-",
+     150
+    ]
+   ]
+  },
+  {
+   "pages": 10000000000.0,
+   "logical_shards": 96,
+   "index_tb": 12.709279999999998,
+   "index_servers": 6,
+   "placement_min": 6,
+   "judge_gpus_by_rule": 6,
+   "monthly_total": 10054,
+   "measured": false,
+   "lines": [
+    [
+     "Search index, 2 replicas (storage-bound)",
+     "AX102",
+     6,
+     1835
+    ],
+    [
+     "Page text + link text, 2 copies",
+     "SX135",
+     1,
+     531
+    ],
+    [
+     "URL frontier + seen-set",
+     "SX135",
+     1,
+     531
+    ],
+    [
+     "Crawlers",
+     "AX42",
+     2,
+     242
+    ],
+    [
+     "Page encoder GPUs (weights, quality, codes, shard)",
+     "GEX45",
+     1,
+     251
+    ],
+    [
+     "Generative navigational index, serving",
+     "GEX45",
+     2,
+     502
+    ],
+    [
+     "Model retraining, rented GPU hours",
+     "GPU",
+     "-",
+     600
+    ],
+    [
+     "Index builders (+1 spare)",
+     "AX102",
+     2,
+     612
+    ],
+    [
+     "Link text: outlinks sorted to their targets",
+     "AX102",
+     1,
+     306
+    ],
+    [
+     "Query routers + reranker",
+     "AX102",
+     3,
+     918
+    ],
+    [
+     "Staging",
+     "AX102",
+     1,
+     306
+    ],
+    [
+     "Off-site copy of page text + link text",
+     "B2",
+     "-",
+     90
+    ],
+    [
+     "Monitoring, failover IPs",
+     "cloud",
+     "-",
+     150
+    ]
+   ]
+  },
+  {
+   "pages": 100000000000.0,
+   "logical_shards": 953,
+   "index_tb": 127.09279999999998,
+   "index_servers": 46,
+   "placement_min": 46,
+   "judge_gpus_by_rule": 6,
+   "monthly_total": 29158,
+   "measured": false,
+   "lines": [
+    [
+     "Search index, 2 replicas (storage-bound)",
+     "AX102",
+     46,
+     14071
+    ],
+    [
+     "Page text + link text, 2 copies",
+     "SX135",
+     2,
+     1062
+    ],
+    [
+     "URL frontier + seen-set",
+     "SX135",
+     1,
+     531
+    ],
+    [
+     "Crawlers",
+     "AX42",
+     11,
+     1330
+    ],
+    [
+     "Page encoder GPUs (weights, quality, codes, shard)",
+     "GEX45",
+     6,
+     1505
+    ],
+    [
+     "Generative navigational index, serving",
+     "GEX45",
+     2,
+     502
+    ],
+    [
+     "Model retraining, rented GPU hours",
+     "GPU",
+     "-",
+     600
+    ],
+    [
+     "Index builders (+1 spare)",
+     "AX102",
+     2,
+     612
+    ],
+    [
+     "Link text: outlinks sorted to their targets",
+     "AX102",
+     1,
+     306
+    ],
+    [
+     "Query routers + reranker",
+     "AX102",
+     3,
+     918
+    ],
+    [
+     "Staging",
+     "AX102",
+     1,
+     306
+    ],
+    [
+     "Off-site copy of page text + link text",
+     "B2",
+     "-",
+     900
+    ],
+    [
+     "Monitoring, failover IPs",
+     "cloud",
+     "-",
+     150
+    ]
+   ]
+  }
+ ]
+}
