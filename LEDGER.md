@@ -257,10 +257,14 @@ Key to the "Category" column: **E10** = the original matched-substitution method
 | 265 | E23b control | E23b − C-prefix dev MRR@10 | −0.003 to +0.006 | −0.0026 |  | held | Ours | 8460101 / aad2940 |
 | 266 | E23b control | E23b − C-prefix DL19 nDCG@10 | −0.015 to +0.020 | +0.0023 |  | held | Ours | 8460101 / aad2940 |
 | 267 | E23b control | E23b − C-prefix DL20 nDCG@10 | −0.015 to +0.020 | +0.0029 |  | held | Ours | 8460101 / aad2940 |
+| 268 | E23b control | Q+3 − C-prefix dev MRR@10 | −0.004 to +0.004 | −0.0024 |  | held | Ours | b72486e / (q3 commit) |
+| 269 | E23b control | Q+3 − C-prefix DL19 nDCG@10 | −0.015 to +0.015 | −0.0058 |  | held | Ours | b72486e / (q3 commit) |
+| 270 | E23b control | Q+3 − C-prefix DL20 nDCG@10 | −0.015 to +0.015 | +0.0053 |  | held | Ours | b72486e / (q3 commit) |
+| 271 | E23b control | Q+3 B0 evaluated vs Q | 1.15-1.35× | 1.195× |  | held | Ours | b72486e / (q3 commit) |
 
 \* The review set the size intervals before the sizes were measured; the sizes were measured before E13.md was committed, in the same commit.
 
-**Totals of evaluated predictions: 267, of which 189 held and 78 missed.** Rows 239-267 are the 24 Dec round: 19 held, 10 missed. Code facts (A1-A3, X1) and the regression invariant R1 are not counted.
+**Totals of evaluated predictions: 271, of which 193 held and 78 missed.** Rows 239-271 are the 24 Dec round: 23 held, 10 missed. Code facts (A1-A3, X1) and the regression invariant R1 are not counted.
 - Rows 1-115: 89 held.
 - This round's rows 116-238: 81 of 123 held. They cover E13h, E15, E16, E17 (with its capped run), E18 and E19, with Astra's predictions marked Review.
 - Most of this round's misses are results better than predicted: E17's CPU savings, E13h's timings and E15's dev gain.

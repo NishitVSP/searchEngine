@@ -12,6 +12,7 @@ Written 23-24 Dec 2026 (UTC), while Astra was away. The directive is [docs/astra
     - Its matched control (the same number of extra ranges, in plain route order) does as well: dev +0.0149, DL19 +0.021, DL20 +0.013. So the threshold-guided *selection* is retired.
     - What survives is a larger routing budget. At 50 q/s it costs **nothing** ($26,697, 46 + 7, fixed profile), because storage sets the fleet there.
     - It lowers the under-$30k capacity to 64.8 q/s.
+    - A flat +3 ranges (Q+3, no planner) does about as well (dev +0.0125, DL19 +0.016, DL20 +0.018) at the same work.
     - Its v2 transfer is the next registered test. v2's existing policies show the same direction.
 - E21-Q's own-ranker gaps on v1 are unchanged: dev 0.047, DL19 0.032, DL20 0.071.
 
@@ -237,7 +238,7 @@ The quality axis is unchanged: E21-Q's dev MRR@10 is 0.327.
 
 ## 10. Predictions, reproduction, follow-up
 
-**Predictions this round:** 29 evaluated, 19 held and 10 missed (LEDGER.md rows 239-267). Ledger totals are 267 / 189 / 78.
+**Predictions this round:** 33 evaluated, 23 held and 10 missed (LEDGER.md rows 239-271). Ledger totals are 271 / 193 / 78.
 
 | Status | Predictions |
 |---|---|
