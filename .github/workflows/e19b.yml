@@ -82,8 +82,10 @@ jobs:
           sudo systemd-run --scope --quiet -p MemoryMax=$cap -p MemorySwapMax=0 --uid="$(id -u)" --gid="$(id -g)" --setenv=PATH="$PATH" bash $s
           echo "$(date -u +%T) router features: $(cat $R/time-router.txt)" | tee -a $R/stages.log
           for c in ${{ inputs.configs }}; do
-            # an optional "@advice" suffix: random, lookahead, lookaheadNN (KB) -> SE_POSTINGS_ADVICE / SE_LOOKAHEAD_KB
-            adv=""; base=$c; case $c in *@*) adv=${c#*@}; base=${c%@*} ;; esac
+            # an optional "#MiB" suffix: this configuration's own memory-group cap (Tier A fleet caps, E23.md)
+            ccap=$cap; spec=$c; case $c in *#*) ccap="${c##*#}M"; spec=${c%#*} ;; esac
+            # an optional "@advice" suffix: random, lookahead, lookahead-heads, lookaheadNN (KB)
+            adv=""; base=$spec; case $spec in *@*) adv=${spec#*@}; base=${spec%@*} ;; esac
             pol=${base%-*}; mode=${base##*-}
             envs=""
             case $adv in
@@ -108,10 +110,11 @@ jobs:
               echo "cat \$CG/io.stat > $R/io-$c-before.txt 2>/dev/null || true; cat \$CG/memory.pressure > $R/mem-$c-before.txt 2>/dev/null || true"
               echo "/usr/bin/time -f '$TF' -o $R/time-$c.txt $SE e17-shard $A --queries dev.tsv --reps 1 --only $only --out $R/out-$c.jsonl > /dev/null"
               echo "cat \$CG/io.stat > $R/io-$c-after.txt 2>/dev/null || true; cat \$CG/memory.pressure > $R/mem-$c-after.txt 2>/dev/null || true"
+              echo "{ echo max \$(cat \$CG/memory.max); echo peak \$(cat \$CG/memory.peak 2>/dev/null); cat \$CG/memory.events; cat \$CG/memory.stat; } > $R/memstat-$c.txt 2>/dev/null || true"
             } > $s
             sync; sudo sh -c 'echo 3 > /proc/sys/vm/drop_caches'
-            sudo systemd-run --scope --quiet -p MemoryMax=$cap -p MemorySwapMax=0 --uid="$(id -u)" --gid="$(id -g)" --setenv=PATH="$PATH" bash $s
-            echo "$(date -u +%T) $c: $(cat $R/time-$c.txt) (setup $(cat $R/time-$c-setup.txt))" | tee -a $R/stages.log
+            sudo systemd-run --scope --quiet -p MemoryMax=$ccap -p MemorySwapMax=0 --uid="$(id -u)" --gid="$(id -g)" --setenv=PATH="$PATH" bash $s
+            echo "$(date -u +%T) $c (cap $ccap): $(cat $R/time-$c.txt) (setup $(cat $R/time-$c-setup.txt))" | tee -a $R/stages.log
           done
           python python/e19b.py report $R
           gzip $R/out-*.jsonl
