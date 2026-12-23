@@ -39,26 +39,35 @@ def placement_min(bpp, shard_pages=SHARD):
     return None
 
 
-def queue_table(thr, host_ms=1.71 + 2.64 + 2.91, rates=None):
-    """Smallest billed GPU count passing the frozen check 3 at each peak miss rate (simulated, e10_queue.py)."""
+def _passes(args):
     import e10_queue
+    rate, svc, billed = args
+    return all(r["stable"] and r["rho"] < 1 and r["total_ms"][2] < 250
+               for r in (e10_queue.sim(rate, svc, billed - 1, True, seed=s) for s in (7, 8, 9)))
+
+
+def _rate_max(args):
+    """Highest peak miss rate (per s) that `billed` GPUs (one down) carry under the frozen check 3."""
+    svc, billed = args
+    lo, hi = 0.0, 0.95 * (billed - 1) / svc
+    for _ in range(14):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if _passes((mid, svc, billed)) else (lo, mid)
+    return billed, lo
+
+
+def queue_table(thr, host_ms=1.71 + 2.64 + 2.91, max_billed=32):
+    """{billed GPUs: highest peak miss rate passing the frozen check 3}, simulated (e10_queue.py), in parallel."""
+    from multiprocessing import Pool
     svc = 160 / thr + host_ms / 1000
-    table = {}
-    for rate in rates:
-        for billed in range(2, 40):
-            ok = all(r["stable"] and r["rho"] < 1 and r["total_ms"][2] < 250
-                     for r in (e10_queue.sim(rate, svc, billed - 1, True, seed=s) for s in (7, 8, 9)))
-            if ok:
-                table[rate] = billed
-                break
-    return table
+    with Pool(8) as pool:
+        return dict(pool.map(_rate_max, [(svc, b) for b in range(2, max_billed + 1)]))
 
 
 def robust_gpus(table, peak_misses):
-    keys = sorted(table)
-    for r in keys:
-        if r >= peak_misses - 1e-9:
-            return table[r]
+    for b in sorted(table):
+        if table[b] >= peak_misses:
+            return b
     return None
 
 
@@ -115,9 +124,7 @@ def max_qps(arch, view, sc, tables):
 
 def main():
     thrs = sorted({2143.0, *[float(x) for x in sys.argv[1:]]})
-    rates = [round(x, 1) for x in [r * 2 * (1 - c) for r in range(10, 155, 5) for c in (0.4, 0.3)]]
-    rates = sorted(set(rates))
-    tables = {t: queue_table(t, rates=rates) for t in thrs}
+    tables = {t: queue_table(t) for t in thrs}
     archs = {
         "E13g, cost-model index, store 258.34 (measured at 105M)": {"store": 258.344, "index": 367.2, "thr": 2143.0, "cpu_mult": 1.0},
         "E13g, index and store measured at 105M": {"store": 258.344, "index": 345.12, "thr": 2143.0, "cpu_mult": 1.0},
