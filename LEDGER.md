@@ -248,8 +248,8 @@ Key to the "Category" column: **E10** = the original matched-substitution method
 | 256 | E25-DIAG | D6 DL22 J_H gain at depth 320 | +0.000 to +0.030 | +0.036 | above | missed | Ours | a052a67 / 27a7054 |
 | 257 | E25-DIAG | D6 DL21 J_H gain at depth 320 | −0.010 to +0.020 | −0.000 |  | held | Ours | a052a67 / 27a7054 |
 | 258 | E23b replay | X3 queries whose top 160 changes | 8-55% | 88-90% | above | missed | Ours | 2cca935 / 7bb91af |
-| 259 | E25-DIAG | D7 DL22 J_Q gain at depth 320 | +0.000 to +0.035 | +0.025 |  | held | Ours | 899d29a / (D7 commit) |
-| 260 | E25-DIAG | D7 DL21 J_Q gain at depth 320 | −0.010 to +0.020 | +0.014 |  | held | Ours | 899d29a / (D7 commit) |
+| 259 | E25-DIAG | D7 DL22 J_Q gain at depth 320 | +0.000 to +0.035 | +0.025 |  | held | Ours | 899d29a / 0c1f860 |
+| 260 | E25-DIAG | D7 DL21 J_Q gain at depth 320 | −0.010 to +0.020 | +0.014 |  | held | Ours | 899d29a / 0c1f860 |
 
 \* The review set the size intervals before the sizes were measured; the sizes were measured before E13.md was committed, in the same commit.
 
