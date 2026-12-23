@@ -21,7 +21,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 ROOT = Path(__file__).resolve().parents[1]
 BUDGETS = (2, 4, 6, 8, 12, 16, 24)
-CONFIGS = ("A", "D", "E", "F", "G", "H", "Q", "Q30")       # Q, Q30: E21-Q, E21-Q30 (E21.md)
+CONFIGS = tuple(__import__("os").environ.get("E19V2_CONFIGS", "A,D,E,F,G,H,Q,Q30").split(","))   # Q, Q30: E21-Q, E21-Q30 (E21.md); Q3 (E23): Q + 3, searched per budget value
 FIXED = {"A": 4, "F": 16, "G": 24}
 K = 160
 
@@ -80,7 +80,7 @@ def compose(runs, rt, *sets):
         for name in ("D", "E", "Q", "Q30"):
             choice[name] = dict(l.split() for l in open(rt / f"budgets-{name}-{s}.tsv"))
         for c in CONFIGS:
-            if c == "H":
+            if c == "H" or (c not in FIXED and c not in choice):
                 continue
             with open(runs / f"{c}-{s}.trec", "w") as f:
                 qs = set(per_b[4])
@@ -221,6 +221,10 @@ def report(out, judge_file, *sets):
                       "bm25_order": float(np.mean([pb.get(q, 0.0) for q in qs])),
                       "recall160": float(np.mean([sum(rel[q].get(d, 0) >= 2 for _, d, _ in run[q][:K]) / nrel[q] for q in qs if nrel[q]])),
                       "queries": len(qs)}
+        if "Q3" in per:
+            d = per["Q3"] - per["Q"]
+            rec["Q3"]["minus_Q"] = float(d.mean())
+            rec["Q3"]["minus_Q_ci95"] = boot(d)
         for x in ("E", "Q", "Q30"):
             for a in ("A", "D", "H"):
                 d = per[x] - per[a]
