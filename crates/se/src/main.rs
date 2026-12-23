@@ -233,6 +233,50 @@ enum Cmd {
         #[arg(long)]
         out: PathBuf,
     },
+    /// E17: per query, B0 (exact top k over the frozen routed domain) and the certified shallow pass (pruning heap m,
+    /// retained heap k, one certificate per domain range), single thread, `reps` interleaved passes, times per pass.
+    /// JSONL out: qid, domain, b0 hits, retained hits, certificates, times (us), evaluated counts. Hits are
+    /// [external id, score in impact units]; the index's score unit is in its meta.json.
+    E17Shard {
+        #[arg(long)]
+        index: PathBuf,
+        #[arg(long)]
+        queries: PathBuf,
+        #[arg(long)]
+        route: PathBuf,
+        #[arg(long, default_value_t = 64)]
+        ranges: u32,
+        #[arg(long, default_value_t = 4)]
+        budget: u32,
+        #[arg(long)]
+        m: usize,
+        #[arg(long, default_value_t = 160)]
+        k: usize,
+        #[arg(long, default_value_t = 3)]
+        reps: usize,
+        #[arg(long)]
+        floor: bool,
+        #[arg(long)]
+        out: PathBuf,
+    },
+    /// E17: repairs. Requests JSONL {qid, floor, ranges}: exact top k of those ranges among documents scoring above
+    /// `floor` (impact units), timed over `reps` passes. JSONL out: qid, hits, times (us).
+    E17Repair {
+        #[arg(long)]
+        index: PathBuf,
+        #[arg(long)]
+        queries: PathBuf,
+        #[arg(long)]
+        requests: PathBuf,
+        #[arg(long, default_value_t = 64)]
+        ranges: u32,
+        #[arg(long, default_value_t = 160)]
+        k: usize,
+        #[arg(long, default_value_t = 3)]
+        reps: usize,
+        #[arg(long)]
+        out: PathBuf,
+    },
     /// E12: join prefix stores (same code) in the order given, as `se merge` joins indexes.
     PrefixCat {
         #[arg(long, required = true, num_args = 1..)]
@@ -1087,6 +1131,131 @@ fn main() -> Result<()> {
                 "select_ms": {"p50": pct(&sel_ms, 50.0), "p95": pct(&sel_ms, 95.0), "p99": pct(&sel_ms, 99.0)},
                 "total_ms": {"mean": mean(&tot), "p50": pct(&tot, 50.0), "p95": pct(&tot, 95.0), "p99": pct(&tot, 99.0)}})
             );
+        }
+        Cmd::E17Shard {
+            index,
+            queries,
+            route,
+            ranges,
+            budget,
+            m,
+            k,
+            reps,
+            floor,
+            out,
+        } => {
+            let mut ix = Index::open(&index)?;
+            ix.opts.floor = floor;
+            let qs = read_queries(&queries)?;
+            let routes = read_routes(&route)?;
+            let doms: Vec<Vec<usize>> = qs
+                .iter()
+                .map(|(qid, q)| {
+                    let r = routes.get(qid).cloned().unwrap_or_default();
+                    ix.e17_domain(q, ranges, budget, &r)
+                })
+                .collect();
+            let n = qs.len();
+            let (mut b0_us, mut sh_us) = (vec![Vec::new(); n], vec![Vec::new(); n]);
+            let (mut b0, mut sh) = (vec![None; n], vec![None; n]);
+            for rep in 0..reps {
+                for pass in 0..2 {
+                    let shallow_first = (rep % 2 == 1) ^ (pass == 1);
+                    for (i, (_, q)) in qs.iter().enumerate() {
+                        let t = std::time::Instant::now();
+                        if shallow_first {
+                            let r = ix.e17_shallow(q, m, k, ranges, &doms[i]);
+                            sh_us[i].push(t.elapsed().as_secs_f64() * 1e6);
+                            sh[i] = Some(r);
+                        } else {
+                            let r = ix.e17_exact(q, k, ranges, &doms[i]);
+                            b0_us[i].push(t.elapsed().as_secs_f64() * 1e6);
+                            b0[i] = Some(r);
+                        }
+                    }
+                }
+            }
+            let mut w = BufWriter::new(File::create(&out)?);
+            let hits = |v: &[se::query::Hit]| -> Vec<(u64, u32, u32)> {
+                v.iter()
+                    .map(|h| (ix.ext_id(h.doc), h.score, h.doc))
+                    .collect()
+            };
+            for i in 0..n {
+                let (bh, bst) = b0[i].as_ref().unwrap();
+                let (rh, certs, sst) = sh[i].as_ref().unwrap();
+                // tie-complete reference (untimed): every document of the domain scoring at least B0's k-th score, so
+                // the coordinator can take the top k under the total order (score, then the lower external id)
+                let tie_ref = if bh.len() == k {
+                    let kth = bh[k - 1].score;
+                    ix.e17_repair(&qs[i].1, 1 << 20, ranges, &doms[i], kth.saturating_sub(1))
+                        .0
+                } else {
+                    bh.clone()
+                };
+                writeln!(
+                    w,
+                    "{}",
+                    serde_json::json!({"qid": qs[i].0, "domain": doms[i], "b0": hits(bh), "retained": hits(rh),
+                    "certs": certs, "b0_us": b0_us[i], "sh_us": sh_us[i], "b0_evaluated": bst.evaluated,
+                    "sh_evaluated": sst.evaluated, "b0_fallback": bst.floor_fallback, "ref": hits(&tie_ref)})
+                )?;
+            }
+            w.flush()?;
+            println!(
+                "{}",
+                serde_json::json!({"queries": n, "m": m, "k": k, "budget": budget, "score_unit": ix.meta.score_unit})
+            );
+        }
+        Cmd::E17Repair {
+            index,
+            queries,
+            requests,
+            ranges,
+            k,
+            reps,
+            out,
+        } => {
+            let ix = Index::open(&index)?;
+            let qs: HashMap<String, String> = read_queries(&queries)?.into_iter().collect();
+            let mut reqs = Vec::new();
+            for line in open_lines(&requests)?.lines() {
+                let v: serde_json::Value = serde_json::from_str(&line?)?;
+                let qid = v["qid"].as_str().context("qid")?.to_owned();
+                let floor = v["floor"].as_u64().context("floor")? as u32;
+                let rs: Vec<usize> = v["ranges"]
+                    .as_array()
+                    .context("ranges")?
+                    .iter()
+                    .map(|x| x.as_u64().unwrap() as usize)
+                    .collect();
+                reqs.push((qid, floor, rs));
+            }
+            let mut us = vec![Vec::new(); reqs.len()];
+            let mut res = vec![None; reqs.len()];
+            for _ in 0..reps {
+                for (i, (qid, floor, rs)) in reqs.iter().enumerate() {
+                    let q = qs.get(qid).with_context(|| format!("no query {qid}"))?;
+                    let t = std::time::Instant::now();
+                    let r = ix.e17_repair(q, k, ranges, rs, *floor);
+                    us[i].push(t.elapsed().as_secs_f64() * 1e6);
+                    res[i] = Some(r);
+                }
+            }
+            let mut w = BufWriter::new(File::create(&out)?);
+            for (i, (qid, floor, rs)) in reqs.iter().enumerate() {
+                let (h, st) = res[i].as_ref().unwrap();
+                let hits: Vec<(u64, u32, u32)> = h
+                    .iter()
+                    .map(|x| (ix.ext_id(x.doc), x.score, x.doc))
+                    .collect();
+                writeln!(
+                    w,
+                    "{}",
+                    serde_json::json!({"qid": qid, "floor": floor, "ranges": rs, "hits": hits, "us": us[i], "evaluated": st.evaluated})
+                )?;
+            }
+            w.flush()?;
         }
         Cmd::PrefixCat { stores, out } => {
             let parts: Vec<se::prefix::PrefixStore> = stores

@@ -126,6 +126,9 @@ def judge(work, config):
                             done.add((q, d))
                 n += len(block)
                 print(s, "judged queries", n, "of", len(qs), flush=True)
+                if n >= int(os.environ.get("E15_MAX_QUERIES", "0") or 10 ** 9):
+                    print("stopping after", n, "queries (E15_MAX_QUERIES); run again to continue", flush=True)
+                    return
 
 
 QRELS = {"train2k": "train2k.qrels", "dev1k": "dev.qrels", "devfull": "dev.qrels", "dl19": "dl19.qrels", "dl20": "dl20.qrels"}

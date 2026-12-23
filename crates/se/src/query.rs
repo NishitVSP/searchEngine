@@ -373,3 +373,195 @@ fn anytime_into(
     }
     top
 }
+
+// ---------------------------------------------------------------- E17: certified shallow search (E17.md)
+
+/// What a shallow pass may have left out of one range: `None` when nothing was omitted, `Some(u)` when every
+/// omitted document of the range scores at most `u` (impact units of this index).
+pub type Certificate = Option<u32>;
+
+/// The frozen routed domain: the first `budget` ranges in `route` order that have a non-zero bound. Unlike
+/// [`anytime_ordered`], a range skipped as non-competitive still counts, so the domain does not depend on k.
+pub fn frozen_domain(ub: &[u32], route: &[u32], budget: u32) -> Vec<usize> {
+    route
+        .iter()
+        .map(|&r| r as usize)
+        .filter(|&r| r < ub.len() && ub[r] > 0)
+        .take(if budget == 0 {
+            usize::MAX
+        } else {
+            budget as usize
+        })
+        .collect()
+}
+
+fn range_cursors<'a>(lists: &[(PostingList<'a>, u32)], lo: u32) -> Vec<Cursor<'a>> {
+    lists
+        .iter()
+        .map(|(l, w)| {
+            let mut c = Cursor::new(*l, *w);
+            c.next_geq(lo);
+            c
+        })
+        .collect()
+}
+
+/// Exact top-k over the given ranges, admitting only scores above `floor` (B0 with a frozen domain, and E17's
+/// repair with the global threshold as floor). No fallback: with a floor, fewer than k results is the answer.
+pub fn exact_ranges(
+    lists: &[(PostingList<'_>, u32)],
+    ndocs: u32,
+    nranges: u32,
+    ranges: &[usize],
+    k: usize,
+    floor: u32,
+    st: &mut QueryStats,
+) -> TopK {
+    let mut top = TopK::with_floor(k, floor);
+    if lists.is_empty() || ndocs == 0 {
+        return top;
+    }
+    let rl = ndocs.div_ceil(nranges.max(1));
+    let ub = range_bounds(lists, ndocs, nranges);
+    for &r in ranges {
+        if r >= ub.len() || ub[r] <= top.threshold() {
+            continue;
+        }
+        st.ranges += 1;
+        let lo = r as u32 * rl;
+        let mut cursors = range_cursors(lists, lo);
+        maxscore_into(&mut cursors, &mut top, (lo + rl).min(ndocs), true, st);
+    }
+    top
+}
+
+/// E17's shallow pass over a frozen domain: block-max MaxScore pruned by a heap of `m` (started at `floor`, a valid
+/// lower bound of the shard's m-th score or 0), while every fully scored document is also offered to a retained heap
+/// of `k`. Returns the retained heap and one certificate per domain range: a range skipped whole gets its bound; a
+/// visited range gets the pruning threshold at its end (monotone, so it bounds every earlier omission in it, floor
+/// included), or `None` if the threshold was still 0 (nothing could be pruned).
+#[allow(clippy::too_many_arguments)]
+pub fn certified_shallow(
+    lists: &[(PostingList<'_>, u32)],
+    ndocs: u32,
+    nranges: u32,
+    domain: &[usize],
+    m: usize,
+    k: usize,
+    floor: u32,
+    st: &mut QueryStats,
+) -> (TopK, Vec<(usize, Certificate)>) {
+    let mut shallow = TopK::with_floor(m, floor);
+    let mut retained = TopK::new(k);
+    let mut certs = Vec::with_capacity(domain.len());
+    if lists.is_empty() || ndocs == 0 {
+        return (retained, domain.iter().map(|&r| (r, None)).collect());
+    }
+    let rl = ndocs.div_ceil(nranges.max(1));
+    let ub = range_bounds(lists, ndocs, nranges);
+    for &r in domain {
+        if r >= ub.len() {
+            continue;
+        }
+        if ub[r] <= shallow.threshold() {
+            certs.push((r, Some(ub[r])));
+            continue;
+        }
+        st.ranges += 1;
+        let lo = r as u32 * rl;
+        let mut cursors = range_cursors(lists, lo);
+        maxscore_cert_into(
+            &mut cursors,
+            &mut shallow,
+            &mut retained,
+            (lo + rl).min(ndocs),
+            st,
+        );
+        let t = shallow.threshold();
+        certs.push((r, if t == 0 { None } else { Some(t) }));
+    }
+    (retained, certs)
+}
+
+/// [`maxscore_into`] (block-max) with a second, retained heap that receives every fully scored document.
+fn maxscore_cert_into(
+    cursors: &mut [Cursor],
+    top: &mut TopK,
+    retained: &mut TopK,
+    hi: u32,
+    st: &mut QueryStats,
+) {
+    if cursors.is_empty() {
+        return;
+    }
+    cursors.sort_by_key(|c| c.max_score());
+    let n = cursors.len();
+    let mut ub = Vec::with_capacity(n);
+    let mut acc = 0u32;
+    for c in cursors.iter() {
+        acc += c.max_score();
+        ub.push(acc);
+    }
+    let mut bm = vec![0u32; n];
+    let mut theta = top.threshold();
+    let mut ne = 0usize;
+    while ne < n && ub[ne] <= theta {
+        ne += 1;
+    }
+    let mut cur = cursors[ne.min(n - 1)..]
+        .iter()
+        .map(|c| c.doc)
+        .min()
+        .unwrap_or(END);
+    while ne < n && cur < hi {
+        let mut score = 0u32;
+        let mut next = END;
+        for c in cursors[ne..].iter_mut() {
+            if c.doc == cur {
+                score += c.score();
+                c.next();
+            }
+            if c.doc < next {
+                next = c.doc;
+            }
+        }
+        st.evaluated += 1;
+        let mut complete = true;
+        if ne > 0 {
+            let mut bound = score + ub[ne - 1];
+            if bound > theta {
+                bound = score;
+                for i in 0..ne {
+                    bm[i] = cursors[i].block_max_geq(cur) * cursors[i].weight;
+                    bound += bm[i];
+                }
+            }
+            let mut i = ne;
+            while i > 0 {
+                if bound <= theta {
+                    complete = false; // lists [0, i) were not probed: the score is partial
+                    break;
+                }
+                i -= 1;
+                let c = &mut cursors[i];
+                c.next_geq(cur);
+                bound -= bm[i];
+                if c.doc == cur {
+                    let s = c.score();
+                    score += s;
+                    bound += s;
+                }
+            }
+        }
+        if complete {
+            retained.insert(score, cur);
+        }
+        if top.insert(score, cur) {
+            theta = top.threshold();
+            while ne < n && ub[ne] <= theta {
+                ne += 1;
+            }
+        }
+        cur = next;
+    }
+}

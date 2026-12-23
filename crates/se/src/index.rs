@@ -348,6 +348,115 @@ impl Index {
         (hits, st)
     }
 
+    /// E17: the query's lists (with weights) and list offsets.
+    #[allow(clippy::type_complexity)]
+    fn e17_lists(&self, q: &str) -> (Vec<(PostingList<'_>, u32)>, Vec<(u64, u32)>) {
+        let mut lists = Vec::new();
+        let mut offs = Vec::new();
+        for (t, w) in &self.query_terms(q) {
+            if let Some(off) = self.terms.get(t) {
+                lists.push((
+                    PostingList::parse(&self.postings, off as usize, self.meta.doc_codec),
+                    *w,
+                ));
+                offs.push((off, *w));
+            }
+        }
+        (lists, offs)
+    }
+
+    /// E17: the frozen routed domain of a query (first `budget` route ranges with a non-zero bound).
+    pub fn e17_domain(&self, q: &str, nranges: u32, budget: u32, route: &[u32]) -> Vec<usize> {
+        let (lists, _) = self.e17_lists(q);
+        let ub = query::range_bounds(&lists, self.meta.docs, nranges);
+        query::frozen_domain(&ub, route, budget)
+    }
+
+    /// E17's B0: exact top k over a frozen domain (the k-th floor when enabled, rerun without it if it leaves
+    /// fewer than k results).
+    pub fn e17_exact(
+        &self,
+        q: &str,
+        k: usize,
+        nranges: u32,
+        domain: &[usize],
+    ) -> (Vec<Hit>, QueryStats) {
+        let mut st = QueryStats::default();
+        let (lists, offs) = self.e17_lists(q);
+        let floor = self.floor_of(k.max(1), offs.into_iter());
+        let top = query::exact_ranges(
+            &lists,
+            self.meta.docs,
+            nranges,
+            domain,
+            k.max(1),
+            floor,
+            &mut st,
+        );
+        if floor > 0 && !top.is_full() {
+            st.floor_fallback = true;
+            let top = query::exact_ranges(
+                &lists,
+                self.meta.docs,
+                nranges,
+                domain,
+                k.max(1),
+                0,
+                &mut st,
+            );
+            return (top.into_sorted(), st);
+        }
+        (top.into_sorted(), st)
+    }
+
+    /// E17's shallow pass: retained top k of fully scored documents and one certificate per domain range.
+    pub fn e17_shallow(
+        &self,
+        q: &str,
+        m: usize,
+        k: usize,
+        nranges: u32,
+        domain: &[usize],
+    ) -> (Vec<Hit>, Vec<(usize, query::Certificate)>, QueryStats) {
+        let mut st = QueryStats::default();
+        let (lists, offs) = self.e17_lists(q);
+        let floor = self.floor_of(m.max(1), offs.into_iter());
+        let (retained, certs) = query::certified_shallow(
+            &lists,
+            self.meta.docs,
+            nranges,
+            domain,
+            m.max(1),
+            k.max(1),
+            floor,
+            &mut st,
+        );
+        (retained.into_sorted(), certs, st)
+    }
+
+    /// E17's repair: exact top k of the given ranges among documents scoring above `floor`.
+    pub fn e17_repair(
+        &self,
+        q: &str,
+        k: usize,
+        nranges: u32,
+        ranges: &[usize],
+        floor: u32,
+    ) -> (Vec<Hit>, QueryStats) {
+        let mut st = QueryStats::default();
+        let (lists, _) = self.e17_lists(q);
+        let top = query::exact_ranges(
+            &lists,
+            self.meta.docs,
+            nranges,
+            ranges,
+            k.max(1),
+            floor,
+            &mut st,
+        );
+        (top.into_sorted(), st)
+    }
+
     /// Router inputs for a query: per-range score bounds and per-range impact mass.
     pub fn range_features(&self, q: &str, nranges: u32) -> (Vec<u32>, Vec<u64>) {
         let mut lists = Vec::new();
