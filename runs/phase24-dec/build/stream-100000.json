@@ -1,0 +1,11 @@
+{
+ "path": "sample/100BT",
+ "first_file": 0,
+ "files": [
+  "sample/100BT/000_00000.parquet"
+ ],
+ "pages": 100000,
+ "text_bytes": 301574627,
+ "homepages": 1810,
+ "seconds": 12.7
+}

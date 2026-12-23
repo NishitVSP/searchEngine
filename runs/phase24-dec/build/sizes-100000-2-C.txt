@@ -1,0 +1,3 @@
+-rw-r--r-- 1 runner runner 33036771 Dec 23 19:25 /home/runner/work/pfx.sepx
+-rw-r--r-- 1 runner runner 42264060 Dec 23 19:25 /home/runner/work/tok.setk
+42948781	/home/runner/work/idx
