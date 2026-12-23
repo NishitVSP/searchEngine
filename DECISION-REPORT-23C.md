@@ -118,7 +118,7 @@ Its highest nominal load under $30k is **53.4 q/s**.
     - repair CPU and disk at 953 shards (measured at 20 partitions);
     - quality at 100B pages (extrapolated);
     - E21's per-query disk costs used in fitting (calibrated, though its aggregate production cost is measured);
-    - E20 with a real GPU worker (the GPU was emulated with E16's per-request times);
+    - E20 at GEX45 scale (the queue used E16's per-request GPU times; a real-GPU run on the laptop, E20.md §7, returned identical logits through the protocol);
     - CPU differences between runners (each ratio is taken within one run).
 
 18. **Predictions:** **224 evaluated, 160 held, 64 missed, none pending** ([LEDGER.md](LEDGER.md)). In this round's E17-E21 work, the misses are mostly wider effects than predicted: E21's gains, E19b's costs, and the pilot's read savings.
@@ -130,7 +130,7 @@ Its highest nominal load under $30k is **53.4 q/s**.
     - Asynchronous reads of exactly the posting blocks a query will decode would keep both savings.
     - That would bring E21-Q under the 30%-cache disk ceiling (4.14 MB), making the $29,826 design robust to the cache.
     - It would also let routing approach E's budgets (and its 0.016 dev gap) within the 46-server envelope.
-    - Second: a real-GPU E20 integration test on the laptop, to close item 17's emulation gap.
+    - Second: E21-Q's weak DL21 transfer (+0.007 over fixed 4 at 138M), which a v2-calibrated policy (a new experiment) could address.
 
 ## Changed since the 23 Dec decision report
 
