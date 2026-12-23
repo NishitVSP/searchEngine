@@ -12,7 +12,7 @@ Directive: [docs/astra-directive-2026-12-24.md](docs/astra-directive-2026-12-24.
 
 **Untestable cells stay untested.** For example, the duplicate-class mapping if absent, or O320 if the deeper pools were deleted.
 
-## Results (23 Dec 2026, 19:40 UTC)
+## Results (23 Dec 2026, committed 19:35:57 UTC as a052a67)
 
 [python/e25_diag.py](python/e25_diag.py) reproduces e19v2's reported quality for every policy, size and set (difference 0.0000 in all 24 cells). Data: [runs/phase24-dec/dl22/e25.json](runs/phase24-dec/dl22/e25.json).
 
@@ -59,11 +59,11 @@ DL21 (53 queries) has the same shape and is smaller:
 | D4 | class-collapse change in the Q slope | | not evaluated: no official duplicate-class mapping (shingle proxy flat) |
 | D5 | 138M DL22 O320 − O160 of 0.005-0.080 | +0.068 | held |
 
-**D6, the depth lever's judged value** (registered here at 19:45 UTC, before the run):
+**D6, the depth lever's judged value** (registered in a052a67 at 19:35:57 UTC, before the run):
 - Running the same MiniLM judge on H's certified ranks 161-320 at 138M (all texts are present) will move DL22 J_H by **+0.000 to +0.030** and DL21 J_H by **−0.010 to +0.020** at depth 320.
 - A depth-320 judge doubles GPU work per miss, about 7 more GPUs (≈ $2.5k/month in view A). So it is a Pareto point, not a free gain.
 
-### D6 result (20:05 UTC)
+### D6 result (committed 19:43 UTC)
 
 The same MiniLM judge code (`e19v2.py judge`) was run on 11,276 new pairs, ranks 161-320 of H's certified pools at 138M, on CPU in 2 min 54 s. 300 already-judged control pairs reproduce their logits within 6e-6. Data: [runs/phase24-dec/dl22/e25-depth.json](runs/phase24-dec/dl22/e25-depth.json).
 
