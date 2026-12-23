@@ -82,7 +82,15 @@ jobs:
           sudo systemd-run --scope --quiet -p MemoryMax=$cap -p MemorySwapMax=0 --uid="$(id -u)" --gid="$(id -g)" --setenv=PATH="$PATH" bash $s
           echo "$(date -u +%T) router features: $(cat $R/time-router.txt)" | tee -a $R/stages.log
           for c in ${{ inputs.configs }}; do
-            pol=${c%-*}; mode=${c##*-}
+            # an optional "@advice" suffix: random, lookahead, lookaheadNN (KB) -> SE_POSTINGS_ADVICE / SE_LOOKAHEAD_KB
+            adv=""; base=$c; case $c in *@*) adv=${c#*@}; base=${c%@*} ;; esac
+            pol=${base%-*}; mode=${base##*-}
+            envs=""
+            case $adv in
+              random) envs="export SE_POSTINGS_ADVICE=random" ;;
+              lookahead) envs="export SE_POSTINGS_ADVICE=lookahead" ;;
+              lookahead*) envs="export SE_POSTINGS_ADVICE=lookahead SE_LOOKAHEAD_KB=${adv#lookahead}" ;;
+            esac
             m=16; only=shallow; [ $mode = b0 ] && only=b0; [ $mode = m4 ] && m=4
             case $pol in
               fixed*) B="--budget ${pol#fixed}" ;;
@@ -92,6 +100,7 @@ jobs:
             s=$R/run-$c.sh
             {
               echo "set -euo pipefail"
+              [ -n "$envs" ] && echo "$envs"
               echo 'CG=/sys/fs/cgroup$(cut -d: -f3 /proc/self/cgroup)'
               echo "$SE e17-shard $A --queries warm.tsv --reps 1 --only $only --out /dev/null > /dev/null"
               echo "/usr/bin/time -f '$TF' -o $R/time-$c-setup.txt $SE e17-shard $A --queries dev.tsv --reps 0 --only $only --out /dev/null > /dev/null"

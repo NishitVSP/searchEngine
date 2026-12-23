@@ -6,6 +6,38 @@ use crate::format::{DocCodec, TABLE_ENTRY};
 /// Doc id of an exhausted cursor.
 pub const END: u32 = u32::MAX;
 
+/// E17 I/O pilot option C (E17.md section 10): with SE_POSTINGS_ADVICE=lookahead the postings map is read without
+/// kernel readahead, and each cursor asks for its own list's next SE_LOOKAHEAD_KB (default 32) when decoding passes
+/// what it asked for before (MADV_WILLNEED: asynchronous). 0 = off (every earlier measurement).
+fn lookahead_bytes() -> usize {
+    static L: std::sync::OnceLock<usize> = std::sync::OnceLock::new();
+    *L.get_or_init(|| {
+        if std::env::var("SE_POSTINGS_ADVICE").as_deref() == Ok("lookahead") {
+            std::env::var("SE_LOOKAHEAD_KB")
+                .ok()
+                .and_then(|v| v.parse().ok())
+                .unwrap_or(32usize)
+                * 1024
+        } else {
+            0
+        }
+    })
+}
+
+/// Asks the kernel to start reading `b` (page-aligned outward; advisory, errors ignored).
+fn will_need(b: &[u8]) {
+    if b.is_empty() {
+        return;
+    }
+    let page = 4096usize;
+    let start = b.as_ptr() as usize & !(page - 1);
+    let end = b.as_ptr() as usize + b.len();
+    // SAFETY: the range lies inside a live read-only mapping (the slice's own pages); MADV_WILLNEED only schedules reads.
+    unsafe {
+        libc::madvise(start as *mut libc::c_void, end - start, libc::MADV_WILLNEED);
+    }
+}
+
 #[derive(Clone, Copy)]
 pub struct PostingList<'a> {
     pub df: u32,
@@ -121,6 +153,8 @@ pub struct Cursor<'a> {
     pub weight: u32,
     docs: [u32; BLOCK],
     imps: [u32; BLOCK],
+    /// Option C: offset in the list's data up to which reads were requested.
+    ahead: usize,
 }
 
 impl<'a> Cursor<'a> {
@@ -137,6 +171,7 @@ impl<'a> Cursor<'a> {
             weight,
             docs: [0; BLOCK],
             imps: [0; BLOCK],
+            ahead: 0,
         };
         c.decode(0);
         c.doc = c.docs[0];
@@ -179,6 +214,12 @@ impl<'a> Cursor<'a> {
                 self.list.block_last(b - 1)
             };
             data = &self.list.data[off..];
+            let la = lookahead_bytes();
+            if la > 0 && off + 256 > self.ahead {
+                let end = (off + la).min(self.list.data.len());
+                will_need(&self.list.data[off..end]);
+                self.ahead = end;
+            }
             bd = e[10];
             bi = e[11];
         }

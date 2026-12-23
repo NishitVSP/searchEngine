@@ -126,7 +126,10 @@ impl Index {
         let postings = map(&dir.join(format::POSTINGS))?;
         // E17 I/O pilot (directive 23c section 8): SE_POSTINGS_ADVICE=random asks for no readahead on the postings, so a
         // fault reads only its own page; unset, the kernel's default readahead applies (every earlier measurement)
-        if std::env::var("SE_POSTINGS_ADVICE").as_deref() == Ok("random") {
+        if matches!(
+            std::env::var("SE_POSTINGS_ADVICE").as_deref(),
+            Ok("random") | Ok("lookahead")
+        ) {
             postings.advise(memmap2::Advice::Random)?;
         }
         Ok(Self {

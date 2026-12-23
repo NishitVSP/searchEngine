@@ -1397,6 +1397,7 @@ dependencies = [
  "flate2",
  "fst",
  "hashbrown 0.15.5",
+ "libc",
  "memmap2",
  "rayon",
  "rust-stemmers",
