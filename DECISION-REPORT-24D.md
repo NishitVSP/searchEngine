@@ -6,7 +6,10 @@ Written 23-24 Dec 2026 (UTC), while Astra was away. The directive is [docs/astra
 - With the code-fact billing correction, E21-Q m4+C2 serves 100B pages at 50 q/s for **$26,697.03/month (46 + 7)**. The legacy bill is $29,825.67, and the correction removes 8 GPUs and the training line that the measured pipeline never calls.
 - The fixed-fleet capacity under $30k rises from 53.4 to **76.3 average q/s in view A** (109.4 in view B). Under the combined stress it is 57.4 q/s.
 - A 44-host variant with independent evidence placement prices at $25,963.16 nominal. It stays **conditional**: its store path is still running (e24-store) and it falls back to 46 hosts under the combined stress.
-- Quality has not moved this round: E21-Q's gaps to exhaustive remain dev 0.047, DL19 0.032, DL20 0.071. The best new quality lever found is a depth-320 judge pool, +0.036 on DL22 at 138M, measured for the exhaustive domain only.
+- **Quality levers found:**
+  - a depth-320 judge pool for the deployed routed policy gains DL22 +0.025 [0.008, 0.045] and DL21 +0.014 [0.0003, 0.028] at 138M, for $28,203 (46 + 12) in the fixed profile;
+  - threshold-guided expansion (E23b) passes its v1 pilot gates, at +15 net train-relevant hits in 400 queries. Its judged trial is running.
+- E21-Q's own-ranker gaps on v1 are unchanged: dev 0.047, DL19 0.032, DL20 0.071.
 
 ## 1. What completed, failed, was stopped, remains running or is blocked?
 
@@ -31,10 +34,14 @@ Written 23-24 Dec 2026 (UTC), while Astra was away. The directive is [docs/astra
 - frontier (f4035cf, d7efcea);
 - ledger (9a4ba6e).
 
-**Not started:**
-- the E23b v1 pilot, which needs a 14-shard v1 layout;
-- the Rust-level tie fixture and the E17_TIE_CAP 65,537 test;
-- Tier B's instrumented live loop.
+**Done after the first draft:**
+- the E23b v1 pilot: 14 v1 shards on the laptop, gates passed (e1f06bf);
+- the 65,537+ tie test, which exposed and fixed order-dependent tie pruning (6e321f5);
+- D7 (0c1f860).
+
+**Running:** the E23b judged trial on dev1k, DL19 and DL20 (laptop).
+
+**Not started:** Tier B's instrumented live loop, and the Rust generator execution (`expand.rs`).
 
 **Artifact deadlines:**
 - Stage 5 indexes: 25 Dec 11:48:03 UTC. Only the running replay needs them.
@@ -84,7 +91,11 @@ The legacy headline used 3 builders. The 2-builder itemization is $29,458.59.
   - m16 its measured +4.7%;
   - m4 the count bound (40/953 shards at B0 cost);
   - the stress result is never substituted for either.
-- **Not done:** the Rust-level tie fixture and the 65,537-tie test.
+- **Huge ties:** a 70,000-tie test in reverse route order showed that B0 and the repair's tie pass kept the first-visited ties, not the global winners.
+  - The cause: pruning skipped bounds equal to the k-th score.
+  - The fix is tie-safe thresholds in `exact_ranges`.
+  - Score lists are unchanged on 2000/2000 real queries, and boundary ties are now canonical on 1.8% of queries.
+  - Evaluated documents +0.4%; CPU within noise.
 
 ## 4. What is Q+C2's actual online work under each cap?
 
@@ -112,7 +123,15 @@ The legacy headline used 3 builders. The 2-builder itemization is $29,458.59.
 
 ## 5. How often did E23 find a new relevant document, displace one, or choose no expansion?
 
-**Not yet measured for relevance.** The offline plan on real production traces, with the global T from round one:
+**v1 pilot** (14 shards, 400 screening train2k queries):
+- 17 train-relevant passages entered the top 160 and 2 left: **net +15**, against the gate of ≥ 4;
+- R@160 rose from 0.607 to 0.642;
+- pools changed on 79% of queries;
+- the B0 CPU upper bound is 1.20×.
+
+The judged trial is running.
+
+On production (20 FineWeb partitions), the replay changes the global top 160 on 88-90% of queries, with 33-43 new entrants, at a B0 CPU upper bound of 0.94-1.02×. The offline plan, with the global T from round one:
 - admits 2.5-3.1 tail ranges per shard-query;
 - admits none on 21-24% of shard-queries, and none for 6.5-8.7% of queries;
 - finds 65-79% of the needed posting pages already requested by C2 and the domain scan, so the reuse claim holds.
@@ -174,7 +193,8 @@ From 3M to 138M, J_Q falls 0.116: −0.072 per decade [−0.097, −0.047].
 
 **Depth:**
 - depth 320 raises the 138M oracle by 0.068;
-- the judge then gains **+0.036 on DL22** [+0.016, +0.058] and nothing on DL21.
+- the judge then gains **+0.036 on DL22** [+0.016, +0.058] and nothing on DL21, for the exhaustive H domain;
+- **for the deployed routed E21-Q**, it gains DL22 +0.025 [+0.008, +0.045] and DL21 +0.014 [+0.0003, +0.028] (D7).
 
 ## 9. The frontier
 
@@ -189,6 +209,7 @@ The fleet must satisfy both cost views, with the reliability contract throughout
 | **m4+C2, fixed** | **$26,697 (46+7)** | **$29,502 (52+9)** | $37,012 | **76.3 / 109.4** | $27,299 | 206 / 143 |
 | m4+C2 at 44 hosts, fixed (conditional) | $25,963 (44+7) | $29,502 | $37,012 | 76.4 / 107.4 | $27,299 (46+9) | 200 / 143 |
 | m16, fixed | $26,697 | $35,375 | $44,354 | 60.4 / 60.4 | $30,970 | 206 / 171 |
+| m4+C2 + judge depth 320, fixed (D7 quality; K = 320 shard CPU assumed +20%) | $28,203 (46+12) | $35,280 | | 61.1 / 80.9 | $32,776 | 218 / |
 
 **Binding resources:**
 - at 50 q/s: storage/placement for servers, and the bursty-peak queue with one GPU down for GPUs;
@@ -201,17 +222,21 @@ The quality axis is unchanged: E21-Q's dev MRR@10 is 0.327.
 
 ## 10. Predictions, reproduction, follow-up
 
-**Predictions this round:** 19 evaluated, 12 held and 7 missed (LEDGER.md rows 239-257). Ledger totals are 257 / 182 / 75.
+**Predictions this round:** 22 evaluated, 14 held and 8 missed (LEDGER.md rows 239-260). Ledger totals are 260 / 184 / 76.
 
 | Status | Predictions |
 |---|---|
-| Missed | A4 (build ratio), R2 and R4 (m4 at 20 shards), X2 (admissions above the interval), D1 and D2 (the DL22 oracle fell more than forecast), D6 (DL22 depth gain larger than forecast) |
-| Pending | S3-S5, X3, X4 CPU, X5-X9 |
+| Missed | A4 (build ratio), R2 and R4 (m4 at 20 shards), X2 (admissions above the interval), X3 (pools changed on 88-90%, not 8-55%), D1 and D2 (the DL22 oracle fell more than forecast), D6 (DL22 depth gain larger than forecast) |
+| Pending | S3-S5, X4 CPU, X5-X9 |
 | Not evaluated | J-P1, J-P2, D4, X4 reads |
 
 **Reproduction:** [docs/REPRODUCE-24D.md](docs/REPRODUCE-24D.md).
 
-**Recommended follow-up:** measure the depth-320 judge with the routed Q pool on v1 dev, DL19 and DL20 and on v2. It is the only measured quality lever this round, and its cost (about twice the judge work per miss) can be priced on the frontier directly.
+**Recommended follow-up:** finish the two quality levers together on v1 dev, DL19 and DL20:
+- depth-320 judging, already positive on v2 for the routed policy;
+- threshold-guided expansion, running.
+
+Then measure a K = 320 shard's CPU, which is the one unmeasured cost line of the depth-320 point.
 
 **For a hiring engineer.** Clone the repository and run `python -B -m unittest python/test_costs.py`, which checks the bill itself:
 - the legacy total is $29,825.67 for 46 servers and 7 GPUs;
