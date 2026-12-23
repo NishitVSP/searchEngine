@@ -261,10 +261,12 @@ Key to the "Category" column: **E10** = the original matched-substitution method
 | 269 | E23b control | Q+3 − C-prefix DL19 nDCG@10 | −0.015 to +0.015 | −0.0058 |  | held | Ours | b72486e / 506c6fc |
 | 270 | E23b control | Q+3 − C-prefix DL20 nDCG@10 | −0.015 to +0.015 | +0.0053 |  | held | Ours | b72486e / 506c6fc |
 | 271 | E23b control | Q+3 B0 evaluated vs Q | 1.15-1.35× | 1.195× |  | held | Ours | b72486e / 506c6fc |
+| 272 | E23 v2 transfer | Q3 − Q DL21 nDCG@10 | +0.000 to +0.025 | +0.0265 | above | missed | Ours | 988c793 / (v2 commit) |
+| 273 | E23 v2 transfer | Q3 − Q DL22 nDCG@10 | −0.005 to +0.015 | +0.0020 |  | held | Ours | 988c793 / (v2 commit) |
 
 \* The review set the size intervals before the sizes were measured; the sizes were measured before E13.md was committed, in the same commit.
 
-**Totals of evaluated predictions: 271, of which 193 held and 78 missed.** Rows 239-271 are the 24 Dec round: 23 held, 10 missed. Code facts (A1-A3, X1) and the regression invariant R1 are not counted.
+**Totals of evaluated predictions: 273, of which 194 held and 79 missed.** Rows 239-273 are the 24 Dec round: 24 held, 11 missed. Code facts (A1-A3, X1) and the regression invariant R1 are not counted.
 - Rows 1-115: 89 held.
 - This round's rows 116-238: 81 of 123 held. They cover E13h, E15, E16, E17 (with its capped run), E18 and E19, with Astra's predictions marked Review.
 - Most of this round's misses are results better than predicted: E17's CPU savings, E13h's timings and E15's dev gain.
@@ -312,7 +314,7 @@ By category (rows 1-115):
 |---|---|---|
 | E24 store path | S3 sequence changes 0; S4 secondary reads +0-8 ms p99 with one lost primary; S5 nominal 42-46 hosts | e24-store run 51429726897 in progress |
 | E23b planned execution | X4 CPU 1.02-1.18× | the generator execution (expand.rs) is not built; the replay's B0 ratio 0.94-1.02 is an order-confounded upper bound |
-| E23b v2 transfer | X7-X9 (DL21/DL22, R@160, slope) | not started: needs a 14-shard v2 run with the expansion |
+| E23b v2 transfer | X7-X9 (expansion's DL21/DL22, R@160, slope) | not run: selection retired; the budget lever's v2 transfer was registered and run separately (rows 272-273) |
 
 Not evaluated in the 24 Dec round: J-P1 and J-P2 (E20b's J2 was not built, since its optimistic bound already failed the bar), D4 (no official duplicate-class mapping), and X4 reads (a requested page is not a physical read).
 
