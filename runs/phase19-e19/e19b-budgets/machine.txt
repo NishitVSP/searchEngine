@@ -1,0 +1,5 @@
+CPU(s):                                  4
+Model name:                              AMD EPYC 9V45 96-Core Processor
+               total        used        free      shared  buff/cache   available
+Mem:              15           1           0           0          14          14
+34G	/home/runner/m
