@@ -96,9 +96,12 @@ def run_cell(arch, rate, dist, gpus, bursty, host, cfg):
             rs.append(sim2(rate, dist["microbatch_ms"], dist["microbatches"], cfg["dispatch_ms"], host_gpu, host_lat, gpus, bursty, seed))
     keys = rs[0].keys()
     med = {k: float(np.median([r[k] for r in rs])) for k in keys if k != "stable"}
+    # offered load per serving GPU, as e10_queue.py computes rho (the frozen rule's rho)
+    per_req = (np.mean(dist["request_ms"]) if arch == 1 else dist["microbatches"] * np.mean(dist["microbatch_ms"])) + host_gpu
+    med["rho_offered"] = float(rate * per_req / 1e3 / gpus)
     med["p99_worst_seed"] = max(r["p99"] for r in rs)
     med["stable"] = all(r["stable"] for r in rs)
-    med["passes"] = med["stable"] and all(r["rho"] < 1 and r["p99"] < P99 for r in rs)
+    med["passes"] = med["stable"] and med["rho_offered"] < 1 and all(r["p99"] < P99 for r in rs)
     return med
 
 
