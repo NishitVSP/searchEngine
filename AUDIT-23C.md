@@ -58,3 +58,25 @@ The frozen pass rule is W's model ms ≤ 16.86. Each cap that passes becomes mea
 - The grid now starts at 5 q/s.
 - When even 5 q/s fails, the table reports "< 5 q/s", with the bill at 5 q/s showing why.
 - The historical tables keep their "0.0" entries, read as "< 25 q/s".
+
+## 4. V8 results (run 51340977571, 23 Dec 2026)
+
+Data: [runs/phase10-e10/v8](runs/phase10-e10/v8). Model ms = the same run's uncapped time + extra major faults × 0.272 ms + routing, as in V6 and V7 (python/stage5.py).
+
+| Cap | Exact B/page | W's mean ms | Major faults per query | Model ms | Against 29.44 |
+|---|---:|---:|---:|---:|---:|
+| none | | 13.29 | 7.97 | 13.41 | 0.922 |
+| 29.44 | 29.4374 | 18.37 | 12.10 | 14.54 | 1.000 |
+| 26.49 | 26.4901 | 14.70 | 13.69 | 14.98 | 1.030 |
+| 26.00 | 25.9907 | 18.05 | 13.38 | 14.89 | 1.024 |
+| **25.00** | **24.9908** | 15.19 | 13.64 | 14.97 | **1.029** |
+
+- oom_kill was 0 in every capped pass.
+- Every cap passes the frozen rule (≤ 16.86 ms).
+- The raw means are noisy across memory groups (14.7-18.4 ms) because these runs use 4 threads. The fault-based model ms are stable.
+
+**Predictions:** V8.1 1.030 (1.00-1.06), V8.2 1.024 (1.00-1.10), V8.3 1.029 (1.01-1.15) and V8.4 (oom_kill 0) all held.
+
+**Consequence.** The lowest measured feasible RAM becomes 24.9908 B/page (2,501 MiB per 104,938,071 pages). For the corrected pricing, W below V6's lowest point is charged with V8's worst ratios: time 1.030× and major faults 1.131×.
+
+At 46 servers, 90% usable RAM (26.496 B/page) and 95% (27.968) are now both inside the measured range. **The two extra servers of the 90%-usable-RAM scenario disappear.**

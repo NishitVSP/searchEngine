@@ -184,12 +184,16 @@ Key to the "Category" column: **E10** = the original matched-substitution method
 | 192 | E19b | B7 D with E17, CPU / fixed 4 B0 | 0.65-0.90 | 0.661 |  | held | Ours | 9706040 / this round |
 | 193 | E19b | B8 D with E17, reads / fixed 4 B0 | 0.9-1.6 | 0.971 |  | held | Ours | 9706040 / this round |
 | 194 | E19b | B9 fixed 16 with E17, CPU / fixed 4 B0 | 1.7-2.2 | 1.819 |  | held | Ours | 9706040 / this round |
+| 195 | V8 | V8.1 W model ms at 26.49 / at 29.44 | 1.00-1.06 | 1.030 |  | held | Ours | 2c92295 / this round |
+| 196 | V8 | V8.2 at 26.00 | 1.00-1.10 | 1.024 |  | held | Ours | 2c92295 / this round |
+| 197 | V8 | V8.3 at 25.00 | 1.01-1.15 | 1.029 |  | held | Ours | 2c92295 / this round |
+| 198 | V8 | V8.4 oom_kill in every capped pass | 0 | 0 |  | held | Ours | 2c92295 / this round |
 
 \* The review set the size intervals before the sizes were measured; the sizes were measured before E13.md was committed, in the same commit.
 
-**Totals of evaluated predictions: 194, of which 139 held and 55 missed.**
+**Totals of evaluated predictions: 198, of which 143 held and 55 missed.**
 - Rows 1-115: 89 held.
-- This round's rows 116-194: 50 of 79 held. They cover E13h, E15, E16, E17 (with its capped run), E18 and E19, with Astra's predictions marked Review.
+- This round's rows 116-198: 54 of 83 held. They cover E13h, E15, E16, E17 (with its capped run), E18 and E19, with Astra's predictions marked Review.
 - Most of this round's misses are results better than predicted: E17's CPU savings, E13h's timings and E15's dev gain.
 - The unfavourable misses:
   - E16's laptop throughput (G12);
