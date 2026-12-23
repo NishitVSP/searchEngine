@@ -78,6 +78,20 @@ def policies(work):
                      "budgets": {str(int(b)): int(sum(x == b for x in v)) for b in pol["budgets"]},
                      "inference_us_mean": float(np.mean(us)), "inference_us_p99": float(np.percentile(us, 99))}
         out["with_features"] = len(v)
+    spec21 = ROOT / "runs/phase21-e21/policies-e21.json"
+    if spec21.exists():                     # E21's frozen policies, when they exist (E21.md production check)
+        import e21
+        spec = json.loads(spec21.read_text())
+        feats = {q: E15.features_of(sc[q], *ft[q], t, stems.get(q, []), n_docs=n_docs) for q, t in queries.items() if q in sc and q in ft}
+        for n in ("E21-Q", "E21-Q30", "E21-T"):
+            if spec.get(n):
+                ch = e21.policy_choices(spec, n, feats, list(feats))
+                with open(W / f"budgets-{n}.tsv", "w") as fo:
+                    for q, b in ch.items():
+                        fo.write(f"{q}\t{b}\n")
+                v = list(ch.values())
+                out[n] = {"queries": len(v), "budget_mean": float(np.mean(v)),
+                          "budgets": {str(b): int(sum(x == b for x in v)) for b in e21.BUDGETS}}
     (W / "policies.json").write_text(json.dumps(out, indent=1))
     print(json.dumps(out, indent=1))
 

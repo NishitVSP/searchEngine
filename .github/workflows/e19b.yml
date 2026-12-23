@@ -86,7 +86,7 @@ jobs:
             m=16; only=shallow; [ $mode = b0 ] && only=b0; [ $mode = m4 ] && m=4
             case $pol in
               fixed*) B="--budget ${pol#fixed}" ;;
-              D|E) B="--budget 4 --budgets $W/budgets-$pol.tsv" ;;
+              D|E|E21-*) B="--budget 4 --budgets $W/budgets-$pol.tsv" ;;
             esac
             A="--index $I --route $W/q.route --ranges 64 $B --m $m --k 160 --floor"
             s=$R/run-$c.sh
