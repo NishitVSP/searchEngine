@@ -107,7 +107,8 @@ Its highest nominal load under $30k is **53.4 q/s**.
     - **Storage:** Bytes(N) = 2 · N · 635.46 B, in whole 104.9M-page shards. The RAM floor is 24.99 B/page (V8).
     - **Query CPU per 105M shard under the cap:** CPU(b) ∝ b^0.669 and reads ∝ b^0.747 (B0). E17 at m = 16 is 0.70-0.74×, plus 0.024 for repairs; at m = 4 it is 0.64×.
     - **Distributed:** CPU_total = S(N) · T_shard(b) · r(m) + repairs, with m(S) = max(4, ⌈2K/S⌉).
-    - **Quality** (8.8M, judged): dev MRR@10 ≈ 0.182 + 0.061 ln b, concave above b = 16. W routed − exhaustive BM25 per decade: as in SCALING.md §4.
+    - **Quality** (8.8M, judged): dev MRR@10 ≈ 0.182 + 0.061 ln b, concave above b = 16.
+    - **Quality against corpus size** (v2 at 3M, 10M, 138M): E21-Q changes by −0.017 per decade on DL21 and −0.072 on DL22, close to the judge's whole-index ceiling (−0.016 / −0.053). Extrapolated to 100B, DL22 reaches exhaustive BM25's level. That is the main quality risk of the claim (E19V2.md §6).
     - **Serving:** GPUs = the smallest count whose measured two-stage queue passes the frozen check at 2 · q · (1 − cache) requests/s. 7 GPUs hold up to 64 requests/s.
 
 17. **Still unverified:**
@@ -121,7 +122,7 @@ Its highest nominal load under $30k is **53.4 q/s**.
     - E20 at GEX45 scale (the queue used E16's per-request GPU times; a real-GPU run on the laptop, E20.md §7, returned identical logits through the protocol);
     - CPU differences between runners (each ratio is taken within one run).
 
-18. **Predictions:** **224 evaluated, 160 held, 64 missed, none pending** ([LEDGER.md](LEDGER.md)). In this round's E17-E21 work, the misses are mostly wider effects than predicted: E21's gains, E19b's costs, and the pilot's read savings.
+18. **Predictions:** **228 evaluated, 164 held, 64 missed, none pending** ([LEDGER.md](LEDGER.md)). In this round's E17-E21 work, the misses are mostly wider effects than predicted: E21's gains, E19b's costs, and the pilot's read savings.
 
 19. **The latest commit** follows this report. CI runs on every push: Rust fmt, clippy and tests (26 unit + 12 integration, including the protocol's malformed-frame tests), and the cost model with its new regression tests.
 

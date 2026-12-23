@@ -194,3 +194,8 @@ The priced ratio is 0.698 + 0.024 (repairs). Memory-resident at 20 partitions it
 **Consequence for the cost law at 100B pages** (corrected pricing, [runs/phase23c/frontier](runs/phase23c/frontier/frontier.md)):
 - With E20 serving, routing that stays within ≈ 1.04× CPU and ≈ 4.8 MB reads per shard-query costs **$29,826 at 50 q/s** in both views (D; E21-Q pending its production check).
 - E-level routing (mean budget 21) needs about 102 index servers, roughly $50k, because of disk bandwidth.
+
+**Quality against corpus size for the deployed routing** (E19V2.md section 6; v2 at 3M, 10M and 138M):
+- E21-Q's nDCG@10 changes by −0.017 per decade on DL21 and −0.072 on DL22. The judge's whole-index ceiling changes by −0.016 and −0.053; exhaustive BM25 is flat.
+- At 100B pages (2.86 decades beyond 138M), E21-Q projects to about 0.56 on DL21 and 0.26 on DL22. On DL22 that is level with BM25 (0.259).
+- This is the main quality risk of the 100B claim. It comes mostly from the judge's own ceiling, not from routing: E's gap to the whole index stays 0.006-0.024.

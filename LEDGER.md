@@ -214,12 +214,16 @@ Key to the "Category" column: **E10** = the original matched-substitution method
 | 222 | E21 v2 | G9 E21-Q − D, DL21 / DL22 | +0.020-0.090 / 0-0.050 | +0.043 / +0.021 |  | held | Ours | b635f3c / cc7960d |
 | 223 | E21 v2 | G10 E21-Q − A, DL21 / DL22 | each +0.005-0.050 | +0.007 / +0.028 |  | held | Ours | b635f3c / cc7960d |
 | 224 | E21 v2 | G11 E − E21-Q, DL21 / DL22 | each 0-0.040 | +0.044 / +0.019 | above | missed | Ours | b635f3c / cc7960d |
+| 225 | E19 ladder | L1 E − A at 3M and 10M | each +0.010-0.070 | +0.027 to +0.046 |  | held | Ours | 0ce5bcb / this commit |
+| 226 | E19 ladder | L2 E's gap to H at 3M and 10M | each 0-0.030 | 0.006-0.024 |  | held | Ours | 0ce5bcb / this commit |
+| 227 | E19 ladder | L3 E21-Q − D at 3M and 10M | each −0.010-+0.050 | −0.004 to +0.024 |  | held | Ours | 0ce5bcb / this commit |
+| 228 | E19 ladder | L4 E per decade, DL21 / DL22 | −0.040-+0.010 / −0.070-−0.020 | −0.009 / −0.061 |  | held | Ours | 0ce5bcb / this commit |
 
 \* The review set the size intervals before the sizes were measured; the sizes were measured before E13.md was committed, in the same commit.
 
-**Totals of evaluated predictions: 224, of which 160 held and 64 missed.**
+**Totals of evaluated predictions: 228, of which 164 held and 64 missed.**
 - Rows 1-115: 89 held.
-- This round's rows 116-224: 71 of 109 held. They cover E13h, E15, E16, E17 (with its capped run), E18 and E19, with Astra's predictions marked Review.
+- This round's rows 116-228: 75 of 113 held. They cover E13h, E15, E16, E17 (with its capped run), E18 and E19, with Astra's predictions marked Review.
 - Most of this round's misses are results better than predicted: E17's CPU savings, E13h's timings and E15's dev gain.
 - The unfavourable misses:
   - E16's laptop throughput (G12);
