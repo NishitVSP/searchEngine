@@ -195,5 +195,62 @@ def offline(trace_dir, r1, out):
     print(json.dumps(res, indent=1))
 
 
+def routes(plans, wdir, part, cap):
+    """Write q-x<cap>.route and budgets-x<cap>.tsv in WDIR for partition PART: Q's domain (route[:b]), then the admitted
+    ranges in admission order, then the rest; budget b + admitted. Queries without a plan keep route and budget."""
+    w, cap = Path(wdir), int(cap)
+    adm = {}
+    with gzip.open(plans, "rt") as f:
+        for l in f:
+            r = json.loads(l)
+            if r["p"] == str(part) and r["cap"] == cap:
+                adm[r["q"]] = r["ranges"]
+    bud = dict(l.split() for l in open(w / "budgets-E21-Q.tsv"))
+    n = 0
+    with open(w / f"q-x{cap}.route", "w") as fr, open(w / f"budgets-x{cap}.tsv", "w") as fb:
+        for l in open(w / "q.route"):
+            q, rs = l.rstrip("\n").split("\t")
+            order = [int(x) for x in rs.split(",")]
+            b = int(bud.get(q, 4))
+            add = [r for r in adm.get(q, []) if r not in order[:b]]
+            new = order[:b] + add + [r for r in order[b:] if r not in add]
+            fr.write(f"{q}\t{','.join(map(str, new))}\n")
+            fb.write(f"{q}\t{b + len(add)}\n")
+            n += bool(add)
+    print(json.dumps({"partition": part, "cap": cap, "queries_extended": n}))
+
+
+def compare(out, *dirs):
+    """Global top 160 over the 20 partitions' B0 lists, base versus each cap: changed sets, entrants, CPU."""
+    import glob
+    caps = sorted({int(Path(f).stem.split("-x")[1]) for d in dirs for f in glob.glob(str(Path(d) / "b0-x*.jsonl"))})
+    def load(d, name):
+        rows = {}
+        for l in open(Path(d) / name):
+            r = json.loads(l)
+            rows[r["qid"]] = r
+        return rows
+    meta = [json.loads((Path(d) / "meta.json").read_text()) for d in dirs]
+    base = [load(d, "b0-base.jsonl") for d in dirs]
+    def top(sets, q):
+        keys = sorted((-(h[1] * meta[i]["score_unit"]), i, h[2]) for i, rows in enumerate(sets) for h in rows[q]["b0"])
+        return keys[:K]
+    res = {"queries": len(base[0]), "caps": {}}
+    us_base = sum(sum(rows[q]["b0_us"]) for rows in base for q in rows)
+    for cap in caps:
+        x = [load(d, f"b0-x{cap}.jsonl") for d in dirs]
+        changed = entr = 0
+        for q in base[0]:
+            a = {k[1:] for k in top(base, q)}
+            b = {k[1:] for k in top(x, q)}
+            changed += a != b
+            entr += len(b - a)
+        us_x = sum(sum(rows[q]["b0_us"]) for rows in x for q in rows)
+        res["caps"][cap] = {"changed_queries": changed / len(base[0]), "new_entrants_per_query": entr / len(base[0]),
+                            "b0_cpu_ratio_upper_bound": us_x / us_base}
+    Path(out).write_text(json.dumps(res, indent=1))
+    print(json.dumps(res, indent=1))
+
+
 if __name__ == "__main__":
-    {"test": test, "offline": offline}[sys.argv[1]](*sys.argv[2:])
+    {"test": test, "offline": offline, "routes": routes, "compare": compare}[sys.argv[1]](*sys.argv[2:])

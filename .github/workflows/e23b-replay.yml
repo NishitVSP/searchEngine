@@ -1,0 +1,90 @@
+name: e23b-replay
+
+# E23b production replay (E23.md): on Stage 5's 20 real partitions, exact B0 over E21-Q's domain, and over the domain plus
+# the ranges the offline planner admitted at caps 16, 48 and 96 (runs/phase24-dec/expand/offline.plans.jsonl.gz, from the
+# global T of E23a's round one). The global top 160 merged across partitions shows how often the pool changes (X3);
+# B0 timing over the wider domain is an upper bound on the expansion's CPU (the planned execution scans generators only).
+#   gh workflow run e23b-replay
+on: tables, routes and E21-Q's
+# frozen budgets from partition-local features; se e17-shard (B0, shallow m, tie-complete reference) at m = 4 and 16,
+# with and without the k-th floor. Then four planners (original, corrected on the floor run, corrected on the
+# no-floor run, hybrid), each replayed with se e17-repair and checked against the canonical reference.
+#   gh workflow run e23-repair
+on:
+  workflow_dispatch:
+    inputs:
+      index_run:
+        default: "51045355503"
+      queries:
+        default: "1000"
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL; df -h /
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install ir_datasets numpy lightgbm
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo build --release -q -p se
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: s5idx-*
+          path: /home/runner/big
+          run-id: ${{ inputs.index_run }}
+          github-token: ${{ github.token }}
+      - name: Per partition - tables, routes, frozen E21-Q budgets
+        run: |
+          set -euo pipefail
+          SE=$PWD/target/release/se; R=$PWD/results; mkdir -p $R
+          { lscpu | grep -E "^Model name|^CPU\(s\)"; free -g | head -2; } > $R/machine.txt
+          python -I -c '
+          import ir_datasets
+          with open("q.tsv", "w") as f:
+              for i, q in enumerate(ir_datasets.load("msmarco-passage/dev/small").queries_iter()):
+                  if i == ${{ inputs.queries }}: break
+                  f.write(f"{q.query_id}\t{q.text}\n")'
+          ls -d /home/runner/big/s5idx-* | sed 's#.*/##' > $R/order.txt
+          for d in /home/runner/big/s5idx-*; do
+            n=${d##*-}; W=$HOME/w/$n; mkdir -p $W
+            cp q.tsv $W/q.tsv; cp $d/meta.json $W/
+            $SE kth --index $d --k 10 > /dev/null; $SE kth --index $d --k 200 > /dev/null
+            $SE range-stats --index $d --ranges 64 --min-df 4096 > /dev/null
+            $SE route-features --index $d --queries $W/q.tsv --ranges 64 --out $W/q.feat.jsonl --threads 4 > /dev/null
+            $SE e10-analyze --index $d --queries $W/q.tsv --out $W/q.qt.jsonl
+            cp runs/phase10-e10/router/router.lgb $W/
+            python python/e19b.py policies $W > $W/policies-stdout.json
+            ( cd $d && sha256sum meta.json ) > $W/meta.sha256
+            echo "$(date -u +%T) partition $n: E21-Q mean budget $(python3 -c 'import json,sys; print(round(json.load(open(sys.argv[1]))["E21-Q"]["budget_mean"],2))' $W/policies.json)" | tee -a $R/stages.log
+          done
+      - name: Exact B0 over Q's domain and over the extended domains
+        run: |
+          set -euo pipefail
+          SE=$PWD/target/release/se; R=$PWD/results
+          for d in /home/runner/big/s5idx-*; do
+            n=${d##*-}; W=$HOME/w/$n; O=$HOME/x/$n; mkdir -p $O; cp $W/meta.json $O/
+            $SE e17-shard --index $d --queries $W/q.tsv --route $W/q.route --ranges 64 --budget 4 --budgets $W/budgets-E21-Q.tsv \
+              --m 16 --k 160 --reps 1 --only b0 --out $O/b0-base.jsonl > /dev/null
+            for cap in 16 48 96; do
+              python python/e23_plan.py routes runs/phase24-dec/expand/offline.plans.jsonl.gz $W $n $cap | tee -a $R/routes.log
+              $SE e17-shard --index $d --queries $W/q.tsv --route $W/q-x$cap.route --ranges 64 --budget 4 --budgets $W/budgets-x$cap.tsv \
+                --m 16 --k 160 --reps 1 --only b0 --out $O/b0-x$cap.jsonl > /dev/null
+            done
+            echo "$(date -u +%T) partition $n replayed" | tee -a $R/stages.log
+          done
+          python python/e23_plan.py compare $R/compare.json $(ls -d $HOME/x/* | sort -t/ -k5 -n)
+          for d in $HOME/x/*; do n=${d##*/}; mkdir -p $R/x/$n; gzip -c $d/b0-base.jsonl > $R/x/$n/b0-base.jsonl.gz; for c in 16 48 96; do gzip -c $d/b0-x$c.jsonl > $R/x/$n/b0-x$c.jsonl.gz; done; done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: e23b-replay-results
+          path: results
+          retention-days: 30
