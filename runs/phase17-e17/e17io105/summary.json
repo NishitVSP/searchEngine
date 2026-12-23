@@ -1,0 +1,140 @@
+{
+ "net": {
+  "b4-b0-capped": {
+   "major": 14872,
+   "blocks": 4212704,
+   "cpu_s": 10.75,
+   "wall_s": 15.26,
+   "rss_kb": 2594660
+  },
+  "b4-b0-none": {
+   "major": 5811,
+   "blocks": 1934520,
+   "cpu_s": 9.590000000000002,
+   "wall_s": 11.329999999999998,
+   "rss_kb": 3463276
+  },
+  "b4-m4-capped": {
+   "major": 13837,
+   "blocks": 3292024,
+   "cpu_s": 6.829999999999999,
+   "wall_s": 11.120000000000001,
+   "rss_kb": 2427712
+  },
+  "b4-m4-none": {
+   "major": 6757,
+   "blocks": 1795272,
+   "cpu_s": 5.449999999999999,
+   "wall_s": 7.44,
+   "rss_kb": 3034820
+  },
+  "b4-m16-capped": {
+   "major": 15535,
+   "blocks": 3976448,
+   "cpu_s": 7.500000000000002,
+   "wall_s": 12.170000000000002,
+   "rss_kb": 2499528
+  },
+  "b4-m16-none": {
+   "major": 6671,
+   "blocks": 1900056,
+   "cpu_s": 6.12,
+   "wall_s": 8.16,
+   "rss_kb": 3282876
+  },
+  "b16-b0-capped": {
+   "major": 55617,
+   "blocks": 17529000,
+   "cpu_s": 28.47,
+   "wall_s": 47.29,
+   "rss_kb": 2637984
+  },
+  "b16-b0-none": {
+   "major": 15084,
+   "blocks": 5169808,
+   "cpu_s": 21.41,
+   "wall_s": 26.57,
+   "rss_kb": 6683524
+  },
+  "b16-m4-capped": {
+   "major": 49672,
+   "blocks": 14037176,
+   "cpu_s": 18.299999999999997,
+   "wall_s": 35.010000000000005,
+   "rss_kb": 2531972
+  },
+  "b16-m4-none": {
+   "major": 17172,
+   "blocks": 4941880,
+   "cpu_s": 13.06,
+   "wall_s": 18.830000000000002,
+   "rss_kb": 5760756
+  },
+  "b16-m16-capped": {
+   "major": 54305,
+   "blocks": 15744016,
+   "cpu_s": 21.07,
+   "wall_s": 39.449999999999996,
+   "rss_kb": 2561900
+  },
+  "b16-m16-none": {
+   "major": 16824,
+   "blocks": 5093848,
+   "cpu_s": 15.59,
+   "wall_s": 21.77,
+   "rss_kb": 6249868
+  }
+ },
+ "queries": 1000,
+ "cpu_ratio b4 m4 capped": 0.6353488372093022,
+ "blocks_ratio b4 m4 capped": 0.7814515332669943,
+ "in_process_ratio b4 m4 capped": 0.7682814872181138,
+ "cpu_ratio b4 m16 capped": 0.6976744186046513,
+ "blocks_ratio b4 m16 capped": 0.9439182055041133,
+ "in_process_ratio b4 m16 capped": 0.836692386772786,
+ "b0_read_MB_per_query b4 capped": 2.1569044479999997,
+ "b0_cpu_ms_per_query b4 capped": 10.75,
+ "cpu_ratio b16 m4 capped": 0.6427818756585879,
+ "blocks_ratio b16 m4 capped": 0.8007973073192994,
+ "in_process_ratio b16 m4 capped": 0.7495514110579077,
+ "cpu_ratio b16 m16 capped": 0.7400772743238497,
+ "blocks_ratio b16 m16 capped": 0.8981696617034628,
+ "in_process_ratio b16 m16 capped": 0.8370368115332952,
+ "b0_read_MB_per_query b16 capped": 8.974848,
+ "b0_cpu_ms_per_query b16 capped": 28.47,
+ "cpu_ratio b4 m4 none": 0.5683003128258601,
+ "blocks_ratio b4 m4 none": 0.9280193536381118,
+ "in_process_ratio b4 m4 none": 0.6846873638862935,
+ "cpu_ratio b4 m16 none": 0.638164754953076,
+ "blocks_ratio b4 m16 none": 0.9821847279945413,
+ "in_process_ratio b4 m16 none": 0.7481381719114221,
+ "b0_read_MB_per_query b4 none": 0.9904742400000001,
+ "b0_cpu_ms_per_query b4 none": 9.590000000000002,
+ "cpu_ratio b16 m4 none": 0.6099953292853807,
+ "blocks_ratio b16 m4 none": 0.9559117089067911,
+ "in_process_ratio b16 m4 none": 0.7211560202271321,
+ "cpu_ratio b16 m16 none": 0.7281644091546007,
+ "blocks_ratio b16 m16 none": 0.9853069978614293,
+ "in_process_ratio b16 m16 none": 0.8225968826390502,
+ "b0_read_MB_per_query b16 none": 2.646941696,
+ "b0_cpu_ms_per_query b16 none": 21.41,
+ "J": {
+  "J1 m4 CPU b4": 0.6353488372093022,
+  "J2 m16 CPU b4": 0.6976744186046513,
+  "J3 blocks b4 m4": 0.7814515332669943,
+  "J3 blocks b4 m16": 0.9439182055041133,
+  "J4 B0 CPU ms b4 / V7 8.8": 1.221590909090909,
+  "J5 m16 ratio b16 / b4": 1.0607774265308512,
+  "J6 B0 CPU b16 / b4": 2.6483720930232555
+ },
+ "r105": 0.6976744186046513,
+ "r_priced": 0.7216744186046513,
+ "repair_sensitivity": {
+  "0.000": 0.6976744186046513,
+  "0.024": 0.7216744186046513,
+  "0.042": 0.7396744186046513,
+  "0.084": 0.7816744186046513,
+  "0.126": 0.8236744186046513
+ },
+ "item6_passes": true
+}

@@ -1,0 +1,12 @@
+{"file": "out-b16-b0-capped.jsonl", "queries": 1000, "in_process_ms": 46787.168119, "evaluated": 549958646}
+{"file": "out-b16-b0-none.jsonl", "queries": 1000, "in_process_ms": 27429.476592, "evaluated": 549958646}
+{"file": "out-b16-m16-capped.jsonl", "queries": 1000, "in_process_ms": 39162.582023, "evaluated": 341503524}
+{"file": "out-b16-m16-none.jsonl", "queries": 1000, "in_process_ms": 22563.401937, "evaluated": 341503524}
+{"file": "out-b16-m4-capped.jsonl", "queries": 1000, "in_process_ms": 35069.387883, "evaluated": 288453895}
+{"file": "out-b16-m4-none.jsonl", "queries": 1000, "in_process_ms": 19780.932176, "evaluated": 288453895}
+{"file": "out-b4-b0-capped.jsonl", "queries": 1000, "in_process_ms": 14549.269027, "evaluated": 211806575}
+{"file": "out-b4-b0-none.jsonl", "queries": 1000, "in_process_ms": 12020.859572000001, "evaluated": 211806575}
+{"file": "out-b4-m16-capped.jsonl", "queries": 1000, "in_process_ms": 12173.262628, "evaluated": 109767561}
+{"file": "out-b4-m16-none.jsonl", "queries": 1000, "in_process_ms": 8993.263905, "evaluated": 109767561}
+{"file": "out-b4-m4-capped.jsonl", "queries": 1000, "in_process_ms": 11177.934046, "evaluated": 86510508}
+{"file": "out-b4-m4-none.jsonl", "queries": 1000, "in_process_ms": 8230.530652, "evaluated": 86510508}

@@ -1,0 +1,204 @@
+{
+ "shards": [
+  {
+   "shard": "0",
+   "b0_ms": 5450.8294639999995,
+   "shallow_ms": 3122.3520580000004,
+   "repair_ms": 91.898729,
+   "evaluated_b0": 209488158,
+   "evaluated_shallow": 111372096,
+   "ranges_with_certificates": 48000,
+   "queries_repaired": 61
+  },
+  {
+   "shard": "1",
+   "b0_ms": 5416.803425,
+   "shallow_ms": 3089.971039,
+   "repair_ms": 83.850832,
+   "evaluated_b0": 208217538,
+   "evaluated_shallow": 110616500,
+   "ranges_with_certificates": 48000,
+   "queries_repaired": 50
+  },
+  {
+   "shard": "10",
+   "b0_ms": 5461.044266,
+   "shallow_ms": 3110.4967119999997,
+   "repair_ms": 68.247356,
+   "evaluated_b0": 210109415,
+   "evaluated_shallow": 110968338,
+   "ranges_with_certificates": 48000,
+   "queries_repaired": 35
+  },
+  {
+   "shard": "11",
+   "b0_ms": 5456.454651,
+   "shallow_ms": 3111.1201349999997,
+   "repair_ms": 47.689404,
+   "evaluated_b0": 208592943,
+   "evaluated_shallow": 110464334,
+   "ranges_with_certificates": 48000,
+   "queries_repaired": 40
+  },
+  {
+   "shard": "12",
+   "b0_ms": 5408.892263000001,
+   "shallow_ms": 3116.308392,
+   "repair_ms": 6.305879,
+   "evaluated_b0": 206504710,
+   "evaluated_shallow": 112505256,
+   "ranges_with_certificates": 48000,
+   "queries_repaired": 24
+  },
+  {
+   "shard": "13",
+   "b0_ms": 5403.449844,
+   "shallow_ms": 3077.990229,
+   "repair_ms": 5.19437,
+   "evaluated_b0": 207730402,
+   "evaluated_shallow": 110968568,
+   "ranges_with_certificates": 48000,
+   "queries_repaired": 10
+  },
+  {
+   "shard": "14",
+   "b0_ms": 5412.618748,
+   "shallow_ms": 3093.487512,
+   "repair_ms": 7.84661,
+   "evaluated_b0": 207901098,
+   "evaluated_shallow": 111453490,
+   "ranges_with_certificates": 48000,
+   "queries_repaired": 16
+  },
+  {
+   "shard": "15",
+   "b0_ms": 5479.92378,
+   "shallow_ms": 3129.201889,
+   "repair_ms": 4.771559,
+   "evaluated_b0": 213255347,
+   "evaluated_shallow": 114251000,
+   "ranges_with_certificates": 48000,
+   "queries_repaired": 12
+  },
+  {
+   "shard": "16",
+   "b0_ms": 5390.4162400000005,
+   "shallow_ms": 3086.711952,
+   "repair_ms": 2.816807,
+   "evaluated_b0": 209102977,
+   "evaluated_shallow": 111373194,
+   "ranges_with_certificates": 48000,
+   "queries_repaired": 14
+  },
+  {
+   "shard": "17",
+   "b0_ms": 5432.1119960000005,
+   "shallow_ms": 3092.298032,
+   "repair_ms": 1.818351,
+   "evaluated_b0": 212585260,
+   "evaluated_shallow": 112403703,
+   "ranges_with_certificates": 48000,
+   "queries_repaired": 10
+  },
+  {
+   "shard": "18",
+   "b0_ms": 5426.973934000001,
+   "shallow_ms": 3118.629613,
+   "repair_ms": 2.0613029999999997,
+   "evaluated_b0": 213144607,
+   "evaluated_shallow": 114459155,
+   "ranges_with_certificates": 48000,
+   "queries_repaired": 10
+  },
+  {
+   "shard": "19",
+   "b0_ms": 5399.46254,
+   "shallow_ms": 3082.6707579999998,
+   "repair_ms": 3.325132,
+   "evaluated_b0": 211319788,
+   "evaluated_shallow": 112334598,
+   "ranges_with_certificates": 48000,
+   "queries_repaired": 15
+  },
+  {
+   "shard": "2",
+   "b0_ms": 5381.946645999999,
+   "shallow_ms": 3038.7717799999996,
+   "repair_ms": 76.92774399999999,
+   "evaluated_b0": 208867864,
+   "evaluated_shallow": 109515001,
+   "ranges_with_certificates": 48000,
+   "queries_repaired": 53
+  },
+  {
+   "shard": "3",
+   "b0_ms": 5367.167533,
+   "shallow_ms": 3063.141156,
+   "repair_ms": 87.40896099999999,
+   "evaluated_b0": 205838091,
+   "evaluated_shallow": 109336694,
+   "ranges_with_certificates": 48000,
+   "queries_repaired": 50
+  },
+  {
+   "shard": "4",
+   "b0_ms": 5387.56997,
+   "shallow_ms": 3053.610045,
+   "repair_ms": 73.91369099999999,
+   "evaluated_b0": 208971875,
+   "evaluated_shallow": 109708408,
+   "ranges_with_certificates": 48000,
+   "queries_repaired": 52
+  },
+  {
+   "shard": "5",
+   "b0_ms": 5427.411196999999,
+   "shallow_ms": 3086.668504,
+   "repair_ms": 76.052932,
+   "evaluated_b0": 209651275,
+   "evaluated_shallow": 111810208,
+   "ranges_with_certificates": 48000,
+   "queries_repaired": 52
+  },
+  {
+   "shard": "6",
+   "b0_ms": 5415.102617,
+   "shallow_ms": 3092.61385,
+   "repair_ms": 63.594119,
+   "evaluated_b0": 210319649,
+   "evaluated_shallow": 111942078,
+   "ranges_with_certificates": 48000,
+   "queries_repaired": 33
+  },
+  {
+   "shard": "7",
+   "b0_ms": 5339.776089,
+   "shallow_ms": 3046.940577,
+   "repair_ms": 34.341451,
+   "evaluated_b0": 205283746,
+   "evaluated_shallow": 110448679,
+   "ranges_with_certificates": 48000,
+   "queries_repaired": 20
+  },
+  {
+   "shard": "8",
+   "b0_ms": 5470.261047,
+   "shallow_ms": 3114.230478,
+   "repair_ms": 2.4303470000000003,
+   "evaluated_b0": 212178235,
+   "evaluated_shallow": 113737732,
+   "ranges_with_certificates": 48000,
+   "queries_repaired": 13
+  },
+  {
+   "shard": "9",
+   "b0_ms": 5406.721428000001,
+   "shallow_ms": 3051.816797,
+   "repair_ms": 6.262963,
+   "evaluated_b0": 209554908,
+   "evaluated_shallow": 111216816,
+   "ranges_with_certificates": 48000,
+   "queries_repaired": 17
+  }
+ ]
+}

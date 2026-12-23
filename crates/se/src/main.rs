@@ -256,6 +256,9 @@ enum Cmd {
         reps: usize,
         #[arg(long)]
         floor: bool,
+        /// Per-query routing budgets (lines "qid<TAB>budget"), overriding --budget for the queries listed.
+        #[arg(long)]
+        budgets: Option<PathBuf>,
         /// Run only "b0" or only "shallow" (separate processes for I/O accounting); any other value runs both,
         /// interleaved. Any value skips the untimed tie-complete reference. Default: both, with the reference.
         #[arg(long)]
@@ -1146,6 +1149,7 @@ fn main() -> Result<()> {
             k,
             reps,
             floor,
+            budgets,
             only,
             out,
         } => {
@@ -1155,11 +1159,24 @@ fn main() -> Result<()> {
             ix.opts.floor = floor;
             let qs = read_queries(&queries)?;
             let routes = read_routes(&route)?;
+            let per_query: HashMap<String, u32> = match &budgets {
+                Some(p) => {
+                    let mut m = HashMap::new();
+                    for line in open_lines(p)?.lines() {
+                        let line = line?;
+                        if let Some((qid, b)) = line.split_once('\t') {
+                            m.insert(qid.to_string(), b.trim().parse::<u32>()?);
+                        }
+                    }
+                    m
+                }
+                None => HashMap::new(),
+            };
             let doms: Vec<Vec<usize>> = qs
                 .iter()
                 .map(|(qid, q)| {
                     let r = routes.get(qid).cloned().unwrap_or_default();
-                    ix.e17_domain(q, ranges, budget, &r)
+                    ix.e17_domain(q, ranges, *per_query.get(qid).unwrap_or(&budget), &r)
                 })
                 .collect();
             let n = qs.len();
