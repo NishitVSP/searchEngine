@@ -114,14 +114,19 @@ def pressure(p):
 
 def report(rdir):
     R = Path(rdir)
-    cfgs = sorted({p.name[len("time-"):-len(".txt")] for p in R.glob("time-*.txt") if not p.name.endswith("-setup.txt")})
+    cfgs = sorted({p.name[len("time-"):-len(".txt")] for p in R.glob("time-*.txt")
+                   if not p.name.endswith("-setup.txt") and (R / f"time-{p.name[5:-4]}-setup.txt").exists()})
     out = {"configs": {}}
+    if (R / "time-router.txt").exists():      # the router's live features, single thread, 1,000 queries (no setup twin)
+        x = tfile(R / "time-router.txt")
+        out["router_features"] = {"cpu_ms_per_query": x["cpu_s"], "read_MB_per_query": x["blocks"] * 512 / 1e6 / 1000}
     for c in cfgs:
         x, s = tfile(R / f"time-{c}.txt"), tfile(R / f"time-{c}-setup.txt")
         net = {k: x[k] - s[k] for k in ("major", "blocks", "cpu_s", "user_s", "sys_s", "wall_s")}
         rb0, ri0 = iostat(R / f"io-{c}-before.txt")
         rb1, ri1 = iostat(R / f"io-{c}-after.txt")
-        rows = [json.loads(l) for l in open(R / f"out-{c}.jsonl")]
+        op = R / f"out-{c}.jsonl"
+        rows = [json.loads(l) for l in (open(op) if op.exists() else __import__("gzip").open(f"{op}.gz", "rt"))]
         key = "b0_us" if any(r["b0_us"] for r in rows) else "sh_us"
         ev = "b0_evaluated" if key == "b0_us" else "sh_evaluated"
         us = np.array([r[key][0] for r in rows])
