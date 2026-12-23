@@ -180,7 +180,7 @@ pub fn sequential(
         }
         recs.push(serde_json::json!({"qid": job.qid, "seq": i, "decode_ms": p.decode_ms, "select_ms": p.select_ms,
             "encode_ms": p.encode_ms, "rtt_ms": rtt, "worker_parse_us": r.parse_us, "worker_assemble_us": r.assemble_us,
-            "frame_bytes": p.frame_bytes}));
+            "frame_bytes": p.frame_bytes, "scores": r.scores}));
     }
     if let Some(mut w) = w {
         w.flush()?;
