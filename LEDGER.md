@@ -277,9 +277,9 @@ Key to the "Category" column: **E10** = the original matched-substitution method
 | 285 | Q+2 v1 trial | dev MRR@10 gain over Q | +0.005 to +0.012 | +0.0113 |  | held | Ours | 9689d18 / 0017e1d |
 | 286 | Q+1 production | CPU over Q, merged shard | 1.08-1.18× | 1.132× |  | held | Ours | 9689d18 / 0017e1d |
 | 287 | Q+2 production | CPU over Q, merged shard | 1.18-1.30× | 1.248× |  | held | Ours | 9689d18 / 0017e1d |
-| 288 | E24 store | S3 sequence changes | 0 | 0 |  | held | Ours | 2cca935 / (e24 commit) |
-| 289 | E24 store | S4 p99 added by secondary reads, one lost primary | 0 to +8 ms | −22 to −39 ms | below | missed | Ours | 2cca935 / (e24 commit) |
-| 290 | E24 store | S5 nominal hosts after all checks | 42-46 | 44 (conditional) |  | held | Ours | 2cca935 / (e24 commit) |
+| 288 | E24 store | S3 sequence changes | 0 | 0 |  | held | Ours | 2cca935 / 3518eaf |
+| 289 | E24 store | S4 p99 added by secondary reads, one lost primary | 0 to +8 ms | −22 to −39 ms | below | missed | Ours | 2cca935 / 3518eaf |
+| 290 | E24 store | S5 nominal hosts after all checks | 42-46 | 44 (conditional) |  | held | Ours | 2cca935 / 3518eaf |
 
 \* The review set the size intervals before the sizes were measured; the sizes were measured before E13.md was committed, in the same commit.
 
