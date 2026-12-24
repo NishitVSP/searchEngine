@@ -59,42 +59,50 @@ def evaluate_prefix(pool, depth, logits, rel, dev=False):
 
 
 def merge(root, s, S, *arms):
+    """Streaming: the S shard files of every arm are read in lockstep, one query at a time (memory per query only)."""
     root, S = Path(root), int(S)
     qids = [l.split("\t", 1)[0] for l in open(root / f"{s}.tsv", encoding="utf-8")]
-    units, rows = {}, {a: {} for a in arms}
-    domains = {a: {} for a in arms}
+    units = {}
     for sid in range(S):
         d = root / s / "x" / str(sid)
         if not (d / "meta.json").exists():
             raise SystemExit(f"invalid run: shard {sid} manifest missing")
         units[sid] = float(json.loads((d / "meta.json").read_text())["score_unit"])
-        for a in arms:
-            got = {}
-            for l in open(d / f"b0-{a}.jsonl"):
-                r = json.loads(l)
-                got[r["qid"]] = r
-            missing = [q for q in qids if q not in got]
-            if missing:
-                raise SystemExit(f"invalid run: shard {sid} arm {a} lacks {len(missing)} qids")
-            for q in qids:
-                rows[a].setdefault(q, {})[sid] = [(h[0], h[1], h[2]) for h in got[q]["b0"]]
-                domains[a].setdefault(q, {})[sid] = list(got[q]["domain"])
-    # nested routed domains Q <= Q1 <= Q2 <= Q3 (<= H), per shard and query
-    viol = 0
+    files = {a: [open(root / s / "x" / str(sid) / f"b0-{a}.jsonl") for sid in range(S)] for a in arms}
     chain = [a for a in NEST if a in arms] + (["H"] if "H" in arms else [])
+    viol = 0
+    pools = {a: {} for a in arms}
+    fph = {a: hashlib.sha256() for a in arms}
+    nranges = {a: 0 for a in arms}
     for q in qids:
+        doms = {}
+        for a in arms:
+            rows_by_sid = {}
+            for sid in range(S):
+                line = files[a][sid].readline()
+                if not line:
+                    raise SystemExit(f"invalid run: shard {sid} arm {a} ends before qid {q}")
+                r = json.loads(line)
+                if r["qid"] != q:
+                    raise SystemExit(f"invalid run: shard {sid} arm {a} has qid {r['qid']} where {q} was expected")
+                rows_by_sid[sid] = [(h[0], h[1], h[2]) for h in r["b0"]]
+                doms[(a, sid)] = r["domain"]
+                fph[a].update(json.dumps(r["domain"]).encode())
+                nranges[a] += len(r["domain"])
+            pools[a][q] = merge320(rows_by_sid, units, S)
         for sid in range(S):
-            for a, b in zip(chain, chain[1:]):
-                if not set(domains[a][q][sid]) <= set(domains[b][q][sid]):
+            for x, y in zip(chain, chain[1:]):
+                if not set(doms[(x, sid)]) <= set(doms[(y, sid)]):
                     viol += 1
-    pools = {a: {q: merge320(rows[a][q], units, S) for q in qids} for a in arms}
-    fp = {a: hashlib.sha256(json.dumps([domains[a][q][sid] for q in qids for sid in range(S)]).encode()).hexdigest()[:16] for a in arms}
-    budgets = {a: float(np.mean([len(domains[a][q][sid]) for q in qids for sid in range(S)])) for a in arms}
+    for a in arms:
+        for sid in range(S):
+            if files[a][sid].readline():
+                raise SystemExit(f"invalid run: shard {sid} arm {a} has extra records")
     rec = {"set": s, "queries": len(qids), "shards": S, "arms": list(arms), "nesting_violations": viol,
-           "domain_fingerprints": fp, "mean_ranges_per_shard_query": budgets,
+           "domain_fingerprints": {a: fph[a].hexdigest()[:16] for a in arms},
+           "mean_ranges_per_shard_query": {a: nranges[a] / (len(qids) * S) for a in arms},
            "short_pools": {a: sum(len(pools[a][q]) < max(DEPTHS) for q in qids) for a in arms}}
-    out = root / s / "pools.json"
-    out.write_text(json.dumps({"meta": rec, "pools": pools}))
+    (root / s / "pools.json").write_text(json.dumps({"meta": rec, "pools": pools}))
     print(json.dumps(rec))
     if viol:
         raise SystemExit("invalid run: nested domains violated")
@@ -229,16 +237,19 @@ def verify(root, s, S, *arms):
     units = {sid: float(json.loads((root / s / "x" / str(sid) / "meta.json").read_text())["score_unit"]) for sid in range(S)}
     rec = {}
     for a in arms:
-        rows = {}
-        for sid in range(S):
-            for l in open(root / s / "x" / str(sid) / f"b0-{a}-k160.jsonl"):
-                r = json.loads(l)
-                rows.setdefault(r["qid"], {})[sid] = [(h[0], h[1], h[2]) for h in r["b0"]]
-        same = 0
-        for q, by in rows.items():
-            flat = sorted((-(sc * units[sid]), sid, i, str(e)) for sid, hs in by.items() for e, sc, i in hs)
+        fs = [open(root / s / "x" / str(sid) / f"b0-{a}-k160.jsonl") for sid in range(S)]
+        same = n = 0
+        while True:
+            lines = [f.readline() for f in fs]
+            if not lines[0]:
+                break
+            rs = [json.loads(l) for l in lines]
+            q = rs[0]["qid"]
+            assert all(r["qid"] == q for r in rs)
+            flat = sorted((-(h[1] * units[sid]), sid, h[2], str(h[0])) for sid, r in enumerate(rs) for h in r["b0"])
             same += [x[3] for x in flat[:160]] == pools[a][q][:160]
-        rec[a] = {"queries": len(rows), "ordered_equal": same}
+            n += 1
+        rec[a] = {"queries": n, "ordered_equal": same}
     (root / s / "verify-k160.json").write_text(json.dumps(rec, indent=1))
     print(json.dumps({s: rec}))
     if any(v["ordered_equal"] != v["queries"] for v in rec.values()):
