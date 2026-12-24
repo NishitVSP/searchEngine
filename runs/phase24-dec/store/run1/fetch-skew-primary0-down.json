@@ -1,0 +1,21 @@
+{
+  "bytes": 34162253,
+  "checked": 128000,
+  "control": false,
+  "drops": 0,
+  "failovers": 185,
+  "lat_ms": {
+    "max": 3.6675739999999997,
+    "mean": 1.90376579375,
+    "p50": 1.802364,
+    "p95": 2.989138,
+    "p99": 3.383384
+  },
+  "mismatches": 0,
+  "owner_calls": 800,
+  "owners_marked_down": [
+    0
+  ],
+  "pages": 128000,
+  "requests": 800
+}
