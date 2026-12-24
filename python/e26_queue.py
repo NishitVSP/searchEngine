@@ -46,6 +46,14 @@ def chunks(depth):
     return [160, depth - 160] if depth > 160 else [depth]
 
 
+def child_lists(svc, depth):
+    """Service lists for each child, index-aligned by parent: the second 160 uses its own measured list ("160b")."""
+    cs = chunks(depth)
+    if len(cs) == 2:
+        return [svc[160], svc["160b"] if cs[1] == 160 and "160b" in svc else svc[cs[1]]]
+    return [svc[cs[0]]]
+
+
 def simulate(rows, svc, depth, rate, coord_workers, active, seed, serial):
     """As e20_queue.simulate (the same arrival and tuple streams first), with parent requests split into children."""
     rng = np.random.default_rng(seed)
@@ -56,7 +64,8 @@ def simulate(rows, svc, depth, rate, coord_workers, active, seed, serial):
     oneway = np.array([rows[i]["oneway"] for i in k]) / 1e3
     c_start, c_done = Q.dispatch_fifo(t, coord, coord_workers)
     ready = c_done + oneway
-    parts = [[svc[c][jj] / 1e3 for c in chunks(depth)] for jj in j]
+    lists = child_lists(svc, depth)
+    parts = [[lst[jj] / 1e3 for lst in lists] for jj in j]
     done = np.array(fifo_parents(list(ready), parts, active, serial))
     final = done + oneway
     busy = float(sum(sum(p) for p in parts))
@@ -78,7 +87,7 @@ def table(service, seq, out, depth, max_billed=24):
     _, w = Q.coord_workers(50, 0.40)
     res = {"source": S.get("source"), "depth": depth, "chunks": chunks(depth), "keys": {}}
     for key, svc in S["keys"].items():
-        svc = {int(c): v for c, v in svc.items()}
+        svc = {(int(c) if str(c).isdigit() else c): v for c, v in svc.items()}
         if any(c not in svc for c in chunks(depth)):
             continue
         kr = {}
@@ -107,7 +116,7 @@ def table(service, seq, out, depth, max_billed=24):
 def seeds(service, seq, depth, key, rate, billed, serial=False):
     """Every seed's judge-stage p99 at one cell."""
     S = json.loads(Path(service).read_text())
-    svc = {int(c): v for c, v in S["keys"][key].items()}
+    svc = {(int(c) if str(c).isdigit() else c): v for c, v in S["keys"][key].items()}
     rows = Q.tuples(seq)
     _, w = Q.coord_workers(50, 0.40)
     out = [simulate(rows, svc, int(depth), float(rate), w, int(billed) - 1, s, serial == "serial") for s in SEEDS]
