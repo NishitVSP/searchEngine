@@ -80,35 +80,38 @@ def passes(r):
     return r["stable"] and r["rho_coord"] < 1 and r["rho_gpu_offered"] < 1 and r["p99"] < P99 and not r["dropped"]
 
 
-def table(service, seq, out, depth, max_billed=24):
-    depth, max_billed = int(depth), int(max_billed)
+def _cap(args):
+    rows, svc, depth, w, billed, serial = args
+    def ok(rate):
+        return all(passes(simulate(rows, svc, depth, rate, w, billed - 1, s, serial)) for s in SEEDS)
+    if not ok(1.0):
+        return billed, 0.0
+    lo, hi = 0.0, 300.0
+    for _ in range(9):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if ok(mid) else (lo, mid)
+    return billed, round(lo, 2)
+
+
+def table(service, seq, out, depth, max_billed=24, min_billed=4):
+    """{billed GPUs: highest peak parent-miss rate passing every check on all five seeds}, per key and schedule."""
+    from multiprocessing import Pool
+    depth, max_billed, min_billed = int(depth), int(max_billed), int(min_billed)
     S = json.loads(Path(service).read_text())
     rows = Q.tuples(seq)
     _, w = Q.coord_workers(50, 0.40)
     res = {"source": S.get("source"), "depth": depth, "chunks": chunks(depth), "keys": {}}
-    for key, svc in S["keys"].items():
-        svc = {(int(c) if str(c).isdigit() else c): v for c, v in svc.items()}
-        if any(c not in svc for c in chunks(depth)):
-            continue
-        kr = {}
-        for serial in (False, True):
-            name = "serial" if serial else "fifo"
-            tab = {}
-            for billed in range(2, max_billed + 1):
-                def ok(rate):
-                    rs = [simulate(rows, svc, depth, rate, w, billed - 1, s, serial) for s in SEEDS]
-                    return all(passes(r) for r in rs)
-                lo, hi = 0.0, 400.0
-                if not ok(1.0):
-                    tab[billed] = 0.0
-                    continue
-                for _ in range(10):
-                    mid = (lo + hi) / 2
-                    lo, hi = (mid, hi) if ok(mid) else (lo, mid)
-                tab[billed] = round(lo, 2)
-            kr[name] = tab
-        res["keys"][key] = kr
-        print(key, json.dumps({n: {b: v for b, v in t.items() if b in (6, 7, 8, 10, 12, 14, 16)} for n, t in kr.items()}), flush=True)
+    with Pool(6) as pool:
+        for key, svc in S["keys"].items():
+            svc = {(int(c) if str(c).isdigit() else c): v for c, v in svc.items()}
+            if any(c not in svc for c in chunks(depth)):
+                continue
+            kr = {}
+            for serial in (False, True):
+                got = pool.map(_cap, [(rows, svc, depth, w, b, serial) for b in range(min_billed, max_billed + 1)])
+                kr["serial" if serial else "fifo"] = {b: v for b, v in got}
+            res["keys"][key] = kr
+            print(key, depth, json.dumps({n: {b: v for b, v in t.items() if b in (6, 7, 8, 10, 12, 14, 16)} for n, t in kr.items()}), flush=True)
     Path(out).parent.mkdir(parents=True, exist_ok=True)
     Path(out).write_text(json.dumps(res, indent=1))
 
