@@ -120,6 +120,41 @@ They are drawn by whole request, so lengths and costs stay correlated. CPU busy 
 
 **The learned selector** is charged its whole input cost before any GPU saving is claimed.
 
+## 5a. Capture specification, audit C (committed 24 Dec 2026 before the run)
+
+[.github/workflows/admit24f.yml](.github/workflows/admit24f.yml) runs on a free runner.
+
+**Inputs.**
+- Requests: the 1,000 requests of run 51507384497, the exact fixed4-B0 top 320 on the 104.9M shard. These are the requests whose GPU service the laptop measured, so the coordinator and device costs of one request can be paired by qid.
+- Stores and query terms: E13h's 240-token stores and query terms, from the retained copy (run 51557427656).
+
+**Arms.** Genuine prefixes of 128, 160, 224 and 320 rows.
+- A parent above 160 rows is sent as its children: rows 0-159, then 160 to d. E20's frame holds at most 160 candidates.
+- The coordinator is `se e20-coord --mode sequential` under the 2,946 MiB production cap, with the page cache dropped before each depth.
+- 160 runs first and again last, as a drift control.
+
+**Recorded per child:**
+- gather + decode;
+- E13g selection;
+- frame encoding;
+- frame bytes;
+- round trip;
+- the worker's parse and assembly.
+
+A parent's coordinator cost is the sum over its children.
+
+**Not separated by this coordinator:**
+- gather from decode;
+- fetch bytes;
+- dispatch and GPU service, which come from the laptop benchmark of the same requests.
+
+**Exactness.** Every request's selected sequences must equal the trace's selected-320 prefixes. A mismatch voids that depth.
+
+**Use in the queue.**
+- The per-parent coordinator cost replaces E20's 160-row cost × d/160, paired with the same request's service lists.
+- E20's path stays as the historical bridge.
+- No learned-128 arm: its selector is defined in the missing 24F directive.
+
 ## Results
 
 (Appended below with commit times. The historical tables in DECISION-REPORT-24E.md stay unchanged; corrections are appended there with a pointer here.)

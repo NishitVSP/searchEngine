@@ -1,0 +1,144 @@
+name: admit24f
+
+# AUDIT-24F §5 (specification committed before the run): per-parent admission tuples on the coordinator. The 1,000
+# requests of the 24E trace (run 51507384497: exact fixed4-B0 top 320 on the 104.9M shard, the requests whose GPU
+# service the laptop measured) go through `se e20-coord --mode sequential` on E13h's 240-token stores, at genuine
+# prefixes of 128, 160, 224 and 320 rows. A parent above 160 rows is sent as its children (rows 0-159, then 160-d):
+# E20's frame holds at most 160 candidates. Per child: gather + decode, E13g selection, frame encoding, frame bytes,
+# round trip and the worker's parse and assembly; a parent's coordinator cost is the sum over its children. The page
+# cache is dropped before each depth; 160 runs first and again last (drift control); the production 2,946 MiB memory
+# cap as E20's capped run. The selected sequences must equal the trace's selected-320 prefixes for every request.
+#   gh workflow run admit24f
+on:
+  workflow_dispatch:
+    inputs:
+      prefix_run:
+        default: "51557427656"
+      trace_run:
+        default: "51507384497"
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL; df -h /
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy transformers
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo build --release -q -p se
+      - uses: actions/download-artifact@v4
+        with:
+          name: e13h-results
+          path: e13h
+          run-id: ${{ inputs.prefix_run }}
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: e26-trace-results
+          path: trace
+          run-id: ${{ inputs.trace_run }}
+          github-token: ${{ github.token }}
+      - name: Inputs (vocabulary, query tokens, child requests per depth)
+        run: |
+          set -euo pipefail
+          R=$PWD/results; mkdir -p $R
+          { lscpu | grep -E "^Model name|^CPU\(s\)"; free -g | head -2; } > $R/machine.txt
+          python - <<'PY'
+          import json, sys
+          sys.path.insert(0, "python")
+          from transformers import AutoTokenizer
+          from e10_models import JUDGE, JUDGE_REV
+          tok = AutoTokenizer.from_pretrained(JUDGE, revision=JUDGE_REV)
+          open("vocab.txt", "w", encoding="utf-8").write("\n".join(tok.convert_ids_to_tokens(list(range(tok.vocab_size)))) + "\n")
+          text = dict(l.rstrip("\n").split("\t", 1) for l in open("e13h/dev.tsv", encoding="utf-8"))
+          reqs = [l.rstrip("\n").split("\t") for l in open("trace/in/requests-320.tsv")]
+          with open("qtok.tsv", "w") as f:
+              for q, _ in reqs:
+                  f.write(q + "\t" + " ".join(map(str, tok(text[q], add_special_tokens=False)["input_ids"][:29])) + "\n")
+          for d in (128, 160, 224, 320):
+              with open(f"req-{d}.tsv", "w") as f, open(f"parent-{d}.tsv", "w") as g:
+                  for i, (q, pages) in enumerate(reqs):
+                      p = pages.split()[:d]
+                      kids = [p[:160], p[160:]] if len(p) > 160 else [p]
+                      for c, k in enumerate(kids):
+                          f.write(q + "\t" + " ".join(k) + "\n")
+                          g.write(f"{i}\t{q}\t{c}\t{len(k)}\n")
+          print(len(reqs), "requests; sizes", sorted({len(p.split()) for _, p in reqs}))
+          PY
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: e13prefix-*
+          path: /home/runner/pfx
+          run-id: ${{ inputs.prefix_run }}
+          github-token: ${{ github.token }}
+      - name: Sequential capture per depth (capped, page cache dropped before each)
+        run: |
+          set -euo pipefail
+          SE=$PWD/target/release/se; R=$PWD/results
+          stores=(); while read -r n; do stores+=("/home/runner/pfx/e13prefix-${n##*-}/prefix.sepx"); done < e13h/order.txt
+          C="--store ${stores[@]} --vocab vocab.txt --qterms trace/in/qterms.jsonl --qtok qtok.tsv"
+          for tag in 160 128 224 320 160r; do
+            d=${tag%r}
+            python python/e20_worker.py 7100 --gpu none > $R/worker-$tag.log 2>&1 &
+            sleep 2
+            sync; sudo sh -c 'echo 3 > /proc/sys/vm/drop_caches'
+            sudo systemd-run --scope --quiet -p MemoryMax=2946M -p MemorySwapMax=0 --uid="$(id -u)" --gid="$(id -g)" --setenv=PATH="$PATH" \
+              $SE e20-coord $C --requests req-$d.tsv --worker 127.0.0.1:7100 --mode sequential --selected sel-$tag.txt --out $R/tuples-$tag.jsonl
+            wait
+            cp parent-$d.tsv $R/parent-$d.tsv
+          done
+      - name: Exactness against the trace's selected sequences, per-parent summary
+        run: |
+          set -euo pipefail
+          R=$PWD/results
+          python - <<'PY'
+          import gzip, json, collections
+          ref = collections.defaultdict(list)
+          for l in gzip.open("trace/selected-320.txt.gz", "rt"):
+              q, rest = l.split(" ", 1)
+              ref[q].append(rest)
+          out = {}
+          for tag in ("160", "128", "224", "320", "160r"):
+              d = int(tag.rstrip("r"))
+              got = collections.defaultdict(list)
+              for l in open(f"sel-{tag}.txt"):
+                  q, rest = l.split(" ", 1)
+                  got[q].append(rest)
+              same = sum(got[q] == ref[q][:d] for q in ref)
+              kids = [l.split("\t") for l in open(f"parent-{d}.tsv")]
+              tup = [json.loads(l) for l in open(f"results/tuples-{tag}.jsonl")]
+              assert len(kids) == len(tup)
+              per = collections.defaultdict(lambda: collections.Counter())
+              for (i, q, c, n), t in zip(kids, tup):
+                  assert t["qid"] == q
+                  for k in ("decode_ms", "select_ms", "encode_ms", "rtt_ms", "frame_bytes"):
+                      per[int(i)][k] += t[k]
+                  per[int(i)]["children"] += 1
+                  per[int(i)]["rows"] += int(n)
+              P = [per[i] for i in sorted(per)]
+              coord = sorted(p["decode_ms"] + p["select_ms"] + p["encode_ms"] for p in P)
+              mean = lambda k: sum(p[k] for p in P) / len(P)
+              out[tag] = {"requests": len(P), "selected_identical_requests": same, "children_per_parent": mean("children"),
+                          "rows_mean": mean("rows"), "decode_ms": mean("decode_ms"), "select_ms": mean("select_ms"),
+                          "encode_ms": mean("encode_ms"), "coord_ms_mean": sum(coord) / len(coord),
+                          "coord_ms_p99": coord[int(0.99 * (len(coord) - 1))], "frame_bytes": mean("frame_bytes"), "rtt_ms": mean("rtt_ms")}
+              with open(f"results/parents-{tag}.jsonl", "w") as f:
+                  for i in sorted(per):
+                      f.write(json.dumps({"i": i, "qid": kids[[k[0] for k in kids].index(str(i))][1], **per[i]}) + "\n")
+          json.dump(out, open("results/summary.json", "w"), indent=1)
+          print(json.dumps(out, indent=1))
+          PY
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: admit24f-results
+          path: results
+          retention-days: 90
