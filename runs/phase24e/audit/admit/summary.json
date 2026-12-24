@@ -1,0 +1,67 @@
+{
+ "160": {
+  "requests": 1000,
+  "selected_identical_requests": 1000,
+  "children_per_parent": 1.0,
+  "rows_mean": 160.0,
+  "decode_ms": 4.531515241,
+  "select_ms": 1.898077634,
+  "encode_ms": 0.072997333,
+  "coord_ms_mean": 6.502590208,
+  "coord_ms_p99": 17.314631,
+  "frame_bytes": 62439.954,
+  "rtt_ms": 0.8036562380000001
+ },
+ "128": {
+  "requests": 1000,
+  "selected_identical_requests": 1000,
+  "children_per_parent": 1.0,
+  "rows_mean": 128.0,
+  "decode_ms": 3.51081629,
+  "select_ms": 1.480285498,
+  "encode_ms": 0.06461981900000001,
+  "coord_ms_mean": 5.055721607000001,
+  "coord_ms_p99": 14.771339000000001,
+  "frame_bytes": 49965.04,
+  "rtt_ms": 0.687344139
+ },
+ "224": {
+  "requests": 1000,
+  "selected_identical_requests": 1000,
+  "children_per_parent": 2.0,
+  "rows_mean": 224.0,
+  "decode_ms": 6.034520786,
+  "select_ms": 2.690979204,
+  "encode_ms": 0.087931794,
+  "coord_ms_mean": 8.813431784,
+  "coord_ms_p99": 19.559445,
+  "frame_bytes": 87450.232,
+  "rtt_ms": 1.389820753
+ },
+ "320": {
+  "requests": 1000,
+  "selected_identical_requests": 1000,
+  "children_per_parent": 2.0,
+  "rows_mean": 320.0,
+  "decode_ms": 8.467786931000001,
+  "select_ms": 3.612197098,
+  "encode_ms": 0.166288981,
+  "coord_ms_mean": 12.246273010000001,
+  "coord_ms_p99": 24.662879,
+  "frame_bytes": 124880.568,
+  "rtt_ms": 1.66372167
+ },
+ "160r": {
+  "requests": 1000,
+  "selected_identical_requests": 1000,
+  "children_per_parent": 1.0,
+  "rows_mean": 160.0,
+  "decode_ms": 4.532625683,
+  "select_ms": 1.813036858,
+  "encode_ms": 0.074632524,
+  "coord_ms_mean": 6.420295065,
+  "coord_ms_p99": 17.010269,
+  "frame_bytes": 62439.954,
+  "rtt_ms": 0.8186001209999999
+ }
+}

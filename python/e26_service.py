@@ -17,14 +17,18 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 ROOT = Path(__file__).resolve().parents[1]
-CHUNKS = {"c160a": (0, 160), "c160b": (160, 320), "c32": (160, 192), "c64": (160, 224), "c96": (160, 256)}
+CHUNKS = {"c160a": (0, 160), "c160b": (160, 320), "c32": (160, 192), "c64": (160, 224), "c96": (160, 256),
+          "c128": (0, 128)}                         # AUDIT-24F §5: genuine prefix128 (rows 0-127 of the same requests)
+SIZES = {"c160a": 160, "c160b": 160, "c32": 32, "c64": 64, "c96": 96, "c128": 128}
 
 
-def requests(web, out):
+def requests(web, out, only=None):
     out = Path(out); out.mkdir(parents=True, exist_ok=True)
     rows = [json.loads(l) for l in open(web)]
     full = [r for r in rows if len(r["docs"]) >= 320]
     for name, (a, b) in CHUNKS.items():
+        if only and name not in only.split(","):
+            continue
         with open(out / f"{name}.jsonl", "w") as f:
             for r in full:
                 f.write(json.dumps({**r, "keys": r["keys"][a:b], "docs": r["docs"][a:b]}) + "\n")
@@ -38,13 +42,15 @@ def project(bench_dir, out):
     asm = spec["laptop"]["opt_assembly_sort_ms"]
     svc = {}
     for name in CHUNKS:
+        if not (B / f"bench-{name}.json").exists():       # c128 (AUDIT-24F) is optional: 24E's service.json had none
+            continue
         b = json.loads((B / f"bench-{name}.json").read_text())
         svc[name] = np.array(b["service_ms"][list(b["summary"])[0]])
     ref = svc["c160a"] - asm                                          # the measured 160-row GPU part (laptop)
     hist = 160 / 2143.0 * 1e3                                          # E16's historical GEX45 160-row ms
     res = {"source": "laptop RTX 3050 E16-opt service per chunk, projected to GEX45 as E16 (labelled projection)",
            "laptop_mean_ms": {k: float(v.mean()) for k, v in svc.items()}, "keys": {}}
-    sizes = {"c160a": 160, "c160b": 160, "c32": 32, "c64": 64, "c96": 96}
+    sizes = SIZES
     for lab, f in (("none", 1.0), ("half", 1 + (s - 1) / 2), ("full", s)):
         key = f"GEX45, {lab} transfer"
         per = {}
@@ -52,7 +58,8 @@ def project(bench_dir, out):
             gpu = np.maximum(v - asm, 0.05) / ref.mean() * hist / f   # each request's own GPU part, relative to 160 rows
             per.setdefault(sizes[name], []).append((gpu + asm).tolist())
         # 160: first chunks for parent child 1; the second-chunk list for d - 160 = 160 (child 2), index-aligned
-        res["keys"][key] = {"160": per[160][0], "160b": per[160][1], "32": per[32][0], "64": per[64][0], "96": per[96][0]}
+        res["keys"][key] = {"160": per[160][0], "160b": per[160][1], "32": per[32][0], "64": per[64][0], "96": per[96][0],
+                            **({"128": per[128][0]} if 128 in per else {})}
     Path(out).write_text(json.dumps(res, indent=1))
     print(json.dumps({k: round(v, 2) for k, v in res["laptop_mean_ms"].items()}))
 

@@ -297,10 +297,13 @@ Key to the "Category" column: **E10** = the original matched-substitution method
 | 305 | E26c queue | C2 depth-224 GPUs at 50 q/s | 8-11 | 10 |  | held | Review | 6220315 / 24E final commit |
 | 306 | E26c frontier | C3 Q+3/320 same-fleet price at 50 q/s | $28k-$35k | $29,539 |  | held | Review | 6220315 / 24E final commit |
 | 307 | E26c queue | C4 worst-seed p99, 320, 12 GPUs, 60/s, FIFO | 170-350 ms | 343.0 ms |  | held | Review | 6220315 / 24E final commit |
+| 308 | AUDIT-24F boundary | F1 worst-seed p99, 224, 9 GPUs, 60/s, full transfer | 235-275 ms | 261.5 ms (cell fails) |  | held | Review | dff5de4 / 24F audit commit |
+| 309 | AUDIT-24F boundary | F2 worst-seed p99, 320, 13 GPUs, 60/s, full transfer | 235-275 ms | 261.7 ms (cell fails) |  | held | Review | dff5de4 / 24F audit commit |
+| 310 | AUDIT-24F boundary | F3 worst-seed p99, 160, 11 GPUs, 120/s, full transfer | 235-275 ms | 248.3 ms (cell passes) |  | held | Review | dff5de4 / 24F audit commit |
 
 \* The review set the size intervals before the sizes were measured; the sizes were measured before E13.md was committed, in the same commit.
 
-**Totals of evaluated predictions: 307, of which 224 held and 83 missed.** Rows 239-290 are the 24 Dec round (24D): 37 held, 15 missed. Rows 291-307 are 24E (forecasts quoted from the directive, category Review): 17 held, 0 missed. Code facts (A1-A3, X1) and the regression invariant R1 are not counted.
+**Totals of evaluated predictions: 310, of which 227 held and 83 missed.** Rows 308-310 are the AUDIT-24F boundary forecasts (quoted from the 24F follow-up, category Review): 3 held. The original 24F directive's 23 forecasts are not registered here: that file was never received. Rows 239-290 are the 24 Dec round (24D): 37 held, 15 missed. Rows 291-307 are 24E (forecasts quoted from the directive, category Review): 17 held, 0 missed. Code facts (A1-A3, X1) and the regression invariant R1 are not counted.
 - Rows 1-115: 89 held.
 - This round's rows 116-238: 81 of 123 held. They cover E13h, E15, E16, E17 (with its capped run), E18 and E19, with Astra's predictions marked Review.
 - Most of this round's misses are results better than predicted: E17's CPU savings, E13h's timings and E15's dev gain.

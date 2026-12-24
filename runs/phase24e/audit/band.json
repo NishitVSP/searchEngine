@@ -1,0 +1,2849 @@
+[
+ {
+  "cell": [
+   160,
+   "full",
+   7
+  ],
+  "center": 63.3,
+  "pass_share": 0.6097560975609756,
+  "highest_pass": 64.25,
+  "lowest_fail": 62.75,
+  "center_passes": true,
+  "grid": [
+   {
+    "rate": 62.3,
+    "passes": true,
+    "p99_worst": 235.8787012154151
+   },
+   {
+    "rate": 62.35,
+    "passes": true,
+    "p99_worst": 237.31705406469703
+   },
+   {
+    "rate": 62.4,
+    "passes": true,
+    "p99_worst": 241.9370353272975
+   },
+   {
+    "rate": 62.45,
+    "passes": true,
+    "p99_worst": 244.9231788306132
+   },
+   {
+    "rate": 62.5,
+    "passes": true,
+    "p99_worst": 241.3910366981478
+   },
+   {
+    "rate": 62.55,
+    "passes": true,
+    "p99_worst": 240.04311360509178
+   },
+   {
+    "rate": 62.6,
+    "passes": true,
+    "p99_worst": 231.13688876377748
+   },
+   {
+    "rate": 62.65,
+    "passes": true,
+    "p99_worst": 235.2115773327002
+   },
+   {
+    "rate": 62.7,
+    "passes": true,
+    "p99_worst": 249.7939915038705
+   },
+   {
+    "rate": 62.75,
+    "passes": false,
+    "p99_worst": 264.26103739687983
+   },
+   {
+    "rate": 62.8,
+    "passes": true,
+    "p99_worst": 237.16424887006715
+   },
+   {
+    "rate": 62.85,
+    "passes": true,
+    "p99_worst": 247.22277732496423
+   },
+   {
+    "rate": 62.9,
+    "passes": false,
+    "p99_worst": 254.7452331414069
+   },
+   {
+    "rate": 62.95,
+    "passes": true,
+    "p99_worst": 238.28556772061108
+   },
+   {
+    "rate": 63.0,
+    "passes": true,
+    "p99_worst": 249.32534757544556
+   },
+   {
+    "rate": 63.05,
+    "passes": true,
+    "p99_worst": 240.66370590812315
+   },
+   {
+    "rate": 63.1,
+    "passes": false,
+    "p99_worst": 250.99650916886284
+   },
+   {
+    "rate": 63.15,
+    "passes": true,
+    "p99_worst": 249.53193236415927
+   },
+   {
+    "rate": 63.2,
+    "passes": true,
+    "p99_worst": 240.71360908156979
+   },
+   {
+    "rate": 63.25,
+    "passes": true,
+    "p99_worst": 242.07632427092005
+   },
+   {
+    "rate": 63.3,
+    "passes": true,
+    "p99_worst": 241.34046597123555
+   },
+   {
+    "rate": 63.35,
+    "passes": false,
+    "p99_worst": 260.20576807839467
+   },
+   {
+    "rate": 63.4,
+    "passes": true,
+    "p99_worst": 242.25489901475615
+   },
+   {
+    "rate": 63.45,
+    "passes": false,
+    "p99_worst": 257.1714182728897
+   },
+   {
+    "rate": 63.5,
+    "passes": true,
+    "p99_worst": 246.8478980288182
+   },
+   {
+    "rate": 63.55,
+    "passes": false,
+    "p99_worst": 251.1900288021438
+   },
+   {
+    "rate": 63.6,
+    "passes": true,
+    "p99_worst": 247.843652787924
+   },
+   {
+    "rate": 63.65,
+    "passes": false,
+    "p99_worst": 257.4955731293471
+   },
+   {
+    "rate": 63.7,
+    "passes": true,
+    "p99_worst": 248.8843619470575
+   },
+   {
+    "rate": 63.75,
+    "passes": false,
+    "p99_worst": 254.13642977358032
+   },
+   {
+    "rate": 63.8,
+    "passes": false,
+    "p99_worst": 261.32002881092353
+   },
+   {
+    "rate": 63.85,
+    "passes": true,
+    "p99_worst": 249.19202105593996
+   },
+   {
+    "rate": 63.9,
+    "passes": false,
+    "p99_worst": 278.7808860622007
+   },
+   {
+    "rate": 63.95,
+    "passes": false,
+    "p99_worst": 257.77922038942637
+   },
+   {
+    "rate": 64.0,
+    "passes": true,
+    "p99_worst": 240.8269150581926
+   },
+   {
+    "rate": 64.05,
+    "passes": false,
+    "p99_worst": 255.4376856458438
+   },
+   {
+    "rate": 64.1,
+    "passes": false,
+    "p99_worst": 258.85919108267785
+   },
+   {
+    "rate": 64.15,
+    "passes": false,
+    "p99_worst": 253.59330617047902
+   },
+   {
+    "rate": 64.2,
+    "passes": false,
+    "p99_worst": 255.88274027603032
+   },
+   {
+    "rate": 64.25,
+    "passes": true,
+    "p99_worst": 244.95025956250623
+   },
+   {
+    "rate": 64.3,
+    "passes": false,
+    "p99_worst": 263.905148598259
+   }
+  ]
+ },
+ {
+  "cell": [
+   160,
+   "none",
+   7
+  ],
+  "center": 50.1,
+  "pass_share": 0.3170731707317073,
+  "highest_pass": 50.05,
+  "lowest_fail": 49.35,
+  "center_passes": false,
+  "grid": [
+   {
+    "rate": 49.1,
+    "passes": true,
+    "p99_worst": 239.6514715095691
+   },
+   {
+    "rate": 49.15,
+    "passes": true,
+    "p99_worst": 240.28991682176857
+   },
+   {
+    "rate": 49.2,
+    "passes": true,
+    "p99_worst": 245.24574963727775
+   },
+   {
+    "rate": 49.25,
+    "passes": true,
+    "p99_worst": 241.80261320369715
+   },
+   {
+    "rate": 49.3,
+    "passes": true,
+    "p99_worst": 245.95966952450013
+   },
+   {
+    "rate": 49.35,
+    "passes": false,
+    "p99_worst": 251.05507038459342
+   },
+   {
+    "rate": 49.4,
+    "passes": true,
+    "p99_worst": 248.317997497213
+   },
+   {
+    "rate": 49.45,
+    "passes": false,
+    "p99_worst": 253.37958813582662
+   },
+   {
+    "rate": 49.5,
+    "passes": true,
+    "p99_worst": 240.81992389666104
+   },
+   {
+    "rate": 49.55,
+    "passes": false,
+    "p99_worst": 253.84142166374656
+   },
+   {
+    "rate": 49.6,
+    "passes": true,
+    "p99_worst": 249.24884150903316
+   },
+   {
+    "rate": 49.65,
+    "passes": true,
+    "p99_worst": 235.93370495019707
+   },
+   {
+    "rate": 49.7,
+    "passes": false,
+    "p99_worst": 267.21557545662347
+   },
+   {
+    "rate": 49.75,
+    "passes": true,
+    "p99_worst": 244.8401763862649
+   },
+   {
+    "rate": 49.8,
+    "passes": true,
+    "p99_worst": 246.45618401386318
+   },
+   {
+    "rate": 49.85,
+    "passes": false,
+    "p99_worst": 252.78711172618594
+   },
+   {
+    "rate": 49.9,
+    "passes": true,
+    "p99_worst": 246.66316291211388
+   },
+   {
+    "rate": 49.95,
+    "passes": false,
+    "p99_worst": 251.28579644476224
+   },
+   {
+    "rate": 50.0,
+    "passes": false,
+    "p99_worst": 255.90196648518915
+   },
+   {
+    "rate": 50.05,
+    "passes": true,
+    "p99_worst": 249.19398396542616
+   },
+   {
+    "rate": 50.1,
+    "passes": false,
+    "p99_worst": 256.42103385318063
+   },
+   {
+    "rate": 50.15,
+    "passes": false,
+    "p99_worst": 262.3717168909063
+   },
+   {
+    "rate": 50.2,
+    "passes": false,
+    "p99_worst": 255.0010189919365
+   },
+   {
+    "rate": 50.25,
+    "passes": false,
+    "p99_worst": 257.1548799171615
+   },
+   {
+    "rate": 50.3,
+    "passes": false,
+    "p99_worst": 262.1386751179851
+   },
+   {
+    "rate": 50.35,
+    "passes": false,
+    "p99_worst": 251.83306083779382
+   },
+   {
+    "rate": 50.4,
+    "passes": false,
+    "p99_worst": 251.90228985192152
+   },
+   {
+    "rate": 50.45,
+    "passes": false,
+    "p99_worst": 255.2145290492104
+   },
+   {
+    "rate": 50.5,
+    "passes": false,
+    "p99_worst": 259.64089596500116
+   },
+   {
+    "rate": 50.55,
+    "passes": false,
+    "p99_worst": 266.4462354394431
+   },
+   {
+    "rate": 50.6,
+    "passes": false,
+    "p99_worst": 250.69448199284056
+   },
+   {
+    "rate": 50.65,
+    "passes": false,
+    "p99_worst": 262.38028040835246
+   },
+   {
+    "rate": 50.7,
+    "passes": false,
+    "p99_worst": 253.9113280166329
+   },
+   {
+    "rate": 50.75,
+    "passes": false,
+    "p99_worst": 262.91857760619445
+   },
+   {
+    "rate": 50.8,
+    "passes": false,
+    "p99_worst": 261.52876105462053
+   },
+   {
+    "rate": 50.85,
+    "passes": false,
+    "p99_worst": 268.4869874603281
+   },
+   {
+    "rate": 50.9,
+    "passes": false,
+    "p99_worst": 265.70919369220985
+   },
+   {
+    "rate": 50.95,
+    "passes": false,
+    "p99_worst": 270.9281631880469
+   },
+   {
+    "rate": 51.0,
+    "passes": false,
+    "p99_worst": 271.89095665654804
+   },
+   {
+    "rate": 51.05,
+    "passes": false,
+    "p99_worst": 278.2302486854463
+   },
+   {
+    "rate": 51.1,
+    "passes": false,
+    "p99_worst": 259.00787688940426
+   }
+  ]
+ },
+ {
+  "cell": [
+   160,
+   "full",
+   11
+  ],
+  "center": 120.0,
+  "pass_share": 0.7073170731707317,
+  "highest_pass": 120.75,
+  "lowest_fail": 119.55,
+  "center_passes": true,
+  "grid": [
+   {
+    "rate": 119.0,
+    "passes": true,
+    "p99_worst": 244.63091882503707
+   },
+   {
+    "rate": 119.05,
+    "passes": true,
+    "p99_worst": 233.09685520079708
+   },
+   {
+    "rate": 119.1,
+    "passes": true,
+    "p99_worst": 245.7307611881083
+   },
+   {
+    "rate": 119.15,
+    "passes": true,
+    "p99_worst": 246.93320439373096
+   },
+   {
+    "rate": 119.2,
+    "passes": true,
+    "p99_worst": 249.612201130315
+   },
+   {
+    "rate": 119.25,
+    "passes": true,
+    "p99_worst": 238.0416714882838
+   },
+   {
+    "rate": 119.3,
+    "passes": true,
+    "p99_worst": 246.05410619142086
+   },
+   {
+    "rate": 119.35,
+    "passes": true,
+    "p99_worst": 245.48891290827896
+   },
+   {
+    "rate": 119.4,
+    "passes": true,
+    "p99_worst": 247.18321862998437
+   },
+   {
+    "rate": 119.45,
+    "passes": true,
+    "p99_worst": 241.09960004324088
+   },
+   {
+    "rate": 119.5,
+    "passes": true,
+    "p99_worst": 247.68443750652713
+   },
+   {
+    "rate": 119.55,
+    "passes": false,
+    "p99_worst": 252.3919092287532
+   },
+   {
+    "rate": 119.6,
+    "passes": true,
+    "p99_worst": 244.77321007842855
+   },
+   {
+    "rate": 119.65,
+    "passes": true,
+    "p99_worst": 243.34835915566154
+   },
+   {
+    "rate": 119.7,
+    "passes": true,
+    "p99_worst": 242.24592768402087
+   },
+   {
+    "rate": 119.75,
+    "passes": true,
+    "p99_worst": 244.58398627529277
+   },
+   {
+    "rate": 119.8,
+    "passes": true,
+    "p99_worst": 241.2515458843246
+   },
+   {
+    "rate": 119.85,
+    "passes": false,
+    "p99_worst": 261.33028603160716
+   },
+   {
+    "rate": 119.9,
+    "passes": true,
+    "p99_worst": 244.51877772845532
+   },
+   {
+    "rate": 119.95,
+    "passes": true,
+    "p99_worst": 248.15606799479013
+   },
+   {
+    "rate": 120.0,
+    "passes": true,
+    "p99_worst": 248.3225100841564
+   },
+   {
+    "rate": 120.05,
+    "passes": true,
+    "p99_worst": 249.66543857732617
+   },
+   {
+    "rate": 120.1,
+    "passes": true,
+    "p99_worst": 248.2010943598377
+   },
+   {
+    "rate": 120.15,
+    "passes": true,
+    "p99_worst": 238.99682826904623
+   },
+   {
+    "rate": 120.2,
+    "passes": true,
+    "p99_worst": 246.48600209520382
+   },
+   {
+    "rate": 120.25,
+    "passes": true,
+    "p99_worst": 249.8859763400103
+   },
+   {
+    "rate": 120.3,
+    "passes": true,
+    "p99_worst": 248.38717125800144
+   },
+   {
+    "rate": 120.35,
+    "passes": false,
+    "p99_worst": 255.3599182714071
+   },
+   {
+    "rate": 120.4,
+    "passes": true,
+    "p99_worst": 249.20168633033208
+   },
+   {
+    "rate": 120.45,
+    "passes": true,
+    "p99_worst": 244.90045101994602
+   },
+   {
+    "rate": 120.5,
+    "passes": true,
+    "p99_worst": 241.36345524693934
+   },
+   {
+    "rate": 120.55,
+    "passes": false,
+    "p99_worst": 250.63937054764182
+   },
+   {
+    "rate": 120.6,
+    "passes": false,
+    "p99_worst": 269.64606119003685
+   },
+   {
+    "rate": 120.65,
+    "passes": false,
+    "p99_worst": 266.60093568275346
+   },
+   {
+    "rate": 120.7,
+    "passes": false,
+    "p99_worst": 255.7420480505016
+   },
+   {
+    "rate": 120.75,
+    "passes": true,
+    "p99_worst": 245.67062556850033
+   },
+   {
+    "rate": 120.8,
+    "passes": false,
+    "p99_worst": 255.48555181886064
+   },
+   {
+    "rate": 120.85,
+    "passes": false,
+    "p99_worst": 253.92555200303147
+   },
+   {
+    "rate": 120.9,
+    "passes": false,
+    "p99_worst": 258.84204278688367
+   },
+   {
+    "rate": 120.95,
+    "passes": false,
+    "p99_worst": 250.23699552025764
+   },
+   {
+    "rate": 121.0,
+    "passes": false,
+    "p99_worst": 251.68590810962124
+   }
+  ]
+ },
+ {
+  "cell": [
+   160,
+   "full",
+   12
+  ],
+  "center": 120.0,
+  "pass_share": 1.0,
+  "highest_pass": 121.0,
+  "lowest_fail": null,
+  "center_passes": true,
+  "grid": [
+   {
+    "rate": 119.0,
+    "passes": true,
+    "p99_worst": 170.56657022999337
+   },
+   {
+    "rate": 119.05,
+    "passes": true,
+    "p99_worst": 169.10316180130388
+   },
+   {
+    "rate": 119.1,
+    "passes": true,
+    "p99_worst": 172.66802840384122
+   },
+   {
+    "rate": 119.15,
+    "passes": true,
+    "p99_worst": 175.41556872987925
+   },
+   {
+    "rate": 119.2,
+    "passes": true,
+    "p99_worst": 174.56159263930192
+   },
+   {
+    "rate": 119.25,
+    "passes": true,
+    "p99_worst": 168.9810009254587
+   },
+   {
+    "rate": 119.3,
+    "passes": true,
+    "p99_worst": 173.72411007266913
+   },
+   {
+    "rate": 119.35,
+    "passes": true,
+    "p99_worst": 171.951173626137
+   },
+   {
+    "rate": 119.4,
+    "passes": true,
+    "p99_worst": 173.60247350501592
+   },
+   {
+    "rate": 119.45,
+    "passes": true,
+    "p99_worst": 172.68679982791366
+   },
+   {
+    "rate": 119.5,
+    "passes": true,
+    "p99_worst": 172.32277299817716
+   },
+   {
+    "rate": 119.55,
+    "passes": true,
+    "p99_worst": 180.7278732826819
+   },
+   {
+    "rate": 119.6,
+    "passes": true,
+    "p99_worst": 173.286264249587
+   },
+   {
+    "rate": 119.65,
+    "passes": true,
+    "p99_worst": 173.2413871280609
+   },
+   {
+    "rate": 119.7,
+    "passes": true,
+    "p99_worst": 176.66170062585022
+   },
+   {
+    "rate": 119.75,
+    "passes": true,
+    "p99_worst": 173.19220818490084
+   },
+   {
+    "rate": 119.8,
+    "passes": true,
+    "p99_worst": 170.88685746737204
+   },
+   {
+    "rate": 119.85,
+    "passes": true,
+    "p99_worst": 178.36634426170883
+   },
+   {
+    "rate": 119.9,
+    "passes": true,
+    "p99_worst": 175.39278247219036
+   },
+   {
+    "rate": 119.95,
+    "passes": true,
+    "p99_worst": 174.04713400896978
+   },
+   {
+    "rate": 120.0,
+    "passes": true,
+    "p99_worst": 175.78711563062367
+   },
+   {
+    "rate": 120.05,
+    "passes": true,
+    "p99_worst": 172.17683405899146
+   },
+   {
+    "rate": 120.1,
+    "passes": true,
+    "p99_worst": 175.92068670110618
+   },
+   {
+    "rate": 120.15,
+    "passes": true,
+    "p99_worst": 170.39811147135816
+   },
+   {
+    "rate": 120.2,
+    "passes": true,
+    "p99_worst": 174.34466345217342
+   },
+   {
+    "rate": 120.25,
+    "passes": true,
+    "p99_worst": 173.81539274148952
+   },
+   {
+    "rate": 120.3,
+    "passes": true,
+    "p99_worst": 176.06658983405055
+   },
+   {
+    "rate": 120.35,
+    "passes": true,
+    "p99_worst": 179.31359479831607
+   },
+   {
+    "rate": 120.4,
+    "passes": true,
+    "p99_worst": 175.61163282443886
+   },
+   {
+    "rate": 120.45,
+    "passes": true,
+    "p99_worst": 173.2869253799406
+   },
+   {
+    "rate": 120.5,
+    "passes": true,
+    "p99_worst": 173.69241241660137
+   },
+   {
+    "rate": 120.55,
+    "passes": true,
+    "p99_worst": 172.83623495112846
+   },
+   {
+    "rate": 120.6,
+    "passes": true,
+    "p99_worst": 178.64525045009717
+   },
+   {
+    "rate": 120.65,
+    "passes": true,
+    "p99_worst": 182.90596287371446
+   },
+   {
+    "rate": 120.7,
+    "passes": true,
+    "p99_worst": 177.25881809295055
+   },
+   {
+    "rate": 120.75,
+    "passes": true,
+    "p99_worst": 174.48041161691438
+   },
+   {
+    "rate": 120.8,
+    "passes": true,
+    "p99_worst": 180.63984269440883
+   },
+   {
+    "rate": 120.85,
+    "passes": true,
+    "p99_worst": 177.7085390197135
+   },
+   {
+    "rate": 120.9,
+    "passes": true,
+    "p99_worst": 181.03396866166517
+   },
+   {
+    "rate": 120.95,
+    "passes": true,
+    "p99_worst": 173.86991464270508
+   },
+   {
+    "rate": 121.0,
+    "passes": true,
+    "p99_worst": 178.03437138639427
+   }
+  ]
+ },
+ {
+  "cell": [
+   224,
+   "full",
+   9
+  ],
+  "center": 60.0,
+  "pass_share": 0.14634146341463414,
+  "highest_pass": 59.55,
+  "lowest_fail": 59.1,
+  "center_passes": false,
+  "grid": [
+   {
+    "rate": 59.0,
+    "passes": true,
+    "p99_worst": 249.9756956466627
+   },
+   {
+    "rate": 59.05,
+    "passes": true,
+    "p99_worst": 245.2626635656543
+   },
+   {
+    "rate": 59.1,
+    "passes": false,
+    "p99_worst": 255.54107644277934
+   },
+   {
+    "rate": 59.15,
+    "passes": true,
+    "p99_worst": 245.70319819640184
+   },
+   {
+    "rate": 59.2,
+    "passes": true,
+    "p99_worst": 241.28556498468222
+   },
+   {
+    "rate": 59.25,
+    "passes": false,
+    "p99_worst": 250.46667606104612
+   },
+   {
+    "rate": 59.3,
+    "passes": false,
+    "p99_worst": 257.8953697708391
+   },
+   {
+    "rate": 59.35,
+    "passes": false,
+    "p99_worst": 263.0939723786473
+   },
+   {
+    "rate": 59.4,
+    "passes": false,
+    "p99_worst": 254.66417130161912
+   },
+   {
+    "rate": 59.45,
+    "passes": false,
+    "p99_worst": 257.4447556298422
+   },
+   {
+    "rate": 59.5,
+    "passes": true,
+    "p99_worst": 249.54558717096228
+   },
+   {
+    "rate": 59.55,
+    "passes": true,
+    "p99_worst": 248.07295628320497
+   },
+   {
+    "rate": 59.6,
+    "passes": false,
+    "p99_worst": 263.2184273479654
+   },
+   {
+    "rate": 59.65,
+    "passes": false,
+    "p99_worst": 255.45998076214292
+   },
+   {
+    "rate": 59.7,
+    "passes": false,
+    "p99_worst": 251.8627188484061
+   },
+   {
+    "rate": 59.75,
+    "passes": false,
+    "p99_worst": 269.5790714291411
+   },
+   {
+    "rate": 59.8,
+    "passes": false,
+    "p99_worst": 271.9635726365958
+   },
+   {
+    "rate": 59.85,
+    "passes": false,
+    "p99_worst": 256.71119171194283
+   },
+   {
+    "rate": 59.9,
+    "passes": false,
+    "p99_worst": 256.7131554921622
+   },
+   {
+    "rate": 59.95,
+    "passes": false,
+    "p99_worst": 258.8475417487439
+   },
+   {
+    "rate": 60.0,
+    "passes": false,
+    "p99_worst": 261.4973925781896
+   },
+   {
+    "rate": 60.05,
+    "passes": false,
+    "p99_worst": 270.3877003097385
+   },
+   {
+    "rate": 60.1,
+    "passes": false,
+    "p99_worst": 261.8983638704595
+   },
+   {
+    "rate": 60.15,
+    "passes": false,
+    "p99_worst": 266.68832144912096
+   },
+   {
+    "rate": 60.2,
+    "passes": false,
+    "p99_worst": 260.52307740350665
+   },
+   {
+    "rate": 60.25,
+    "passes": false,
+    "p99_worst": 271.86176344706615
+   },
+   {
+    "rate": 60.3,
+    "passes": false,
+    "p99_worst": 256.70478252162127
+   },
+   {
+    "rate": 60.35,
+    "passes": false,
+    "p99_worst": 274.88375822963457
+   },
+   {
+    "rate": 60.4,
+    "passes": false,
+    "p99_worst": 265.3700208719421
+   },
+   {
+    "rate": 60.45,
+    "passes": false,
+    "p99_worst": 270.3699514353391
+   },
+   {
+    "rate": 60.5,
+    "passes": false,
+    "p99_worst": 272.9295431503941
+   },
+   {
+    "rate": 60.55,
+    "passes": false,
+    "p99_worst": 274.5659744762757
+   },
+   {
+    "rate": 60.6,
+    "passes": false,
+    "p99_worst": 272.2342064256644
+   },
+   {
+    "rate": 60.65,
+    "passes": false,
+    "p99_worst": 266.2592267886066
+   },
+   {
+    "rate": 60.7,
+    "passes": false,
+    "p99_worst": 265.4775001339681
+   },
+   {
+    "rate": 60.75,
+    "passes": false,
+    "p99_worst": 279.59445008075244
+   },
+   {
+    "rate": 60.8,
+    "passes": false,
+    "p99_worst": 271.05547694254716
+   },
+   {
+    "rate": 60.85,
+    "passes": false,
+    "p99_worst": 271.6895923111338
+   },
+   {
+    "rate": 60.9,
+    "passes": false,
+    "p99_worst": 283.4988396622111
+   },
+   {
+    "rate": 60.95,
+    "passes": false,
+    "p99_worst": 275.1156356325184
+   },
+   {
+    "rate": 61.0,
+    "passes": false,
+    "p99_worst": 294.94693782434086
+   }
+  ]
+ },
+ {
+  "cell": [
+   224,
+   "full",
+   10
+  ],
+  "center": 60.0,
+  "pass_share": 1.0,
+  "highest_pass": 61.0,
+  "lowest_fail": null,
+  "center_passes": true,
+  "grid": [
+   {
+    "rate": 59.0,
+    "passes": true,
+    "p99_worst": 178.2047568485911
+   },
+   {
+    "rate": 59.05,
+    "passes": true,
+    "p99_worst": 176.6303457101889
+   },
+   {
+    "rate": 59.1,
+    "passes": true,
+    "p99_worst": 181.47627191460748
+   },
+   {
+    "rate": 59.15,
+    "passes": true,
+    "p99_worst": 173.68495723878587
+   },
+   {
+    "rate": 59.2,
+    "passes": true,
+    "p99_worst": 171.7512043878923
+   },
+   {
+    "rate": 59.25,
+    "passes": true,
+    "p99_worst": 174.31527772648664
+   },
+   {
+    "rate": 59.3,
+    "passes": true,
+    "p99_worst": 182.83705339163987
+   },
+   {
+    "rate": 59.35,
+    "passes": true,
+    "p99_worst": 184.02299036835188
+   },
+   {
+    "rate": 59.4,
+    "passes": true,
+    "p99_worst": 179.68925719675553
+   },
+   {
+    "rate": 59.45,
+    "passes": true,
+    "p99_worst": 179.9710931520285
+   },
+   {
+    "rate": 59.5,
+    "passes": true,
+    "p99_worst": 179.8229988946968
+   },
+   {
+    "rate": 59.55,
+    "passes": true,
+    "p99_worst": 177.2197180345119
+   },
+   {
+    "rate": 59.6,
+    "passes": true,
+    "p99_worst": 180.87844226320166
+   },
+   {
+    "rate": 59.65,
+    "passes": true,
+    "p99_worst": 182.05675263310692
+   },
+   {
+    "rate": 59.7,
+    "passes": true,
+    "p99_worst": 177.38117599435554
+   },
+   {
+    "rate": 59.75,
+    "passes": true,
+    "p99_worst": 188.34707250048723
+   },
+   {
+    "rate": 59.8,
+    "passes": true,
+    "p99_worst": 192.49455196731282
+   },
+   {
+    "rate": 59.85,
+    "passes": true,
+    "p99_worst": 181.31049515867122
+   },
+   {
+    "rate": 59.9,
+    "passes": true,
+    "p99_worst": 178.70805617177894
+   },
+   {
+    "rate": 59.95,
+    "passes": true,
+    "p99_worst": 181.42583742925743
+   },
+   {
+    "rate": 60.0,
+    "passes": true,
+    "p99_worst": 189.2692124155837
+   },
+   {
+    "rate": 60.05,
+    "passes": true,
+    "p99_worst": 187.62143723378335
+   },
+   {
+    "rate": 60.1,
+    "passes": true,
+    "p99_worst": 184.91522543356064
+   },
+   {
+    "rate": 60.15,
+    "passes": true,
+    "p99_worst": 181.1483605438218
+   },
+   {
+    "rate": 60.2,
+    "passes": true,
+    "p99_worst": 182.52966001065658
+   },
+   {
+    "rate": 60.25,
+    "passes": true,
+    "p99_worst": 184.16312963236805
+   },
+   {
+    "rate": 60.3,
+    "passes": true,
+    "p99_worst": 180.94109037289422
+   },
+   {
+    "rate": 60.35,
+    "passes": true,
+    "p99_worst": 186.21693524314645
+   },
+   {
+    "rate": 60.4,
+    "passes": true,
+    "p99_worst": 185.9033199781766
+   },
+   {
+    "rate": 60.45,
+    "passes": true,
+    "p99_worst": 187.87838008849116
+   },
+   {
+    "rate": 60.5,
+    "passes": true,
+    "p99_worst": 188.64843242229185
+   },
+   {
+    "rate": 60.55,
+    "passes": true,
+    "p99_worst": 189.9582327818359
+   },
+   {
+    "rate": 60.6,
+    "passes": true,
+    "p99_worst": 185.92421242290493
+   },
+   {
+    "rate": 60.65,
+    "passes": true,
+    "p99_worst": 184.40449529256955
+   },
+   {
+    "rate": 60.7,
+    "passes": true,
+    "p99_worst": 182.96774618236265
+   },
+   {
+    "rate": 60.75,
+    "passes": true,
+    "p99_worst": 188.34503010176152
+   },
+   {
+    "rate": 60.8,
+    "passes": true,
+    "p99_worst": 183.023950032848
+   },
+   {
+    "rate": 60.85,
+    "passes": true,
+    "p99_worst": 184.68871138562096
+   },
+   {
+    "rate": 60.9,
+    "passes": true,
+    "p99_worst": 188.43365677284046
+   },
+   {
+    "rate": 60.95,
+    "passes": true,
+    "p99_worst": 189.00767923872897
+   },
+   {
+    "rate": 61.0,
+    "passes": true,
+    "p99_worst": 194.99786730125382
+   }
+  ]
+ },
+ {
+  "cell": [
+   224,
+   "none",
+   12
+  ],
+  "center": 70.0,
+  "pass_share": 0.6829268292682927,
+  "highest_pass": 70.85,
+  "lowest_fail": 69.75,
+  "center_passes": true,
+  "grid": [
+   {
+    "rate": 69.0,
+    "passes": true,
+    "p99_worst": 242.80385422307737
+   },
+   {
+    "rate": 69.05,
+    "passes": true,
+    "p99_worst": 246.3168128606952
+   },
+   {
+    "rate": 69.1,
+    "passes": true,
+    "p99_worst": 239.85302699260785
+   },
+   {
+    "rate": 69.15,
+    "passes": true,
+    "p99_worst": 235.4644728056027
+   },
+   {
+    "rate": 69.2,
+    "passes": true,
+    "p99_worst": 237.85549969284145
+   },
+   {
+    "rate": 69.25,
+    "passes": true,
+    "p99_worst": 245.91213895884718
+   },
+   {
+    "rate": 69.3,
+    "passes": true,
+    "p99_worst": 247.63501737438366
+   },
+   {
+    "rate": 69.35,
+    "passes": true,
+    "p99_worst": 234.8323658617574
+   },
+   {
+    "rate": 69.4,
+    "passes": true,
+    "p99_worst": 248.73787227201876
+   },
+   {
+    "rate": 69.45,
+    "passes": true,
+    "p99_worst": 238.58307195588043
+   },
+   {
+    "rate": 69.5,
+    "passes": true,
+    "p99_worst": 240.57902305068856
+   },
+   {
+    "rate": 69.55,
+    "passes": true,
+    "p99_worst": 239.295595983194
+   },
+   {
+    "rate": 69.6,
+    "passes": true,
+    "p99_worst": 243.93577526629429
+   },
+   {
+    "rate": 69.65,
+    "passes": true,
+    "p99_worst": 238.47887159829048
+   },
+   {
+    "rate": 69.7,
+    "passes": true,
+    "p99_worst": 239.56316788704672
+   },
+   {
+    "rate": 69.75,
+    "passes": false,
+    "p99_worst": 251.44015282947274
+   },
+   {
+    "rate": 69.8,
+    "passes": true,
+    "p99_worst": 245.5813895265883
+   },
+   {
+    "rate": 69.85,
+    "passes": true,
+    "p99_worst": 241.72449773238898
+   },
+   {
+    "rate": 69.9,
+    "passes": true,
+    "p99_worst": 242.93370173710116
+   },
+   {
+    "rate": 69.95,
+    "passes": true,
+    "p99_worst": 245.69602626169387
+   },
+   {
+    "rate": 70.0,
+    "passes": true,
+    "p99_worst": 240.95861826311196
+   },
+   {
+    "rate": 70.05,
+    "passes": true,
+    "p99_worst": 236.6503073956666
+   },
+   {
+    "rate": 70.1,
+    "passes": true,
+    "p99_worst": 238.72150478442907
+   },
+   {
+    "rate": 70.15,
+    "passes": true,
+    "p99_worst": 244.19803429348576
+   },
+   {
+    "rate": 70.2,
+    "passes": false,
+    "p99_worst": 255.26886268377893
+   },
+   {
+    "rate": 70.25,
+    "passes": false,
+    "p99_worst": 251.1834382232426
+   },
+   {
+    "rate": 70.3,
+    "passes": false,
+    "p99_worst": 251.74794311254345
+   },
+   {
+    "rate": 70.35,
+    "passes": true,
+    "p99_worst": 244.3204806523499
+   },
+   {
+    "rate": 70.4,
+    "passes": false,
+    "p99_worst": 252.58759735383592
+   },
+   {
+    "rate": 70.45,
+    "passes": false,
+    "p99_worst": 264.8179369046218
+   },
+   {
+    "rate": 70.5,
+    "passes": false,
+    "p99_worst": 262.55427324708745
+   },
+   {
+    "rate": 70.55,
+    "passes": false,
+    "p99_worst": 250.42184113802932
+   },
+   {
+    "rate": 70.6,
+    "passes": false,
+    "p99_worst": 257.5388942011024
+   },
+   {
+    "rate": 70.65,
+    "passes": true,
+    "p99_worst": 244.58568358627647
+   },
+   {
+    "rate": 70.7,
+    "passes": true,
+    "p99_worst": 244.4554591227644
+   },
+   {
+    "rate": 70.75,
+    "passes": false,
+    "p99_worst": 254.68126500260485
+   },
+   {
+    "rate": 70.8,
+    "passes": true,
+    "p99_worst": 249.5968977339489
+   },
+   {
+    "rate": 70.85,
+    "passes": true,
+    "p99_worst": 248.54176534222177
+   },
+   {
+    "rate": 70.9,
+    "passes": false,
+    "p99_worst": 257.10282044173704
+   },
+   {
+    "rate": 70.95,
+    "passes": false,
+    "p99_worst": 259.3838459727653
+   },
+   {
+    "rate": 71.0,
+    "passes": false,
+    "p99_worst": 253.0093570633564
+   }
+  ]
+ },
+ {
+  "cell": [
+   224,
+   "full",
+   7
+  ],
+  "center": 40.0,
+  "pass_share": 0.43902439024390244,
+  "highest_pass": 40.35,
+  "lowest_fail": 39.35,
+  "center_passes": false,
+  "grid": [
+   {
+    "rate": 39.0,
+    "passes": true,
+    "p99_worst": 235.2600926905685
+   },
+   {
+    "rate": 39.05,
+    "passes": true,
+    "p99_worst": 235.12395545341448
+   },
+   {
+    "rate": 39.1,
+    "passes": true,
+    "p99_worst": 229.84610721110803
+   },
+   {
+    "rate": 39.15,
+    "passes": true,
+    "p99_worst": 236.83780684783122
+   },
+   {
+    "rate": 39.2,
+    "passes": true,
+    "p99_worst": 234.56925807423437
+   },
+   {
+    "rate": 39.25,
+    "passes": true,
+    "p99_worst": 236.76727549932025
+   },
+   {
+    "rate": 39.3,
+    "passes": true,
+    "p99_worst": 239.42060924175502
+   },
+   {
+    "rate": 39.35,
+    "passes": false,
+    "p99_worst": 273.8287910290592
+   },
+   {
+    "rate": 39.4,
+    "passes": true,
+    "p99_worst": 246.02529284777575
+   },
+   {
+    "rate": 39.45,
+    "passes": true,
+    "p99_worst": 231.62636307749432
+   },
+   {
+    "rate": 39.5,
+    "passes": true,
+    "p99_worst": 235.9811668594918
+   },
+   {
+    "rate": 39.55,
+    "passes": true,
+    "p99_worst": 237.99428535893622
+   },
+   {
+    "rate": 39.6,
+    "passes": true,
+    "p99_worst": 231.8197994627418
+   },
+   {
+    "rate": 39.65,
+    "passes": true,
+    "p99_worst": 239.65069875860863
+   },
+   {
+    "rate": 39.7,
+    "passes": true,
+    "p99_worst": 232.73022637063377
+   },
+   {
+    "rate": 39.75,
+    "passes": false,
+    "p99_worst": 256.1636405841454
+   },
+   {
+    "rate": 39.8,
+    "passes": true,
+    "p99_worst": 245.95740098511234
+   },
+   {
+    "rate": 39.85,
+    "passes": false,
+    "p99_worst": 250.38854988504247
+   },
+   {
+    "rate": 39.9,
+    "passes": true,
+    "p99_worst": 243.67698920259443
+   },
+   {
+    "rate": 39.95,
+    "passes": false,
+    "p99_worst": 255.8514065127155
+   },
+   {
+    "rate": 40.0,
+    "passes": false,
+    "p99_worst": 272.33752164653964
+   },
+   {
+    "rate": 40.05,
+    "passes": true,
+    "p99_worst": 243.96929239753788
+   },
+   {
+    "rate": 40.1,
+    "passes": false,
+    "p99_worst": 262.0225245376924
+   },
+   {
+    "rate": 40.15,
+    "passes": false,
+    "p99_worst": 255.4138056266197
+   },
+   {
+    "rate": 40.2,
+    "passes": false,
+    "p99_worst": 252.81640380609355
+   },
+   {
+    "rate": 40.25,
+    "passes": false,
+    "p99_worst": 262.9289917777555
+   },
+   {
+    "rate": 40.3,
+    "passes": false,
+    "p99_worst": 255.0476919340668
+   },
+   {
+    "rate": 40.35,
+    "passes": true,
+    "p99_worst": 245.25602259022884
+   },
+   {
+    "rate": 40.4,
+    "passes": false,
+    "p99_worst": 250.37312884529018
+   },
+   {
+    "rate": 40.45,
+    "passes": false,
+    "p99_worst": 255.09221394607283
+   },
+   {
+    "rate": 40.5,
+    "passes": false,
+    "p99_worst": 254.91318117198034
+   },
+   {
+    "rate": 40.55,
+    "passes": false,
+    "p99_worst": 268.63731751719104
+   },
+   {
+    "rate": 40.6,
+    "passes": false,
+    "p99_worst": 260.3583016540937
+   },
+   {
+    "rate": 40.65,
+    "passes": false,
+    "p99_worst": 252.2187355479332
+   },
+   {
+    "rate": 40.7,
+    "passes": false,
+    "p99_worst": 251.53752222296617
+   },
+   {
+    "rate": 40.75,
+    "passes": false,
+    "p99_worst": 251.2731334661839
+   },
+   {
+    "rate": 40.8,
+    "passes": false,
+    "p99_worst": 262.03834256993156
+   },
+   {
+    "rate": 40.85,
+    "passes": false,
+    "p99_worst": 262.1316771777038
+   },
+   {
+    "rate": 40.9,
+    "passes": false,
+    "p99_worst": 270.51806651225877
+   },
+   {
+    "rate": 40.95,
+    "passes": false,
+    "p99_worst": 263.6384873459482
+   },
+   {
+    "rate": 41.0,
+    "passes": false,
+    "p99_worst": 265.05428927903836
+   }
+  ]
+ },
+ {
+  "cell": [
+   320,
+   "full",
+   13
+  ],
+  "center": 60.0,
+  "pass_share": 0.14634146341463414,
+  "highest_pass": 59.55,
+  "lowest_fail": 59.1,
+  "center_passes": false,
+  "grid": [
+   {
+    "rate": 59.0,
+    "passes": true,
+    "p99_worst": 249.4995155983816
+   },
+   {
+    "rate": 59.05,
+    "passes": true,
+    "p99_worst": 246.01652287895357
+   },
+   {
+    "rate": 59.1,
+    "passes": false,
+    "p99_worst": 256.55550395592866
+   },
+   {
+    "rate": 59.15,
+    "passes": true,
+    "p99_worst": 245.07617534670544
+   },
+   {
+    "rate": 59.2,
+    "passes": true,
+    "p99_worst": 242.3678823267799
+   },
+   {
+    "rate": 59.25,
+    "passes": true,
+    "p99_worst": 248.8356089018249
+   },
+   {
+    "rate": 59.3,
+    "passes": false,
+    "p99_worst": 257.2090580574991
+   },
+   {
+    "rate": 59.35,
+    "passes": false,
+    "p99_worst": 262.62496384274533
+   },
+   {
+    "rate": 59.4,
+    "passes": false,
+    "p99_worst": 254.41391504441464
+   },
+   {
+    "rate": 59.45,
+    "passes": false,
+    "p99_worst": 257.1970648319768
+   },
+   {
+    "rate": 59.5,
+    "passes": false,
+    "p99_worst": 250.63130612681542
+   },
+   {
+    "rate": 59.55,
+    "passes": true,
+    "p99_worst": 247.79321445831903
+   },
+   {
+    "rate": 59.6,
+    "passes": false,
+    "p99_worst": 260.6879614835805
+   },
+   {
+    "rate": 59.65,
+    "passes": false,
+    "p99_worst": 255.91404916322048
+   },
+   {
+    "rate": 59.7,
+    "passes": false,
+    "p99_worst": 250.3787896450208
+   },
+   {
+    "rate": 59.75,
+    "passes": false,
+    "p99_worst": 267.04594624721153
+   },
+   {
+    "rate": 59.8,
+    "passes": false,
+    "p99_worst": 271.3474041452167
+   },
+   {
+    "rate": 59.85,
+    "passes": false,
+    "p99_worst": 257.0964561645343
+   },
+   {
+    "rate": 59.9,
+    "passes": false,
+    "p99_worst": 256.7756554882957
+   },
+   {
+    "rate": 59.95,
+    "passes": false,
+    "p99_worst": 257.79664726198655
+   },
+   {
+    "rate": 60.0,
+    "passes": false,
+    "p99_worst": 261.7196495578809
+   },
+   {
+    "rate": 60.05,
+    "passes": false,
+    "p99_worst": 268.66224993385003
+   },
+   {
+    "rate": 60.1,
+    "passes": false,
+    "p99_worst": 259.740751004988
+   },
+   {
+    "rate": 60.15,
+    "passes": false,
+    "p99_worst": 264.4834297440539
+   },
+   {
+    "rate": 60.2,
+    "passes": false,
+    "p99_worst": 259.8034831704892
+   },
+   {
+    "rate": 60.25,
+    "passes": false,
+    "p99_worst": 266.5714349663604
+   },
+   {
+    "rate": 60.3,
+    "passes": false,
+    "p99_worst": 254.29029652283012
+   },
+   {
+    "rate": 60.35,
+    "passes": false,
+    "p99_worst": 271.1984088092546
+   },
+   {
+    "rate": 60.4,
+    "passes": false,
+    "p99_worst": 263.0404421073178
+   },
+   {
+    "rate": 60.45,
+    "passes": false,
+    "p99_worst": 269.7905862177986
+   },
+   {
+    "rate": 60.5,
+    "passes": false,
+    "p99_worst": 271.07896616844283
+   },
+   {
+    "rate": 60.55,
+    "passes": false,
+    "p99_worst": 273.61245127318966
+   },
+   {
+    "rate": 60.6,
+    "passes": false,
+    "p99_worst": 269.6361663344804
+   },
+   {
+    "rate": 60.65,
+    "passes": false,
+    "p99_worst": 265.15065262001826
+   },
+   {
+    "rate": 60.7,
+    "passes": false,
+    "p99_worst": 264.1353009628131
+   },
+   {
+    "rate": 60.75,
+    "passes": false,
+    "p99_worst": 272.3856713430052
+   },
+   {
+    "rate": 60.8,
+    "passes": false,
+    "p99_worst": 268.9758022742808
+   },
+   {
+    "rate": 60.85,
+    "passes": false,
+    "p99_worst": 268.7936259413193
+   },
+   {
+    "rate": 60.9,
+    "passes": false,
+    "p99_worst": 278.13209635752145
+   },
+   {
+    "rate": 60.95,
+    "passes": false,
+    "p99_worst": 272.15692867635846
+   },
+   {
+    "rate": 61.0,
+    "passes": false,
+    "p99_worst": 289.40558618046515
+   }
+  ]
+ },
+ {
+  "cell": [
+   320,
+   "full",
+   14
+  ],
+  "center": 60.0,
+  "pass_share": 1.0,
+  "highest_pass": 61.0,
+  "lowest_fail": null,
+  "center_passes": true,
+  "grid": [
+   {
+    "rate": 59.0,
+    "passes": true,
+    "p99_worst": 199.0941299117598
+   },
+   {
+    "rate": 59.05,
+    "passes": true,
+    "p99_worst": 197.6263333773749
+   },
+   {
+    "rate": 59.1,
+    "passes": true,
+    "p99_worst": 202.89373312603533
+   },
+   {
+    "rate": 59.15,
+    "passes": true,
+    "p99_worst": 194.86732183203569
+   },
+   {
+    "rate": 59.2,
+    "passes": true,
+    "p99_worst": 193.51124509266805
+   },
+   {
+    "rate": 59.25,
+    "passes": true,
+    "p99_worst": 196.0517661443191
+   },
+   {
+    "rate": 59.3,
+    "passes": true,
+    "p99_worst": 203.88603642943966
+   },
+   {
+    "rate": 59.35,
+    "passes": true,
+    "p99_worst": 206.31188788021308
+   },
+   {
+    "rate": 59.4,
+    "passes": true,
+    "p99_worst": 200.67769005782333
+   },
+   {
+    "rate": 59.45,
+    "passes": true,
+    "p99_worst": 202.38985285491412
+   },
+   {
+    "rate": 59.5,
+    "passes": true,
+    "p99_worst": 200.67973734694988
+   },
+   {
+    "rate": 59.55,
+    "passes": true,
+    "p99_worst": 197.53750331623903
+   },
+   {
+    "rate": 59.6,
+    "passes": true,
+    "p99_worst": 203.62759053396647
+   },
+   {
+    "rate": 59.65,
+    "passes": true,
+    "p99_worst": 204.2626479054887
+   },
+   {
+    "rate": 59.7,
+    "passes": true,
+    "p99_worst": 198.85524190972325
+   },
+   {
+    "rate": 59.75,
+    "passes": true,
+    "p99_worst": 210.0298589339603
+   },
+   {
+    "rate": 59.8,
+    "passes": true,
+    "p99_worst": 216.26059044097698
+   },
+   {
+    "rate": 59.85,
+    "passes": true,
+    "p99_worst": 203.3333147622648
+   },
+   {
+    "rate": 59.9,
+    "passes": true,
+    "p99_worst": 200.5918658014488
+   },
+   {
+    "rate": 59.95,
+    "passes": true,
+    "p99_worst": 203.52882626684215
+   },
+   {
+    "rate": 60.0,
+    "passes": true,
+    "p99_worst": 211.47016615919705
+   },
+   {
+    "rate": 60.05,
+    "passes": true,
+    "p99_worst": 210.5008879499562
+   },
+   {
+    "rate": 60.1,
+    "passes": true,
+    "p99_worst": 206.41326838417646
+   },
+   {
+    "rate": 60.15,
+    "passes": true,
+    "p99_worst": 203.11061507351263
+   },
+   {
+    "rate": 60.2,
+    "passes": true,
+    "p99_worst": 204.3130477148542
+   },
+   {
+    "rate": 60.25,
+    "passes": true,
+    "p99_worst": 206.87702804230162
+   },
+   {
+    "rate": 60.3,
+    "passes": true,
+    "p99_worst": 201.22930160767052
+   },
+   {
+    "rate": 60.35,
+    "passes": true,
+    "p99_worst": 209.7303825396011
+   },
+   {
+    "rate": 60.4,
+    "passes": true,
+    "p99_worst": 208.13389399149855
+   },
+   {
+    "rate": 60.45,
+    "passes": true,
+    "p99_worst": 210.60919844158906
+   },
+   {
+    "rate": 60.5,
+    "passes": true,
+    "p99_worst": 211.80381845958883
+   },
+   {
+    "rate": 60.55,
+    "passes": true,
+    "p99_worst": 213.09299572045722
+   },
+   {
+    "rate": 60.6,
+    "passes": true,
+    "p99_worst": 208.32338419852888
+   },
+   {
+    "rate": 60.65,
+    "passes": true,
+    "p99_worst": 207.6118587804558
+   },
+   {
+    "rate": 60.7,
+    "passes": true,
+    "p99_worst": 204.89990293305564
+   },
+   {
+    "rate": 60.75,
+    "passes": true,
+    "p99_worst": 211.00583111271138
+   },
+   {
+    "rate": 60.8,
+    "passes": true,
+    "p99_worst": 204.81136159520938
+   },
+   {
+    "rate": 60.85,
+    "passes": true,
+    "p99_worst": 206.68688890472725
+   },
+   {
+    "rate": 60.9,
+    "passes": true,
+    "p99_worst": 211.38059920747736
+   },
+   {
+    "rate": 60.95,
+    "passes": true,
+    "p99_worst": 212.33684352655854
+   },
+   {
+    "rate": 61.0,
+    "passes": true,
+    "p99_worst": 219.97810699241433
+   }
+  ]
+ },
+ {
+  "cell": [
+   320,
+   "full",
+   22
+  ],
+  "center": 120.0,
+  "pass_share": 0.5853658536585366,
+  "highest_pass": 120.75,
+  "lowest_fail": 119.55,
+  "center_passes": false,
+  "grid": [
+   {
+    "rate": 119.0,
+    "passes": true,
+    "p99_worst": 245.2378269631619
+   },
+   {
+    "rate": 119.05,
+    "passes": true,
+    "p99_worst": 234.06124316131806
+   },
+   {
+    "rate": 119.1,
+    "passes": true,
+    "p99_worst": 246.5005226667742
+   },
+   {
+    "rate": 119.15,
+    "passes": true,
+    "p99_worst": 248.7557421895172
+   },
+   {
+    "rate": 119.2,
+    "passes": true,
+    "p99_worst": 249.17564217157783
+   },
+   {
+    "rate": 119.25,
+    "passes": true,
+    "p99_worst": 238.59291839926868
+   },
+   {
+    "rate": 119.3,
+    "passes": true,
+    "p99_worst": 247.13945109897114
+   },
+   {
+    "rate": 119.35,
+    "passes": true,
+    "p99_worst": 247.1575084747467
+   },
+   {
+    "rate": 119.4,
+    "passes": true,
+    "p99_worst": 248.32751016310348
+   },
+   {
+    "rate": 119.45,
+    "passes": true,
+    "p99_worst": 242.54309873454588
+   },
+   {
+    "rate": 119.5,
+    "passes": true,
+    "p99_worst": 248.4068775575905
+   },
+   {
+    "rate": 119.55,
+    "passes": false,
+    "p99_worst": 255.12258789645801
+   },
+   {
+    "rate": 119.6,
+    "passes": true,
+    "p99_worst": 245.93026183102194
+   },
+   {
+    "rate": 119.65,
+    "passes": true,
+    "p99_worst": 246.40066141857946
+   },
+   {
+    "rate": 119.7,
+    "passes": true,
+    "p99_worst": 245.23275487497574
+   },
+   {
+    "rate": 119.75,
+    "passes": true,
+    "p99_worst": 245.9377655551
+   },
+   {
+    "rate": 119.8,
+    "passes": true,
+    "p99_worst": 243.33160757692036
+   },
+   {
+    "rate": 119.85,
+    "passes": false,
+    "p99_worst": 260.47217810792324
+   },
+   {
+    "rate": 119.9,
+    "passes": true,
+    "p99_worst": 246.71909290989095
+   },
+   {
+    "rate": 119.95,
+    "passes": true,
+    "p99_worst": 248.93380067133526
+   },
+   {
+    "rate": 120.0,
+    "passes": false,
+    "p99_worst": 250.27980594800505
+   },
+   {
+    "rate": 120.05,
+    "passes": false,
+    "p99_worst": 250.4218754605912
+   },
+   {
+    "rate": 120.1,
+    "passes": false,
+    "p99_worst": 250.76011399090928
+   },
+   {
+    "rate": 120.15,
+    "passes": true,
+    "p99_worst": 240.82335606402478
+   },
+   {
+    "rate": 120.2,
+    "passes": true,
+    "p99_worst": 248.2220039250546
+   },
+   {
+    "rate": 120.25,
+    "passes": false,
+    "p99_worst": 250.6896410456056
+   },
+   {
+    "rate": 120.3,
+    "passes": false,
+    "p99_worst": 250.06380255949466
+   },
+   {
+    "rate": 120.35,
+    "passes": false,
+    "p99_worst": 256.285544417874
+   },
+   {
+    "rate": 120.4,
+    "passes": true,
+    "p99_worst": 249.8878521122384
+   },
+   {
+    "rate": 120.45,
+    "passes": true,
+    "p99_worst": 245.66066329553422
+   },
+   {
+    "rate": 120.5,
+    "passes": true,
+    "p99_worst": 244.2427125584709
+   },
+   {
+    "rate": 120.55,
+    "passes": false,
+    "p99_worst": 252.9823993810987
+   },
+   {
+    "rate": 120.6,
+    "passes": false,
+    "p99_worst": 267.03929407264314
+   },
+   {
+    "rate": 120.65,
+    "passes": false,
+    "p99_worst": 267.85526266846324
+   },
+   {
+    "rate": 120.7,
+    "passes": false,
+    "p99_worst": 256.24221915925375
+   },
+   {
+    "rate": 120.75,
+    "passes": true,
+    "p99_worst": 248.24161211063716
+   },
+   {
+    "rate": 120.8,
+    "passes": false,
+    "p99_worst": 257.0848643384693
+   },
+   {
+    "rate": 120.85,
+    "passes": false,
+    "p99_worst": 252.8651204976426
+   },
+   {
+    "rate": 120.9,
+    "passes": false,
+    "p99_worst": 259.14418877040686
+   },
+   {
+    "rate": 120.95,
+    "passes": false,
+    "p99_worst": 250.3769777995529
+   },
+   {
+    "rate": 121.0,
+    "passes": false,
+    "p99_worst": 253.79245930189884
+   }
+  ]
+ },
+ {
+  "cell": [
+   320,
+   "full",
+   23
+  ],
+  "center": 120.0,
+  "pass_share": 1.0,
+  "highest_pass": 121.0,
+  "lowest_fail": null,
+  "center_passes": true,
+  "grid": [
+   {
+    "rate": 119.0,
+    "passes": true,
+    "p99_worst": 206.17287922306105
+   },
+   {
+    "rate": 119.05,
+    "passes": true,
+    "p99_worst": 202.31166228310482
+   },
+   {
+    "rate": 119.1,
+    "passes": true,
+    "p99_worst": 207.18055280516307
+   },
+   {
+    "rate": 119.15,
+    "passes": true,
+    "p99_worst": 211.7178636909398
+   },
+   {
+    "rate": 119.2,
+    "passes": true,
+    "p99_worst": 209.56303473830226
+   },
+   {
+    "rate": 119.25,
+    "passes": true,
+    "p99_worst": 201.96373678184312
+   },
+   {
+    "rate": 119.3,
+    "passes": true,
+    "p99_worst": 209.84847825594883
+   },
+   {
+    "rate": 119.35,
+    "passes": true,
+    "p99_worst": 209.68946330167483
+   },
+   {
+    "rate": 119.4,
+    "passes": true,
+    "p99_worst": 208.96648300431704
+   },
+   {
+    "rate": 119.45,
+    "passes": true,
+    "p99_worst": 207.59966775380957
+   },
+   {
+    "rate": 119.5,
+    "passes": true,
+    "p99_worst": 210.44239476653954
+   },
+   {
+    "rate": 119.55,
+    "passes": true,
+    "p99_worst": 218.38380668088803
+   },
+   {
+    "rate": 119.6,
+    "passes": true,
+    "p99_worst": 209.4377655020991
+   },
+   {
+    "rate": 119.65,
+    "passes": true,
+    "p99_worst": 210.4917948197954
+   },
+   {
+    "rate": 119.7,
+    "passes": true,
+    "p99_worst": 210.34231103456904
+   },
+   {
+    "rate": 119.75,
+    "passes": true,
+    "p99_worst": 209.25358436953516
+   },
+   {
+    "rate": 119.8,
+    "passes": true,
+    "p99_worst": 206.15687062600054
+   },
+   {
+    "rate": 119.85,
+    "passes": true,
+    "p99_worst": 215.9507595950006
+   },
+   {
+    "rate": 119.9,
+    "passes": true,
+    "p99_worst": 211.12536451094576
+   },
+   {
+    "rate": 119.95,
+    "passes": true,
+    "p99_worst": 210.49545996331685
+   },
+   {
+    "rate": 120.0,
+    "passes": true,
+    "p99_worst": 212.75584335739038
+   },
+   {
+    "rate": 120.05,
+    "passes": true,
+    "p99_worst": 207.8085869262418
+   },
+   {
+    "rate": 120.1,
+    "passes": true,
+    "p99_worst": 212.72175804551784
+   },
+   {
+    "rate": 120.15,
+    "passes": true,
+    "p99_worst": 204.80598174738145
+   },
+   {
+    "rate": 120.2,
+    "passes": true,
+    "p99_worst": 210.00531670082856
+   },
+   {
+    "rate": 120.25,
+    "passes": true,
+    "p99_worst": 210.8576814478643
+   },
+   {
+    "rate": 120.3,
+    "passes": true,
+    "p99_worst": 212.03118106503553
+   },
+   {
+    "rate": 120.35,
+    "passes": true,
+    "p99_worst": 217.00373087104526
+   },
+   {
+    "rate": 120.4,
+    "passes": true,
+    "p99_worst": 211.59312869022884
+   },
+   {
+    "rate": 120.45,
+    "passes": true,
+    "p99_worst": 208.81405592762627
+   },
+   {
+    "rate": 120.5,
+    "passes": true,
+    "p99_worst": 209.19358128080623
+   },
+   {
+    "rate": 120.55,
+    "passes": true,
+    "p99_worst": 211.6788086249765
+   },
+   {
+    "rate": 120.6,
+    "passes": true,
+    "p99_worst": 217.47681962517632
+   },
+   {
+    "rate": 120.65,
+    "passes": true,
+    "p99_worst": 223.8101467561365
+   },
+   {
+    "rate": 120.7,
+    "passes": true,
+    "p99_worst": 213.3333339181493
+   },
+   {
+    "rate": 120.75,
+    "passes": true,
+    "p99_worst": 211.09936943038522
+   },
+   {
+    "rate": 120.8,
+    "passes": true,
+    "p99_worst": 218.52494851943223
+   },
+   {
+    "rate": 120.85,
+    "passes": true,
+    "p99_worst": 213.6152175668303
+   },
+   {
+    "rate": 120.9,
+    "passes": true,
+    "p99_worst": 218.47963265275334
+   },
+   {
+    "rate": 120.95,
+    "passes": true,
+    "p99_worst": 210.88345445510853
+   },
+   {
+    "rate": 121.0,
+    "passes": true,
+    "p99_worst": 213.7269479492789
+   }
+  ]
+ },
+ {
+  "cell": [
+   320,
+   "full",
+   7
+  ],
+  "center": 22.75,
+  "pass_share": 0.5609756097560976,
+  "highest_pass": 23.25,
+  "lowest_fail": 22.7,
+  "center_passes": true,
+  "grid": [
+   {
+    "rate": 21.75,
+    "passes": true,
+    "p99_worst": 233.36527525982078
+   },
+   {
+    "rate": 21.8,
+    "passes": true,
+    "p99_worst": 233.46686277009238
+   },
+   {
+    "rate": 21.85,
+    "passes": true,
+    "p99_worst": 237.73317075185332
+   },
+   {
+    "rate": 21.9,
+    "passes": true,
+    "p99_worst": 231.90619942021968
+   },
+   {
+    "rate": 21.95,
+    "passes": true,
+    "p99_worst": 239.40768399069123
+   },
+   {
+    "rate": 22.0,
+    "passes": true,
+    "p99_worst": 239.59004413801506
+   },
+   {
+    "rate": 22.05,
+    "passes": true,
+    "p99_worst": 228.70644410647344
+   },
+   {
+    "rate": 22.1,
+    "passes": true,
+    "p99_worst": 241.69381999725374
+   },
+   {
+    "rate": 22.15,
+    "passes": true,
+    "p99_worst": 236.72528896213493
+   },
+   {
+    "rate": 22.2,
+    "passes": true,
+    "p99_worst": 235.60952731245774
+   },
+   {
+    "rate": 22.25,
+    "passes": true,
+    "p99_worst": 231.8650265487551
+   },
+   {
+    "rate": 22.3,
+    "passes": true,
+    "p99_worst": 238.66414823859944
+   },
+   {
+    "rate": 22.35,
+    "passes": true,
+    "p99_worst": 237.89017249624675
+   },
+   {
+    "rate": 22.4,
+    "passes": true,
+    "p99_worst": 239.92243183793218
+   },
+   {
+    "rate": 22.45,
+    "passes": true,
+    "p99_worst": 231.96911963729002
+   },
+   {
+    "rate": 22.5,
+    "passes": true,
+    "p99_worst": 239.12779206654383
+   },
+   {
+    "rate": 22.55,
+    "passes": true,
+    "p99_worst": 238.36430190735877
+   },
+   {
+    "rate": 22.6,
+    "passes": true,
+    "p99_worst": 238.9759398228648
+   },
+   {
+    "rate": 22.65,
+    "passes": true,
+    "p99_worst": 241.4144956704227
+   },
+   {
+    "rate": 22.7,
+    "passes": false,
+    "p99_worst": 251.1781863630745
+   },
+   {
+    "rate": 22.75,
+    "passes": true,
+    "p99_worst": 246.09527124193153
+   },
+   {
+    "rate": 22.8,
+    "passes": false,
+    "p99_worst": 250.15049576347258
+   },
+   {
+    "rate": 22.85,
+    "passes": false,
+    "p99_worst": 250.36089540986714
+   },
+   {
+    "rate": 22.9,
+    "passes": false,
+    "p99_worst": 250.88742509716215
+   },
+   {
+    "rate": 22.95,
+    "passes": true,
+    "p99_worst": 249.1404399565606
+   },
+   {
+    "rate": 23.0,
+    "passes": true,
+    "p99_worst": 248.41055052999874
+   },
+   {
+    "rate": 23.05,
+    "passes": false,
+    "p99_worst": 255.62694008827327
+   },
+   {
+    "rate": 23.1,
+    "passes": false,
+    "p99_worst": 258.7127665291983
+   },
+   {
+    "rate": 23.15,
+    "passes": false,
+    "p99_worst": 256.30627368717285
+   },
+   {
+    "rate": 23.2,
+    "passes": false,
+    "p99_worst": 252.066826820397
+   },
+   {
+    "rate": 23.25,
+    "passes": true,
+    "p99_worst": 245.4379055983327
+   },
+   {
+    "rate": 23.3,
+    "passes": false,
+    "p99_worst": 256.5185450931413
+   },
+   {
+    "rate": 23.35,
+    "passes": false,
+    "p99_worst": 252.54530800873454
+   },
+   {
+    "rate": 23.4,
+    "passes": false,
+    "p99_worst": 261.06670810961066
+   },
+   {
+    "rate": 23.45,
+    "passes": false,
+    "p99_worst": 259.67326827794517
+   },
+   {
+    "rate": 23.5,
+    "passes": false,
+    "p99_worst": 257.72558245952837
+   },
+   {
+    "rate": 23.55,
+    "passes": false,
+    "p99_worst": 255.57324674460068
+   },
+   {
+    "rate": 23.6,
+    "passes": false,
+    "p99_worst": 254.00375321114578
+   },
+   {
+    "rate": 23.65,
+    "passes": false,
+    "p99_worst": 264.121104472213
+   },
+   {
+    "rate": 23.7,
+    "passes": false,
+    "p99_worst": 264.91673847197734
+   },
+   {
+    "rate": 23.75,
+    "passes": false,
+    "p99_worst": 251.58686707947425
+   }
+  ]
+ }
+]

@@ -1,0 +1,2291 @@
+{
+ "source": "E26 per-parent tables (runs/phase24e/service, committed) + AUDIT-24F 128 (runs/phase24e/audit/tables); one service file, FIFO and serial, independent sampling",
+ "unit_b0_160": [
+  9.555000000000001,
+  3.074455552
+ ],
+ "router_ms": 0.512,
+ "decisions_used": 24,
+ "boundaries_used": 34,
+ "unpriced": {
+  "24F packet reuse (Q+1)": {
+   "retained_K": 160,
+   "certified_K": 160,
+   "gather_max": 320,
+   "judge_max": 128,
+   "why": "selector input cost unmeasured (original 24F directive missing)"
+  },
+  "24F exact-reserve comparison (Q+1)": {
+   "retained_K": 320,
+   "certified_K": 320,
+   "gather_max": 320,
+   "judge_max": 128,
+   "why": "selector input cost unmeasured (original 24F directive missing)"
+  },
+  "24E H160 within one route": {
+   "retained_K": 160,
+   "certified_K": 160,
+   "gather_max": 160,
+   "judge_max": 160,
+   "why": "H not measured on the 105M shard's K sweep"
+  }
+ },
+ "rows": [
+  {
+   "arm": "Q/160",
+   "scenario": "nominal",
+   "fields": {
+    "retained_K": 160,
+    "certified_K": 160,
+    "gather_max": 160,
+    "judge_max": 160,
+    "repair_bound_m4": 40,
+    "repair_b0_ms": 9.555,
+    "repair_b0_source": "measured",
+    "repair_term": 0.04197271773347324,
+    "repair_term_24e_common_unit": 0.04197271773347324,
+    "cpu_charged_at_K": 160,
+    "shallow_cpu_ms": 6.49,
+    "reps": 3,
+    "note": ""
+   },
+   "fixed_46_7": {
+    "A": {
+     "qps": 52.72,
+     "binding": "judge",
+     "servers_limit_qps": 67.21,
+     "judge_limit_qps": 52.72
+    },
+    "B": {
+     "qps": 52.72,
+     "binding": "judge",
+     "servers_limit_qps": 100.65,
+     "judge_limit_qps": 52.72
+    }
+   },
+   "50": {
+    "both": [
+     26697.03,
+     46,
+     7
+    ],
+    "per_million": 205.99560185185186,
+    "servers_by_limit_A": {
+     "CPU": 46,
+     "RAM": 40,
+     "disk": 24,
+     "placement": 46
+    },
+    "server_binding_A": "CPU",
+    "queue_source": "direct test",
+    "binding_B": null,
+    "gpus_model_min": 5,
+    "gpus_queue_min": 7
+   },
+   "75": {
+    "both": [
+     29501.670000000002,
+     52,
+     9
+    ],
+    "per_million": 151.75756172839507,
+    "servers_by_limit_A": {
+     "CPU": 52,
+     "RAM": 40,
+     "disk": 36,
+     "placement": 46
+    },
+    "server_binding_A": "CPU",
+    "queue_source": "direct test",
+    "binding_B": null,
+    "gpus_model_min": 7,
+    "gpus_queue_min": 9
+   },
+   "100": {
+    "both": [
+     36711.270000000004,
+     70,
+     11
+    ],
+    "per_million": 141.63298611111114,
+    "servers_by_limit_A": {
+     "CPU": 70,
+     "RAM": 40,
+     "disk": 46,
+     "placement": 46
+    },
+    "server_binding_A": "CPU",
+    "queue_source": "direct test",
+    "binding_B": null,
+    "gpus_model_min": 9,
+    "gpus_queue_min": 11
+   },
+   "max_qps_under_30k_table": {
+    "A": 76.0,
+    "B": 109.4
+   }
+  },
+  {
+   "arm": "Q/160",
+   "scenario": "combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143)",
+   "fields": {
+    "retained_K": 160,
+    "certified_K": 160,
+    "gather_max": 160,
+    "judge_max": 160,
+    "repair_bound_m4": 40,
+    "repair_b0_ms": 9.555,
+    "repair_b0_source": "measured",
+    "repair_term": 0.04197271773347324,
+    "repair_term_24e_common_unit": 0.04197271773347324,
+    "cpu_charged_at_K": 160,
+    "shallow_cpu_ms": 6.49,
+    "reps": 3,
+    "note": ""
+   },
+   "fixed_46_7": {
+    "A": {
+     "qps": 35.76,
+     "binding": "judge",
+     "servers_limit_qps": 50.57,
+     "judge_limit_qps": 35.76
+    },
+    "B": {
+     "qps": 35.76,
+     "binding": "judge",
+     "servers_limit_qps": 77.42,
+     "judge_limit_qps": 35.76
+    }
+   },
+   "50": {
+    "both": [
+     27299.19,
+     46,
+     9
+    ],
+    "per_million": 210.64189814814816,
+    "servers_by_limit_A": {
+     "CPU": 46,
+     "RAM": 44,
+     "disk": 28,
+     "placement": 46
+    },
+    "server_binding_A": "CPU",
+    "queue_source": "direct test",
+    "binding_B": null,
+    "gpus_model_min": 7,
+    "gpus_queue_min": 9
+   },
+   "75": {
+    "both": [
+     37012.35,
+     70,
+     12
+    ],
+    "per_million": 190.39274691358023,
+    "servers_by_limit_A": {
+     "CPU": 70,
+     "RAM": 44,
+     "disk": 40,
+     "placement": 46
+    },
+    "server_binding_A": "CPU",
+    "queue_source": "direct test",
+    "binding_B": null,
+    "gpus_model_min": 9,
+    "gpus_queue_min": 12
+   },
+   "100": {
+    "both": [
+     45991.35,
+     92,
+     15
+    ],
+    "per_million": 177.43576388888889,
+    "servers_by_limit_A": {
+     "CPU": 92,
+     "RAM": 44,
+     "disk": 54,
+     "placement": 46
+    },
+    "server_binding_A": "CPU",
+    "queue_source": "direct test",
+    "binding_B": null,
+    "gpus_model_min": 12,
+    "gpus_queue_min": 15
+   },
+   "max_qps_under_30k_table": {
+    "A": 57.2,
+    "B": 85.8
+   }
+  },
+  {
+   "arm": "Q+1/160",
+   "scenario": "nominal",
+   "fields": {
+    "retained_K": 160,
+    "certified_K": 160,
+    "gather_max": 160,
+    "judge_max": 160,
+    "repair_bound_m4": 40,
+    "repair_b0_ms": 9.555,
+    "repair_b0_source": "measured",
+    "repair_term": 0.04197271773347324,
+    "repair_term_24e_common_unit": 0.04197271773347324,
+    "cpu_charged_at_K": 160,
+    "shallow_cpu_ms": 7.199999999999999,
+    "reps": 3,
+    "note": ""
+   },
+   "fixed_46_7": {
+    "A": {
+     "qps": 52.72,
+     "binding": "judge",
+     "servers_limit_qps": 61.33,
+     "judge_limit_qps": 52.72
+    },
+    "B": {
+     "qps": 52.72,
+     "binding": "judge",
+     "servers_limit_qps": 91.73,
+     "judge_limit_qps": 52.72
+    }
+   },
+   "50": {
+    "both": [
+     26697.03,
+     46,
+     7
+    ],
+    "per_million": 205.99560185185186,
+    "servers_by_limit_A": {
+     "CPU": 46,
+     "RAM": 40,
+     "disk": 26,
+     "placement": 46
+    },
+    "server_binding_A": "CPU",
+    "queue_source": "direct test",
+    "binding_B": null,
+    "gpus_model_min": 5,
+    "gpus_queue_min": 7
+   },
+   "75": {
+    "both": [
+     31704.149999999998,
+     58,
+     9
+    ],
+    "per_million": 163.08719135802468,
+    "servers_by_limit_A": {
+     "CPU": 58,
+     "RAM": 40,
+     "disk": 38,
+     "placement": 46
+    },
+    "server_binding_A": "CPU",
+    "queue_source": "direct test",
+    "binding_B": null,
+    "gpus_model_min": 7,
+    "gpus_queue_min": 9
+   },
+   "100": {
+    "both": [
+     38913.75,
+     76,
+     11
+    ],
+    "per_million": 150.13020833333334,
+    "servers_by_limit_A": {
+     "CPU": 76,
+     "RAM": 40,
+     "disk": 52,
+     "placement": 46
+    },
+    "server_binding_A": "CPU",
+    "queue_source": "direct test",
+    "binding_B": null,
+    "gpus_model_min": 9,
+    "gpus_queue_min": 11
+   },
+   "max_qps_under_30k_table": {
+    "A": 69.3,
+    "B": 99.7
+   }
+  },
+  {
+   "arm": "Q+1/160",
+   "scenario": "combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143)",
+   "fields": {
+    "retained_K": 160,
+    "certified_K": 160,
+    "gather_max": 160,
+    "judge_max": 160,
+    "repair_bound_m4": 40,
+    "repair_b0_ms": 9.555,
+    "repair_b0_source": "measured",
+    "repair_term": 0.04197271773347324,
+    "repair_term_24e_common_unit": 0.04197271773347324,
+    "cpu_charged_at_K": 160,
+    "shallow_cpu_ms": 7.199999999999999,
+    "reps": 3,
+    "note": ""
+   },
+   "fixed_46_7": {
+    "A": {
+     "qps": 35.76,
+     "binding": "judge",
+     "servers_limit_qps": 46.15,
+     "judge_limit_qps": 35.76
+    },
+    "B": {
+     "qps": 35.76,
+     "binding": "judge",
+     "servers_limit_qps": 70.6,
+     "judge_limit_qps": 35.76
+    }
+   },
+   "50": {
+    "both": [
+     28767.51,
+     50,
+     9
+    ],
+    "per_million": 221.97152777777777,
+    "servers_by_limit_A": {
+     "CPU": 50,
+     "RAM": 44,
+     "disk": 30,
+     "placement": 46
+    },
+    "server_binding_A": "CPU",
+    "queue_source": "direct test",
+    "binding_B": null,
+    "gpus_model_min": 7,
+    "gpus_queue_min": 9
+   },
+   "75": {
+    "both": [
+     39214.83,
+     76,
+     12
+    ],
+    "per_million": 201.7223765432099,
+    "servers_by_limit_A": {
+     "CPU": 76,
+     "RAM": 44,
+     "disk": 44,
+     "placement": 46
+    },
+    "server_binding_A": "CPU",
+    "queue_source": "direct test",
+    "binding_B": null,
+    "gpus_model_min": 9,
+    "gpus_queue_min": 12
+   },
+   "100": {
+    "both": [
+     48927.99,
+     100,
+     15
+    ],
+    "per_million": 188.76539351851852,
+    "servers_by_limit_A": {
+     "CPU": 100,
+     "RAM": 44,
+     "disk": 60,
+     "placement": 46
+    },
+    "server_binding_A": "CPU",
+    "queue_source": "direct test",
+    "binding_B": null,
+    "gpus_model_min": 12,
+    "gpus_queue_min": 15
+   },
+   "max_qps_under_30k_table": {
+    "A": 52.2,
+    "B": 78.3
+   }
+  },
+  {
+   "arm": "Q+2/160",
+   "scenario": "nominal",
+   "fields": {
+    "retained_K": 160,
+    "certified_K": 160,
+    "gather_max": 160,
+    "judge_max": 160,
+    "repair_bound_m4": 40,
+    "repair_b0_ms": 9.555,
+    "repair_b0_source": "measured",
+    "repair_term": 0.04197271773347324,
+    "repair_term_24e_common_unit": 0.04197271773347324,
+    "cpu_charged_at_K": 160,
+    "shallow_cpu_ms": 8.069999999999999,
+    "reps": 3,
+    "note": ""
+   },
+   "fixed_46_7": {
+    "A": {
+     "qps": 52.72,
+     "binding": "judge",
+     "servers_limit_qps": 55.39,
+     "judge_limit_qps": 52.72
+    },
+    "B": {
+     "qps": 52.72,
+     "binding": "judge",
+     "servers_limit_qps": 85.4,
+     "judge_limit_qps": 52.72
+    }
+   },
+   "50": {
+    "both": [
+     26697.03,
+     46,
+     7
+    ],
+    "per_million": 205.99560185185186,
+    "servers_by_limit_A": {
+     "CPU": 46,
+     "RAM": 40,
+     "disk": 28,
+     "placement": 46
+    },
+    "server_binding_A": "CPU",
+    "queue_source": "direct test",
+    "binding_B": null,
+    "gpus_model_min": 5,
+    "gpus_queue_min": 7
+   },
+   "75": {
+    "both": [
+     33906.63,
+     64,
+     9
+    ],
+    "per_million": 174.4168209876543,
+    "servers_by_limit_A": {
+     "CPU": 64,
+     "RAM": 40,
+     "disk": 42,
+     "placement": 46
+    },
+    "server_binding_A": "CPU",
+    "queue_source": "direct test",
+    "binding_B": null,
+    "gpus_model_min": 7,
+    "gpus_queue_min": 9
+   },
+   "100": {
+    "both": [
+     41850.39,
+     84,
+     11
+    ],
+    "per_million": 161.45983796296298,
+    "servers_by_limit_A": {
+     "CPU": 84,
+     "RAM": 40,
+     "disk": 54,
+     "placement": 46
+    },
+    "server_binding_A": "CPU",
+    "queue_source": "direct test",
+    "binding_B": null,
+    "gpus_model_min": 9,
+    "gpus_queue_min": 11
+   },
+   "max_qps_under_30k_table": {
+    "A": 64.4,
+    "B": 92.8
+   }
+  },
+  {
+   "arm": "Q+2/160",
+   "scenario": "combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143)",
+   "fields": {
+    "retained_K": 160,
+    "certified_K": 160,
+    "gather_max": 160,
+    "judge_max": 160,
+    "repair_bound_m4": 40,
+    "repair_b0_ms": 9.555,
+    "repair_b0_source": "measured",
+    "repair_term": 0.04197271773347324,
+    "repair_term_24e_common_unit": 0.04197271773347324,
+    "cpu_charged_at_K": 160,
+    "shallow_cpu_ms": 8.069999999999999,
+    "reps": 3,
+    "note": ""
+   },
+   "fixed_46_7": {
+    "A": {
+     "qps": 35.76,
+     "binding": "judge",
+     "servers_limit_qps": 41.68,
+     "judge_limit_qps": 35.76
+    },
+    "B": {
+     "qps": 35.76,
+     "binding": "judge",
+     "servers_limit_qps": 63.72,
+     "judge_limit_qps": 35.76
+    }
+   },
+   "50": {
+    "both": [
+     30969.989999999998,
+     56,
+     9
+    ],
+    "per_million": 238.9659722222222,
+    "servers_by_limit_A": {
+     "CPU": 56,
+     "RAM": 44,
+     "disk": 32,
+     "placement": 46
+    },
+    "server_binding_A": "CPU",
+    "queue_source": "direct test",
+    "binding_B": null,
+    "gpus_model_min": 7,
+    "gpus_queue_min": 9
+   },
+   "75": {
+    "both": [
+     42151.47,
+     84,
+     12
+    ],
+    "per_million": 216.82854938271606,
+    "servers_by_limit_A": {
+     "CPU": 84,
+     "RAM": 44,
+     "disk": 48,
+     "placement": 46
+    },
+    "server_binding_A": "CPU",
+    "queue_source": "direct test",
+    "binding_B": null,
+    "gpus_model_min": 9,
+    "gpus_queue_min": 12
+   },
+   "100": {
+    "both": [
+     53332.94999999999,
+     112,
+     15
+    ],
+    "per_million": 205.75983796296293,
+    "servers_by_limit_A": {
+     "CPU": 112,
+     "RAM": 44,
+     "disk": 64,
+     "placement": 46
+    },
+    "server_binding_A": "CPU",
+    "queue_source": "direct test",
+    "binding_B": null,
+    "gpus_model_min": 12,
+    "gpus_queue_min": 15
+   },
+   "max_qps_under_30k_table": {
+    "A": 47.1,
+    "B": 70.7
+   }
+  },
+  {
+   "arm": "Q+3/160",
+   "scenario": "nominal",
+   "fields": {
+    "retained_K": 160,
+    "certified_K": 160,
+    "gather_max": 160,
+    "judge_max": 160,
+    "repair_bound_m4": 40,
+    "repair_b0_ms": 9.555,
+    "repair_b0_source": "measured",
+    "repair_term": 0.04197271773347324,
+    "repair_term_24e_common_unit": 0.04197271773347324,
+    "cpu_charged_at_K": 160,
+    "shallow_cpu_ms": 9.030000000000001,
+    "reps": 3,
+    "note": ""
+   },
+   "fixed_46_7": {
+    "A": {
+     "qps": 50.04,
+     "binding": "servers (CPU/RAM/disk)",
+     "servers_limit_qps": 50.04,
+     "judge_limit_qps": 52.72
+    },
+    "B": {
+     "qps": 52.72,
+     "binding": "judge",
+     "servers_limit_qps": 78.67,
+     "judge_limit_qps": 52.72
+    }
+   },
+   "50": {
+    "both": [
+     26697.03,
+     46,
+     7
+    ],
+    "per_million": 205.99560185185186,
+    "servers_by_limit_A": {
+     "CPU": 46,
+     "RAM": 40,
+     "disk": 30,
+     "placement": 46
+    },
+    "server_binding_A": "CPU",
+    "queue_source": "direct test",
+    "binding_B": null,
+    "gpus_model_min": 5,
+    "gpus_queue_min": 7
+   },
+   "75": {
+    "both": [
+     36109.11,
+     70,
+     9
+    ],
+    "per_million": 185.74645061728395,
+    "servers_by_limit_A": {
+     "CPU": 70,
+     "RAM": 40,
+     "disk": 44,
+     "placement": 46
+    },
+    "server_binding_A": "CPU",
+    "queue_source": "direct test",
+    "binding_B": null,
+    "gpus_model_min": 7,
+    "gpus_queue_min": 9
+   },
+   "100": {
+    "both": [
+     44787.030000000006,
+     92,
+     11
+    ],
+    "per_million": 172.78946759259262,
+    "servers_by_limit_A": {
+     "CPU": 92,
+     "RAM": 40,
+     "disk": 60,
+     "placement": 46
+    },
+    "server_binding_A": "CPU",
+    "queue_source": "direct test",
+    "binding_B": null,
+    "gpus_model_min": 9,
+    "gpus_queue_min": 11
+   },
+   "max_qps_under_30k_table": {
+    "A": 58.7,
+    "B": 87.4
+   }
+  },
+  {
+   "arm": "Q+3/160",
+   "scenario": "combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143)",
+   "fields": {
+    "retained_K": 160,
+    "certified_K": 160,
+    "gather_max": 160,
+    "judge_max": 160,
+    "repair_bound_m4": 40,
+    "repair_b0_ms": 9.555,
+    "repair_b0_source": "measured",
+    "repair_term": 0.04197271773347324,
+    "repair_term_24e_common_unit": 0.04197271773347324,
+    "cpu_charged_at_K": 160,
+    "shallow_cpu_ms": 9.030000000000001,
+    "reps": 3,
+    "note": ""
+   },
+   "fixed_46_7": {
+    "A": {
+     "qps": 35.76,
+     "binding": "judge",
+     "servers_limit_qps": 37.65,
+     "judge_limit_qps": 35.76
+    },
+    "B": {
+     "qps": 35.76,
+     "binding": "judge",
+     "servers_limit_qps": 57.53,
+     "judge_limit_qps": 35.76
+    }
+   },
+   "50": {
+    "both": [
+     33172.47,
+     62,
+     9
+    ],
+    "per_million": 255.96041666666667,
+    "servers_by_limit_A": {
+     "CPU": 62,
+     "RAM": 44,
+     "disk": 34,
+     "placement": 46
+    },
+    "server_binding_A": "CPU",
+    "queue_source": "direct test",
+    "binding_B": null,
+    "gpus_model_min": 7,
+    "gpus_queue_min": 9
+   },
+   "75": {
+    "both": [
+     45088.11,
+     92,
+     12
+    ],
+    "per_million": 231.9347222222222,
+    "servers_by_limit_A": {
+     "CPU": 92,
+     "RAM": 44,
+     "disk": 52,
+     "placement": 46
+    },
+    "server_binding_A": "CPU",
+    "queue_source": "direct test",
+    "binding_B": null,
+    "gpus_model_min": 9,
+    "gpus_queue_min": 12
+   },
+   "100": {
+    "both": [
+     57737.909999999996,
+     124,
+     15
+    ],
+    "per_million": 222.7542824074074,
+    "servers_by_limit_A": {
+     "CPU": 124,
+     "RAM": 44,
+     "disk": 68,
+     "placement": 46
+    },
+    "server_binding_A": "CPU",
+    "queue_source": "direct test",
+    "binding_B": null,
+    "gpus_model_min": 12,
+    "gpus_queue_min": 15
+   },
+   "max_qps_under_30k_table": {
+    "A": 43.1,
+    "B": 63.8
+   }
+  },
+  {
+   "arm": "Q/224 (K320)",
+   "scenario": "nominal",
+   "fields": {
+    "retained_K": 320,
+    "certified_K": 320,
+    "gather_max": 224,
+    "judge_max": 224,
+    "repair_bound_m4": 80,
+    "repair_b0_ms": 10.62,
+    "repair_b0_source": "measured",
+    "repair_term": 0.09330199106844286,
+    "repair_term_24e_common_unit": 0.05876180482686254,
+    "cpu_charged_at_K": 320,
+    "shallow_cpu_ms": 6.569999999999999,
+    "reps": 3,
+    "note": ""
+   },
+   "fixed_46_7": {
+    "A": {
+     "qps": 33.37,
+     "binding": "judge",
+     "servers_limit_qps": 62.4,
+     "judge_limit_qps": 33.37
+    },
+    "B": {
+     "qps": 33.37,
+     "binding": "judge",
+     "servers_limit_qps": 93.35,
+     "judge_limit_qps": 33.37
+    }
+   },
+   "50": {
+    "both": [
+     27600.27,
+     46,
+     10
+    ],
+    "per_million": 212.96504629629632,
+    "servers_by_limit_A": {
+     "CPU": 46,
+     "RAM": 40,
+     "disk": 26,
+     "placement": 46
+    },
+    "server_binding_A": "CPU",
+    "queue_source": "direct test",
+    "binding_B": null,
+    "gpus_model_min": 7,
+    "gpus_queue_min": 10
+   },
+   "75": {
+    "both": [
+     32174.309999999998,
+     56,
+     13
+    ],
+    "per_million": 165.5057098765432,
+    "servers_by_limit_A": {
+     "CPU": 56,
+     "RAM": 40,
+     "disk": 38,
+     "placement": 46
+    },
+    "server_binding_A": "CPU",
+    "queue_source": "direct test",
+    "binding_B": null,
+    "gpus_model_min": 9,
+    "gpus_queue_min": 13
+   },
+   "100": {
+    "both": [
+     39684.99,
+     74,
+     16
+    ],
+    "per_million": 153.1056712962963,
+    "servers_by_limit_A": {
+     "CPU": 74,
+     "RAM": 40,
+     "disk": 50,
+     "placement": 46
+    },
+    "server_binding_A": "CPU",
+    "queue_source": "direct test",
+    "binding_B": null,
+    "gpus_model_min": 12,
+    "gpus_queue_min": 16
+   },
+   "max_qps_under_30k_table": {
+    "A": 67.8,
+    "B": 97.4
+   }
+  },
+  {
+   "arm": "Q/224 (K320)",
+   "scenario": "combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143)",
+   "fields": {
+    "retained_K": 320,
+    "certified_K": 320,
+    "gather_max": 224,
+    "judge_max": 224,
+    "repair_bound_m4": 80,
+    "repair_b0_ms": 10.62,
+    "repair_b0_source": "measured",
+    "repair_term": 0.09330199106844286,
+    "repair_term_24e_common_unit": 0.05876180482686254,
+    "cpu_charged_at_K": 320,
+    "shallow_cpu_ms": 6.569999999999999,
+    "reps": 3,
+    "note": ""
+   },
+   "fixed_46_7": {
+    "A": {
+     "qps": 22.41,
+     "binding": "judge",
+     "servers_limit_qps": 46.95,
+     "judge_limit_qps": 22.41
+    },
+    "B": {
+     "qps": 22.41,
+     "binding": "judge",
+     "servers_limit_qps": 71.84,
+     "judge_limit_qps": 22.41
+    }
+   },
+   "50": {
+    "both": [
+     29670.75,
+     50,
+     12
+    ],
+    "per_million": 228.94097222222223,
+    "servers_by_limit_A": {
+     "CPU": 50,
+     "RAM": 44,
+     "disk": 30,
+     "placement": 46
+    },
+    "server_binding_A": "CPU",
+    "queue_source": "direct test",
+    "binding_B": null,
+    "gpus_model_min": 9,
+    "gpus_queue_min": 12
+   },
+   "75": {
+    "both": [
+     39986.07,
+     74,
+     17
+    ],
+    "per_million": 205.68966049382715,
+    "servers_by_limit_A": {
+     "CPU": 74,
+     "RAM": 44,
+     "disk": 44,
+     "placement": 46
+    },
+    "server_binding_A": "CPU",
+    "queue_source": "direct test",
+    "binding_B": null,
+    "gpus_model_min": 12,
+    "gpus_queue_min": 17
+   },
+   "100": {
+    "both": [
+     50000.31,
+     98,
+     21
+    ],
+    "per_million": 192.90243055555555,
+    "servers_by_limit_A": {
+     "CPU": 98,
+     "RAM": 44,
+     "disk": 58,
+     "placement": 46
+    },
+    "server_binding_A": "CPU",
+    "queue_source": "direct test",
+    "binding_B": null,
+    "gpus_model_min": 16,
+    "gpus_queue_min": 21
+   },
+   "max_qps_under_30k_table": {
+    "A": 51.0,
+    "B": 71.8
+   }
+  },
+  {
+   "arm": "Q+3/224 (K320)",
+   "scenario": "nominal",
+   "fields": {
+    "retained_K": 320,
+    "certified_K": 320,
+    "gather_max": 224,
+    "judge_max": 224,
+    "repair_bound_m4": 80,
+    "repair_b0_ms": 10.62,
+    "repair_b0_source": "measured",
+    "repair_term": 0.09330199106844286,
+    "repair_term_24e_common_unit": 0.05876180482686254,
+    "cpu_charged_at_K": 320,
+    "shallow_cpu_ms": 8.94,
+    "reps": 3,
+    "note": ""
+   },
+   "fixed_46_7": {
+    "A": {
+     "qps": 33.37,
+     "binding": "judge",
+     "servers_limit_qps": 48.1,
+     "judge_limit_qps": 33.37
+    },
+    "B": {
+     "qps": 33.37,
+     "binding": "judge",
+     "servers_limit_qps": 74.65,
+     "judge_limit_qps": 33.37
+    }
+   },
+   "50": {
+    "both": [
+     28334.43,
+     48,
+     10
+    ],
+    "per_million": 218.62986111111113,
+    "servers_by_limit_A": {
+     "CPU": 48,
+     "RAM": 40,
+     "disk": 32,
+     "placement": 46
+    },
+    "server_binding_A": "CPU",
+    "queue_source": "direct test",
+    "binding_B": null,
+    "gpus_model_min": 7,
+    "gpus_queue_min": 10
+   },
+   "75": {
+    "both": [
+     38047.59,
+     72,
+     13
+    ],
+    "per_million": 195.71805555555554,
+    "servers_by_limit_A": {
+     "CPU": 72,
+     "RAM": 40,
+     "disk": 48,
+     "placement": 46
+    },
+    "server_binding_A": "CPU",
+    "queue_source": "direct test",
+    "binding_B": null,
+    "gpus_model_min": 9,
+    "gpus_queue_min": 13
+   },
+   "100": {
+    "both": [
+     47760.75,
+     96,
+     16
+    ],
+    "per_million": 184.2621527777778,
+    "servers_by_limit_A": {
+     "CPU": 96,
+     "RAM": 40,
+     "disk": 62,
+     "placement": 46
+    },
+    "server_binding_A": "CPU",
+    "queue_source": "direct test",
+    "binding_B": null,
+    "gpus_model_min": 12,
+    "gpus_queue_min": 16
+   },
+   "max_qps_under_30k_table": {
+    "A": 54.4,
+    "B": 81.1
+   }
+  },
+  {
+   "arm": "Q+3/224 (K320)",
+   "scenario": "combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143)",
+   "fields": {
+    "retained_K": 320,
+    "certified_K": 320,
+    "gather_max": 224,
+    "judge_max": 224,
+    "repair_bound_m4": 80,
+    "repair_b0_ms": 10.62,
+    "repair_b0_source": "measured",
+    "repair_term": 0.09330199106844286,
+    "repair_term_24e_common_unit": 0.05876180482686254,
+    "cpu_charged_at_K": 320,
+    "shallow_cpu_ms": 8.94,
+    "reps": 3,
+    "note": ""
+   },
+   "fixed_46_7": {
+    "A": {
+     "qps": 22.41,
+     "binding": "judge",
+     "servers_limit_qps": 36.2,
+     "judge_limit_qps": 22.41
+    },
+    "B": {
+     "qps": 22.41,
+     "binding": "judge",
+     "servers_limit_qps": 55.3,
+     "judge_limit_qps": 22.41
+    }
+   },
+   "50": {
+    "both": [
+     34809.87,
+     64,
+     12
+    ],
+    "per_million": 268.59467592592597,
+    "servers_by_limit_A": {
+     "CPU": 64,
+     "RAM": 44,
+     "disk": 36,
+     "placement": 46
+    },
+    "server_binding_A": "CPU",
+    "queue_source": "direct test",
+    "binding_B": null,
+    "gpus_model_min": 9,
+    "gpus_queue_min": 12
+   },
+   "75": {
+    "both": [
+     48061.83,
+     96,
+     17
+    ],
+    "per_million": 247.23163580246913,
+    "servers_by_limit_A": {
+     "CPU": 96,
+     "RAM": 44,
+     "disk": 54,
+     "placement": 46
+    },
+    "server_binding_A": "CPU",
+    "queue_source": "direct test",
+    "binding_B": null,
+    "gpus_model_min": 12,
+    "gpus_queue_min": 17
+   },
+   "100": {
+    "both": [
+     61012.70999999999,
+     128,
+     21
+    ],
+    "per_million": 235.38854166666664,
+    "servers_by_limit_A": {
+     "CPU": 128,
+     "RAM": 44,
+     "disk": 72,
+     "placement": 46
+    },
+    "server_binding_A": "CPU",
+    "queue_source": "direct test",
+    "binding_B": null,
+    "gpus_model_min": 16,
+    "gpus_queue_min": 21
+   },
+   "max_qps_under_30k_table": {
+    "A": 39.3,
+    "B": 58.2
+   }
+  },
+  {
+   "arm": "Q/320",
+   "scenario": "nominal",
+   "fields": {
+    "retained_K": 320,
+    "certified_K": 320,
+    "gather_max": 320,
+    "judge_max": 320,
+    "repair_bound_m4": 80,
+    "repair_b0_ms": 10.62,
+    "repair_b0_source": "measured",
+    "repair_term": 0.09330199106844286,
+    "repair_term_24e_common_unit": 0.08394543546694648,
+    "cpu_charged_at_K": 320,
+    "shallow_cpu_ms": 6.569999999999999,
+    "reps": 3,
+    "note": ""
+   },
+   "fixed_46_7": {
+    "A": {
+     "qps": 18.95,
+     "binding": "judge",
+     "servers_limit_qps": 62.4,
+     "judge_limit_qps": 18.95
+    },
+    "B": {
+     "qps": 18.95,
+     "binding": "judge",
+     "servers_limit_qps": 93.35,
+     "judge_limit_qps": 18.95
+    }
+   },
+   "50": {
+    "both": [
+     28804.59,
+     46,
+     14
+    ],
+    "per_million": 222.2576388888889,
+    "servers_by_limit_A": {
+     "CPU": 46,
+     "RAM": 40,
+     "disk": 26,
+     "placement": 46
+    },
+    "server_binding_A": "CPU",
+    "queue_source": "direct test",
+    "binding_B": null,
+    "gpus_model_min": 9,
+    "gpus_queue_min": 14
+   },
+   "75": {
+    "both": [
+     33679.71,
+     56,
+     18
+    ],
+    "per_million": 173.24953703703702,
+    "servers_by_limit_A": {
+     "CPU": 56,
+     "RAM": 40,
+     "disk": 38,
+     "placement": 46
+    },
+    "server_binding_A": "CPU",
+    "queue_source": "direct test",
+    "binding_B": null,
+    "gpus_model_min": 13,
+    "gpus_queue_min": 18
+   },
+   "100": {
+    "both": [
+     41792.55,
+     74,
+     23
+    ],
+    "per_million": 161.23668981481484,
+    "servers_by_limit_A": {
+     "CPU": 74,
+     "RAM": 40,
+     "disk": 50,
+     "placement": 46
+    },
+    "server_binding_A": "CPU",
+    "queue_source": "direct test",
+    "binding_B": null,
+    "gpus_model_min": 17,
+    "gpus_queue_min": 23
+   },
+   "max_qps_under_30k_table": {
+    "A": 62.4,
+    "B": 71.3
+   }
+  },
+  {
+   "arm": "Q/320",
+   "scenario": "combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143)",
+   "fields": {
+    "retained_K": 320,
+    "certified_K": 320,
+    "gather_max": 320,
+    "judge_max": 320,
+    "repair_bound_m4": 80,
+    "repair_b0_ms": 10.62,
+    "repair_b0_source": "measured",
+    "repair_term": 0.09330199106844286,
+    "repair_term_24e_common_unit": 0.08394543546694648,
+    "cpu_charged_at_K": 320,
+    "shallow_cpu_ms": 6.569999999999999,
+    "reps": 3,
+    "note": ""
+   },
+   "fixed_46_7": {
+    "A": {
+     "qps": 12.29,
+     "binding": "judge",
+     "servers_limit_qps": 46.95,
+     "judge_limit_qps": 12.29
+    },
+    "B": {
+     "qps": 12.29,
+     "binding": "judge",
+     "servers_limit_qps": 71.84,
+     "judge_limit_qps": 12.29
+    }
+   },
+   "50": {
+    "both": [
+     31477.229999999996,
+     50,
+     18
+    ],
+    "per_million": 242.8798611111111,
+    "servers_by_limit_A": {
+     "CPU": 50,
+     "RAM": 44,
+     "disk": 30,
+     "placement": 46
+    },
+    "server_binding_A": "CPU",
+    "queue_source": "direct test",
+    "binding_B": null,
+    "gpus_model_min": 12,
+    "gpus_queue_min": 18
+   },
+   "75": {
+    "both": [
+     42093.63,
+     74,
+     24
+    ],
+    "per_million": 216.5310185185185,
+    "servers_by_limit_A": {
+     "CPU": 74,
+     "RAM": 44,
+     "disk": 44,
+     "placement": 46
+    },
+    "server_binding_A": "CPU",
+    "queue_source": "direct test",
+    "binding_B": null,
+    "gpus_model_min": 17,
+    "gpus_queue_min": 24
+   },
+   "100": {
+    "both": [
+     52710.03,
+     98,
+     30
+    ],
+    "per_million": 203.35659722222223,
+    "servers_by_limit_A": {
+     "CPU": 98,
+     "RAM": 44,
+     "disk": 58,
+     "placement": 46
+    },
+    "server_binding_A": "CPU",
+    "queue_source": "direct test",
+    "binding_B": null,
+    "gpus_model_min": 22,
+    "gpus_queue_min": 30
+   },
+   "max_qps_under_30k_table": {
+    "A": 47.0,
+    "B": 48.5
+   }
+  },
+  {
+   "arm": "Q+1/320",
+   "scenario": "nominal",
+   "fields": {
+    "retained_K": 320,
+    "certified_K": 320,
+    "gather_max": 320,
+    "judge_max": 320,
+    "repair_bound_m4": 80,
+    "repair_b0_ms": 10.62,
+    "repair_b0_source": "measured",
+    "repair_term": 0.09330199106844286,
+    "repair_term_24e_common_unit": 0.08394543546694648,
+    "cpu_charged_at_K": 320,
+    "shallow_cpu_ms": 7.209999999999999,
+    "reps": 3,
+    "note": ""
+   },
+   "fixed_46_7": {
+    "A": {
+     "qps": 18.95,
+     "binding": "judge",
+     "servers_limit_qps": 57.76,
+     "judge_limit_qps": 18.95
+    },
+    "B": {
+     "qps": 18.95,
+     "binding": "judge",
+     "servers_limit_qps": 86.1,
+     "judge_limit_qps": 18.95
+    }
+   },
+   "50": {
+    "both": [
+     28804.59,
+     46,
+     14
+    ],
+    "per_million": 222.2576388888889,
+    "servers_by_limit_A": {
+     "CPU": 46,
+     "RAM": 40,
+     "disk": 28,
+     "placement": 46
+    },
+    "server_binding_A": "CPU",
+    "queue_source": "direct test",
+    "binding_B": null,
+    "gpus_model_min": 9,
+    "gpus_queue_min": 14
+   },
+   "75": {
+    "both": [
+     35148.03,
+     60,
+     18
+    ],
+    "per_million": 180.80262345679012,
+    "servers_by_limit_A": {
+     "CPU": 60,
+     "RAM": 40,
+     "disk": 42,
+     "placement": 46
+    },
+    "server_binding_A": "CPU",
+    "queue_source": "direct test",
+    "binding_B": null,
+    "gpus_model_min": 13,
+    "gpus_queue_min": 18
+   },
+   "100": {
+    "both": [
+     43995.030000000006,
+     80,
+     23
+    ],
+    "per_million": 169.73391203703707,
+    "servers_by_limit_A": {
+     "CPU": 80,
+     "RAM": 40,
+     "disk": 54,
+     "placement": 46
+    },
+    "server_binding_A": "CPU",
+    "queue_source": "direct test",
+    "binding_B": null,
+    "gpus_model_min": 17,
+    "gpus_queue_min": 23
+   },
+   "max_qps_under_30k_table": {
+    "A": 60.3,
+    "B": 71.3
+   }
+  },
+  {
+   "arm": "Q+1/320",
+   "scenario": "combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143)",
+   "fields": {
+    "retained_K": 320,
+    "certified_K": 320,
+    "gather_max": 320,
+    "judge_max": 320,
+    "repair_bound_m4": 80,
+    "repair_b0_ms": 10.62,
+    "repair_b0_source": "measured",
+    "repair_term": 0.09330199106844286,
+    "repair_term_24e_common_unit": 0.08394543546694648,
+    "cpu_charged_at_K": 320,
+    "shallow_cpu_ms": 7.209999999999999,
+    "reps": 3,
+    "note": ""
+   },
+   "fixed_46_7": {
+    "A": {
+     "qps": 12.29,
+     "binding": "judge",
+     "servers_limit_qps": 43.46,
+     "judge_limit_qps": 12.29
+    },
+    "B": {
+     "qps": 12.29,
+     "binding": "judge",
+     "servers_limit_qps": 66.47,
+     "judge_limit_qps": 12.29
+    }
+   },
+   "50": {
+    "both": [
+     32945.549999999996,
+     54,
+     18
+    ],
+    "per_million": 254.2094907407407,
+    "servers_by_limit_A": {
+     "CPU": 54,
+     "RAM": 44,
+     "disk": 32,
+     "placement": 46
+    },
+    "server_binding_A": "CPU",
+    "queue_source": "direct test",
+    "binding_B": null,
+    "gpus_model_min": 12,
+    "gpus_queue_min": 18
+   },
+   "75": {
+    "both": [
+     44296.11,
+     80,
+     24
+    ],
+    "per_million": 227.86064814814816,
+    "servers_by_limit_A": {
+     "CPU": 80,
+     "RAM": 44,
+     "disk": 48,
+     "placement": 46
+    },
+    "server_binding_A": "CPU",
+    "queue_source": "direct test",
+    "binding_B": null,
+    "gpus_model_min": 17,
+    "gpus_queue_min": 24
+   },
+   "100": {
+    "both": [
+     55646.67,
+     106,
+     30
+    ],
+    "per_million": 214.68622685185184,
+    "servers_by_limit_A": {
+     "CPU": 106,
+     "RAM": 44,
+     "disk": 64,
+     "placement": 46
+    },
+    "server_binding_A": "CPU",
+    "queue_source": "direct test",
+    "binding_B": null,
+    "gpus_model_min": 22,
+    "gpus_queue_min": 30
+   },
+   "max_qps_under_30k_table": {
+    "A": 43.5,
+    "B": 48.5
+   }
+  },
+  {
+   "arm": "Q+3/320",
+   "scenario": "nominal",
+   "fields": {
+    "retained_K": 320,
+    "certified_K": 320,
+    "gather_max": 320,
+    "judge_max": 320,
+    "repair_bound_m4": 80,
+    "repair_b0_ms": 10.62,
+    "repair_b0_source": "measured",
+    "repair_term": 0.09330199106844286,
+    "repair_term_24e_common_unit": 0.08394543546694648,
+    "cpu_charged_at_K": 320,
+    "shallow_cpu_ms": 8.94,
+    "reps": 3,
+    "note": ""
+   },
+   "fixed_46_7": {
+    "A": {
+     "qps": 18.95,
+     "binding": "judge",
+     "servers_limit_qps": 48.1,
+     "judge_limit_qps": 18.95
+    },
+    "B": {
+     "qps": 18.95,
+     "binding": "judge",
+     "servers_limit_qps": 74.65,
+     "judge_limit_qps": 18.95
+    }
+   },
+   "50": {
+    "both": [
+     29538.75,
+     48,
+     14
+    ],
+    "per_million": 227.92245370370372,
+    "servers_by_limit_A": {
+     "CPU": 48,
+     "RAM": 40,
+     "disk": 32,
+     "placement": 46
+    },
+    "server_binding_A": "CPU",
+    "queue_source": "direct test",
+    "binding_B": null,
+    "gpus_model_min": 9,
+    "gpus_queue_min": 14
+   },
+   "75": {
+    "both": [
+     39552.99,
+     72,
+     18
+    ],
+    "per_million": 203.46188271604936,
+    "servers_by_limit_A": {
+     "CPU": 72,
+     "RAM": 40,
+     "disk": 48,
+     "placement": 46
+    },
+    "server_binding_A": "CPU",
+    "queue_source": "direct test",
+    "binding_B": null,
+    "gpus_model_min": 13,
+    "gpus_queue_min": 18
+   },
+   "100": {
+    "both": [
+     49868.31,
+     96,
+     23
+    ],
+    "per_million": 192.3931712962963,
+    "servers_by_limit_A": {
+     "CPU": 96,
+     "RAM": 40,
+     "disk": 62,
+     "placement": 46
+    },
+    "server_binding_A": "CPU",
+    "queue_source": "direct test",
+    "binding_B": null,
+    "gpus_model_min": 17,
+    "gpus_queue_min": 23
+   },
+   "max_qps_under_30k_table": {
+    "A": 50.2,
+    "B": 71.3
+   }
+  },
+  {
+   "arm": "Q+3/320",
+   "scenario": "combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143)",
+   "fields": {
+    "retained_K": 320,
+    "certified_K": 320,
+    "gather_max": 320,
+    "judge_max": 320,
+    "repair_bound_m4": 80,
+    "repair_b0_ms": 10.62,
+    "repair_b0_source": "measured",
+    "repair_term": 0.09330199106844286,
+    "repair_term_24e_common_unit": 0.08394543546694648,
+    "cpu_charged_at_K": 320,
+    "shallow_cpu_ms": 8.94,
+    "reps": 3,
+    "note": ""
+   },
+   "fixed_46_7": {
+    "A": {
+     "qps": 12.29,
+     "binding": "judge",
+     "servers_limit_qps": 36.2,
+     "judge_limit_qps": 12.29
+    },
+    "B": {
+     "qps": 12.29,
+     "binding": "judge",
+     "servers_limit_qps": 55.3,
+     "judge_limit_qps": 12.29
+    }
+   },
+   "50": {
+    "both": [
+     36616.35,
+     64,
+     18
+    ],
+    "per_million": 282.53356481481484,
+    "servers_by_limit_A": {
+     "CPU": 64,
+     "RAM": 44,
+     "disk": 36,
+     "placement": 46
+    },
+    "server_binding_A": "CPU",
+    "queue_source": "direct test",
+    "binding_B": null,
+    "gpus_model_min": 12,
+    "gpus_queue_min": 18
+   },
+   "75": {
+    "both": [
+     50169.38999999999,
+     96,
+     24
+    ],
+    "per_million": 258.0729938271605,
+    "servers_by_limit_A": {
+     "CPU": 96,
+     "RAM": 44,
+     "disk": 54,
+     "placement": 46
+    },
+    "server_binding_A": "CPU",
+    "queue_source": "direct test",
+    "binding_B": null,
+    "gpus_model_min": 17,
+    "gpus_queue_min": 24
+   },
+   "100": {
+    "both": [
+     63722.42999999999,
+     128,
+     30
+    ],
+    "per_million": 245.84270833333332,
+    "servers_by_limit_A": {
+     "CPU": 128,
+     "RAM": 44,
+     "disk": 72,
+     "placement": 46
+    },
+    "server_binding_A": "CPU",
+    "queue_source": "direct test",
+    "binding_B": null,
+    "gpus_model_min": 22,
+    "gpus_queue_min": 30
+   },
+   "max_qps_under_30k_table": {
+    "A": 37.8,
+    "B": 48.5
+   }
+  },
+  {
+   "arm": "Q/prefix128",
+   "scenario": "nominal",
+   "fields": {
+    "retained_K": 128,
+    "certified_K": 128,
+    "gather_max": 128,
+    "judge_max": 128,
+    "repair_bound_m4": 32,
+    "repair_b0_ms": 9.342,
+    "repair_b0_source": "linear between 160 and 320",
+    "repair_term": 0.032829649738658886,
+    "repair_term_24e_common_unit": 0.033578174186778595,
+    "cpu_charged_at_K": 160,
+    "shallow_cpu_ms": 6.49,
+    "reps": 3,
+    "note": "K128 shallow CPU unmeasured: K160 charged (K320/K160 0.99-1.02)"
+   },
+   "fixed_46_7": {
+    "A": {
+     "qps": 68.01,
+     "binding": "servers (CPU/RAM/disk)",
+     "servers_limit_qps": 68.01,
+     "judge_limit_qps": 71.35
+    },
+    "B": {
+     "qps": 71.35,
+     "binding": "judge",
+     "servers_limit_qps": 101.77,
+     "judge_limit_qps": 71.35
+    }
+   },
+   "50": {
+    "both": [
+     26395.95,
+     46,
+     6
+    ],
+    "per_million": 203.67245370370372,
+    "servers_by_limit_A": {
+     "CPU": 46,
+     "RAM": 40,
+     "disk": 24,
+     "placement": 46
+    },
+    "server_binding_A": "CPU",
+    "queue_source": "direct test",
+    "binding_B": null,
+    "gpus_model_min": 5,
+    "gpus_queue_min": 6
+   },
+   "75": {
+    "both": [
+     29200.59,
+     52,
+     8
+    ],
+    "per_million": 150.2087962962963,
+    "servers_by_limit_A": {
+     "CPU": 52,
+     "RAM": 40,
+     "disk": 34,
+     "placement": 46
+    },
+    "server_binding_A": "CPU",
+    "queue_source": "direct test",
+    "binding_B": null,
+    "gpus_model_min": 6,
+    "gpus_queue_min": 8
+   },
+   "100": {
+    "both": [
+     35374.95,
+     68,
+     9
+    ],
+    "per_million": 136.47743055555554,
+    "servers_by_limit_A": {
+     "CPU": 68,
+     "RAM": 40,
+     "disk": 46,
+     "placement": 46
+    },
+    "server_binding_A": "CPU",
+    "queue_source": "direct test",
+    "binding_B": null,
+    "gpus_model_min": 8,
+    "gpus_queue_min": 9
+   },
+   "max_qps_under_30k_table": {
+    "A": 79.8,
+    "B": 115.0
+   }
+  },
+  {
+   "arm": "Q/prefix128",
+   "scenario": "combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143)",
+   "fields": {
+    "retained_K": 128,
+    "certified_K": 128,
+    "gather_max": 128,
+    "judge_max": 128,
+    "repair_bound_m4": 32,
+    "repair_b0_ms": 9.342,
+    "repair_b0_source": "linear between 160 and 320",
+    "repair_term": 0.032829649738658886,
+    "repair_term_24e_common_unit": 0.033578174186778595,
+    "cpu_charged_at_K": 160,
+    "shallow_cpu_ms": 6.49,
+    "reps": 3,
+    "note": "K128 shallow CPU unmeasured: K160 charged (K320/K160 0.99-1.02)"
+   },
+   "fixed_46_7": {
+    "A": {
+     "qps": 48.76,
+     "binding": "judge",
+     "servers_limit_qps": 51.18,
+     "judge_limit_qps": 48.76
+    },
+    "B": {
+     "qps": 48.76,
+     "binding": "judge",
+     "servers_limit_qps": 78.35,
+     "judge_limit_qps": 48.76
+    }
+   },
+   "50": {
+    "both": [
+     26998.109999999997,
+     46,
+     8
+    ],
+    "per_million": 208.31875,
+    "servers_by_limit_A": {
+     "CPU": 46,
+     "RAM": 44,
+     "disk": 28,
+     "placement": 46
+    },
+    "server_binding_A": "CPU",
+    "queue_source": "direct test",
+    "binding_B": null,
+    "gpus_model_min": 6,
+    "gpus_queue_min": 8
+   },
+   "75": {
+    "both": [
+     35676.03,
+     68,
+     10
+    ],
+    "per_million": 183.51867283950617,
+    "servers_by_limit_A": {
+     "CPU": 68,
+     "RAM": 44,
+     "disk": 40,
+     "placement": 46
+    },
+    "server_binding_A": "CPU",
+    "queue_source": "direct test",
+    "binding_B": null,
+    "gpus_model_min": 8,
+    "gpus_queue_min": 10
+   },
+   "100": {
+    "both": [
+     44353.950000000004,
+     90,
+     12
+    ],
+    "per_million": 171.1186342592593,
+    "servers_by_limit_A": {
+     "CPU": 90,
+     "RAM": 44,
+     "disk": 54,
+     "placement": 46
+    },
+    "server_binding_A": "CPU",
+    "queue_source": "direct test",
+    "binding_B": null,
+    "gpus_model_min": 10,
+    "gpus_queue_min": 12
+   },
+   "max_qps_under_30k_table": {
+    "A": 58.6,
+    "B": 86.9
+   }
+  },
+  {
+   "arm": "Q+1/prefix128",
+   "scenario": "nominal",
+   "fields": {
+    "retained_K": 128,
+    "certified_K": 128,
+    "gather_max": 128,
+    "judge_max": 128,
+    "repair_bound_m4": 32,
+    "repair_b0_ms": 9.342,
+    "repair_b0_source": "linear between 160 and 320",
+    "repair_term": 0.032829649738658886,
+    "repair_term_24e_common_unit": 0.033578174186778595,
+    "cpu_charged_at_K": 160,
+    "shallow_cpu_ms": 7.199999999999999,
+    "reps": 3,
+    "note": "K128 shallow CPU unmeasured: K160 charged (K320/K160 0.99-1.02)"
+   },
+   "fixed_46_7": {
+    "A": {
+     "qps": 61.99,
+     "binding": "servers (CPU/RAM/disk)",
+     "servers_limit_qps": 61.99,
+     "judge_limit_qps": 71.35
+    },
+    "B": {
+     "qps": 71.35,
+     "binding": "judge",
+     "servers_limit_qps": 92.65,
+     "judge_limit_qps": 71.35
+    }
+   },
+   "50": {
+    "both": [
+     26395.95,
+     46,
+     6
+    ],
+    "per_million": 203.67245370370372,
+    "servers_by_limit_A": {
+     "CPU": 46,
+     "RAM": 40,
+     "disk": 26,
+     "placement": 46
+    },
+    "server_binding_A": "CPU",
+    "queue_source": "direct test",
+    "binding_B": null,
+    "gpus_model_min": 5,
+    "gpus_queue_min": 6
+   },
+   "75": {
+    "both": [
+     30668.909999999996,
+     56,
+     8
+    ],
+    "per_million": 157.76188271604937,
+    "servers_by_limit_A": {
+     "CPU": 56,
+     "RAM": 40,
+     "disk": 38,
+     "placement": 46
+    },
+    "server_binding_A": "CPU",
+    "queue_source": "direct test",
+    "binding_B": null,
+    "gpus_model_min": 6,
+    "gpus_queue_min": 8
+   },
+   "100": {
+    "both": [
+     38311.59,
+     76,
+     9
+    ],
+    "per_million": 147.80706018518518,
+    "servers_by_limit_A": {
+     "CPU": 76,
+     "RAM": 40,
+     "disk": 50,
+     "placement": 46
+    },
+    "server_binding_A": "CPU",
+    "queue_source": "direct test",
+    "binding_B": null,
+    "gpus_model_min": 8,
+    "gpus_queue_min": 9
+   },
+   "max_qps_under_30k_table": {
+    "A": 72.8,
+    "B": 104.7
+   }
+  },
+  {
+   "arm": "Q+1/prefix128",
+   "scenario": "combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143)",
+   "fields": {
+    "retained_K": 128,
+    "certified_K": 128,
+    "gather_max": 128,
+    "judge_max": 128,
+    "repair_bound_m4": 32,
+    "repair_b0_ms": 9.342,
+    "repair_b0_source": "linear between 160 and 320",
+    "repair_term": 0.032829649738658886,
+    "repair_term_24e_common_unit": 0.033578174186778595,
+    "cpu_charged_at_K": 160,
+    "shallow_cpu_ms": 7.199999999999999,
+    "reps": 3,
+    "note": "K128 shallow CPU unmeasured: K160 charged (K320/K160 0.99-1.02)"
+   },
+   "fixed_46_7": {
+    "A": {
+     "qps": 46.65,
+     "binding": "servers (CPU/RAM/disk)",
+     "servers_limit_qps": 46.65,
+     "judge_limit_qps": 48.76
+    },
+    "B": {
+     "qps": 48.76,
+     "binding": "judge",
+     "servers_limit_qps": 71.37,
+     "judge_limit_qps": 48.76
+    }
+   },
+   "50": {
+    "both": [
+     28466.429999999997,
+     50,
+     8
+    ],
+    "per_million": 219.6483796296296,
+    "servers_by_limit_A": {
+     "CPU": 50,
+     "RAM": 44,
+     "disk": 30,
+     "placement": 46
+    },
+    "server_binding_A": "CPU",
+    "queue_source": "direct test",
+    "binding_B": null,
+    "gpus_model_min": 6,
+    "gpus_queue_min": 8
+   },
+   "75": {
+    "both": [
+     37878.51,
+     74,
+     10
+    ],
+    "per_million": 194.8483024691358,
+    "servers_by_limit_A": {
+     "CPU": 74,
+     "RAM": 44,
+     "disk": 44,
+     "placement": 46
+    },
+    "server_binding_A": "CPU",
+    "queue_source": "direct test",
+    "binding_B": null,
+    "gpus_model_min": 8,
+    "gpus_queue_min": 10
+   },
+   "100": {
+    "both": [
+     48024.75000000001,
+     100,
+     12
+    ],
+    "per_million": 185.28067129629633,
+    "servers_by_limit_A": {
+     "CPU": 100,
+     "RAM": 44,
+     "disk": 58,
+     "placement": 46
+    },
+    "server_binding_A": "CPU",
+    "queue_source": "direct test",
+    "binding_B": null,
+    "gpus_model_min": 10,
+    "gpus_queue_min": 12
+   },
+   "max_qps_under_30k_table": {
+    "A": 54.8,
+    "B": 79.5
+   }
+  },
+  {
+   "arm": "Q+3/prefix128",
+   "scenario": "nominal",
+   "fields": {
+    "retained_K": 128,
+    "certified_K": 128,
+    "gather_max": 128,
+    "judge_max": 128,
+    "repair_bound_m4": 32,
+    "repair_b0_ms": 9.342,
+    "repair_b0_source": "linear between 160 and 320",
+    "repair_term": 0.032829649738658886,
+    "repair_term_24e_common_unit": 0.033578174186778595,
+    "cpu_charged_at_K": 160,
+    "shallow_cpu_ms": 9.030000000000001,
+    "reps": 3,
+    "note": "K128 shallow CPU unmeasured: K160 charged (K320/K160 0.99-1.02)"
+   },
+   "fixed_46_7": {
+    "A": {
+     "qps": 50.48,
+     "binding": "servers (CPU/RAM/disk)",
+     "servers_limit_qps": 50.48,
+     "judge_limit_qps": 71.35
+    },
+    "B": {
+     "qps": 71.35,
+     "binding": "judge",
+     "servers_limit_qps": 79.37,
+     "judge_limit_qps": 71.35
+    }
+   },
+   "50": {
+    "both": [
+     26395.95,
+     46,
+     6
+    ],
+    "per_million": 203.67245370370372,
+    "servers_by_limit_A": {
+     "CPU": 46,
+     "RAM": 40,
+     "disk": 30,
+     "placement": 46
+    },
+    "server_binding_A": "CPU",
+    "queue_source": "direct test",
+    "binding_B": null,
+    "gpus_model_min": 5,
+    "gpus_queue_min": 6
+   },
+   "75": {
+    "both": [
+     35808.030000000006,
+     70,
+     8
+    ],
+    "per_million": 184.1976851851852,
+    "servers_by_limit_A": {
+     "CPU": 70,
+     "RAM": 40,
+     "disk": 44,
+     "placement": 46
+    },
+    "server_binding_A": "CPU",
+    "queue_source": "direct test",
+    "binding_B": null,
+    "gpus_model_min": 6,
+    "gpus_queue_min": 8
+   },
+   "100": {
+    "both": [
+     44184.87,
+     92,
+     9
+    ],
+    "per_million": 170.46631944444445,
+    "servers_by_limit_A": {
+     "CPU": 92,
+     "RAM": 40,
+     "disk": 58,
+     "placement": 46
+    },
+    "server_binding_A": "CPU",
+    "queue_source": "direct test",
+    "binding_B": null,
+    "gpus_model_min": 8,
+    "gpus_queue_min": 9
+   },
+   "max_qps_under_30k_table": {
+    "A": 59.3,
+    "B": 90.4
+   }
+  },
+  {
+   "arm": "Q+3/prefix128",
+   "scenario": "combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143)",
+   "fields": {
+    "retained_K": 128,
+    "certified_K": 128,
+    "gather_max": 128,
+    "judge_max": 128,
+    "repair_bound_m4": 32,
+    "repair_b0_ms": 9.342,
+    "repair_b0_source": "linear between 160 and 320",
+    "repair_term": 0.032829649738658886,
+    "repair_term_24e_common_unit": 0.033578174186778595,
+    "cpu_charged_at_K": 160,
+    "shallow_cpu_ms": 9.030000000000001,
+    "reps": 3,
+    "note": "K128 shallow CPU unmeasured: K160 charged (K320/K160 0.99-1.02)"
+   },
+   "fixed_46_7": {
+    "A": {
+     "qps": 37.99,
+     "binding": "servers (CPU/RAM/disk)",
+     "servers_limit_qps": 37.99,
+     "judge_limit_qps": 48.76
+    },
+    "B": {
+     "qps": 48.76,
+     "binding": "judge",
+     "servers_limit_qps": 58.05,
+     "judge_limit_qps": 48.76
+    }
+   },
+   "50": {
+    "both": [
+     32871.39,
+     62,
+     8
+    ],
+    "per_million": 253.63726851851854,
+    "servers_by_limit_A": {
+     "CPU": 62,
+     "RAM": 44,
+     "disk": 34,
+     "placement": 46
+    },
+    "server_binding_A": "CPU",
+    "queue_source": "direct test",
+    "binding_B": null,
+    "gpus_model_min": 6,
+    "gpus_queue_min": 8
+   },
+   "75": {
+    "both": [
+     44485.950000000004,
+     92,
+     10
+    ],
+    "per_million": 228.8371913580247,
+    "servers_by_limit_A": {
+     "CPU": 92,
+     "RAM": 44,
+     "disk": 52,
+     "placement": 46
+    },
+    "server_binding_A": "CPU",
+    "queue_source": "direct test",
+    "binding_B": null,
+    "gpus_model_min": 8,
+    "gpus_queue_min": 10
+   },
+   "100": {
+    "both": [
+     56100.51000000001,
+     122,
+     12
+    ],
+    "per_million": 216.4371527777778,
+    "servers_by_limit_A": {
+     "CPU": 122,
+     "RAM": 44,
+     "disk": 68,
+     "placement": 46
+    },
+    "server_binding_A": "CPU",
+    "queue_source": "direct test",
+    "binding_B": null,
+    "gpus_model_min": 10,
+    "gpus_queue_min": 12
+   },
+   "max_qps_under_30k_table": {
+    "A": 44.6,
+    "B": 67.7
+   }
+  }
+ ]
+}

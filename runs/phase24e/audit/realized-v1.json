@@ -1,0 +1,362 @@
+{
+ "dev/Q/128": {
+  "requests": 6980,
+  "short": 4,
+  "mean_rows": 127.96704871060172,
+  "min_rows": 16
+ },
+ "dev/Q/160": {
+  "requests": 6980,
+  "short": 4,
+  "mean_rows": 159.9487106017192,
+  "min_rows": 16
+ },
+ "dev/Q/224": {
+  "requests": 6980,
+  "short": 5,
+  "mean_rows": 223.9103151862464,
+  "min_rows": 16
+ },
+ "dev/Q/320": {
+  "requests": 6980,
+  "short": 6,
+  "mean_rows": 319.8401146131805,
+  "min_rows": 16
+ },
+ "dev/Q1/128": {
+  "requests": 6980,
+  "short": 4,
+  "mean_rows": 127.9676217765043,
+  "min_rows": 16
+ },
+ "dev/Q1/160": {
+  "requests": 6980,
+  "short": 4,
+  "mean_rows": 159.94928366762178,
+  "min_rows": 16
+ },
+ "dev/Q1/224": {
+  "requests": 6980,
+  "short": 5,
+  "mean_rows": 223.91189111747852,
+  "min_rows": 16
+ },
+ "dev/Q1/320": {
+  "requests": 6980,
+  "short": 5,
+  "mean_rows": 319.84312320916905,
+  "min_rows": 16
+ },
+ "dev/Q2/128": {
+  "requests": 6980,
+  "short": 4,
+  "mean_rows": 127.96776504297995,
+  "min_rows": 16
+ },
+ "dev/Q2/160": {
+  "requests": 6980,
+  "short": 4,
+  "mean_rows": 159.94942693409743,
+  "min_rows": 16
+ },
+ "dev/Q2/224": {
+  "requests": 6980,
+  "short": 4,
+  "mean_rows": 223.91275071633237,
+  "min_rows": 16
+ },
+ "dev/Q2/320": {
+  "requests": 6980,
+  "short": 5,
+  "mean_rows": 319.84398280802293,
+  "min_rows": 16
+ },
+ "dev/Q3/128": {
+  "requests": 6980,
+  "short": 4,
+  "mean_rows": 127.96776504297995,
+  "min_rows": 16
+ },
+ "dev/Q3/160": {
+  "requests": 6980,
+  "short": 4,
+  "mean_rows": 159.94942693409743,
+  "min_rows": 16
+ },
+ "dev/Q3/224": {
+  "requests": 6980,
+  "short": 4,
+  "mean_rows": 223.91275071633237,
+  "min_rows": 16
+ },
+ "dev/Q3/320": {
+  "requests": 6980,
+  "short": 5,
+  "mean_rows": 319.8442693409742,
+  "min_rows": 16
+ },
+ "dev/H/128": {
+  "requests": 6980,
+  "short": 4,
+  "mean_rows": 127.96776504297995,
+  "min_rows": 16
+ },
+ "dev/H/160": {
+  "requests": 6980,
+  "short": 4,
+  "mean_rows": 159.94942693409743,
+  "min_rows": 16
+ },
+ "dev/H/224": {
+  "requests": 6980,
+  "short": 4,
+  "mean_rows": 223.91275071633237,
+  "min_rows": 16
+ },
+ "dev/H/320": {
+  "requests": 6980,
+  "short": 5,
+  "mean_rows": 319.8445558739255,
+  "min_rows": 16
+ },
+ "dl19/Q/128": {
+  "requests": 43,
+  "short": 0,
+  "mean_rows": 128.0,
+  "min_rows": 320
+ },
+ "dl19/Q/160": {
+  "requests": 43,
+  "short": 0,
+  "mean_rows": 160.0,
+  "min_rows": 320
+ },
+ "dl19/Q/224": {
+  "requests": 43,
+  "short": 0,
+  "mean_rows": 224.0,
+  "min_rows": 320
+ },
+ "dl19/Q/320": {
+  "requests": 43,
+  "short": 0,
+  "mean_rows": 320.0,
+  "min_rows": 320
+ },
+ "dl19/Q1/128": {
+  "requests": 43,
+  "short": 0,
+  "mean_rows": 128.0,
+  "min_rows": 320
+ },
+ "dl19/Q1/160": {
+  "requests": 43,
+  "short": 0,
+  "mean_rows": 160.0,
+  "min_rows": 320
+ },
+ "dl19/Q1/224": {
+  "requests": 43,
+  "short": 0,
+  "mean_rows": 224.0,
+  "min_rows": 320
+ },
+ "dl19/Q1/320": {
+  "requests": 43,
+  "short": 0,
+  "mean_rows": 320.0,
+  "min_rows": 320
+ },
+ "dl19/Q2/128": {
+  "requests": 43,
+  "short": 0,
+  "mean_rows": 128.0,
+  "min_rows": 320
+ },
+ "dl19/Q2/160": {
+  "requests": 43,
+  "short": 0,
+  "mean_rows": 160.0,
+  "min_rows": 320
+ },
+ "dl19/Q2/224": {
+  "requests": 43,
+  "short": 0,
+  "mean_rows": 224.0,
+  "min_rows": 320
+ },
+ "dl19/Q2/320": {
+  "requests": 43,
+  "short": 0,
+  "mean_rows": 320.0,
+  "min_rows": 320
+ },
+ "dl19/Q3/128": {
+  "requests": 43,
+  "short": 0,
+  "mean_rows": 128.0,
+  "min_rows": 320
+ },
+ "dl19/Q3/160": {
+  "requests": 43,
+  "short": 0,
+  "mean_rows": 160.0,
+  "min_rows": 320
+ },
+ "dl19/Q3/224": {
+  "requests": 43,
+  "short": 0,
+  "mean_rows": 224.0,
+  "min_rows": 320
+ },
+ "dl19/Q3/320": {
+  "requests": 43,
+  "short": 0,
+  "mean_rows": 320.0,
+  "min_rows": 320
+ },
+ "dl19/H/128": {
+  "requests": 43,
+  "short": 0,
+  "mean_rows": 128.0,
+  "min_rows": 320
+ },
+ "dl19/H/160": {
+  "requests": 43,
+  "short": 0,
+  "mean_rows": 160.0,
+  "min_rows": 320
+ },
+ "dl19/H/224": {
+  "requests": 43,
+  "short": 0,
+  "mean_rows": 224.0,
+  "min_rows": 320
+ },
+ "dl19/H/320": {
+  "requests": 43,
+  "short": 0,
+  "mean_rows": 320.0,
+  "min_rows": 320
+ },
+ "dl20/Q/128": {
+  "requests": 54,
+  "short": 0,
+  "mean_rows": 128.0,
+  "min_rows": 320
+ },
+ "dl20/Q/160": {
+  "requests": 54,
+  "short": 0,
+  "mean_rows": 160.0,
+  "min_rows": 320
+ },
+ "dl20/Q/224": {
+  "requests": 54,
+  "short": 0,
+  "mean_rows": 224.0,
+  "min_rows": 320
+ },
+ "dl20/Q/320": {
+  "requests": 54,
+  "short": 0,
+  "mean_rows": 320.0,
+  "min_rows": 320
+ },
+ "dl20/Q1/128": {
+  "requests": 54,
+  "short": 0,
+  "mean_rows": 128.0,
+  "min_rows": 320
+ },
+ "dl20/Q1/160": {
+  "requests": 54,
+  "short": 0,
+  "mean_rows": 160.0,
+  "min_rows": 320
+ },
+ "dl20/Q1/224": {
+  "requests": 54,
+  "short": 0,
+  "mean_rows": 224.0,
+  "min_rows": 320
+ },
+ "dl20/Q1/320": {
+  "requests": 54,
+  "short": 0,
+  "mean_rows": 320.0,
+  "min_rows": 320
+ },
+ "dl20/Q2/128": {
+  "requests": 54,
+  "short": 0,
+  "mean_rows": 128.0,
+  "min_rows": 320
+ },
+ "dl20/Q2/160": {
+  "requests": 54,
+  "short": 0,
+  "mean_rows": 160.0,
+  "min_rows": 320
+ },
+ "dl20/Q2/224": {
+  "requests": 54,
+  "short": 0,
+  "mean_rows": 224.0,
+  "min_rows": 320
+ },
+ "dl20/Q2/320": {
+  "requests": 54,
+  "short": 0,
+  "mean_rows": 320.0,
+  "min_rows": 320
+ },
+ "dl20/Q3/128": {
+  "requests": 54,
+  "short": 0,
+  "mean_rows": 128.0,
+  "min_rows": 320
+ },
+ "dl20/Q3/160": {
+  "requests": 54,
+  "short": 0,
+  "mean_rows": 160.0,
+  "min_rows": 320
+ },
+ "dl20/Q3/224": {
+  "requests": 54,
+  "short": 0,
+  "mean_rows": 224.0,
+  "min_rows": 320
+ },
+ "dl20/Q3/320": {
+  "requests": 54,
+  "short": 0,
+  "mean_rows": 320.0,
+  "min_rows": 320
+ },
+ "dl20/H/128": {
+  "requests": 54,
+  "short": 0,
+  "mean_rows": 128.0,
+  "min_rows": 320
+ },
+ "dl20/H/160": {
+  "requests": 54,
+  "short": 0,
+  "mean_rows": 160.0,
+  "min_rows": 320
+ },
+ "dl20/H/224": {
+  "requests": 54,
+  "short": 0,
+  "mean_rows": 224.0,
+  "min_rows": 320
+ },
+ "dl20/H/320": {
+  "requests": 54,
+  "short": 0,
+  "mean_rows": 320.0,
+  "min_rows": 320
+ }
+}

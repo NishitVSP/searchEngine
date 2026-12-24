@@ -93,7 +93,9 @@ def bill(arch, view, q, sc, tables):
     disk = sc.get("disk", DISK_GBS)
     depth = arch.get("depth", 160)                      # E26: judged candidates per miss (pairs per miss = depth)
     jm = depth / 160 if "depth" in arch else arch.get("judge_mult", 1.0)
-    coord_ms = arch.get("coord_ms", 2.41 + (2.64 + 2.91) * depth / 160 if "depth" in arch else COORD)
+    # AUDIT-24F §4: decode and selection run over the gathered rows, which can exceed the judged rows (24F); 24E arms
+    # carry no "gather" and keep depth
+    coord_ms = arch.get("coord_ms", 2.41 + (2.64 + 2.91) * arch.get("gather", depth) / 160 if "depth" in arch else COORD)
     ram_floor = 26.50 / sc.get("ram_use", 1.0)
     if view == "A":
         # AX102 only, as view B: the measured RAM per page (V6/V7) is for 128 GB AX102 servers. The cost model's
@@ -142,12 +144,18 @@ def bill(arch, view, q, sc, tables):
     diag["servers_before_placement"] = servers
     if pmin and servers < pmin:
         total += (pmin - servers) * SERVER; servers = pmin
-    qt = arch.get("queue_tables", {}).get(str(thr)) if arch.get("queue_tables") else None   # E20: measured two-stage tables
-    table = {int(k): v for k, v in qt.items()} if qt else tables[(thr, arch.get("host_ms", HOST_FROZEN), arch.get("latency_ms", 0.0))]
     if arch.get("parent_tables"):     # E26: per-parent tables measured for this depth (no arrival scaling)
-        pt = arch["parent_tables"].get(str(thr)) or arch["parent_tables"].get("default")
-        need = robust_gpus({int(k): v for k, v in pt.items()}, 2 * q * (1 - cache)) if pt else None
+        pt = arch["parent_tables"].get(str(thr))
+        if pt is None and arch.get("strict"):   # AUDIT-24F §3: a transfer missing from the evidence fails closed
+            raise KeyError(f"no parent table for transfer {thr} at judge depth {depth}")
+        pt = pt or arch["parent_tables"].get("default")
+        peak = 2 * q * (1 - cache)
+        exact = arch.get("exact_counts", {}).get(f"{thr}|{round(peak, 6)}")   # AUDIT-24F: a direct all-seed test at this rate
+        need = exact if exact else (robust_gpus({int(k): v for k, v in pt.items()}, peak) if pt else None)
+        diag["queue_source"] = "direct test" if exact else "table"
     else:
+        qt = arch.get("queue_tables", {}).get(str(thr)) if arch.get("queue_tables") else None   # E20: measured two-stage tables
+        table = {int(k): v for k, v in qt.items()} if qt else tables[(thr, arch.get("host_ms", HOST_FROZEN), arch.get("latency_ms", 0.0))]
         need = robust_gpus(table, 2 * q * (1 - cache) * jm)   # the proxy: independent 160-row arrivals
     if need is None:
         return None

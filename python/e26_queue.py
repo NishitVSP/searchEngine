@@ -54,13 +54,18 @@ def child_lists(svc, depth):
     return [svc[cs[0]]]
 
 
-def simulate(rows, svc, depth, rate, coord_workers, active, seed, serial):
-    """As e20_queue.simulate (the same arrival and tuple streams first), with parent requests split into children."""
+def simulate(rows, svc, depth, rate, coord_workers, active, seed, serial, pair=None, coord_scale=True):
+    """As e20_queue.simulate (the same arrival and tuple streams first), with parent requests split into children.
+    pair (AUDIT-24F §5): service index per coordinator row (the same qid), so a whole request is drawn; the random
+    streams are drawn as before, so arrivals and coordinator rows are identical to the independent draw."""
     rng = np.random.default_rng(seed)
     t = arrivals(rate, True, rng)                                    # s
     k = rng.integers(0, len(rows), len(t))
     j = rng.integers(0, len(next(iter(svc.values()))), len(t))
-    coord = np.array([rows[i]["coord"] for i in k]) * (depth / 160) / 1e3
+    if pair is not None:
+        j = pair[k]
+    # E20's 160-row coordinator cost scaled by depth / 160; a per-parent capture at this depth (AUDIT-24F §5a) is not
+    coord = np.array([rows[i]["coord"] for i in k]) * ((depth / 160) if coord_scale else 1.0) / 1e3
     oneway = np.array([rows[i]["oneway"] for i in k]) / 1e3
     c_start, c_done = Q.dispatch_fifo(t, coord, coord_workers)
     ready = c_done + oneway
@@ -81,9 +86,9 @@ def passes(r):
 
 
 def _cap(args):
-    rows, svc, depth, w, billed, serial = args
+    rows, svc, depth, w, billed, serial, pair = (args + (None,))[:7]
     def ok(rate):
-        return all(passes(simulate(rows, svc, depth, rate, w, billed - 1, s, serial)) for s in SEEDS)
+        return all(passes(simulate(rows, svc, depth, rate, w, billed - 1, s, serial, pair)) for s in SEEDS)
     if not ok(1.0):
         return billed, 0.0
     lo, hi = 0.0, 300.0
@@ -93,14 +98,25 @@ def _cap(args):
     return billed, round(lo, 2)
 
 
-def table(service, seq, out, depth, max_billed=24, min_billed=4):
-    """{billed GPUs: highest peak parent-miss rate passing every check on all five seeds}, per key and schedule."""
+def pairing(S, rows):
+    """Service index per coordinator row by qid (AUDIT-24F §5); every row must be matched."""
+    at = {q: i for i, q in enumerate(S["qids"])}
+    missing = [r["qid"] for r in rows if r["qid"] not in at]
+    if missing:
+        raise ValueError(f"{len(missing)} coordinator rows have no service request")
+    return np.array([at[r["qid"]] for r in rows])
+
+
+def table(service, seq, out, depth, max_billed=24, min_billed=4, sampling="independent"):
+    """{billed GPUs: highest peak parent-miss rate passing every check on all five seeds}, per key and schedule.
+    sampling "paired" (AUDIT-24F §5) draws the coordinator row and the service lists of the same request."""
     from multiprocessing import Pool
     depth, max_billed, min_billed = int(depth), int(max_billed), int(min_billed)
     S = json.loads(Path(service).read_text())
     rows = Q.tuples(seq)
+    pair = pairing(S, rows) if sampling == "paired" else None
     _, w = Q.coord_workers(50, 0.40)
-    res = {"source": S.get("source"), "depth": depth, "chunks": chunks(depth), "keys": {}}
+    res = {"source": S.get("source"), "depth": depth, "chunks": chunks(depth), "sampling": sampling, "keys": {}}
     with Pool(6) as pool:
         for key, svc in S["keys"].items():
             svc = {(int(c) if str(c).isdigit() else c): v for c, v in svc.items()}
@@ -108,7 +124,7 @@ def table(service, seq, out, depth, max_billed=24, min_billed=4):
                 continue
             kr = {}
             for serial in (False, True):
-                got = pool.map(_cap, [(rows, svc, depth, w, b, serial) for b in range(min_billed, max_billed + 1)])
+                got = pool.map(_cap, [(rows, svc, depth, w, b, serial, pair) for b in range(min_billed, max_billed + 1)])
                 kr["serial" if serial else "fifo"] = {b: v for b, v in got}
             res["keys"][key] = kr
             print(key, depth, json.dumps({n: {b: v for b, v in t.items() if b in (6, 7, 8, 10, 12, 14, 16)} for n, t in kr.items()}), flush=True)

@@ -185,3 +185,17 @@ The H − Q+3 own-ranker gap is still 0.022-0.047 across the sets.
 **Pending jobs:** none.
 
 **Latest verified commit:** the 24E commit recorded in LEDGER.md rows 291-307. CI covers the cost tests (python/test_costs.py, including the 24E disk, rounding and depth regressions).
+
+## Correction (24 Dec 2026, AUDIT-24F)
+
+The tables above are kept as published. [AUDIT-24F.md](AUDIT-24F.md) reconciles them.
+
+1. **§4's half and no-transfer cells were a transcription error.** The committed parent tables give 7/8/8 (160), 10/10/11 (224) and 14/15/16 (320) GPUs at 60 peak misses/s for full / half / no transfer. No price used the wrong cells.
+2. **Depth 160 was priced on E20's queue tables, 224/320 on E26's.**
+   - On E26 at every depth with direct boundaries, the 46+7 judge limit at 160 is 52.72 q/s at the crossing and 52.25 robust, not 53.39.
+   - Q+3/160 still carries 50.04 q/s, CPU-bound.
+3. **Direct all-seed tests at the decision rates** give:
+   - 11 GPUs, not 12, for Q/160 at 100 q/s ($36,711), but not robustly. 12 is kept as the recommendation.
+   - 23, not 22, for depth 320 at 100 q/s.
+4. **Arms that certify 320 and judge 224** now pay 80 repairs at 10.62 ms, not 56 at 9.56 ms: +2 hosts at 75 and 100 q/s.
+5. **No 50 q/s decision changes.** Q+3/160 at $26,697 (46+7), Q+3/320 at $29,539 (48+14) and Q+1/160 under stress at $28,768 (50+9) all stand.

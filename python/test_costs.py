@@ -125,5 +125,67 @@ class Repairs24E(unittest.TestCase):
             self.assertGreaterEqual(b320["total_exact"], b160["total_exact"], view)
 
 
+class Audit24F(unittest.TestCase):
+    """AUDIT-24F §4: retained, certified, gathered and judged rows are separate; repairs follow certified K; a strict arm
+    fails closed on a missing transfer; the 24E path is unchanged."""
+    SWEEP = ROOT / "runs/phase24e/depth/sweep/summary.json"
+
+    def setUp(self):
+        import importlib, os
+        os.environ.update({"FRONTIER_CORRECTED": "1", "FLOOR_BPP": "24.9908", "FLOOR_MODEL": "1.030", "FLOOR_READS": "1.131",
+                           "FRONTIER_PROFILE": "fixed"})
+        importlib.reload(cf)
+        import frontier_24f
+        self.F = frontier_24f
+
+    def tearDown(self):
+        import importlib, os
+        os.environ["FRONTIER_PROFILE"] = "legacy"
+        importlib.reload(cf)
+
+    def test_repair_bounds(self):
+        # follow-up §2B: genuine prefix128, H160, packet reuse, exact-reserve comparison, exact-deep
+        rows = [(128, 32), (160, 40), (160, 40), (320, 80), (320, 80)]
+        self.assertEqual([self.F.repair_bound(k) for k, _ in rows], [b for _, b in rows])
+
+    def _arms(self, tables=None):
+        import frontier_24e as F24
+        meas, unit = F24.measured(self.SWEEP)
+        t = tables or {d: {"2552.6": {b: 20.0 * b for b in range(4, 25)}, "2143.0": {b: 15.0 * b for b in range(4, 25)}}
+                       for d in (128, 160, 224, 320)}
+        return self.F.arms(meas, unit, self.F.b0_at(self.SWEEP), t, {})[0], meas, unit
+
+    def test_certified_not_judge(self):
+        A, _, unit = self._arms()
+        a = A["Q+3/224 (K320)"]
+        self.assertEqual(a["fields"]["repair_bound_m4"], 80)                 # certified K 320, not judge 224 (56)
+        self.assertAlmostEqual(a["fields"]["repair_term_24e_common_unit"], 56 / 953)
+        self.assertAlmostEqual(a["fields"]["repair_term"], 80 / 953 * 10.62 / unit[0])
+        self.assertEqual((a["gather"], a["depth"]), (224, 224))
+        p = A["Q+1/prefix128"]
+        self.assertEqual((p["fields"]["certified_K"], p["fields"]["repair_bound_m4"], p["depth"]), (128, 32, 128))
+
+    def test_gather_drives_coordinator(self):
+        A, _, _ = self._arms()
+        a = dict(A["Q+1/prefix128"], exact_counts={})
+        wide = dict(a, gather=320)                                            # decode 320, judge 128 (24F's shape)
+        for view in ("A", "B"):
+            self.assertGreaterEqual(cf.bill(wide, view, 50, {}, {})["total_exact"], cf.bill(a, view, 50, {}, {})["total_exact"])
+
+    def test_fails_closed(self):
+        A, _, _ = self._arms()
+        a = dict(A["Q+3/160"])
+        with self.assertRaises(KeyError):
+            cf.bill(a, "A", 50, {"thr": 2347.8}, {})                          # half transfer: no table given
+
+    def test_24e_path_unchanged(self):
+        import frontier_24e as F24
+        meas, unit = F24.measured(self.SWEEP)
+        old = F24.archs(meas, unit, {})
+        self.assertNotIn("gather", old["E21-Q3 K320 judge224"])
+        cpu = meas[("E21-Q3", 320)][0]
+        self.assertAlmostEqual(old["E21-Q3 K320 judge224"]["cpu_mult"], (cpu + F24.ROUTER_MS) / unit[0] + 56 / 953)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -11,6 +11,14 @@ Status: **Phase 3 (GitHub part) done: 105M pages on 20 free runners.** Numbers i
 - **Phase 3:** 105M pages as 20 shards on free GitHub runners, in 43 minutes. The laws hold on server CPUs, and waiting for the slowest shard raises p99 only 1.19x. Navigational search broke at this scale (hit@1 0.13).
 - **Navigation fixed at scale:** a separately scored homepage field with site popularity puts the homepage first for 97% of site-name queries over 105M pages. On real Bing queries, link text is what works (MRR@10 2.4x, ordinary queries unharmed). See [NAVIGATION.md](NAVIGATION.md).
 
+**Update, 24 Dec 2026 (24F follow-up: accounting audit)** ([DECISION-REPORT-24F.md](DECISION-REPORT-24F.md), [AUDIT-24F.md](AUDIT-24F.md)):
+- **24F's gates did not run:** its original directive was never received. The corrected 24E choices stand: $26,697 (46+7) at 50 q/s with Q+3/160.
+- **Queue, one definition at every depth:** the fixed 46+7 judge limit is 52.3-52.7 q/s (was 53.4). Q+3 still carries 50.0 q/s, CPU-bound.
+- **Direct all-seed tests at every decision rate:** the feasibility edge is a band about 1.5 misses/s wide. 100 q/s needs 11-12 GPUs at depth 160 and 23 at depth 320.
+- **Repairs:** charged at certified K.
+- **Coordinator:** measured on 1,000 requests at 128-320 rows. It scales at 0.94-0.97 of d/160 and never binds.
+- **Preserved:** the 105M-page Stage 5 and E13h stores, for 90 days.
+
 **Update, 24 Dec 2026 (directive 24E)** ([DECISION-REPORT-24E.md](DECISION-REPORT-24E.md)):
 - **Bill and default:** $26,697/month for 100B pages at 50 q/s on 46 AX102 + 7 GEX45, with the promoted Q+3 routing (E21-Q + 3 ranges).
 - **Quality (complete cohorts):** v1 full dev +0.0116 MRR@10 [+0.0085, +0.0149], DL19 +0.016, DL20 +0.018, DL21 +0.026, DL22 +0.003.
