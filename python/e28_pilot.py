@@ -74,7 +74,7 @@ def reserve_scores(rows):
     return [(sum(overtake(h, rows[i]) for h in anchor), i) for i in range(144, len(rows))]
 
 
-def pilot(merged, qrels, out, first="400", n="400"):
+def pilot(merged, qrels, out, first="0", n="400"):
     M = pickle.load(open(merged, "rb"))
     pos = positives(qrels)
     import numpy as np

@@ -39,6 +39,7 @@ jobs:
             replay) python -B python/e29_fleet.py replay results/replay.json full | tee results/replay.txt ;;
             guard) python -B python/queue25a.py guard results/guard.json | tee results/guard.txt ;;
             e2e) python -B python/e29_fleet.py e2e results/e2e.json | tee results/e2e.txt ;;
+            lost) python -B python/e29_fleet.py lost results/lost.json | tee results/lost.txt ;;
             e2e-heldout) python -B python/e29_fleet.py e2e results/e2e-heldout.json heldout | tee results/e2e-heldout.txt ;;
           esac
       - if: always()

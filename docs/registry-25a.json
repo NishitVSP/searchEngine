@@ -62,21 +62,21 @@
    "study": "E27",
    "outcome": "True-credit oracle MRR gain vs H, train1,600",
    "interval": "+.010 to +.095",
-   "status": "registered"
+   "status": "held"
   },
   {
    "id": "B2",
    "study": "E27",
    "outcome": "Deterministic learned ΔMRR vs P128, validation 400",
    "interval": "−.003 to +.014",
-   "status": "registered"
+   "status": "held"
   },
   {
    "id": "B3",
    "study": "E27",
    "outcome": "Median admitted rows per query from outside H on validation",
    "interval": "5–38",
-   "status": "registered"
+   "status": "held"
   },
   {
    "id": "C1",
@@ -153,7 +153,7 @@
    "study": "E27",
    "outcome": "CPU ratio including merge but excluding evidence and features, vs Q+1/160 production capture",
    "interval": ".99–1.05",
-   "status": "registered"
+   "status": "not measured (shard passes identical by construction; merge not timed)"
   },
   {
    "id": "S2",
@@ -167,7 +167,7 @@
    "study": "E27",
    "outcome": "Physical evidence-read bytes ratio vs Q+1/160, production traces",
    "interval": "1.25–2.25",
-   "status": "registered"
+   "status": "unavailable (no physical I/O counters in the capture)"
   },
   {
    "id": "S4",
@@ -230,14 +230,14 @@
    "study": "25A",
    "outcome": "Actual m4 Q+3 K128/K160 shallow CPU, 105M at 2,946 MiB",
    "interval": ".97–1.04",
-   "status": "registered"
+   "status": "held"
   },
   {
    "id": "P6",
    "study": "25A",
    "outcome": "Actual B0 K128/K160 CPU on that paired session",
    "interval": ".90–1.00",
-   "status": "registered"
+   "status": "held"
   },
   {
    "id": "J1",
@@ -439,6 +439,7 @@
  "rounds": {
   "25A.0": "abf022b",
   "25A.1": "Gate A result; Gates B/C registered (python/e27_bc.py)",
-  "25A.2": "E29, E30 and the queue guard results; scripts/verify.py registered before its runner benchmark"
+  "25A.2": "E29, E30 and the queue guard results; scripts/verify.py registered before its runner benchmark",
+  "25A.4": "Gates B and C passed; v1 test evaluation and Gate D registered"
  }
 }

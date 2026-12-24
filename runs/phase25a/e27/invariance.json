@@ -1,0 +1,7 @@
+{
+ "lists": 200,
+ "pairs": 28800,
+ "max_abs_logit_delta": 3.05521545413967e-05,
+ "top10_order_changes": 0,
+ "passes": true
+}

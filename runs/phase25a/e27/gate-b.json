@@ -1,0 +1,23 @@
+{
+ "queries": 1600,
+ "mrr": {
+  "H160": 0.32601116071428576,
+  "P_all": 0.33354216269841275,
+  "first128": 0.32399181547619044,
+  "oracle1_best_feasible": 0.36849851190476185,
+  "oracle2_true_credit": 0.3673097718253968
+ },
+ "B1_oracle2_minus_H": 0.04129861111111105,
+ "B1_ci95": [
+  0.03399154265873015,
+  0.04903754340277776
+ ],
+ "queries_outside_H_positive_into_top10": 56,
+ "gate_b": {
+  "passes": true,
+  "conditions": {
+   "gain_ge_.010": true,
+   "entries_ge_10": true
+  }
+ }
+}

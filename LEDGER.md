@@ -315,10 +315,15 @@ Key to the "Category" column: **E10** = the original matched-substitution method
 | 323 | Queue guard | J1 160, full, 120/s, smallest verified count from 11 | 11-12 | 12 |  | held | Review | abf022b / 25A.2 |
 | 324 | Queue guard | J2 224, none, 70/s, from 12 | 12-13 | 13 |  | held | Review | abf022b / 25A.2 |
 | 325 | Queue guard | J3 160, 7 GPUs, highest guarded center 59-66 | 60.0-63.5 | 61.5 |  | held | Review | abf022b / 25A.2 |
+| 326 | E27 Gate B | B1 true-credit oracle MRR gain vs H, train 1,600 | +.010 to +.095 | +.0413 |  | held | Review | 36f98dc / 25A.4 |
+| 327 | E27 Gate C | B2 learned ΔMRR vs P128, validation 400 | -.003 to +.014 | +.0119 |  | held | Review | 36f98dc / 25A.4 |
+| 328 | E27 Gate C | B3 median admitted rows from outside H, validation | 5-38 | 25 |  | held | Review | 36f98dc / 25A.4 |
+| 329 | 25A P5 | m4 Q+3 K128/K160 shallow CPU, 105M, 2,946 MiB (paired median, 3 reps) | .97-1.04 | 1.004 |  | held | Review | abf022b / 25A.4 |
+| 330 | 25A P6 | B0 K128/K160 CPU, same session | .90-1.00 | .957 |  | held | Review | abf022b / 25A.4 |
 
 \* The review set the size intervals before the sizes were measured; the sizes were measured before E13.md was committed, in the same commit.
 
-**Totals of evaluated predictions: 325, of which 239 held and 86 missed.** Rows 311-325 are 25A (E27 quoted from 24F, the 25A and overnight forecasts quoted from Astra, category Review). Descriptive (not counted): N04, N06 (a cell seen before registration), D1-D3 (a laptop preview of the runner measurement). Not evaluated: N07 (no host-row trace), N13 (gated off: E30 gate failed), N14 (optional, not run). Rows 308-310 are the AUDIT-24F boundary forecasts (quoted from the 24F follow-up, category Review): 3 held. The original 24F directive's 23 forecasts are not registered here: that file was never received. Rows 239-290 are the 24 Dec round (24D): 37 held, 15 missed. Rows 291-307 are 24E (forecasts quoted from the directive, category Review): 17 held, 0 missed. Code facts (A1-A3, X1) and the regression invariant R1 are not counted.
+**Totals of evaluated predictions: 330, of which 244 held and 86 missed.** Rows 311-330 are 25A (E27 quoted from 24F, the 25A and overnight forecasts quoted from Astra, category Review). Descriptive (not counted): N04, N06 (a cell seen before registration), D1-D3 (a laptop preview of the runner measurement). Not evaluated: N07 (no host-row trace), N13 (gated off: E30 gate failed), N14 (optional, not run). Rows 308-310 are the AUDIT-24F boundary forecasts (quoted from the 24F follow-up, category Review): 3 held. The original 24F directive's 23 forecasts are not registered here: that file was never received. Rows 239-290 are the 24 Dec round (24D): 37 held, 15 missed. Rows 291-307 are 24E (forecasts quoted from the directive, category Review): 17 held, 0 missed. Code facts (A1-A3, X1) and the regression invariant R1 are not counted.
 - Rows 1-115: 89 held.
 - This round's rows 116-238: 81 of 123 held. They cover E13h, E15, E16, E17 (with its capped run), E18 and E19, with Astra's predictions marked Review.
 - Most of this round's misses are results better than predicted: E17's CPU savings, E13h's timings and E15's dev gain.

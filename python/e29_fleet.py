@@ -416,5 +416,40 @@ def e2e(out, mode="screen"):
         print(r["hosts"], r["schedule"], r["view"], r["seed"], round(r["first_p99"]), round(r["e2e_p99"]), round(r["late_500"], 4), flush=True)
 
 
+# ----------------------------------------------------------------------------- E29c.4 one lost index host (25A.4)
+def lost_host_plan(plan, copies, lost):
+    """Every shard whose turn sends it to the lost host goes to its other replica (message sets recomputed)."""
+    out = []
+    for row in plan:
+        out.append(tuple(c[1] if h == lost and c[0] == lost else c[0] if h == lost else h for h, c in zip(row, copies)))
+    assert all(lost not in r for r in out)
+    return out
+
+
+def lost_cell(args):
+    hosts, sched, view, seed, W, lost = args
+    arr = arrivals_for(seed)
+    copies, plan = make_plan(N_SHARDS, hosts // 2, rotate=(sched == "B"))
+    lp = lost_host_plan(plan, copies, lost)
+    done, effort = cpu_replay(arr, lp, [W] * len(arr), smt=SMT)
+    cut = len(arr) // 10
+    s = sorted(1000 * (d - t) for d, t in zip(done[cut:], arr[cut:]))
+    return {"hosts": hosts, "schedule": sched, "view": view, "seed": seed, "lost": lost, "p99": s[max(0, ceil(len(s) * .99) - 1)],
+            "max_host_util": max(effort) / 1800.0, "mean_fanout": sum(len(set(r)) for r in lp) / len(lp)}
+
+
+def lost(out):
+    """Host 0 (heavy, bank 0) and host 23 (bank 1) lost; rotation and alternating banks; 46/48/54 hosts; both views."""
+    from multiprocessing import Pool
+    W = work_per_miss()
+    todo = [(h, sc, v, seed, W[("Q+3/160", v)], l) for seed in SEEDS for v in ("A", "B") for h in (46, 48, 54)
+            for sc in ("A", "B") for l in (0, h // 2)]
+    with Pool(4) as pool:
+        res = pool.map(lost_cell, todo)
+    Path(out).write_text(json.dumps({"cells": res}, indent=1))
+    for r in res:
+        print(r["hosts"], r["schedule"], r["view"], r["seed"], r["lost"], round(r["p99"]), round(r["max_host_util"], 3), flush=True)
+
+
 if __name__ == "__main__":
-    {"checks": checks, "bound": bound, "replay": replay, "e2e": e2e}[sys.argv[1]](*sys.argv[2:])
+    {"checks": checks, "bound": bound, "replay": replay, "e2e": e2e, "lost": lost}[sys.argv[1]](*sys.argv[2:])
