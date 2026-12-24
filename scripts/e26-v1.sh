@@ -26,7 +26,7 @@ done
 for s in dev dl19 dl20; do $PY python/e26_matrix.py pairs $ROOT $OUT $s | tail -1; $PY python/e26_matrix.py pairs $ROOT1 $OUT $s | tail -1; done | tee -a $ROOT/e26-v1.log
 $PY python/e26_matrix.py texts $OUT $M/passages.jsonl.zst | tee -a $ROOT/e26-v1.log
 df -h / | tail -1 | tee -a $ROOT/e26-v1.log
-PARTS=16
+PARTS=48   # ~85k pairs per part keeps the judge under ~1 GB of token lists in WSL
 for p in $(seq 0 $((PARTS - 1))); do
   [ -s $OUT/judge-$p.tsv ] && continue
   ( cd python && JUDGE_DEVICE=cuda JUDGE_BATCH=128 $PY e19v2.py judge $OUT $OUT/texts.jsonl $p $PARTS 2>&1 | grep -v -i warn | tail -1 ) | tee -a $ROOT/e26-v1.log
