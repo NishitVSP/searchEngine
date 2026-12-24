@@ -49,6 +49,7 @@ class Shard:
         self.unit = json.loads((HOME / f"se-runs/e23b-v1/p{s}/idx/meta.json").read_text())["score_unit"]
         self.docs = json.loads((HOME / f"se-runs/e23b-v1/p{s}/idx/meta.json").read_text())["docs"]
         self.q = queue.Queue()
+        self.stale = 0
         threading.Thread(target=self._reader, daemon=True).start()
 
     def _reader(self):
@@ -62,16 +63,18 @@ class Shard:
                 self.p.stdin.write(json.dumps(req) + "\n"); self.p.stdin.flush()
             except (BrokenPipeError, OSError) as e:
                 raise RuntimeError(f"shard write failed: {e}")
-            try:
-                line = self.q.get(timeout=TIMEOUT_S)
-            except queue.Empty:
-                raise RuntimeError("shard timeout")
-            if line is None:
-                raise RuntimeError("shard exited")
-            r = json.loads(line)
-            if r.get("id") != req["id"]:
-                raise RuntimeError("reply for another request")
-            return r
+            deadline = time.perf_counter() + TIMEOUT_S
+            while True:
+                try:
+                    line = self.q.get(timeout=max(0.0, deadline - time.perf_counter()))
+                except queue.Empty:
+                    raise RuntimeError("shard timeout")
+                if line is None:
+                    raise RuntimeError("shard exited")
+                r = json.loads(line)
+                if r.get("id") == req["id"]:
+                    return r
+                self.stale += 1          # a late reply to an abandoned request is discarded
 
 
 def load_inputs(sets):
@@ -89,8 +92,11 @@ def load_inputs(sets):
             for l in open(w / "budgets-q1.tsv"):
                 q, b = l.rstrip("\n").split("\t")
                 budget[(s, q, sh)] = int(b)
-    pools = {s: json.loads((E27 / s / "pools.json").read_text())["pools"]["P"] for s in sets}
-    return qtext, route, budget, pools
+    pools, heads = {}, {}
+    for s in sets:
+        P = json.loads((E27 / s / "pools.json").read_text())["pools"]
+        pools[s], heads[s] = P["P"], P["X"]          # X[:160] is the offline exact certified head
+    return qtext, route, budget, pools, heads
 
 
 def retrieve(shards, s, q, t, route, budget, rid):
@@ -157,12 +163,28 @@ class Judge:
         D = json.loads((E27 / "judge/df.json").read_text())
         self.N, self.df = D["n_docs"], D["df"]
         self.text = {}
+        self.mode = os.environ.get("LIVE_JUDGE", "fp32")
+        if self.mode == "fp16opt":       # the costed serving judge: E16-opt, fp16, len8 padding, compiled, one batch of 160
+            import e16
+            self.e16 = e16
+            self.j16 = e16.Judge("vec+pad=len8+b=160+compile", {"sdpa": e16.load_model()})
+            self.precompile_s = self.j16.precompile(rows_set=(160,))
 
     def load_texts(self, need):
+        """The materialized evidence: the first 240 token ids of each candidate's text (as the judge reads them)."""
+        ids, txt = [], []
         for l in open(E27 / "judge/texts.jsonl", encoding="utf-8"):
             o = json.loads(l)
             if str(o["id"]) in need:
-                self.text[str(o["id"])] = o["text"][:12000]
+                ids.append(str(o["id"])); txt.append(o["text"][:12000])
+                if len(txt) == 4096:
+                    self._tok(ids, txt); ids, txt = [], []
+        if txt:
+            self._tok(ids, txt)
+
+    def _tok(self, ids, txt):
+        for d, x in zip(ids, self.tok(txt, add_special_tokens=False)["input_ids"]):
+            self.text[d] = np.asarray(x[:240], dtype=np.uint16)
 
     def score(self, s, q, t, docs):
         e13, tok = self.e13, self.tok
@@ -173,12 +195,18 @@ class Judge:
         sdf = self.df.get(f"{s}\t{q}", {})
         qidf = {st: e13.bm25_idf(sdf.get(st, 1), self.N) for w in e13.lex_tokens(t) if w not in e13.STOP for st in [e13.STEM.stemWord(w)]}
         qi = tok(t, add_special_tokens=False)["input_ids"][:29]
-        enc = tok([self.text[d] for d in docs], add_special_tokens=False)["input_ids"]
         rows = []
-        for x in enc:
-            x = x[:240]
+        for d in docs:
+            x = self.text[d].tolist()
             di = list(e13.lead_plus_evidence(tok.convert_ids_to_tokens(x), x, qidf, self.sep)[0]) if len(x) > 192 else x
             rows.append([tok.cls_token_id] + qi + [tok.sep_token_id] + di + [tok.sep_token_id])
+        if self.mode == "fp16opt":
+            t1 = time.perf_counter()
+            dis = [r[len(qi) + 2:-1] for r in rows]
+            req = self.e16.Req({"set": s, "qid": q, "keys": docs, "q": qi, "docs": dis})
+            lg = self.j16.score(req).tolist()
+            t2 = time.perf_counter()
+            return lg, {"assemble_ms": (t1 - t0) * 1e3, "gpu_ms": (t2 - t1) * 1e3}
         n = max(len(r) for r in rows)
         ids = np.zeros((len(rows), n), dtype=np.int64); ty = np.zeros_like(ids); m = np.zeros_like(ids)
         for j, r in enumerate(rows):
@@ -201,12 +229,19 @@ def workload():
     return warm, val
 
 
-def run(rate, seed, out):
-    rate, seed = float(rate), int(seed)
-    qtext, route, budget, pools = load_inputs(["t2ktrain", "t2kval"])
+def run(out_dir, *cells):
+    """cells: RATE:SEED ... ; inputs and evidence load once, shard servers start fresh for each cell."""
+    qtext, route, budget, pools, heads = load_inputs(["t2ktrain", "t2kval"])
     warm, val = workload()
     judge = Judge(["t2ktrain", "t2kval"])
-    judge.load_texts({d for s, q in warm + val for d in pools[s][q][:160]})
+    judge.load_texts({d for s, q in warm + val for d in pools[s][q][:160] + heads[s][q][:160]})
+    Path(out_dir).mkdir(parents=True, exist_ok=True)
+    for c in cells:
+        rate, seed = c.split(":")
+        one_run(float(rate), int(seed), Path(out_dir) / f"live-{rate}-{seed}.json", qtext, route, budget, heads, judge, warm, val)
+
+
+def one_run(rate, seed, out, qtext, route, budget, heads, judge, warm, val):
     shards = [Shard(i) for i in range(SHARDS)]
     offline = {}
     for l in open(E27 / "judge/judge.tsv"):
@@ -263,7 +298,7 @@ def run(rate, seed, out):
         sh.p.stdin.close(); sh.p.wait(timeout=10)
     scored = [done.get(i, {"error": "missing"}) for i in range(len(warm), len(reqs))]
     ok = [r for r in scored if "error" not in r]
-    head_mismatch = sum(r["head"] != pools["t2kval"][r["qid"]][:160] for r in ok)
+    head_mismatch = sum(r["head"] != heads["t2kval"][r["qid"]][:160] for r in ok)
     order_mismatch, worst = 0, 0.0
     for r in ok:
         z = [offline[(r["qid"], d)] for d in r["head"]]
@@ -278,22 +313,59 @@ def run(rate, seed, out):
            "p99_over_median": pct(.99) / pct(.5), "within_1s": sum(c <= 1000 for c in cl) / len(cl),
            "stage_ms_mean": {k: float(np.mean([r[k] for r in ok])) for k in ("queue_ms", "shallow_ms", "repair_ms", "assemble_ms", "gpu_ms", "retrieval_ms")},
            "repairs_mean": float(np.mean([r["repairs"] for r in ok])),
-           "throughput_rps": len(scored) / ((max(start + a for a in sched) - start) + 1e-9),
+           "offered_rps": len(reqs) / sched[-1], "stale_replies": sum(sh.stale for sh in shards),
            "labels": {"routing": "precomputed (E21-Q LightGBM, offline)", "evidence": "materialized candidate subset",
-                      "judge": "real MiniLM-L6 fbf9045 fp32 on the laptop RTX 3050", "network": "pipes on one machine"}}
+                      "judge": ("real MiniLM-L6 fbf9045 fp32 eager on the laptop RTX 3050" if judge.mode == "fp32" else
+                                "real MiniLM-L6 fbf9045 fp16 E16-opt (len8, compiled) on the laptop RTX 3050; logit checks are against the fp32 offline cache"),
+                      "network": "pipes on one machine", "evidence_store": "first 240 token ids per candidate, materialized subset",
+                      "judge_mode": judge.mode}}
     Path(out).write_text(json.dumps(res, indent=1))
-    print(json.dumps(res, indent=1))
+    print(json.dumps({k: res[k] for k in ("rate", "seed", "errors", "head_mismatch", "top10_order_mismatch", "max_logit_delta_vs_offline",
+                                          "client_ms", "within_1s")}), flush=True)
+
+
+def smoke(n, out):
+    """Training-query check before the registered runs: n warm-up requests through retrieval + judge, closed loop."""
+    n = int(n)
+    qtext, route, budget, pools, heads = load_inputs(["t2ktrain"])
+    warm, _ = workload()
+    warm = warm[:n]
+    judge = Judge(["t2ktrain"])
+    judge.load_texts({d for s, q in warm for d in heads[s][q][:160]})
+    shards = [Shard(i) for i in range(SHARDS)]
+    offline = {}
+    want = {q for _, q in warm}
+    for l in open(E27 / "judge/judge.tsv"):
+        s, q, d, z = l.split()
+        if s == "t2ktrain" and q in want:
+            offline[(q, d)] = float(z)
+    res = {"n": n, "head_mismatch": 0, "max_logit_delta": 0.0, "ms": []}
+    for i, (s, q) in enumerate(warm):
+        t0 = time.perf_counter()
+        head, st = retrieve(shards, s, q, qtext[(s, q)], route, budget, i)
+        lg, js = judge.score(s, q, qtext[(s, q)], head)
+        res["ms"].append(round((time.perf_counter() - t0) * 1e3, 2))
+        res.setdefault("stages", []).append({**st, **js})
+        res["head_mismatch"] += head != heads[s][q][:160]
+        z = [offline.get((q, d)) for d in head]
+        if None not in z:
+            res["max_logit_delta"] = max(res["max_logit_delta"], max(abs(a - b) for a, b in zip(lg, z)))
+    for sh in shards:
+        sh.p.stdin.close(); sh.p.wait(timeout=10)
+    Path(out).write_text(json.dumps(res, indent=1))
+    print(json.dumps({k: res[k] for k in ("n", "head_mismatch", "max_logit_delta")}), "ms p50", float(np.median(res["ms"])),
+          {k: round(float(np.median([x[k] for x in res["stages"]])), 1) for k in res["stages"][0]})
 
 
 def faults(out):
     """A stalled shard (SIGSTOP) and a killed shard: the request must fail explicitly, never return a partial ranking."""
-    qtext, route, budget, pools = load_inputs(["t2kval"])
-    _, val = workload()
+    qtext, route, budget, pools, heads = load_inputs(["t2ktrain"])
+    warm, _ = workload()
     shards = [Shard(i) for i in range(SHARDS)]
-    s, q = val[0]
+    s, q = warm[0]
     res = {}
     head, _ = retrieve(shards, s, q, qtext[(s, q)], route, budget, 1)
-    res["healthy_equals_offline"] = head == pools[s][q][:160]
+    res["healthy_equals_offline"] = head == heads[s][q][:160]
     os.kill(shards[3].p.pid, signal.SIGSTOP)
     try:
         retrieve(shards, s, q, qtext[(s, q)], route, budget, 2); res["stalled"] = "returned a ranking (FAIL)"
@@ -316,4 +388,4 @@ def faults(out):
 
 
 if __name__ == "__main__":
-    {"run": run, "faults": faults}[sys.argv[1]](*sys.argv[2:])
+    {"run": run, "faults": faults, "smoke": smoke}[sys.argv[1]](*sys.argv[2:])

@@ -325,3 +325,24 @@ Code: [python/live160.py](python/live160.py) and `se e17-serve` (crates/se/src/m
 - Network is pipes on one machine.
 - There is no frame/CRC layer: the judge is in-process.
 - This is not the Rust E20 coordinator path. That path, and the two-child 224/320 path, remain unbuilt.
+
+### 25A.6b addendum, before any validation request runs (training-query checks only so far)
+
+**Pre-run checks, training ids only.**
+- **Faults:** a stalled shard and a killed shard both give explicit errors; the healthy head equals the offline head.
+- **Smoke, 40 warm-up ids, closed loop, fp32:**
+  - certified heads identical 40/40;
+  - logits within 6.3e-6 of the offline cache;
+  - p50 296 ms, of which GPU 275 ms and shallow + repair 12 ms.
+
+**Coordinator changes since a166199.** Neither changes a ranking.
+- A late reply to an abandoned request is discarded rather than mistaken for the current one.
+- Evidence is held as each candidate's first 240 token ids (what the judge reads) rather than raw text.
+
+**Second arm, descriptive only.** L1 and L2 are decided on the registered fp32 arm alone; this arm carries no forecast.
+- **Why add it:** the registered fp32 eager judge is the quality reference, but it is not the judge the bill prices.
+- **What it uses:** the costed E16-opt judge (fp16, len8 padding, compiled, one batch of 160; 91 ms on the 40 smoke ids).
+- **How it runs:** the same workload, seeds, rates and checks.
+- **What it reports:** its logits are compared with the fp32 cache (expected about 1e-2), as are its top-ten orders.
+
+**Run order:** fp32 at 2:7, 2:8, 2:9, 5:7, 5:8, 5:9; then fp16opt at the same cells.
