@@ -131,7 +131,15 @@
  "depth_selection": {
   "data": "train2k validation 400 (E15 seed 1515 positions 0-399), Q+3, v1 14 shards",
   "rule": "smallest of 192/224/256 recovering >= 70% of the 160->320 validation MRR@10 gain if that gain >= .003, else 224",
-  "locked": null
+  "locked": 224,
+  "validation_mrr10": {
+   "160": 0.31351,
+   "192": 0.31617,
+   "224": 0.32653,
+   "256": 0.32925,
+   "320": 0.33074
+  },
+  "backend": "laptop RTX 3050, fp32"
  },
  "E26c": {
   "forecasts": {
