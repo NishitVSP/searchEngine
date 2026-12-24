@@ -1,0 +1,214 @@
+name: e26ladder
+
+# E26b scale check (E26.md, directive 24E §5.8): the e19v2ladder subsets (3M and 10M MS MARCO v2 passages: every judged
+# passage plus a seeded random sample; 14 shards each), with Q (E21-Q), Q+3 and H at exact local top 320 on frozen
+# domains, merged by python/e26_matrix.py; 160 and the locked 224 cut from one list; each size judged with its own
+# corpus statistics. Descriptive slopes over 3M, 10M and 138M (e26v2) with the judged-enrichment limitation.
+#   gh workflow run e26ladder
+on:
+  workflow_dispatch:
+    inputs:
+      shards:
+        default: "14"
+      files_per_shard:
+        default: "5"
+      sizes:
+        default: "3000000 10000000"
+      judges:
+        default: "6"
+
+permissions:
+  contents: read
+
+env:
+  URL: https://msmarco.z22.web.core.windows.net/msmarcoranking/msmarco_v2_passage.tar
+
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    outputs:
+      shards: ${{ steps.matrix.outputs.shards }}
+      judges: ${{ steps.matrix.outputs.judges }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install ir_datasets numpy
+      - run: python python/e7_v2.py topics topics
+      - run: python python/e7f_runner.py members "$URL" topics/members.json
+      - id: matrix
+        run: |
+          echo "shards=$(python -c 'import sys,json; print(json.dumps(list(range(int(sys.argv[1])))))' ${{ inputs.shards }})" >> "$GITHUB_OUTPUT"
+          echo "judges=$(python -c 'import sys,json; print(json.dumps(list(range(int(sys.argv[1])))))' ${{ inputs.judges }})" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: e26l-topics
+          path: topics
+          retention-days: 14
+
+  shard:
+    needs: setup
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(needs.setup.outputs.shards) }}
+    steps:
+      - run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL; df -h / /mnt || true
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy lightgbm
+      - uses: Swatinem/rust-cache@v2
+      - uses: actions/download-artifact@v4
+        with:
+          name: e26l-topics
+          path: topics
+      - name: Fetch; per size, index, route, choose budgets, search every budget
+        run: |
+          set -euo pipefail
+          if [ -d /mnt ] && [ "$(df --output=avail /mnt | tail -1)" -gt "$(df --output=avail "$HOME" | tail -1)" ]; then
+            sudo mkdir -p /mnt/work && sudo chown "$USER" /mnt/work && W=/mnt/work
+          else
+            W="$HOME/work"; mkdir -p "$W"
+          fi
+          i=${{ matrix.shard }}; first=$(( i * ${{ inputs.files_per_shard }} ))
+          python python/e7f_runner.py shard "$URL" topics/members.json "$first" ${{ inputs.files_per_shard }} topics "$W/data" ${{ inputs.sizes }}
+          cargo build --release -q -p se
+          SE=target/release/se
+          for size in ${{ inputs.sizes }}; do
+            L=n$size; R="results/shard-$i/$L"; RT="$W/rt-$L"; mkdir -p "$R/runs" "$RT"
+            rm -rf "$W/idx0" "$W/idx"
+            "$SE" index --corpus "$W/data/sub-$size.jsonl.zst" --out "$W/idx0" --threads "$(nproc)" --field text:1:0.4 > /dev/null
+            "$SE" rewrite --index "$W/idx0" --out "$W/idx" --order bp --threads "$(nproc)" > "$R/index.json"
+            rm -rf "$W/idx0"
+            cp runs/phase10-e10/router/router.lgb "$RT/"
+            for s in dl21 dl22; do
+              cp "topics/$s.tsv" "$RT/$s.tsv"
+              "$SE" route-features --index "$W/idx" --queries "$RT/$s.tsv" --ranges 64 --out "$RT/$s.feat.jsonl" --threads "$(nproc)" > /dev/null
+              "$SE" e10-analyze --index "$W/idx" --queries "$RT/$s.tsv" --out "$RT/$s.qt.jsonl"
+            done
+            docs=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["docs"])' "$R/index.json")
+            for s in dl21 dl22; do
+              awk 'NR==FNR { j[$1] = 1; next } ($1 in j)' topics/$s.qrels "$RT/$s.tsv" > "$RT/$s.a.tsv" && mv "$RT/$s.a.tsv" "$RT/$s.tsv"
+            done
+            python python/e19v2.py budgets "$RT" "$docs" dl21 dl22 | tee "$R/budgets-stdout.json"
+            for s in dl21 dl22; do
+              X="$R/x/$s"; mkdir -p "$X"; cp "$W/idx/meta.json" "$X/"; cp "$RT/$s.qt.jsonl" "$X/q.qt.jsonl"
+              awk '{print $1 "\t" $2 + 3}' "$RT/budgets-Q-$s.tsv" > "$RT/budgets-Q3-$s.tsv"
+              for arm in Q Q3 H; do
+                case $arm in Q) B="--budget 4 --budgets $RT/budgets-Q-$s.tsv" ;; Q3) B="--budget 4 --budgets $RT/budgets-Q3-$s.tsv" ;; H) B="--budget 0" ;; esac
+                "$SE" e17-shard --index "$W/idx" --queries "$RT/$s.tsv" --route "$RT/$s.route" --ranges 64 $B --m 16 --k 320 --reps 1 --only b0 \
+                  --out "$X/b0-$arm.jsonl" > /dev/null
+                python python/e26_matrix.py trec "$X/b0-$arm.jsonl" "$R/runs/$arm-$s.trec"
+              done
+            done
+            cp "$RT"/budgets-*.tsv "$RT"/budgets.json "$R/"
+            rm -rf "$W/idx"
+          done
+          python python/e7_v2.py texts "$W/data/part.jsonl.zst" "results/shard-$i/texts.jsonl" results/shard-$i/n*/runs/*.trec
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e26l-shard-${{ matrix.shard }}
+          path: results/shard-${{ matrix.shard }}
+          retention-days: 14
+
+  gather:
+    needs: [setup, shard]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy
+      - uses: actions/download-artifact@v4
+        with:
+          name: e26l-topics
+          path: topics
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: e26l-shard-*
+          path: shards
+      - run: |
+          set -euo pipefail
+          cat shards/*/texts.jsonl > all-texts.jsonl
+          for size in ${{ inputs.sizes }}; do
+            L=n$size; MX=mx-$L; O=out-$L; mkdir -p $MX $O
+            for s in dl21 dl22; do
+              awk 'NR==FNR { j[$1] = 1; next } ($1 in j)' topics/$s.qrels topics/$s.tsv > $MX/$s.tsv
+              for d in shards/*/; do n=${d%/}; n=${n##*-}; mkdir -p $MX/$s/x/$n; cp $d/$L/x/$s/* $MX/$s/x/$n/; done
+              python python/e26_matrix.py merge $MX $s 14 Q Q3 H | tee -a $O/merge.log
+              cp topics/$s.qrels $O/
+            done
+            python python/e26_matrix.py pairs $MX $O dl21 dl22 | tee -a $O/merge.log
+            cp all-texts.jsonl $O/
+            mkdir -p $O/mx; for s in dl21 dl22; do mkdir -p $O/mx/$s; cp $MX/$s/pools.json $O/mx/$s/; cp $MX/$s.tsv $O/mx/; done
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: e26l-merged
+          path: out-*
+          retention-days: 14
+
+  judge:
+    needs: [setup, gather]
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        size: [3000000, 10000000]
+        part: [0, 1, 2]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy transformers snowballstemmer && pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - uses: actions/download-artifact@v4
+        with:
+          name: e26l-merged
+          path: m
+      - run: python python/e19v2.py judge m/out-n${{ matrix.size }} m/out-n${{ matrix.size }}/all-texts.jsonl ${{ matrix.part }} 3
+      - uses: actions/upload-artifact@v4
+        with:
+          name: e26l-judge-${{ matrix.size }}-${{ matrix.part }}
+          path: m/out-n${{ matrix.size }}/judge-${{ matrix.part }}.tsv
+          retention-days: 14
+
+  score:
+    needs: [judge]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy
+      - uses: actions/download-artifact@v4
+        with:
+          name: e26l-merged
+          path: m
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: e26l-judge-*
+          path: jd
+      - run: |
+          set -euo pipefail
+          mkdir -p res
+          for size in ${{ inputs.sizes }}; do
+            O=m/out-n$size; mkdir -p ev-$size
+            cat jd/e26l-judge-$size-*/judge-*.tsv > ev-$size/judge-0.tsv
+            for s in dl21 dl22; do python python/e26_matrix.py evaluate $O/mx ev-$size $s $O/$s.qrels tag=n$size | tee -a res/report.txt; done
+            cp ev-$size/eval-*.json ev-$size/perquery-*.json.gz res/; cp $O/merge.log res/merge-n$size.log
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: e26l-results
+          path: res
+          retention-days: 30
