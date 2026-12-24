@@ -47,6 +47,10 @@ def archs():
              "coord_ms": 2.41 + 2 * (2.64 + 2.91)},
         "m4b: m4+C2 with the larger routing budget Q+3 (v1: dev +0.0125, DL19 +0.016, DL20 +0.018; v2: DL21 +0.027, DL22 +0.002; measured on the merged shard: CPU x1.353, reads x1.280)":
             {"cpu_mult": (c4 / B0_MS) * 1.353 + BOUND4, "read_mb": r4 * 1.280 + BOUND4 * B0_MB, "queue_tables": qt},
+        "m4b1: m4+C2 with Q+1 (v1: dev +0.0056, DL19 +0.005, DL20 +0.010; merged shard: CPU x1.132, reads x1.102)":
+            {"cpu_mult": (c4 / B0_MS) * 1.132 + BOUND4, "read_mb": r4 * 1.102 + BOUND4 * B0_MB, "queue_tables": qt},
+        "m4b2: m4+C2 with Q+2 (v1: dev +0.0113, DL19 +0.007, DL20 +0.016; merged shard: CPU x1.248, reads x1.185)":
+            {"cpu_mult": (c4 / B0_MS) * 1.248 + BOUND4, "read_mb": r4 * 1.185 + BOUND4 * B0_MB, "queue_tables": qt},
         "m4b320: m4+C2, Q+3 + judge depth 320 (D8; Q+3 measured x1.353 CPU, x1.280 reads; K = 320 CPU +20% labelled; 2x judge and evidence)":
             {"cpu_mult": (c4 / B0_MS) * 1.353 * 1.20 + BOUND4, "read_mb": r4 * 1.280 + BOUND4 * B0_MB, "queue_tables": qt,
              "judge_mult": 2.0, "coord_ms": 2.41 + 2 * (2.64 + 2.91)},

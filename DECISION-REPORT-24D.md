@@ -17,6 +17,7 @@ Written 23-24 Dec 2026 (UTC), while Astra was away. The directive is [docs/astra
 - **Combined** (larger budget + depth 320, D8): on v2 at 138M it reaches DL21 0.650 and DL22 0.495, against the whole-shard ranker's 0.660 and 0.503, about 0.01 from own-ranker parity.
   - With Q+3's cost measured on the production shard (CPU ×1.353, reads ×1.28, p99 ×1.34-1.43), it costs **$31,873 (56 + 12)** at 50 q/s. That is over $30k, and under $30k only up to 46 q/s.
   - **Q+3 alone stays free at 50 q/s** ($26,697, 46 + 7) and dominates Q there. It is not robust to the combined stress ($33,172).
+  - **Q+1** (dev +0.0056, DL19 +0.005, DL20 +0.010; CPU ×1.132) is the largest budget that stays under $30k in the combined stress ($29,502). It dominates Q in both cases.
 - The larger budget passed its v2 transfer test: DL21 +0.0265, DL22 +0.002.
 - The E21-λ controls (penalties × 0.5 and × 0.75) do not beat the flat +3 rule.
 
@@ -230,6 +231,8 @@ The fleet must satisfy both cost views, with the reliability contract throughout
 | m16, fixed | $26,697 | $35,375 | $44,354 | 60.4 / 60.4 | $30,970 | 206 / 171 |
 | m4+C2 + judge depth 320, fixed (D7 quality; K = 320 shard CPU assumed +20%) | $28,203 (46+12) | $35,280 | | 61.1 / 80.9 | $32,776 | 218 / |
 | **m4+C2 + Q+3 budget, fixed** (v1: dev +0.0125, DL19 +0.016, DL20 +0.018; v2: DL21 +0.027, DL22 +0.002; production CPU ×1.353) | **$26,697 (46+7)** | $36,109 | | 59.4 / 87.6 | $33,172 | 206 / |
+| m4+C2 + Q+1 budget, fixed (v1: dev +0.0056; CPU ×1.132) | $26,697 (46+7) | $31,704 | | 67.8 / 99.8 | **$29,502** | 206 / |
+| m4+C2 + Q+2 budget, fixed (v1: dev +0.0113; CPU ×1.248) | $26,697 (46+7) | $33,907 | | 64.1 / 93.1 | $30,970 | 206 / |
 | m4+C2 + Q+3 + judge depth 320, fixed (v2: DL21 0.650, DL22 0.495; K = 320 CPU +20% labelled) | $31,873 (56+12) | $42,622 | | 46.1 / 69.0 | $39,384 | 246 / |
 
 **Binding resources:**
@@ -243,7 +246,7 @@ The quality axis is unchanged: E21-Q's dev MRR@10 is 0.327.
 
 ## 10. Predictions, reproduction, follow-up
 
-**Predictions this round:** 45 evaluated, 31 held and 14 missed (LEDGER.md rows 239-283). Ledger totals are 283 / 201 / 82.
+**Predictions this round:** 49 evaluated, 35 held and 14 missed (LEDGER.md rows 239-287). Ledger totals are 287 / 205 / 82.
 
 | Status | Predictions |
 |---|---|

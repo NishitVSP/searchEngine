@@ -273,10 +273,14 @@ Key to the "Category" column: **E10** = the original matched-substitution method
 | 281 | Q+3 production | CPU over Q, merged shard | 1.10-1.30× | 1.353-1.376× | above | missed | Ours | 0747ff3 / 04c8acd |
 | 282 | Q+3 production | physical reads over Q | 1.05-1.30× | 1.28× |  | held | Ours | 0747ff3 / 04c8acd |
 | 283 | Q+3 production | p99 over Q | 1.00-1.30× | 1.34-1.43× | above | missed | Ours | 0747ff3 / 04c8acd |
+| 284 | Q+1 v1 trial | dev MRR@10 gain over Q | +0.002 to +0.008 | +0.0056 |  | held | Ours | 9689d18 / (q12 commit) |
+| 285 | Q+2 v1 trial | dev MRR@10 gain over Q | +0.005 to +0.012 | +0.0113 |  | held | Ours | 9689d18 / (q12 commit) |
+| 286 | Q+1 production | CPU over Q, merged shard | 1.08-1.18× | 1.132× |  | held | Ours | 9689d18 / (q12 commit) |
+| 287 | Q+2 production | CPU over Q, merged shard | 1.18-1.30× | 1.248× |  | held | Ours | 9689d18 / (q12 commit) |
 
 \* The review set the size intervals before the sizes were measured; the sizes were measured before E13.md was committed, in the same commit.
 
-**Totals of evaluated predictions: 283, of which 201 held and 82 missed.** Rows 239-283 are the 24 Dec round: 31 held, 14 missed. Code facts (A1-A3, X1) and the regression invariant R1 are not counted.
+**Totals of evaluated predictions: 287, of which 205 held and 82 missed.** Rows 239-287 are the 24 Dec round: 35 held, 14 missed. Code facts (A1-A3, X1) and the regression invariant R1 are not counted.
 - Rows 1-115: 89 held.
 - This round's rows 116-238: 81 of 123 held. They cover E13h, E15, E16, E17 (with its capped run), E18 and E19, with Astra's predictions marked Review.
 - Most of this round's misses are results better than predicted: E17's CPU savings, E13h's timings and E15's dev gain.
