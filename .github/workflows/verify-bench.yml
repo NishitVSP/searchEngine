@@ -1,0 +1,30 @@
+name: verify-bench
+
+# 25A D1-D3 (REGISTRY-25A.md): scripts/verify.py on a free 4-vCPU runner with the release binaries prebuilt and warm.
+#   D1 median wall time of five complete fixture checks with one update each; D2 p95 fetch-to-visible over 30 alternating
+#   snapshots; D3 p95 client latency of 1,000 sequential loopback requests with ten snippets after 100 warm-ups.
+#   gh workflow run verify-bench
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo build --release --locked -q -p se -p crawl
+      - run: |
+          mkdir -p results; { lscpu | grep -E "^Model name|^CPU\(s\)"; free -g | head -2; } > results/machine.txt
+          python3 scripts/verify.py --out results/verify.json --bench results/bench.json | tail -3
+          cat results/bench.json
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verify-bench
+          path: results
+          retention-days: 90

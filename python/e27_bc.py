@@ -98,33 +98,38 @@ def judge(out, texts):
             q, t = l.rstrip("\n").split("\t", 1)
             qtext[(s, q)] = t
     CLS, SEP = tok.cls_token_id, tok.sep_token_id
-    rows, toks = [], {}
-    for s, q, d in todo:
-        t = qtext[(s, q)]
-        sdf = df.get(f"{s}\t{q}", {})
-        qidf = {st: e13.bm25_idf(sdf.get(st, 1), N) for w in e13.lex_tokens(t) if w not in e13.STOP for st in [e13.STEM.stemWord(w)]}
-        x = tok(text[d][:12000], add_special_tokens=False)["input_ids"][:240]
-        di = list(e13.lead_plus_evidence(tok.convert_ids_to_tokens(x), x, qidf, sep)[0]) if len(x) > 192 else x
-        qi = tok(t, add_special_tokens=False)["input_ids"][:29]
-        rows.append((s, q, d, [CLS] + qi + [SEP] + di + [SEP], len(qi)))
-        toks[(s, q, d)] = (qi, di)
-    logit = {}
-    with torch.inference_mode():
-        for i in range(0, len(rows), bs_):
-            b = rows[i:i + bs_]
-            n = max(len(r[3]) for r in b)
-            ids = np.zeros((len(b), n), dtype=np.int64); ty = np.zeros_like(ids); m = np.zeros_like(ids)
-            for j, (_, _, _, row, lq) in enumerate(b):
-                ids[j, :len(row)] = row; m[j, :len(row)] = 1; ty[j, lq + 2:len(row)] = 1
-            lg = model(input_ids=torch.from_numpy(ids).to(dev_), attention_mask=torch.from_numpy(m).to(dev_),
-                       token_type_ids=torch.from_numpy(ty).to(dev_)).logits.float().squeeze(-1).tolist()
-            for (s, q, d, _, _), z in zip(b, lg):
-                logit[(s, q, d)] = z
-    with open(out / "judge.tsv", "w") as f:
-        for (s, q, d), z in sorted(logit.items()):
-            f.write(f"{s}\t{q}\t{d}\t{z:.6f}\n")
+    # streamed in chunks (bounded memory): tokens kept as uint16 arrays with per-pair offsets
+    qtok_ids, dtok = [], []
+    keys, qoff, doff = [], [0], [0]
+    judged = 0
+    with open(out / "judge.tsv", "w") as fz, torch.inference_mode():
+        for c0 in range(0, len(todo), 20000):
+            rows = []
+            for s, q, d in todo[c0:c0 + 20000]:
+                t = qtext[(s, q)]
+                sdf = df.get(f"{s}\t{q}", {})
+                qidf = {st: e13.bm25_idf(sdf.get(st, 1), N) for w in e13.lex_tokens(t) if w not in e13.STOP for st in [e13.STEM.stemWord(w)]}
+                x = tok(text[d][:12000], add_special_tokens=False)["input_ids"][:240]
+                di = list(e13.lead_plus_evidence(tok.convert_ids_to_tokens(x), x, qidf, sep)[0]) if len(x) > 192 else x
+                qi = tok(t, add_special_tokens=False)["input_ids"][:29]
+                rows.append((s, q, d, [CLS] + qi + [SEP] + di + [SEP], len(qi)))
+                keys.append((s, q, d)); qtok_ids.append(np.asarray(qi, dtype=np.uint16)); dtok.append(np.asarray(di, dtype=np.uint16))
+            for i in range(0, len(rows), bs_):
+                b = rows[i:i + bs_]
+                n = max(len(r[3]) for r in b)
+                ids = np.zeros((len(b), n), dtype=np.int64); ty = np.zeros_like(ids); m = np.zeros_like(ids)
+                for j, (_, _, _, row, lq) in enumerate(b):
+                    ids[j, :len(row)] = row; m[j, :len(row)] = 1; ty[j, lq + 2:len(row)] = 1
+                lg = model(input_ids=torch.from_numpy(ids).to(dev_), attention_mask=torch.from_numpy(m).to(dev_),
+                           token_type_ids=torch.from_numpy(ty).to(dev_)).logits.float().squeeze(-1).tolist()
+                for (s, q, d, _, _), z in zip(b, lg):
+                    fz.write(f"{s}\t{q}\t{d}\t{z:.6f}\n")
+            judged += len(rows)
+            print(f"judged {judged:,} / {len(todo):,}", flush=True)
+    toks = {k: (qtok_ids[i], dtok[i]) for i, k in enumerate(keys)}
     with open(out / "tokens.pkl", "wb") as f:
         pickle.dump(toks, f)
+    rows = keys
     print(json.dumps({"judged": len(rows), "device": dev_, "batch": bs_, "backend": torch.cuda.get_device_name(0) if dev_ == "cuda" else "cpu"}))
 
 
@@ -153,7 +158,8 @@ def invariance(out, root, s, n_lists="100"):
     with torch.inference_mode():
         for q in qids:
             for lst in (P[q][:160], P[q][:128]):
-                rows = [(d, [CLS] + toks[(s, q, d)][0] + [SEP] + toks[(s, q, d)][1] + [SEP], len(toks[(s, q, d)][0])) for d in lst]
+                rows = [(d, [CLS] + toks[(s, q, d)][0].tolist() + [SEP] + toks[(s, q, d)][1].tolist() + [SEP], len(toks[(s, q, d)][0]))
+                        for d in lst]
                 n = max(len(r[1]) for r in rows)
                 ids = np.zeros((len(rows), n), dtype=np.int64); ty = np.zeros_like(ids); m = np.zeros_like(ids)
                 for j, (_, row, lq) in enumerate(rows):
@@ -269,8 +275,8 @@ def gate_b(root, out, s, qrels):
 # ----------------------------------------------------------------------------- gate C
 def opt_feats(r, toks, s, q, pool_key="pool", bm_key="bm"):
     pool = r[pool_key]
-    docs = [toks[(s, q, d)][1] for d in pool]
-    qi = toks[(s, q, pool[0])][0] if pool else []
+    docs = [toks[(s, q, d)][1].tolist() for d in pool]
+    qi = toks[(s, q, pool[0])][0].tolist() if pool else []
     return features(qi, docs, r[bm_key])
 
 
@@ -373,7 +379,7 @@ def gate_c(root, out, train, val, tq, vq, res_path):
         # X diagnostics: the trained Credit model on X, and judge-all X
         xm = len(r["X"])
         if xm > 128:
-            FX = np.asarray(features(toks[(val, q, r["X"][0])][0], [toks[(val, q, d)][1] for d in r["X"]], r["Xbm"])[48:],
+            FX = np.asarray(features(toks[(val, q, r["X"][0])][0].tolist(), [toks[(val, q, d)][1].tolist() for d in r["X"]], r["Xbm"])[48:],
                             dtype=np.float32)
             xsel = choose(list(range(xm)), list(map(float, models["credit"].predict(FX))))
         else:

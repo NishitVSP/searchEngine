@@ -1,0 +1,1 @@
+SQuAD 2.0 dev (https://rajpurkar.github.io/SQuAD-explorer/), CC BY-SA 4.0; aggregates only

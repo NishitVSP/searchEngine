@@ -1,0 +1,234 @@
+{
+ "generated_at_commit": "36f98dc48704565d37d34f034e5f0e0545f51f5b",
+ "note": "expected = the value at generation time; sha256 of the source file",
+ "claims": [
+  {
+   "id": "pages",
+   "file": "runs/phase10-e10/stage5/index.json",
+   "sha256": "de6890bfff436cdfeadfee9dbe9155ae5616b000b5a9be083d7fec9924b51c96",
+   "path": [
+    "docs"
+   ],
+   "expected": 104938071,
+   "units": "pages",
+   "tolerance": 0,
+   "description": "pages in the measured web shard"
+  },
+  {
+   "id": "v1-dev-Q3-160",
+   "file": "runs/phase24e/v1/eval-dev.json",
+   "sha256": "6bb927874f5b3f7f36ced3a93f66d3a7caf65b641b99c2c5e5374df1b170066e",
+   "path": [
+    "cohorts",
+    "all",
+    "means",
+    "Q3/160"
+   ],
+   "expected": 0.35198850457088277,
+   "units": "MRR@10",
+   "tolerance": 0,
+   "description": "14-shard v1 dev"
+  },
+  {
+   "id": "v1-dl19-Q3-160",
+   "file": "runs/phase24e/v1/eval-dl19.json",
+   "sha256": "e050748f20a913ef1df924d9c6e72e96b248e5a20d851a0eb98ffddd42d982a1",
+   "path": [
+    "cohorts",
+    "all",
+    "means",
+    "Q3/160"
+   ],
+   "expected": 0.7128520609880172,
+   "units": "nDCG@10",
+   "tolerance": 0,
+   "description": "DL19 passages"
+  },
+  {
+   "id": "v1-dl20-Q3-160",
+   "file": "runs/phase24e/v1/eval-dl20.json",
+   "sha256": "483c9bc96b1c249e2493b12b810af0f65cf58fd01a0835963253f1db8353f215",
+   "path": [
+    "cohorts",
+    "all",
+    "means",
+    "Q3/160"
+   ],
+   "expected": 0.6659577087455505,
+   "units": "nDCG@10",
+   "tolerance": 0,
+   "description": "DL20 passages"
+  },
+  {
+   "id": "v2-dl21-Q3-160",
+   "file": "runs/phase24e/v2/eval-dl21.json",
+   "sha256": "42d414aff5cc7cbc2922b21a06505c4688ff15fdc79d2c73446bb6f7570cc9ec",
+   "path": [
+    "cohorts",
+    "all",
+    "means",
+    "Q3/160"
+   ],
+   "expected": 0.6318438446048271,
+   "units": "nDCG@10",
+   "tolerance": 0,
+   "description": "DL21, 138M passages"
+  },
+  {
+   "id": "v2-dl22-Q3-160",
+   "file": "runs/phase24e/v2/eval-dl22.json",
+   "sha256": "91ad77d1d058b68a7fc5481402463bb9fab10a61c6d2da9924d8fbd81a8e6e32",
+   "path": [
+    "cohorts",
+    "all",
+    "means",
+    "Q3/160"
+   ],
+   "expected": 0.4668740945899084,
+   "units": "nDCG@10",
+   "tolerance": 0,
+   "description": "DL22, 138M passages"
+  },
+  {
+   "id": "bill-Q3-160-50",
+   "file": "runs/phase24e/audit/frontier/frontier-24f.json",
+   "sha256": "d571fee9a48e2230464f029e7cbcdf39b8babaa517a0524df017ab703cb5d44d",
+   "path": [
+    "rows",
+    {
+     "arm": "Q+3/160",
+     "scenario": "nominal"
+    },
+    "50",
+    "both"
+   ],
+   "expected": [
+    26697.03,
+    46,
+    7
+   ],
+   "units": "[$/month, hosts, GPUs]",
+   "tolerance": 0.01,
+   "description": "50 q/s nominal"
+  },
+  {
+   "id": "permillion-Q3-160-50",
+   "file": "runs/phase24e/audit/frontier/frontier-24f.json",
+   "sha256": "d571fee9a48e2230464f029e7cbcdf39b8babaa517a0524df017ab703cb5d44d",
+   "path": [
+    "rows",
+    {
+     "arm": "Q+3/160",
+     "scenario": "nominal"
+    },
+    "50",
+    "per_million"
+   ],
+   "expected": 205.99560185185186,
+   "units": "$ per million requests",
+   "tolerance": 0.01,
+   "description": ""
+  },
+  {
+   "id": "bill-Q-160-75",
+   "file": "runs/phase24e/audit/frontier/frontier-24f.json",
+   "sha256": "d571fee9a48e2230464f029e7cbcdf39b8babaa517a0524df017ab703cb5d44d",
+   "path": [
+    "rows",
+    {
+     "arm": "Q/160",
+     "scenario": "nominal"
+    },
+    "75",
+    "both"
+   ],
+   "expected": [
+    29501.670000000002,
+    52,
+    9
+   ],
+   "units": "[$/month, hosts, GPUs]",
+   "tolerance": 0.01,
+   "description": "75 q/s nominal"
+  },
+  {
+   "id": "bill-Q-160-100",
+   "file": "runs/phase24e/audit/frontier/frontier-24f.json",
+   "sha256": "d571fee9a48e2230464f029e7cbcdf39b8babaa517a0524df017ab703cb5d44d",
+   "path": [
+    "rows",
+    {
+     "arm": "Q/160",
+     "scenario": "nominal"
+    },
+    "100",
+    "both"
+   ],
+   "expected": [
+    36711.270000000004,
+    70,
+    11
+   ],
+   "units": "[$/month, hosts, GPUs]",
+   "tolerance": 0.01,
+   "description": "100 q/s, exact point rule"
+  },
+  {
+   "id": "bill-Q1-160-50-stress",
+   "file": "runs/phase24e/audit/frontier/frontier-24f.json",
+   "sha256": "d571fee9a48e2230464f029e7cbcdf39b8babaa517a0524df017ab703cb5d44d",
+   "path": [
+    "rows",
+    {
+     "arm": "Q+1/160",
+     "scenario": "combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143)"
+    },
+    "50",
+    "both"
+   ],
+   "expected": [
+    28767.51,
+    50,
+    9
+   ],
+   "units": "[$/month, hosts, GPUs]",
+   "tolerance": 0.01,
+   "description": "combined stress"
+  },
+  {
+   "id": "bill-Q3-320-50",
+   "file": "runs/phase24e/audit/frontier/frontier-24f.json",
+   "sha256": "d571fee9a48e2230464f029e7cbcdf39b8babaa517a0524df017ab703cb5d44d",
+   "path": [
+    "rows",
+    {
+     "arm": "Q+3/320",
+     "scenario": "nominal"
+    },
+    "50",
+    "both"
+   ],
+   "expected": [
+    29538.75,
+    48,
+    14
+   ],
+   "units": "[$/month, hosts, GPUs]",
+   "tolerance": 0.01,
+   "description": "quality option"
+  },
+  {
+   "id": "guard-J1",
+   "file": "runs/phase25a/e29/guard/guard.json",
+   "sha256": "b354881d11a127214ae7f5138d81666e371df8c0d7aa617071d0bb6367b1ce03",
+   "path": [
+    "J1",
+    "smallest_verified"
+   ],
+   "expected": 12,
+   "units": "billed GPUs",
+   "tolerance": 0,
+   "description": "25A guard at 100 q/s"
+  }
+ ]
+}

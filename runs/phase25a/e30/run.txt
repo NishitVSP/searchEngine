@@ -1,0 +1,15 @@
+{
+ "questions": 5928,
+ "articles": 35,
+ "impossible_excluded": 5945,
+ "gate": {
+  "vs_bm25": false,
+  "vs_split": false,
+  "long_slice_vs_best_control": false,
+  "best_long_control": "split",
+  "zero_invalid": true,
+  "passes": false
+ },
+ "choice_two_excerpt_share": 0.7987516869095816
+}
+{'lead': 0.0304, 'density': 0.5346, 'bm25': 0.7088, 'split': 0.7247, 'choice': 0.6741, 'prod280': 0.5287}

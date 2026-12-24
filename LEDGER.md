@@ -303,10 +303,22 @@ Key to the "Category" column: **E10** = the original matched-substitution method
 | 311 | E27 Gate A | A1 training share with ≥64 packet extras | .75-1.00 | .9969 |  | held | Review | abf022b / 25A.1 |
 | 312 | E27 Gate A | A2 training tail ID recovery | .40-.92 | .6521 |  | held | Review | abf022b / 25A.1 |
 | 313 | E27 Gate A | A3 training relevant tail recovery (97 eligible queries) | .35-.95 | .7732 |  | held | Review | abf022b / 25A.1 |
+| 314 | E29a bound | N01 optimistic miss fraction at 500 ms, 46 hosts, View A | .020-.120 | .0600 |  | held | Review | abf022b / 25A.2 |
+| 315 | E29a bound | N02 same at 1,000 ms | .008-.080 | .0310 |  | held | Review | abf022b / 25A.2 |
+| 316 | E29a bound | N03 500 ms optimistic bound at 52 hosts | .000-.025 | .0128 |  | held | Review | abf022b / 25A.2 |
+| 317 | E29c replay | N05 B/A p99 ratio, 48 hosts, shared lognormal σ = .75 | .75-1.15 | .8978 |  | held | Review | abf022b / 25A.2 |
+| 318 | E30 | N08 contiguous BM25 micro coverage at 96 words | .35-.78 | .7088 |  | held | Review | abf022b / 25A.2 |
+| 319 | E30 | N09 candidate minus contiguous BM25 | -.06 to +.06 | -.0348 |  | held | Review | abf022b / 25A.2 |
+| 320 | E30 | N10 candidate minus split BM25 | -.03 to +.09 | -.0506 | below | missed | Review | abf022b / 25A.2 |
+| 321 | E30 | N11 candidate minus article lead | +.12 to +.55 | +.6437 | above | missed | Review | abf022b / 25A.2 |
+| 322 | E30 | N12 share of queries returning two excerpts | .10-.70 | .7988 | above | missed | Review | abf022b / 25A.2 |
+| 323 | Queue guard | J1 160, full, 120/s, smallest verified count from 11 | 11-12 | 12 |  | held | Review | abf022b / 25A.2 |
+| 324 | Queue guard | J2 224, none, 70/s, from 12 | 12-13 | 13 |  | held | Review | abf022b / 25A.2 |
+| 325 | Queue guard | J3 160, 7 GPUs, highest guarded center 59-66 | 60.0-63.5 | 61.5 |  | held | Review | abf022b / 25A.2 |
 
 \* The review set the size intervals before the sizes were measured; the sizes were measured before E13.md was committed, in the same commit.
 
-**Totals of evaluated predictions: 313, of which 230 held and 83 missed.** Rows 311- are 25A (E27 quoted from 24F, category Review). Rows 308-310 are the AUDIT-24F boundary forecasts (quoted from the 24F follow-up, category Review): 3 held. The original 24F directive's 23 forecasts are not registered here: that file was never received. Rows 239-290 are the 24 Dec round (24D): 37 held, 15 missed. Rows 291-307 are 24E (forecasts quoted from the directive, category Review): 17 held, 0 missed. Code facts (A1-A3, X1) and the regression invariant R1 are not counted.
+**Totals of evaluated predictions: 325, of which 239 held and 86 missed.** Rows 311-325 are 25A (E27 quoted from 24F, the 25A and overnight forecasts quoted from Astra, category Review). Descriptive (not counted): N04, N06 (a cell seen before registration), D1-D3 (a laptop preview of the runner measurement). Not evaluated: N07 (no host-row trace), N13 (gated off: E30 gate failed), N14 (optional, not run). Rows 308-310 are the AUDIT-24F boundary forecasts (quoted from the 24F follow-up, category Review): 3 held. The original 24F directive's 23 forecasts are not registered here: that file was never received. Rows 239-290 are the 24 Dec round (24D): 37 held, 15 missed. Rows 291-307 are 24E (forecasts quoted from the directive, category Review): 17 held, 0 missed. Code facts (A1-A3, X1) and the regression invariant R1 are not counted.
 - Rows 1-115: 89 held.
 - This round's rows 116-238: 81 of 123 held. They cover E13h, E15, E16, E17 (with its capped run), E18 and E19, with Astra's predictions marked Review.
 - Most of this round's misses are results better than predicted: E17's CPU savings, E13h's timings and E15's dev gain.

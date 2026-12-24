@@ -1,0 +1,426 @@
+#!/usr/bin/env python3
+"""One-command check of this repository's claims and of a small live search path (25A §4). Standard library only.
+
+  python3 scripts/verify.py                 claims + local retrieval, update and rollback (needs Rust and Cargo)
+  python3 scripts/verify.py --claims-only   the evidence manifest and the cost replay only (no Rust)
+  python3 scripts/verify.py --keep-serving  leave the local server running at the end (prints its URL)
+  python3 scripts/verify.py --bench OUT.json  the registered D1-D3 measurements (REGISTRY-25A.md), after the checks
+  python3 scripts/verify.py --write-manifest  regenerate docs/evidence-25a.json from the current sources
+
+What runs where is printed per check. Claims are checked against the committed result files (hash and value), and the
+cost rows are recomputed from the audited inputs (a replay of the cost arithmetic, not a re-run of any benchmark).
+The local part builds a real index and text store from 256 generated pages (8 logical shards, merged), runs
+`se verify`, `se search` and `se serve` on loopback, checks evidence offsets byte for byte, then parses changed HTML
+with the crawler's own parser, builds a new generation, swaps it in as one unit under concurrent reads, rolls back,
+and rejects an interrupted build. This is a small full-snapshot replacement, not a continuous 100B updater.
+"""
+import argparse
+import hashlib
+import json
+import os
+import random
+import shutil
+import socket
+import statistics
+import subprocess
+import sys
+import tempfile
+import threading
+import time
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+MANIFEST = ROOT / "docs/evidence-25a.json"
+RESULTS = []
+
+
+def check(name, ok, **info):
+    RESULTS.append({"check": name, "ok": bool(ok), **info})
+    print(("PASS " if ok else "FAIL ") + name + ("  " + json.dumps(info, ensure_ascii=False) if info else ""), flush=True)
+    return ok
+
+
+# ----------------------------------------------------------------------------- claims
+def sha256(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def at(obj, path):
+    for p in path:
+        if isinstance(p, dict):
+            obj = next(x for x in obj if all(x.get(k) == v for k, v in p.items()))
+        else:
+            obj = obj[p]
+    return obj
+
+
+def claim_list():
+    """(id, file, JSON path, units, tolerance, description)."""
+    fr = "runs/phase24e/audit/frontier/frontier-24f.json"
+    row = lambda arm, sc: ["rows", {"arm": arm, "scenario": sc}]
+    comb = "combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143)"
+    return [
+        ("pages", "runs/phase10-e10/stage5/index.json", ["docs"], "pages", 0, "pages in the measured web shard"),
+        ("v1-dev-Q3-160", "runs/phase24e/v1/eval-dev.json", ["cohorts", "all", "means", "Q3/160"], "MRR@10", 0, "14-shard v1 dev"),
+        ("v1-dl19-Q3-160", "runs/phase24e/v1/eval-dl19.json", ["cohorts", "all", "means", "Q3/160"], "nDCG@10", 0, "DL19 passages"),
+        ("v1-dl20-Q3-160", "runs/phase24e/v1/eval-dl20.json", ["cohorts", "all", "means", "Q3/160"], "nDCG@10", 0, "DL20 passages"),
+        ("v2-dl21-Q3-160", "runs/phase24e/v2/eval-dl21.json", ["cohorts", "all", "means", "Q3/160"], "nDCG@10", 0, "DL21, 138M passages"),
+        ("v2-dl22-Q3-160", "runs/phase24e/v2/eval-dl22.json", ["cohorts", "all", "means", "Q3/160"], "nDCG@10", 0, "DL22, 138M passages"),
+        ("bill-Q3-160-50", fr, row("Q+3/160", "nominal") + ["50", "both"], "[$/month, hosts, GPUs]", 0.01, "50 q/s nominal"),
+        ("permillion-Q3-160-50", fr, row("Q+3/160", "nominal") + ["50", "per_million"], "$ per million requests", 0.01, ""),
+        ("bill-Q-160-75", fr, row("Q/160", "nominal") + ["75", "both"], "[$/month, hosts, GPUs]", 0.01, "75 q/s nominal"),
+        ("bill-Q-160-100", fr, row("Q/160", "nominal") + ["100", "both"], "[$/month, hosts, GPUs]", 0.01, "100 q/s, exact point rule"),
+        ("bill-Q1-160-50-stress", fr, row("Q+1/160", comb) + ["50", "both"], "[$/month, hosts, GPUs]", 0.01, "combined stress"),
+        ("bill-Q3-320-50", fr, row("Q+3/320", "nominal") + ["50", "both"], "[$/month, hosts, GPUs]", 0.01, "quality option"),
+        ("guard-J1", "runs/phase25a/e29/guard/guard.json", ["J1", "smallest_verified"], "billed GPUs", 0, "25A guard at 100 q/s"),
+    ]
+
+
+def write_manifest():
+    commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    out = {"generated_at_commit": commit, "note": "expected = the value at generation time; sha256 of the source file",
+           "claims": []}
+    for cid, f, path, units, tol, desc in claim_list():
+        out["claims"].append({"id": cid, "file": f, "sha256": sha256(ROOT / f), "path": path, "expected": at(json.loads((ROOT / f).read_text()), path),
+                              "units": units, "tolerance": tol, "description": desc})
+    MANIFEST.write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
+    print(f"wrote {MANIFEST.relative_to(ROOT)} ({len(out['claims'])} claims)")
+
+
+def close(a, b, tol):
+    if isinstance(a, list):
+        return isinstance(b, list) and len(a) == len(b) and all(close(x, y, tol) for x, y in zip(a, b))
+    if isinstance(a, (int, float)) and isinstance(b, (int, float)):
+        return abs(a - b) <= tol
+    return a == b
+
+
+def verify_entry(root, e):
+    p = Path(root) / e["file"]
+    if not p.exists():
+        return False, "missing source"
+    if sha256(p) != e["sha256"]:
+        return False, "hash mismatch"
+    try:
+        v = at(json.loads(p.read_text()), e["path"])
+    except (KeyError, StopIteration, IndexError, TypeError):
+        return False, "path not found"
+    return (close(v, e["expected"], e["tolerance"]), f"value {v!r}")
+
+
+def claims():
+    if not MANIFEST.exists():
+        return check("claims: manifest present", False, path=str(MANIFEST.relative_to(ROOT)))
+    m = json.loads(MANIFEST.read_text())
+    ok = True
+    for e in m["claims"]:
+        good, why = verify_entry(ROOT, e)
+        ok &= check(f"claim {e['id']} ({e['units']})", good, file=e["file"], detail=why)
+    # tamper tests in an isolated copy: an altered value and an altered file must both fail
+    with tempfile.TemporaryDirectory(prefix="se-verify-claims-") as t:
+        e = dict(m["claims"][0]); src = ROOT / e["file"]
+        dst = Path(t) / e["file"]; dst.parent.mkdir(parents=True); shutil.copy(src, dst)
+        e2 = dict(e, expected=(e["expected"] + 1) if isinstance(e["expected"], (int, float)) else "x")
+        g1, _ = verify_entry(t, e2)
+        dst.write_bytes(src.read_bytes() + b" ")
+        g2, _ = verify_entry(t, e)
+        ok &= check("claims: altered value is rejected", not g1)
+        ok &= check("claims: altered source file is rejected", not g2)
+    ok &= cost_replay()
+    return ok
+
+
+def cost_replay():
+    """Recompute the manifest's bills from the audited inputs (frontier_24f), and the $/million identity."""
+    sys.path.insert(0, str(ROOT / "python")); sys.path.insert(0, str(ROOT))
+    t = time.time()
+    import importlib
+    import os as _os
+    import frontier_24e as F
+    import frontier_24f as G
+    sweep = ROOT / "runs/phase24e/depth/sweep/summary.json"
+    A = ROOT / "runs/phase24e/audit"
+    meas, unit = F.measured(sweep)
+    tables, _ = G.load_tables(A / "tables-consistent.json")
+    dec = {(r["depth"], r["transfer"], r["rate"]): r["count"] for r in json.loads((A / "decisions.json").read_text()) if r.get("count")}
+    _os.environ["FRONTIER_PROFILE"] = "fixed"
+    import capacity_frontier as cf
+    cf = importlib.reload(cf)
+    arms, _ = G.arms(meas, unit, G.b0_at(sweep), tables, dec)
+    ok = True
+    m = json.loads(MANIFEST.read_text())
+    for e in m["claims"]:
+        if not e["id"].startswith("bill-"):
+            continue
+        arm, sc = e["path"][1]["arm"], e["path"][1]["scenario"]
+        q = int(e["path"][2])
+        scen = next(v for k, v in F.SCEN.items() if k == sc)
+        bA, bB = cf.bill(arms[arm], "A", q, scen, {}), cf.bill(arms[arm], "B", q, scen, {})
+        S, Gp = max(bA["servers"], bB["servers"]), max(bA["gpus"], bB["gpus"])
+        tot = max(bA["total_exact"] + (S - bA["servers"]) * cf.SERVER + (Gp - bA["gpus"]) * cf.GPU,
+                  bB["total_exact"] + (S - bB["servers"]) * cf.SERVER + (Gp - bB["gpus"]) * cf.GPU)
+        ok &= check(f"cost replay {e['id']}", close([tot, S, Gp], e["expected"], 0.01), recomputed=[round(tot, 2), S, Gp],
+                    binding_A={"cpu_hosts": bA.get("quote_servers"), "ram_floor": bA.get("ram_floor"), "disk": bA.get("disk_need"),
+                               "placement": bA.get("placement_min"), "gpu_queue": bA.get("gpus_queue_need")},
+                    per_million=round(tot * 1e6 / (q * 86400 * 30), 2))
+    _os.environ["FRONTIER_PROFILE"] = "legacy"
+    check("cost replay is arithmetic over saved measurements (no benchmark re-run)", True, seconds=round(time.time() - t, 2))
+    return ok
+
+
+# ----------------------------------------------------------------------------- local fixture
+TOPICS = ["river", "mountain", "harbor", "library", "orchard", "glacier", "market", "observatory"]
+UNICODE = ["café", "naïve", "Zürich", "東京", "π", "Ångström", "über", "São Paulo"]
+
+
+def fixture(gen, changed=False):
+    """256 original pages over 8 logical shards. Page 7 carries the changing fact; page 200 is removed and page 256
+    added in a changed generation. Pages 40 and 41 are exact duplicates (a tie)."""
+    rng = random.Random(25004)
+    pages = []
+    for i in range(256):
+        if changed and i == 200:
+            continue
+        t = TOPICS[i % 8]
+        u = UNICODE[i % 8]
+        words = " ".join(rng.choice(["quiet", "bright", "northern", "ancient", "busy", "narrow", "wide", "old"]) for _ in range(30))
+        body = f"Page {i} describes the {t} district. The {t} of {u} is {words}. Visitors note the {t} path near marker {i * 7}."
+        if i == 7:
+            body += " The founding year of Velmora observatory is " + ("1874" if not changed else "1921") + "."
+        if i in (40, 41):
+            body = "Twin record: the lantern festival in Orvath uses blue paper lamps."
+        if i == 200:
+            body += " The keeper of the old lighthouse is named Tamsin Reel."
+        pages.append((i, f"https://fixture.test/{t}/{i}", f"{t.title()} page {i}", body))
+    if changed:
+        pages.append((256, "https://fixture.test/new/256", "New page 256", "A newly added page about the copper bridge of Haldor."))
+    lines = []
+    for i, url, title, body in pages:
+        html = f"<html><head><title>{title}</title></head><body><h1>{title}</h1><p>{body}</p><script>var x={i};</script></body></html>"
+        lines.append({"id": i, "url": url, "html": html, "fetched_at": gen["fetched_at"]})
+    return lines
+
+
+class Tools:
+    def __init__(self):
+        meta = json.loads(subprocess.run(["cargo", "metadata", "--format-version", "1", "--no-deps"], cwd=ROOT, check=True,
+                                         capture_output=True, text=True).stdout)
+        self.target = Path(meta["target_directory"]) / "release"
+        t = time.time()
+        subprocess.run(["cargo", "build", "--release", "--locked", "-q", "-p", "se", "-p", "crawl"], cwd=ROOT, check=True)
+        self.build_s = time.time() - t
+        self.se, self.crawl = str(self.target / "se"), str(self.target / "crawl")
+
+    def run(self, *args, **kw):
+        r = subprocess.run(list(args), capture_output=True, text=True, **kw)
+        if r.returncode != 0:
+            raise RuntimeError(f"{args[0]} {args[1]} failed: {r.stderr[-400:]}")
+        return r.stdout
+
+
+def build_generation(tools, work, name, lines):
+    """HTML -> crawl parse -> 8 shard indexes -> merge -> store; generation.json beside the merged index."""
+    stamps = {"fetch_accepted": time.time()}
+    g = work / name
+    g.mkdir(parents=True)
+    (g / "html.jsonl").write_text("".join(json.dumps(l, ensure_ascii=False) + "\n" for l in lines), encoding="utf-8")
+    tools.run(tools.crawl, "parse", "--input", str(g / "html.jsonl"), "--out", str(g / "docs.jsonl"))
+    stamps["parsed"] = time.time()
+    docs = [json.loads(l) for l in open(g / "docs.jsonl", encoding="utf-8")]
+    shards = [[d for k, d in enumerate(docs) if k * 8 // len(docs) == s] for s in range(8)]   # contiguous ranges
+    order = []
+    for s, part in enumerate(shards):
+        f = g / f"shard{s}.jsonl"
+        f.write_text("".join(json.dumps({"id": d["id"], "url": d["url"], "title": d["title"], "text": d["text"]}, ensure_ascii=False) + "\n"
+                             for d in part), encoding="utf-8")
+        tools.run(tools.se, "index", "--corpus", str(f), "--out", str(g / f"idx{s}"), "--threads", "2", "--mem-mb", "64")
+        order += part
+    tools.run(tools.se, "merge", "--index", *[str(g / f"idx{s}") for s in range(8)], "--out", str(g / "idx"))
+    (g / "all.jsonl").write_text("".join(json.dumps({"id": d["id"], "url": d["url"], "title": d["title"], "text": d["text"]}, ensure_ascii=False) + "\n"
+                                         for d in order), encoding="utf-8")
+    tools.run(tools.se, "store-build", "--corpus", str(g / "all.jsonl"), "--out", str(g / "store"), "--codec", "zstd", "--level", "3",
+              "--threads", "2")
+    (g / "idx" / "generation.json").write_text(json.dumps({"generation": name, "indexed_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}))
+    stamps["built"] = time.time()
+    return g, {d["id"]: d for d in order}, stamps
+
+
+def free_port():
+    s = socket.socket(); s.bind(("127.0.0.1", 0)); p = s.getsockname()[1]; s.close(); return p
+
+
+def get(port, path, **q):
+    url = f"http://127.0.0.1:{port}{path}" + ("?" + urllib.parse.urlencode(q) if q else "")
+    with urllib.request.urlopen(url, timeout=10) as r:
+        return json.loads(r.read())
+
+
+def local(keep=False, updates=30, requests=1000):
+    try:
+        tools = Tools()
+    except (OSError, subprocess.CalledProcessError) as e:
+        return check("local: cargo build (Rust toolchain and Cargo dependencies)", False, error=str(e)[:300])
+    check("local: release build", True, seconds=round(tools.build_s, 1), target=str(tools.target))
+    ok = True
+    tmp = Path(tempfile.mkdtemp(prefix="se-verify-"))
+    server = None
+    timings = {}
+    try:
+        t0 = time.time()
+        g1, docs1, st1 = build_generation(tools, tmp, "g1", fixture({"fetched_at": "2026-12-24T00:00:00Z"}))
+        timings["first_build_s"] = time.time() - t0
+        ok &= check("local: 256 pages parsed, 8 shards indexed and merged, zstd store", len(docs1) == 256,
+                    pages=len(docs1), seconds=round(timings["first_build_s"], 2))
+        q = tmp / "q.tsv"
+        q.write_text("1\tvelmora observatory founding year\n2\tlantern festival orvath\n3\tcafé river\n4\t東京 harbor\n5\tzzzz nothing here\n",
+                     encoding="utf-8")
+        vout = tools.run(tools.se, "verify", "--index", str(g1 / "idx"), "--queries", str(q), "--k", "10")
+        ok &= check("local: se verify (pruned top-k equals exhaustive)", True, output=vout.strip()[-200:])
+        tools.run(tools.se, "search", "--index", str(g1 / "idx"), "--queries", str(q), "--k", "10", "--run", str(tmp / "run.trec"))
+        top = {}
+        for l in open(tmp / "run.trec"):
+            qid, _, d, rank = l.split()[:4]
+            if rank == "1":
+                top[qid] = int(d)
+        ok &= check("local: se search ranks the unique fact first", top.get("1") == 7, top1=top.get("1"))
+        ok &= check("local: duplicate pages tie at the top", top.get("2") in (40, 41), top1=top.get("2"))
+        port = free_port()
+        server = subprocess.Popen([tools.se, "serve", "--index", str(g1 / "idx"), "--store", str(g1 / "store"),
+                                   "--addr", f"127.0.0.1:{port}", "--admin"], stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+        for _ in range(200):
+            try:
+                get(port, "/api/search", q="river", n=1); break
+            except OSError:
+                time.sleep(0.05)
+        r = get(port, "/api/search", q="velmora observatory founding year", n=10)
+        h = r["hits"][0]
+        text = docs1[h["id"]]["text"].encode()
+        ev_ok = text[h["evidence_start"]:h["evidence_end"]].decode() == h["evidence"] and "1874" in h["evidence"]
+        ok &= check("local: API evidence round-trips to the stored text (UTF-8 byte offsets)", ev_ok, generation=r["generation"],
+                    id=h["id"], start=h["evidence_start"], end=h["evidence_end"], stages_ms=r["stages_ms"])
+        sample = {"query": r["query"], "generation": r["generation"], "hit": {k: h[k] for k in ("rank", "id", "url", "title", "evidence",
+                  "evidence_start", "evidence_end", "offset_unit")}}
+        uni = get(port, "/api/search", q="東京 harbor", n=10)
+        u_ok = all(docs1[x["id"]]["text"].encode()[x["evidence_start"]:x["evidence_end"]].decode() == x["evidence"] for x in uni["hits"])
+        ok &= check("local: multi-byte evidence round-trips", u_ok and len(uni["hits"]) > 0, hits=len(uni["hits"]))
+        e = get(port, "/api/search", q="", n=10)
+        ok &= check("local: empty query returns no hits and no error", e.get("hits") == [] and "error" not in e)
+        # ---- update: a changed fact, an added page, a removed page; concurrent readers through the swap
+        stop = threading.Event()
+        bad, reads = [], [0]
+        def reader():
+            while not stop.is_set():
+                try:
+                    x = get(port, "/api/search", q="velmora observatory founding year", n=3)
+                except OSError:
+                    continue
+                reads[0] += 1
+                ev = x["hits"][0]["evidence"] if x["hits"] else ""
+                want = {"g1": "1874"}.get(x["generation"], None)
+                if x["generation"].startswith("u"):
+                    want = "1921" if int(x["generation"][1:]) % 2 else "1874"
+                if want is None or want not in ev or ("1921" if want == "1874" else "1874") in ev:
+                    bad.append((x["generation"], ev[:60]))
+        threads = [threading.Thread(target=reader) for _ in range(3)]
+        for t in threads:
+            t.start()
+        lat = []
+        for u in range(1, updates + 1):
+            changed = bool(u % 2)
+            g, docs, st = build_generation(tools, tmp, f"u{u}", fixture({"fetched_at": f"2026-12-24T00:{u:02d}:00Z"}, changed=changed))
+            t1 = time.time()
+            s = get(port, "/api/admin/swap", index=str(g / "idx"), store=str(g / "store"))
+            st["swapped"] = time.time()
+            while True:
+                x = get(port, "/api/search", q="velmora observatory founding year", n=1)
+                if x["generation"] == f"u{u}":
+                    break
+            st["visible"] = time.time()
+            lat.append(st["visible"] - st["fetch_accepted"])
+            if u == 1:
+                timings["update_1"] = {k: round(v - st["fetch_accepted"], 4) for k, v in st.items()}
+                ok &= check("local: update visible (changed fact, added URL, removed URL)", s.get("ok") and
+                            "1921" in x["hits"][0]["evidence"] and get(port, "/api/search", q="copper bridge haldor", n=1)["hits"][0]["id"] == 256
+                            and all(h["id"] != 200 for h in get(port, "/api/search", q="keeper lighthouse tamsin", n=10)["hits"]),
+                            stamps_s=timings["update_1"], swap=s)
+        stop.set()
+        for t in threads:
+            t.join()
+        ok &= check("local: no mixed or stale generation under concurrent reads", not bad and (reads[0] >= 1000 or updates < 30),
+                    reads=reads[0], updates=updates, bad=bad[:3])
+        lat.sort()
+        timings["fetch_to_visible_p95_s"] = lat[max(0, int(0.95 * len(lat) + 0.999) - 1)]
+        cur = get(port, "/api/search", q="river", n=1)["generation"]
+        rb = get(port, "/api/admin/rollback")
+        after = get(port, "/api/search", q="river", n=1)["generation"]
+        want = f"u{updates - 1}" if updates > 1 else "g1"
+        ok &= check("local: rollback restores the previous generation", rb.get("ok") and after == want and cur == f"u{updates}",
+                    before=cur, after=after)
+        # ---- interrupted build: the index exists but the store was never finished
+        g, _, _ = build_generation(tools, tmp, "broken", fixture({"fetched_at": "x"}, changed=True))
+        shutil.rmtree(g / "store")
+        rej = get(port, "/api/admin/swap", index=str(g / "idx"), store=str(g / "store"))
+        still = get(port, "/api/search", q="river", n=1)["generation"]
+        ok &= check("local: an interrupted build is rejected and the live generation is kept", "error" in rej and still == after,
+                    error=rej.get("error", "")[:120])
+        # ---- client latency of the lexical API with ten snippets
+        for _ in range(100 if requests else 0):
+            get(port, "/api/search", q="river district path", n=10)
+        cl = []
+        x = get(port, "/api/search", q="river district path", n=10)
+        for _ in range(requests):
+            t = time.perf_counter(); x = get(port, "/api/search", q="river district path", n=10); cl.append((time.perf_counter() - t) * 1e3)
+        cl.sort()
+        if requests:
+            p95 = cl[max(0, int(0.95 * len(cl) + 0.999) - 1)]
+            timings["client_p95_ms"] = p95
+            ok &= check(f"local: {requests:,} loopback requests with ten snippets", len(x["hits"]) == 10,
+                        p50_ms=round(cl[len(cl) // 2], 3), p95_ms=round(p95, 3))
+        check("local sample response (generated fixture, not web data)", True, sample=sample)
+    except Exception as e:  # noqa: BLE001 (any failure is a failed check, reported)
+        ok &= check("local: unexpected error", False, error=repr(e)[:400])
+    finally:
+        if server and not keep:
+            server.terminate(); server.wait(timeout=10)
+        elif server:
+            print(f"serving at http://127.0.0.1:{port}/ (pid {server.pid}); temp tree {tmp}")
+        if not keep:
+            shutil.rmtree(tmp, ignore_errors=True)
+    return ok, timings
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--claims-only", action="store_true")
+    ap.add_argument("--keep-serving", action="store_true")
+    ap.add_argument("--bench")
+    ap.add_argument("--write-manifest", action="store_true")
+    ap.add_argument("--out")
+    a = ap.parse_args()
+    if a.write_manifest:
+        return write_manifest()
+    t = time.time()
+    ok = claims()
+    timings = {}
+    if not a.claims_only:
+        r = local(keep=a.keep_serving)
+        ok, timings = (ok and r[0], r[1]) if isinstance(r, tuple) else (ok and r, {})
+    if a.bench:
+        runs = []                 # D1: five complete fixture checks with one update each (prebuilt binary, warm)
+        for i in range(5):
+            s = time.time(); local(updates=1, requests=0); runs.append(time.time() - s)
+        json.dump({"D1_median_wall_s_5_checks": statistics.median(runs), "runs_s": runs,
+                   "D2_fetch_to_visible_p95_s": timings.get("fetch_to_visible_p95_s"), "D3_client_p95_ms": timings.get("client_p95_ms"),
+                   "machine": os.cpu_count()}, open(a.bench, "w"), indent=1)
+    summary = {"ok": ok, "checks": len(RESULTS), "failed": [r["check"] for r in RESULTS if not r["ok"]], "seconds": round(time.time() - t, 1),
+               "timings": timings, "python": sys.version.split()[0]}
+    print(json.dumps(summary, ensure_ascii=False))
+    if a.out:
+        Path(a.out).write_text(json.dumps({"summary": summary, "results": RESULTS}, indent=1, ensure_ascii=False))
+    sys.exit(0 if ok else 1)
+
+
+if __name__ == "__main__":
+    main()

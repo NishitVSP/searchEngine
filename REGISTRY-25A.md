@@ -193,3 +193,32 @@ Each is registered here by its forecast and the directive's procedure (25A §§4
 [runs/phase25a/manifest.json](runs/phase25a/manifest.json) records, for each dispatched job:
 - run id, commit and expected artifacts;
 - start time and last confirmed progress.
+
+## Results through round 25A.2 (24 Dec 2026, runs from abf022b)
+
+These results are summarized with their decisions in DECISION-REPORT-25A.md.
+
+**E29.** Run 51635444151, data [runs/phase25a/e29](runs/phase25a/e29).
+- Bound: N01 .0600, N02 .0310, N03 .0128 (all held).
+- Replay: N05 .8978 (held). N04 is descriptive at .8769.
+- N06 (descriptive): no tested even count from 46 to 56 meets a first-stage p99 ≤ 500 ms with the rotation under View A. At 56 hosts the five seeds give 507-584 ms. 1,000 ms is met from 54 hosts.
+
+**E30.** Run 51635451433, data [runs/phase25a/e30](runs/phase25a/e30). 5,928 answerable questions over 35 articles; 5,945 impossible ones excluded.
+
+| Arm | Micro coverage |
+|---|---:|
+| Lead | .0304 |
+| Density | .5346 |
+| Contiguous BM25 | .7088 |
+| Split BM25 | .7247 |
+| Candidate | .6741 |
+| Production 280-byte window | .5287 |
+
+- The gate **failed**: the candidate is −.0348 against contiguous BM25 [−.0429, −.0261] and −.0506 against split BM25 [−.0613, −.0395].
+- The selection claim is retired. The simplest stronger arm is the contiguous BM25 96-word window; split BM25 is best.
+- Forecasts: N08 and N09 held; N10, N11 and N12 missed; N13 is gated off.
+- Every article exceeds 512 words, so the long slice is the whole set.
+
+**Queue guard.** Run 51635444151, part guard. J1 = 12, J2 = 13 and J3 = 61.5 misses/s (all held).
+
+**Disclosure for D1-D3.** A laptop run of `scripts/verify.py` was seen before the runner measurement: 35/35 checks, fetch-to-visible p95 0.10-0.15 s, client p95 1.0-1.6 ms. D1-D3 are therefore descriptive. The runner run is [verify-bench.yml](.github/workflows/verify-bench.yml).

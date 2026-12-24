@@ -1,0 +1,338 @@
+{
+ "J1": {
+  "depth": 160,
+  "transfer": "full",
+  "center": 120.0,
+  "tried": [
+   {
+    "billed": 11,
+    "passes": false,
+    "first_fail": [
+     160,
+     "full",
+     121.0,
+     11,
+     43,
+     7
+    ],
+    "cells": 11
+   },
+   {
+    "billed": 12,
+    "passes": true,
+    "first_fail": null,
+    "cells": 235
+   }
+  ],
+  "smallest_verified": 12,
+  "unresolved": false
+ },
+ "J2": {
+  "depth": 224,
+  "transfer": "none",
+  "center": 70.0,
+  "tried": [
+   {
+    "billed": 12,
+    "passes": false,
+    "first_fail": [
+     224,
+     "none",
+     69.0,
+     12,
+     45,
+     9
+    ],
+    "cells": 3
+   },
+   {
+    "billed": 13,
+    "passes": true,
+    "first_fail": null,
+    "cells": 235
+   }
+  ],
+  "smallest_verified": 13,
+  "unresolved": false
+ },
+ "J3": {
+  "centers": [
+   {
+    "center": 59.0,
+    "passes": true,
+    "first_fail": null
+   },
+   {
+    "center": 59.25,
+    "passes": true,
+    "first_fail": null
+   },
+   {
+    "center": 59.5,
+    "passes": true,
+    "first_fail": null
+   },
+   {
+    "center": 59.75,
+    "passes": true,
+    "first_fail": null
+   },
+   {
+    "center": 60.0,
+    "passes": true,
+    "first_fail": null
+   },
+   {
+    "center": 60.25,
+    "passes": true,
+    "first_fail": null
+   },
+   {
+    "center": 60.5,
+    "passes": true,
+    "first_fail": null
+   },
+   {
+    "center": 60.75,
+    "passes": true,
+    "first_fail": null
+   },
+   {
+    "center": 61.0,
+    "passes": true,
+    "first_fail": null
+   },
+   {
+    "center": 61.25,
+    "passes": true,
+    "first_fail": null
+   },
+   {
+    "center": 61.5,
+    "passes": true,
+    "first_fail": null
+   },
+   {
+    "center": 61.75,
+    "passes": false,
+    "first_fail": [
+     160,
+     "full",
+     62.75,
+     7,
+     45,
+     9
+    ]
+   },
+   {
+    "center": 62.0,
+    "passes": false,
+    "first_fail": [
+     160,
+     "full",
+     63.0,
+     7,
+     45,
+     9
+    ]
+   },
+   {
+    "center": 62.25,
+    "passes": false,
+    "first_fail": [
+     160,
+     "full",
+     63.25,
+     7,
+     45,
+     9
+    ]
+   },
+   {
+    "center": 62.5,
+    "passes": false,
+    "first_fail": [
+     160,
+     "full",
+     63.5,
+     7,
+     45,
+     9
+    ]
+   },
+   {
+    "center": 62.75,
+    "passes": false,
+    "first_fail": [
+     160,
+     "full",
+     62.75,
+     7,
+     45,
+     9
+    ]
+   },
+   {
+    "center": 63.0,
+    "passes": false,
+    "first_fail": [
+     160,
+     "full",
+     63.0,
+     7,
+     45,
+     9
+    ]
+   },
+   {
+    "center": 63.25,
+    "passes": false,
+    "first_fail": [
+     160,
+     "full",
+     63.25,
+     7,
+     45,
+     9
+    ]
+   },
+   {
+    "center": 63.5,
+    "passes": false,
+    "first_fail": [
+     160,
+     "full",
+     63.5,
+     7,
+     45,
+     9
+    ]
+   },
+   {
+    "center": 63.75,
+    "passes": false,
+    "first_fail": [
+     160,
+     "full",
+     62.75,
+     7,
+     45,
+     9
+    ]
+   },
+   {
+    "center": 64.0,
+    "passes": false,
+    "first_fail": [
+     160,
+     "full",
+     63.0,
+     7,
+     45,
+     9
+    ]
+   },
+   {
+    "center": 64.25,
+    "passes": false,
+    "first_fail": [
+     160,
+     "full",
+     63.25,
+     7,
+     45,
+     9
+    ]
+   },
+   {
+    "center": 64.5,
+    "passes": false,
+    "first_fail": [
+     160,
+     "full",
+     63.5,
+     7,
+     45,
+     9
+    ]
+   },
+   {
+    "center": 64.75,
+    "passes": false,
+    "first_fail": [
+     160,
+     "full",
+     63.75,
+     7,
+     45,
+     9
+    ]
+   },
+   {
+    "center": 65.0,
+    "passes": false,
+    "first_fail": [
+     160,
+     "full",
+     64.0,
+     7,
+     45,
+     9
+    ]
+   },
+   {
+    "center": 65.25,
+    "passes": false,
+    "first_fail": [
+     160,
+     "full",
+     64.25,
+     7,
+     45,
+     9
+    ]
+   },
+   {
+    "center": 65.5,
+    "passes": false,
+    "first_fail": [
+     160,
+     "full",
+     64.5,
+     7,
+     45,
+     9
+    ]
+   },
+   {
+    "center": 65.75,
+    "passes": false,
+    "first_fail": [
+     160,
+     "full",
+     64.75,
+     7,
+     45,
+     9
+    ]
+   },
+   {
+    "center": 66.0,
+    "passes": false,
+    "first_fail": [
+     160,
+     "full",
+     65.0,
+     7,
+     45,
+     9
+    ]
+   }
+  ],
+  "highest_guarded_no_hole": 61.5,
+  "grid": 0.25,
+  "highest_guarded_any": 61.5
+ },
+ "legacy": [],
+ "unique_runs": 1110
+}

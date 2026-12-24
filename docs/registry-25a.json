@@ -244,42 +244,42 @@
    "study": "25A",
    "outcome": "160, full transfer, 120/s, new 41-point guard plus held-out checks, smallest verified billed count starting at 11",
    "interval": "11–12",
-   "status": "registered"
+   "status": "held"
   },
   {
    "id": "J2",
    "study": "25A",
    "outcome": "224, no transfer, 70/s, same guard starting at 12",
    "interval": "12–13",
-   "status": "registered"
+   "status": "held"
   },
   {
    "id": "J3",
    "study": "25A",
    "outcome": "160, 7 billed, full transfer, highest guarded center tested in 59–66 at step .25 misses/s",
    "interval": "60.0–63.5",
-   "status": "registered"
+   "status": "held"
   },
   {
    "id": "D1",
    "study": "25A",
    "outcome": "Warm verification on a 4-vCPU runner, release binary prebuilt, 256 pages, median wall time across five complete local fixture checks including one update, excluding the separate full cost replay",
    "interval": "1–45 s",
-   "status": "registered"
+   "status": "descriptive (laptop preview seen before the runner run)"
   },
   {
    "id": "D2",
    "study": "25A",
    "outcome": "p95 controlled local fetch-to-visible latency on 30 alternating 256-page snapshots, same runner, prebuilt binary",
    "interval": ".02–3.0 s",
-   "status": "registered"
+   "status": "descriptive (laptop preview seen before the runner run)"
   },
   {
    "id": "D3",
    "study": "25A",
    "outcome": "p95 client latency of the local lexical API with ten snippets, 1,000 sequential loopback requests after 100 warm-ups on 256 pages",
    "interval": ".2–30 ms",
-   "status": "registered"
+   "status": "descriptive (laptop preview seen before the runner run)"
   },
   {
    "id": "L1",
@@ -328,7 +328,7 @@
    "study": "cover",
    "outcome": "Optimistic pooled bound, View A, 46 hosts, Q+3/160, equal W, H2 60/s, all arrivals, mean miss fraction at 500 ms across 7–11",
    "interval": ".020–.120",
-   "status": "registered",
+   "status": "held",
    "note": "registered"
   },
   {
@@ -336,7 +336,7 @@
    "study": "cover",
    "outcome": "Same at 1,000 ms",
    "interval": ".008–.080",
-   "status": "registered",
+   "status": "held",
    "note": "registered"
   },
   {
@@ -344,7 +344,7 @@
    "study": "cover",
    "outcome": "Same 500 ms optimistic bound at 52 hosts",
    "interval": ".000–.025",
-   "status": "registered",
+   "status": "held",
    "note": "registered"
   },
   {
@@ -360,7 +360,7 @@
    "study": "cover",
    "outcome": "B/A ratio as N04, parent-shared lognormal σ=.75, same factors per arm",
    "interval": ".75–1.15",
-   "status": "registered",
+   "status": "held",
    "note": "registered"
   },
   {
@@ -376,7 +376,7 @@
    "study": "cover",
    "outcome": "Rotated vs alternating first-round serialized host reply bytes at K160, 46-host emulation using existing compact host rows, no repairs, if trace permits",
    "interval": "1.00–1.06×",
-   "status": "registered",
+   "status": "unmeasured (no 953-way or host-row trace)",
    "note": "registered; unmeasured unless retained host rows suffice"
   },
   {
@@ -384,7 +384,7 @@
    "study": "cover",
    "outcome": "E30 answerable-query micro coverage at 96 words, contiguous BM25",
    "interval": ".35–.78",
-   "status": "registered",
+   "status": "held",
    "note": "registered"
   },
   {
@@ -392,7 +392,7 @@
    "study": "cover",
    "outcome": "Candidate minus contiguous BM25, absolute coverage",
    "interval": "−.06 to +.06",
-   "status": "registered",
+   "status": "held",
    "note": "registered"
   },
   {
@@ -400,7 +400,7 @@
    "study": "cover",
    "outcome": "Candidate minus split BM25, absolute coverage",
    "interval": "−.03 to +.09",
-   "status": "registered",
+   "status": "missed",
    "note": "registered"
   },
   {
@@ -408,7 +408,7 @@
    "study": "cover",
    "outcome": "Candidate minus article lead, absolute coverage",
    "interval": "+.12 to +.55",
-   "status": "registered",
+   "status": "missed",
    "note": "registered"
   },
   {
@@ -416,7 +416,7 @@
    "study": "cover",
    "outcome": "Share of eligible queries returning two excerpts",
    "interval": ".10–.70",
-   "status": "registered",
+   "status": "missed",
    "note": "registered"
   },
   {
@@ -424,7 +424,7 @@
    "study": "cover",
    "outcome": "E30 conditional Rust speed trial, single-page p95 on the fixed cohort, if unlocked",
    "interval": ".03–2.00 ms",
-   "status": "registered",
+   "status": "gated off (E30 gate failed)",
    "note": "registered; conditional on the E30 gate"
   },
   {
@@ -432,12 +432,13 @@
    "study": "cover",
    "outcome": "E30 optional article retrieval, actual Rust source recall@4, all eligible queries",
    "interval": ".65–.98",
-   "status": "registered",
+   "status": "not run (optional)",
    "note": "registered; optional"
   }
  ],
  "rounds": {
   "25A.0": "abf022b",
-  "25A.1": "Gate A result; Gates B/C registered (python/e27_bc.py)"
+  "25A.1": "Gate A result; Gates B/C registered (python/e27_bc.py)",
+  "25A.2": "E29, E30 and the queue guard results; scripts/verify.py registered before its runner benchmark"
  }
 }

@@ -37,6 +37,14 @@ enum Cmd {
         #[arg(long)]
         by_host: bool,
     },
+    /// Parse local HTML with the crawler's own HTML step (no network): JSONL in {id, url, html, fetched_at?}, JSONL
+    /// out {id, url, title, text, fetched_at} for `se index` and `se store-build`.
+    Parse {
+        #[arg(long)]
+        input: PathBuf,
+        #[arg(long)]
+        out: PathBuf,
+    },
     /// Sort 16-byte link records (target hash, source, text offset) in memory; JSON to stdout.
     Sortbench {
         #[arg(long, default_value_t = 100_000_000)]
@@ -51,8 +59,34 @@ fn main() -> Result<()> {
             limit,
             by_host,
         } => replay(&warc, limit, by_host),
+        Cmd::Parse { input, out } => parse_local(&input, &out),
         Cmd::Sortbench { records } => sortbench(records),
     }
+}
+
+/// `crawl parse`: each line's HTML through `html_step`; the page text with whitespace runs collapsed.
+fn parse_local(input: &PathBuf, out: &PathBuf) -> Result<()> {
+    use std::io::{BufRead, BufWriter, Write};
+    let mut w = BufWriter::new(std::fs::File::create(out)?);
+    let mut n = 0usize;
+    for line in std::io::BufReader::new(std::fs::File::open(input)?).lines() {
+        let v: serde_json::Value = serde_json::from_str(&line?)?;
+        let url = v["url"].as_str().unwrap_or("");
+        let page = html_step(
+            &Url::parse(url)?,
+            v["html"].as_str().unwrap_or("").as_bytes(),
+        )?;
+        writeln!(
+            w,
+            "{}",
+            serde_json::json!({"id": v["id"], "url": url, "title": page.title, "text": page.text,
+                               "fetched_at": v["fetched_at"]})
+        )?;
+        n += 1;
+    }
+    w.flush()?;
+    println!("{}", serde_json::json!({"pages": n}));
+    Ok(())
 }
 
 /// FNV-1a, 64 bits: stable and cheap for URLs and shingles.
@@ -158,6 +192,8 @@ impl<R: BufRead> Warc<R> {
 /// Per-page output of the HTML step.
 #[derive(Default)]
 struct Page {
+    text: String,  // the visible text, whitespace runs collapsed (`crawl parse`)
+    title: String, // the <title> text (`crawl parse`)
     links: usize,
     targets: Vec<(u64, bool)>, // unique targets: (hash, on another host)
     anchors: Vec<(u64, String, bool)>, // unique (target, text) pairs with text: (target hash, text, external)
@@ -172,6 +208,7 @@ struct State {
     in_anchor: Option<usize>,
     skip: usize, // depth inside script, style, noscript, template
     text: String,
+    title: String,
 }
 
 fn normalize(s: &str) -> String {
@@ -198,7 +235,7 @@ type EndTagFn = Box<dyn FnOnce(&mut lol_html::html_content::EndTag<'_>) -> lol_h
 fn html_step(page_url: &Url, payload: &[u8]) -> Result<Page> {
     let st = Rc::new(RefCell::new(State::default()));
     let host = page_url.host_str().unwrap_or("").to_string();
-    let (s1, s2, s3, s4) = (st.clone(), st.clone(), st.clone(), st.clone());
+    let (s1, s2, s3, s4, s5) = (st.clone(), st.clone(), st.clone(), st.clone(), st.clone());
     let base = page_url.clone();
     let resolve = move |href: &str| -> Option<(String, bool)> {
         let mut u = base.join(href.trim()).ok()?;
@@ -253,6 +290,13 @@ fn html_step(page_url: &Url, payload: &[u8]) -> Result<Page> {
                     }
                     Ok(())
                 }),
+                text!("title", move |t| {
+                    let mut s = s5.borrow_mut();
+                    if s.title.len() < 400 {
+                        s.title.push_str(t.as_str());
+                    }
+                    Ok(())
+                }),
                 element!("script, style, noscript, template", move |el| {
                     s4.borrow_mut().skip += 1;
                     let s4e = s4.clone();
@@ -289,6 +333,8 @@ fn html_step(page_url: &Url, payload: &[u8]) -> Result<Page> {
     let s = st.borrow();
     let mut page = Page {
         links: s.links.len(),
+        text: s.text.split_whitespace().collect::<Vec<_>>().join(" "),
+        title: s.title.split_whitespace().collect::<Vec<_>>().join(" "),
         ..Default::default()
     };
     let mut seen_t = HashSet::new();
