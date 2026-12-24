@@ -1,1 +1,32 @@
-{"jobs": []}
+{
+ "jobs": [
+  {
+   "name": "e29 (bound, replay, guard)",
+   "run": 51635444151,
+   "commit": "abf022b",
+   "expected": [
+    "e29-bound",
+    "e29-replay",
+    "e29-guard"
+   ],
+   "started_utc": "2026-12-24T17:33:59Z"
+  },
+  {
+   "name": "e30",
+   "run": 51635451433,
+   "commit": "abf022b",
+   "expected": [
+    "e30-results"
+   ],
+   "started_utc": "2026-12-24T17:34:01Z"
+  },
+  {
+   "name": "E27 Gate A capture (local WSL, scripts/e27-gate-a.sh)",
+   "commit": "abf022b",
+   "expected": [
+    "runs/phase25a/e27/gate-a.json"
+   ],
+   "started_utc": null
+  }
+ ]
+}

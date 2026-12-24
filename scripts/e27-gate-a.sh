@@ -3,12 +3,12 @@
 # per v1 shard (14 shards = 14 logical hosts, emulated aggregation): the frozen Q+1 domain (E21-Q + 1 range, the 24E
 # budgets), shallow E17 at m=4, C2 (lookahead-heads), K=160, --floor (the accepted round-one packet: each shard's
 # fully scored retained rows, at most 160); and exact B0 top 320 on the same domain (X). Then python/e27_gate_a.py.
-#   e27-gate-a.sh
+#   e27-gate-a.sh            (SET=t2kval e27-gate-a.sh: the same capture for the 400 validation queries, no gate)
 set -euo pipefail
 cd "$(dirname "$0")/.."
 . $HOME/.cargo/env; export CARGO_TARGET_DIR=$HOME/se-target
 SE=$CARGO_TARGET_DIR/release/se; PY="$HOME/venvs/se/bin/python -B"; M=$HOME/se-data/msmarco
-ROOT=$HOME/se-runs/e27; SET=t2ktrain; mkdir -p $ROOT
+ROOT=$HOME/se-runs/e27; SET=${SET:-t2ktrain}; mkdir -p $ROOT
 $PY - $HOME/se-runs/e15/table.json $M/train2k.tsv $M/train2k.qrels $ROOT <<'P'
 import json, sys
 import numpy as np
@@ -31,6 +31,7 @@ for s in $(seq 0 13); do
     $PY python/e19b.py policies $V > $V/policies-stdout.json
     $PY python/e23_plan.py plus $V 1 q1
   fi
+  cp $V/q.qt.jsonl $X/
   nq=$(wc -l < $V/q.tsv)
   B="--budget 4 --budgets $V/budgets-q1.tsv"
   if [ ! -s $X/shallow.jsonl ] || [ "$(wc -l < $X/shallow.jsonl)" -ne "$nq" ]; then
@@ -43,4 +44,5 @@ for s in $(seq 0 13); do
   fi
   echo "shard $s done $(date -u +%T)"
 done
-$PY python/e27_gate_a.py $ROOT/$SET $ROOT/t2ktrain.qrels runs/phase25a/e27/gate-a.json
+[ $SET = t2ktrain ] && $PY python/e27_gate_a.py $ROOT/$SET $ROOT/t2ktrain.qrels runs/phase25a/e27/gate-a.json
+true

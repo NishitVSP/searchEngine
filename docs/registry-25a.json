@@ -41,21 +41,21 @@
    "study": "E27",
    "outcome": "Training share with ≥64 packet extras",
    "interval": ".75–1.00",
-   "status": "registered"
+   "status": "held"
   },
   {
    "id": "A2",
    "study": "E27",
    "outcome": "Training ID recovery, §3",
    "interval": ".40–.92",
-   "status": "registered"
+   "status": "held"
   },
   {
    "id": "A3",
    "study": "E27",
    "outcome": "Training relevant tail recovery, if ≥20 eligible queries",
    "interval": ".35–.95",
-   "status": "registered"
+   "status": "held"
   },
   {
    "id": "B1",
@@ -435,5 +435,9 @@
    "status": "registered",
    "note": "registered; optional"
   }
- ]
+ ],
+ "rounds": {
+  "25A.0": "abf022b",
+  "25A.1": "Gate A result; Gates B/C registered (python/e27_bc.py)"
+ }
 }

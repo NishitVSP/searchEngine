@@ -1,10 +1,13 @@
 //! Web UI and JSON API over one segment and its text store.
 //!
-//! `GET /?q=...` renders a results page; `GET /api/search?q=...&n=10` returns JSON.
+//! `GET /?q=...` renders a results page; `GET /api/search?q=...&n=10` returns JSON. Each request pins one immutable
+//! generation (index + store) for its whole duration. With `--admin` (loopback use), `GET /api/admin/swap?index=&store=`
+//! validates and installs a new generation as one unit and `GET /api/admin/rollback` restores the previous one.
 
 use std::collections::HashSet;
 use std::net::SocketAddr;
-use std::sync::Arc;
+use std::path::{Path, PathBuf};
+use std::sync::{Arc, Mutex, RwLock};
 use std::time::Instant;
 
 use anyhow::Result;
@@ -22,12 +25,42 @@ pub struct App {
     pub index: Index,
     pub store: Option<Store>,
     pub algo: Algo,
+    /// Generation id and indexing time, from `generation.json` in the index directory ("0" and "" if absent).
+    pub generation: String,
+    pub indexed_at: String,
+}
+
+/// Reads `generation.json` ({"generation", "indexed_at"}) next to an index.
+pub fn generation_of(index_dir: &Path) -> (String, String) {
+    let v: serde_json::Value = std::fs::read(index_dir.join("generation.json"))
+        .ok()
+        .and_then(|b| serde_json::from_slice(&b).ok())
+        .unwrap_or_default();
+    (
+        v["generation"].as_str().unwrap_or("0").to_string(),
+        v["indexed_at"].as_str().unwrap_or("").to_string(),
+    )
+}
+
+/// The live generation, the previous one (for rollback) and how to open a new one.
+pub struct Live {
+    cur: RwLock<Arc<App>>,
+    prev: Mutex<Option<Arc<App>>>,
+    admin: bool,
+    concat: bool,
+    sep_weights: Vec<String>,
 }
 
 #[derive(Deserialize)]
 struct Params {
     q: Option<String>,
     n: Option<usize>,
+}
+
+#[derive(Deserialize)]
+struct SwapParams {
+    index: Option<PathBuf>,
+    store: Option<PathBuf>,
 }
 
 #[derive(Serialize)]
@@ -39,6 +72,12 @@ pub struct ApiHit {
     title: String,
     /// HTML: escaped text with matched terms in <b>.
     snippet: String,
+    /// Plain text of the same window, verbatim from the stored page.
+    evidence: String,
+    /// [evidence_start, evidence_end) into the stored plain text, in `offset_unit`.
+    evidence_start: usize,
+    evidence_end: usize,
+    offset_unit: &'static str,
 }
 
 #[derive(Serialize)]
@@ -49,6 +88,18 @@ pub struct ApiResult {
     postings: u64,
     evaluated: u64,
     hits: Vec<ApiHit>,
+    generation: String,
+    indexed_at: String,
+    /// Stage timings: search (= took_ms), page fetch and decode, snippet and evidence, and the whole call.
+    stages_ms: Stages,
+}
+
+#[derive(Serialize, Default)]
+pub struct Stages {
+    search: f64,
+    store: f64,
+    snippet: f64,
+    total: f64,
 }
 
 pub fn escape(s: &str) -> String {
@@ -159,18 +210,31 @@ pub fn run_query(app: &App, q: &str, n: usize) -> Result<ApiResult> {
         None => None,
     };
     let mut out = Vec::with_capacity(hits.len());
+    let mut stages = Stages {
+        search: took_ms,
+        ..Default::default()
+    };
     for (rank, h) in hits.iter().enumerate() {
-        let (url, title, snip) = match (&app.store, dec.as_mut()) {
+        let (url, title, snip, ev, a, b) = match (&app.store, dec.as_mut()) {
             (Some(store), Some(d)) => {
+                let t1 = Instant::now();
                 let (url, text) = store.page(d, app.index.origin(h.doc))?;
+                let t2 = Instant::now();
                 let title = title_of(&url, &text);
                 let snip = snippet(app.index.analyzer(), &text, &terms);
-                (url, title, snip)
+                let (a, b, _) = snippet_window(app.index.analyzer(), &text, &terms);
+                let ev = text[a..b].to_string();
+                stages.store += (t2 - t1).as_secs_f64() * 1e3;
+                stages.snippet += t2.elapsed().as_secs_f64() * 1e3;
+                (url, title, snip, ev, a, b)
             }
             _ => (
                 String::new(),
                 format!("doc {}", app.index.ext_id(h.doc)),
                 String::new(),
+                String::new(),
+                0,
+                0,
             ),
         };
         out.push(ApiHit {
@@ -180,8 +244,13 @@ pub fn run_query(app: &App, q: &str, n: usize) -> Result<ApiResult> {
             url,
             title,
             snippet: snip,
+            evidence: ev,
+            evidence_start: a,
+            evidence_end: b,
+            offset_unit: "utf8_bytes",
         });
     }
+    stages.total = t.elapsed().as_secs_f64() * 1e3;
     Ok(ApiResult {
         query: q.to_string(),
         took_ms,
@@ -189,6 +258,38 @@ pub fn run_query(app: &App, q: &str, n: usize) -> Result<ApiResult> {
         postings: st.postings,
         evaluated: st.evaluated,
         hits: out,
+        generation: app.generation.clone(),
+        indexed_at: app.indexed_at.clone(),
+        stages_ms: stages,
+    })
+}
+
+/// Opens and validates a generation: the store holds exactly the index's pages, and the generation id is present.
+pub fn open_generation(
+    index: &Path,
+    store: Option<&Path>,
+    algo: Algo,
+    concat: bool,
+    sep_weights: &[String],
+) -> Result<App> {
+    let mut ix = Index::open(index)?;
+    ix.opts.set(concat, sep_weights)?;
+    let st = store.map(Store::open).transpose()?;
+    if let Some(s) = &st {
+        anyhow::ensure!(
+            s.meta.docs == ix.meta.docs as u64,
+            "store holds {} pages, index {}",
+            s.meta.docs,
+            ix.meta.docs
+        );
+    }
+    let (generation, indexed_at) = generation_of(index);
+    Ok(App {
+        index: ix,
+        store: st,
+        algo,
+        generation,
+        indexed_at,
     })
 }
 
@@ -253,7 +354,12 @@ fn render(q: &str, res: Option<&ApiResult>, err: Option<String>) -> String {
     h
 }
 
-async fn page(State(app): State<Arc<App>>, Query(p): Query<Params>) -> Html<String> {
+fn current(live: &Live) -> Arc<App> {
+    live.cur.read().expect("generation lock").clone()
+}
+
+async fn page(State(live): State<Arc<Live>>, Query(p): Query<Params>) -> Html<String> {
+    let app = current(&live);
     let q = p.q.unwrap_or_default();
     if q.trim().is_empty() {
         return Html(render("", None, None));
@@ -264,7 +370,8 @@ async fn page(State(app): State<Arc<App>>, Query(p): Query<Params>) -> Html<Stri
     }
 }
 
-async fn api(State(app): State<Arc<App>>, Query(p): Query<Params>) -> Json<serde_json::Value> {
+async fn api(State(live): State<Arc<Live>>, Query(p): Query<Params>) -> Json<serde_json::Value> {
+    let app = current(&live);
     let q = p.q.unwrap_or_default();
     match run_query(&app, &q, p.n.unwrap_or(10)) {
         Ok(r) => Json(serde_json::to_value(r).unwrap_or_default()),
@@ -272,15 +379,86 @@ async fn api(State(app): State<Arc<App>>, Query(p): Query<Params>) -> Json<serde
     }
 }
 
-pub fn serve(app: App, addr: SocketAddr) -> Result<()> {
+async fn swap(
+    State(live): State<Arc<Live>>,
+    Query(p): Query<SwapParams>,
+) -> Json<serde_json::Value> {
+    if !live.admin {
+        return Json(serde_json::json!({"error": "admin endpoints are off (start with --admin)"}));
+    }
+    let Some(index) = p.index else {
+        return Json(serde_json::json!({"error": "index= is required"}));
+    };
+    let t = Instant::now();
+    let l2 = live.clone();
+    let made = tokio::task::spawn_blocking(move || {
+        let algo = current(&l2).algo;
+        open_generation(&index, p.store.as_deref(), algo, l2.concat, &l2.sep_weights)
+    })
+    .await;
+    let new = match made {
+        Ok(Ok(a)) => a,
+        Ok(Err(e)) => return Json(serde_json::json!({"error": format!("rejected: {e}")})),
+        Err(e) => return Json(serde_json::json!({"error": format!("rejected: {e}")})),
+    };
+    let old = current(&live);
+    if new.generation == "0" || new.generation == old.generation {
+        return Json(
+            serde_json::json!({"error": format!("rejected: generation {:?} is missing or already live", new.generation)}),
+        );
+    }
+    let new = Arc::new(new);
+    let gen = new.generation.clone();
+    let prev = {
+        let mut cur = live.cur.write().expect("generation lock");
+        std::mem::replace(&mut *cur, new)
+    };
+    let previous = prev.generation.clone();
+    *live.prev.lock().expect("previous lock") = Some(prev);
+    Json(
+        serde_json::json!({"ok": true, "generation": gen, "previous": previous, "swap_ms": t.elapsed().as_secs_f64() * 1e3}),
+    )
+}
+
+async fn rollback(State(live): State<Arc<Live>>) -> Json<serde_json::Value> {
+    if !live.admin {
+        return Json(serde_json::json!({"error": "admin endpoints are off (start with --admin)"}));
+    }
+    let Some(prev) = live.prev.lock().expect("previous lock").take() else {
+        return Json(serde_json::json!({"error": "no previous generation"}));
+    };
+    let gen = prev.generation.clone();
+    let old = {
+        let mut cur = live.cur.write().expect("generation lock");
+        std::mem::replace(&mut *cur, prev)
+    };
+    Json(serde_json::json!({"ok": true, "generation": gen, "replaced": old.generation}))
+}
+
+pub fn serve(
+    app: App,
+    addr: SocketAddr,
+    admin: bool,
+    concat: bool,
+    sep_weights: Vec<String>,
+) -> Result<()> {
     let rt = tokio::runtime::Builder::new_multi_thread()
         .enable_all()
         .build()?;
+    let live = Live {
+        cur: RwLock::new(Arc::new(app)),
+        prev: Mutex::new(None),
+        admin,
+        concat,
+        sep_weights,
+    };
     rt.block_on(async move {
         let router = Router::new()
             .route("/", get(page))
             .route("/api/search", get(api))
-            .with_state(Arc::new(app));
+            .route("/api/admin/swap", get(swap))
+            .route("/api/admin/rollback", get(rollback))
+            .with_state(Arc::new(live));
         let listener = tokio::net::TcpListener::bind(addr).await?;
         eprintln!("serving on http://{addr}");
         axum::serve(listener, router).await?;

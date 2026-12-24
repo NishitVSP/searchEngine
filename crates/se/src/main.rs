@@ -15,10 +15,8 @@ use se::build::{build, BuildConfig};
 use se::format::{DocCodec, FieldSpec};
 use se::index::{Algo, Index};
 use se::rewrite::{rewrite, BpConfig, OrderStep, RewriteConfig};
-use se::server::{serve, App};
-use se::store::{
-    encode_parallel, page_bytes, ChunkSampler, Kind, Model, Store, StoreMeta, StoreWriter,
-};
+use se::server::serve;
+use se::store::{encode_parallel, page_bytes, ChunkSampler, Kind, Model, StoreMeta, StoreWriter};
 use se::store_bench::{self, BenchConfig};
 use se::util::{open_lines, percentile, read_queries};
 
@@ -538,6 +536,9 @@ enum Cmd {
         /// Query weight of a separate field, NAME=W (default 1 each; 0 skips it).
         #[arg(long = "sep-weight")]
         sep_weights: Vec<String>,
+        /// Enable the loopback admin endpoints (generation swap and rollback).
+        #[arg(long)]
+        admin: bool,
     },
 }
 
@@ -1924,15 +1925,11 @@ fn main() -> Result<()> {
             algo,
             concat,
             sep_weights,
+            admin,
         } => {
-            let mut index = Index::open(&index)?;
-            index.opts.set(concat, &sep_weights)?;
-            let app = App {
-                index,
-                store: store.as_deref().map(Store::open).transpose()?,
-                algo,
-            };
-            serve(app, addr)?;
+            let app =
+                se::server::open_generation(&index, store.as_deref(), algo, concat, &sep_weights)?;
+            serve(app, addr, admin, concat, sep_weights)?;
         }
     }
     Ok(())
