@@ -209,5 +209,37 @@ def evaluate(root, out, s, qrels, *cohorts):
     print(json.dumps({c: {k: round(v["diff"], 4) for k, v in r["contrasts"].items() if "/" in k and k.count("/") == 2 and k.endswith("/160")} for c, r in res["cohorts"].items()}))
 
 
+def verify(root, s, S, *arms):
+    """True K160 (b0-<arm>-k160.jsonl) against the K320 merge cut at 160: ordered external-id equality per query."""
+    root, S = Path(root), int(S)
+    pools = json.loads((root / s / "pools.json").read_text())["pools"]
+    units = {sid: float(json.loads((root / s / "x" / str(sid) / "meta.json").read_text())["score_unit"]) for sid in range(S)}
+    rec = {}
+    for a in arms:
+        rows = {}
+        for sid in range(S):
+            for l in open(root / s / "x" / str(sid) / f"b0-{a}-k160.jsonl"):
+                r = json.loads(l)
+                rows.setdefault(r["qid"], {})[sid] = [(h[0], h[1], h[2]) for h in r["b0"]]
+        same = 0
+        for q, by in rows.items():
+            flat = sorted((-(sc * units[sid]), sid, i, str(e)) for sid, hs in by.items() for e, sc, i in hs)
+            same += [x[3] for x in flat[:160]] == pools[a][q][:160]
+        rec[a] = {"queries": len(rows), "ordered_equal": same}
+    (root / s / "verify-k160.json").write_text(json.dumps(rec, indent=1))
+    print(json.dumps({s: rec}))
+    if any(v["ordered_equal"] != v["queries"] for v in rec.values()):
+        raise SystemExit("K160 verification mismatch: quarantine")
+
+
+def trec(b0file, out):
+    """A TREC-format listing of a b0 file's local hits (external ids), for the text exporter."""
+    with open(out, "w") as f:
+        for l in open(b0file):
+            r = json.loads(l)
+            for i, h in enumerate(r["b0"]):
+                f.write(f"{r['qid']} Q0 {h[0]} {i + 1} {h[1]} x\n")
+
+
 if __name__ == "__main__":
-    {"merge": merge, "pairs": pairs, "texts": texts, "evaluate": evaluate}[sys.argv[1]](*sys.argv[2:])
+    {"trec": trec, "merge": merge, "verify": verify, "pairs": pairs, "texts": texts, "evaluate": evaluate}[sys.argv[1]](*sys.argv[2:])
