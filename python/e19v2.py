@@ -133,7 +133,9 @@ def judge(out, texts, part, parts):
     part, parts = int(part), int(parts)
     torch.set_num_threads(int(__import__('os').environ.get('JUDGE_THREADS', '4')))
     tok = AutoTokenizer.from_pretrained(JUDGE, revision=JUDGE_REV)
-    model = AutoModelForSequenceClassification.from_pretrained(JUDGE, revision=JUDGE_REV).eval()
+    dev_ = __import__('os').environ.get('JUDGE_DEVICE', 'cpu')            # E26: one backend per compared set
+    model = AutoModelForSequenceClassification.from_pretrained(JUDGE, revision=JUDGE_REV).eval().to(dev_)
+    bs_ = int(__import__('os').environ.get('JUDGE_BATCH', '32'))
     sep = tok.convert_tokens_to_ids(e13.SEP_TOKEN)
     D = json.loads((out / "df.json").read_text())
     N, df = D["n_docs"], D["df"]
@@ -160,14 +162,14 @@ def judge(out, texts, part, parts):
         qi = tok(t, add_special_tokens=False)["input_ids"][:29]
         rows.append((s, q, d, [CLS] + qi + [SEP] + di + [SEP], len(qi)))
     with open(out / f"judge-{part}.tsv", "w") as f, torch.inference_mode():
-        for i in range(0, len(rows), 32):
-            b = rows[i:i + 32]
+        for i in range(0, len(rows), bs_):
+            b = rows[i:i + bs_]
             n = max(len(r[3]) for r in b)
             ids = np.zeros((len(b), n), dtype=np.int64); ty = np.zeros_like(ids); m = np.zeros_like(ids)
             for j, (_, _, _, row, lq) in enumerate(b):
                 ids[j, :len(row)] = row; m[j, :len(row)] = 1; ty[j, lq + 2:len(row)] = 1
-            lg = model(input_ids=torch.from_numpy(ids), attention_mask=torch.from_numpy(m),
-                       token_type_ids=torch.from_numpy(ty)).logits.float().squeeze(-1).tolist()
+            lg = model(input_ids=torch.from_numpy(ids).to(dev_), attention_mask=torch.from_numpy(m).to(dev_),
+                       token_type_ids=torch.from_numpy(ty).to(dev_)).logits.float().squeeze(-1).tolist()
             for (s, q, d, _, _), z in zip(b, lg):
                 f.write(f"{s}\t{q}\t{d}\t{z:.6f}\n")
     print(f"judged {len(rows):,} pairs (part {part} of {parts})", flush=True)
