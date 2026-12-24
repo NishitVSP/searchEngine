@@ -67,13 +67,16 @@ def v6_ratio(vals, bpp):
 
 def price(name, q, cache=0.40, smt=1.31, judge_thr=None, coord_mult=1.0, cpu_mult=1.0, ram_floor_bpp=26.50,
           ram_use=None, read_mult=1.0, measured_read_mb=None, floor_bpp=None, floor_model=None, floor_reads=None,
-          profile=None, offload_tb=0.0):
+          profile=None, offload_tb=0.0, disk_gbs=None, add_ms=None):
     """ram_use=None: the historical calculation (time and reads at the physical RAM per page; the floor divided by
     usable RAM). ram_use=f: directive 23c's correction: time and reads at the effective RAM per page (physical x f),
     W below V7's lowest cap scaled by V6's measured ratios, the floor at the lowest measured cap (`floor_bpp`, default
     V6's exact 26.4996; a lower measured floor may pass its ratios as floor_model / floor_reads). read_mult scales W's
     fixed-4 reads for another routing workload; measured_read_mb replaces them (MB per shard-query)."""
     c, extra, judge, gpu, coord, add = DESIGNS[name]
+    if add_ms is not None:          # E26: ms per shard-query outside V7's model time (routing net of V7's 0.126 ms)
+        add = add_ms
+    disk_limit = DISK_GBS if disk_gbs is None else disk_gbs   # E26: one explicit disk parameter for both views
     judge = judge_thr if (judge and judge_thr) else judge
     coord *= coord_mult
     saved = dict(cm.INDEX_HW); cm.INDEX_HW.clear(); cm.INDEX_HW["AX102"] = saved["AX102"]
@@ -104,7 +107,7 @@ def price(name, q, cache=0.40, smt=1.31, judge_thr=None, coord_mult=1.0, cpu_mul
                 t = V7[f"{c}-bpp2944"]["model"]  # placeholder for the other checks; this size is refused anyway
             rd = measured_read_mb if measured_read_mb is not None else rd * read_mult
             disk_peak = SHARDS * rd * 1e6 * 2 * q * (1 - cache) / S / 1e9
-            if disk_peak > DISK_GBS:
+            if disk_peak > disk_limit:
                 fails.append("disk bandwidth")
             ns = (t * cpu_mult + add) * 1e6 / (0.526 * DOCS)  # V7's model ms already includes routing (0.126 ms)
             if judge is None:
@@ -126,7 +129,7 @@ def price(name, q, cache=0.40, smt=1.31, judge_thr=None, coord_mult=1.0, cpu_mul
             if not fails:
                 tot += (S - need) * PRICE
                 limit = prev if prev else ["compute" if need > store else "storage"]
-                best = dict(total=round(tot), servers=S, ram_bpp=bpp, phys_bpp=phys, model_ms=t, read_mb=rd, disk_peak_gbs=disk_peak, judge_gpus=gpus,
+                best = dict(total=round(tot), total_exact=tot, servers=S, ram_bpp=bpp, phys_bpp=phys, model_ms=t, read_mb=rd, disk_peak_gbs=disk_peak, judge_gpus=gpus,
                             limit=", ".join(limit))
                 break
             prev = fails

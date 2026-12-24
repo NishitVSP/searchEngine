@@ -90,5 +90,40 @@ class Profiles(unittest.TestCase):
         self.assertAlmostEqual(totals["legacy"]["total_exact"] - totals["fixed"]["total_exact"], 8 * 250.9 * 1.2 + 720, places=2)
 
 
+class Repairs24E(unittest.TestCase):
+    """24E §6.3: one explicit disk parameter reaches both views; totals stay unrounded; depth flows through both views."""
+    def setUp(self):
+        import importlib, os
+        os.environ.update({"FRONTIER_CORRECTED": "1", "FLOOR_BPP": "24.9908", "FLOOR_MODEL": "1.030", "FLOOR_READS": "1.131",
+                           "FRONTIER_PROFILE": "fixed"})
+        importlib.reload(cf)
+        archs = json.loads((ROOT / "runs/phase23c/frontier/archs.json").read_text())
+        self.a = {"store": 258.344, "index": 345.12, "host_ms": cf.HOST_E16, "thr": 2552.6,
+                  **archs["E21-Q, E17 m=4, C2 lookahead-heads, E20 measured queue"]}
+
+    def tearDown(self):
+        import importlib, os
+        os.environ["FRONTIER_PROFILE"] = "legacy"
+        importlib.reload(cf)
+
+    def test_disk_reaches_both_views(self):
+        for view in ("A", "B"):
+            servers = [cf.bill(self.a, view, 50, {"disk": d}, {})["servers"] for d in (6.0, 4.0, 3.0, 2.0)]
+            self.assertEqual(servers, sorted(servers), (view, servers))        # less disk never needs fewer servers
+            self.assertGreater(servers[-1], servers[0], (view, servers))      # 2 GB/s binds in both views
+
+    def test_unrounded(self):
+        b = cf.bill(self.a, "B", 50, {}, {})
+        self.assertIsInstance(b["total_exact"], float)
+        self.assertAlmostEqual(round(b["total_exact"]), b["total"])
+
+    def test_depth_both_views(self):
+        d = dict(self.a, depth=320)
+        for view in ("A", "B"):
+            b160, b320 = cf.bill(self.a, view, 50, {}, {}), cf.bill(d, view, 50, {}, {})
+            self.assertGreaterEqual(b320["gpus"], b160["gpus"], view)
+            self.assertGreaterEqual(b320["total_exact"], b160["total_exact"], view)
+
+
 if __name__ == "__main__":
     unittest.main()

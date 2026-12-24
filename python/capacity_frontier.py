@@ -90,13 +90,17 @@ def bill(arch, view, q, sc, tables):
     diag = {}
     cache, smt = sc.get("cache", 0.40), sc.get("smt", 1.31)
     thr = sc.get("thr", arch["thr"])
+    disk = sc.get("disk", DISK_GBS)
+    depth = arch.get("depth", 160)                      # E26: judged candidates per miss (pairs per miss = depth)
+    jm = depth / 160 if "depth" in arch else arch.get("judge_mult", 1.0)
+    coord_ms = arch.get("coord_ms", 2.41 + (2.64 + 2.91) * depth / 160 if "depth" in arch else COORD)
     ram_floor = 26.50 / sc.get("ram_use", 1.0)
     if view == "A":
         # AX102 only, as view B: the measured RAM per page (V6/V7) is for 128 GB AX102 servers. The cost model's
         # storage-dense AX162-4 option would otherwise win once compute stops binding, with no RAM measurement behind it.
         saved = dict(cm.INDEX_HW); cm.INDEX_HW.clear(); cm.INDEX_HW["AX102"] = saved["AX102"]
         try:
-            r = e10_cost.quote(q, 0.911 * arch["cpu_mult"], extra=extra, throughput=thr / arch.get("judge_mult", 1.0), router_ms=arch.get("coord_ms", COORD), ns=0.322, cache=cache, smt=smt,
+            r = e10_cost.quote(q, 0.911 * arch["cpu_mult"], extra=extra, throughput=thr / jm, router_ms=coord_ms, ns=0.322, cache=cache, smt=smt,
                                profile=PROFILE, offload_tb=arch.get("offload_tb", 0.0))
         finally:
             cm.INDEX_HW.clear(); cm.INDEX_HW.update(saved)
@@ -111,24 +115,27 @@ def bill(arch, view, q, sc, tables):
             total += (floor - servers) * SERVER; servers = floor
         if CORRECTED:   # the same physical disk limit as view B, with this architecture's own reads
             rd = arch.get("read_mb") or v7_cost.V7["W-bpp2944"]["read_mb"] * arch.get("read_mult", 1.0)
-            dneed = math.ceil(NSH * rd * 1e6 * 2 * q * (1 - cache) / 1e9 / DISK_GBS); dneed += dneed % 2
+            dneed = math.ceil(NSH * rd * 1e6 * 2 * q * (1 - cache) / 1e9 / disk); dneed += dneed % 2
             diag["disk_need"] = dneed
             if servers < dneed:
                 total += (dneed - servers) * SERVER; servers = dneed
     else:
         name = f"arch {arch['store']:.2f}/{arch['index']:.2f}"
-        v7_cost.DESIGNS[name] = ("W", extra, 2143, None, COORD, 0.0)
+        v7_cost.DESIGNS[name] = ("W", extra, 2143, None, coord_ms, 0.0)
+        cmb = arch.get("cpu_mult_b", arch["cpu_mult"])
+        add_ms = None if "router_ms" not in arch else arch["router_ms"] - 0.126 * cmb   # routing once, net of V7's own
         if CORRECTED:
-            r = v7_cost.price(name, q, cache=cache, smt=smt, judge_thr=thr, cpu_mult=arch["cpu_mult"], ram_use=sc.get("ram_use", 1.0),
+            r = v7_cost.price(name, q, cache=cache, smt=smt, judge_thr=thr / jm, cpu_mult=cmb, ram_use=sc.get("ram_use", 1.0),
                               read_mult=arch.get("read_mult", 1.0), measured_read_mb=arch.get("read_mb"), floor_bpp=FLOOR_BPP,
-                              floor_model=FLOOR_MODEL, floor_reads=FLOOR_READS, profile=PROFILE, offload_tb=arch.get("offload_tb", 0.0))
+                              floor_model=FLOOR_MODEL, floor_reads=FLOOR_READS, profile=PROFILE, offload_tb=arch.get("offload_tb", 0.0),
+                              disk_gbs=disk, add_ms=add_ms)
         else:
             r = v7_cost.price(name, q, cache=cache, smt=smt, judge_thr=thr, cpu_mult=arch["cpu_mult"], ram_floor_bpp=ram_floor,
                               profile=PROFILE)
         if r is None:
             return None
-        servers, total, gpus = r["servers"], r["total"], r["judge_gpus"]
-        diag.update({k: r[k] for k in ("binding", "cpu_servers", "ram_servers", "disk_servers") if k in r})
+        servers, total, gpus = r["servers"], r.get("total_exact", r["total"]), r["judge_gpus"]
+        diag.update({k: r[k] for k in ("binding", "cpu_servers", "ram_servers", "disk_servers", "limit") if k in r})
     pmin = placement_min(arch["index"] + 22 + 10 + arch["store"], arch.get("shard_pages", SHARD))
     if arch.get("placement_hosts"):          # E24: independent evidence placement (backups on the coordinators)
         pmin = arch["placement_hosts"]
@@ -137,7 +144,11 @@ def bill(arch, view, q, sc, tables):
         total += (pmin - servers) * SERVER; servers = pmin
     qt = arch.get("queue_tables", {}).get(str(thr)) if arch.get("queue_tables") else None   # E20: measured two-stage tables
     table = {int(k): v for k, v in qt.items()} if qt else tables[(thr, arch.get("host_ms", HOST_FROZEN), arch.get("latency_ms", 0.0))]
-    need = robust_gpus(table, 2 * q * (1 - cache) * arch.get("judge_mult", 1.0))   # judge_mult: pairs per miss / 160
+    if arch.get("parent_tables"):     # E26: per-parent tables measured for this depth (no arrival scaling)
+        pt = arch["parent_tables"].get(str(thr)) or arch["parent_tables"].get("default")
+        need = robust_gpus({int(k): v for k, v in pt.items()}, 2 * q * (1 - cache)) if pt else None
+    else:
+        need = robust_gpus(table, 2 * q * (1 - cache) * jm)   # the proxy: independent 160-row arrivals
     if need is None:
         return None
     diag["gpus_billed_by_model"], diag["gpus_queue_need"] = gpus, need
