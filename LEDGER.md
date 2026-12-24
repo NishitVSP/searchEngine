@@ -290,10 +290,17 @@ Key to the "Category" column: **E10** = the original matched-substitution method
 | 298 | E26b v2 | B3 Q+2/160 − Q/160 DL21 | +0.007 to +0.030 | +0.0251 |  | held | Review | 6220315 / 72e9b79 |
 | 299 | E26b v2 | B3 Q+2/160 − Q/160 DL22 | −0.008 to +0.015 | −0.0034 |  | held | Review | 6220315 / 72e9b79 |
 | 300 | E26b v2 | B5 Q+3/224 share of the DL22 320 gain | 20-75% | 50.2% |  | held | Review | 6220315 / 72e9b79 |
+| 301 | E26b v1 | B1 Q+3/160 − Q/160, dev1k complement MRR | +0.004 to +0.018 | +0.0114 |  | held | Review | 6220315 / 24E final commit |
+| 302 | E26b v1 | B4 Q+3/320 − Q+3/160, full v1 dev | −0.003 to +0.014 | +0.0106 |  | held | Review | 6220315 / 24E final commit |
+| 303 | E26b v1 | B6 Q+2 share of Q+3's full-dev gain | 60-110% | 81% |  | held | Review | 6220315 / 24E final commit |
+| 304 | E26c queue | C1 depth-320 GPUs at 50 q/s | 11-15 | 14 |  | held | Review | 6220315 / 24E final commit |
+| 305 | E26c queue | C2 depth-224 GPUs at 50 q/s | 8-11 | 10 |  | held | Review | 6220315 / 24E final commit |
+| 306 | E26c frontier | C3 Q+3/320 same-fleet price at 50 q/s | $28k-$35k | $29,539 |  | held | Review | 6220315 / 24E final commit |
+| 307 | E26c queue | C4 worst-seed p99, 320, 12 GPUs, 60/s, FIFO | 170-350 ms | 343.0 ms |  | held | Review | 6220315 / 24E final commit |
 
 \* The review set the size intervals before the sizes were measured; the sizes were measured before E13.md was committed, in the same commit.
 
-**Totals of evaluated predictions: 300, of which 217 held and 83 missed.** Rows 239-290 are the 24 Dec round (24D): 37 held, 15 missed. Rows 291 onward are 24E (forecasts quoted from the directive, category Review). Code facts (A1-A3, X1) and the regression invariant R1 are not counted.
+**Totals of evaluated predictions: 307, of which 224 held and 83 missed.** Rows 239-290 are the 24 Dec round (24D): 37 held, 15 missed. Rows 291-307 are 24E (forecasts quoted from the directive, category Review): 17 held, 0 missed. Code facts (A1-A3, X1) and the regression invariant R1 are not counted.
 - Rows 1-115: 89 held.
 - This round's rows 116-238: 81 of 123 held. They cover E13h, E15, E16, E17 (with its capped run), E18 and E19, with Astra's predictions marked Review.
 - Most of this round's misses are results better than predicted: E17's CPU savings, E13h's timings and E15's dev gain.
@@ -339,7 +346,7 @@ By category (rows 1-115):
 
 | Experiment | Predictions | State |
 |---|---|---|
-| E23b planned execution | X4 CPU 1.02-1.18× | the generator execution (expand.rs) is not built; the replay's B0 ratio 0.94-1.02 is an order-confounded upper bound |
+| E23b planned execution | X4 CPU 1.02-1.18× | untested and retired: selection retired by its control; no generator execution planned (24E §2) |
 | E23b v2 transfer | X7-X9 (expansion's DL21/DL22, R@160, slope) | not run: selection retired; the budget lever's v2 transfer was registered and run separately (rows 272-273) |
 
 Not evaluated in the 24 Dec round: J-P1 and J-P2 (E20b's J2 was not built, since its optimistic bound already failed the bar), D4 (no official duplicate-class mapping), and X4 reads (a requested page is not a physical read).

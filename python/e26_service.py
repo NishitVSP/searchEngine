@@ -58,24 +58,27 @@ def project(bench_dir, out):
 
 
 def validate(web, n="100"):
-    """24E §6.1: a 320-row request scored unsplit (b=320) equals its two 160-row children scored apart (b=160), same
-    backend: logits within 1e-4 and identical judged order."""
+    """24E §6.1: E16's engine holds at most 256 rows per request (pinned buffers of 256 x 224), so a 320-row parent cannot
+    be scored whole there; the check is partition invariance on the same backend: the production children (rows 0-159,
+    160-319; b=160) against a different split (0-127, 128-255, 256-319; b=32). Logits within 1e-4, identical order."""
     import torch
     import e16
     reqs = [json.loads(l) for l in open(web)]
     reqs = [r for r in reqs if len(r["docs"]) >= 320][: int(n)]
-    models = e16.models_for(["vec+pad=len8+b=320+compile", "vec+pad=len8+b=160+compile"])
-    J1, J2 = e16.Judge("vec+pad=len8+b=320+compile", models), e16.Judge("vec+pad=len8+b=160+compile", models)
+    cfgs = ["vec+pad=len8+b=160+compile", "vec+pad=len8+b=32+compile"]
+    models = e16.models_for(cfgs)
+    J, J32 = e16.Judge(cfgs[0], models), e16.Judge(cfgs[1], models)
+    sub = lambda r, a, b: e16.Req({**r, "keys": r["keys"][a:b], "docs": r["docs"][a:b]})
     worst, same = 0.0, 0
     for r in reqs:
-        full = np.asarray(J1.score(e16.Req(r)), dtype=np.float64)
-        a = np.asarray(J2.score(e16.Req({**r, "keys": r["keys"][:160], "docs": r["docs"][:160]})), dtype=np.float64)
-        b = np.asarray(J2.score(e16.Req({**r, "keys": r["keys"][160:320], "docs": r["docs"][160:320]})), dtype=np.float64)
-        two = np.concatenate([a, b])
-        worst = max(worst, float(np.abs(full - two).max()))
-        same += list(np.argsort(-full, kind="stable")) == list(np.argsort(-two, kind="stable"))
+        kids = np.concatenate([np.asarray(J.score(sub(r, 0, 160)), dtype=np.float64), np.asarray(J.score(sub(r, 160, 320)), dtype=np.float64)])
+        alt = np.concatenate([np.asarray(J32.score(sub(r, a, b)), dtype=np.float64) for a, b in ((0, 128), (128, 256), (256, 320))])
+        worst = max(worst, float(np.abs(kids - alt).max()))
+        order = lambda x: list(np.lexsort((np.arange(len(x)), -x)))
+        same += order(kids) == order(alt)
     torch.cuda.synchronize()
-    res = {"requests": len(reqs), "max_abs_logit_diff": worst, "identical_order": same, "backend": torch.cuda.get_device_name(0)}
+    res = {"requests": len(reqs), "max_abs_logit_diff": worst, "identical_order": same, "max_request_rows": 256,
+           "backend": torch.cuda.get_device_name(0)}
     print(json.dumps(res))
     return res
 

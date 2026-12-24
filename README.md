@@ -11,6 +11,14 @@ Status: **Phase 3 (GitHub part) done: 105M pages on 20 free runners.** Numbers i
 - **Phase 3:** 105M pages as 20 shards on free GitHub runners, in 43 minutes. The laws hold on server CPUs, and waiting for the slowest shard raises p99 only 1.19x. Navigational search broke at this scale (hit@1 0.13).
 - **Navigation fixed at scale:** a separately scored homepage field with site popularity puts the homepage first for 97% of site-name queries over 105M pages. On real Bing queries, link text is what works (MRR@10 2.4x, ordinary queries unharmed). See [NAVIGATION.md](NAVIGATION.md).
 
+**Update, 24 Dec 2026 (directive 24E)** ([DECISION-REPORT-24E.md](DECISION-REPORT-24E.md)):
+- **Bill and default:** $26,697/month for 100B pages at 50 q/s on 46 AX102 + 7 GEX45, with the promoted Q+3 routing (E21-Q + 3 ranges).
+- **Quality (complete cohorts):** v1 full dev +0.0116 MRR@10 [+0.0085, +0.0149], DL19 +0.016, DL20 +0.018, DL21 +0.026, DL22 +0.003.
+- **Depth 320:** a further +0.011 dev / +0.025 DL22 for $29,539 (48+14).
+- **Capacity:** the fixed 46+7 fleet carries 50.0 average q/s with Q+3 and 53.4 with the rollback Q.
+- **Measured costs:** K = 320 costs the shard nothing; parent-request judge queues were measured.
+- **Remaining gap:** the whole-shard ranker still leads Q+3 by 0.022-0.047.
+
 **Update, 24 Dec 2026 (directive 24D)** ([DECISION-REPORT-24D.md](DECISION-REPORT-24D.md)):
 - **Bill:** the measured pipeline never calls the 6 page-encoder or 2 navigation GPUs, nor the GPU training line, that the legacy bill carried. With them removed (a code fact, checked by tests), E21-Q m4+C2 costs **$26,697 a month (46 AX102 + 7 GEX45) at 50 q/s**. The legacy bill is $29,826.
 - **Capacity:** the fixed 46+7 fleet's judge limit is about 53.4 average q/s (40% cache); fleets *resized* below $30k reach up to 76.3 average q/s (view A; 109.4 in view B; 57.4 under combined stress). Routing work and repairs are charged explicitly.
