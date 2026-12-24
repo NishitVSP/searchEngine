@@ -512,6 +512,26 @@ enum Cmd {
         #[arg(long, default_value_t = default_threads())]
         threads: usize,
     },
+    /// E28 (25A §7): exact top k on each query's frozen E17 domain with each hit's per-term weighted impacts (JSONL:
+    /// qid, terms, hits [ext id, score, doc], c [[per-term impact]], sums_ok: every row sums to its hit's score).
+    E28Trace {
+        #[arg(long)]
+        index: PathBuf,
+        #[arg(long)]
+        queries: PathBuf,
+        #[arg(long)]
+        route: PathBuf,
+        #[arg(long, default_value_t = 64)]
+        ranges: u32,
+        #[arg(long, default_value_t = 4)]
+        budget: u32,
+        #[arg(long)]
+        budgets: Option<PathBuf>,
+        #[arg(long, default_value_t = 320)]
+        k: usize,
+        #[arg(long)]
+        out: PathBuf,
+    },
     /// E30: the production snippet's raw window for each JSONL line {key, text, query}; writes {key, start, end}
     /// (UTF-8 byte offsets into text).
     SnippetSpans {
@@ -1895,6 +1915,58 @@ fn main() -> Result<()> {
                 zstd_dict_kb,
             )?;
             println!("{}", serde_json::to_string_pretty(&meta)?);
+        }
+        Cmd::E28Trace {
+            index,
+            queries,
+            route,
+            ranges,
+            budget,
+            budgets,
+            k,
+            out,
+        } => {
+            let ix = Index::open(&index)?;
+            let qs = read_queries(&queries)?;
+            let routes = read_routes(&route)?;
+            let mut per_query: HashMap<String, u32> = HashMap::new();
+            if let Some(p) = &budgets {
+                for line in open_lines(p)?.lines() {
+                    let line = line?;
+                    if let Some((qid, b)) = line.split_once('\t') {
+                        per_query.insert(qid.to_string(), b.trim().parse::<u32>()?);
+                    }
+                }
+            }
+            let mut w = BufWriter::new(File::create(&out)?);
+            let (mut bad, mut n) = (0usize, 0usize);
+            for (qid, q) in &qs {
+                let r = routes.get(qid).cloned().unwrap_or_default();
+                let dom = ix.e17_domain(q, ranges, *per_query.get(qid).unwrap_or(&budget), &r);
+                let (hits, _) = ix.e17_exact(q, k, ranges, &dom);
+                let docs: Vec<u32> = hits.iter().map(|h| h.doc).collect();
+                let (terms, c) = ix.e28_contrib(q, &docs);
+                let ok = hits
+                    .iter()
+                    .zip(&c)
+                    .all(|(h, row)| row.iter().sum::<u32>() == h.score);
+                bad += usize::from(!ok);
+                n += 1;
+                let hv: Vec<(u64, u32, u32)> = hits
+                    .iter()
+                    .map(|h| (ix.ext_id(h.doc), h.score, h.doc))
+                    .collect();
+                writeln!(
+                    w,
+                    "{}",
+                    serde_json::json!({"qid": qid, "terms": terms, "hits": hv, "c": c, "sums_ok": ok})
+                )?;
+            }
+            w.flush()?;
+            println!(
+                "{}",
+                serde_json::json!({"queries": n, "rows_not_summing": bad, "score_unit": ix.meta.score_unit})
+            );
         }
         Cmd::SnippetSpans { input, out } => {
             let an = se::analysis::Analyzer::english();

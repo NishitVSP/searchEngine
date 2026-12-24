@@ -395,6 +395,30 @@ impl Index {
         (lists, offs)
     }
 
+    /// E28 (25A §7): each distinct analyzed query term's weighted impact for each given document (query weight x the
+    /// document's impact in that term's list, 0 if absent), so that a hit's score is the sum of its row. Terms in query
+    /// order, as E17 scores them.
+    pub fn e28_contrib(&self, q: &str, docs: &[u32]) -> (Vec<String>, Vec<Vec<u32>>) {
+        let mut terms = Vec::new();
+        let mut rows = vec![Vec::new(); docs.len()];
+        for (t, w) in &self.query_terms(q) {
+            let Some(off) = self.terms.get(t) else {
+                continue;
+            };
+            let (ds, imps) =
+                PostingList::parse(&self.postings, off as usize, self.meta.doc_codec).decode_all();
+            terms.push(t.clone());
+            for (row, d) in rows.iter_mut().zip(docs) {
+                let c = match ds.binary_search(d) {
+                    Ok(i) => imps[i] * w,
+                    Err(_) => 0,
+                };
+                row.push(c);
+            }
+        }
+        (terms, rows)
+    }
+
     /// E23 trace (E23.md, directive 24 Dec §6): for the first `tail` positive-bound ranges after the frozen domain in
     /// route order (route positions < `max_pos`), each query term's weighted range bound, its blocks, an estimate of
     /// its postings and the absolute 4 KiB page interval of those blocks (payload and table); plus the pages C2's head

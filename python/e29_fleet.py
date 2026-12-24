@@ -395,11 +395,15 @@ def e2e_cell(args):
             "max_host_util": max(effort) / 1800.0, "gpu_rho": float(60.0 * sum(sum(p) for p in parts) / len(parts) / (billed - 1))}
 
 
-def e2e(out):
+def e2e(out, mode="screen"):
     from multiprocessing import Pool
     W = work_per_miss()
     todo = []
-    for seed in SEEDS:
+    if mode == "heldout":        # the chosen fleets of the screen, re-run on the held-out seeds
+        for seed in HELD_OUT:
+            todo.append((46, "B", "B", seed, W[("Q+3/160", "B")], 7, "full"))
+            todo.append((54, "B", "A", seed, W[("Q+3/160", "A")], 7, "full"))
+    for seed in (SEEDS if mode == "screen" else ()):
         for view in ("A", "B"):
             for hosts in (46, 48, 50, 52, 54, 56):
                 todo.append((hosts, "B", view, seed, W[("Q+3/160", view)], 7, "full"))
