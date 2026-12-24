@@ -5,7 +5,7 @@ Written 23-24 Dec 2026 (UTC), while Astra was away. The directive is [docs/astra
 **Headline:**
 - With the code-fact billing correction, E21-Q m4+C2 serves 100B pages at 50 q/s for **$26,697.03/month (46 + 7)**. The legacy bill is $29,825.67, and the correction removes 8 GPUs and the training line that the measured pipeline never calls.
 - The fixed-fleet capacity under $30k rises from 53.4 to **76.3 average q/s in view A** (109.4 in view B). Under the combined stress it is 57.4 q/s.
-- A 44-host variant with independent evidence placement prices at $25,963.16 nominal. It stays **conditional**: its store path is still running (e24-store) and it falls back to 46 hosts under the combined stress.
+- A 44-host variant with independent evidence placement prices at $25,963.16 nominal. It stays **conditional**: its store path is exact but loopback-only, one p99 gate failed, and it falls back to 46 hosts under the combined stress.
 - **Quality levers found:**
   - a depth-320 judge pool for the deployed routed policy gains DL22 +0.025 [0.008, 0.045] and DL21 +0.014 [0.0003, 0.028] at 138M, for $28,203 (46 + 12) in the fixed profile;
   - **E23b's judged v1 trial met its registered adoption rule:** dev +0.0123, DL19 +0.024, DL20 +0.016.
@@ -175,12 +175,14 @@ No component has yet beaten an equal-resource control.
 - under the combined stress, the 90% RAM floor forces 46 hosts;
 - under +5% shard size, 44 hosts are infeasible.
 
-**Conditional:** the 44-host bill until e24-store reports:
-- 0 sequence changes;
-- both copies readable;
-- healthy evidence p99 ≤ 1.10× the control;
-- a failed-primary p99 increase ≤ 15 ms;
-- no drops.
+**Store path** (e24-store, two runs on one runner, owners as separate processes):
+- 0 sequence changes in 452,216 checked sequences, including all failover paths and the coordinator-held backup;
+- both copies readable, and no drops;
+- healthy p99 equals the matched control on two traces (1.00×) but is 1.78× on the Q+C2 trace in one run (p50 1.08×);
+- failover never raised p99, but that comparison is order-confounded;
+- rebuild streaming triples p99 (31.6 → 94.8 ms), so rebuilds must be throttled.
+
+**The 44-host bill stays conditional:** the evidence is loopback-only, one p99 gate failed, and the combined stress needs 46 hosts anyway.
 
 ## 7. Can E20b save a GPU at 70 misses/s?
 
@@ -246,12 +248,12 @@ The quality axis is unchanged: E21-Q's dev MRR@10 is 0.327.
 
 ## 10. Predictions, reproduction, follow-up
 
-**Predictions this round:** 49 evaluated, 35 held and 14 missed (LEDGER.md rows 239-287). Ledger totals are 287 / 205 / 82.
+**Predictions this round:** 52 evaluated, 37 held and 15 missed (LEDGER.md rows 239-290). Ledger totals are 290 / 207 / 83.
 
 | Status | Predictions |
 |---|---|
 | Missed | A4 (build ratio), R2 and R4 (m4 at 20 shards), X2 (admissions above the interval), X3 (pools changed on 88-90%, not 8-55%), X5 (dev gain +0.0123, just above), the control's dev gain (+0.0149, above), D1 and D2 (the DL22 oracle fell more than forecast), D6 (DL22 depth gain larger than forecast) |
-| Pending | S3-S5, X4 CPU, X7-X9 (v2 transfer) |
+| Pending | X4 CPU (the generator execution is not built; selection retired) |
 | Not evaluated | J-P1, J-P2, D4, X4 reads |
 
 **Reproduction:** [docs/REPRODUCE-24D.md](docs/REPRODUCE-24D.md).

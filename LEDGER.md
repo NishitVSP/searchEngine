@@ -277,10 +277,13 @@ Key to the "Category" column: **E10** = the original matched-substitution method
 | 285 | Q+2 v1 trial | dev MRR@10 gain over Q | +0.005 to +0.012 | +0.0113 |  | held | Ours | 9689d18 / 0017e1d |
 | 286 | Q+1 production | CPU over Q, merged shard | 1.08-1.18× | 1.132× |  | held | Ours | 9689d18 / 0017e1d |
 | 287 | Q+2 production | CPU over Q, merged shard | 1.18-1.30× | 1.248× |  | held | Ours | 9689d18 / 0017e1d |
+| 288 | E24 store | S3 sequence changes | 0 | 0 |  | held | Ours | 2cca935 / (e24 commit) |
+| 289 | E24 store | S4 p99 added by secondary reads, one lost primary | 0 to +8 ms | −22 to −39 ms | below | missed | Ours | 2cca935 / (e24 commit) |
+| 290 | E24 store | S5 nominal hosts after all checks | 42-46 | 44 (conditional) |  | held | Ours | 2cca935 / (e24 commit) |
 
 \* The review set the size intervals before the sizes were measured; the sizes were measured before E13.md was committed, in the same commit.
 
-**Totals of evaluated predictions: 287, of which 205 held and 82 missed.** Rows 239-287 are the 24 Dec round: 35 held, 14 missed. Code facts (A1-A3, X1) and the regression invariant R1 are not counted.
+**Totals of evaluated predictions: 290, of which 207 held and 83 missed.** Rows 239-290 are the 24 Dec round: 37 held, 15 missed. Code facts (A1-A3, X1) and the regression invariant R1 are not counted.
 - Rows 1-115: 89 held.
 - This round's rows 116-238: 81 of 123 held. They cover E13h, E15, E16, E17 (with its capped run), E18 and E19, with Astra's predictions marked Review.
 - Most of this round's misses are results better than predicted: E17's CPU savings, E13h's timings and E15's dev gain.
@@ -326,7 +329,6 @@ By category (rows 1-115):
 
 | Experiment | Predictions | State |
 |---|---|---|
-| E24 store path | S3 sequence changes 0; S4 secondary reads +0-8 ms p99 with one lost primary; S5 nominal 42-46 hosts | e24-store run 51429726897 in progress |
 | E23b planned execution | X4 CPU 1.02-1.18× | the generator execution (expand.rs) is not built; the replay's B0 ratio 0.94-1.02 is an order-confounded upper bound |
 | E23b v2 transfer | X7-X9 (expansion's DL21/DL22, R@160, slope) | not run: selection retired; the budget lever's v2 transfer was registered and run separately (rows 272-273) |
 

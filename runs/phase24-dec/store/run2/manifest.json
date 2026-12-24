@@ -1,0 +1,213 @@
+{
+ "generation": 1,
+ "socks": [
+  "/tmp/e24/o0.sock",
+  "/tmp/e24/o1.sock",
+  "/tmp/e24/o2.sock",
+  "/tmp/e24/o3.sock",
+  "/tmp/e24/o4.sock",
+  "/tmp/e24/o5.sock"
+ ],
+ "stores": [
+  {
+   "id": 0,
+   "name": "s5idx-0",
+   "path": "/home/runner/pfx/e13prefix-0/prefix.sepx",
+   "copy": "/home/runner/copy/0.sepx",
+   "owners": [
+    0,
+    2
+   ]
+  },
+  {
+   "id": 1,
+   "name": "s5idx-1",
+   "path": "/home/runner/pfx/e13prefix-1/prefix.sepx",
+   "copy": "/home/runner/copy/1.sepx",
+   "owners": [
+    1,
+    3
+   ]
+  },
+  {
+   "id": 2,
+   "name": "s5idx-10",
+   "path": "/home/runner/pfx/e13prefix-10/prefix.sepx",
+   "copy": "/home/runner/copy/2.sepx",
+   "owners": [
+    2,
+    4
+   ]
+  },
+  {
+   "id": 3,
+   "name": "s5idx-11",
+   "path": "/home/runner/pfx/e13prefix-11/prefix.sepx",
+   "copy": "/home/runner/copy/3.sepx",
+   "owners": [
+    3,
+    0
+   ]
+  },
+  {
+   "id": 4,
+   "name": "s5idx-12",
+   "path": "/home/runner/pfx/e13prefix-12/prefix.sepx",
+   "copy": "/home/runner/copy/4.sepx",
+   "owners": [
+    4,
+    1
+   ]
+  },
+  {
+   "id": 5,
+   "name": "s5idx-13",
+   "path": "/home/runner/pfx/e13prefix-13/prefix.sepx",
+   "copy": "/home/runner/copy/5.sepx",
+   "owners": [
+    0,
+    2
+   ]
+  },
+  {
+   "id": 6,
+   "name": "s5idx-14",
+   "path": "/home/runner/pfx/e13prefix-14/prefix.sepx",
+   "copy": "/home/runner/copy/6.sepx",
+   "owners": [
+    1,
+    3
+   ]
+  },
+  {
+   "id": 7,
+   "name": "s5idx-15",
+   "path": "/home/runner/pfx/e13prefix-15/prefix.sepx",
+   "copy": "/home/runner/copy/7.sepx",
+   "owners": [
+    2,
+    4
+   ]
+  },
+  {
+   "id": 8,
+   "name": "s5idx-16",
+   "path": "/home/runner/pfx/e13prefix-16/prefix.sepx",
+   "copy": "/home/runner/copy/8.sepx",
+   "owners": [
+    3,
+    0
+   ]
+  },
+  {
+   "id": 9,
+   "name": "s5idx-17",
+   "path": "/home/runner/pfx/e13prefix-17/prefix.sepx",
+   "copy": "/home/runner/copy/9.sepx",
+   "owners": [
+    4,
+    1
+   ]
+  },
+  {
+   "id": 10,
+   "name": "s5idx-18",
+   "path": "/home/runner/pfx/e13prefix-18/prefix.sepx",
+   "copy": "/home/runner/copy/10.sepx",
+   "owners": [
+    0,
+    2
+   ]
+  },
+  {
+   "id": 11,
+   "name": "s5idx-19",
+   "path": "/home/runner/pfx/e13prefix-19/prefix.sepx",
+   "copy": "/home/runner/copy/11.sepx",
+   "owners": [
+    1,
+    3
+   ]
+  },
+  {
+   "id": 12,
+   "name": "s5idx-2",
+   "path": "/home/runner/pfx/e13prefix-2/prefix.sepx",
+   "copy": "/home/runner/copy/12.sepx",
+   "owners": [
+    2,
+    4
+   ]
+  },
+  {
+   "id": 13,
+   "name": "s5idx-3",
+   "path": "/home/runner/pfx/e13prefix-3/prefix.sepx",
+   "copy": "/home/runner/copy/13.sepx",
+   "owners": [
+    3,
+    0
+   ]
+  },
+  {
+   "id": 14,
+   "name": "s5idx-4",
+   "path": "/home/runner/pfx/e13prefix-4/prefix.sepx",
+   "copy": "/home/runner/copy/14.sepx",
+   "owners": [
+    4,
+    1
+   ]
+  },
+  {
+   "id": 15,
+   "name": "s5idx-5",
+   "path": "/home/runner/pfx/e13prefix-5/prefix.sepx",
+   "copy": "/home/runner/copy/15.sepx",
+   "owners": [
+    0,
+    2
+   ]
+  },
+  {
+   "id": 16,
+   "name": "s5idx-6",
+   "path": "/home/runner/pfx/e13prefix-6/prefix.sepx",
+   "copy": "/home/runner/copy/16.sepx",
+   "owners": [
+    1,
+    3
+   ]
+  },
+  {
+   "id": 17,
+   "name": "s5idx-7",
+   "path": "/home/runner/pfx/e13prefix-7/prefix.sepx",
+   "copy": "/home/runner/copy/17.sepx",
+   "owners": [
+    2,
+    4
+   ]
+  },
+  {
+   "id": 18,
+   "name": "s5idx-8",
+   "path": "/home/runner/pfx/e13prefix-8/prefix.sepx",
+   "copy": "/home/runner/copy/18.sepx",
+   "owners": [
+    3,
+    0
+   ]
+  },
+  {
+   "id": 19,
+   "name": "s5idx-9",
+   "path": "/home/runner/pfx/e13prefix-9/prefix.sepx",
+   "copy": "/home/runner/copy/19.sepx",
+   "owners": [
+    4,
+    5
+   ]
+  }
+ ]
+}

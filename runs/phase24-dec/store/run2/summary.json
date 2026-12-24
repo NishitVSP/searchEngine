@@ -1,0 +1,164 @@
+{
+ "fetch-e13h-control": {
+  "p50": 4.4046449999999995,
+  "p99": 31.664956,
+  "max": 41.394414,
+  "mean": 6.089046296250001,
+  "requests": 800,
+  "pages": 128000,
+  "bytes_per_request": 45860.00125,
+  "failovers": 0,
+  "drops": 0,
+  "owners_marked_down": [],
+  "checked": 128000,
+  "mismatches": 0
+ },
+ "fetch-e13h-healthy-rebuild": {
+  "p50": 4.5973250000000005,
+  "p99": 94.791677,
+  "max": 182.471864,
+  "mean": 10.46883796875,
+  "requests": 800,
+  "pages": 128000,
+  "bytes_per_request": 45860.00125,
+  "failovers": 0,
+  "drops": 0,
+  "owners_marked_down": [],
+  "checked": 128000,
+  "mismatches": 0
+ },
+ "fetch-e13h-healthy": {
+  "p50": 4.500779,
+  "p99": 31.616509,
+  "max": 48.668386,
+  "mean": 6.109529569999999,
+  "requests": 800,
+  "pages": 128000,
+  "bytes_per_request": 45860.00125,
+  "failovers": 0,
+  "drops": 0,
+  "owners_marked_down": [],
+  "checked": 128000,
+  "mismatches": 0
+ },
+ "fetch-e13h-primary0-down": {
+  "p50": 4.429336,
+  "p99": 10.061083,
+  "max": 33.920314,
+  "mean": 4.604299779999997,
+  "requests": 800,
+  "pages": 128000,
+  "bytes_per_request": 45860.00125,
+  "failovers": 718,
+  "drops": 0,
+  "owners_marked_down": [
+   0
+  ],
+  "checked": 128000,
+  "mismatches": 0
+ },
+ "fetch-e13h-primary4-down-coordinator-backup": {
+  "p50": 3.084147,
+  "p99": 5.696592000000001,
+  "max": 17.812178000000003,
+  "mean": 3.2001518112499996,
+  "requests": 800,
+  "pages": 128000,
+  "bytes_per_request": 45860.00125,
+  "failovers": 464,
+  "drops": 0,
+  "owners_marked_down": [
+   4
+  ],
+  "checked": 128000,
+  "mismatches": 0
+ },
+ "fetch-q-control": {
+  "p50": 2.586193,
+  "p99": 8.012597999999999,
+  "max": 24.266428,
+  "mean": 3.075865969999998,
+  "requests": 800,
+  "pages": 68216,
+  "bytes_per_request": 24208.07,
+  "failovers": 0,
+  "drops": 0,
+  "owners_marked_down": [],
+  "checked": 68216,
+  "mismatches": 0
+ },
+ "fetch-q-healthy": {
+  "p50": 2.803542,
+  "p99": 14.252343,
+  "max": 30.730599,
+  "mean": 3.4595378075000003,
+  "requests": 800,
+  "pages": 68216,
+  "bytes_per_request": 24208.07,
+  "failovers": 0,
+  "drops": 0,
+  "owners_marked_down": [],
+  "checked": 68216,
+  "mismatches": 0
+ },
+ "fetch-q-primary0-down": {
+  "p50": 1.659119,
+  "p99": 5.59071,
+  "max": 20.901409,
+  "mean": 2.07057437,
+  "requests": 800,
+  "pages": 68216,
+  "bytes_per_request": 24208.07,
+  "failovers": 1161,
+  "drops": 0,
+  "owners_marked_down": [
+   0
+  ],
+  "checked": 68216,
+  "mismatches": 0
+ },
+ "fetch-skew-control": {
+  "p50": 3.27446,
+  "p99": 43.156901,
+  "max": 51.692942,
+  "mean": 6.4209380875000015,
+  "requests": 800,
+  "pages": 128000,
+  "bytes_per_request": 42702.81625,
+  "failovers": 0,
+  "drops": 0,
+  "owners_marked_down": [],
+  "checked": 128000,
+  "mismatches": 0
+ },
+ "fetch-skew-healthy": {
+  "p50": 3.30009,
+  "p99": 43.330998,
+  "max": 47.121947,
+  "mean": 6.423327188749999,
+  "requests": 800,
+  "pages": 128000,
+  "bytes_per_request": 42702.81625,
+  "failovers": 0,
+  "drops": 0,
+  "owners_marked_down": [],
+  "checked": 128000,
+  "mismatches": 0
+ },
+ "fetch-skew-primary0-down": {
+  "p50": 2.1041179999999997,
+  "p99": 4.60886,
+  "max": 30.80734,
+  "mean": 2.325939806250001,
+  "requests": 800,
+  "pages": 128000,
+  "bytes_per_request": 42702.81625,
+  "failovers": 185,
+  "drops": 0,
+  "owners_marked_down": [
+   0
+  ],
+  "checked": 128000,
+  "mismatches": 0
+ }
+}
