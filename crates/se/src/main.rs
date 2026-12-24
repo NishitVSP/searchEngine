@@ -532,6 +532,17 @@ enum Cmd {
         #[arg(long)]
         out: PathBuf,
     },
+    /// 25A §5 live loop: one shard as a line server on stdin/stdout. Requests (JSON per line): {"id", "op": "shallow",
+    /// "q", "route", "budget", "m", "k"}, {"id", "op": "repair", "q", "ranges", "floor", "k"} or {"id", "op": "b0", "q",
+    /// "route", "budget", "k"}; one JSON reply per request, flushed, with the elapsed microseconds.
+    E17Serve {
+        #[arg(long)]
+        index: PathBuf,
+        #[arg(long, default_value_t = 64)]
+        ranges: u32,
+        #[arg(long)]
+        floor: bool,
+    },
     /// E30: the production snippet's raw window for each JSONL line {key, text, query}; writes {key, start, end}
     /// (UTF-8 byte offsets into text).
     SnippetSpans {
@@ -1915,6 +1926,67 @@ fn main() -> Result<()> {
                 zstd_dict_kb,
             )?;
             println!("{}", serde_json::to_string_pretty(&meta)?);
+        }
+        Cmd::E17Serve {
+            index,
+            ranges,
+            floor,
+        } => {
+            let mut ix = Index::open(&index)?;
+            ix.opts.floor = floor;
+            let stdin = std::io::stdin();
+            let mut out = std::io::stdout().lock();
+            let hits = |ix: &Index, v: &[se::query::Hit]| -> Vec<(u64, u32, u32)> {
+                v.iter()
+                    .map(|h| (ix.ext_id(h.doc), h.score, h.doc))
+                    .collect()
+            };
+            for line in stdin.lock().lines() {
+                let line = line?;
+                let v: serde_json::Value = serde_json::from_str(&line)?;
+                let t = std::time::Instant::now();
+                let q = v["q"].as_str().context("q")?;
+                let k = v["k"].as_u64().unwrap_or(160) as usize;
+                let route: Vec<u32> = v["route"]
+                    .as_array()
+                    .map(|a| {
+                        a.iter()
+                            .filter_map(|x| x.as_u64().map(|x| x as u32))
+                            .collect()
+                    })
+                    .unwrap_or_default();
+                let budget = v["budget"].as_u64().unwrap_or(4) as u32;
+                let reply = match v["op"].as_str() {
+                    Some("shallow") => {
+                        let m = v["m"].as_u64().unwrap_or(4) as usize;
+                        let dom = ix.e17_domain(q, ranges, budget, &route);
+                        let (rh, certs, _) = ix.e17_shallow(q, m, k, ranges, &dom);
+                        serde_json::json!({"id": v["id"], "retained": hits(&ix, &rh), "certs": certs,
+                            "domain": dom, "us": t.elapsed().as_secs_f64() * 1e6})
+                    }
+                    Some("repair") => {
+                        let rs: Vec<usize> = v["ranges"]
+                            .as_array()
+                            .map(|a| {
+                                a.iter()
+                                    .filter_map(|x| x.as_u64().map(|x| x as usize))
+                                    .collect()
+                            })
+                            .unwrap_or_default();
+                        let fl = v["floor"].as_u64().unwrap_or(0) as u32;
+                        let (h, _) = ix.e17_repair(q, k, ranges, &rs, fl);
+                        serde_json::json!({"id": v["id"], "hits": hits(&ix, &h), "us": t.elapsed().as_secs_f64() * 1e6})
+                    }
+                    Some("b0") => {
+                        let dom = ix.e17_domain(q, ranges, budget, &route);
+                        let (h, _) = ix.e17_exact(q, k, ranges, &dom);
+                        serde_json::json!({"id": v["id"], "hits": hits(&ix, &h), "us": t.elapsed().as_secs_f64() * 1e6})
+                    }
+                    _ => serde_json::json!({"id": v["id"], "error": "unknown op"}),
+                };
+                writeln!(out, "{reply}")?;
+                out.flush()?;
+            }
         }
         Cmd::E28Trace {
             index,

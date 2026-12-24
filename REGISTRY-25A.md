@@ -289,3 +289,39 @@ The selected control is the one with the best training macro positive recall@160
 If fewer than 40% of queries are certified by 320, the cheap-serving claim stops. R2 = net solved against plain over the 1,600.
 
 *Only if step 4 passes:* the locked 400 (SET=t2kval). There, require ≥ 2 net new solved against each of plain and the selected control, and a positive recall delta against both. R4 is that delta against the control.
+
+## Round 25A.6 registration: the live 160 path (L1, L2), before it runs
+
+Code: [python/live160.py](python/live160.py) and `se e17-serve` (crates/se/src/main.rs).
+
+**What it is.** A Python coordinator over 14 Rust shard servers (the v1 shards, C2, `--floor`), with the real MiniLM-L6 fbf9045 judge at fp32 on the laptop RTX 3050.
+
+**Per request, in one process:**
+1. Shallow E17 on all shards in parallel: Q+1 domain, m = 4, K = 160.
+2. The E23 keyed certificate rule.
+3. Exact repairs where needed.
+4. The certified top 160.
+5. Evidence from a **materialized candidate subset** (the 600 requests' candidate texts; a miss is an error).
+6. The 24E v1 assembly.
+7. One judge batch.
+8. The judge order.
+
+**Workload.**
+- 200 warm-up requests: the last 200 ids of the frozen training order, disjoint from the 400.
+- Then the 400 validation requests.
+- Open-loop exponential arrivals at 2 and 5 misses/s, seeds 7, 8 and 9: three runs at each rate.
+
+**Checks:**
+- equivalence: the live head equals the offline exact top 160 on every request, and the top-ten order equals the offline cached-logit order;
+- faults: a stalled shard (SIGSTOP) and a killed shard must give explicit errors;
+- errors stay in the denominator.
+
+**Forecasts.**
+- **L1:** p99 / median client time at 2 misses/s, over the three runs.
+- **L2:** the share within 1 s at 5 misses/s, errors included.
+
+**Labels and limits.**
+- The router (E21-Q LightGBM) runs offline: routes and budgets are precomputed.
+- Network is pipes on one machine.
+- There is no frame/CRC layer: the judge is in-process.
+- This is not the Rust E20 coordinator path. That path, and the two-child 224/320 path, remain unbuilt.
