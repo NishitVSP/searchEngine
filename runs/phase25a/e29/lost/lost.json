@@ -1,0 +1,1204 @@
+{
+ "cells": [
+  {
+   "hosts": 46,
+   "schedule": "A",
+   "view": "A",
+   "seed": 7,
+   "lost": 0,
+   "p99": 121287.74769154438,
+   "max_host_util": 1.0683082830054524,
+   "mean_fanout": 34.0
+  },
+  {
+   "hosts": 46,
+   "schedule": "A",
+   "view": "A",
+   "seed": 7,
+   "lost": 23,
+   "p99": 121289.75517255049,
+   "max_host_util": 1.0683261459151296,
+   "mean_fanout": 34.0
+  },
+  {
+   "hosts": 46,
+   "schedule": "B",
+   "view": "A",
+   "seed": 7,
+   "lost": 0,
+   "p99": 96918.80905218478,
+   "max_host_util": 1.0545842095007305,
+   "mean_fanout": 34.28260869565217
+  },
+  {
+   "hosts": 46,
+   "schedule": "B",
+   "view": "A",
+   "seed": 7,
+   "lost": 23,
+   "p99": 96923.31230031209,
+   "max_host_util": 1.0546020724104075,
+   "mean_fanout": 34.28260869565217
+  },
+  {
+   "hosts": 48,
+   "schedule": "A",
+   "view": "A",
+   "seed": 7,
+   "lost": 0,
+   "p99": 36192.383593639985,
+   "max_host_util": 1.0197488561922388,
+   "mean_fanout": 35.5
+  },
+  {
+   "hosts": 48,
+   "schedule": "A",
+   "view": "A",
+   "seed": 7,
+   "lost": 24,
+   "p99": 36201.994194361534,
+   "max_host_util": 1.0197658259564322,
+   "mean_fanout": 35.5
+  },
+  {
+   "hosts": 48,
+   "schedule": "B",
+   "view": "A",
+   "seed": 7,
+   "lost": 0,
+   "p99": 25702.410866028913,
+   "max_host_util": 1.0126653193598802,
+   "mean_fanout": 35.645833333333336
+  },
+  {
+   "hosts": 48,
+   "schedule": "B",
+   "view": "A",
+   "seed": 7,
+   "lost": 24,
+   "p99": 25687.97770118954,
+   "max_host_util": 1.0126822891240737,
+   "mean_fanout": 35.645833333333336
+  },
+  {
+   "hosts": 54,
+   "schedule": "A",
+   "view": "A",
+   "seed": 7,
+   "lost": 0,
+   "p99": 1849.9990414773038,
+   "max_host_util": 0.9226300025689814,
+   "mean_fanout": 40.0
+  },
+  {
+   "hosts": 54,
+   "schedule": "A",
+   "view": "A",
+   "seed": 7,
+   "lost": 27,
+   "p99": 1859.5162708847965,
+   "max_host_util": 0.9226451860422069,
+   "mean_fanout": 40.0
+  },
+  {
+   "hosts": 54,
+   "schedule": "B",
+   "view": "A",
+   "seed": 7,
+   "lost": 0,
+   "p99": 1225.5917657819282,
+   "max_host_util": 0.9055418965992365,
+   "mean_fanout": 40.351851851851855
+  },
+  {
+   "hosts": 54,
+   "schedule": "B",
+   "view": "A",
+   "seed": 7,
+   "lost": 27,
+   "p99": 1251.5417054607951,
+   "max_host_util": 0.9064560310019569,
+   "mean_fanout": 40.333333333333336
+  },
+  {
+   "hosts": 46,
+   "schedule": "A",
+   "view": "B",
+   "seed": 7,
+   "lost": 0,
+   "p99": 190.8412296802453,
+   "max_host_util": 0.6795395503099577,
+   "mean_fanout": 34.0
+  },
+  {
+   "hosts": 46,
+   "schedule": "A",
+   "view": "B",
+   "seed": 7,
+   "lost": 23,
+   "p99": 190.87979800201538,
+   "max_host_util": 0.6795509127170478,
+   "mean_fanout": 34.0
+  },
+  {
+   "hosts": 46,
+   "schedule": "B",
+   "view": "B",
+   "seed": 7,
+   "lost": 0,
+   "p99": 182.8251904460103,
+   "max_host_util": 0.6708098129428284,
+   "mean_fanout": 34.28260869565217
+  },
+  {
+   "hosts": 46,
+   "schedule": "B",
+   "view": "B",
+   "seed": 7,
+   "lost": 23,
+   "p99": 182.40809350277232,
+   "max_host_util": 0.6708211753499186,
+   "mean_fanout": 34.28260869565217
+  },
+  {
+   "hosts": 48,
+   "schedule": "A",
+   "view": "B",
+   "seed": 7,
+   "lost": 0,
+   "p99": 159.23281752975527,
+   "max_host_util": 0.6486514147561294,
+   "mean_fanout": 35.5
+  },
+  {
+   "hosts": 48,
+   "schedule": "A",
+   "view": "B",
+   "seed": 7,
+   "lost": 24,
+   "p99": 158.88590490499155,
+   "max_host_util": 0.6486622090428651,
+   "mean_fanout": 35.5
+  },
+  {
+   "hosts": 48,
+   "schedule": "B",
+   "view": "B",
+   "seed": 7,
+   "lost": 0,
+   "p99": 157.07247998966523,
+   "max_host_util": 0.6441456522246609,
+   "mean_fanout": 35.645833333333336
+  },
+  {
+   "hosts": 48,
+   "schedule": "B",
+   "view": "B",
+   "seed": 7,
+   "lost": 24,
+   "p99": 156.92343453338253,
+   "max_host_util": 0.6441564465113965,
+   "mean_fanout": 35.645833333333336
+  },
+  {
+   "hosts": 54,
+   "schedule": "A",
+   "view": "B",
+   "seed": 7,
+   "lost": 0,
+   "p99": 114.01824790539195,
+   "max_host_util": 0.5868751436489725,
+   "mean_fanout": 40.0
+  },
+  {
+   "hosts": 54,
+   "schedule": "A",
+   "view": "B",
+   "seed": 7,
+   "lost": 27,
+   "p99": 113.61396891584263,
+   "max_host_util": 0.5868848016949991,
+   "mean_fanout": 40.0
+  },
+  {
+   "hosts": 54,
+   "schedule": "B",
+   "view": "B",
+   "seed": 7,
+   "lost": 0,
+   "p99": 108.77168824504224,
+   "max_host_util": 0.5760055809657054,
+   "mean_fanout": 40.351851851851855
+  },
+  {
+   "hosts": 54,
+   "schedule": "B",
+   "view": "B",
+   "seed": 7,
+   "lost": 27,
+   "p99": 109.07311060168468,
+   "max_host_util": 0.5765870521485775,
+   "mean_fanout": 40.333333333333336
+  },
+  {
+   "hosts": 46,
+   "schedule": "A",
+   "view": "A",
+   "seed": 8,
+   "lost": 0,
+   "p99": 100249.62979524366,
+   "max_host_util": 1.056341026667233,
+   "mean_fanout": 34.0
+  },
+  {
+   "hosts": 46,
+   "schedule": "A",
+   "view": "A",
+   "seed": 8,
+   "lost": 23,
+   "p99": 100254.5624391023,
+   "max_host_util": 1.056341026667233,
+   "mean_fanout": 34.0
+  },
+  {
+   "hosts": 46,
+   "schedule": "B",
+   "view": "A",
+   "seed": 8,
+   "lost": 0,
+   "p99": 76288.22950102562,
+   "max_host_util": 1.0427696810402391,
+   "mean_fanout": 34.28260869565217
+  },
+  {
+   "hosts": 46,
+   "schedule": "B",
+   "view": "A",
+   "seed": 8,
+   "lost": 23,
+   "p99": 76297.91451524898,
+   "max_host_util": 1.0427696810402391,
+   "mean_fanout": 34.28260869565217
+  },
+  {
+   "hosts": 48,
+   "schedule": "A",
+   "view": "A",
+   "seed": 8,
+   "lost": 0,
+   "p99": 17959.562383214914,
+   "max_host_util": 1.0083255254537242,
+   "mean_fanout": 35.5
+  },
+  {
+   "hosts": 48,
+   "schedule": "A",
+   "view": "A",
+   "seed": 8,
+   "lost": 24,
+   "p99": 17957.20394234968,
+   "max_host_util": 1.0083255254537244,
+   "mean_fanout": 35.5
+  },
+  {
+   "hosts": 48,
+   "schedule": "B",
+   "view": "A",
+   "seed": 8,
+   "lost": 0,
+   "p99": 9481.435533815102,
+   "max_host_util": 1.0013232648603905,
+   "mean_fanout": 35.645833333333336
+  },
+  {
+   "hosts": 48,
+   "schedule": "B",
+   "view": "A",
+   "seed": 8,
+   "lost": 24,
+   "p99": 9482.342276659665,
+   "max_host_util": 1.0013232648603907,
+   "mean_fanout": 35.645833333333336
+  },
+  {
+   "hosts": 54,
+   "schedule": "A",
+   "view": "A",
+   "seed": 8,
+   "lost": 0,
+   "p99": 1092.8932156662086,
+   "max_host_util": 0.9122945230297994,
+   "mean_fanout": 40.0
+  },
+  {
+   "hosts": 54,
+   "schedule": "A",
+   "view": "A",
+   "seed": 8,
+   "lost": 27,
+   "p99": 1100.5718958954276,
+   "max_host_util": 0.9122945230297994,
+   "mean_fanout": 40.0
+  },
+  {
+   "hosts": 54,
+   "schedule": "B",
+   "view": "A",
+   "seed": 8,
+   "lost": 0,
+   "p99": 899.2900115993052,
+   "max_host_util": 0.895399783057295,
+   "mean_fanout": 40.351851851851855
+  },
+  {
+   "hosts": 54,
+   "schedule": "B",
+   "view": "A",
+   "seed": 8,
+   "lost": 27,
+   "p99": 914.2735808750331,
+   "max_host_util": 0.8962893559592102,
+   "mean_fanout": 40.333333333333336
+  },
+  {
+   "hosts": 46,
+   "schedule": "A",
+   "view": "B",
+   "seed": 8,
+   "lost": 0,
+   "p99": 203.9916938481383,
+   "max_host_util": 0.6719273056799844,
+   "mean_fanout": 34.0
+  },
+  {
+   "hosts": 46,
+   "schedule": "A",
+   "view": "B",
+   "seed": 8,
+   "lost": 23,
+   "p99": 203.08505161472112,
+   "max_host_util": 0.6719273056799844,
+   "mean_fanout": 34.0
+  },
+  {
+   "hosts": 46,
+   "schedule": "B",
+   "view": "B",
+   "seed": 8,
+   "lost": 0,
+   "p99": 194.63917438679346,
+   "max_host_util": 0.6632947168934876,
+   "mean_fanout": 34.28260869565217
+  },
+  {
+   "hosts": 46,
+   "schedule": "B",
+   "view": "B",
+   "seed": 8,
+   "lost": 23,
+   "p99": 194.1862540747934,
+   "max_host_util": 0.6632947168934876,
+   "mean_fanout": 34.28260869565217
+  },
+  {
+   "hosts": 48,
+   "schedule": "A",
+   "view": "B",
+   "seed": 8,
+   "lost": 0,
+   "p99": 169.1331780184555,
+   "max_host_util": 0.6413851554220165,
+   "mean_fanout": 35.5
+  },
+  {
+   "hosts": 48,
+   "schedule": "A",
+   "view": "B",
+   "seed": 8,
+   "lost": 24,
+   "p99": 168.29671175480598,
+   "max_host_util": 0.6413851554220162,
+   "mean_fanout": 35.5
+  },
+  {
+   "hosts": 48,
+   "schedule": "B",
+   "view": "B",
+   "seed": 8,
+   "lost": 0,
+   "p99": 166.46518108575492,
+   "max_host_util": 0.6369310918428144,
+   "mean_fanout": 35.645833333333336
+  },
+  {
+   "hosts": 48,
+   "schedule": "B",
+   "view": "B",
+   "seed": 8,
+   "lost": 24,
+   "p99": 165.50087748629494,
+   "max_host_util": 0.6369310918428143,
+   "mean_fanout": 35.645833333333336
+  },
+  {
+   "hosts": 54,
+   "schedule": "A",
+   "view": "B",
+   "seed": 8,
+   "lost": 0,
+   "p99": 118.2153621659836,
+   "max_host_util": 0.580300854906657,
+   "mean_fanout": 40.0
+  },
+  {
+   "hosts": 54,
+   "schedule": "A",
+   "view": "B",
+   "seed": 8,
+   "lost": 27,
+   "p99": 117.47132793948367,
+   "max_host_util": 0.580300854906657,
+   "mean_fanout": 40.0
+  },
+  {
+   "hosts": 54,
+   "schedule": "B",
+   "view": "B",
+   "seed": 8,
+   "lost": 0,
+   "p99": 112.59881287787721,
+   "max_host_util": 0.5695542902801558,
+   "mean_fanout": 40.351851851851855
+  },
+  {
+   "hosts": 54,
+   "schedule": "B",
+   "view": "B",
+   "seed": 8,
+   "lost": 27,
+   "p99": 112.57010624854047,
+   "max_host_util": 0.5701201381532782,
+   "mean_fanout": 40.333333333333336
+  },
+  {
+   "hosts": 46,
+   "schedule": "A",
+   "view": "A",
+   "seed": 9,
+   "lost": 0,
+   "p99": 104779.80155901331,
+   "max_host_util": 1.056204375408203,
+   "mean_fanout": 34.0
+  },
+  {
+   "hosts": 46,
+   "schedule": "A",
+   "view": "A",
+   "seed": 9,
+   "lost": 23,
+   "p99": 104777.448569959,
+   "max_host_util": 1.0562222383178799,
+   "mean_fanout": 34.0
+  },
+  {
+   "hosts": 46,
+   "schedule": "B",
+   "view": "A",
+   "seed": 9,
+   "lost": 0,
+   "p99": 80999.16747447832,
+   "max_host_util": 1.0426361557904023,
+   "mean_fanout": 34.28260869565217
+  },
+  {
+   "hosts": 46,
+   "schedule": "B",
+   "view": "A",
+   "seed": 9,
+   "lost": 23,
+   "p99": 81001.05635485306,
+   "max_host_util": 1.0426535721273373,
+   "mean_fanout": 34.28260869565217
+  },
+  {
+   "hosts": 48,
+   "schedule": "A",
+   "view": "A",
+   "seed": 9,
+   "lost": 0,
+   "p99": 22530.769215526336,
+   "max_host_util": 1.0081951262130813,
+   "mean_fanout": 35.5
+  },
+  {
+   "hosts": 48,
+   "schedule": "A",
+   "view": "A",
+   "seed": 9,
+   "lost": 24,
+   "p99": 22524.033347456454,
+   "max_host_util": 1.0082120959772747,
+   "mean_fanout": 35.5
+  },
+  {
+   "hosts": 48,
+   "schedule": "B",
+   "view": "A",
+   "seed": 9,
+   "lost": 0,
+   "p99": 15929.268408099233,
+   "max_host_util": 1.0011928656197477,
+   "mean_fanout": 35.645833333333336
+  },
+  {
+   "hosts": 48,
+   "schedule": "B",
+   "view": "A",
+   "seed": 9,
+   "lost": 24,
+   "p99": 15920.907114285455,
+   "max_host_util": 1.001209835383941,
+   "mean_fanout": 35.645833333333336
+  },
+  {
+   "hosts": 54,
+   "schedule": "A",
+   "view": "A",
+   "seed": 9,
+   "lost": 0,
+   "p99": 1238.7780319432977,
+   "max_host_util": 0.9121766278259305,
+   "mean_fanout": 40.0
+  },
+  {
+   "hosts": 54,
+   "schedule": "A",
+   "view": "A",
+   "seed": 9,
+   "lost": 27,
+   "p99": 1247.2673250439357,
+   "max_host_util": 0.9121918112991559,
+   "mean_fanout": 40.0
+  },
+  {
+   "hosts": 54,
+   "schedule": "B",
+   "view": "A",
+   "seed": 9,
+   "lost": 0,
+   "p99": 1067.0975767132234,
+   "max_host_util": 0.8952832275716517,
+   "mean_fanout": 40.351851851851855
+  },
+  {
+   "hosts": 54,
+   "schedule": "B",
+   "view": "A",
+   "seed": 9,
+   "lost": 27,
+   "p99": 1080.8577656697764,
+   "max_host_util": 0.8961875373740504,
+   "mean_fanout": 40.333333333333336
+  },
+  {
+   "hosts": 46,
+   "schedule": "A",
+   "view": "B",
+   "seed": 9,
+   "lost": 0,
+   "p99": 232.91118609290606,
+   "max_host_util": 0.6718403832657455,
+   "mean_fanout": 34.0
+  },
+  {
+   "hosts": 46,
+   "schedule": "A",
+   "view": "B",
+   "seed": 9,
+   "lost": 23,
+   "p99": 232.80317969954467,
+   "max_host_util": 0.6718517456728357,
+   "mean_fanout": 34.0
+  },
+  {
+   "hosts": 46,
+   "schedule": "B",
+   "view": "B",
+   "seed": 9,
+   "lost": 0,
+   "p99": 222.015788648946,
+   "max_host_util": 0.6632097829004898,
+   "mean_fanout": 34.28260869565217
+  },
+  {
+   "hosts": 46,
+   "schedule": "B",
+   "view": "B",
+   "seed": 9,
+   "lost": 23,
+   "p99": 221.37332086663264,
+   "max_host_util": 0.6632208612474026,
+   "mean_fanout": 34.28260869565217
+  },
+  {
+   "hosts": 48,
+   "schedule": "A",
+   "view": "B",
+   "seed": 9,
+   "lost": 0,
+   "p99": 190.3621563633351,
+   "max_host_util": 0.6413022098502587,
+   "mean_fanout": 35.5
+  },
+  {
+   "hosts": 48,
+   "schedule": "A",
+   "view": "B",
+   "seed": 9,
+   "lost": 24,
+   "p99": 189.14066443971933,
+   "max_host_util": 0.6413130041369943,
+   "mean_fanout": 35.5
+  },
+  {
+   "hosts": 48,
+   "schedule": "B",
+   "view": "B",
+   "seed": 9,
+   "lost": 0,
+   "p99": 187.27904902516457,
+   "max_host_util": 0.6368481462710567,
+   "mean_fanout": 35.645833333333336
+  },
+  {
+   "hosts": 48,
+   "schedule": "B",
+   "view": "B",
+   "seed": 9,
+   "lost": 24,
+   "p99": 186.2308680431397,
+   "max_host_util": 0.6368589405577922,
+   "mean_fanout": 35.645833333333336
+  },
+  {
+   "hosts": 54,
+   "schedule": "A",
+   "view": "B",
+   "seed": 9,
+   "lost": 0,
+   "p99": 129.76246634502786,
+   "max_host_util": 0.5802258630198625,
+   "mean_fanout": 40.0
+  },
+  {
+   "hosts": 54,
+   "schedule": "A",
+   "view": "B",
+   "seed": 9,
+   "lost": 27,
+   "p99": 129.12339702552345,
+   "max_host_util": 0.580235521065889,
+   "mean_fanout": 40.0
+  },
+  {
+   "hosts": 54,
+   "schedule": "B",
+   "view": "B",
+   "seed": 9,
+   "lost": 0,
+   "p99": 122.00427401575098,
+   "max_host_util": 0.5694801505738931,
+   "mean_fanout": 40.351851851851855
+  },
+  {
+   "hosts": 54,
+   "schedule": "B",
+   "view": "B",
+   "seed": 9,
+   "lost": 27,
+   "p99": 121.85979191195884,
+   "max_host_util": 0.5700553724328649,
+   "mean_fanout": 40.333333333333336
+  },
+  {
+   "hosts": 46,
+   "schedule": "A",
+   "view": "A",
+   "seed": 10,
+   "lost": 0,
+   "p99": 115164.4597633283,
+   "max_host_util": 1.0650858140996913,
+   "mean_fanout": 34.0
+  },
+  {
+   "hosts": 46,
+   "schedule": "A",
+   "view": "A",
+   "seed": 10,
+   "lost": 23,
+   "p99": 115149.8912032905,
+   "max_host_util": 1.0651036770093683,
+   "mean_fanout": 34.0
+  },
+  {
+   "hosts": 46,
+   "schedule": "B",
+   "view": "A",
+   "seed": 10,
+   "lost": 0,
+   "p99": 90966.32438724578,
+   "max_host_util": 1.0514023787144817,
+   "mean_fanout": 34.28260869565217
+  },
+  {
+   "hosts": 46,
+   "schedule": "B",
+   "view": "A",
+   "seed": 10,
+   "lost": 23,
+   "p99": 90948.63200909867,
+   "max_host_util": 1.0514202416241587,
+   "mean_fanout": 34.28260869565217
+  },
+  {
+   "hosts": 48,
+   "schedule": "A",
+   "view": "A",
+   "seed": 10,
+   "lost": 0,
+   "p99": 31311.137216059476,
+   "max_host_util": 1.0166728631458397,
+   "mean_fanout": 35.5
+  },
+  {
+   "hosts": 48,
+   "schedule": "A",
+   "view": "A",
+   "seed": 10,
+   "lost": 24,
+   "p99": 31322.69829985171,
+   "max_host_util": 1.0166898329100331,
+   "mean_fanout": 35.5
+  },
+  {
+   "hosts": 48,
+   "schedule": "B",
+   "view": "A",
+   "seed": 10,
+   "lost": 0,
+   "p99": 20698.53979214281,
+   "max_host_util": 1.0096112083778341,
+   "mean_fanout": 35.645833333333336
+  },
+  {
+   "hosts": 48,
+   "schedule": "B",
+   "view": "A",
+   "seed": 10,
+   "lost": 24,
+   "p99": 20683.80260620438,
+   "max_host_util": 1.0096281781420273,
+   "mean_fanout": 35.645833333333336
+  },
+  {
+   "hosts": 54,
+   "schedule": "A",
+   "view": "A",
+   "seed": 10,
+   "lost": 0,
+   "p99": 1523.6452704137946,
+   "max_host_util": 0.9198469612412861,
+   "mean_fanout": 40.0
+  },
+  {
+   "hosts": 54,
+   "schedule": "A",
+   "view": "A",
+   "seed": 10,
+   "lost": 27,
+   "p99": 1533.0864107397701,
+   "max_host_util": 0.9198621447145114,
+   "mean_fanout": 40.0
+  },
+  {
+   "hosts": 54,
+   "schedule": "B",
+   "view": "A",
+   "seed": 10,
+   "lost": 0,
+   "p99": 1245.3909497354516,
+   "max_host_util": 0.9028106577096009,
+   "mean_fanout": 40.351851851851855
+  },
+  {
+   "hosts": 54,
+   "schedule": "B",
+   "view": "A",
+   "seed": 10,
+   "lost": 27,
+   "p99": 1256.2465553800166,
+   "max_host_util": 0.90372211267587,
+   "mean_fanout": 40.333333333333336
+  },
+  {
+   "hosts": 46,
+   "schedule": "A",
+   "view": "B",
+   "seed": 10,
+   "lost": 0,
+   "p99": 205.1737589217737,
+   "max_host_util": 0.6774897720709142,
+   "mean_fanout": 34.0
+  },
+  {
+   "hosts": 46,
+   "schedule": "A",
+   "view": "B",
+   "seed": 10,
+   "lost": 23,
+   "p99": 205.67009937929015,
+   "max_host_util": 0.6775011344780043,
+   "mean_fanout": 34.0
+  },
+  {
+   "hosts": 46,
+   "schedule": "B",
+   "view": "B",
+   "seed": 10,
+   "lost": 0,
+   "p99": 196.5284523109858,
+   "max_host_util": 0.6687858841799181,
+   "mean_fanout": 34.28260869565217
+  },
+  {
+   "hosts": 46,
+   "schedule": "B",
+   "view": "B",
+   "seed": 10,
+   "lost": 23,
+   "p99": 196.61756097548277,
+   "max_host_util": 0.6687972465870082,
+   "mean_fanout": 34.28260869565217
+  },
+  {
+   "hosts": 48,
+   "schedule": "A",
+   "view": "B",
+   "seed": 10,
+   "lost": 0,
+   "p99": 171.57347451734495,
+   "max_host_util": 0.6466948082552159,
+   "mean_fanout": 35.5
+  },
+  {
+   "hosts": 48,
+   "schedule": "A",
+   "view": "B",
+   "seed": 10,
+   "lost": 24,
+   "p99": 171.7348558311187,
+   "max_host_util": 0.6467056025419514,
+   "mean_fanout": 35.5
+  },
+  {
+   "hosts": 48,
+   "schedule": "B",
+   "view": "B",
+   "seed": 10,
+   "lost": 0,
+   "p99": 168.76576802690124,
+   "max_host_util": 0.6422029646724344,
+   "mean_fanout": 35.645833333333336
+  },
+  {
+   "hosts": 48,
+   "schedule": "B",
+   "view": "B",
+   "seed": 10,
+   "lost": 24,
+   "p99": 169.16800812361998,
+   "max_host_util": 0.64221375895917,
+   "mean_fanout": 35.645833333333336
+  },
+  {
+   "hosts": 54,
+   "schedule": "A",
+   "view": "B",
+   "seed": 10,
+   "lost": 0,
+   "p99": 118.13718785424498,
+   "max_host_util": 0.5851048806243393,
+   "mean_fanout": 40.0
+  },
+  {
+   "hosts": 54,
+   "schedule": "A",
+   "view": "B",
+   "seed": 10,
+   "lost": 27,
+   "p99": 119.37452294318973,
+   "max_host_util": 0.585114538670366,
+   "mean_fanout": 40.0
+  },
+  {
+   "hosts": 54,
+   "schedule": "B",
+   "view": "B",
+   "seed": 10,
+   "lost": 0,
+   "p99": 112.22756401286915,
+   "max_host_util": 0.5742682689216376,
+   "mean_fanout": 40.351851851851855
+  },
+  {
+   "hosts": 54,
+   "schedule": "B",
+   "view": "B",
+   "seed": 10,
+   "lost": 27,
+   "p99": 113.45623238452163,
+   "max_host_util": 0.5748480357434461,
+   "mean_fanout": 40.333333333333336
+  },
+  {
+   "hosts": 46,
+   "schedule": "A",
+   "view": "A",
+   "seed": 11,
+   "lost": 0,
+   "p99": 105641.2025832417,
+   "max_host_util": 1.0588364751491337,
+   "mean_fanout": 34.0
+  },
+  {
+   "hosts": 46,
+   "schedule": "A",
+   "view": "A",
+   "seed": 11,
+   "lost": 23,
+   "p99": 105654.08799646707,
+   "max_host_util": 1.0588364751491337,
+   "mean_fanout": 34.0
+  },
+  {
+   "hosts": 46,
+   "schedule": "B",
+   "view": "A",
+   "seed": 11,
+   "lost": 0,
+   "p99": 81848.16968337396,
+   "max_host_util": 1.045234316002949,
+   "mean_fanout": 34.28260869565217
+  },
+  {
+   "hosts": 46,
+   "schedule": "B",
+   "view": "A",
+   "seed": 11,
+   "lost": 23,
+   "p99": 81835.22626327112,
+   "max_host_util": 1.045234316002949,
+   "mean_fanout": 34.28260869565217
+  },
+  {
+   "hosts": 48,
+   "schedule": "A",
+   "view": "A",
+   "seed": 11,
+   "lost": 0,
+   "p99": 23831.283125826078,
+   "max_host_util": 1.0107075444591673,
+   "mean_fanout": 35.5
+  },
+  {
+   "hosts": 48,
+   "schedule": "A",
+   "view": "A",
+   "seed": 11,
+   "lost": 24,
+   "p99": 23845.261702733296,
+   "max_host_util": 1.0107075444591676,
+   "mean_fanout": 35.5
+  },
+  {
+   "hosts": 48,
+   "schedule": "B",
+   "view": "A",
+   "seed": 11,
+   "lost": 0,
+   "p99": 17719.07410464155,
+   "max_host_util": 1.0036865278106741,
+   "mean_fanout": 35.645833333333336
+  },
+  {
+   "hosts": 48,
+   "schedule": "B",
+   "view": "A",
+   "seed": 11,
+   "lost": 24,
+   "p99": 17732.18066768936,
+   "max_host_util": 1.0036865278106744,
+   "mean_fanout": 35.645833333333336
+  },
+  {
+   "hosts": 54,
+   "schedule": "A",
+   "view": "A",
+   "seed": 11,
+   "lost": 0,
+   "p99": 1431.2954471374724,
+   "max_host_util": 0.914449683082344,
+   "mean_fanout": 40.0
+  },
+  {
+   "hosts": 54,
+   "schedule": "A",
+   "view": "A",
+   "seed": 11,
+   "lost": 27,
+   "p99": 1427.889972710318,
+   "max_host_util": 0.914449683082344,
+   "mean_fanout": 40.0
+  },
+  {
+   "hosts": 54,
+   "schedule": "B",
+   "view": "A",
+   "seed": 11,
+   "lost": 0,
+   "p99": 1168.4040337563601,
+   "max_host_util": 0.8975138584175852,
+   "mean_fanout": 40.351851851851855
+  },
+  {
+   "hosts": 54,
+   "schedule": "B",
+   "view": "A",
+   "seed": 11,
+   "lost": 27,
+   "p99": 1180.309989006446,
+   "max_host_util": 0.8984052176104681,
+   "mean_fanout": 40.333333333333336
+  },
+  {
+   "hosts": 46,
+   "schedule": "A",
+   "view": "B",
+   "seed": 11,
+   "lost": 0,
+   "p99": 218.17592453567158,
+   "max_host_util": 0.6735146339504632,
+   "mean_fanout": 34.0
+  },
+  {
+   "hosts": 46,
+   "schedule": "A",
+   "view": "B",
+   "seed": 11,
+   "lost": 23,
+   "p99": 217.16645931564926,
+   "max_host_util": 0.6735146339504632,
+   "mean_fanout": 34.0
+  },
+  {
+   "hosts": 46,
+   "schedule": "B",
+   "view": "B",
+   "seed": 11,
+   "lost": 0,
+   "p99": 208.03221324808874,
+   "max_host_util": 0.6648624450117336,
+   "mean_fanout": 34.28260869565217
+  },
+  {
+   "hosts": 46,
+   "schedule": "B",
+   "view": "B",
+   "seed": 11,
+   "lost": 23,
+   "p99": 206.38465828778862,
+   "max_host_util": 0.6648624450117336,
+   "mean_fanout": 34.28260869565217
+  },
+  {
+   "hosts": 48,
+   "schedule": "A",
+   "view": "B",
+   "seed": 11,
+   "lost": 0,
+   "p99": 177.536295741902,
+   "max_host_util": 0.64290033240748,
+   "mean_fanout": 35.5
+  },
+  {
+   "hosts": 48,
+   "schedule": "A",
+   "view": "B",
+   "seed": 11,
+   "lost": 24,
+   "p99": 176.72719080042043,
+   "max_host_util": 0.6429003324074799,
+   "mean_fanout": 35.5
+  },
+  {
+   "hosts": 48,
+   "schedule": "B",
+   "view": "B",
+   "seed": 11,
+   "lost": 0,
+   "p99": 173.63739793972854,
+   "max_host_util": 0.6384343383008318,
+   "mean_fanout": 35.645833333333336
+  },
+  {
+   "hosts": 48,
+   "schedule": "B",
+   "view": "B",
+   "seed": 11,
+   "lost": 24,
+   "p99": 172.8953203763126,
+   "max_host_util": 0.6384343383008317,
+   "mean_fanout": 35.645833333333336
+  },
+  {
+   "hosts": 54,
+   "schedule": "A",
+   "view": "B",
+   "seed": 11,
+   "lost": 0,
+   "p99": 117.12166574341154,
+   "max_host_util": 0.5816717293220741,
+   "mean_fanout": 40.0
+  },
+  {
+   "hosts": 54,
+   "schedule": "A",
+   "view": "B",
+   "seed": 11,
+   "lost": 27,
+   "p99": 117.15558242349289,
+   "max_host_util": 0.5816717293220741,
+   "mean_fanout": 40.0
+  },
+  {
+   "hosts": 54,
+   "schedule": "B",
+   "view": "B",
+   "seed": 11,
+   "lost": 0,
+   "p99": 110.25548312602496,
+   "max_host_util": 0.5708990311592624,
+   "mean_fanout": 40.351851851851855
+  },
+  {
+   "hosts": 54,
+   "schedule": "B",
+   "view": "B",
+   "seed": 11,
+   "lost": 27,
+   "p99": 110.78558575133002,
+   "max_host_util": 0.5714660152730939,
+   "mean_fanout": 40.333333333333336
+  }
+ ]
+}

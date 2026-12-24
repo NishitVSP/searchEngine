@@ -83,70 +83,70 @@
    "study": "E27",
    "outcome": "ΔMRR@10 vs matched Q+1/160, full 6,980 dev",
    "interval": "−.003 to +.007",
-   "status": "registered"
+   "status": "held"
   },
   {
    "id": "C2",
    "study": "E27",
    "outcome": "ΔnDCG@10 vs same arm on passage DL19",
    "interval": "−.010 to +.014",
-   "status": "registered"
+   "status": "held"
   },
   {
    "id": "C3",
    "study": "E27",
    "outcome": "Same, passage DL20",
    "interval": "−.012 to +.014",
-   "status": "registered"
+   "status": "held"
   },
   {
    "id": "C4",
    "study": "E27",
    "outcome": "Same, DL21 at 138M",
    "interval": "−.007 to +.014",
-   "status": "registered"
+   "status": "gated off (v2 not eligible: C6 gate failed)"
   },
   {
    "id": "C5",
    "study": "E27",
    "outcome": "Same, DL22 at 138M",
    "interval": "−.005 to +.021",
-   "status": "registered"
+   "status": "gated off (v2 not eligible)"
   },
   {
    "id": "C6",
    "study": "E27",
    "outcome": "ΔMRR@10 vs C*, dev",
    "interval": "−.002 to +.005",
-   "status": "registered"
+   "status": "missed"
   },
   {
    "id": "C7",
    "study": "E27",
    "outcome": "Mean ΔnDCG@10 vs C* over DL21 and DL22, equal set weights",
    "interval": "−.004 to +.011",
-   "status": "registered"
+   "status": "gated off (v2 not eligible)"
   },
   {
    "id": "C8",
    "study": "E27",
    "outcome": "Δrecall of judged grade ≥2, admitted 128 vs H160, DL22 at 138M, macro over all queries",
    "interval": "−.018 to +.013",
-   "status": "registered"
+   "status": "gated off (v2 not eligible)"
   },
   {
    "id": "C9",
    "study": "E27",
    "outcome": "Slope of DL22 Credit minus H160 in quality points per log₁₀ decade, 3M/10M/138M ladder",
    "interval": "−.006 to +.014",
-   "status": "registered"
+   "status": "gated off (v2 not eligible)"
   },
   {
    "id": "C10",
    "study": "E27",
    "outcome": "Body-only DL20 document ΔnDCG@10 vs matched H160",
    "interval": "−.013 to +.010",
-   "status": "registered"
+   "status": "unavailable (no body-only v1 document pools)"
   },
   {
    "id": "S1",
@@ -202,28 +202,28 @@
    "study": "25A",
    "outcome": "Genuine Q+3/prefix128 minus Q+3/160, 14-shard v1 full dev MRR@10",
    "interval": "−.008 to −.001",
-   "status": "registered"
+   "status": "held"
   },
   {
    "id": "P2",
    "study": "25A",
    "outcome": "Same, passage DL20 nDCG@10",
    "interval": "−.016 to +.004",
-   "status": "registered"
+   "status": "held"
   },
   {
    "id": "P3",
    "study": "25A",
    "outcome": "Same, 138M DL22 nDCG@10",
    "interval": "−.020 to +.002",
-   "status": "registered"
+   "status": "held"
   },
   {
    "id": "P4",
    "study": "25A",
    "outcome": "Genuine Q/prefix128 minus Q/160, full dev MRR@10",
    "interval": "−.008 to .000",
-   "status": "registered"
+   "status": "held"
   },
   {
    "id": "P5",
@@ -300,7 +300,7 @@
    "study": "25A",
    "outcome": "§7 training pilot, mean slots from rank >160 among the final 160",
    "interval": "1–12",
-   "status": "registered"
+   "status": "held"
   },
   {
    "id": "R2",
@@ -314,7 +314,7 @@
    "study": "25A",
    "outcome": "§7 training pilot, fraction of queries where the bound proves the reserve complete by B320",
    "interval": ".30–.90",
-   "status": "registered"
+   "status": "held"
   },
   {
    "id": "R4",
@@ -440,6 +440,7 @@
   "25A.0": "abf022b",
   "25A.1": "Gate A result; Gates B/C registered (python/e27_bc.py)",
   "25A.2": "E29, E30 and the queue guard results; scripts/verify.py registered before its runner benchmark",
-  "25A.4": "Gates B and C passed; v1 test evaluation and Gate D registered"
+  "25A.4": "Gates B and C passed; v1 test evaluation and Gate D registered",
+  "25A.5": "E27 stopped at the v1 mechanism gate (C6 missed); prefix128 P1-P4 held; E28 pilot survived (R1, R3 held); E28 steps 3-5 registered"
  }
 }

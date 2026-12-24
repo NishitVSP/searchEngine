@@ -7,8 +7,8 @@ PY="$HOME/venvs/se/bin/python -B"; M=$HOME/se-data/msmarco; ROOT=$HOME/se-runs/e
 mkdir -p $OUT $R
 for s in dev dl19 dl20; do
   cp $HOME/se-runs/e26/v1/$s.tsv $ROOT/$s.tsv
-  SET=$s bash scripts/e27-gate-a.sh > $ROOT/capture-$s.log 2>&1
-  $PY python/e27_bc.py pools $ROOT $s
+  [ -s $ROOT/$s/x/13/b0-320.jsonl ] || SET=$s bash scripts/e27-gate-a.sh > $ROOT/capture-$s.log 2>&1
+  [ -s $ROOT/$s/pools.json ] || $PY python/e27_bc.py pools $ROOT $s 0
 done
 [ -s $OUT/pairs.tsv ] || $PY python/e27_bc.py pairs $ROOT $OUT dev dl19 dl20
 [ -s $OUT/texts.jsonl ] || $PY python/e26_matrix.py texts $OUT $M/passages.jsonl.zst

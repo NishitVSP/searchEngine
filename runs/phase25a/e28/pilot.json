@@ -1,0 +1,14 @@
+{
+ "queries": 400,
+ "unsolved_first_positive_161_320": 20,
+ "queries_new_positive_161_320": 23,
+ "pools_changed": 349,
+ "solved_plain160": 263,
+ "solved_reserve": 268,
+ "net_solved": 5,
+ "entries": 6,
+ "losses": 1,
+ "R1_mean_slots_from_rank_gt160": 6.545,
+ "R3_certified_by_B320": 0.555,
+ "survives": true
+}

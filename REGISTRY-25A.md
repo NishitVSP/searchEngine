@@ -255,3 +255,37 @@ These results are summarized with their decisions in DECISION-REPORT-25A.md.
 - Contrasts: Q+3/128 − Q+3/160 (P1-P3), Q/128 − Q/160 (P4), Q+1, and own-ranker Full (H).
 - Paired bootstrap: 20,000 draws, seed 251005.
 - Document DL19/DL20 is unavailable: no body-only v1 pools exist.
+
+## E28 pilot result and round 25A.5 registration
+
+**Pilot.** [runs/phase25a/e28/pilot.json](runs/phase25a/e28/pilot.json): the first 400 training ids, Q+3, exact top 320. Every trace row sums to its hit's score exactly.
+
+| Quantity | Value |
+|---|---:|
+| Unsolved queries with a first positive at 161-320 | 20 |
+| Queries with any positive at 161-320 | 23 |
+| Pools changed | 349 / 400 |
+| Solved: plain → reserve | 263 → 268 (6 entries, 1 loss) |
+| R1: mean slots from rank > 160 | **6.545** (held, 1-12) |
+| R3: reserve certified by B320 | **.555** (held, .30-.90) |
+
+No stop rule fired, so the pilot **survives**.
+
+**Steps 3-5.** Code: `e28_pilot.py extend`, [scripts/e28-extend.sh](scripts/e28-extend.sh). The run uses all 1,600 training queries, the Q+3 exact top 1,000, and a streamed merge in exact rationals.
+
+*Controls* (each with 144 pinned and 16 chosen):
+- plain BM25/160;
+- distinct-term coverage, then BM25;
+- the same formula with the largest gap (order 1);
+- RRF (constant 60) of each term's half-weight ordering.
+
+The selected control is the one with the best training macro positive recall@160; ties favour plain, then the listed order.
+
+*Step 4 (training).* All must hold:
+- ≥ 4 net new solved queries against plain;
+- macro recall above the selected control;
+- identity of the bounded and full reserve.
+
+If fewer than 40% of queries are certified by 320, the cheap-serving claim stops. R2 = net solved against plain over the 1,600.
+
+*Only if step 4 passes:* the locked 400 (SET=t2kval). There, require ≥ 2 net new solved against each of plain and the selected control, and a positive recall delta against both. R4 is that delta against the control.

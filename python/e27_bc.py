@@ -31,37 +31,48 @@ BOOT, BSEED = 20000, 271007
 
 
 # ----------------------------------------------------------------------------- pools
-def build(root, s):
+def build(root, s, with_x=True):
+    """Streamed in lockstep over the 14 shards' files (one query in memory at a time)."""
     root = Path(root) / s
     units = {i: json.loads((root / f"x/{i}/meta.json").read_text())["score_unit"] for i in range(SHARDS)}
-    sh = {i: [json.loads(l) for l in open(root / f"x/{i}/shallow.jsonl")] for i in range(SHARDS)}
-    b0 = {i: [json.loads(l) for l in open(root / f"x/{i}/b0-320.jsonl")] for i in range(SHARDS)}
-    qids = [r["qid"] for r in b0[0]]
-    out = {}
-    for j, q in enumerate(qids):
-        xs, packets, ext = [], [], {}
-        for i in range(SHARDS):
-            assert sh[i][j]["qid"] == q and b0[i][j]["qid"] == q
-            for row in b0[i][j]["b0"]:
-                k = (-(row[1] * units[i]), i, row[2]); xs.append(k); ext[k] = str(row[0])
-            pk = []
-            for row in sh[i][j]["retained"]:
-                k = (-(row[1] * units[i]), i, row[2]); pk.append(k); ext[k] = str(row[0])
-            packets.append(pk)
-        xs.sort()
-        X, H = xs[:320], xs[:160]
-        P = make_pool(H, packets)
-        out[q] = {"P": [ext[k] for k in P], "Pbm": [-k[0] for k in P], "X": [ext[k] for k in X], "Xbm": [-k[0] for k in X],
-                  "H": [ext[k] for k in H]}
-    return out
+    fs = [(open(root / f"x/{i}/shallow.jsonl"), open(root / f"x/{i}/b0-320.jsonl")) for i in range(SHARDS)]
+    try:
+        while True:
+            lines = [(a.readline(), b.readline()) for a, b in fs]
+            if not lines[0][0]:
+                assert all(not a and not b for a, b in lines), "shard files differ in length"
+                return
+            xs, packets, ext, q = [], [], {}, None
+            for i, (la, lb) in enumerate(lines):
+                sh, b0 = json.loads(la), json.loads(lb)
+                q = q or sh["qid"]
+                assert sh["qid"] == q and b0["qid"] == q
+                for row in b0["b0"]:
+                    k = (-(row[1] * units[i]), i, row[2]); xs.append(k); ext[k] = str(row[0])
+                pk = []
+                for row in sh["retained"]:
+                    k = (-(row[1] * units[i]), i, row[2]); pk.append(k); ext[k] = str(row[0])
+                packets.append(pk)
+            xs.sort()
+            X, H = xs[:320], xs[:160]
+            P = make_pool(H, packets)
+            rec = {"P": [ext[k] for k in P], "Pbm": [-k[0] for k in P], "H": [ext[k] for k in H]}
+            if with_x:
+                rec.update({"X": [ext[k] for k in X], "Xbm": [-k[0] for k in X]})
+            yield q, rec
+    finally:
+        for a, b in fs:
+            a.close(); b.close()
 
 
-def pools(root, s):
-    res = build(root, s)
-    (Path(root) / s / "pools.json").write_text(json.dumps({"meta": {"set": s, "queries": len(res), "shards": SHARDS},
-                                                           "pools": {"P": {q: v["P"] for q, v in res.items()},
-                                                                     "X": {q: v["X"] for q, v in res.items()}}}))
-    (Path(root) / s / "bm.json").write_text(json.dumps({q: {"P": v["Pbm"], "X": v["Xbm"]} for q, v in res.items()}))
+def pools(root, s, with_x="1"):
+    wx = with_x == "1"
+    res = dict(build(root, s, wx))
+    pools_ = {"P": {q: v["P"] for q, v in res.items()}}
+    if wx:
+        pools_["X"] = {q: v["X"] for q, v in res.items()}
+    (Path(root) / s / "pools.json").write_text(json.dumps({"meta": {"set": s, "queries": len(res), "shards": SHARDS}, "pools": pools_}))
+    (Path(root) / s / "bm.json").write_text(json.dumps({q: ({"P": v["Pbm"], "X": v["Xbm"]} if wx else {"P": v["Pbm"]}) for q, v in res.items()}))
     print(json.dumps({"set": s, "queries": len(res), "mean_P": float(np.mean([len(v["P"]) for v in res.values()]))}))
 
 
@@ -197,9 +208,10 @@ def query_rows(root, out, s, qrels):
     rows = {}
     for q in sorted(P["P"]):
         pool = P["P"][q]
-        rows[q] = {"pool": pool, "bm": bm[q]["P"], "Xbm": bm[q]["X"], "logits": [z[(s, q, d)] for d in pool],
+        X = P.get("X", {}).get(q, [])
+        rows[q] = {"pool": pool, "bm": bm[q]["P"], "Xbm": bm[q].get("X", []), "logits": [z[(s, q, d)] for d in pool],
                    "rel": [int(d in pos.get(q, ())) for d in pool],
-                   "X": P["X"][q], "Xlogits": [z[(s, q, d)] for d in P["X"][q]], "Xrel": [int(d in pos.get(q, ())) for d in P["X"][q]],
+                   "X": X, "Xlogits": [z[(s, q, d)] for d in X], "Xrel": [int(d in pos.get(q, ())) for d in X],
                    "npos": len(pos.get(q, ()))}
     return rows
 

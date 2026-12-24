@@ -1,0 +1,5 @@
+end-to-end timeline checks passed
+Counter({24: 26, 23: 20})
+1000 deadline checks passed
+toy timing checks passed
+coupling OK 7413 7566

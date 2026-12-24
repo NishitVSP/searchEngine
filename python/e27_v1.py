@@ -60,12 +60,17 @@ def tokens(out, *sets):
         chunk = docs[i:i + 4096]
         enc = tok([text[d] for d in chunk], add_special_tokens=False)["input_ids"]
         for d, x in zip(chunk, enc):
-            dtoks[d] = x[:240]
+            dtoks[d] = np.asarray(x[:240], dtype=np.uint16)
+    del text
     toks = {}
     for s, q, d in todo:
         x = dtoks[d]
-        di = list(e13.lead_plus_evidence(tok.convert_ids_to_tokens(x), x, qidf_of[(s, q)], sep)[0]) if len(x) > 192 else x
-        toks[(s, q, d)] = (qi_of[(s, q)], np.asarray(di, dtype=np.uint16))
+        if len(x) > 192:
+            xl = x.tolist()
+            di = np.asarray(list(e13.lead_plus_evidence(tok.convert_ids_to_tokens(xl), xl, qidf_of[(s, q)], sep)[0]), dtype=np.uint16)
+        else:
+            di = x
+        toks[(s, q, d)] = (qi_of[(s, q)], di)
     with open(out / "tokens.pkl", "wb") as f:
         pickle.dump(toks, f)
     print(json.dumps({"pairs": len(toks), "docs": len(docs)}))

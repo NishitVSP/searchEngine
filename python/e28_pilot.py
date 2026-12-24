@@ -121,5 +121,103 @@ def pilot(merged, qrels, out, first="0", n="400"):
     print(json.dumps(res, indent=1))
 
 
+
+
+# ----------------------------------------------------------------------------- steps 3-5 (registered in round 25A.5)
+def stream(root, s, depth=1000):
+    """Per query (lockstep over the 14 shards' e28-trace-1000 files): the global top `depth` rows, exact rationals."""
+    root = Path(root) / s
+    units = {i: Fr(json.loads((root / f"x/{i}/meta.json").read_text())["score_unit"]) for i in range(SHARDS)}
+    fs = [open(root / f"x/{i}/e28-trace-1000.jsonl") for i in range(SHARDS)]
+    try:
+        while True:
+            ls = [f.readline() for f in fs]
+            if not ls[0]:
+                return
+            parts = [json.loads(l) for l in ls]
+            q = parts[0]["qid"]
+            assert all(p["qid"] == q and p["sums_ok"] for p in parts)
+            terms = sorted({t for p in parts for t in p["terms"]})
+            rows = []
+            for i, p in enumerate(parts):
+                pos = {t: k for k, t in enumerate(p["terms"])}
+                for (ext, score, doc), c in zip(p["hits"], p["c"]):
+                    rows.append(((-(score * units[i]), i, doc), str(ext), [Fr(c[pos[t]]) * units[i] if t in pos else Fr(0) for t in terms]))
+            rows.sort(key=lambda x: x[0])
+            rows = rows[:depth]
+            yield q, [x[1] for x in rows], [x[2] for x in rows]
+    finally:
+        for f in fs:
+            f.close()
+
+
+def controls(coords):
+    """The registered cheap controls, each 144 pinned + 16 chosen from ranks 145 onward (zero-based 144+)."""
+    n = len(coords)
+    if n <= 160:
+        r = list(range(n))
+        return {"plain": r, "coverage": r, "order1": r, "rrf": r}
+    pin = list(range(144))
+    cand = list(range(144, n))
+    cov = sorted(cand, key=lambda i: (-sum(1 for x in coords[i] if x > 0), i))[:16]
+    o1 = reserve(coords, use_bound=False, order=1)[0]
+    T = len(coords[0])
+    B = [sum(c) for c in coords]
+    rrf = {i: Fr(0) for i in cand}
+    for t in range(T):
+        order = sorted(range(n), key=lambda i: (-(B[i] - coords[i][t] / 2), i))
+        for rank, i in enumerate(order, 1):
+            if i >= 144:
+                rrf[i] += Fr(1, 60 + rank)
+    rr = sorted(cand, key=lambda i: (-rrf[i], i))[:16]
+    return {"plain": list(range(160)), "coverage": pin + sorted(cov), "order1": o1, "rrf": pin + sorted(rr)}
+
+
+def extend(root, s, qrels, order_file, out, n="1600"):
+    """Steps 3-5 on the 1,600 training queries at depth 1,000 (one pass, then the locked validation step if allowed)."""
+    import time as _t
+    import numpy as np
+    pos = positives(qrels)
+    stats = {a: {"solved": 0, "recall": []} for a in ("plain", "coverage", "order1", "rrf", "e28")}
+    ident = cert320 = deep = 0
+    depth_needed, slots, cpu = [], [], []
+    qn = 0
+    for q, ids, coords in stream(root, s):
+        qn += 1
+        p = pos.get(q, set())
+        rel = [d in p for d in ids]
+        t0 = _t.process_time()
+        sel_b, examined = reserve(coords, use_bound=True)
+        cpu.append((_t.process_time() - t0) * 1e3)
+        sel_f, _ = reserve(coords, use_bound=False)
+        ident += sel_b == sel_f
+        depth_needed.append(examined)
+        sc = sorted(reserve_scores(coords), key=lambda x: (-x[0], x[1]))[:16]
+        c320 = certified_by(coords, [v for v, _ in sc], 320)
+        cert320 += c320
+        deep += not c320
+        arms = controls(coords)
+        arms["e28"] = sel_b
+        slots.append(sum(k >= 160 for k in sel_b))
+        npos = max(1, sum(rel))
+        for a, sel in arms.items():
+            hit = sum(rel[k] for k in sel)
+            stats[a]["solved"] += hit > 0
+            stats[a]["recall"].append(hit / npos if sum(rel) else 0.0)
+    rec = {a: float(np.mean(v["recall"])) for a, v in stats.items()}
+    ctrl = max(("plain", "coverage", "order1", "rrf"), key=lambda a: (rec[a], -("plain", "coverage", "order1", "rrf").index(a)))
+    res = {"queries": qn, "depth": 1000, "solved": {a: v["solved"] for a, v in stats.items()}, "macro_recall160": rec,
+           "selected_control": ctrl, "R2_net_solved_vs_plain": stats["e28"]["solved"] - stats["plain"]["solved"],
+           "reserve_identity_bound_vs_full": ident / qn, "certified_by_320": cert320 / qn, "needs_exact_beyond_320": deep,
+           "examined_depth_p50_p95": [float(np.percentile(depth_needed, 50)), float(np.percentile(depth_needed, 95))],
+           "mean_slots_from_rank_gt160": float(np.mean(slots)), "reserve_cpu_ms_p50_p95": [float(np.percentile(cpu, 50)), float(np.percentile(cpu, 95))]}
+    g = {"net_solved_vs_plain_ge_4": res["R2_net_solved_vs_plain"] >= 4, "recall_gt_selected_control": rec["e28"] > rec[ctrl],
+         "identity_with_safe_screening": ident == qn}
+    res["step4_train"] = {"conditions": g, "passes": all(g.values()),
+                          "cheap_serving_claim": "stopped (bound certifies < 40% by 320)" if res["certified_by_320"] < 0.40 else "open"}
+    Path(out).write_text(json.dumps(res, indent=1))
+    print(json.dumps(res, indent=1))
+
+
 if __name__ == "__main__":
-    {"merge": merge, "pilot": pilot}[sys.argv[1]](*sys.argv[2:])
+    {"merge": merge, "pilot": pilot, "extend": extend}[sys.argv[1]](*sys.argv[2:])
