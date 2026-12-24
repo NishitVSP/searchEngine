@@ -163,6 +163,10 @@ def check_replay():
 
 # ----------------------------------------------------------------------------- registered runs
 def checks():
+    try:
+        check_e2e()
+    except ImportError:
+        print("end-to-end timeline check skipped (numpy not installed)")
     print(check_plan())
     for half in range(2, 20):
         for r in range(half):
@@ -327,5 +331,86 @@ def replay(out, cells="registered"):
               r["growing"], round(r["mean_fanout"], 3), flush=True)
 
 
+
+
+# ----------------------------------------------------------------------------- E29c.5 end-to-end (registered in 25A.3)
+def e2e_join(first, coord, oneway, parts, workers, active):
+    """Index completion -> coordinator FIFO in readiness order (ties by original ordinal) -> one-way -> GPU FIFO fan-out
+    -> one-way; returns each parent's final time in the original order (the reply joined to its own parent)."""
+    import numpy as np
+    import e20_queue as Q
+    import e26_queue as E
+    coord, oneway = np.asarray(coord, dtype=float), np.asarray(oneway, dtype=float)
+    order = sorted(range(len(first)), key=lambda j: (first[j], j))
+    cs, cd = Q.dispatch_fifo(np.array([first[j] for j in order]), coord[order], workers)
+    ready = np.empty(len(first)); ready[order] = cd + oneway[order]
+    done = np.array(E.fifo_parents(list(ready), parts, active))
+    return done + oneway
+
+
+def check_e2e():
+    """Out-of-order completions, a tie, a burst of simultaneous arrivals and a very slow parent; 1 worker, 1 GPU."""
+    import numpy as np
+    first = [0.5, 0.1, 0.1, 5.0]
+    final = e2e_join(first, [0.1] * 4, [0.0] * 4, [[0.2]] * 4, 1, 1)
+    want = [0.8, 0.4, 0.6, 5.3]
+    assert np.allclose(final, want), final
+    final = e2e_join(first, [0.1] * 4, [0.01] * 4, [[0.1, 0.1]] * 4, 1, 2)   # two children on two GPUs, transfer both ways
+    assert np.allclose(final, [0.72, 0.32, 0.42, 5.22]), final
+    print("end-to-end timeline checks passed")
+
+
+def e2e_cell(args):
+    """First-stage completion (per-host FIFO replay, equal work) -> coordinator (captured 160-row cost of the same request,
+    paired by qid) -> one-way -> judge GPUs (FIFO, billed - 1 active, the same request's service list) -> one-way.
+    The same arrival stream throughout (queue25a's master at seed); slow parents stay in the denominator."""
+    import numpy as np
+    import e20_queue as Q
+    import e26_queue as E
+    import queue25a as QA
+    hosts, sched, view, seed, W, billed, t = args
+    C = QA.cohort(160, t)
+    arr = list(QA.at_rate(QA.master(seed), 60.0, len(C)))
+    times = [a for a, _ in arr]
+    work = [W] * len(arr)
+    half = hosts // 2
+    copies, plan = make_plan(N_SHARDS, half, rotate=(sched == "B"))
+    if sched in ("A", "B"):
+        first, effort = cpu_replay(times, plan, work, smt=SMT)
+    else:
+        first, effort, _ = coin_replay(times, copies, work, seed)
+    coord = np.array([C[i][0] for _, i in arr]) / 1e3
+    oneway = np.array([C[i][1] for _, i in arr]) / 1e3
+    workers = Q.coord_workers(50, 0.40)[1]
+    parts = [[x / 1e3 for x in C[i][2]] for _, i in arr]
+    final = e2e_join(first, coord, oneway, parts, workers, billed - 1)
+    tt = np.array(times)
+    cut = len(tt) // 10
+    lat = np.sort((final - tt)[cut:] * 1e3)
+    fs = np.sort((np.array(first) - tt)[cut:] * 1e3)
+    nr = lambda x, p: float(x[max(0, int(np.ceil(len(x) * p)) - 1)])
+    return {"hosts": hosts, "schedule": sched, "view": view, "seed": seed, "billed": billed, "transfer": t, "parents": len(tt),
+            "e2e_p50": nr(lat, .5), "e2e_p95": nr(lat, .95), "e2e_p99": nr(lat, .99), "e2e_max": float(lat[-1]),
+            "first_p99": nr(fs, .99), "late_500": float((lat > 500).mean()), "late_1000": float((lat > 1000).mean()),
+            "max_host_util": max(effort) / 1800.0, "gpu_rho": float(60.0 * sum(sum(p) for p in parts) / len(parts) / (billed - 1))}
+
+
+def e2e(out):
+    from multiprocessing import Pool
+    W = work_per_miss()
+    todo = []
+    for seed in SEEDS:
+        for view in ("A", "B"):
+            for hosts in (46, 48, 50, 52, 54, 56):
+                todo.append((hosts, "B", view, seed, W[("Q+3/160", view)], 7, "full"))
+            for sched in ("A", "C"):
+                todo.append((46, sched, view, seed, W[("Q+3/160", view)], 7, "full"))
+    with Pool(4) as pool:
+        res = pool.map(e2e_cell, todo)
+    Path(out).write_text(json.dumps({"W_core_s": {f"{a}|{v}": w for (a, v), w in W.items()}, "cells": res}, indent=1))
+    for r in res:
+        print(r["hosts"], r["schedule"], r["view"], r["seed"], round(r["first_p99"]), round(r["e2e_p99"]), round(r["late_500"], 4), flush=True)
+
+
 if __name__ == "__main__":
-    {"checks": checks, "bound": bound, "replay": replay}[sys.argv[1]](*sys.argv[2:])
+    {"checks": checks, "bound": bound, "replay": replay, "e2e": e2e}[sys.argv[1]](*sys.argv[2:])

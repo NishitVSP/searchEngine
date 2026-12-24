@@ -222,3 +222,36 @@ These results are summarized with their decisions in DECISION-REPORT-25A.md.
 **Queue guard.** Run 51635444151, part guard. J1 = 12, J2 = 13 and J3 = 61.5 misses/s (all held).
 
 **Disclosure for D1-D3.** A laptop run of `scripts/verify.py` was seen before the runner measurement: 35/35 checks, fetch-to-visible p95 0.10-0.15 s, client p95 1.0-1.6 ms. D1-D3 are therefore descriptive. The runner run is [verify-bench.yml](.github/workflows/verify-bench.yml).
+
+## Round 25A.3 registration: E29c.5 end-to-end screen and the P1-P4 prefix control
+
+**E29c.5.** Code: `e29_fleet.py e2e`, `e2e_join`, with the synthetic timeline test in `checks`.
+
+*Pipeline:*
+1. First-stage completion from the per-host FIFO replay (equal work W, View A or B).
+2. The coordinator FIFO in readiness order, ties by original ordinal, using each request's captured 160-row cost paired by qid.
+3. One-way transfer.
+4. 7 billed GPUs (6 active), full transfer, FIFO fan-out.
+5. One-way transfer back.
+
+*Run conditions:* the same arrival stream (queue25a's master), seeds 7-11, the first 10% excluded, every parent kept in the denominator.
+
+*Cells:*
+- rotation B at 46-56 hosts;
+- A and C at 46 hosts;
+- both views.
+
+*Screen (exploratory, not the historical contract).* The smallest tested fleet whose five seeds all have end-to-end p99 < 500 ms, with every host utilization < 1. The 1,000 ms result is reported beside it.
+
+*Held-out check and scope:*
+- The chosen fleet is then re-run on 25001-25005.
+- Snippet service is not measured in this model and is reported as missing.
+- No new forecasts: this is a descriptive screen.
+
+**P1-P4.** Code: [python/p_prefix128.py](python/p_prefix128.py), run after the E27 validation choices or the E27 stop are sealed.
+- v1: 24E's 14-shard pools and laptop logits for dev, DL19 and DL20.
+- v2: 24E's e26v2 merged pools and judge-all, for DL21 and DL22.
+- The direct-batch recheck runs on 100 dev prefix128 lists.
+- Contrasts: Q+3/128 − Q+3/160 (P1-P3), Q/128 − Q/160 (P4), Q+1, and own-ranker Full (H).
+- Paired bootstrap: 20,000 draws, seed 251005.
+- Document DL19/DL20 is unavailable: no body-only v1 pools exist.

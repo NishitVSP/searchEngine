@@ -1,0 +1,830 @@
+{
+ "summary": {
+  "ok": false,
+  "checks": 100,
+  "failed": [
+   "claim bill-Q3-160-50 ([$/month, hosts, GPUs])",
+   "claim permillion-Q3-160-50 ($ per million requests)",
+   "claim bill-Q-160-75 ([$/month, hosts, GPUs])",
+   "claim bill-Q-160-100 ([$/month, hosts, GPUs])",
+   "claim bill-Q1-160-50-stress ([$/month, hosts, GPUs])",
+   "claim bill-Q3-320-50 ([$/month, hosts, GPUs])"
+  ],
+  "seconds": 5.8,
+  "timings": {
+   "first_build_s": 0.05005192756652832,
+   "update_1": {
+    "fetch_accepted": 0.0,
+    "parsed": 0.0122,
+    "built": 0.0787,
+    "swapped": 0.0816,
+    "visible": 0.0837
+   },
+   "fetch_to_visible_p95_s": 0.09387731552124023,
+   "client_p95_ms": 0.778398000022662
+  },
+  "python": "3.14.4"
+ },
+ "results": [
+  {
+   "check": "claim pages (pages)",
+   "ok": true,
+   "file": "runs/phase10-e10/stage5/index.json",
+   "detail": "value 104938071"
+  },
+  {
+   "check": "claim v1-dev-Q3-160 (MRR@10)",
+   "ok": true,
+   "file": "runs/phase24e/v1/eval-dev.json",
+   "detail": "value 0.35198850457088277"
+  },
+  {
+   "check": "claim v1-dl19-Q3-160 (nDCG@10)",
+   "ok": true,
+   "file": "runs/phase24e/v1/eval-dl19.json",
+   "detail": "value 0.7128520609880172"
+  },
+  {
+   "check": "claim v1-dl20-Q3-160 (nDCG@10)",
+   "ok": true,
+   "file": "runs/phase24e/v1/eval-dl20.json",
+   "detail": "value 0.6659577087455505"
+  },
+  {
+   "check": "claim v2-dl21-Q3-160 (nDCG@10)",
+   "ok": true,
+   "file": "runs/phase24e/v2/eval-dl21.json",
+   "detail": "value 0.6318438446048271"
+  },
+  {
+   "check": "claim v2-dl22-Q3-160 (nDCG@10)",
+   "ok": true,
+   "file": "runs/phase24e/v2/eval-dl22.json",
+   "detail": "value 0.4668740945899084"
+  },
+  {
+   "check": "claim bill-Q3-160-50 ([$/month, hosts, GPUs])",
+   "ok": false,
+   "file": "runs/phase24e/audit/frontier/frontier-24f.json",
+   "detail": "hash mismatch"
+  },
+  {
+   "check": "claim permillion-Q3-160-50 ($ per million requests)",
+   "ok": false,
+   "file": "runs/phase24e/audit/frontier/frontier-24f.json",
+   "detail": "hash mismatch"
+  },
+  {
+   "check": "claim bill-Q-160-75 ([$/month, hosts, GPUs])",
+   "ok": false,
+   "file": "runs/phase24e/audit/frontier/frontier-24f.json",
+   "detail": "hash mismatch"
+  },
+  {
+   "check": "claim bill-Q-160-100 ([$/month, hosts, GPUs])",
+   "ok": false,
+   "file": "runs/phase24e/audit/frontier/frontier-24f.json",
+   "detail": "hash mismatch"
+  },
+  {
+   "check": "claim bill-Q1-160-50-stress ([$/month, hosts, GPUs])",
+   "ok": false,
+   "file": "runs/phase24e/audit/frontier/frontier-24f.json",
+   "detail": "hash mismatch"
+  },
+  {
+   "check": "claim bill-Q3-320-50 ([$/month, hosts, GPUs])",
+   "ok": false,
+   "file": "runs/phase24e/audit/frontier/frontier-24f.json",
+   "detail": "hash mismatch"
+  },
+  {
+   "check": "claim guard-J1 (billed GPUs)",
+   "ok": true,
+   "file": "runs/phase25a/e29/guard/guard.json",
+   "detail": "value 12"
+  },
+  {
+   "check": "claims: altered value is rejected",
+   "ok": true
+  },
+  {
+   "check": "claims: altered source file is rejected",
+   "ok": true
+  },
+  {
+   "check": "cost replay bill-Q3-160-50",
+   "ok": true,
+   "recomputed": [
+    26697.03,
+    46,
+    7
+   ],
+   "binding_A": {
+    "cpu_hosts": 46,
+    "ram_floor": 40,
+    "disk": 30,
+    "placement": 46,
+    "gpu_queue": 7
+   },
+   "per_million": 206.0
+  },
+  {
+   "check": "cost replay bill-Q-160-75",
+   "ok": true,
+   "recomputed": [
+    29501.67,
+    52,
+    9
+   ],
+   "binding_A": {
+    "cpu_hosts": 52,
+    "ram_floor": 40,
+    "disk": 36,
+    "placement": 46,
+    "gpu_queue": 9
+   },
+   "per_million": 151.76
+  },
+  {
+   "check": "cost replay bill-Q-160-100",
+   "ok": true,
+   "recomputed": [
+    36711.27,
+    70,
+    11
+   ],
+   "binding_A": {
+    "cpu_hosts": 70,
+    "ram_floor": 40,
+    "disk": 46,
+    "placement": 46,
+    "gpu_queue": 11
+   },
+   "per_million": 141.63
+  },
+  {
+   "check": "cost replay bill-Q1-160-50-stress",
+   "ok": true,
+   "recomputed": [
+    28767.51,
+    50,
+    9
+   ],
+   "binding_A": {
+    "cpu_hosts": 50,
+    "ram_floor": 44,
+    "disk": 30,
+    "placement": 46,
+    "gpu_queue": 9
+   },
+   "per_million": 221.97
+  },
+  {
+   "check": "cost replay bill-Q3-320-50",
+   "ok": true,
+   "recomputed": [
+    29538.75,
+    48,
+    14
+   ],
+   "binding_A": {
+    "cpu_hosts": 48,
+    "ram_floor": 40,
+    "disk": 32,
+    "placement": 46,
+    "gpu_queue": 14
+   },
+   "per_million": 227.92
+  },
+  {
+   "check": "cost replay is arithmetic over saved measurements (no benchmark re-run)",
+   "ok": true,
+   "seconds": 0.03
+  },
+  {
+   "check": "local: release build",
+   "ok": true,
+   "seconds": 0.1,
+   "target": "/home/runner/work/searchEngine/searchEngine/target/release"
+  },
+  {
+   "check": "local: 256 pages parsed, 8 shards indexed and merged, zstd store",
+   "ok": true,
+   "pages": 256,
+   "seconds": 0.05
+  },
+  {
+   "check": "local: se verify (pruned top-k equals exhaustive)",
+   "ok": true,
+   "output": "verified 5 queries at k=10: 0 mismatches"
+  },
+  {
+   "check": "local: se search ranks the unique fact first",
+   "ok": true,
+   "top1": 7
+  },
+  {
+   "check": "local: duplicate pages tie at the top",
+   "ok": true,
+   "top1": 40
+  },
+  {
+   "check": "local: API evidence round-trips to the stored text (UTF-8 byte offsets)",
+   "ok": true,
+   "generation": "g1",
+   "id": 7,
+   "start": 264,
+   "end": 406,
+   "stages_ms": {
+    "search": 0.016541999999999998,
+    "snippet": 0.29956400000000005,
+    "store": 0.039703,
+    "total": 0.369002
+   }
+  },
+  {
+   "check": "local: multi-byte evidence round-trips",
+   "ok": true,
+   "hits": 10
+  },
+  {
+   "check": "local: empty query returns no hits and no error",
+   "ok": true
+  },
+  {
+   "check": "local: update visible (changed fact, added URL, removed URL)",
+   "ok": true,
+   "stamps_s": {
+    "fetch_accepted": 0.0,
+    "parsed": 0.0122,
+    "built": 0.0787,
+    "swapped": 0.0816,
+    "visible": 0.0837
+   },
+   "swap": {
+    "generation": "u1",
+    "ok": true,
+    "previous": "g1",
+    "swap_ms": 0.338723
+   }
+  },
+  {
+   "check": "local: no mixed or stale generation under concurrent reads",
+   "ok": true,
+   "reads": 4750,
+   "updates": 30,
+   "bad": []
+  },
+  {
+   "check": "local: rollback restores the previous generation",
+   "ok": true,
+   "before": "u30",
+   "after": "u29"
+  },
+  {
+   "check": "local: an interrupted build is rejected and the live generation is kept",
+   "ok": true,
+   "error": "rejected: /tmp/se-verify-lmsy0gen/broken/store is not a store"
+  },
+  {
+   "check": "local: 1,000 loopback requests with ten snippets",
+   "ok": true,
+   "p50_ms": 0.758,
+   "p95_ms": 0.778
+  },
+  {
+   "check": "local sample response (generated fixture, not web data)",
+   "ok": true,
+   "sample": {
+    "query": "velmora observatory founding year",
+    "generation": "g1",
+    "hit": {
+     "rank": 1,
+     "id": 7,
+     "url": "https://fixture.test/observatory/7",
+     "title": "Observatory page 7 Observatory page 7 Page 7 describes the observatory district. The obser…",
+     "evidence": " narrow old northern narrow quiet narrow. Visitors note the observatory path near marker 49. The founding year of Velmora observatory is 1874.",
+     "evidence_start": 264,
+     "evidence_end": 406,
+     "offset_unit": "utf8_bytes"
+    }
+   }
+  },
+  {
+   "check": "local: release build",
+   "ok": true,
+   "seconds": 0.1,
+   "target": "/home/runner/work/searchEngine/searchEngine/target/release"
+  },
+  {
+   "check": "local: 256 pages parsed, 8 shards indexed and merged, zstd store",
+   "ok": true,
+   "pages": 256,
+   "seconds": 0.05
+  },
+  {
+   "check": "local: se verify (pruned top-k equals exhaustive)",
+   "ok": true,
+   "output": "verified 5 queries at k=10: 0 mismatches"
+  },
+  {
+   "check": "local: se search ranks the unique fact first",
+   "ok": true,
+   "top1": 7
+  },
+  {
+   "check": "local: duplicate pages tie at the top",
+   "ok": true,
+   "top1": 40
+  },
+  {
+   "check": "local: API evidence round-trips to the stored text (UTF-8 byte offsets)",
+   "ok": true,
+   "generation": "g1",
+   "id": 7,
+   "start": 264,
+   "end": 406,
+   "stages_ms": {
+    "search": 0.019366,
+    "snippet": 0.30816699999999997,
+    "store": 0.038605,
+    "total": 0.37911
+   }
+  },
+  {
+   "check": "local: multi-byte evidence round-trips",
+   "ok": true,
+   "hits": 10
+  },
+  {
+   "check": "local: empty query returns no hits and no error",
+   "ok": true
+  },
+  {
+   "check": "local: update visible (changed fact, added URL, removed URL)",
+   "ok": true,
+   "stamps_s": {
+    "fetch_accepted": 0.0,
+    "parsed": 0.0122,
+    "built": 0.0761,
+    "swapped": 0.0782,
+    "visible": 0.0797
+   },
+   "swap": {
+    "generation": "u1",
+    "ok": true,
+    "previous": "g1",
+    "swap_ms": 0.37477
+   }
+  },
+  {
+   "check": "local: no mixed or stale generation under concurrent reads",
+   "ok": true,
+   "reads": 167,
+   "updates": 1,
+   "bad": []
+  },
+  {
+   "check": "local: rollback restores the previous generation",
+   "ok": true,
+   "before": "u1",
+   "after": "g1"
+  },
+  {
+   "check": "local: an interrupted build is rejected and the live generation is kept",
+   "ok": true,
+   "error": "rejected: /tmp/se-verify-fkhep21f/broken/store is not a store"
+  },
+  {
+   "check": "local sample response (generated fixture, not web data)",
+   "ok": true,
+   "sample": {
+    "query": "velmora observatory founding year",
+    "generation": "g1",
+    "hit": {
+     "rank": 1,
+     "id": 7,
+     "url": "https://fixture.test/observatory/7",
+     "title": "Observatory page 7 Observatory page 7 Page 7 describes the observatory district. The obser…",
+     "evidence": " narrow old northern narrow quiet narrow. Visitors note the observatory path near marker 49. The founding year of Velmora observatory is 1874.",
+     "evidence_start": 264,
+     "evidence_end": 406,
+     "offset_unit": "utf8_bytes"
+    }
+   }
+  },
+  {
+   "check": "local: release build",
+   "ok": true,
+   "seconds": 0.1,
+   "target": "/home/runner/work/searchEngine/searchEngine/target/release"
+  },
+  {
+   "check": "local: 256 pages parsed, 8 shards indexed and merged, zstd store",
+   "ok": true,
+   "pages": 256,
+   "seconds": 0.05
+  },
+  {
+   "check": "local: se verify (pruned top-k equals exhaustive)",
+   "ok": true,
+   "output": "verified 5 queries at k=10: 0 mismatches"
+  },
+  {
+   "check": "local: se search ranks the unique fact first",
+   "ok": true,
+   "top1": 7
+  },
+  {
+   "check": "local: duplicate pages tie at the top",
+   "ok": true,
+   "top1": 40
+  },
+  {
+   "check": "local: API evidence round-trips to the stored text (UTF-8 byte offsets)",
+   "ok": true,
+   "generation": "g1",
+   "id": 7,
+   "start": 264,
+   "end": 406,
+   "stages_ms": {
+    "search": 0.02695,
+    "snippet": 0.34068699999999996,
+    "store": 0.045274,
+    "total": 0.428492
+   }
+  },
+  {
+   "check": "local: multi-byte evidence round-trips",
+   "ok": true,
+   "hits": 10
+  },
+  {
+   "check": "local: empty query returns no hits and no error",
+   "ok": true
+  },
+  {
+   "check": "local: update visible (changed fact, added URL, removed URL)",
+   "ok": true,
+   "stamps_s": {
+    "fetch_accepted": 0.0,
+    "parsed": 0.0122,
+    "built": 0.075,
+    "swapped": 0.0767,
+    "visible": 0.0788
+   },
+   "swap": {
+    "generation": "u1",
+    "ok": true,
+    "previous": "g1",
+    "swap_ms": 0.32085199999999997
+   }
+  },
+  {
+   "check": "local: no mixed or stale generation under concurrent reads",
+   "ok": true,
+   "reads": 165,
+   "updates": 1,
+   "bad": []
+  },
+  {
+   "check": "local: rollback restores the previous generation",
+   "ok": true,
+   "before": "u1",
+   "after": "g1"
+  },
+  {
+   "check": "local: an interrupted build is rejected and the live generation is kept",
+   "ok": true,
+   "error": "rejected: /tmp/se-verify-911jozjt/broken/store is not a store"
+  },
+  {
+   "check": "local sample response (generated fixture, not web data)",
+   "ok": true,
+   "sample": {
+    "query": "velmora observatory founding year",
+    "generation": "g1",
+    "hit": {
+     "rank": 1,
+     "id": 7,
+     "url": "https://fixture.test/observatory/7",
+     "title": "Observatory page 7 Observatory page 7 Page 7 describes the observatory district. The obser…",
+     "evidence": " narrow old northern narrow quiet narrow. Visitors note the observatory path near marker 49. The founding year of Velmora observatory is 1874.",
+     "evidence_start": 264,
+     "evidence_end": 406,
+     "offset_unit": "utf8_bytes"
+    }
+   }
+  },
+  {
+   "check": "local: release build",
+   "ok": true,
+   "seconds": 0.1,
+   "target": "/home/runner/work/searchEngine/searchEngine/target/release"
+  },
+  {
+   "check": "local: 256 pages parsed, 8 shards indexed and merged, zstd store",
+   "ok": true,
+   "pages": 256,
+   "seconds": 0.05
+  },
+  {
+   "check": "local: se verify (pruned top-k equals exhaustive)",
+   "ok": true,
+   "output": "verified 5 queries at k=10: 0 mismatches"
+  },
+  {
+   "check": "local: se search ranks the unique fact first",
+   "ok": true,
+   "top1": 7
+  },
+  {
+   "check": "local: duplicate pages tie at the top",
+   "ok": true,
+   "top1": 40
+  },
+  {
+   "check": "local: API evidence round-trips to the stored text (UTF-8 byte offsets)",
+   "ok": true,
+   "generation": "g1",
+   "id": 7,
+   "start": 264,
+   "end": 406,
+   "stages_ms": {
+    "search": 0.021681000000000002,
+    "snippet": 0.316555,
+    "store": 0.046845,
+    "total": 0.401011
+   }
+  },
+  {
+   "check": "local: multi-byte evidence round-trips",
+   "ok": true,
+   "hits": 10
+  },
+  {
+   "check": "local: empty query returns no hits and no error",
+   "ok": true
+  },
+  {
+   "check": "local: update visible (changed fact, added URL, removed URL)",
+   "ok": true,
+   "stamps_s": {
+    "fetch_accepted": 0.0,
+    "parsed": 0.0114,
+    "built": 0.075,
+    "swapped": 0.0769,
+    "visible": 0.078
+   },
+   "swap": {
+    "generation": "u1",
+    "ok": true,
+    "previous": "g1",
+    "swap_ms": 0.640189
+   }
+  },
+  {
+   "check": "local: no mixed or stale generation under concurrent reads",
+   "ok": true,
+   "reads": 157,
+   "updates": 1,
+   "bad": []
+  },
+  {
+   "check": "local: rollback restores the previous generation",
+   "ok": true,
+   "before": "u1",
+   "after": "g1"
+  },
+  {
+   "check": "local: an interrupted build is rejected and the live generation is kept",
+   "ok": true,
+   "error": "rejected: /tmp/se-verify-81xvbk4s/broken/store is not a store"
+  },
+  {
+   "check": "local sample response (generated fixture, not web data)",
+   "ok": true,
+   "sample": {
+    "query": "velmora observatory founding year",
+    "generation": "g1",
+    "hit": {
+     "rank": 1,
+     "id": 7,
+     "url": "https://fixture.test/observatory/7",
+     "title": "Observatory page 7 Observatory page 7 Page 7 describes the observatory district. The obser…",
+     "evidence": " narrow old northern narrow quiet narrow. Visitors note the observatory path near marker 49. The founding year of Velmora observatory is 1874.",
+     "evidence_start": 264,
+     "evidence_end": 406,
+     "offset_unit": "utf8_bytes"
+    }
+   }
+  },
+  {
+   "check": "local: release build",
+   "ok": true,
+   "seconds": 0.1,
+   "target": "/home/runner/work/searchEngine/searchEngine/target/release"
+  },
+  {
+   "check": "local: 256 pages parsed, 8 shards indexed and merged, zstd store",
+   "ok": true,
+   "pages": 256,
+   "seconds": 0.05
+  },
+  {
+   "check": "local: se verify (pruned top-k equals exhaustive)",
+   "ok": true,
+   "output": "verified 5 queries at k=10: 0 mismatches"
+  },
+  {
+   "check": "local: se search ranks the unique fact first",
+   "ok": true,
+   "top1": 7
+  },
+  {
+   "check": "local: duplicate pages tie at the top",
+   "ok": true,
+   "top1": 40
+  },
+  {
+   "check": "local: API evidence round-trips to the stored text (UTF-8 byte offsets)",
+   "ok": true,
+   "generation": "g1",
+   "id": 7,
+   "start": 264,
+   "end": 406,
+   "stages_ms": {
+    "search": 0.02157,
+    "snippet": 0.327122,
+    "store": 0.044562000000000004,
+    "total": 0.43799000000000005
+   }
+  },
+  {
+   "check": "local: multi-byte evidence round-trips",
+   "ok": true,
+   "hits": 10
+  },
+  {
+   "check": "local: empty query returns no hits and no error",
+   "ok": true
+  },
+  {
+   "check": "local: update visible (changed fact, added URL, removed URL)",
+   "ok": true,
+   "stamps_s": {
+    "fetch_accepted": 0.0,
+    "parsed": 0.0122,
+    "built": 0.0759,
+    "swapped": 0.0779,
+    "visible": 0.0798
+   },
+   "swap": {
+    "generation": "u1",
+    "ok": true,
+    "previous": "g1",
+    "swap_ms": 0.498313
+   }
+  },
+  {
+   "check": "local: no mixed or stale generation under concurrent reads",
+   "ok": true,
+   "reads": 166,
+   "updates": 1,
+   "bad": []
+  },
+  {
+   "check": "local: rollback restores the previous generation",
+   "ok": true,
+   "before": "u1",
+   "after": "g1"
+  },
+  {
+   "check": "local: an interrupted build is rejected and the live generation is kept",
+   "ok": true,
+   "error": "rejected: /tmp/se-verify-ew9l7ilv/broken/store is not a store"
+  },
+  {
+   "check": "local sample response (generated fixture, not web data)",
+   "ok": true,
+   "sample": {
+    "query": "velmora observatory founding year",
+    "generation": "g1",
+    "hit": {
+     "rank": 1,
+     "id": 7,
+     "url": "https://fixture.test/observatory/7",
+     "title": "Observatory page 7 Observatory page 7 Page 7 describes the observatory district. The obser…",
+     "evidence": " narrow old northern narrow quiet narrow. Visitors note the observatory path near marker 49. The founding year of Velmora observatory is 1874.",
+     "evidence_start": 264,
+     "evidence_end": 406,
+     "offset_unit": "utf8_bytes"
+    }
+   }
+  },
+  {
+   "check": "local: release build",
+   "ok": true,
+   "seconds": 0.1,
+   "target": "/home/runner/work/searchEngine/searchEngine/target/release"
+  },
+  {
+   "check": "local: 256 pages parsed, 8 shards indexed and merged, zstd store",
+   "ok": true,
+   "pages": 256,
+   "seconds": 0.05
+  },
+  {
+   "check": "local: se verify (pruned top-k equals exhaustive)",
+   "ok": true,
+   "output": "verified 5 queries at k=10: 0 mismatches"
+  },
+  {
+   "check": "local: se search ranks the unique fact first",
+   "ok": true,
+   "top1": 7
+  },
+  {
+   "check": "local: duplicate pages tie at the top",
+   "ok": true,
+   "top1": 40
+  },
+  {
+   "check": "local: API evidence round-trips to the stored text (UTF-8 byte offsets)",
+   "ok": true,
+   "generation": "g1",
+   "id": 7,
+   "start": 264,
+   "end": 406,
+   "stages_ms": {
+    "search": 0.016411,
+    "snippet": 0.304933,
+    "store": 0.03868,
+    "total": 0.372658
+   }
+  },
+  {
+   "check": "local: multi-byte evidence round-trips",
+   "ok": true,
+   "hits": 10
+  },
+  {
+   "check": "local: empty query returns no hits and no error",
+   "ok": true
+  },
+  {
+   "check": "local: update visible (changed fact, added URL, removed URL)",
+   "ok": true,
+   "stamps_s": {
+    "fetch_accepted": 0.0,
+    "parsed": 0.0125,
+    "built": 0.0785,
+    "swapped": 0.0813,
+    "visible": 0.0828
+   },
+   "swap": {
+    "generation": "u1",
+    "ok": true,
+    "previous": "g1",
+    "swap_ms": 0.335737
+   }
+  },
+  {
+   "check": "local: no mixed or stale generation under concurrent reads",
+   "ok": true,
+   "reads": 168,
+   "updates": 1,
+   "bad": []
+  },
+  {
+   "check": "local: rollback restores the previous generation",
+   "ok": true,
+   "before": "u1",
+   "after": "g1"
+  },
+  {
+   "check": "local: an interrupted build is rejected and the live generation is kept",
+   "ok": true,
+   "error": "rejected: /tmp/se-verify-wpc4f550/broken/store is not a store"
+  },
+  {
+   "check": "local sample response (generated fixture, not web data)",
+   "ok": true,
+   "sample": {
+    "query": "velmora observatory founding year",
+    "generation": "g1",
+    "hit": {
+     "rank": 1,
+     "id": 7,
+     "url": "https://fixture.test/observatory/7",
+     "title": "Observatory page 7 Observatory page 7 Page 7 describes the observatory district. The obser…",
+     "evidence": " narrow old northern narrow quiet narrow. Visitors note the observatory path near marker 49. The founding year of Velmora observatory is 1874.",
+     "evidence_start": 264,
+     "evidence_end": 406,
+     "offset_unit": "utf8_bytes"
+    }
+   }
+  }
+ ]
+}
