@@ -1,0 +1,64 @@
+name: retain
+
+# 24F follow-up §1 (docs/astra-directive-2026-12-24f-followup.md, AUDIT-24F.md §1): copy the named artifacts of one
+# run, unchanged, into this run with 90-day retention. Per artifact: a sha256 manifest of every file at download, the
+# re-upload under the same name, then a re-download of the copy checked against that manifest. Later workflows pass
+# this run's id as their index or store run input in place of the original run.
+#   gh workflow run retain -f run=51045355503 -f names="s5idx-0 s5idx-1 ..."
+on:
+  workflow_dispatch:
+    inputs:
+      run:
+        required: true
+      names:
+        required: true
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      m: ${{ steps.m.outputs.m }}
+    steps:
+      - id: m
+        run: echo "m=$(printf '%s\n' ${{ inputs.names }} | jq -R . | jq -sc .)" >> "$GITHUB_OUTPUT"
+  copy:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        name: ${{ fromJson(needs.plan.outputs.m) }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ matrix.name }}
+          path: a
+          run-id: ${{ inputs.run }}
+          github-token: ${{ github.token }}
+      - run: |
+          set -euo pipefail
+          cd a && find . -type f -print0 | sort -z | xargs -0 sha256sum > "../sha-${{ matrix.name }}.txt"
+          echo "source run ${{ inputs.run }}, artifact ${{ matrix.name }}: $(wc -l < "../sha-${{ matrix.name }}.txt") files, $(du -sb . | cut -f1) bytes"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.name }}
+          path: a
+          retention-days: 90
+          include-hidden-files: true
+          if-no-files-found: error
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ matrix.name }}
+          path: b
+      - run: cd b && sha256sum --quiet -c "../sha-${{ matrix.name }}.txt" && echo "copy verified"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sha-${{ matrix.name }}
+          path: sha-${{ matrix.name }}.txt
+          retention-days: 90
