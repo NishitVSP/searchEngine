@@ -14,6 +14,8 @@ from pathlib import Path
 
 import numpy as np
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
 ROOT = Path(__file__).resolve().parents[1]
 CHUNKS = {"c160a": (0, 160), "c160b": (160, 320), "c32": (160, 192), "c64": (160, 224), "c96": (160, 256)}
 
@@ -55,5 +57,28 @@ def project(bench_dir, out):
     print(json.dumps({k: round(v, 2) for k, v in res["laptop_mean_ms"].items()}))
 
 
+def validate(web, n="100"):
+    """24E §6.1: a 320-row request scored unsplit (b=320) equals its two 160-row children scored apart (b=160), same
+    backend: logits within 1e-4 and identical judged order."""
+    import torch
+    import e16
+    reqs = [json.loads(l) for l in open(web)]
+    reqs = [r for r in reqs if len(r["docs"]) >= 320][: int(n)]
+    models = e16.models_for(["vec+pad=len8+b=320+compile", "vec+pad=len8+b=160+compile"])
+    J1, J2 = e16.Judge("vec+pad=len8+b=320+compile", models), e16.Judge("vec+pad=len8+b=160+compile", models)
+    worst, same = 0.0, 0
+    for r in reqs:
+        full = np.asarray(J1.score(e16.Req(r)), dtype=np.float64)
+        a = np.asarray(J2.score(e16.Req({**r, "keys": r["keys"][:160], "docs": r["docs"][:160]})), dtype=np.float64)
+        b = np.asarray(J2.score(e16.Req({**r, "keys": r["keys"][160:320], "docs": r["docs"][160:320]})), dtype=np.float64)
+        two = np.concatenate([a, b])
+        worst = max(worst, float(np.abs(full - two).max()))
+        same += list(np.argsort(-full, kind="stable")) == list(np.argsort(-two, kind="stable"))
+    torch.cuda.synchronize()
+    res = {"requests": len(reqs), "max_abs_logit_diff": worst, "identical_order": same, "backend": torch.cuda.get_device_name(0)}
+    print(json.dumps(res))
+    return res
+
+
 if __name__ == "__main__":
-    {"requests": requests, "project": project}[sys.argv[1]](*sys.argv[2:])
+    {"requests": requests, "project": project, "validate": validate}[sys.argv[1]](*sys.argv[2:])
