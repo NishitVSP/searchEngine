@@ -161,10 +161,17 @@ def texts(out, passages):
     print(json.dumps({"needed": len(need), "written": n}))
 
 
-def boot(diffs_by_name, n, seed=2406, draws=10000):
+def boot(diffs_by_name, n, seed=2406, draws=10000, chunk=500):
+    """Shared paired resampling (the same qid indices for every contrast), drawn in chunks to bound memory."""
     rng = np.random.default_rng(seed)
-    idx = rng.integers(0, n, size=(draws, n))
-    return {k: [float(np.quantile(v[idx].mean(axis=1), .025)), float(np.quantile(v[idx].mean(axis=1), .975))] for k, v in diffs_by_name.items()}
+    means = {k: [] for k in diffs_by_name}
+    left = draws
+    while left:
+        c = min(chunk, left); left -= c
+        idx = rng.integers(0, n, size=(c, n))
+        for k, v in diffs_by_name.items():
+            means[k].append(v[idx].mean(axis=1))
+    return {k: [float(np.quantile(np.concatenate(m), .025)), float(np.quantile(np.concatenate(m), .975))] for k, m in means.items()}
 
 
 def evaluate(root, out, s, qrels, *cohorts):

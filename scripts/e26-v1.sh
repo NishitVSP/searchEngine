@@ -32,3 +32,10 @@ for p in $(seq 0 $((PARTS - 1))); do
   ( cd python && JUDGE_DEVICE=cuda JUDGE_BATCH=128 $PY e19v2.py judge $OUT $OUT/texts.jsonl $p $PARTS 2>&1 | grep -v -i warn | tail -1 ) | tee -a $ROOT/e26-v1.log
 done
 log "judged"
+# evaluation (run after judging): 14 shards with dev1k / complement cohorts, then the single-index control
+for s in dev dl19 dl20; do
+  Q=$M/$s.qrels; [ $s = dev ] && Q=$M/dev.qrels
+  $PY python/e26_matrix.py evaluate $ROOT $OUT $s $Q dev1k=$ROOT/dev1k.qids | tee -a $ROOT/e26-v1.log
+  $PY python/e26_matrix.py evaluate $ROOT1 $OUT $s $Q tag=single dev1k=$ROOT/dev1k.qids | tee -a $ROOT/e26-v1.log
+done
+log "evaluated"
