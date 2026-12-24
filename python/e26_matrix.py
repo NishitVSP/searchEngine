@@ -104,6 +104,8 @@ def pairs(root, out, *sets):
     root, out = Path(root), Path(out)
     out.mkdir(parents=True, exist_ok=True)
     seen = set()
+    if (out / "pairs.tsv").exists():          # union with pairs already listed (a second layout of the same corpus)
+        seen = {tuple(l.rstrip("\n").split("\t")) for l in open(out / "pairs.tsv")}
     df = defaultdict(lambda: defaultdict(int))
     n_docs = 0
     for s in sets:
@@ -124,7 +126,15 @@ def pairs(root, out, *sets):
     with open(out / "pairs.tsv", "w") as f:
         for p in sorted(seen):
             f.write("\t".join(p) + "\n")
-    (out / "df.json").write_text(json.dumps({"n_docs": n_docs, "df": {k: dict(v) for k, v in df.items()}}))
+    new = {k: dict(v) for k, v in df.items()}
+    if (out / "df.json").exists():            # corpus-wide statistics must agree between layouts
+        old = json.loads((out / "df.json").read_text())
+        assert old["n_docs"] == n_docs, (old["n_docs"], n_docs)
+        for k, v in new.items():
+            if k in old["df"] and old["df"][k] != v:
+                raise SystemExit(f"document frequencies differ between layouts for {k}")
+        old["df"].update(new); new = old["df"]
+    (out / "df.json").write_text(json.dumps({"n_docs": n_docs, "df": new}))
     print(json.dumps({"sets": list(sets), "pairs": len(seen), "n_docs": n_docs}))
 
 
@@ -170,6 +180,8 @@ def evaluate(root, out, s, qrels, *cohorts):
         for dep in DEPTHS:
             M[(a, dep)] = np.array([evaluate_prefix(pq[q], dep, {d: logits[(q, d)] for d in pq[q][:dep]}, rel[q], dev) for q in qids])
     cohort_sets = {"all": set(qids)}
+    tag = next((c.split("=", 1)[1] for c in cohorts if c.startswith("tag=")), "")
+    cohorts = [c for c in cohorts if not c.startswith("tag=")]
     for c in cohorts:
         name, f = c.split("=", 1)
         ids = {l.split("\t", 1)[0].strip() for l in open(f) if l.strip()}
@@ -203,8 +215,9 @@ def evaluate(root, out, s, qrels, *cohorts):
                                  "contrasts": {k: {"diff": float(v.mean()), "ci95": ci[k], "wins": int((v > 0).sum()), "losses": int((v < 0).sum())}
                                                for k, v in diffs.items()}}
     pq = {f"{a}/{d}": [float(x) for x in M[(a, d)]] for a in arms for d in DEPTHS}
-    (out / f"eval-{s}.json").write_text(json.dumps(res, indent=1))
-    with gzip.open(out / f"perquery-{s}.json.gz", "wt") as f:
+    sfx = f"{s}-{tag}" if tag else s
+    (out / f"eval-{sfx}.json").write_text(json.dumps(res, indent=1))
+    with gzip.open(out / f"perquery-{sfx}.json.gz", "wt") as f:
         json.dump({"qids": qids, "scores": pq}, f)
     print(json.dumps({c: {k: round(v["diff"], 4) for k, v in r["contrasts"].items() if "/" in k and k.count("/") == 2 and k.endswith("/160")} for c, r in res["cohorts"].items()}))
 

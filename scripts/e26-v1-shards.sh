@@ -1,14 +1,15 @@
 #!/usr/bin/env bash
 # E26 (E26.md): per-shard frozen domains and exact local top-K B0 for routing arms on the 14 v1 shards of the E23b
-# pilot layout (~/se-runs/e23b-v1/p*/idx).
-#   e26-v1-shards.sh ROOT SET K ARM...   (SET.tsv in ROOT; arms: Q Q1 Q2 Q3 H)
+# pilot layout (~/se-runs/e23b-v1/p*/idx), or on one index (SINGLE=path: the original single-index layout, shard 0).
+#   e26-v1-shards.sh ROOT SET K ARM...   (SET.tsv in ROOT; arms: Q Q1 Q2 Q3 H; VERIFY_K160=1 adds K160 for Q and Q3)
 set -euo pipefail
 cd "$(dirname "$0")/.."
 . $HOME/.cargo/env; export CARGO_TARGET_DIR=$HOME/se-target
 SE=$CARGO_TARGET_DIR/release/se; PY="$HOME/venvs/se/bin/python -B"
 ROOT=$1; SET=$2; K=$3; shift 3
-for s in $(seq 0 13); do
-  P=$HOME/se-runs/e23b-v1/p$s; V=$ROOT/$SET/w/$s; X=$ROOT/$SET/x/$s; mkdir -p $V $X
+SH=$(seq 0 13); [ -n "${SINGLE:-}" ] && SH=0
+for s in $SH; do
+  P=$HOME/se-runs/e23b-v1/p$s; [ -n "${SINGLE:-}" ] && P=$SINGLE; V=$ROOT/$SET/w/$s; X=$ROOT/$SET/x/$s; mkdir -p $V $X
   cp $ROOT/$SET.tsv $V/q.tsv; cp $P/idx/meta.json $V/; cp $P/idx/meta.json $X/
   if [ ! -s $V/budgets-E21-Q.tsv ]; then
     $SE route-features --index $P/idx --queries $V/q.tsv --ranges 64 --out $V/q.feat.jsonl --threads 8 > /dev/null
@@ -26,5 +27,9 @@ for s in $(seq 0 13); do
     esac
     $SE e17-shard --index $P/idx --queries $V/q.tsv --route $V/q.route --ranges 64 $B --m 16 --k $K --reps 1 --only b0 \
       --out $X/b0-$arm.jsonl > /dev/null
+    if [ "${VERIFY_K160:-}" = 1 ] && { [ $arm = Q ] || [ $arm = Q3 ]; }; then
+      $SE e17-shard --index $P/idx --queries $V/q.tsv --route $V/q.route --ranges 64 $B --m 16 --k 160 --reps 1 --only b0 \
+        --out $X/b0-$arm-k160.jsonl > /dev/null
+    fi
   done
 done
