@@ -40,3 +40,24 @@ gh workflow run e22-build
 gh workflow run e23b-replay     # needs Stage 5's s5idx artifacts (until 25 Dec 11:48 UTC)
 gh workflow run e24-store       # needs E13h's e13prefix artifacts (until 26 Dec 08:57 UTC)
 ```
+
+**Added after the first draft** (laptop: WSL with ~/se-data/msmarco and the frozen router):
+
+```bash
+bash scripts/e23b-v1-pilot.sh            # 14 v1 shards, 400 train2k screening queries: offline plan, replay, train-relevant hits
+bash scripts/e23b-v1-trial.sh            # judged trial: dev1k, DL19, DL20 (Q vs Q + expansion), MiniLM on CPU
+bash scripts/e23b-v1-control.sh          # control C-prefix (the same extra-range count in route order)
+bash scripts/e23b-v1-control-q3.sh       # control Q+3
+bash scripts/e23b-v1-control-q12.sh      # Q+1, Q+2
+bash scripts/e23b-v1-control-lambda.sh   # E21 penalties x0.5, x0.75
+cargo test --release -p se --test engine e17_huge_ties   # the 70,000-tie test
+```
+
+**Runner workflows:**
+
+```bash
+gh workflow run e23v2                    # v2 at 138M with Q3 = E21-Q + 3 (23 minutes)
+gh workflow run e19b -f configs="fixed4-b0 E21-Q-m4@lookahead-heads E21-Q1-m4@lookahead-heads E21-Q2-m4@lookahead-heads E21-Q3-m4@lookahead-heads"
+```
+
+**Depth judging on the v2 artifacts:** `e25_diag.py depth_prepare ROOT OUT POLICY` and `depth_report ROOT OUT POLICY`, with POLICY H (D6), Q (D7) or Q3 (D8, using the e23v2 artifacts).
