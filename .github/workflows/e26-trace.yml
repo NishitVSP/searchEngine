@@ -1,0 +1,88 @@
+name: e26-trace
+
+# E26c input trace (E26.md, directive 24E §3.2): E13g judge inputs for a 320-candidate finalist trace, before E13h's
+# prefix stores expire (26 Dec 08:57 UTC). Finalists: Q+3's retained top 320 per dev query on the merged 104.9M shard
+# from an e26-depth run (internal ids in E13h's merge order); E13h's query terms (BM25 idf on the same merged index);
+# se e13-select over the 20 prefix stores in E13h's order.txt. Only the selected inputs (token ids) and compact id maps
+# are kept, as a short-lived artifact.
+#   gh workflow run e26-trace -f depth_run=RUN -f config=CONFIG
+on:
+  workflow_dispatch:
+    inputs:
+      prefix_run:
+        default: "51286933606"
+      depth_run:
+        required: true
+      config:
+        default: "E21-Q3-m4@lookahead-heads%320~r0"
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL; df -h /
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy transformers
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo build --release -q -p se
+      - uses: actions/download-artifact@v4
+        with:
+          name: e13h-results
+          path: /home/runner/e13h
+          run-id: ${{ inputs.prefix_run }}
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: e26-depth-results
+          path: /home/runner/depth
+          run-id: ${{ inputs.depth_run }}
+          github-token: ${{ github.token }}
+      - name: Finalist id maps (before the large download)
+        run: |
+          set -euo pipefail
+          R=$PWD/results; mkdir -p $R/in; df -h / | tee $R/disk-before.txt
+          cp /home/runner/e13h/order.txt /home/runner/e13h/qterms.jsonl $R/in/
+          python3 - "/home/runner/depth/out-${{ inputs.config }}.jsonl.gz" $R/in <<'PY'
+          import gzip, json, sys
+          out = sys.argv[2]
+          n = 0
+          with open(out + "/requests-320.tsv", "w") as f, open(out + "/ids-320.tsv", "w") as g:
+              for l in gzip.open(sys.argv[1], "rt"):
+                  r = json.loads(l)
+                  hits = sorted(r["retained"], key=lambda h: (-h[1], h[2]))[:320]
+                  f.write(r["qid"] + "\t" + " ".join(str(h[2]) for h in hits) + "\n")
+                  g.write(r["qid"] + "\t" + " ".join(f"{h[0]}:{h[1]}:{h[2]}" for h in hits) + "\n")
+                  n += 1
+          print(n, "requests")
+          PY
+          python3 -c 'from transformers import AutoTokenizer; t = AutoTokenizer.from_pretrained("cross-encoder/ms-marco-MiniLM-L6-v2", revision="fbf9045f293a58fa68636213c5e0cb8a2de5d45e"); open("'$R'/in/vocab.txt", "w", encoding="utf-8").write("\n".join(t.convert_ids_to_tokens(list(range(t.vocab_size)))) + "\n")'
+          awk '{print NF - 1}' $R/in/requests-320.tsv | sort -n | uniq -c | tail -3 | tee $R/request-sizes.txt
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: e13prefix-*
+          path: /home/runner/pfx
+          run-id: ${{ inputs.prefix_run }}
+          github-token: ${{ github.token }}
+      - name: Select E13g inputs for the 320 finalists
+        run: |
+          set -euo pipefail
+          R=$PWD/results; df -h / | tee $R/disk-after-download.txt; stores=()
+          while read -r n; do stores+=("/home/runner/pfx/e13prefix-${n##*-}/prefix.sepx"); done < $R/in/order.txt
+          ls -l "${stores[@]}" > $R/files.txt
+          ./target/release/se e13-select --store "${stores[@]}" --prefetch --vocab $R/in/vocab.txt --qterms $R/in/qterms.jsonl \
+            --requests $R/in/requests-320.tsv --out $R/selected-320.txt > $R/select-export.json
+          gzip $R/selected-320.txt; ls -l $R; rm -f $R/in/vocab.txt
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e26-trace-results
+          path: results
+          retention-days: 14
