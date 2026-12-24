@@ -1,0 +1,164 @@
+{
+ "registered_utc": "2026-12-24T03:20Z",
+ "directive": "docs/astra-directive-2026-12-24e.md",
+ "source_reviewed": "d4429b3",
+ "judge": {
+  "model": "cross-encoder/ms-marco-MiniLM-L6-v2",
+  "revision": "fbf9045f293a58fa68636213c5e0cb8a2de5d45e",
+  "precision": "fp32"
+ },
+ "router_sha256_prefix": "62df5be5cb02ba08",
+ "e21_policies_sha256_prefix": "e7bd72b9dbadb9fb",
+ "arms": [
+  "Q",
+  "Q+1",
+  "Q+2",
+  "Q+3",
+  "H"
+ ],
+ "depths": [
+  160,
+  192,
+  224,
+  256,
+  320
+ ],
+ "order": "(-integer_score*score_unit, shard_ordinal, internal_id)",
+ "cohorts": {
+  "v2": {
+   "dl21": 53,
+   "dl22": 76
+  },
+  "v1": {
+   "dev_full": 6980,
+   "dev1k": "first 1000 of dev.tsv",
+   "dev_complement": 5980,
+   "dl19": 43,
+   "dl20": 54
+  }
+ },
+ "bootstrap": {
+  "draws": 10000,
+  "seed": 2406
+ },
+ "E26a": {
+  "forecasts": {
+   "A1": "identical per-query shallow evaluated counts across matched K pairs",
+   "A2": [
+    0.98,
+    1.12
+   ],
+   "A3": [
+    0.95,
+    1.1
+   ],
+   "A4": [
+    0.9,
+    1.25
+   ],
+   "A5": [
+    1.0,
+    2.1
+   ]
+  },
+  "primary": "Q+3 at the 2,946 MiB cap, paired median across repetitions",
+  "repair_count_bound_m4": {
+   "160": 40,
+   "224": 56,
+   "256": 64,
+   "320": 80
+  }
+ },
+ "E26b": {
+  "contrasts": {
+   "primary_routing": "Q+3/160 - Q/160",
+   "primary_depth": "Q+3/320 - Q+3/160",
+   "alternative": "Q+2/160 vs Q+3/160",
+   "stress": "Q+1/160 - Q/160",
+   "interaction": "(Q+3/320 - Q+3/160) - (Q/320 - Q/160)"
+  },
+  "forecasts": {
+   "B1": {
+    "set": "dev1k complement",
+    "range": [
+     0.004,
+     0.018
+    ]
+   },
+   "B2": {
+    "dl21": [
+     0.002,
+     0.02
+    ],
+    "dl22": [
+     -0.008,
+     0.012
+    ]
+   },
+   "B3": {
+    "dl21": [
+     0.007,
+     0.03
+    ],
+    "dl22": [
+     -0.008,
+     0.015
+    ]
+   },
+   "B4": {
+    "set": "v1 dev full",
+    "range": [
+     -0.003,
+     0.014
+    ]
+   },
+   "B5": {
+    "ratio": [
+     0.2,
+     0.75
+    ],
+    "condition": "DL22 Q+3/320 - Q+3/160 >= .010"
+   },
+   "B6": {
+    "ratio": [
+     0.6,
+     1.1
+    ],
+    "condition": "Q+3/160 full-dev gain >= .003"
+   }
+  }
+ },
+ "depth_selection": {
+  "data": "train2k validation 400 (E15 seed 1515 positions 0-399), Q+3, v1 14 shards",
+  "rule": "smallest of 192/224/256 recovering >= 70% of the 160->320 validation MRR@10 gain if that gain >= .003, else 224",
+  "locked": null
+ },
+ "E26c": {
+  "forecasts": {
+   "C1": [
+    11,
+    15
+   ],
+   "C2": [
+    8,
+    11
+   ],
+   "C3_usd": [
+    28000,
+    35000
+   ],
+   "C4_ms": [
+    170,
+    350
+   ]
+  }
+ },
+ "rules": {
+  "validity": "complete qids, canonical identity, exact frames, model consistency, matched timings, SLO queue, auditable bill",
+  "routing_Q3": "full dev gain >= .005 with paired lower endpoint > 0; complement gain > 0; no v1 DL or v2 set loses > .005; v2 mean >= .005; same complete nominal fleet in both views; no unexplained regression > .005 on the single-index v1 control",
+  "cheaper_Q2": "within .002 dev and .005 each DL of Q+3/160, same safeguards vs Q, and >= 5% less total first-stage CPU or >= 5% more sustainable q/s",
+  "stress_Q1": "full dev gain >= .002, no DL loss > .005, extra price buys a demonstrated gain",
+  "intermediate_depth": "nondominated; full-dev loss vs 160 <= .002; no v1 DL or v2 DL21 loss > .005; DL22 >= +.010; >= 60% of DL22 depth gain at <= 70% of the incremental bill, or better at matched sustainable rate",
+  "stop": "no revival of E10, E11, E18, E20b, E23b selection, GPU training, broad policy sweeps or storage rewrites"
+ }
+}
