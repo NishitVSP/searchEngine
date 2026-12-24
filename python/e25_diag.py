@@ -106,8 +106,12 @@ def certified_pools(root, label, s, depths=(160, 320, 640), policy="H"):
         if p.exists():
             local.append(read_run(p))
     out = {}
+    expected = int(__import__("os").environ.get("E25_SHARDS", "14"))
+    if len(local) != expected:                   # 24E §5.6: an absent shard manifest makes every query uncertified
+        raise SystemExit(f"certification refused: {len(local)} of {expected} shard runs present")
     for q in set().union(*[set(r) for r in local]):
         rows, lows = [], []
+        missing = any(q not in r for r in local)   # a missing qid record (not an empty list) is not proof of exhaustion
         for r in local:
             v = r.get(q, [])
             rows += [(sc, d) for _, d, sc in v]
@@ -116,8 +120,12 @@ def certified_pools(root, label, s, depths=(160, 320, 640), policy="H"):
         rows.sort(key=lambda x: (-x[0], x[1]))
         out[q] = {}
         for dep in depths:
+            if missing:
+                out[q][dep] = (False, [d for _, d in rows[:dep]])
+                continue
             if len(rows) < dep:
-                out[q][dep] = (True, [d for _, d in rows])
+                # shorter than the depth: complete only if every local list is proven exhausted (< 160 local hits)
+                out[q][dep] = (all(len(r.get(q, [])) < 160 for r in local), [d for _, d in rows])
                 continue
             cut = rows[dep - 1][0]
             ok = all(lo < cut for lo in lows)
