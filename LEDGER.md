@@ -1,4 +1,4 @@
-# Prediction ledger: E10-E25 and their tests (as of 24 Dec 2026)
+# Prediction ledger: E10-E26 and their tests (as of 24 Dec 2026)
 
 Every numeric prediction made before a run in the E10 series and after, with its outcome.
 - **Predictions are not gates.** A method can beat its prediction interval and miss its gate, and the other way round. Gates are listed separately below.
@@ -280,10 +280,20 @@ Key to the "Category" column: **E10** = the original matched-substitution method
 | 288 | E24 store | S3 sequence changes | 0 | 0 |  | held | Ours | 2cca935 / 3518eaf |
 | 289 | E24 store | S4 p99 added by secondary reads, one lost primary | 0 to +8 ms | −22 to −39 ms | below | missed | Ours | 2cca935 / 3518eaf |
 | 290 | E24 store | S5 nominal hosts after all checks | 42-46 | 44 (conditional) |  | held | Ours | 2cca935 / 3518eaf |
+| 291 | E26a K sweep | A1 identical shallow evaluated counts, K160 vs K320 | identical | 1000/1000 × 4 policies |  | held | Review | 6220315 / 6b1d897 |
+| 292 | E26a K sweep | A2 Q+3 K320/K160 shallow CPU | 0.98-1.12× | 0.990× |  | held | Review | 6220315 / 6b1d897 |
+| 293 | E26a K sweep | A3 physical read ratio | 0.95-1.10× | 1.018× |  | held | Review | 6220315 / 6b1d897 |
+| 294 | E26a K sweep | A4 p99 ratio | 0.90-1.25× | 0.973× |  | held | Review | 6220315 / 6b1d897 |
+| 295 | E26a K sweep | A5 reply payload ratio | 1.0-2.1× | 1.270× |  | held | Review | 6220315 / 6b1d897 |
+| 296 | E26b v2 | B2 Q+1/160 − Q/160 DL21 | +0.002 to +0.020 | +0.0063 |  | held | Review | 6220315 / 72e9b79 |
+| 297 | E26b v2 | B2 Q+1/160 − Q/160 DL22 | −0.008 to +0.012 | −0.0011 |  | held | Review | 6220315 / 72e9b79 |
+| 298 | E26b v2 | B3 Q+2/160 − Q/160 DL21 | +0.007 to +0.030 | +0.0251 |  | held | Review | 6220315 / 72e9b79 |
+| 299 | E26b v2 | B3 Q+2/160 − Q/160 DL22 | −0.008 to +0.015 | −0.0034 |  | held | Review | 6220315 / 72e9b79 |
+| 300 | E26b v2 | B5 Q+3/224 share of the DL22 320 gain | 20-75% | 50.2% |  | held | Review | 6220315 / 72e9b79 |
 
 \* The review set the size intervals before the sizes were measured; the sizes were measured before E13.md was committed, in the same commit.
 
-**Totals of evaluated predictions: 290, of which 207 held and 83 missed.** Rows 239-290 are the 24 Dec round: 37 held, 15 missed. Code facts (A1-A3, X1) and the regression invariant R1 are not counted.
+**Totals of evaluated predictions: 300, of which 217 held and 83 missed.** Rows 239-290 are the 24 Dec round (24D): 37 held, 15 missed. Rows 291 onward are 24E (forecasts quoted from the directive, category Review). Code facts (A1-A3, X1) and the regression invariant R1 are not counted.
 - Rows 1-115: 89 held.
 - This round's rows 116-238: 81 of 123 held. They cover E13h, E15, E16, E17 (with its capped run), E18 and E19, with Astra's predictions marked Review.
 - Most of this round's misses are results better than predicted: E17's CPU savings, E13h's timings and E15's dev gain.
