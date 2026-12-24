@@ -160,3 +160,18 @@ Max q/s under $30k: 52.0 / 74.1.
 |---|---|---|
 | DL22 +0.000 to +0.035 | +0.0246 | held |
 | DL21 −0.010 to +0.020 | +0.0173 | held |
+
+### Correction (24 Dec 2026, 03:40 UTC, directive 24E §2; the results above are preserved)
+
+**Equal depth:**
+- H/320 against Q3/320: DL22 H leads by +0.031 to +0.057 under coverage bounds. DL21 is unresolved (−0.004 to +0.014).
+- The D8 sentence "within about 0.010 (DL21) and 0.007 (DL22) of the whole-shard judged ranker" compared depth 320 with H at depth 160. As a same-ranker parity claim for DL22 it is **retracted**.
+
+**The DL22 diagnosis:**
+- The decomposition describes the decline in known relevant candidates on these judged-enriched subsets. It cannot establish the magnitude or the direction of the bias on the open web.
+- Unjudged-document effects on nDCG are not a guaranteed lower bound, because IDCG can change.
+- The duplicate proxy covers the top 10 only.
+- The length result holds for these passages only.
+- D4 stays unevaluated.
+
+**Future certification** (24E §5.6) must reject absent shard manifests or missing qid records. A union shorter than the requested depth counts as complete only if every local list is proven exhausted.

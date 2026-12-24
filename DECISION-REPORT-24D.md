@@ -268,3 +268,51 @@ The quality axis is unchanged: E21-Q's dev MRR@10 is 0.327.
 - the fixed profile is exactly $3,128.64 lower at the same counts.
 
 Then download the public artifacts of run 51415558061 and run `python python/e23_sim.py run …`. At S = 20 it reproduces the real planner's 19.10 and 0.676 repaired shards per query. Every number in this report traces to a committed script and a public run. Every forecast was committed before its run (2cca935, a052a67), and the 7 misses are published beside the 12 hits.
+
+---
+
+## Correction, 24 Dec 2026, 03:40 UTC (directive 24E §2; the text above is preserved unchanged)
+
+**1. Equal-depth parity: the DL22 near-parity claim is retracted.** The report compared Q+3 at depth 320 with H at depth 160, which are differently budgeted. At equal depth, H/320 is MiniLM over the full-domain BM25 top 320 (runs/phase24-dec/dl22/e25-depth.json):
+
+| Set | H/320 | Q+3/320 | Full-set H − Q+3 if the missing queries are completed (coverage bounds, not CIs) |
+|---|---:|---:|---:|
+| DL21 | 0.65798965 on 52/53 | 0.64998423 on 53/53 | −0.00441 to +0.01446 (unresolved) |
+| DL22 | 0.54003236 on 75/76 | 0.49537987 on 75/76 | **+0.03091 to +0.05722** |
+
+Even the most favourable completion leaves DL22 at least 0.031 below the same-depth whole-shard ranker. The "about 0.01 from own-ranker parity" statement holds only against H at depth 160. Additivity of the budget and depth effects is **not established**: they were measured on different query subsets. Their interaction is estimated in E26 (§5).
+
+**2. Cohorts:**
+- The v1 routing-increment results are **dev1k (the first 1,000 dev queries) on the 14-shard layout**, with Q at 0.3290 there. They are not all 6,980 dev queries on the original single-index layout.
+- 0.0125 must not be added to the separate single-index 0.3272.
+- On v2, Q+3's DL22 gain of +0.0020 has a paired interval of [−0.0124, +0.0151], consistent with either sign. The registered average transfer rule passed through DL21.
+
+**3. Costs:** Q+3 needs about **36% more measured first-stage CPU, 28% more physical reads and 34-47% higher shard p99.** The fleet is unchanged only at the stated operating point (50 average q/s, nominal).
+
+| Fixed profile, view A | Q | Q+1 | Q+2 | Q+3 | Q+3 premium |
+|---|---:|---:|---:|---:|---:|
+| 75 q/s nominal | $29,502 | $31,704 | $33,907 | $36,109 | $6,607 |
+| 100 q/s nominal | $37,012 | $39,949 | $42,886 | $45,088 | $8,076 |
+
+**4. Capacity:**
+- 76.3 and 59.4 q/s are **maximum average rates on fleets resized below a spending limit**, not the throughput of one 46+7 deployment.
+- For the fixed 46+7 fleet, E20's seven-GPU check carries 64.0625 peak misses/s, which is 53.3854 average q/s at a 40% cache, before other limits. Per-policy fixed-fleet limits are computed separately in 24E, as labelled projections.
+
+**5. DL22 diagnosis wording (E25-DIAG):**
+- The decomposition identifies the decline in known relevant candidates on these subsets. A judgment-enriched ladder cannot establish the magnitude or the direction of the bias on the open web.
+- Official nDCG with missing judgments is **not necessarily** a lower bound on fully judged nDCG, because IDCG can change too.
+- A flat top-10 shingle count does not rule out duplicates in the top 320.
+- The length result holds for these passages only.
+- D4 stays unevaluated.
+
+**6. Reconciliation:**
+- The authoritative 24D counts are **37 held of 52 evaluated (15 missed); cumulative 207 of 290 held.**
+- Statements in the report body such as "running", "still to come" and "next registered test" reflect the time of writing. All 24D runs have completed.
+- **Two D8 bills:**
+  - $29,671 is the earlier estimate, made with a routing proxy (+19.5% work, from v1 shards);
+  - $31,873 is the later scenario, with Q+3's routing cost measured on the merged shard.
+  - Both carry an unmeasured +20% for K = 320.
+- **X4 CPU** is untested and retired: the threshold-guided selection was retired, so no generator execution is planned.
+- **Not built:** the Tier B instrumented live loop and the generator execution (`expand.rs`). Not all originally proposed work was implemented.
+- **$26,697** is a **projection for the measured scope**, including three builders. Spam filtering, some navigation fields, online updates and snippets remain incomplete.
+- **AX102 builder capacity** cannot be inferred from runner thread counts. The "~10,000 pages/s" figure in E22 is withdrawn as an estimate, and 2×/3×/4× sensitivities replace it.

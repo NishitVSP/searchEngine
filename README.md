@@ -13,7 +13,8 @@ Status: **Phase 3 (GitHub part) done: 105M pages on 20 free runners.** Numbers i
 
 **Update, 24 Dec 2026 (directive 24D)** ([DECISION-REPORT-24D.md](DECISION-REPORT-24D.md)):
 - **Bill:** the measured pipeline never calls the 6 page-encoder or 2 navigation GPUs, nor the GPU training line, that the legacy bill carried. With them removed (a code fact, checked by tests), E21-Q m4+C2 costs **$26,697 a month (46 AX102 + 7 GEX45) at 50 q/s**. The legacy bill is $29,826.
-- **Capacity:** it serves up to **76.3 average q/s under $30k** (view A; 109.4 in view B; 57.4 under combined stress). Routing work and repairs are charged explicitly.
+- **Capacity:** the fixed 46+7 fleet's judge limit is about 53.4 average q/s (40% cache); fleets *resized* below $30k reach up to 76.3 average q/s (view A; 109.4 in view B; 57.4 under combined stress). Routing work and repairs are charged explicitly.
+- **Correction (24 Dec, 24E):** the later "Q+3 + depth 320 within about 0.01 of the whole shard" comparison was against H at depth 160; at equal depth 320 the whole shard still leads on DL22 by at least 0.031. The v1 routing gains are dev1k on 14 shards. Details: DECISION-REPORT-24D.md (correction).
 - **Not yet adopted:** a 44-host layout with independent evidence copies ($25,963) waits on its store-path test.
 - **Quality:** unchanged this round. The DL22 decline with corpus size is candidate-side, and largely an artefact of the judged-enriched ladder.
 

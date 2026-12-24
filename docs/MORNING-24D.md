@@ -30,3 +30,14 @@ Full answers: [DECISION-REPORT-24D.md](../DECISION-REPORT-24D.md). Every number 
 ## What I would do next
 
 A 14-shard v2 run with Q+3 and depth-320 judging together, plus Q+1, so the robust and the best-quality points are both measured end to end on v2. Then a decision on which budget to deploy.
+
+---
+
+**Correction (24 Dec 2026, 03:40 UTC, directive 24E §2):**
+- **Point 4 overstated the depth result.** At equal depth, the whole-shard ranker at 320 leads Q+3/320 on DL22 by at least 0.031, whatever the missing queries hold. The "within about 0.01 of the whole-shard ranker" comparison was against H at depth 160. Additivity of the budget and depth effects is not established.
+- **The v1 gains in point 2 are dev1k on 14 shards** (baseline 0.3290), not full dev.
+- **Q+3 costs** +36% CPU, +28% reads and +34-47% p99. The fleet is unchanged only at 50 q/s nominal.
+- **76.3 / 59.4 q/s** are maximum rates on resized fleets. The fixed 46+7 fleet's GPU limit is about 53.4 average q/s.
+- **The DL22 ladder** cannot establish the magnitude or the direction of the open-web bias.
+
+Full correction: DECISION-REPORT-24D.md, end.
