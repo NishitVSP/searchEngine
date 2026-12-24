@@ -160,7 +160,8 @@
    "study": "E27",
    "outcome": "p50 per-miss coordinator CPU for gather, evidence, features, inference and frame preparation, ms",
    "interval": "8–22",
-   "status": "registered"
+   "status": "missed",
+   "result": "138.8 ms p50 (p95 186.1): the Python feature + LightGBM step is 127 ms of it; without it 11.5 ms"
   },
   {
    "id": "S3",
@@ -174,28 +175,32 @@
    "study": "E27",
    "outcome": "Mean synchronized judge device time ratio 128/160 on paired WEB trace",
    "interval": ".78–.94",
-   "status": "registered"
+   "status": "held",
+   "result": ".8385 (laptop 73.4 vs 87.6 ms, same session, 1,000-request web trace)"
   },
   {
    "id": "S5",
    "study": "E27",
    "outcome": "Billed judge GPUs for 50 average q/s nominal, full transfer scenario",
    "interval": "6–7",
-   "status": "registered"
+   "status": "missed",
+   "result": "no billed count from 6 to 9 GPUs meets the p99 rule at 60 peak misses/s with the measured feature time (unresolved within +3); zero-feature sensitivity: 6"
   },
   {
    "id": "S6",
    "study": "E27",
    "outcome": "Same 46+7 fixed-fleet sustainable q/s ratio vs Q+1/160 nominal, both views required",
    "interval": "1.00–1.16",
-   "status": "registered"
+   "status": "missed",
+   "result": "0 in both views (no feasible 7-GPU rate with the measured feature time); zero-feature sensitivity: A 1.163, B 1.255"
   },
   {
    "id": "S7",
    "study": "E27",
    "outcome": "Monthly bill delta vs Q+1/160 at 50 nominal",
    "interval": "−$302 to +$368",
-   "status": "registered"
+   "status": "missed",
+   "result": "no valid learned bill at 50 q/s with the measured feature time; zero-feature sensitivity: -$301"
   },
   {
    "id": "P1",
@@ -286,14 +291,16 @@
    "study": "25A",
    "outcome": "160 real-judge path on 14-shard v1, p99 / median client time at 2 misses/s, across three paired runs",
    "interval": "1.2–6.0×",
-   "status": "registered"
+   "status": "held",
+   "result": "4.53 / 3.21 / 3.23 (fp32 reference judge, 2 misses/s, seeds 7-9)"
   },
   {
    "id": "L2",
    "study": "25A",
    "outcome": "Fraction of scheduled requests finishing within 1 s at 5 misses/s on that same real path, including errors in denominator",
    "interval": ".85–1.00",
-   "status": "registered"
+   "status": "missed",
+   "result": "0.000 in all three runs: the fp32 eager judge needs 310 ms per request, so 5 misses/s exceeds its 3.2/s capacity; the descriptive fp16 serving-judge arm gives 1.000"
   },
   {
    "id": "R1",
@@ -307,7 +314,8 @@
    "study": "25A",
    "outcome": "§7 training pilot, net additional qids with a known positive vs plain 160, over the first 1,600",
    "interval": "−10 to +12",
-   "status": "registered"
+   "status": "held",
+   "result": "+7 net solved vs plain on the 1,600 (1,067 vs 1,060)"
   },
   {
    "id": "R3",
@@ -321,7 +329,8 @@
    "study": "25A",
    "outcome": "§7 validation if unlocked, Δmacro positive recall@160 against best locked cheap control",
    "interval": "−.008 to +.010",
-   "status": "registered"
+   "status": "held",
+   "result": "0.0000 [-.0125, +.0125] vs plain on the locked 400; the validation gate failed (0 net solved vs plain)"
   },
   {
    "id": "N01",
@@ -442,5 +451,29 @@
   "25A.2": "E29, E30 and the queue guard results; scripts/verify.py registered before its runner benchmark",
   "25A.4": "Gates B and C passed; v1 test evaluation and Gate D registered",
   "25A.5": "E27 stopped at the v1 mechanism gate (C6 missed); prefix128 P1-P4 held; E28 pilot survived (R1, R3 held); E28 steps 3-5 registered"
+ },
+ "gate_d": {
+  "passes": false,
+  "first_failure": "every learned cell unresolved within +3 GPUs with the measured 127 ms Python feature step (p99 rule)",
+  "sensitivity_zero_feature": {
+   "passes": true,
+   "gpus_50": 6,
+   "gpus_75": 8,
+   "fixed_ratio": {
+    "A": 1.163,
+    "B": 1.255
+   }
+  },
+  "files": "runs/phase25a/e27/gated/"
+ },
+ "e28": {
+  "step4_train": "passed (net +7, recall .6629 vs .6585, identity bound 1.0, certified by 320 .549)",
+  "locked_400": "failed (245 vs 245 solved vs plain; recall delta 0.0)",
+  "files": "runs/phase25a/e28/"
+ },
+ "live160": {
+  "files": "runs/phase25a/live160/summary.json",
+  "heads_identical": "4,800 / 4,800 validation requests over 12 runs",
+  "fp16_quality": "MRR@10 .3066 vs fp32 .3070, delta -.0004 [-.0013, +.0002], same top-ten set 398/400"
  }
 }

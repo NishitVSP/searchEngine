@@ -290,6 +290,30 @@ If fewer than 40% of queries are certified by 320, the cheap-serving claim stops
 
 *Only if step 4 passes:* the locked 400 (SET=t2kval). There, require ≥ 2 net new solved against each of plain and the selected control, and a positive recall delta against both. R4 is that delta against the control.
 
+**Results, steps 3-5** (19:08-20:08 UTC).
+
+Data: [extend-t2ktrain.json](runs/phase25a/e28/extend-t2ktrain.json) and [extend-t2kval.json](runs/phase25a/e28/extend-t2kval.json).
+
+| | Training 1,600 | Locked 400 |
+|---|---:|---:|
+| Solved: plain / coverage / order 1 / RRF / **E28** | 1,060 / 1,055 / 1,059 / 1,057 / **1,067** | 245 / 241 / 242 / 242 / **245** |
+| Macro recall@160: plain / **E28** | .6585 / **.6629** | .6075 / **.6075** |
+| Selected control | plain | (locked) |
+| Net solved vs plain | **+7** (R2 held) | **0** |
+| E28 − plain recall, 95% interval | | **.0000** [−.0125, +.0125] (R4 held) |
+| E28 − coverage recall | | +.0100 [+.0025, +.0200] |
+| Reserve certified by B320 | .549 | .565 |
+| Needs exact scoring beyond 320 | 722 | 174 |
+| Examined depth p50 / p95 | 302 / 1,000 | 292 / 1,000 |
+| Mean final slots from rank > 160 | 6.75 | 6.99 |
+| Reserve CPU p50 / p95 (Python, exact rationals) | 122 / 501 ms | |
+
+**Outcomes.**
+- **Step 4 passed on training:** +7 net, recall above plain, and the bounded and full reserve identical on every query. The cheap-serving claim stays open, since .549 ≥ .40.
+- **The locked 400 failed its gate.** E28 solves exactly the queries plain BM25/160 solves (245 = 245), and its recall delta against plain is 0.
+- **No serving change.** E28 is not promoted, and no rule was tuned after the 400 was read.
+- **Remaining mechanism signal:** E28 does beat the coverage control on the 400 (+.010, interval above 0), but coverage was not the selected control.
+
 ## Round 25A.6 registration: the live 160 path (L1, L2), before it runs
 
 Code: [python/live160.py](python/live160.py) and `se e17-serve` (crates/se/src/main.rs).
@@ -346,3 +370,52 @@ Code: [python/live160.py](python/live160.py) and `se e17-serve` (crates/se/src/m
 - **What it reports:** its logits are compared with the fp32 cache (expected about 1e-2), as are its top-ten orders.
 
 **Run order:** fp32 at 2:7, 2:8, 2:9, 5:7, 5:8, 5:9; then fp16opt at the same cells.
+
+### Live 160 results (20:19-21:15 UTC)
+
+Data: [runs/phase25a/live160/summary.json](runs/phase25a/live160/summary.json).
+
+**What ran.**
+- 14 `se e17-serve` shard processes (Rust; C2; `--floor`), plus the Python coordinator (shallow Q+1, the E23 keyed certificate, repairs, top 160) and the real MiniLM judge, all on the laptop.
+- Each run: open-loop exponential arrivals, 200 training warm-up requests, then the 400 validation requests.
+
+| Arm | Misses/s | Seed | Errors | Head ≠ offline | Client p50 / p99 / max, ms | p99 / p50 | Within 1 s | GPU ms | Shallow + repair ms |
+|---|---:|---:|---:|---:|---|---:|---:|---:|---:|
+| fp32 reference | 2 | 7 | 0 | 0 | 473 / 2,141 / 2,396 | **4.53** | .860 | 291 | 15.3 |
+| fp32 reference | 2 | 8 | 0 | 0 | 424 / 1,360 / 1,603 | **3.21** | .907 | 292 | 15.4 |
+| fp32 reference | 2 | 9 | 0 | 0 | 436 / 1,405 / 1,597 | **3.23** | .920 | 289 | 15.0 |
+| fp32 reference | 5 | 7 | 0 | 0 | 47,301 / 71,124 / 71,770 | 1.50 | **.000** | 310 | 13.4 |
+| fp32 reference | 5 | 8 | 0 | 0 | 43,852 / 66,582 / 67,461 | 1.52 | **.000** | 314 | 13.3 |
+| fp32 reference | 5 | 9 | 0 | 0 | 49,086 / 72,157 / 73,036 | 1.47 | **.000** | 315 | 13.1 |
+| fp16 serving (descriptive) | 2 | 7 | 0 | 0 | 130 / 314 / 678 | 2.42 | 1.000 | 93 | 18.3 |
+| fp16 serving (descriptive) | 2 | 8 | 0 | 0 | 108 / 394 / 594 | 3.66 | 1.000 | 91 | 16.7 |
+| fp16 serving (descriptive) | 2 | 9 | 0 | 0 | 107 / 332 / 587 | 3.10 | 1.000 | 89 | 16.7 |
+| fp16 serving (descriptive) | 5 | 7 | 0 | 0 | 111 / 395 / 581 | 3.56 | 1.000 | 82 | 15.4 |
+| fp16 serving (descriptive) | 5 | 8 | 0 | 0 | 109 / 291 / 576 | 2.67 | 1.000 | 82 | 15.5 |
+| fp16 serving (descriptive) | 5 | 9 | 0 | 0 | 112 / 514 / 748 | 4.57 | 1.000 | 84 | 15.1 |
+
+**L1 held** (4.53, 3.21, 3.23; 1.2-6.0).
+
+**L2 missed** (.000 in all three runs; .85-1.00).
+- The registered fp32 eager reference judge needs 310 ms per request, so 5 misses/s exceeds its 3.2/s capacity and the queue grows for the whole run.
+- The forecast assumed a judge that keeps up. The judge the bill prices (fp16 E16-opt, 82-93 ms) completes every request within 1 s at 5 misses/s, but that arm is descriptive.
+
+**Exactness.**
+- The live certified head equals the offline exact top 160 on every one of the 4,800 validation requests.
+- fp32 logits are within 9.8e-6 of the Gate C cache; one top-ten order differs, a tie within that tolerance.
+- fp16 logits are within 0.011 of the fp32 cache.
+- No errors and no stale replies.
+
+**fp16 quality** (descriptive, [quality-fp16.json](runs/phase25a/live160/quality-fp16.json); the certified heads of the 400, train2k qrels):
+- MRR@10 is .3066 for fp16 against .3070 for fp32, Δ −.0004 [−.0013, +.0002];
+- the top-ten set is the same on 398 of 400.
+- The fp32 value reproduces Gate C's H160 (.3070).
+
+**Faults** (training ids): a SIGSTOPped shard gives "shard timeout" after 5 s, and a killed shard gives "broken pipe". Neither returns a partial ranking.
+
+**What this is not.**
+- One machine, with pipes for network.
+- Routes and Q+1 budgets were precomputed by the offline LightGBM router.
+- Evidence is a materialized subset (the first 240 token ids per candidate).
+- Rust shards with a Python coordinator, not the Rust E20 coordinator.
+- 8.8M passages, not 100B pages.

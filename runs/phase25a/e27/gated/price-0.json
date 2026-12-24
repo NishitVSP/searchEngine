@@ -1,0 +1,72 @@
+{
+ "Q+1/160": {
+  "50": [
+   26697.03,
+   46,
+   7
+  ],
+  "75": [
+   31704.15,
+   58,
+   9
+  ],
+  "100": [
+   38913.75,
+   76,
+   11
+  ],
+  "servers_limit_A": 61.33,
+  "servers_limit_B": 91.73,
+  "judge_limit_7": 52.73,
+  "fixed_46_7": {
+   "A": 52.73,
+   "B": 52.73
+  }
+ },
+ "Q+1/learned128": {
+  "50": [
+   26395.95,
+   46,
+   6
+  ],
+  "75": [
+   31403.07,
+   58,
+   8
+  ],
+  "100": null,
+  "servers_limit_A": 61.33,
+  "servers_limit_B": 91.73,
+  "judge_limit_7": 66.16,
+  "fixed_46_7": {
+   "A": 61.33,
+   "B": 66.16
+  }
+ },
+ "learned_unresolved_cells": [
+  [
+   "full",
+   120.0
+  ],
+  [
+   "none",
+   140.0
+  ]
+ ],
+ "feature_ms": "0",
+ "note": "cells without a passing count up to three GPUs beyond the start are unresolved; their bills fall back to the 128-prefix table and are not valid",
+ "S5_billed_gpus_50": 6,
+ "S6_fixed_ratio": {
+  "A": 1.1630950123269486,
+  "B": 1.2546937227384791
+ },
+ "S7_bill_delta_50": -301.0799999999981,
+ "gate_d": {
+  "conditions": {
+   "capacity_ge_5pct": true,
+   "gpu_saved": true
+  },
+  "passes": true,
+  "note": "the quality-at-no-cost condition is moot: Credit failed the v1 mechanism gate"
+ }
+}

@@ -9,7 +9,8 @@
     "e29-replay",
     "e29-guard"
    ],
-   "started_utc": "2026-12-24T17:33:59Z"
+   "started_utc": "2026-12-24T17:33:59Z",
+   "status": "completed (success)"
   },
   {
    "name": "e30",
@@ -18,7 +19,8 @@
    "expected": [
     "e30-results"
    ],
-   "started_utc": "2026-12-24T17:34:01Z"
+   "started_utc": "2026-12-24T17:34:01Z",
+   "status": "completed (success)"
   },
   {
    "name": "E27 Gate A capture (local WSL, scripts/e27-gate-a.sh)",
@@ -26,7 +28,111 @@
    "expected": [
     "runs/phase25a/e27/gate-a.json"
    ],
-   "started_utc": null
+   "started_utc": "2026-12-24T17:40:00Z",
+   "status": "completed"
+  },
+  {
+   "name": "e26-depth (P5/P6 prefix128 CPU on the 105M shard)",
+   "run": 51636825044,
+   "commit": "36f98dc",
+   "expected": [
+    "e26-depth-results"
+   ],
+   "status": "completed (success)"
+  },
+  {
+   "name": "verify-bench (D1-D3)",
+   "run": 51637890303,
+   "commit": "238d75e",
+   "expected": [
+    "runs/phase25a/verify/bench-238d75e"
+   ],
+   "status": "completed (success)"
+  },
+  {
+   "name": "e29 e2e",
+   "run": 51638567020,
+   "commit": "1493aeb",
+   "expected": [
+    "e29-e2e"
+   ],
+   "status": "completed (success)"
+  },
+  {
+   "name": "e29 e2e-heldout",
+   "run": 51638991996,
+   "commit": "4239df3",
+   "expected": [
+    "e29-e2e-heldout"
+   ],
+   "status": "completed (success)"
+  },
+  {
+   "name": "e29 lost host",
+   "run": 51643636124,
+   "commit": "372ad36",
+   "expected": [
+    "e29-lost"
+   ],
+   "status": "completed (success)"
+  },
+  {
+   "name": "E27 Gates B and C (local WSL + laptop GPU, scripts/e27-bc.sh)",
+   "commit": "36f98dc",
+   "expected": [
+    "runs/phase25a/e27/gate-b.json",
+    "runs/phase25a/e27/gate-c.json"
+   ],
+   "status": "completed"
+  },
+  {
+   "name": "E27 v1 test (local, scripts/e27-v1.sh)",
+   "commit": "372ad36",
+   "expected": [
+    "runs/phase25a/e27/v1-test.json"
+   ],
+   "status": "completed"
+  },
+  {
+   "name": "prefix128 P1-P4 (local, python/p_prefix128.py)",
+   "commit": "372ad36",
+   "expected": [
+    "runs/phase25a/prefix"
+   ],
+   "status": "completed"
+  },
+  {
+   "name": "E28 pilot and steps 3-5 (local, scripts/e28.sh, scripts/e28-extend.sh)",
+   "commit": "92569a2",
+   "expected": [
+    "runs/phase25a/e28/pilot.json",
+    "runs/phase25a/e28/extend-t2ktrain.json",
+    "runs/phase25a/e28/extend-t2kval.json"
+   ],
+   "status": "completed"
+  },
+  {
+   "name": "E27 Gate D (local, python/e27_gated.py)",
+   "commit": "a166199",
+   "expected": [
+    "runs/phase25a/e27/gated"
+   ],
+   "status": "completed"
+  },
+  {
+   "name": "live 160 (local, python/live160.py, fp32 then fp16opt)",
+   "commit": "a0e1f27",
+   "expected": [
+    "runs/phase25a/live160"
+   ],
+   "status": "running",
+   "started_utc": "2026-12-24T20:19:00Z"
   }
- ]
+ ],
+ "not_run": {
+  "two-child 224/320 serving path": "not built (time; the directive makes it conditional on a complete 160 path)",
+  "E30 N13": "gated off by the E30 gate",
+  "N14": "optional, not run",
+  "N07": "no 953-way or host-row trace"
+ }
 }

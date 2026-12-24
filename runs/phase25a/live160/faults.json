@@ -1,0 +1,6 @@
+{
+ "healthy_equals_offline": true,
+ "stalled": "explicit error: shard timeout",
+ "killed": "explicit error: shard write failed: [Errno 32] Broken pipe",
+ "passes": true
+}

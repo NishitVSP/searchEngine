@@ -1,0 +1,36 @@
+{
+ "rate": 5.0,
+ "seed": 8,
+ "requests": 400,
+ "errors": 0,
+ "head_mismatch": 0,
+ "top10_order_mismatch": 20,
+ "max_logit_delta_vs_offline": 0.011345999999999634,
+ "client_ms": {
+  "p50": 108.77309430998139,
+  "p95": 231.4029861572635,
+  "p99": 290.54677354633895,
+  "max": 575.6016971536155
+ },
+ "p99_over_median": 2.671127224884669,
+ "within_1s": 1.0,
+ "stage_ms_mean": {
+  "queue_ms": 1.491552787405226,
+  "shallow_ms": 8.338904795009512,
+  "repair_ms": 7.134658229998649,
+  "assemble_ms": 4.670357957505757,
+  "gpu_ms": 81.83558286999414,
+  "retrieval_ms": 42.660444180017976
+ },
+ "repairs_mean": 13.81,
+ "offered_rps": 4.824072599512615,
+ "stale_replies": 0,
+ "labels": {
+  "routing": "precomputed (E21-Q LightGBM, offline)",
+  "evidence": "materialized candidate subset",
+  "judge": "real MiniLM-L6 fbf9045 fp16 E16-opt (len8, compiled) on the laptop RTX 3050; logit checks are against the fp32 offline cache",
+  "network": "pipes on one machine",
+  "evidence_store": "first 240 token ids per candidate, materialized subset",
+  "judge_mode": "fp16opt"
+ }
+}

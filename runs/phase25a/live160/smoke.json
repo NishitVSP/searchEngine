@@ -1,0 +1,13 @@
+{
+ "fp32": {
+  "n": 40,
+  "head_mismatch": 0,
+  "max_logit_delta": 6.305969238340481e-06
+ },
+ "fp16opt": {
+  "n": 40,
+  "head_mismatch": 0,
+  "max_logit_delta": 0.01008925000000005
+ },
+ "label": "training ids, before the registered runs"
+}

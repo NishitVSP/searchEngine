@@ -211,6 +211,13 @@ def extend(root, s, qrels, order_file, out, n="1600"):
            "reserve_identity_bound_vs_full": ident / qn, "certified_by_320": cert320 / qn, "needs_exact_beyond_320": deep,
            "examined_depth_p50_p95": [float(np.percentile(depth_needed, 50)), float(np.percentile(depth_needed, 95))],
            "mean_slots_from_rank_gt160": float(np.mean(slots)), "reserve_cpu_ms_p50_p95": [float(np.percentile(cpu, 50)), float(np.percentile(cpu, 95))]}
+    rng = np.random.default_rng(251006)
+    rv = {a: np.array(v["recall"]) for a, v in stats.items()}
+    ix = rng.integers(0, qn, size=(20000, qn))
+    res["paired_recall_delta"] = {f"e28-{b}": {"delta": float((rv["e28"] - rv[b]).mean()),
+                                               "ci95": [float(np.percentile((rv["e28"] - rv[b])[ix].mean(axis=1), 2.5)),
+                                                        float(np.percentile((rv["e28"] - rv[b])[ix].mean(axis=1), 97.5))]}
+                                  for b in ("plain", "coverage", "order1", "rrf")}
     g = {"net_solved_vs_plain_ge_4": res["R2_net_solved_vs_plain"] >= 4, "recall_gt_selected_control": rec["e28"] > rec[ctrl],
          "identity_with_safe_screening": ident == qn}
     res["step4_train"] = {"conditions": g, "passes": all(g.values()),

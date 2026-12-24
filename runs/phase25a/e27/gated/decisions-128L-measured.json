@@ -1,0 +1,158 @@
+[
+ {
+  "transfer": "full",
+  "rate": 60.0,
+  "workers": 45,
+  "count": null,
+  "unresolved": true,
+  "feature_ms": "measured",
+  "tested": {
+   "6": {
+    "passes": false,
+    "p99_worst": 365.0380091402758
+   },
+   "7": {
+    "passes": false,
+    "p99_worst": 295.5332314136831
+   },
+   "8": {
+    "passes": false,
+    "p99_worst": 281.1322477578048
+   },
+   "9": {
+    "passes": false,
+    "p99_worst": 276.6723285046958
+   }
+  }
+ },
+ {
+  "transfer": "full",
+  "rate": 90.0,
+  "workers": 44,
+  "count": null,
+  "unresolved": true,
+  "feature_ms": "measured",
+  "tested": {
+   "6": {
+    "passes": false,
+    "p99_worst": 2702.856717066765
+   },
+   "7": {
+    "passes": false,
+    "p99_worst": 531.8299670179272
+   },
+   "8": {
+    "passes": false,
+    "p99_worst": 345.8008918712211
+   },
+   "9": {
+    "passes": false,
+    "p99_worst": 295.4702883507707
+   }
+  }
+ },
+ {
+  "transfer": "full",
+  "rate": 120.0,
+  "workers": 43,
+  "count": null,
+  "unresolved": true,
+  "feature_ms": "measured",
+  "tested": {
+   "6": {
+    "passes": false,
+    "p99_worst": 501110.52669409325
+   },
+   "7": {
+    "passes": false,
+    "p99_worst": 120577.99165286937
+   },
+   "8": {
+    "passes": false,
+    "p99_worst": 901.7626592201085
+   },
+   "9": {
+    "passes": false,
+    "p99_worst": 437.9900604301747
+   }
+  }
+ },
+ {
+  "transfer": "none",
+  "rate": 70.0,
+  "workers": 45,
+  "count": null,
+  "unresolved": true,
+  "feature_ms": "measured",
+  "tested": {
+   "8": {
+    "passes": false,
+    "p99_worst": 338.5189474691765
+   },
+   "9": {
+    "passes": false,
+    "p99_worst": 304.5173399327357
+   },
+   "10": {
+    "passes": false,
+    "p99_worst": 292.08772013475937
+   },
+   "11": {
+    "passes": false,
+    "p99_worst": 287.8085411068696
+   }
+  }
+ },
+ {
+  "transfer": "none",
+  "rate": 105.0,
+  "workers": 44,
+  "count": null,
+  "unresolved": true,
+  "feature_ms": "measured",
+  "tested": {
+   "8": {
+    "passes": false,
+    "p99_worst": 1870.7988615598765
+   },
+   "9": {
+    "passes": false,
+    "p99_worst": 567.0958758468273
+   },
+   "10": {
+    "passes": false,
+    "p99_worst": 376.1072646380219
+   },
+   "11": {
+    "passes": false,
+    "p99_worst": 319.50817374948895
+   }
+  }
+ },
+ {
+  "transfer": "none",
+  "rate": 140.0,
+  "workers": 59,
+  "count": null,
+  "unresolved": true,
+  "feature_ms": "measured",
+  "tested": {
+   "8": {
+    "passes": false,
+    "p99_worst": 481202.970493005
+   },
+   "9": {
+    "passes": false,
+    "p99_worst": 198176.64243895045
+   },
+   "10": {
+    "passes": false,
+    "p99_worst": 2833.557265655802
+   },
+   "11": {
+    "passes": false,
+    "p99_worst": 685.8285808997701
+   }
+  }
+ }
+]

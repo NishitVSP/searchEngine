@@ -77,6 +77,9 @@ def service(bench_dir, out):
     print(json.dumps({"S4": S["S4_device_time_ratio_128L_160"], "laptop_ms": [float(c160.mean()), float(cL.mean())]}))
 
 
+FEATURE_MS = None      # sensitivity override of the measured feature + inference time (None = measured, per request)
+
+
 def coord_rows():
     """Per request (trace order): captured 320-row gather+decode+selection, 128-row encoding (captured at 128), the
     measured feature + inference time; one-way as the 160 capture."""
@@ -93,14 +96,17 @@ def coord_rows():
         dec320[q] = dec320.get(q, 0.0) + t["decode_ms"] + t["select_ms"]
     rows = []
     for q in r320:
-        rows.append({"qid": q, "coord": dec320[q] + enc128[q] + cpu.get(q, float(np.median(sel["per_request_cpu_ms"]))),
+        f = cpu.get(q, float(np.median(sel["per_request_cpu_ms"]))) if FEATURE_MS is None else FEATURE_MS
+        rows.append({"qid": q, "coord": dec320[q] + enc128[q] + f,
                      "oneway": r320[q]["oneway"]})
     return rows
 
 
 def _one(args):
     import e26_queue as E
-    depth_key, t, rate, billed, workers, seed, service = args
+    global FEATURE_MS
+    depth_key, t, rate, billed, workers, seed, service = args[:7]
+    FEATURE_MS = args[7] if len(args) > 7 else None
     S = json.loads(Path(service).read_text())
     keys = {"full": "GEX45, full transfer", "half": "GEX45, half transfer", "none": "GEX45, none transfer"}
     lst = S["keys"][keys[t]][depth_key]
@@ -113,7 +119,7 @@ def _one(args):
     return r
 
 
-def decide(service, out):
+def decide(service, out, feature_ms="measured"):
     from multiprocessing import Pool
     from e16_queue import SEEDS
     import audit24f as A
@@ -124,20 +130,114 @@ def decide(service, out):
             c = 6 if t == "full" else 8
             tested = {}
             def run(b):
-                got = pool.map(_one, [("128L", t, r, b, w, s, service) for s in SEEDS])
+                fm = None if feature_ms == "measured" else float(feature_ms)
+                got = pool.map(_one, [("128L", t, r, b, w, s, service, fm) for s in SEEDS])
                 tested[b] = {"passes": all(g["passes"] for g in got), "p99_worst": max(g["p99"] for g in got)}
                 return tested[b]["passes"]
+            start = c
             if run(c):
                 while c - 1 >= 2 and run(c - 1):
                     c -= 1
             else:
-                while not run(c + 1):
+                while c < start + 3 and not run(c + 1):   # 25A §3: stop three GPUs beyond the start; then unresolved
                     c += 1
-                c += 1
-            res.append({"transfer": t, "rate": r, "workers": w, "count": c, "tested": tested})
+                c = c + 1 if tested.get(c + 1, {}).get("passes") else None
+            res.append({"transfer": t, "rate": r, "workers": w, "count": c, "unresolved": c is None, "feature_ms": feature_ms,
+                        "tested": tested})
             print(t, r, c, {b: (x["passes"], round(x["p99_worst"], 1)) for b, x in sorted(tested.items())}, flush=True)
     Path(out).write_text(json.dumps(res, indent=1))
 
 
+def boundary7(service, out, feature_ms="measured"):
+    """The 7-billed-GPU judge limit of the learned arm (full transfer): bisection to .25 misses/s, all five seeds pass,
+    coordinator workers bought at the load; the old point rule (a diagnostic, as AUDIT-24F)."""
+    from multiprocessing import Pool
+    from e16_queue import SEEDS
+    import audit24f as A
+    import e20_queue as Q
+    fm = None if feature_ms == "measured" else float(feature_ms)
+    def ok(pool, r):
+        w = Q.coord_workers(r / 1.2, 0.40)[1]
+        return all(g["passes"] for g in pool.map(_one, [("128L", "full", r, 7, w, s, service, fm) for s in SEEDS]))
+    with Pool(5) as pool:
+        lo, hi = 10.0, 120.0
+        if not ok(pool, lo):
+            res = {"last_pass": None, "first_fail": lo, "feature_ms": feature_ms, "note": "fails at 10 misses/s"}
+        else:
+            while hi - lo > 0.25:
+                mid = (lo + hi) / 2
+                lo, hi = (mid, hi) if ok(pool, mid) else (lo, mid)
+            res = {"last_pass": lo, "first_fail": hi, "feature_ms": feature_ms}
+    Path(out).write_text(json.dumps(res, indent=1))
+    print(json.dumps(res))
+
+
+def price(decisions, b7, out):
+    """S5-S7: the learned arm (retained 160, certified 160, gather 320, judge 128) against Q+1/160, fixed profile, both
+    views; billed GPUs from the direct decision walk; the fixed 46+7 judge limit from boundary7."""
+    import importlib, os
+    import frontier_24e as F
+    import frontier_24f as G
+    R = ROOT; A = R / "runs/phase24e/audit"; sweep = R / "runs/phase24e/depth/sweep/summary.json"
+    meas, unit = F.measured(sweep)
+    tables, _ = G.load_tables(A / "tables-consistent.json")
+    dec = {(r["depth"], r["transfer"], r["rate"]): r["count"] for r in json.loads((A / "decisions.json").read_text()) if r.get("count")}
+    os.environ["FRONTIER_PROFILE"] = "fixed"
+    import capacity_frontier as cf
+    cf = importlib.reload(cf)
+    arms, _ = G.arms(meas, unit, G.b0_at(sweep), tables, dec)
+    base = arms["Q+1/160"]
+    fsel = json.loads((R / "runs/phase25a/e27/gated/select.json").read_text())["feature_inference_cpu_ms"]["p50"]
+    # coordinator charge: routing 2.41 + gather/decode/selection over 320 rows (the cost model's 5.55 ms per 160) + the
+    # measured Python feature and inference time (labelled: no Rust implementation)
+    D = json.loads(Path(decisions).read_text())
+    fm = D[0].get("feature_ms", "measured")
+    if fm != "measured":
+        fsel = float(fm)
+    learned = dict(base, gather=320, depth=128, parent_tables=tables[128], coord_ms=2.41 + (2.64 + 2.91) * 2 + fsel,
+                   exact_counts={f"{G.THR[d['transfer']]}|{round(float(d['rate']), 6)}": d["count"] for d in D if d["count"]})
+    unresolved = [(d["transfer"], d["rate"]) for d in D if not d["count"]]
+    lim7 = json.loads(Path(b7).read_text())["last_pass"] or 0.0
+    res = {}
+    for name, a in (("Q+1/160", base), ("Q+1/learned128", learned)):
+        row = {}
+        for q in (50, 75, 100):
+            bA, bB = cf.bill(a, "A", q, {}, {}), cf.bill(a, "B", q, {}, {})
+            S, Gp = max(bA["servers"], bB["servers"]), max(bA["gpus"], bB["gpus"])
+            tot = max(bA["total_exact"] + (S - bA["servers"]) * cf.SERVER + (Gp - bA["gpus"]) * cf.GPU,
+                      bB["total_exact"] + (S - bB["servers"]) * cf.SERVER + (Gp - bB["gpus"]) * cf.GPU)
+            row[str(q)] = [round(tot, 2), S, Gp]
+        lo = 0.0; hi = 200.0
+        for view in ("A", "B"):
+            l, h = 0.0, 200.0
+            for _ in range(30):
+                mid = (l + h) / 2
+                b = cf.bill({**a, "exact_counts": {}}, view, mid, {}, {})
+                l, h = (mid, h) if b and b["servers"] <= 46 else (l, mid)
+            row[f"servers_limit_{view}"] = round(l, 2)
+        row["judge_limit_7"] = round((lim7 if name != "Q+1/160" else 63.27) / 1.2, 2)
+        row["fixed_46_7"] = {v: min(row[f"servers_limit_{v}"], row["judge_limit_7"]) for v in ("A", "B")}
+        res[name] = row
+    # a load whose full (q x 1.2) or none (q x 1.4) cell has no passing count within +3 GPUs has no valid learned bill
+    for q in ("50", "75", "100"):
+        bad = [c for c in unresolved if abs(c[1] - float(q) * (1.2 if c[0] == "full" else 1.4)) < 1e-6]
+        if bad:
+            res["Q+1/learned128"][q] = None
+    res["learned_unresolved_cells"] = unresolved
+    res["feature_ms"] = fm
+    if unresolved:
+        res["note"] = "cells without a passing count up to three GPUs beyond the start are unresolved; their bills fall back to the 128-prefix table and are not valid"
+    b, l = res["Q+1/160"], res["Q+1/learned128"]
+    res["S5_billed_gpus_50"] = l["50"][2] if l["50"] else None
+    res["S6_fixed_ratio"] = {v: l["fixed_46_7"][v] / b["fixed_46_7"][v] for v in ("A", "B")}
+    res["S7_bill_delta_50"] = l["50"][0] - b["50"][0] if l["50"] else None
+    g = {"capacity_ge_5pct": min(res["S6_fixed_ratio"].values()) >= 1.05,
+         "gpu_saved": any(l[q] and l[q][2] < b[q][2] for q in ("50", "75", "100"))}
+    res["gate_d"] = {"conditions": g, "passes": any(g.values()), "note": "the quality-at-no-cost condition is moot: Credit failed the v1 mechanism gate"}
+    os.environ["FRONTIER_PROFILE"] = "legacy"
+    Path(out).write_text(json.dumps(res, indent=1))
+    print(json.dumps(res, indent=1))
+
+
 if __name__ == "__main__":
-    {"select": select, "service": service, "decide": decide}[sys.argv[1]](*sys.argv[2:])
+    {"select": select, "service": service, "decide": decide, "boundary7": boundary7, "price": price}[sys.argv[1]](*sys.argv[2:])

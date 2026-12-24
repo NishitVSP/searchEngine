@@ -1,0 +1,6 @@
+{
+ "last_pass": null,
+ "first_fail": 10.0,
+ "feature_ms": "measured",
+ "note": "fails at 10 misses/s"
+}

@@ -1,0 +1,36 @@
+{
+ "rate": 2.0,
+ "seed": 7,
+ "requests": 400,
+ "errors": 0,
+ "head_mismatch": 0,
+ "top10_order_mismatch": 1,
+ "max_logit_delta_vs_offline": 9.803863525448264e-06,
+ "client_ms": {
+  "p50": 472.93954549456885,
+  "p95": 1502.500041899225,
+  "p99": 2141.3918628774127,
+  "max": 2395.6507721915727
+ },
+ "p99_over_median": 4.527834230140528,
+ "within_1s": 0.86,
+ "stage_ms_mean": {
+  "queue_ms": 12.07004696243672,
+  "shallow_ms": 8.549658710000756,
+  "repair_ms": 6.739812409997228,
+  "assemble_ms": 5.744741739999881,
+  "gpu_ms": 291.3670320300027,
+  "retrieval_ms": 317.3043338200003
+ },
+ "repairs_mean": 13.81,
+ "offered_rps": 2.075050746719881,
+ "stale_replies": 0,
+ "labels": {
+  "routing": "precomputed (E21-Q LightGBM, offline)",
+  "evidence": "materialized candidate subset",
+  "judge": "real MiniLM-L6 fbf9045 fp32 eager on the laptop RTX 3050",
+  "network": "pipes on one machine",
+  "evidence_store": "first 240 token ids per candidate, materialized subset",
+  "judge_mode": "fp32"
+ }
+}

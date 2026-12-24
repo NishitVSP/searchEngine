@@ -1,0 +1,12 @@
+{
+ "queries": 400,
+ "mrr10_fp32": 0.3069990079365079,
+ "mrr10_fp16opt": 0.3066418650793651,
+ "delta": -0.0003571428571428572,
+ "ci95": [
+  -0.00125,
+  0.00017857142857142857
+ ],
+ "same_top10_set": 398,
+ "label": "descriptive; certified heads X[:160] of the locked 400; fp32 = the Gate C cache"
+}

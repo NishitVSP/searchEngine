@@ -1,0 +1,134 @@
+[
+ {
+  "transfer": "full",
+  "rate": 60.0,
+  "workers": 45,
+  "count": 6,
+  "unresolved": false,
+  "feature_ms": "0",
+  "tested": {
+   "6": {
+    "passes": true,
+    "p99_worst": 224.43769670185245
+   },
+   "5": {
+    "passes": false,
+    "p99_worst": 555.2160214406684
+   }
+  }
+ },
+ {
+  "transfer": "full",
+  "rate": 90.0,
+  "workers": 44,
+  "count": 8,
+  "unresolved": false,
+  "feature_ms": "0",
+  "tested": {
+   "6": {
+    "passes": false,
+    "p99_worst": 2584.24892632198
+   },
+   "7": {
+    "passes": false,
+    "p99_worst": 401.27719314538126
+   },
+   "8": {
+    "passes": true,
+    "p99_worst": 204.82548430500754
+   }
+  }
+ },
+ {
+  "transfer": "full",
+  "rate": 120.0,
+  "workers": 43,
+  "count": null,
+  "unresolved": true,
+  "feature_ms": "0",
+  "tested": {
+   "6": {
+    "passes": false,
+    "p99_worst": 500996.72684764426
+   },
+   "7": {
+    "passes": false,
+    "p99_worst": 120467.55490538474
+   },
+   "8": {
+    "passes": false,
+    "p99_worst": 779.2471613500614
+   },
+   "9": {
+    "passes": false,
+    "p99_worst": 305.0202706644444
+   }
+  }
+ },
+ {
+  "transfer": "none",
+  "rate": 70.0,
+  "workers": 45,
+  "count": 8,
+  "unresolved": false,
+  "feature_ms": "0",
+  "tested": {
+   "8": {
+    "passes": true,
+    "p99_worst": 193.02309684512906
+   },
+   "7": {
+    "passes": false,
+    "p99_worst": 333.625044133972
+   }
+  }
+ },
+ {
+  "transfer": "none",
+  "rate": 105.0,
+  "workers": 44,
+  "count": 10,
+  "unresolved": false,
+  "feature_ms": "0",
+  "tested": {
+   "8": {
+    "passes": false,
+    "p99_worst": 1753.8631816516386
+   },
+   "9": {
+    "passes": false,
+    "p99_worst": 438.1263663253922
+   },
+   "10": {
+    "passes": true,
+    "p99_worst": 237.3889404534045
+   }
+  }
+ },
+ {
+  "transfer": "none",
+  "rate": 140.0,
+  "workers": 59,
+  "count": null,
+  "unresolved": true,
+  "feature_ms": "0",
+  "tested": {
+   "8": {
+    "passes": false,
+    "p99_worst": 481106.1285484699
+   },
+   "9": {
+    "passes": false,
+    "p99_worst": 198073.42230531562
+   },
+   "10": {
+    "passes": false,
+    "p99_worst": 2702.782677938843
+   },
+   "11": {
+    "passes": false,
+    "p99_worst": 558.8101594435802
+   }
+  }
+ }
+]

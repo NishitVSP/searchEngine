@@ -387,5 +387,43 @@ def faults(out):
     print(json.dumps(res, indent=1))
 
 
+def quality(out):
+    """Descriptive: the costed fp16 E16-opt judge against the fp32 reference cache on the 400 validation heads
+    (MRR@10, binary train qrels, ties by head position), so the priced judge's quality is measured, not assumed."""
+    os.environ["LIVE_JUDGE"] = "fp16opt"
+    qtext, route, budget, pools, heads = load_inputs(["t2kval"])
+    judge = Judge(["t2kval"])
+    val = [q for _, q in workload()[1]]
+    judge.load_texts({d for q in val for d in heads["t2kval"][q][:160]})
+    z32 = {}
+    for l in open(E27 / "judge/judge.tsv"):
+        s, q, d, z = l.split()
+        if s == "t2kval":
+            z32[(q, d)] = float(z)
+    pos = {}
+    for l in open(HOME / "se-data/msmarco/train2k.qrels"):     # the qrels E28's locked 400 used (scripts/e28-extend.sh)
+        q, _, d, g = l.split()[:4]
+        if int(g) > 0:
+            pos.setdefault(q, set()).add(d)
+    def rr(head, lg, q):
+        order = sorted(range(len(head)), key=lambda j: (-lg[j], j))[:10]
+        return next((1.0 / (r + 1) for r, j in enumerate(order) if head[j] in pos.get(q, ())), 0.0)
+    a, b, t10 = [], [], 0
+    for q in val:
+        head = heads["t2kval"][q][:160]
+        lg16, _ = judge.score("t2kval", q, qtext[("t2kval", q)], head)
+        lg32 = [z32[(q, d)] for d in head]
+        a.append(rr(head, lg32, q)); b.append(rr(head, lg16, q))
+        o16 = sorted(range(160), key=lambda j: (-lg16[j], j))[:10]; o32 = sorted(range(160), key=lambda j: (-lg32[j], j))[:10]
+        t10 += set(o16) == set(o32)
+    a, b = np.array(a), np.array(b)
+    ix = np.random.default_rng(251007).integers(0, len(a), size=(20000, len(a)))
+    dd = (b - a)[ix].mean(axis=1)
+    res = {"queries": len(a), "mrr10_fp32": float(a.mean()), "mrr10_fp16opt": float(b.mean()), "delta": float((b - a).mean()),
+           "ci95": [float(np.percentile(dd, 2.5)), float(np.percentile(dd, 97.5))], "same_top10_set": t10,
+           "label": "descriptive; certified heads X[:160] of the locked 400; fp32 = the Gate C cache"}
+    Path(out).write_text(json.dumps(res, indent=1))
+    print(json.dumps(res))
+
 if __name__ == "__main__":
-    {"run": run, "faults": faults, "smoke": smoke}[sys.argv[1]](*sys.argv[2:])
+    {"run": run, "faults": faults, "smoke": smoke, "quality": quality}[sys.argv[1]](*sys.argv[2:])

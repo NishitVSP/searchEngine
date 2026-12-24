@@ -1,5 +1,5 @@
 {
- "generated_at_commit": "238d75ed4bab6439c9a11887e1707514175edf01",
+ "generated_at_commit": "a0e1f273c6f52ba57e28dafc4c08c74758f47f36",
  "note": "expected = the value at generation time; sha256 of the source file",
  "claims": [
   {
@@ -229,6 +229,85 @@
    "units": "billed GPUs",
    "tolerance": 0,
    "description": "25A guard at 100 q/s"
+  },
+  {
+   "id": "live-fp16-5-within1s",
+   "file": "runs/phase25a/live160/summary.json",
+   "sha256": "5f9a209c0ee826ee6ebe057526dfd2b031ee5e0d451e315d27bad99b9715baf6",
+   "path": [
+    "cells",
+    {
+     "arm": "fp16opt",
+     "rate": 5.0,
+     "seed": 9
+    },
+    "within_1s"
+   ],
+   "expected": 1.0,
+   "units": "share",
+   "tolerance": 0,
+   "description": "live 160 path, priced fp16 judge, 5 misses/s, seed 9"
+  },
+  {
+   "id": "live-fp32-5-within1s",
+   "file": "runs/phase25a/live160/summary.json",
+   "sha256": "5f9a209c0ee826ee6ebe057526dfd2b031ee5e0d451e315d27bad99b9715baf6",
+   "path": [
+    "cells",
+    {
+     "arm": "fp32",
+     "rate": 5.0,
+     "seed": 7
+    },
+    "within_1s"
+   ],
+   "expected": 0.0,
+   "units": "share",
+   "tolerance": 0,
+   "description": "live 160 path, fp32 reference judge, 5 misses/s (L2 missed)"
+  },
+  {
+   "id": "live-head-mismatch",
+   "file": "runs/phase25a/live160/summary.json",
+   "sha256": "5f9a209c0ee826ee6ebe057526dfd2b031ee5e0d451e315d27bad99b9715baf6",
+   "path": [
+    "cells",
+    {
+     "arm": "fp16opt",
+     "rate": 5.0,
+     "seed": 9
+    },
+    "head_mismatch"
+   ],
+   "expected": 0,
+   "units": "requests",
+   "tolerance": 0,
+   "description": "live certified heads that differ from the offline exact top 160"
+  },
+  {
+   "id": "gated-feature-ms",
+   "file": "runs/phase25a/e27/gated/select.json",
+   "sha256": "e4b7e71a5479eff533e08b133db34fe7c7aa3dad8c3e59e715e4bb2d1e141f47",
+   "path": [
+    "feature_inference_cpu_ms",
+    "p50"
+   ],
+   "expected": 126.37841750000689,
+   "units": "ms",
+   "tolerance": 0.01,
+   "description": "Gate D: Python feature + LightGBM time per request"
+  },
+  {
+   "id": "e28-locked-net",
+   "file": "runs/phase25a/e28/extend-t2kval.json",
+   "sha256": "6035fb4801fe47fb990b2dde7dd6a6fcf995ffb369688193970a44b58fe94efe",
+   "path": [
+    "R2_net_solved_vs_plain"
+   ],
+   "expected": 0,
+   "units": "queries",
+   "tolerance": 0,
+   "description": "E28 on the locked 400: net solved vs plain BM25/160"
   }
  ]
 }

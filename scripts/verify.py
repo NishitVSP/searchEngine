@@ -76,6 +76,16 @@ def claim_list():
         ("bill-Q1-160-50-stress", fr, row("Q+1/160", comb) + ["50", "both"], "[$/month, hosts, GPUs]", 0.01, "combined stress"),
         ("bill-Q3-320-50", fr, row("Q+3/320", "nominal") + ["50", "both"], "[$/month, hosts, GPUs]", 0.01, "quality option"),
         ("guard-J1", "runs/phase25a/e29/guard/guard.json", ["J1", "smallest_verified"], "billed GPUs", 0, "25A guard at 100 q/s"),
+        ("live-fp16-5-within1s", "runs/phase25a/live160/summary.json", ["cells", {"arm": "fp16opt", "rate": 5.0, "seed": 9}, "within_1s"], "share", 0,
+         "live 160 path, priced fp16 judge, 5 misses/s, seed 9"),
+        ("live-fp32-5-within1s", "runs/phase25a/live160/summary.json", ["cells", {"arm": "fp32", "rate": 5.0, "seed": 7}, "within_1s"], "share", 0,
+         "live 160 path, fp32 reference judge, 5 misses/s (L2 missed)"),
+        ("live-head-mismatch", "runs/phase25a/live160/summary.json", ["cells", {"arm": "fp16opt", "rate": 5.0, "seed": 9}, "head_mismatch"], "requests", 0,
+         "live certified heads that differ from the offline exact top 160"),
+        ("gated-feature-ms", "runs/phase25a/e27/gated/select.json", ["feature_inference_cpu_ms", "p50"], "ms", 0.01,
+         "Gate D: Python feature + LightGBM time per request"),
+        ("e28-locked-net", "runs/phase25a/e28/extend-t2kval.json", ["R2_net_solved_vs_plain"], "queries", 0,
+         "E28 on the locked 400: net solved vs plain BM25/160"),
     ]
 
 

@@ -1,0 +1,372 @@
+{
+ "cells": [
+  {
+   "arm": "fp32",
+   "rate": 2.0,
+   "seed": 7,
+   "errors": 0,
+   "head_mismatch": 0,
+   "top10_order_mismatch": 1,
+   "max_logit_delta_vs_fp32_cache": 9.803863525448264e-06,
+   "client_ms": {
+    "p50": 472.93954549456885,
+    "p95": 1502.500041899225,
+    "p99": 2141.3918628774127,
+    "max": 2395.6507721915727
+   },
+   "p99_over_median": 4.527834230140528,
+   "within_1s": 0.86,
+   "stage_ms_mean": {
+    "queue_ms": 12.07004696243672,
+    "shallow_ms": 8.549658710000756,
+    "repair_ms": 6.739812409997228,
+    "assemble_ms": 5.744741739999881,
+    "gpu_ms": 291.3670320300027,
+    "retrieval_ms": 317.3043338200003
+   },
+   "stale_replies": 0
+  },
+  {
+   "arm": "fp32",
+   "rate": 2.0,
+   "seed": 8,
+   "errors": 0,
+   "head_mismatch": 0,
+   "top10_order_mismatch": 1,
+   "max_logit_delta_vs_fp32_cache": 9.803863525448264e-06,
+   "client_ms": {
+    "p50": 423.73019299293446,
+    "p95": 1136.5897919785084,
+    "p99": 1359.9844768074263,
+    "max": 1602.915283362222
+   },
+   "p99_over_median": 3.209552916683715,
+   "within_1s": 0.9075,
+   "stage_ms_mean": {
+    "queue_ms": 17.967376834781135,
+    "shallow_ms": 8.488508787502838,
+    "repair_ms": 6.867715282502331,
+    "assemble_ms": 5.643980424999313,
+    "gpu_ms": 291.9560211799981,
+    "retrieval_ms": 227.32848291250036
+   },
+   "stale_replies": 0
+  },
+  {
+   "arm": "fp32",
+   "rate": 2.0,
+   "seed": 9,
+   "errors": 0,
+   "head_mismatch": 0,
+   "top10_order_mismatch": 1,
+   "max_logit_delta_vs_fp32_cache": 9.803863525448264e-06,
+   "client_ms": {
+    "p50": 435.55188047730553,
+    "p95": 1118.446658218545,
+    "p99": 1405.4929661062943,
+    "max": 1597.1136000084698
+   },
+   "p99_over_median": 3.2269243438142556,
+   "within_1s": 0.92,
+   "stage_ms_mean": {
+    "queue_ms": 12.658799451845937,
+    "shallow_ms": 8.615401999996948,
+    "repair_ms": 6.4055504250060835,
+    "assemble_ms": 5.5858163049919085,
+    "gpu_ms": 289.4234575400094,
+    "retrieval_ms": 228.9277260150024
+   },
+   "stale_replies": 0
+  },
+  {
+   "arm": "fp32",
+   "rate": 5.0,
+   "seed": 7,
+   "errors": 0,
+   "head_mismatch": 0,
+   "top10_order_mismatch": 1,
+   "max_logit_delta_vs_fp32_cache": 9.803863525448264e-06,
+   "client_ms": {
+    "p50": 47300.59451968441,
+    "p95": 69428.27411626968,
+    "p99": 71123.7339952354,
+    "max": 71769.63941717532
+   },
+   "p99_over_median": 1.503654123536161,
+   "within_1s": 0.0,
+   "stage_ms_mean": {
+    "queue_ms": 7.99479098951565,
+    "shallow_ms": 6.619118187508093,
+    "repair_ms": 6.814869129994463,
+    "assemble_ms": 5.926080327498653,
+    "gpu_ms": 310.0811546125061,
+    "retrieval_ms": 47134.549181322494
+   },
+   "stale_replies": 0
+  },
+  {
+   "arm": "fp32",
+   "rate": 5.0,
+   "seed": 8,
+   "errors": 0,
+   "head_mismatch": 0,
+   "top10_order_mismatch": 1,
+   "max_logit_delta_vs_fp32_cache": 9.803863525448264e-06,
+   "client_ms": {
+    "p50": 43851.59430843305,
+    "p95": 63501.58207324694,
+    "p99": 66581.67712700152,
+    "max": 67460.92463813466
+   },
+   "p99_over_median": 1.5183410814825784,
+   "within_1s": 0.0,
+   "stage_ms_mean": {
+    "queue_ms": 8.200659822404077,
+    "shallow_ms": 6.547889690003785,
+    "repair_ms": 6.7554381750022685,
+    "assemble_ms": 6.3324743225018665,
+    "gpu_ms": 314.0638933299965,
+    "retrieval_ms": 42817.940265125
+   },
+   "stale_replies": 0
+  },
+  {
+   "arm": "fp32",
+   "rate": 5.0,
+   "seed": 9,
+   "errors": 0,
+   "head_mismatch": 0,
+   "top10_order_mismatch": 1,
+   "max_logit_delta_vs_fp32_cache": 9.803863525448264e-06,
+   "client_ms": {
+    "p50": 49086.356221239155,
+    "p95": 70014.98577318352,
+    "p99": 72157.38929620625,
+    "max": 73035.64177229692
+   },
+   "p99_over_median": 1.470009078917626,
+   "within_1s": 0.0,
+   "stage_ms_mean": {
+    "queue_ms": 8.213439222244006,
+    "shallow_ms": 6.65822257750051,
+    "repair_ms": 6.401786657501134,
+    "assemble_ms": 6.12982255750353,
+    "gpu_ms": 314.6929590600081,
+    "retrieval_ms": 49086.175502167505
+   },
+   "stale_replies": 0
+  },
+  {
+   "arm": "fp16opt",
+   "rate": 2.0,
+   "seed": 7,
+   "errors": 0,
+   "head_mismatch": 0,
+   "top10_order_mismatch": 20,
+   "max_logit_delta_vs_fp32_cache": 0.011345999999999634,
+   "client_ms": {
+    "p50": 129.9709054642335,
+    "p95": 260.46416196049904,
+    "p99": 314.3685912905312,
+    "max": 678.4200357678856
+   },
+   "p99_over_median": 2.418761261742858,
+   "within_1s": 1.0,
+   "stage_ms_mean": {
+    "queue_ms": 14.36667517732758,
+    "shallow_ms": 11.914100395006244,
+    "repair_ms": 6.401198082486417,
+    "assemble_ms": 4.95971609750768,
+    "gpu_ms": 92.6253655675032,
+    "retrieval_ms": 34.655785647482844
+   },
+   "stale_replies": 0
+  },
+  {
+   "arm": "fp16opt",
+   "rate": 2.0,
+   "seed": 8,
+   "errors": 0,
+   "head_mismatch": 0,
+   "top10_order_mismatch": 20,
+   "max_logit_delta_vs_fp32_cache": 0.011345999999999634,
+   "client_ms": {
+    "p50": 107.66977855928417,
+    "p95": 204.42499692080673,
+    "p99": 393.99715125045986,
+    "max": 593.9062785823808
+   },
+   "p99_over_median": 3.659310500332465,
+   "within_1s": 1.0,
+   "stage_ms_mean": {
+    "queue_ms": 1.3732123122815665,
+    "shallow_ms": 9.496506119983223,
+    "repair_ms": 7.171683730016412,
+    "assemble_ms": 4.6369272750052914,
+    "gpu_ms": 91.30577732499317,
+    "retrieval_ms": 26.0343658249883
+   },
+   "stale_replies": 0
+  },
+  {
+   "arm": "fp16opt",
+   "rate": 2.0,
+   "seed": 9,
+   "errors": 0,
+   "head_mismatch": 0,
+   "top10_order_mismatch": 20,
+   "max_logit_delta_vs_fp32_cache": 0.011345999999999634,
+   "client_ms": {
+    "p50": 107.13175970158773,
+    "p95": 228.8845032185236,
+    "p99": 331.71809569148536,
+    "max": 586.7262114729783
+   },
+   "p99_over_median": 3.096356268351011,
+   "within_1s": 1.0,
+   "stage_ms_mean": {
+    "queue_ms": 1.5194303869566284,
+    "shallow_ms": 10.548956192490095,
+    "repair_ms": 6.1099461424919355,
+    "assemble_ms": 4.648187067500658,
+    "gpu_ms": 89.25429675001396,
+    "retrieval_ms": 31.007134314993436
+   },
+   "stale_replies": 0
+  },
+  {
+   "arm": "fp16opt",
+   "rate": 5.0,
+   "seed": 7,
+   "errors": 0,
+   "head_mismatch": 0,
+   "top10_order_mismatch": 20,
+   "max_logit_delta_vs_fp32_cache": 0.011345999999999634,
+   "client_ms": {
+    "p50": 111.0628180886124,
+    "p95": 287.2736501935833,
+    "p99": 394.96538606545073,
+    "max": 581.0295168453194
+   },
+   "p99_over_median": 3.556234146249776,
+   "within_1s": 1.0,
+   "stage_ms_mean": {
+    "queue_ms": 1.1860536919675724,
+    "shallow_ms": 9.454091395000432,
+    "repair_ms": 5.976396897502809,
+    "assemble_ms": 4.635028952474158,
+    "gpu_ms": 81.80982835001373,
+    "retrieval_ms": 55.45111714250197
+   },
+   "stale_replies": 0
+  },
+  {
+   "arm": "fp16opt",
+   "rate": 5.0,
+   "seed": 8,
+   "errors": 0,
+   "head_mismatch": 0,
+   "top10_order_mismatch": 20,
+   "max_logit_delta_vs_fp32_cache": 0.011345999999999634,
+   "client_ms": {
+    "p50": 108.77309430998139,
+    "p95": 231.4029861572635,
+    "p99": 290.54677354633895,
+    "max": 575.6016971536155
+   },
+   "p99_over_median": 2.671127224884669,
+   "within_1s": 1.0,
+   "stage_ms_mean": {
+    "queue_ms": 1.491552787405226,
+    "shallow_ms": 8.338904795009512,
+    "repair_ms": 7.134658229998649,
+    "assemble_ms": 4.670357957505757,
+    "gpu_ms": 81.83558286999414,
+    "retrieval_ms": 42.660444180017976
+   },
+   "stale_replies": 0
+  },
+  {
+   "arm": "fp16opt",
+   "rate": 5.0,
+   "seed": 9,
+   "errors": 0,
+   "head_mismatch": 0,
+   "top10_order_mismatch": 20,
+   "max_logit_delta_vs_fp32_cache": 0.011345999999999634,
+   "client_ms": {
+    "p50": 112.35884477446234,
+    "p95": 301.0763502602458,
+    "p99": 513.8372639967201,
+    "max": 747.8718802876756
+   },
+   "p99_over_median": 4.573180376036658,
+   "within_1s": 1.0,
+   "stage_ms_mean": {
+    "queue_ms": 4.110666199875368,
+    "shallow_ms": 9.171974939997654,
+    "repair_ms": 5.908433837508937,
+    "assemble_ms": 4.667721742493995,
+    "gpu_ms": 83.50357299748794,
+    "retrieval_ms": 57.205434857503406
+   },
+   "stale_replies": 0
+  }
+ ],
+ "L1": {
+  "values": [
+   4.527834230140528,
+   3.209552916683715,
+   3.2269243438142556
+  ],
+  "interval": "1.2-6.0",
+  "status": "held"
+ },
+ "L2": {
+  "values": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "interval": ".85-1.00",
+  "status": "missed"
+ },
+ "fp16opt_descriptive": {
+  "p99_over_median_2": [
+   2.418761261742858,
+   3.659310500332465,
+   3.096356268351011
+  ],
+  "within_1s_5": [
+   1.0,
+   1.0,
+   1.0
+  ]
+ },
+ "faults": {
+  "healthy_equals_offline": true,
+  "stalled": "explicit error: shard timeout",
+  "killed": "explicit error: shard write failed: [Errno 32] Broken pipe",
+  "passes": true
+ },
+ "quality_fp16": {
+  "queries": 400,
+  "mrr10_fp32": 0.3069990079365079,
+  "mrr10_fp16opt": 0.3066418650793651,
+  "delta": -0.0003571428571428572,
+  "ci95": [
+   -0.00125,
+   0.00017857142857142857
+  ],
+  "same_top10_set": 398,
+  "label": "descriptive; certified heads X[:160] of the locked 400; fp32 = the Gate C cache"
+ },
+ "labels": {
+  "routing": "precomputed (E21-Q LightGBM, offline)",
+  "evidence": "materialized candidate subset",
+  "judge": "real MiniLM-L6 fbf9045 fp32 eager on the laptop RTX 3050",
+  "network": "pipes on one machine",
+  "evidence_store": "first 240 token ids per candidate, materialized subset",
+  "judge_mode": "fp32"
+ }
+}

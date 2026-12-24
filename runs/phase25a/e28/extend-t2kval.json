@@ -1,0 +1,71 @@
+{
+ "queries": 400,
+ "depth": 1000,
+ "solved": {
+  "plain": 245,
+  "coverage": 241,
+  "order1": 242,
+  "rrf": 242,
+  "e28": 245
+ },
+ "macro_recall160": {
+  "plain": 0.6075,
+  "coverage": 0.5975,
+  "order1": 0.6,
+  "rrf": 0.6,
+  "e28": 0.6075
+ },
+ "selected_control": "plain",
+ "R2_net_solved_vs_plain": 0,
+ "reserve_identity_bound_vs_full": 1.0,
+ "certified_by_320": 0.565,
+ "needs_exact_beyond_320": 174,
+ "examined_depth_p50_p95": [
+  291.5,
+  1000.0
+ ],
+ "mean_slots_from_rank_gt160": 6.9925,
+ "reserve_cpu_ms_p50_p95": [
+  149.4684775000019,
+  616.6903837499816
+ ],
+ "paired_recall_delta": {
+  "e28-plain": {
+   "delta": 0.0,
+   "ci95": [
+    -0.0125,
+    0.0125
+   ]
+  },
+  "e28-coverage": {
+   "delta": 0.01,
+   "ci95": [
+    0.0025,
+    0.02
+   ]
+  },
+  "e28-order1": {
+   "delta": 0.0075,
+   "ci95": [
+    -0.005,
+    0.02
+   ]
+  },
+  "e28-rrf": {
+   "delta": 0.0075,
+   "ci95": [
+    -0.005,
+    0.02
+   ]
+  }
+ },
+ "step4_train": {
+  "conditions": {
+   "net_solved_vs_plain_ge_4": false,
+   "recall_gt_selected_control": false,
+   "identity_with_safe_screening": true
+  },
+  "passes": false,
+  "cheap_serving_claim": "open"
+ }
+}
