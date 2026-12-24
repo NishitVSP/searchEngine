@@ -57,7 +57,7 @@ jobs:
           with open(out + "/requests-320.tsv", "w") as f, open(out + "/ids-320.tsv", "w") as g:
               for l in gzip.open(sys.argv[1], "rt"):
                   r = json.loads(l)
-                  hits = sorted(r["retained"], key=lambda h: (-h[1], h[2]))[:320]
+                  hits = sorted(r.get("retained") or r.get("b0") or [], key=lambda h: (-h[1], h[2]))[:320]   # shallow retained, or exact B0
                   f.write(r["qid"] + "\t" + " ".join(str(h[2]) for h in hits) + "\n")
                   g.write(r["qid"] + "\t" + " ".join(f"{h[0]}:{h[1]}:{h[2]}" for h in hits) + "\n")
                   n += 1

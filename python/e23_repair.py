@@ -13,13 +13,14 @@ omission is witnessed). The repair-count bound ceil(K/m) holds over proven shard
   e23_repair.py fixture                                               synthetic adversarial cases (asserts)
 """
 import json
+from collections import defaultdict
 import math
 import sys
 from pathlib import Path
 
 import numpy as np
 
-K = 160
+K_DEFAULT = 160      # CLI default only: every function takes K explicitly (24E §4)
 NRANGES = 64
 
 
@@ -37,7 +38,7 @@ def key(hit, unit, shard):
     return (-(score * unit), shard, doc)
 
 
-def topk(keys, k=K):
+def topk(keys, k):
     best = {}
     for kk in keys:
         best[kk[1:]] = kk
@@ -63,7 +64,7 @@ def needed(planner, c, u, shard, r, rl, T, Tkey):
     return (-(c * u), shard, r * rl) <= Tkey
 
 
-def plan_rows(planner, m, shards):
+def plan_rows(planner, m, shards, K):
     """shards: [(unit, docs, rows)]. Returns per-shard request lists and statistics."""
     qs = sorted(shards[0][2])
     reqs = [[] for _ in shards]
@@ -71,7 +72,7 @@ def plan_rows(planner, m, shards):
           "unproven_shard_queries": 0, "unproven_repairs": 0, "bound_violations": 0, "max_repaired_proven": 0,
           "bound": math.ceil(K / m)}
     for q in qs:
-        init = topk([key(h, u, i) for i, (u, _, rows) in enumerate(shards) for h in rows[q]["retained"]])
+        init = topk([key(h, u, i) for i, (u, _, rows) in enumerate(shards) for h in rows[q]["retained"]], K)
         Tkey = init[-1] if len(init) == K else None
         T = -Tkey[0] if Tkey else None
         repaired_proven = 0
@@ -96,7 +97,14 @@ def plan_rows(planner, m, shards):
     return reqs, st
 
 
+def split_k(args):
+    if args and str(args[0]).startswith("k="):
+        return int(args[0][2:]), args[1:]
+    return K_DEFAULT, args
+
+
 def plan(planner, m, out, *dirs):
+    K, dirs = split_k(dirs)
     m = int(m)
     out = Path(out)
     if "--" in dirs:
@@ -116,7 +124,7 @@ def plan(planner, m, out, *dirs):
                     nr["rerun_no_floor"] = True
                     rows[q] = nr
                     rerun += 1
-    reqs, st = plan_rows("corrected" if planner == "hybrid" else planner, m, shards)
+    reqs, st = plan_rows("corrected" if planner == "hybrid" else planner, m, shards, K)
     st["planner"] = planner
     st["no_floor_reruns"] = rerun
     for i, d in enumerate(fdirs):
@@ -134,6 +142,7 @@ def plan(planner, m, out, *dirs):
 
 
 def final(out, *dirs):
+    K, dirs = split_k(dirs)
     out = Path(out)
     shards = [load(d) for d in dirs]
     reps = []
@@ -152,12 +161,12 @@ def final(out, *dirs):
     per_q = []
     med = lambda v: float(np.median(v)) if v else 0.0
     for q in qs:
-        ref = topk([key(h, u, i) for i, (u, _, rows) in enumerate(shards) for h in rows[q]["ref"]])
+        ref = topk([key(h, u, i) for i, (u, _, rows) in enumerate(shards) for h in rows[q]["ref"]], K)
         cand = [key(h, u, i) for i, (u, _, rows) in enumerate(shards) for h in rows[q]["retained"]]
         for i, (u, _, _) in enumerate(shards):
             if q in reps[i]:
                 cand += [key(h, u, i) for h in reps[i][q]["hits"]]
-        got = topk(cand)
+        got = topk(cand, K)
         exact += got == ref
         if got != ref and len(mism) < 10:
             mism.append(q)
@@ -183,8 +192,8 @@ def fixture():
         rows = {"q": {"retained": [[s * 10 + j, 7, j] for j in range(4)], "certs": [[0, 7]], "b0": [], "ref": [],
                       "b0_us": [1.0], "sh_us": [1.0]}}
         shards.append((1.0, 64 * 1000, rows))      # unit 1, range length 1,000: range 0 spans internal ids [0, 1000)
-    _, st_o = plan_rows("original", m, shards)
-    _, st_c = plan_rows("corrected", m, shards)
+    _, st_o = plan_rows("original", m, shards, 160)
+    _, st_c = plan_rows("corrected", m, shards, 160)
     assert st_o["repaired_shard_queries"] == 953, st_o
     assert st_c["repaired_shard_queries"] == 40, st_c          # shards 0..39: lo = 0 precedes (-7, 39, 3)
     assert st_c["bound_violations"] == 0 and st_c["max_repaired_proven"] == 40
@@ -208,5 +217,80 @@ def fixture():
                       "bound": st_c["bound"], "ok": True}))
 
 
+def exhaustive_fixtures(K, n_cases=10000, seed=2407):
+    """24E §4: randomized end-to-end cases at depth K against an independent exhaustive reference. Each shard holds
+    documents with integer scores in 64 ranges; round one visits its frozen domain in route order with an m-heap
+    (block pruning simulated as: a range whose maximum is at most the m-th score so far is skipped, certificate = its
+    maximum; within a visited range a document at most the threshold may be left unscored, certificate = the threshold
+    at the range's end); out-of-domain floors, lost certificates, all-equal scores, fewer-than-K shards and near-equal
+    scaled units are mixed in. Plan (hybrid corrected), repair exactly every requested range above the floor, merge,
+    and compare with the exhaustive top K by (-score*unit, shard, doc)."""
+    K, n_cases = int(K), int(n_cases)
+    rng = np.random.default_rng(seed)
+    m, NR = 4, 64
+    bad = bound_bad = 0
+    kinds = defaultdict(int)
+    for case in range(n_cases):
+        S = int(rng.integers(2, 40))
+        kind = ["random", "ties", "few", "lostcert", "floor", "units"][case % 6]
+        kinds[kind] += 1
+        shards, alldocs, full = [], [], []
+        for sid in range(S):
+            unit = 1.0 if kind != "units" else 1.0 + float(rng.integers(0, 3)) * 1e-12
+            nd = int(rng.integers(0, 3 * K // S + 5)) if kind == "few" else int(rng.integers(K // S + 1, 3 * K // S + 40))
+            rl = max(1, -(-nd // NR))
+            sc = np.full(nd, 7) if kind == "ties" else rng.integers(1, 60, nd)
+            docs = [(int(d), int(sc[d])) for d in range(nd)]
+            alldocs += [(-(s_ * unit), sid, d) for d, s_ in docs]
+            domain = list(rng.permutation(NR)) if nd else []
+            # round one with an m-heap; retained = every fully scored document
+            heap, retained, certs = [], [], []
+            floor = int(rng.integers(1, 60)) if kind == "floor" else 0
+            for r in domain:
+                inr = [(d, s_) for d, s_ in docs if d // rl == r]
+                if not inr:
+                    continue
+                theta = sorted(heap, reverse=True)[m - 1] if len(heap) >= m else floor
+                mx = max(s_ for _, s_ in inr)
+                if mx <= theta:
+                    certs.append([int(r), mx]); continue
+                omitted = 0
+                for d, s_ in inr:
+                    th = sorted(heap, reverse=True)[m - 1] if len(heap) >= m else floor
+                    if s_ <= th and rng.random() < 0.7:
+                        omitted = max(omitted, s_); continue
+                    heap.append(s_); retained.append([d, s_, d])
+                th = sorted(heap, reverse=True)[m - 1] if len(heap) >= m else floor
+                if omitted:
+                    certs.append([int(r), max(th, omitted)])
+            if kind == "lostcert" and certs and rng.random() < 0.5:
+                certs[0][1] = None                       # a lost certificate: must not be trusted as "nothing omitted"
+            rows = {"q": {"retained": retained, "certs": certs, "b0": [], "ref": [], "b0_us": [1.0], "sh_us": [1.0]}}
+            shards.append((unit, nd, rows))
+            full.append(docs)
+        # hybrid: an unproven shard (or one with a lost certificate) is rerun without floor and without pruning
+        for sid, (unit, nd, rows) in enumerate(shards):
+            row = rows["q"]
+            lost = any(c is None for _, c in row["certs"])
+            if lost or not proven_local(row, m):
+                row["retained"] = [[d, s_, d] for d, s_ in full[sid]]; row["certs"] = []
+        reqs, st = plan_rows("corrected", m, shards, K)
+        if st["bound_violations"]:
+            bound_bad += 1
+        cand = [key(h, u, i) for i, (u, _, rows) in enumerate(shards) for h in rows["q"]["retained"]]
+        for sid, rq in enumerate(reqs):
+            for r in rq:
+                rl = max(1, -(-shards[sid][1] // NR))
+                cand += [key([d, s_, d], shards[sid][0], sid) for d, s_ in full[sid] if d // rl in r["ranges"] and s_ > r["floor"]]
+        got = topk(cand, K)
+        ref = sorted(alldocs)[:K]
+        if [g[1:] for g in got] != [x[1:] for x in ref]:
+            bad += 1
+    res = {"K": K, "cases": n_cases, "kinds": dict(kinds), "mismatches": bad, "bound_violations": bound_bad,
+           "bound": math.ceil(K / m)}
+    print(json.dumps(res))
+    assert bad == 0 and bound_bad == 0, res
+
+
 if __name__ == "__main__":
-    {"plan": plan, "final": final, "fixture": fixture}[sys.argv[1]](*sys.argv[2:])
+    {"plan": plan, "final": final, "fixture": fixture, "exhaustive": exhaustive_fixtures}[sys.argv[1]](*sys.argv[2:])
