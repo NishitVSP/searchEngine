@@ -44,7 +44,8 @@ def check(name, ok, **info):
 
 # ----------------------------------------------------------------------------- claims
 def sha256(path):
-    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+    """SHA-256 of the file's LF-normalized bytes (for these text files, the committed blob on every platform)."""
+    return hashlib.sha256(Path(path).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
 
 def at(obj, path):
@@ -85,7 +86,7 @@ def write_manifest():
     for cid, f, path, units, tol, desc in claim_list():
         out["claims"].append({"id": cid, "file": f, "sha256": sha256(ROOT / f), "path": path, "expected": at(json.loads((ROOT / f).read_text()), path),
                               "units": units, "tolerance": tol, "description": desc})
-    MANIFEST.write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
+    MANIFEST.write_bytes((json.dumps(out, indent=1, ensure_ascii=False) + "\n").encode())
     print(f"wrote {MANIFEST.relative_to(ROOT)} ({len(out['claims'])} claims)")
 
 
@@ -124,7 +125,7 @@ def claims():
         dst = Path(t) / e["file"]; dst.parent.mkdir(parents=True); shutil.copy(src, dst)
         e2 = dict(e, expected=(e["expected"] + 1) if isinstance(e["expected"], (int, float)) else "x")
         g1, _ = verify_entry(t, e2)
-        dst.write_bytes(src.read_bytes() + b" ")
+        dst.write_bytes(src.read_bytes() + b"0")
         g2, _ = verify_entry(t, e)
         ok &= check("claims: altered value is rejected", not g1)
         ok &= check("claims: altered source file is rejected", not g2)
