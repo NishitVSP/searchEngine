@@ -243,6 +243,10 @@ pub fn fetch(
         for i in keys {
             let (pages, where_) = &by[&i];
             if control {
+                // matched to the owners: batched read-ahead for the request's pages before they are touched
+                for &p in pages.iter() {
+                    open[i].prefetch(p as usize)?;
+                }
                 for (k, &p) in pages.iter().enumerate() {
                     let (b, t) = open[i].locate(p as usize)?;
                     slots[where_[k]] = Some((t, b.to_vec()));
