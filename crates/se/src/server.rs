@@ -74,8 +74,13 @@ fn floor_char(s: &str, mut i: usize) -> usize {
     i
 }
 
-/// A ~280-byte window of `text` around the densest cluster of query-term matches.
-pub fn snippet(an: &Analyzer, text: &str, terms: &HashSet<String>) -> String {
+/// The raw window of [`snippet`]: UTF-8 byte offsets [start, end) into `text`, and the query-term match spans
+/// (AUDIT/E30: the production control's interval, without the HTML rendering).
+pub fn snippet_window(
+    an: &Analyzer,
+    text: &str,
+    terms: &HashSet<String>,
+) -> (usize, usize, Vec<(usize, usize)>) {
     const WIDTH: usize = 280;
     let mut spans = Vec::new();
     an.terms_with_spans(text, |t, s, e| {
@@ -99,6 +104,12 @@ pub fn snippet(an: &Analyzer, text: &str, terms: &HashSet<String>) -> String {
         floor_char(text, spans[best.0].0.saturating_sub(60))
     };
     let end = floor_char(text, start + WIDTH);
+    (start, end, spans)
+}
+
+/// A ~280-byte window of `text` around the densest cluster of query-term matches.
+pub fn snippet(an: &Analyzer, text: &str, terms: &HashSet<String>) -> String {
+    let (start, end, spans) = snippet_window(an, text, terms);
     let mut out = String::new();
     if start > 0 {
         out.push('…');

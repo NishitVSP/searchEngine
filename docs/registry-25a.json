@@ -1,0 +1,439 @@
+{
+ "registered_round": "25A.0",
+ "kickoff_utc": "2026-12-24T17:10:50Z",
+ "baseline": "4ec0bbd42be5c3903ed71479384455781db90aa0",
+ "sources": {
+  "24F": {
+   "bytes": 72339,
+   "sha256": "5d0f396a13a32cecfb082415d9f95a2a873fd4d85127c70050ca24e30a3cb2d9"
+  },
+  "25A": {
+   "bytes": 119631,
+   "sha256": "60f6fc248403a50b295040ca9b6c7ab17e8a96dfffa9813925bf46fe4213e62a"
+  },
+  "cover": {
+   "bytes": 45555,
+   "sha256": "2d675873d0e3f8e2ef477bde04bca7354d12cb8ea5e5e3aadd6332060fac55e5"
+  },
+  "handoff": {
+   "bytes": 165221,
+   "sha256": "40da0ab971e38be7f5fc5ac1cf0fd25223b68f00b0970989d5eace400b54bac2"
+  }
+ },
+ "artifact_deleted": {
+  "run": 51557427656,
+  "artifact_id": 17754933914,
+  "name": "e13h-results",
+  "utc": "2026-12-24T17:20:01Z",
+  "digest": "sha256:e9c4212ee8e3998a2f00fe872b937ba67259650a8eb8e18b0043cecfdf5bc081",
+  "bytes": 52456577
+ },
+ "disclosure": {
+  "inspected_before_registration": "e29 replay cell 48 hosts, Q+3/160, View A, sigma 0, seed 7, schedules A/B/pooled: p99 4373.8 / 3942.9 / 3933.9 ms",
+  "descriptive": [
+   "N04",
+   "N06"
+  ]
+ },
+ "forecasts": [
+  {
+   "id": "A1",
+   "study": "E27",
+   "outcome": "Training share with ≥64 packet extras",
+   "interval": ".75–1.00",
+   "status": "registered"
+  },
+  {
+   "id": "A2",
+   "study": "E27",
+   "outcome": "Training ID recovery, §3",
+   "interval": ".40–.92",
+   "status": "registered"
+  },
+  {
+   "id": "A3",
+   "study": "E27",
+   "outcome": "Training relevant tail recovery, if ≥20 eligible queries",
+   "interval": ".35–.95",
+   "status": "registered"
+  },
+  {
+   "id": "B1",
+   "study": "E27",
+   "outcome": "True-credit oracle MRR gain vs H, train1,600",
+   "interval": "+.010 to +.095",
+   "status": "registered"
+  },
+  {
+   "id": "B2",
+   "study": "E27",
+   "outcome": "Deterministic learned ΔMRR vs P128, validation 400",
+   "interval": "−.003 to +.014",
+   "status": "registered"
+  },
+  {
+   "id": "B3",
+   "study": "E27",
+   "outcome": "Median admitted rows per query from outside H on validation",
+   "interval": "5–38",
+   "status": "registered"
+  },
+  {
+   "id": "C1",
+   "study": "E27",
+   "outcome": "ΔMRR@10 vs matched Q+1/160, full 6,980 dev",
+   "interval": "−.003 to +.007",
+   "status": "registered"
+  },
+  {
+   "id": "C2",
+   "study": "E27",
+   "outcome": "ΔnDCG@10 vs same arm on passage DL19",
+   "interval": "−.010 to +.014",
+   "status": "registered"
+  },
+  {
+   "id": "C3",
+   "study": "E27",
+   "outcome": "Same, passage DL20",
+   "interval": "−.012 to +.014",
+   "status": "registered"
+  },
+  {
+   "id": "C4",
+   "study": "E27",
+   "outcome": "Same, DL21 at 138M",
+   "interval": "−.007 to +.014",
+   "status": "registered"
+  },
+  {
+   "id": "C5",
+   "study": "E27",
+   "outcome": "Same, DL22 at 138M",
+   "interval": "−.005 to +.021",
+   "status": "registered"
+  },
+  {
+   "id": "C6",
+   "study": "E27",
+   "outcome": "ΔMRR@10 vs C*, dev",
+   "interval": "−.002 to +.005",
+   "status": "registered"
+  },
+  {
+   "id": "C7",
+   "study": "E27",
+   "outcome": "Mean ΔnDCG@10 vs C* over DL21 and DL22, equal set weights",
+   "interval": "−.004 to +.011",
+   "status": "registered"
+  },
+  {
+   "id": "C8",
+   "study": "E27",
+   "outcome": "Δrecall of judged grade ≥2, admitted 128 vs H160, DL22 at 138M, macro over all queries",
+   "interval": "−.018 to +.013",
+   "status": "registered"
+  },
+  {
+   "id": "C9",
+   "study": "E27",
+   "outcome": "Slope of DL22 Credit minus H160 in quality points per log₁₀ decade, 3M/10M/138M ladder",
+   "interval": "−.006 to +.014",
+   "status": "registered"
+  },
+  {
+   "id": "C10",
+   "study": "E27",
+   "outcome": "Body-only DL20 document ΔnDCG@10 vs matched H160",
+   "interval": "−.013 to +.010",
+   "status": "registered"
+  },
+  {
+   "id": "S1",
+   "study": "E27",
+   "outcome": "CPU ratio including merge but excluding evidence and features, vs Q+1/160 production capture",
+   "interval": ".99–1.05",
+   "status": "registered"
+  },
+  {
+   "id": "S2",
+   "study": "E27",
+   "outcome": "p50 per-miss coordinator CPU for gather, evidence, features, inference and frame preparation, ms",
+   "interval": "8–22",
+   "status": "registered"
+  },
+  {
+   "id": "S3",
+   "study": "E27",
+   "outcome": "Physical evidence-read bytes ratio vs Q+1/160, production traces",
+   "interval": "1.25–2.25",
+   "status": "registered"
+  },
+  {
+   "id": "S4",
+   "study": "E27",
+   "outcome": "Mean synchronized judge device time ratio 128/160 on paired WEB trace",
+   "interval": ".78–.94",
+   "status": "registered"
+  },
+  {
+   "id": "S5",
+   "study": "E27",
+   "outcome": "Billed judge GPUs for 50 average q/s nominal, full transfer scenario",
+   "interval": "6–7",
+   "status": "registered"
+  },
+  {
+   "id": "S6",
+   "study": "E27",
+   "outcome": "Same 46+7 fixed-fleet sustainable q/s ratio vs Q+1/160 nominal, both views required",
+   "interval": "1.00–1.16",
+   "status": "registered"
+  },
+  {
+   "id": "S7",
+   "study": "E27",
+   "outcome": "Monthly bill delta vs Q+1/160 at 50 nominal",
+   "interval": "−$302 to +$368",
+   "status": "registered"
+  },
+  {
+   "id": "P1",
+   "study": "25A",
+   "outcome": "Genuine Q+3/prefix128 minus Q+3/160, 14-shard v1 full dev MRR@10",
+   "interval": "−.008 to −.001",
+   "status": "registered"
+  },
+  {
+   "id": "P2",
+   "study": "25A",
+   "outcome": "Same, passage DL20 nDCG@10",
+   "interval": "−.016 to +.004",
+   "status": "registered"
+  },
+  {
+   "id": "P3",
+   "study": "25A",
+   "outcome": "Same, 138M DL22 nDCG@10",
+   "interval": "−.020 to +.002",
+   "status": "registered"
+  },
+  {
+   "id": "P4",
+   "study": "25A",
+   "outcome": "Genuine Q/prefix128 minus Q/160, full dev MRR@10",
+   "interval": "−.008 to .000",
+   "status": "registered"
+  },
+  {
+   "id": "P5",
+   "study": "25A",
+   "outcome": "Actual m4 Q+3 K128/K160 shallow CPU, 105M at 2,946 MiB",
+   "interval": ".97–1.04",
+   "status": "registered"
+  },
+  {
+   "id": "P6",
+   "study": "25A",
+   "outcome": "Actual B0 K128/K160 CPU on that paired session",
+   "interval": ".90–1.00",
+   "status": "registered"
+  },
+  {
+   "id": "J1",
+   "study": "25A",
+   "outcome": "160, full transfer, 120/s, new 41-point guard plus held-out checks, smallest verified billed count starting at 11",
+   "interval": "11–12",
+   "status": "registered"
+  },
+  {
+   "id": "J2",
+   "study": "25A",
+   "outcome": "224, no transfer, 70/s, same guard starting at 12",
+   "interval": "12–13",
+   "status": "registered"
+  },
+  {
+   "id": "J3",
+   "study": "25A",
+   "outcome": "160, 7 billed, full transfer, highest guarded center tested in 59–66 at step .25 misses/s",
+   "interval": "60.0–63.5",
+   "status": "registered"
+  },
+  {
+   "id": "D1",
+   "study": "25A",
+   "outcome": "Warm verification on a 4-vCPU runner, release binary prebuilt, 256 pages, median wall time across five complete local fixture checks including one update, excluding the separate full cost replay",
+   "interval": "1–45 s",
+   "status": "registered"
+  },
+  {
+   "id": "D2",
+   "study": "25A",
+   "outcome": "p95 controlled local fetch-to-visible latency on 30 alternating 256-page snapshots, same runner, prebuilt binary",
+   "interval": ".02–3.0 s",
+   "status": "registered"
+  },
+  {
+   "id": "D3",
+   "study": "25A",
+   "outcome": "p95 client latency of the local lexical API with ten snippets, 1,000 sequential loopback requests after 100 warm-ups on 256 pages",
+   "interval": ".2–30 ms",
+   "status": "registered"
+  },
+  {
+   "id": "L1",
+   "study": "25A",
+   "outcome": "160 real-judge path on 14-shard v1, p99 / median client time at 2 misses/s, across three paired runs",
+   "interval": "1.2–6.0×",
+   "status": "registered"
+  },
+  {
+   "id": "L2",
+   "study": "25A",
+   "outcome": "Fraction of scheduled requests finishing within 1 s at 5 misses/s on that same real path, including errors in denominator",
+   "interval": ".85–1.00",
+   "status": "registered"
+  },
+  {
+   "id": "R1",
+   "study": "25A",
+   "outcome": "§7 training pilot, mean slots from rank >160 among the final 160",
+   "interval": "1–12",
+   "status": "registered"
+  },
+  {
+   "id": "R2",
+   "study": "25A",
+   "outcome": "§7 training pilot, net additional qids with a known positive vs plain 160, over the first 1,600",
+   "interval": "−10 to +12",
+   "status": "registered"
+  },
+  {
+   "id": "R3",
+   "study": "25A",
+   "outcome": "§7 training pilot, fraction of queries where the bound proves the reserve complete by B320",
+   "interval": ".30–.90",
+   "status": "registered"
+  },
+  {
+   "id": "R4",
+   "study": "25A",
+   "outcome": "§7 validation if unlocked, Δmacro positive recall@160 against best locked cheap control",
+   "interval": "−.008 to +.010",
+   "status": "registered"
+  },
+  {
+   "id": "N01",
+   "study": "cover",
+   "outcome": "Optimistic pooled bound, View A, 46 hosts, Q+3/160, equal W, H2 60/s, all arrivals, mean miss fraction at 500 ms across 7–11",
+   "interval": ".020–.120",
+   "status": "registered",
+   "note": "registered"
+  },
+  {
+   "id": "N02",
+   "study": "cover",
+   "outcome": "Same at 1,000 ms",
+   "interval": ".008–.080",
+   "status": "registered",
+   "note": "registered"
+  },
+  {
+   "id": "N03",
+   "study": "cover",
+   "outcome": "Same 500 ms optimistic bound at 52 hosts",
+   "interval": ".000–.025",
+   "status": "registered",
+   "note": "registered"
+  },
+  {
+   "id": "N04",
+   "study": "cover",
+   "outcome": "B/A first-stage p99 ratio, 48 hosts, Q+3/160, View A normalized equal work, arithmetic mean of five seed ratios",
+   "interval": ".80–1.10",
+   "status": "descriptive",
+   "note": "**descriptive** (seed 7 inspected)"
+  },
+  {
+   "id": "N05",
+   "study": "cover",
+   "outcome": "B/A ratio as N04, parent-shared lognormal σ=.75, same factors per arm",
+   "interval": ".75–1.15",
+   "status": "registered",
+   "note": "registered"
+  },
+  {
+   "id": "N06",
+   "study": "cover",
+   "outcome": "Smallest tested even index-host count in 46–56 with FIFO rotation, Q+3/160, CPU-only p99 ≤500 ms, mean work, all five seeds, no backlogs growing over thirds by 25A stability rule",
+   "interval": "50–56",
+   "status": "descriptive",
+   "note": "**descriptive** (48-host seed 7 inspected)"
+  },
+  {
+   "id": "N07",
+   "study": "cover",
+   "outcome": "Rotated vs alternating first-round serialized host reply bytes at K160, 46-host emulation using existing compact host rows, no repairs, if trace permits",
+   "interval": "1.00–1.06×",
+   "status": "registered",
+   "note": "registered; unmeasured unless retained host rows suffice"
+  },
+  {
+   "id": "N08",
+   "study": "cover",
+   "outcome": "E30 answerable-query micro coverage at 96 words, contiguous BM25",
+   "interval": ".35–.78",
+   "status": "registered",
+   "note": "registered"
+  },
+  {
+   "id": "N09",
+   "study": "cover",
+   "outcome": "Candidate minus contiguous BM25, absolute coverage",
+   "interval": "−.06 to +.06",
+   "status": "registered",
+   "note": "registered"
+  },
+  {
+   "id": "N10",
+   "study": "cover",
+   "outcome": "Candidate minus split BM25, absolute coverage",
+   "interval": "−.03 to +.09",
+   "status": "registered",
+   "note": "registered"
+  },
+  {
+   "id": "N11",
+   "study": "cover",
+   "outcome": "Candidate minus article lead, absolute coverage",
+   "interval": "+.12 to +.55",
+   "status": "registered",
+   "note": "registered"
+  },
+  {
+   "id": "N12",
+   "study": "cover",
+   "outcome": "Share of eligible queries returning two excerpts",
+   "interval": ".10–.70",
+   "status": "registered",
+   "note": "registered"
+  },
+  {
+   "id": "N13",
+   "study": "cover",
+   "outcome": "E30 conditional Rust speed trial, single-page p95 on the fixed cohort, if unlocked",
+   "interval": ".03–2.00 ms",
+   "status": "registered",
+   "note": "registered; conditional on the E30 gate"
+  },
+  {
+   "id": "N14",
+   "study": "cover",
+   "outcome": "E30 optional article retrieval, actual Rust source recall@4, all eligible queries",
+   "interval": ".65–.98",
+   "status": "registered",
+   "note": "registered; optional"
+  }
+ ]
+}

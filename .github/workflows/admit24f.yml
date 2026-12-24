@@ -3,7 +3,7 @@ name: admit24f
 # AUDIT-24F §5 (specification committed before the run): per-parent admission tuples on the coordinator. The 1,000
 # requests of the 24E trace (run 51507384497: exact fixed4-B0 top 320 on the 104.9M shard, the requests whose GPU
 # service the laptop measured) go through `se e20-coord --mode sequential` on E13h's 240-token stores, at genuine
-# prefixes of 128, 160, 224 and 320 rows. A parent above 160 rows is sent as its children (rows 0-159, then 160-d):
+# prefixes of 128, 160, 224 and 320 rows. Query text: rebuilt on the runner (25A §1), not downloaded. A parent above 160 rows is sent as its children (rows 0-159, then 160-d):
 # E20's frame holds at most 160 candidates. Per child: gather + decode, E13g selection, frame encoding, frame bytes,
 # round trip and the worker's parse and assembly; a parent's coordinator cost is the sum over its children. The page
 # cache is dropped before each depth; 160 runs first and again last (drift control); the production 2,946 MiB memory
@@ -31,15 +31,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install numpy transformers
+      - run: pip install numpy transformers ir_datasets
       - uses: Swatinem/rust-cache@v2
       - run: cargo build --release -q -p se
-      - uses: actions/download-artifact@v4
-        with:
-          name: e13h-results
-          path: e13h
-          run-id: ${{ inputs.prefix_run }}
-          github-token: ${{ github.token }}
       - uses: actions/download-artifact@v4
         with:
           name: e26-trace-results
@@ -58,8 +52,19 @@ jobs:
           from e10_models import JUDGE, JUDGE_REV
           tok = AutoTokenizer.from_pretrained(JUDGE, revision=JUDGE_REV)
           open("vocab.txt", "w", encoding="utf-8").write("\n".join(tok.convert_ids_to_tokens(list(range(tok.vocab_size)))) + "\n")
-          text = dict(l.rstrip("\n").split("\t", 1) for l in open("e13h/dev.tsv", encoding="utf-8"))
+          import ir_datasets
+          # 25A §1: the qid -> query map is rebuilt here from the licensed source (first 1,000 dev, next 1,000 warm, as
+          # e13h.yml), kept in memory only; no query text is read from or written to an artifact.
+          rows = []
+          for i, q in enumerate(ir_datasets.load("msmarco-passage/dev/small").queries_iter()):
+              if i == 2000: break
+              rows.append((q.query_id, q.text))
+          text = dict(rows)
+          assert len(text) == 2000, "qid map"
           reqs = [l.rstrip("\n").split("\t") for l in open("trace/in/requests-320.tsv")]
+          dev = [q for q, _ in rows[:1000]]
+          assert [q for q, _ in reqs] == [q for q in dev if q in {r for r, _ in reqs}], "trace qids out of E13h dev order"
+          assert JUDGE_REV == "fbf9045f293a58fa68636213c5e0cb8a2de5d45e", "tokenizer revision"
           with open("qtok.tsv", "w") as f:
               for q, _ in reqs:
                   f.write(q + "\t" + " ".join(map(str, tok(text[q], add_special_tokens=False)["input_ids"][:29])) + "\n")
@@ -83,7 +88,7 @@ jobs:
         run: |
           set -euo pipefail
           SE=$PWD/target/release/se; R=$PWD/results
-          stores=(); while read -r n; do stores+=("/home/runner/pfx/e13prefix-${n##*-}/prefix.sepx"); done < e13h/order.txt
+          stores=(); while read -r n; do stores+=("/home/runner/pfx/e13prefix-${n##*-}/prefix.sepx"); done < trace/in/order.txt
           C="--store ${stores[@]} --vocab vocab.txt --qterms trace/in/qterms.jsonl --qtok qtok.tsv"
           for tag in 160 128 224 320 160r; do
             d=${tag%r}

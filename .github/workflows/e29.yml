@@ -1,0 +1,44 @@
+name: e29
+
+# E29 and the 25A queue guard (REGISTRY-25A.md §E29, §J): CPU-only simulations on free runners.
+#   bound   E29a pooled optimistic deadline bound (N01-N03) and FIFO without rejection, 46-56 hosts
+#   replay  E29c per-host FIFO replay with schedules A/B/C and the pooled control (N04-N06 cells first)
+#   guard   25A §3 common-random-number guard: J1, J2, J3
+#   gh workflow run e29
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [bound, replay, guard]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy
+      - name: Run
+        run: |
+          set -euo pipefail
+          mkdir -p results; { lscpu | grep -E "^Model name|^CPU\(s\)"; free -g | head -2; } > results/machine.txt
+          python -B python/e29_fleet.py checks | tee results/checks.txt
+          python -B python/queue25a.py check | tee -a results/checks.txt
+          case ${{ matrix.part }} in
+            bound) python -B python/e29_fleet.py bound results/bound.json | tee results/bound.txt ;;
+            replay) python -B python/e29_fleet.py replay results/replay.json full | tee results/replay.txt ;;
+            guard) python -B python/queue25a.py guard results/guard.json | tee results/guard.txt ;;
+          esac
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e29-${{ matrix.part }}
+          path: results
+          retention-days: 90

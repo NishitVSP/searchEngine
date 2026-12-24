@@ -514,6 +514,14 @@ enum Cmd {
         #[arg(long, default_value_t = default_threads())]
         threads: usize,
     },
+    /// E30: the production snippet's raw window for each JSONL line {key, text, query}; writes {key, start, end}
+    /// (UTF-8 byte offsets into text).
+    SnippetSpans {
+        #[arg(long)]
+        input: PathBuf,
+        #[arg(long)]
+        out: PathBuf,
+    },
     /// Serve the web UI and JSON API.
     Serve {
         #[arg(long)]
@@ -1886,6 +1894,28 @@ fn main() -> Result<()> {
                 zstd_dict_kb,
             )?;
             println!("{}", serde_json::to_string_pretty(&meta)?);
+        }
+        Cmd::SnippetSpans { input, out } => {
+            let an = se::analysis::Analyzer::english();
+            let mut w = BufWriter::new(File::create(&out)?);
+            let mut n = 0usize;
+            for line in std::io::BufRead::lines(std::io::BufReader::new(File::open(&input)?)) {
+                let v: serde_json::Value = serde_json::from_str(&line?)?;
+                let text = v["text"].as_str().context("text")?;
+                let terms: std::collections::HashSet<String> = an
+                    .term_list(v["query"].as_str().context("query")?)
+                    .into_iter()
+                    .collect();
+                let (start, end, _) = se::server::snippet_window(&an, text, &terms);
+                writeln!(
+                    w,
+                    "{}",
+                    serde_json::json!({"key": v["key"], "start": start, "end": end})
+                )?;
+                n += 1;
+            }
+            w.flush()?;
+            println!("{}", serde_json::json!({"lines": n}));
         }
         Cmd::Serve {
             index,

@@ -1,0 +1,48 @@
+name: e30
+
+# E30 (REGISTRY-25A.md §E30, docs/astra-directive-2026-12-25a-overnight.md): answer-span coverage of 96-word excerpts
+# on SQuAD 2.0 dev (Rajpurkar, Jia and Liang, ACL 2018; CC BY-SA 4.0). The release is fetched into RUNNER_TEMP and
+# checked (4,370,528 bytes, sha256 80a5225e...); a failed checksum blocks the run. Raw inputs and per-question rows stay
+# in RUNNER_TEMP; only aggregates are uploaded. The production 280-byte snippet window comes from `se snippet-spans`.
+#   gh workflow run e30
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo build --release -q -p se
+      - name: Fetch and verify the release
+        run: |
+          set -euo pipefail
+          D=$RUNNER_TEMP/squad; mkdir -p $D results
+          curl -fsSL --retry 3 -o $D/dev-v2.0.json https://rajpurkar.github.io/SQuAD-explorer/dataset/dev-v2.0.json
+          echo "80a5225e94905956a6446d296ca1093975c4d3b3260f1d6c8f68bc2ab77182d8  $D/dev-v2.0.json" | sha256sum -c -
+          test "$(stat -c %s $D/dev-v2.0.json)" = 4370528
+          { lscpu | grep -E "^Model name|^CPU\(s\)"; free -g | head -2; } > results/machine.txt
+          echo "SQuAD 2.0 dev (https://rajpurkar.github.io/SQuAD-explorer/), CC BY-SA 4.0; aggregates only" > results/ATTRIBUTION.txt
+      - name: Checks, production windows, evaluation
+        run: |
+          set -euo pipefail
+          D=$RUNNER_TEMP/squad
+          python -B python/e30_evidence.py checks | tee results/checks.txt
+          python -B python/e30_evidence.py prod-input $D/dev-v2.0.json $D/prod-in.jsonl
+          ./target/release/se snippet-spans --input $D/prod-in.jsonl --out $D/prod-spans.jsonl | tee results/prod-spans.txt
+          /usr/bin/time -v python -B python/e30_evidence.py run $D/dev-v2.0.json results/e30.json $D/prod-spans.jsonl 2> results/time.txt | tee results/run.txt
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e30-results
+          path: results
+          retention-days: 90

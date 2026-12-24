@@ -1,0 +1,195 @@
+# Registry 25A (round 25A.0)
+
+Committed before any 25A measurement. The machine-readable copy is [docs/registry-25a.json](docs/registry-25a.json).
+
+**Sources.** Kickoff was 24 Dec 2026, 17:10 UTC; the baseline was 4ec0bbd, with no live jobs. Verify the sources with `python -B python/verify_sources.py`.
+
+| Document | Bytes | SHA-256 |
+|---|---:|---|
+| [overnight cover](docs/astra-directive-2026-12-25a-overnight.md) | 45,555 | 2d675873… |
+| [25A](docs/astra-directive-2026-12-25a.md) | 119,631 | 60f6fc24…, as stated in the cover |
+| [24F original](docs/ASTRA-24F-Which-128-Should-MiniLM-Read.md) | 72,339 | 5d0f396a…, as stated in 25A |
+| Complete handoff | 165,221 | 40da0ab9… |
+
+The committed copies replace one assistant name with "[the implementer]". The verifier restores the exact bytes; the exact originals are kept locally, outside git.
+
+**Artifact action (25A §1).** At 17:20 UTC, artifact `e13h-results` (id 17754933914) was deleted from preservation run 51557427656.
+- Identity checked first: repository NishitVSP/searchEngine; workflow `retain` (from dff5de4); source run 51286933606; 52,456,577 bytes; digest sha256:e9c4212e….
+- Its per-file hash manifest is kept: [runs/phase25a/sources/e13h-results-copy.sha256.txt](runs/phase25a/sources/e13h-results-copy.sha256.txt). It holds hashes only, no query text.
+- Nothing else was deleted. The original run's artifacts, the Stage 5 indexes and the e13prefix stores are untouched.
+- [admit24f.yml](.github/workflows/admit24f.yml) no longer downloads `dev.tsv`:
+  - it rebuilds the qid → query map on the runner from ir_datasets (first 1,000 dev, next 1,000 warm);
+  - it validates qid order and the tokenizer revision;
+  - it keeps the 29-id query clip;
+  - it takes the store order and query terms from the e26-trace results.
+
+**Disclosure: one cell inspected before registration.** A timing check of `e29_fleet.replay_cell` ran at about 17:27 UTC on one cell: 48 hosts, Q+3/160, View A, σ = 0, seed 7, schedules A, B and pooled.
+
+| Schedule | Nearest-rank p99 |
+|---|---:|
+| A | 4,373.8 ms |
+| B | 3,942.9 ms |
+| Pooled | 3,933.9 ms |
+
+That cell belongs to N04 (the B/A ratio at 48 hosts) and N06 (whether 48 hosts pass). Both are therefore registered as **descriptive** and will not be counted as held or missed. No other study output was seen.
+
+**Known arithmetic, not forecasts.**
+- The W, C/W and rW/C values of cover §E29 reproduce exactly from the audited inputs: W = 16.05643 core-s per miss, C/W = 60.0482, rW/C = .999197.
+- Synthetic checks: plan balance (20 turns at 23 hosts and 26 at 24); 1,000 deadline enumerations; the toy replay; 500 excerpt checks; offset checks; 10,000 E28 pair checks and 100 E28 pool checks; 24F's 4,096 / 464,155 / 2.19e-13.
+
+## Forecasts
+
+**E27 (24F, 23 forecasts).** See [E27.md](E27.md) §3.
+
+**25A (18 forecasts, quoted verbatim):**
+
+| ID | New outcome | Forecast |
+|---|---|---:|
+| P1 | Genuine Q+3/prefix128 minus Q+3/160, 14-shard v1 full dev MRR@10 | −.008 to −.001 |
+| P2 | Same, passage DL20 nDCG@10 | −.016 to +.004 |
+| P3 | Same, 138M DL22 nDCG@10 | −.020 to +.002 |
+| P4 | Genuine Q/prefix128 minus Q/160, full dev MRR@10 | −.008 to .000 |
+| P5 | Actual m4 Q+3 K128/K160 shallow CPU, 105M at 2,946 MiB | .97–1.04 |
+| P6 | Actual B0 K128/K160 CPU on that paired session | .90–1.00 |
+| J1 | 160, full transfer, 120/s, new 41-point guard plus held-out checks, smallest verified billed count starting at 11 | 11–12 |
+| J2 | 224, no transfer, 70/s, same guard starting at 12 | 12–13 |
+| J3 | 160, 7 billed, full transfer, highest guarded center tested in 59–66 at step .25 misses/s | 60.0–63.5 |
+| D1 | Warm verification on a 4-vCPU runner, release binary prebuilt, 256 pages, median wall time across five complete local fixture checks including one update, excluding the separate full cost replay | 1–45 s |
+| D2 | p95 controlled local fetch-to-visible latency on 30 alternating 256-page snapshots, same runner, prebuilt binary | .02–3.0 s |
+| D3 | p95 client latency of the local lexical API with ten snippets, 1,000 sequential loopback requests after 100 warm-ups on 256 pages | .2–30 ms |
+| L1 | 160 real-judge path on 14-shard v1, p99 / median client time at 2 misses/s, across three paired runs | 1.2–6.0× |
+| L2 | Fraction of scheduled requests finishing within 1 s at 5 misses/s on that same real path, including errors in denominator | .85–1.00 |
+| R1 | §7 training pilot, mean slots from rank >160 among the final 160 | 1–12 |
+| R2 | §7 training pilot, net additional qids with a known positive vs plain 160, over the first 1,600 | −10 to +12 |
+| R3 | §7 training pilot, fraction of queries where the bound proves the reserve complete by B320 | .30–.90 |
+| R4 | §7 validation if unlocked, Δmacro positive recall@160 against best locked cheap control | −.008 to +.010 |
+
+**Overnight cover (14 forecasts, quoted verbatim):**
+
+| ID | Outcome | Forecast | Status at registration |
+|---|---|---:|---|
+| N01 | Optimistic pooled bound, View A, 46 hosts, Q+3/160, equal W, H2 60/s, all arrivals, mean miss fraction at 500 ms across 7–11 | .020–.120 | registered |
+| N02 | Same at 1,000 ms | .008–.080 | registered |
+| N03 | Same 500 ms optimistic bound at 52 hosts | .000–.025 | registered |
+| N04 | B/A first-stage p99 ratio, 48 hosts, Q+3/160, View A normalized equal work, arithmetic mean of five seed ratios | .80–1.10 | **descriptive** (seed 7 inspected) |
+| N05 | B/A ratio as N04, parent-shared lognormal σ=.75, same factors per arm | .75–1.15 | registered |
+| N06 | Smallest tested even index-host count in 46–56 with FIFO rotation, Q+3/160, CPU-only p99 ≤500 ms, mean work, all five seeds, no backlogs growing over thirds by 25A stability rule | 50–56 | **descriptive** (48-host seed 7 inspected) |
+| N07 | Rotated vs alternating first-round serialized host reply bytes at K160, 46-host emulation using existing compact host rows, no repairs, if trace permits | 1.00–1.06× | registered; unmeasured unless retained host rows suffice |
+| N08 | E30 answerable-query micro coverage at 96 words, contiguous BM25 | .35–.78 | registered |
+| N09 | Candidate minus contiguous BM25, absolute coverage | −.06 to +.06 | registered |
+| N10 | Candidate minus split BM25, absolute coverage | −.03 to +.09 | registered |
+| N11 | Candidate minus article lead, absolute coverage | +.12 to +.55 | registered |
+| N12 | Share of eligible queries returning two excerpts | .10–.70 | registered |
+| N13 | E30 conditional Rust speed trial, single-page p95 on the fixed cohort, if unlocked | .03–2.00 ms | registered; conditional on the E30 gate |
+| N14 | E30 optional article retrieval, actual Rust source recall@4, all eligible queries | .65–.98 | registered; optional |
+
+## Procedures and decision rules
+
+### E29: [python/e29_fleet.py](python/e29_fleet.py), [.github/workflows/e29.yml](.github/workflows/e29.yml), part `bound` and `replay`
+
+**Work per miss W (core-seconds over the fleet).**
+- View A is the cost model's own expression: 0.911 × cpu_mult × probe_frac × 0.322 ns × 100e9.
+- cpu_mult = (shallow ms + 0.512 router) / B0_160 + 40/953, from frontier_24f.arms.
+- View B is V7's model ms at the billed 46-host point × cmb, plus routing, × 953 shards. It is held fixed across host counts, which is labelled and conservative: more hosts would lower model time.
+
+**Arrivals.** queue25a.common_parents / at_rate: H2, c² = 4, 60 peak misses/s, 1,800 s. Seeds 7-11, with 25001-25005 held out.
+
+**E29a.**
+- The pooled optimistic deadline bound: every miss may be dropped free, the whole fleet is one divisible server, and nothing else is charged.
+- Miss fractions are over all arrivals at 500 and 1,000 ms (N01-N03). An after-warm-up variant drops the first 10% of arrivals and restarts empty.
+- A FIFO without rejection is reported beside it.
+
+**E29c.**
+- Per-host FIFO with 16 × 1.31 effective cores.
+- Schedules: A, alternating full banks; B, the rotation; C, a seeded per-shard coin keyed by (seed, parent, 2900), independent of the arrival and work streams. A pooled all-host control is diagnostic only.
+- Host counts 46-56 come from `make_plan(953, hosts/2)`.
+- Work: equal (σ = 0), or a parent-shared lognormal exp(σZ − σ²/2) with σ = .25 or .75, from random.Random(500000 + seed).
+- p99 is nearest-rank over observations after the first 10%, all queues simulated in full.
+- Stability: the last third's mean latency is not > 2× the middle third's (and not > 50 ms), and every host's utilization is < 1.
+
+**Decision (cover).** Rotation is promoted only as a scheduling candidate, and only if all of these hold:
+- canonical results match;
+- no shard is lost or duplicated;
+- mean healthy fan-out ≤ 24 at 46 hosts;
+- against the best viable simple schedule, it either saves at least one two-host increment of provisioned cost, or improves matched first-stage p99 by ≥ 5% without losing capacity.
+
+The $26,697 capacity row is not changed silently. If the tested fleet lacks end-to-end p99 evidence, README gets a scope qualifier.
+
+**Not in this round's code:**
+- the end-to-end join (index completion → coordinator → GPU queue, cover E29c.5);
+- one-host loss (E29c.4);
+- read-volume and IOPS checks;
+- the three-coordinator phase test.
+
+These are registered as pending. Their code will be registered before they run.
+
+### Queue guard J1-J3: [python/queue25a.py](python/queue25a.py), e29.yml part `guard`
+
+**Requests.** The AUDIT-24F §5a whole-request captures (the trace's requests 20-999, sorted qids), paired by qid with the same requests' GPU service lists (runs/phase24e/audit/service-24f.json). Common random numbers come from `common_parents(seed, 170)`.
+
+**Workers.** The count the cost model buys at the offered load. Seeds 7-11, with 25001-25005 held out at the center and both endpoints.
+
+**Rule per count.**
+1. The center and both endpoints on 7-11.
+2. Then all 41 points r + i/20 on 7-11.
+3. Then the held-out seeds.
+4. On a failure, add one GPU, up to three beyond the start.
+5. Early stop on the first failing cell.
+
+**J3.** Centers 59-66 in steps of .25, at 7 billed GPUs and full transfer. Report the highest guarded center with no lower tested hole.
+
+The legacy point decisions (AUDIT-24F decisions.json) stay as the historical column.
+
+### E30: [python/e30_evidence.py](python/e30_evidence.py), [.github/workflows/e30.yml](.github/workflows/e30.yml)
+
+**Data.** SQuAD 2.0 dev-v2.0.json, fetched on one runner into RUNNER_TEMP.
+- It must be 4,370,528 bytes with SHA-256 80a5225e…; a mismatch blocks the run.
+- License CC BY-SA 4.0, with attribution recorded. Aggregates only leave the runner.
+
+**Selector inputs.** Only the question and the joined article (paragraphs joined by two LF). All answerable questions; impossible ones are counted and excluded.
+
+**Arms:**
+- lead, density, contiguous BM25 and two-span BM25 (96 whitespace words each);
+- the candidate `extract` (96 words, or 2 × 48 on a stride-8 grid);
+- the production 280-byte snippet window, from `se snippet-spans`. Its budget differs, so its intervals are scored without the word cap.
+
+**Primary metric.** A returned interval fully contains a gold answer at its exact source occurrence. Reported as micro and article-macro coverage, with the long slice (> 512 words) separately.
+- Article-cluster paired bootstrap: 10,000 draws, seed 251004.
+- Secondary: words, UTF-8 bytes (mean and p99), best IoU, the two-excerpt share, and selection CPU p50/p95.
+
+**Gate (cover).** All of these must hold:
+- the candidate beats **each** of contiguous BM25 and split BM25 by ≥ .010;
+- the lower 95% endpoint of each of those two differences is positive;
+- on the long slice it loses ≤ .005 to the best control;
+- zero invalid offsets or budget violations.
+
+Otherwise the simplest stronger arm is kept and the selection claim retired. N13 (the Rust port) runs only if the gate passes. N14 is optional.
+
+### Genuine prefix128 control P1-P6 (25A §2)
+
+**P1-P4** run after the E27 decisions, or the E27 stop, are sealed.
+- Cached 24E same-route top lists, truncated at 128 before judge sorting.
+- Per-pair logits and input fingerprints must exist. A missing cohort is reported as unavailable.
+- Direct-scoring and tie-order rechecks per 24F §9.
+
+**P5-P6.** One `e26-depth` runner job on the preserved Stage 5 copy (index_run 51557419962), 2,946 MiB cap, interleaved paired configs:
+- `E21-Q3-m4@lookahead-heads` at K160 and K128;
+- `fixed4-b0` at K160 and K128;
+- three repetitions each.
+
+The ratios are paired medians.
+
+### Reviewer path D1-D3, live loop L1-L2, E28 R1-R4
+
+These need code that does not yet exist:
+- scripts/verify.py with the update fixture;
+- the Rust live subcommand;
+- the Rust impact trace.
+
+Each is registered here by its forecast and the directive's procedure (25A §§4, 5, 7). Its implementation is committed before it is measured. E28 runs only after all E27 choices are locked.
+
+## Run manifest
+
+[runs/phase25a/manifest.json](runs/phase25a/manifest.json) records, for each dispatched job:
+- run id, commit and expected artifacts;
+- start time and last confirmed progress.
