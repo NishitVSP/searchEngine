@@ -11,7 +11,7 @@ SH=$(seq 0 13); [ -n "${SINGLE:-}" ] && SH=0
 for s in $SH; do
   P=$HOME/se-runs/e23b-v1/p$s; [ -n "${SINGLE:-}" ] && P=$SINGLE; V=$ROOT/$SET/w/$s; X=$ROOT/$SET/x/$s; mkdir -p $V $X
   cp $ROOT/$SET.tsv $V/q.tsv; cp $P/idx/meta.json $V/; cp $P/idx/meta.json $X/
-  if [ ! -s $V/budgets-E21-Q.tsv ]; then
+  if [ ! -s $V/budgets-q3.tsv ]; then
     $SE route-features --index $P/idx --queries $V/q.tsv --ranges 64 --out $V/q.feat.jsonl --threads 8 > /dev/null
     $SE e10-analyze --index $P/idx --queries $V/q.tsv --out $V/q.qt.jsonl
     cp runs/phase10-e10/router/router.lgb $V/
@@ -25,11 +25,16 @@ for s in $SH; do
       Q1|Q2|Q3) B="--budget 4 --budgets $V/budgets-q${arm#Q}.tsv" ;;
       H) B="--budget 0" ;;
     esac
-    $SE e17-shard --index $P/idx --queries $V/q.tsv --route $V/q.route --ranges 64 $B --m 16 --k $K --reps 1 --only b0 \
-      --out $X/b0-$arm.jsonl > /dev/null
+    nq=$(wc -l < $V/q.tsv)
+    if [ ! -s $X/b0-$arm.jsonl ] || [ "$(wc -l < $X/b0-$arm.jsonl)" -ne "$nq" ]; then   # resume: complete files are kept
+      $SE e17-shard --index $P/idx --queries $V/q.tsv --route $V/q.route --ranges 64 $B --m 16 --k $K --reps 1 --only b0 \
+        --out $X/b0-$arm.jsonl.tmp > /dev/null && mv $X/b0-$arm.jsonl.tmp $X/b0-$arm.jsonl
+    fi
     if [ "${VERIFY_K160:-}" = 1 ] && { [ $arm = Q ] || [ $arm = Q3 ]; }; then
-      $SE e17-shard --index $P/idx --queries $V/q.tsv --route $V/q.route --ranges 64 $B --m 16 --k 160 --reps 1 --only b0 \
-        --out $X/b0-$arm-k160.jsonl > /dev/null
+      if [ ! -s $X/b0-$arm-k160.jsonl ] || [ "$(wc -l < $X/b0-$arm-k160.jsonl)" -ne "$nq" ]; then
+        $SE e17-shard --index $P/idx --queries $V/q.tsv --route $V/q.route --ranges 64 $B --m 16 --k 160 --reps 1 --only b0 \
+          --out $X/b0-$arm-k160.jsonl.tmp > /dev/null && mv $X/b0-$arm-k160.jsonl.tmp $X/b0-$arm-k160.jsonl
+      fi
     fi
   done
 done
