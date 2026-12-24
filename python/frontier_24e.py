@@ -52,7 +52,7 @@ def archs(meas, unit, parent):
     qt = json.loads((ROOT / "runs/phase23c/frontier/archs.json").read_text())["E21-Q, E17 m=16, E20 measured queue"]["queue_tables"]
     out = {}
     for (pol, K), (cpu, rd, n) in sorted(meas.items()):
-        for depth in sorted({160, K}):
+        for depth in sorted({160, K} | ({224} if K >= 320 else set())):   # 224 judged from a K320 shard pass (its CPU >= K224's)
             if depth > K:
                 continue
             rep = math.ceil(depth / 4) / 953                        # count-bound scenario at B0 cost (labelled)
