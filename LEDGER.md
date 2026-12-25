@@ -360,10 +360,18 @@ Key to the "Category" column: **E10** = the original matched-substitution method
 | 368 | E33 | B19 default Python p50 process CPU / p50 elapsed | 0.90-6.0 | 9.15 |  | missed | Review | 003ed16 / 25B |
 | 369 | E33 | B20 single-thread Python p50 elapsed | 6-45 ms | 11.29 |  | held | Review | 003ed16 / 25B |
 | 370 | E33 | B21 native p50 elapsed | 0.35-5.0 ms | 2.77 |  | held | Review | 003ed16 / 25B |
+| 371 | E34 | G01 70 healthy: mean packed first-wave contacts - 35 | 0.10-3.50 | 6.171 |  | missed | Review | e1dad2c / 25C |
+| 372 | E34 | G02 70 healthy: packed / spread contacts, same flow | 0.72-0.96 | 0.990 |  | missed | Review | e1dad2c / 25C |
+| 373 | E34 | G03 92 healthy: mean packed contacts - 46 | 0.10-4.0 | 7.815 |  | missed | Review | e1dad2c / 25C |
+| 374 | E34 | G04 70 primary loss: packed - C0 contacts | -1.0 to +4.0 | 4.986 |  | missed | Review | e1dad2c / 25C |
+| 375 | E34 | T01 70 healthy: hottest-host utilization packed / C0 | 0.955-1.010 | 0.973 |  | held | Review | e1dad2c / 25C |
+| 376 | E34 | T02 70 primary loss: the same ratio | 0.89-1.00 | 0.954 |  | held | Review | e1dad2c / 25C |
+| 377 | E34 | T03 70 healthy: mean p99 packed / spread | 0.90-1.12 | 1.005 |  | held | Review | e1dad2c / 25C |
+| 378 | E34 | T04 70 healthy: repair / first-wave contacts, packed | 0.35-0.90 | 0.595 |  | held | Review | e1dad2c / 25C |
 
 \* The review set the size intervals before the sizes were measured; the sizes were measured before E13.md was committed, in the same commit.
 
-**Totals of evaluated predictions: 370, of which 277 held and 93 missed.** Rows 350-370 are 25B (B01-B21 quoted from Astra's 25B directive, registered at 003ed16 before measurement, category Review): 20 held, 1 missed. Rows 311-349 are 25A (E27 quoted from 24F, the 25A and overnight forecasts quoted from Astra, category Review). Descriptive (not counted): N04, N06 (a cell seen before registration), D1-D3 (a laptop preview of the runner measurement). Not evaluated: N07 (no host-row trace), N13 (gated off: E30 gate failed), N14 (optional, not run). Rows 308-310 are the AUDIT-24F boundary forecasts (quoted from the 24F follow-up, category Review): 3 held. The original 24F directive's 23 forecasts are not registered here: that file was never received. Rows 239-290 are the 24 Dec round (24D): 37 held, 15 missed. Rows 291-307 are 24E (forecasts quoted from the directive, category Review): 17 held, 0 missed. Code facts (A1-A3, X1) and the regression invariant R1 are not counted.
+**Totals of evaluated predictions: 378, of which 281 held and 97 missed.** Rows 371-378 are 25C (G01-G04 and T01-T04 quoted from Astra's 25C cover, registered at e1dad2c before any production geometry or trace, category Review): 4 held, 4 missed. Rows 350-370 are 25B (B01-B21 quoted from Astra's 25B directive, registered at 003ed16 before measurement, category Review): 20 held, 1 missed. Rows 311-349 are 25A (E27 quoted from 24F, the 25A and overnight forecasts quoted from Astra, category Review). Descriptive (not counted): N04, N06 (a cell seen before registration), D1-D3 (a laptop preview of the runner measurement). Not evaluated: N07 (no host-row trace), N13 (gated off: E30 gate failed), N14 (optional, not run). Rows 308-310 are the AUDIT-24F boundary forecasts (quoted from the 24F follow-up, category Review): 3 held. The original 24F directive's 23 forecasts are not registered here: that file was never received. Rows 239-290 are the 24 Dec round (24D): 37 held, 15 missed. Rows 291-307 are 24E (forecasts quoted from the directive, category Review): 17 held, 0 missed. Code facts (A1-A3, X1) and the regression invariant R1 are not counted.
 - Rows 1-115: 89 held.
 - This round's rows 116-238: 81 of 123 held. They cover E13h, E15, E16, E17 (with its capped run), E18 and E19, with Astra's predictions marked Review.
 - Most of this round's misses are results better than predicted: E17's CPU savings, E13h's timings and E15's dev gain.

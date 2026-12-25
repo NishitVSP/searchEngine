@@ -210,10 +210,10 @@ def audit(pairs, h, lost, packed):
             "base_contacts": contacts([orig[j % 2] for j in range(len(rows))])}
 
 
-def geometry(out):
+def geometry(out, hs=None):
     import e29_fleet as F
     res = {"H": {}}
-    for H in HS:
+    for H in ([int(x) for x in hs.split(",")] if hs else HS):
         h = H // 2
         p24, free = e24_pairs(H)
         rg = ring(N, h)

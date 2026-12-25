@@ -100,6 +100,10 @@ def claim_list():
          "25B: highest transfer factor at which 46 hosts keep the 1 s p99 (center)"),
         ("e33-native-p50", "runs/phase25b/summary.json", ["e33", "B21"], "ms", 0,
          "25B: native selector features + one-thread LightGBM + choose, p50 elapsed"),
+        ("e34-geometry-valid", "runs/phase25c/summary.json", ["geometry", "all_feasible_and_valid"], "bool", 0,
+         "25C: every fleet size 46-100, healthy and each one-host loss, both packers feasible and valid"),
+        ("e34-pack-vs-spread", "runs/phase25c/summary.json", ["forecasts", "G02"], "ratio", 0,
+         "25C: 70-host healthy first-wave contacts, flow-pack / spread (packing retired: needed <= .90)"),
     ]
 
 
@@ -442,6 +446,18 @@ def checks_25b():
                     "stored E29 lost-host cell", True, output=buf.getvalue().strip().splitlines()[-1])
     except Exception as e:  # noqa: BLE001
         ok &= check("25B: replay checks", False, error=repr(e)[:300])
+    try:
+        import io
+        import contextlib
+        import test_e34
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            test_e34.P.check_small()
+            test_e34.production(46)
+        ok &= check("25C: survivor_plan vs brute force (1,700 cases); 46-host production schedules, healthy and every loss",
+                    True, output=buf.getvalue().strip().splitlines()[-1])
+    except Exception as e:  # noqa: BLE001
+        ok &= check("25C: schedule checks", False, error=repr(e)[:300])
     return ok
 
 

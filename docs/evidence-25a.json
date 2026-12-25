@@ -1,5 +1,5 @@
 {
- "generated_at_commit": "003ed167126504456d034900345036255e0f9417",
+ "generated_at_commit": "e1dad2cc081af27c6b821499c6cc29175a27b150",
  "note": "expected = the value at generation time; sha256 of the source file",
  "claims": [
   {
@@ -404,6 +404,32 @@
    "units": "ms",
    "tolerance": 0,
    "description": "25B: native selector features + one-thread LightGBM + choose, p50 elapsed"
+  },
+  {
+   "id": "e34-geometry-valid",
+   "file": "runs/phase25c/summary.json",
+   "sha256": "2637ef001aaa122b3de0fd89998937684968aca4193db13bfbb6288326d8ca56",
+   "path": [
+    "geometry",
+    "all_feasible_and_valid"
+   ],
+   "expected": true,
+   "units": "bool",
+   "tolerance": 0,
+   "description": "25C: every fleet size 46-100, healthy and each one-host loss, both packers feasible and valid"
+  },
+  {
+   "id": "e34-pack-vs-spread",
+   "file": "runs/phase25c/summary.json",
+   "sha256": "2637ef001aaa122b3de0fd89998937684968aca4193db13bfbb6288326d8ca56",
+   "path": [
+    "forecasts",
+    "G02"
+   ],
+   "expected": 0.9900377877018206,
+   "units": "ratio",
+   "tolerance": 0,
+   "description": "25C: 70-host healthy first-wave contacts, flow-pack / spread (packing retired: needed <= .90)"
   }
  ]
 }

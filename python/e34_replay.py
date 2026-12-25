@@ -28,6 +28,10 @@ def schedules(H, lost):
         orig, packed, _ = P.survivor_plan(pairs, h, lost, True)
         _, spread, _ = P.survivor_plan(pairs, h, lost, False)
         _SCHED[key] = {"C0": [orig[0], orig[1]], "spread": spread, "packed": packed}
+        if N >= h * h:                                  # E29's rotation, a fourth control where legal
+            import e29_fleet as F
+            copies, plan = F.make_plan(N, h, rotate=True)
+            _SCHED[key]["rotation"] = plan if lost is None else F.lost_host_plan(plan, copies, lost)
     return _SCHED[key]
 
 
@@ -51,7 +55,8 @@ def cell(spec):
     done, busy = ER.waves(times, first, rms, rows, rids, smt, spec.get("outside_ms", 0.0))
     coord = np.array([T["coord_ms"][i] for i in ids]) / 1e3
     oneway = np.array([T["oneway_ms"][i] for i in ids]) / 1e3
-    parts = [[x / 1e3 for x in T["gpu_ms"][i]] for i in ids]
+    gpu = T["gpu_ms"] if spec.get("transfer", "full") == "full" else T["gpu_ms_none"]
+    parts = [[x / 1e3 for x in gpu[i]] for i in ids]
     cache = spec.get("cache", 0.40)
     workers = QA.workers_at(rate, cache)
     billed = spec.get("billed", 12)
@@ -72,7 +77,7 @@ def cell(spec):
     rho_c = float(rate * coord.mean() / workers); rho_g = float(rate * sum(sum(p) for p in parts) / len(parts) / (billed - 1))
     p99, jp99 = nr(s, .99), nr(judge, .99)
     ok = bool(np.all(np.isfinite(final))) and util < 1 and rho_c < 1 and rho_g < 1 and not growing and jp99 < 250 and p99 <= 1000
-    return {k: spec.get(k) for k in ("hosts", "seed", "rate", "schedule", "lost", "mult", "smt", "outside_ms", "billed", "scenario", "arm")} | {
+    return {k: spec.get(k) for k in ("hosts", "seed", "rate", "schedule", "lost", "mult", "smt", "outside_ms", "billed", "scenario", "arm", "transfer", "cache")} | {
         "parents": len(ids), "p50": nr(s, .5), "p95": nr(s, .95), "p99": p99, "first_p50": nr(fs, .5), "first_p95": nr(fs, .95),
         "first_p99": nr(fs, .99), "judge_p99": jp99, "max_host_util": util, "mean_busy_s": sum(busy) / len([b for b in busy if b > 0]),
         "rho_coord": rho_c, "rho_gpu": rho_g, "growing": growing, "passes": bool(ok),
@@ -98,6 +103,12 @@ def plan_cells(traces, plan, primary_loss, sens_loss):
                 cells.append(base | {"seed": sd, "schedule": sc})
                 cells.append(base | {"seed": sd, "schedule": sc, "mult": mA, "scenario": "A"})
                 cells.append(base | {"seed": sd, "schedule": sc, "lost": sens_loss})
+    elif plan == "loads":                     # nominal 52 hosts at 90 misses/s (9 billed); stress 92 at 140 (15 billed)
+        for H, rate, billed, extra in ((52, 90.0, 9, {}), (92, 140.0, 15, {"cache": 0.30, "smt": 1.15, "transfer": "none"})):
+            for lost in (None, 0):
+                for sd in CONFIRM:
+                    for sc in S3 + (("rotation",) if N >= (H // 2) ** 2 else ()):
+                        cells.append(base | {"hosts": H, "rate": rate, "billed": billed, "seed": sd, "schedule": sc, "lost": lost} | extra)
     elif plan == "sens":                      # paired 5 and 20 ms outside delay; SMT 1.0 on the nominal 70-host row
         for sd in CONFIRM:
             for sc in S3:

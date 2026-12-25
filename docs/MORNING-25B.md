@@ -30,4 +30,10 @@ network. It is not a measured 100B service.
 - **Money and jobs:** $0 spent. No job is live.
 - **Reviewer check:** `python3 scripts/verify.py --claims-only`.
 
+**25C (E34), run after the 25B report.** At every fleet size from 46 to 100 hosts, healthy or with any one host lost,
+the flow construction equalizes first-wave counts on the real placement. It brings no latency gain. Packing saves 1% of
+contacts (it needed 10%), and flow balance helps utilization but not p99. So C0, alternating banks with redirection, stays.
+G01-G04 missed and T01-T04 held, so the ledger is now 378 evaluated, 281 held, 97 missed. Report:
+[DECISION-REPORT-25C.md](../DECISION-REPORT-25C.md).
+
 Full report: [DECISION-REPORT-25B.md](../DECISION-REPORT-25B.md).
