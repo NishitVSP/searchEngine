@@ -1,0 +1,129 @@
+{
+ "round": "25C",
+ "registered_utc": "2026-12-25T18:30Z",
+ "parent_commit": "f710c71",
+ "directive": "docs/astra-directive-2026-12-25b.md (cover \u00a73)",
+ "time_gate": {
+  "remaining_min_at_start": 342,
+  "required_min": 120,
+  "branch": "geometry + conditional trace replay"
+ },
+ "prerequisites": {
+  "25B_report_frozen": "f710c71",
+  "Q160_traces": "U-Q (promoted exact path), REP-Q, 980-way join digest d4f8b6a0..."
+ },
+ "forecasts": [
+  {
+   "id": "G01",
+   "kind": "deterministic",
+   "quantity": "70 healthy: mean packed first-wave contacts minus 35, one complete cycle",
+   "lo": 0.1,
+   "hi": 3.5
+  },
+  {
+   "id": "G02",
+   "kind": "deterministic",
+   "quantity": "70 healthy: mean first-wave contacts packed / spread, same flow",
+   "lo": 0.72,
+   "hi": 0.96
+  },
+  {
+   "id": "G03",
+   "kind": "deterministic",
+   "quantity": "92 healthy: mean packed first-wave contacts minus 46",
+   "lo": 0.1,
+   "hi": 4.0
+  },
+  {
+   "id": "G04",
+   "kind": "deterministic",
+   "quantity": "70 primary failure: mean packed minus mean redirected-bank (C0) contacts",
+   "lo": -1.0,
+   "hi": 4.0
+  },
+  {
+   "id": "T01",
+   "kind": "trace simulation",
+   "quantity": "70 healthy: hottest-host utilization packed / C0, mean over confirmation seeds",
+   "lo": 0.955,
+   "hi": 1.01
+  },
+  {
+   "id": "T02",
+   "kind": "trace simulation",
+   "quantity": "70 primary failure: the same ratio",
+   "lo": 0.89,
+   "hi": 1.0
+  },
+  {
+   "id": "T03",
+   "kind": "trace simulation",
+   "quantity": "70 healthy: mean through-judge p99 packed / spread, if both stable and complete",
+   "lo": 0.9,
+   "hi": 1.12
+  },
+  {
+   "id": "T04",
+   "kind": "trace simulation",
+   "quantity": "70 healthy: mean repair contacts / mean first-wave contacts, packed, 40 repairs",
+   "lo": 0.35,
+   "hi": 0.9
+  }
+ ],
+ "fixed": {
+  "H": [
+   46,
+   52,
+   54,
+   60,
+   62,
+   70,
+   72,
+   76,
+   80,
+   84,
+   88,
+   92,
+   96,
+   100
+  ],
+  "placement": "e24_place.plan, planning sizes, 10 GB reserve, no coordinator offload",
+  "primary_loss": "lowest-ID host with maximum physical lexical ownership (geometry only)",
+  "sensitivity_loss": "highest-ownership opposite-bank host",
+  "primary": {
+   "hosts": 70,
+   "rate": 120,
+   "billed": 12,
+   "active": 11,
+   "cache": 0.4,
+   "smt": 1.31,
+   "transfer": "full",
+   "repairs": 40,
+   "trace": "U-Q + REP-Q",
+   "g": 1.0
+  },
+  "seeds": {
+   "screen": [
+    34101,
+    34102,
+    34103
+   ],
+   "confirm": [
+    34201,
+    34202,
+    34203,
+    34204,
+    34205
+   ]
+  },
+  "acceptance": {
+   "packing": ">=10% fewer mean first-wave contacts than spread; mean p99 <= 1.05 x spread; no new failing seed; no bill increase",
+   "flow": ">=2% lower hottest-host utilization than C0; stable complete candidate; >=5% lower mean p99 among stable cells or pass where C0 fails"
+  }
+ },
+ "ledger_start": {
+  "evaluated": 370,
+  "held": 277,
+  "missed": 93
+ }
+}
