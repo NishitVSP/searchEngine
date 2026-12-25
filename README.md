@@ -26,12 +26,12 @@ After an update to that page (crawler parse, then build, then swap), the same qu
 |---|---|---|
 | Index | one 104,938,071-page FineWeb shard, built on free runners | 953 such shards for 100B pages |
 | Relevance (MiniLM judge over routed BM25, Q+3/160) | v1 dev MRR@10 .352, DL19 .713, DL20 .666 (14 shards, 8.8M passages); DL21 .632, DL22 .467 (138.4M passages) | not extrapolated to the open web |
-| Shard CPU and reads | per-query K sweeps on 4-vCPU runners | AX102 hosts |
+| Shard CPU and reads | the full priced request (router inputs, domain, certified shallow pass, hybrid proof and retry, reply) on 4-vCPU runners, two machines: 11.5 ms per shard search, 8.2 ms with the router's stored bounds reused (25B, exact on every request) | AX102 hosts |
 | Judge | per-request service on a laptop RTX 3050 | GEX45 GPUs |
 | Bill at 50 q/s | | $26,697/month (46 index hosts + 7 judge GPUs); $29,935 with 30% cache; combined stress needs the Q+1 route, $28,768 (50 + 9) |
-| Latency | live 14-shard path with the real judge (8.8M passages, one laptop): p99 0.29-0.51 s at 5 requests/s with the priced fp16 judge; local loopback API p95 0.78 ms (256 pages) | simulated end-to-end p99 at 46 hosts: 0.23-0.26 s in one CPU view, 6-16 s in the other (see the scope note) |
+| Latency | live 14-shard path with the real judge (8.8M passages, one laptop): p99 0.29-0.51 s at 5 requests/s with the priced fp16 judge; local loopback API p95 0.78 ms (256 pages) | simulated through-judge p99 at 46 hosts from measured per-request traces: ≤ 0.51 s across the 59-61 misses/s band if an AX102 core matches the runner's CPU (g = 1); 46 hosts keep 1 s up to g = 1.24 (see the scope note) |
 
-**Scope note: burst latency.** The bill sizes index CPU at the 2× design peak. Under the cost model's view A that leaves no queueing headroom: the fleet runs at 99.9% of its CPU at the peak. A per-host queue simulation (E29, [DECISION-REPORT-25A.md](DECISION-REPORT-25A.md)) then gives multi-second p99s at 46 hosts; a 1 s end-to-end p99 needs 54 hosts (+$2,937/month). Under view B, 46 hosts reach 0.23-0.26 s. End-to-end latency at 100B is unmeasured.
+**Scope note: burst latency.** 25B ([DECISION-REPORT-25B.md](DECISION-REPORT-25B.md)) measured what one shard search actually costs on the production-size shard and removed redundant bound computation: 9.2 core-seconds per cache miss instead of 12.4, with identical results. Replaying those per-request costs through the two-wave queue model (40 repairs per miss, the guarded judge) gives 46+7 a through-judge p99 of at most 0.51 s at 59-61 misses/s, but only if an AX102 core does the runner's work within 1.24× its CPU time; the historical view A corresponds to 1.30×, where 48 hosts are needed ($27,431). One lost index host still fails the judge-stage limit at 46. End-to-end latency at 100B is unmeasured.
 
 The index and judge counts above exclude the ancillary roles (coordinators, builders, backups) that the bill also prices ([COSTS.md](COSTS.md), [cost_model.py](cost_model.py), [docs/calculator.html](docs/calculator.html)).
 

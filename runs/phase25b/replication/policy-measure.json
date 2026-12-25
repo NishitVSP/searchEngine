@@ -1,0 +1,1 @@
+{"queries": 1000, "route_or_budget_mismatches": 0, "no_features": 0, "thread_ms_mean": 0.268248665, "thread_ms_p50": 0.2257735, "process_ms_mean": 0.268498613, "wall_ms_mean": 0.27399609999999996, "lightgbm": "4.7.0", "numpy": "2.5.5"}

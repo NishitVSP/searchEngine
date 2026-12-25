@@ -339,10 +339,31 @@ Key to the "Category" column: **E10** = the original matched-substitution method
 | 347 | E28 | R4 recall@160 delta vs best cheap control, locked 400 | -.008 to +.010 | .0000 |  | held | Review | abf022b / 25A.6 |
 | 348 | 25A live | L1 p99 / median client time at 2 misses/s, real 160 path, three runs | 1.2-6.0× | 4.53 / 3.21 / 3.23 |  | held | Review | abf022b / 25A.6 |
 | 349 | 25A live | L2 share within 1 s at 5 misses/s, errors included | .85-1.00 | .000 (×3) |  | missed | Review | abf022b / 25A.6 |
+| 350 | E31 | B01 R shard CPU per request, primary | 8.5-18.0 ms | 11.506 |  | held | Review | 003ed16 / 25B |
+| 351 | E31 | B02 R 4-worker / 1-worker CPU per request | 0.92-1.40 | 1.215 |  | held | Review | 003ed16 / 25B |
+| 352 | E31 | B03 R throughput 4 vs 1 worker | 1.65-3.85× | 1.946 |  | held | Review | 003ed16 / 25B |
+| 353 | E31 | B04 R share with a no-floor retry | 0-3.0% | 0.5% |  | held | Review | 003ed16 / 25B |
+| 354 | E31 | B05 S/R shard CPU | 0.76-0.99 | .841 |  | held | Review | 003ed16 / 25B |
+| 355 | E31 | B06 U/R shard CPU | 0.60-0.93 | .712 |  | held | Review | 003ed16 / 25B |
+| 356 | E31 | B07 U/S shard CPU | 0.73-1.00 | .847 |  | held | Review | 003ed16 / 25B |
+| 357 | E31 | B08 U/R physical read bytes per request | 0.70-1.08 | 1.002 |  | held | Review | 003ed16 / 25B |
+| 358 | E31 | B09 U/R service p99, 4 workers (median of rounds) | 0.65-1.12 | 1.072 |  | held | Review | 003ed16 / 25B |
+| 359 | E31 | B10 U/R shard CPU, independent runner | 0.60-0.96 | .706 |  | held | Review | 003ed16 / 25B |
+| 360 | E31 | B11 R joined work, g=1 | 9.0-18.5 core-s | 12.378 |  | held | Review | 003ed16 / 25B |
+| 361 | E31 | B12 U joined work, g=1 | 7.0-14.5 core-s | 9.223 |  | held | Review | 003ed16 / 25B |
+| 362 | E31 | B13 U/R joined work | 0.66-0.96 | .745 |  | held | Review | 003ed16 / 25B |
+| 363 | E31 | B14 U 2,615 / 2,906 MiB read bytes per request | 0.97-1.35 | 1.055 |  | held | Review | 003ed16 / 25B |
+| 364 | E31d | B15 smallest passing count, R, g=1, 60/s, healthy | 46-56 | 50 |  | held | Review | 003ed16 / 25B |
+| 365 | E31d | B16 same for U, A-anchored | 46-56 | 48 |  | held | Review | 003ed16 / 25B |
+| 366 | E32 | B17 share switched to Q, 46 hosts | 0.01-0.35 | .280 |  | held | Review | 003ed16 / 25B |
+| 367 | E32 | B18 p99 / better matched control | 0.58-1.03 | .842 |  | held | Review | 003ed16 / 25B |
+| 368 | E33 | B19 default Python p50 process CPU / p50 elapsed | 0.90-6.0 | 9.15 |  | missed | Review | 003ed16 / 25B |
+| 369 | E33 | B20 single-thread Python p50 elapsed | 6-45 ms | 11.29 |  | held | Review | 003ed16 / 25B |
+| 370 | E33 | B21 native p50 elapsed | 0.35-5.0 ms | 2.77 |  | held | Review | 003ed16 / 25B |
 
 \* The review set the size intervals before the sizes were measured; the sizes were measured before E13.md was committed, in the same commit.
 
-**Totals of evaluated predictions: 349, of which 257 held and 92 missed.** Rows 311-349 are 25A (E27 quoted from 24F, the 25A and overnight forecasts quoted from Astra, category Review). Descriptive (not counted): N04, N06 (a cell seen before registration), D1-D3 (a laptop preview of the runner measurement). Not evaluated: N07 (no host-row trace), N13 (gated off: E30 gate failed), N14 (optional, not run). Rows 308-310 are the AUDIT-24F boundary forecasts (quoted from the 24F follow-up, category Review): 3 held. The original 24F directive's 23 forecasts are not registered here: that file was never received. Rows 239-290 are the 24 Dec round (24D): 37 held, 15 missed. Rows 291-307 are 24E (forecasts quoted from the directive, category Review): 17 held, 0 missed. Code facts (A1-A3, X1) and the regression invariant R1 are not counted.
+**Totals of evaluated predictions: 370, of which 277 held and 93 missed.** Rows 350-370 are 25B (B01-B21 quoted from Astra's 25B directive, registered at 003ed16 before measurement, category Review): 20 held, 1 missed. Rows 311-349 are 25A (E27 quoted from 24F, the 25A and overnight forecasts quoted from Astra, category Review). Descriptive (not counted): N04, N06 (a cell seen before registration), D1-D3 (a laptop preview of the runner measurement). Not evaluated: N07 (no host-row trace), N13 (gated off: E30 gate failed), N14 (optional, not run). Rows 308-310 are the AUDIT-24F boundary forecasts (quoted from the 24F follow-up, category Review): 3 held. The original 24F directive's 23 forecasts are not registered here: that file was never received. Rows 239-290 are the 24 Dec round (24D): 37 held, 15 missed. Rows 291-307 are 24E (forecasts quoted from the directive, category Review): 17 held, 0 missed. Code facts (A1-A3, X1) and the regression invariant R1 are not counted.
 - Rows 1-115: 89 held.
 - This round's rows 116-238: 81 of 123 held. They cover E13h, E15, E16, E17 (with its capped run), E18 and E19, with Astra's predictions marked Review.
 - Most of this round's misses are results better than predicted: E17's CPU savings, E13h's timings and E15's dev gain.

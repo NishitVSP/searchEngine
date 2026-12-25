@@ -1,0 +1,43 @@
+{
+ "model": "ranker",
+ "threads": "default",
+ "round": 0,
+ "requests": 1000,
+ "process_threads": [
+  35,
+  35
+ ],
+ "wall_ms": {
+  "p50": 15.425047,
+  "p95": 21.0948948,
+  "mean": 16.511527857
+ },
+ "process_ms": {
+  "p50": 141.15886749999999,
+  "mean": 144.69142901299998
+ },
+ "thread_ms": {
+  "p50": 14.360595,
+  "mean": 15.341661801999999
+ },
+ "process_over_elapsed_p50": 9.151276329984602,
+ "whole_run": {
+  "wall_s": 16.643192649,
+  "process_s": 145.77966781
+ },
+ "phases_wall_ms_p50": {
+  "features": 14.297902,
+  "array": 0.221221,
+  "predict": 0.46209449999999996,
+  "choose": 0.16385349999999999
+ },
+ "phases_process_ms_p50": {
+  "features": 135.0797045,
+  "array": 0.21165899999999999,
+  "predict": 0.477043,
+  "choose": 0.1531035
+ },
+ "selection_sha256": "dd91e1dd710ee716",
+ "lightgbm": "4.7.0",
+ "numpy": "2.5.5"
+}

@@ -1,0 +1,155 @@
+{
+ "arm": "U",
+ "points": {
+  "A": [
+   {
+    "hosts": 46,
+    "worst_p99_ms": 1115.2153611503195,
+    "all_pass": false,
+    "stable": true
+   },
+   {
+    "hosts": 48,
+    "worst_p99_ms": 951.8950350526438,
+    "all_pass": true,
+    "stable": true
+   },
+   {
+    "hosts": 50,
+    "worst_p99_ms": 830.7869657357969,
+    "all_pass": true,
+    "stable": true
+   },
+   {
+    "hosts": 52,
+    "worst_p99_ms": 741.0782625762522,
+    "all_pass": true,
+    "stable": true
+   },
+   {
+    "hosts": 54,
+    "worst_p99_ms": 675.6202214662608,
+    "all_pass": true,
+    "stable": true
+   },
+   {
+    "hosts": 56,
+    "worst_p99_ms": 606.3969378212732,
+    "all_pass": true,
+    "stable": true
+   },
+   {
+    "hosts": 58,
+    "worst_p99_ms": 564.6359504067959,
+    "all_pass": true,
+    "stable": true
+   },
+   {
+    "hosts": 60,
+    "worst_p99_ms": 528.3417664334706,
+    "all_pass": true,
+    "stable": true
+   }
+  ],
+  "B": [
+   {
+    "hosts": 46,
+    "worst_p99_ms": 370.8523755091164,
+    "all_pass": true,
+    "stable": true
+   },
+   {
+    "hosts": 48,
+    "worst_p99_ms": 353.2886255602534,
+    "all_pass": true,
+    "stable": true
+   },
+   {
+    "hosts": 50,
+    "worst_p99_ms": 337.09405795207203,
+    "all_pass": true,
+    "stable": true
+   },
+   {
+    "hosts": 52,
+    "worst_p99_ms": 325.4887866090712,
+    "all_pass": true,
+    "stable": true
+   },
+   {
+    "hosts": 54,
+    "worst_p99_ms": 313.1474772839056,
+    "all_pass": true,
+    "stable": true
+   },
+   {
+    "hosts": 56,
+    "worst_p99_ms": 301.40421910482473,
+    "all_pass": true,
+    "stable": true
+   },
+   {
+    "hosts": 58,
+    "worst_p99_ms": 297.43255165294613,
+    "all_pass": true,
+    "stable": true
+   },
+   {
+    "hosts": 60,
+    "worst_p99_ms": 290.93192759955855,
+    "all_pass": true,
+    "stable": true
+   }
+  ],
+  "C": [
+   {
+    "hosts": 46,
+    "worst_p99_ms": 524.8826397497055,
+    "all_pass": true,
+    "stable": true
+   },
+   {
+    "hosts": 48,
+    "worst_p99_ms": 481.12723373128574,
+    "all_pass": true,
+    "stable": true
+   },
+   {
+    "hosts": 50,
+    "worst_p99_ms": 447.33030131030205,
+    "all_pass": true,
+    "stable": true
+   },
+   {
+    "hosts": 52,
+    "worst_p99_ms": 419.5693545435688,
+    "all_pass": true,
+    "stable": true
+   },
+   {
+    "hosts": 54,
+    "worst_p99_ms": 397.3747930610898,
+    "all_pass": true,
+    "stable": true
+   },
+   {
+    "hosts": 56,
+    "worst_p99_ms": 370.57828328102005,
+    "all_pass": true,
+    "stable": true
+   },
+   {
+    "hosts": 58,
+    "worst_p99_ms": 359.85030705467125,
+    "all_pass": true,
+    "stable": true
+   },
+   {
+    "hosts": 60,
+    "worst_p99_ms": 345.41507248832204,
+    "all_pass": true,
+    "stable": true
+   }
+  ]
+ }
+}

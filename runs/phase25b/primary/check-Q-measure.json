@@ -1,0 +1,1 @@
+{"summary":{"accepted_mismatch":0,"bounds_mismatch":0,"domain_mismatch":0,"feature_mismatch":0,"first_mismatch":0,"queries":1000,"repaired_ranges":10550,"reply_json_bytes":2264784,"retried":9,"serialize_ns":17486803,"single_shard_mismatch":0,"u_bypass":0,"unproven_after_retry":0,"v_unproven":9,"v_vs_r_mismatch":0},"u_reuse_rejected":null}

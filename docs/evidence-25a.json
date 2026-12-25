@@ -1,5 +1,5 @@
 {
- "generated_at_commit": "a0e1f273c6f52ba57e28dafc4c08c74758f47f36",
+ "generated_at_commit": "003ed167126504456d034900345036255e0f9417",
  "note": "expected = the value at generation time; sha256 of the source file",
  "claims": [
   {
@@ -308,6 +308,102 @@
    "units": "queries",
    "tolerance": 0,
    "description": "E28 on the locked 400: net solved vs plain BM25/160"
+  },
+  {
+   "id": "e31-U-over-R-primary",
+   "file": "runs/phase25b/summary.json",
+   "sha256": "9d16b7d16b0a2778a2b5e314def98dd0a089829d55a2dcb95fe13143c0edd6d2",
+   "path": [
+    "e31",
+    "primary",
+    "B06"
+   ],
+   "expected": 0.7123086059597189,
+   "units": "ratio",
+   "tolerance": 0,
+   "description": "25B: shard CPU with the router's stored bounds over the current path, primary runner"
+  },
+  {
+   "id": "e31-U-over-R-replication",
+   "file": "runs/phase25b/summary.json",
+   "sha256": "9d16b7d16b0a2778a2b5e314def98dd0a089829d55a2dcb95fe13143c0edd6d2",
+   "path": [
+    "e31",
+    "replication",
+    "B06"
+   ],
+   "expected": 0.7054880631830581,
+   "units": "ratio",
+   "tolerance": 0,
+   "description": "25B: the same on the independent runner"
+  },
+  {
+   "id": "e31-exactness-mismatches",
+   "file": "runs/phase25b/summary.json",
+   "sha256": "9d16b7d16b0a2778a2b5e314def98dd0a089829d55a2dcb95fe13143c0edd6d2",
+   "path": [
+    "e31",
+    "exactness_mismatches"
+   ],
+   "expected": 0,
+   "units": "requests",
+   "tolerance": 0,
+   "description": "25B: V/R/S/U, stored-vs-direct bounds and single-shard plan+repair mismatches, both runners, all cohorts"
+  },
+  {
+   "id": "e31-joined-U",
+   "file": "runs/phase25b/summary.json",
+   "sha256": "9d16b7d16b0a2778a2b5e314def98dd0a089829d55a2dcb95fe13143c0edd6d2",
+   "path": [
+    "e31",
+    "primary",
+    "B12"
+   ],
+   "expected": 9.223488678113666,
+   "units": "core-s per miss",
+   "tolerance": 0,
+   "description": "25B: U joined work at g = 1 (953 first-wave shards + policy + 40 repairs)"
+  },
+  {
+   "id": "e31-band-U-46-C",
+   "file": "runs/phase25b/summary.json",
+   "sha256": "9d16b7d16b0a2778a2b5e314def98dd0a089829d55a2dcb95fe13143c0edd6d2",
+   "path": [
+    "bands",
+    "U-46-C",
+    "pass"
+   ],
+   "expected": 205,
+   "units": "cells of 205",
+   "tolerance": 0,
+   "description": "25B: U on 46+7 at 59-61 misses/s, five confirmation seeds, runner CPU"
+  },
+  {
+   "id": "e31-g-U-46",
+   "file": "runs/phase25b/summary.json",
+   "sha256": "9d16b7d16b0a2778a2b5e314def98dd0a089829d55a2dcb95fe13143c0edd6d2",
+   "path": [
+    "g",
+    "U-46",
+    "highest_pass"
+   ],
+   "expected": 1.24,
+   "units": "g",
+   "tolerance": 0,
+   "description": "25B: highest transfer factor at which 46 hosts keep the 1 s p99 (center)"
+  },
+  {
+   "id": "e33-native-p50",
+   "file": "runs/phase25b/summary.json",
+   "sha256": "9d16b7d16b0a2778a2b5e314def98dd0a089829d55a2dcb95fe13143c0edd6d2",
+   "path": [
+    "e33",
+    "B21"
+   ],
+   "expected": 2.7667029999999997,
+   "units": "ms",
+   "tolerance": 0,
+   "description": "25B: native selector features + one-thread LightGBM + choose, p50 elapsed"
   }
  ]
 }

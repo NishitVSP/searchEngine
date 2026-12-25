@@ -1,0 +1,5 @@
+set -euo pipefail
+export SE_POSTINGS_ADVICE=lookahead-heads SE_LOOKAHEAD_KB=32
+/home/runner/work/searchEngine/searchEngine/target/release/se e17-shard --index /home/runner/m --route /home/runner/w/q.route --ranges 64 --budget 4 --m 16 --k 160 --floor --queries /home/runner/w/warm-orig.tsv --reps 1 --only b0 --out /dev/null > /dev/null
+/usr/bin/time -f '%F %I %M %U %S %e' -o /home/runner/work/searchEngine/searchEngine/results/time-fixed4-b0-setup.txt /home/runner/work/searchEngine/searchEngine/target/release/se e17-shard --index /home/runner/m --route /home/runner/w/q.route --ranges 64 --budget 4 --m 16 --k 160 --floor --queries /home/runner/w/measure.tsv --reps 0 --only b0 --out /dev/null > /dev/null
+/usr/bin/time -f '%F %I %M %U %S %e' -o /home/runner/work/searchEngine/searchEngine/results/time-fixed4-b0.txt /home/runner/work/searchEngine/searchEngine/target/release/se e17-shard --index /home/runner/m --route /home/runner/w/q.route --ranges 64 --budget 4 --m 16 --k 160 --floor --queries /home/runner/w/measure.tsv --reps 1 --only b0 --out /home/runner/work/searchEngine/searchEngine/results/bridge-out-fixed4-b0.jsonl > /dev/null

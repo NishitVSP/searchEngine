@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "docs": 104938071,
+  "terms": 83287518,
+  "postings": 20945638674,
+  "fields": [
+    {
+      "name": "text",
+      "weight": 1.0,
+      "b": 0.4,
+      "separate": false,
+      "exact": false
+    },
+    {
+      "name": "url",
+      "weight": 10.0,
+      "b": 0.75,
+      "separate": false,
+      "exact": false
+    }
+  ],
+  "avg_field_len": [
+    367.9269792275865,
+    9.134637790321113
+  ],
+  "k1": 0.9,
+  "impact_bits": 8,
+  "score_unit": 0.059116624491149974,
+  "bytes": {
+    "doc_ids": 16744573459,
+    "impacts": 15485261435,
+    "list_meta": 2358667113,
+    "dictionary": 710006852,
+    "doc_table": 839504568
+  },
+  "bytes_per_doc": 344.37466862717537,
+  "build": {
+    "threads": 4,
+    "runs": 9,
+    "invert_seconds": 416.775009827,
+    "merge_seconds": 57.264905819,
+    "docs_per_second": 11146.854569829064
+  },
+  "doc_codec": "hybrid",
+  "origin": false,
+  "rewrite": {
+    "merge": {
+      "seconds": 523.405671304,
+      "sources": [
+        "/home/runner/big/s5idx-0",
+        "/home/runner/big/s5idx-1",
+        "/home/runner/big/s5idx-10",
+        "/home/runner/big/s5idx-11",
+        "/home/runner/big/s5idx-12",
+        "/home/runner/big/s5idx-13",
+        "/home/runner/big/s5idx-14",
+        "/home/runner/big/s5idx-15",
+        "/home/runner/big/s5idx-16",
+        "/home/runner/big/s5idx-17",
+        "/home/runner/big/s5idx-18",
+        "/home/runner/big/s5idx-19",
+        "/home/runner/big/s5idx-2",
+        "/home/runner/big/s5idx-3",
+        "/home/runner/big/s5idx-4",
+        "/home/runner/big/s5idx-5",
+        "/home/runner/big/s5idx-6",
+        "/home/runner/big/s5idx-7",
+        "/home/runner/big/s5idx-8",
+        "/home/runner/big/s5idx-9"
+      ]
+    }
+  },
+  "vectors": false
+}

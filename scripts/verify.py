@@ -86,6 +86,20 @@ def claim_list():
          "Gate D: Python feature + LightGBM time per request"),
         ("e28-locked-net", "runs/phase25a/e28/extend-t2kval.json", ["R2_net_solved_vs_plain"], "queries", 0,
          "E28 on the locked 400: net solved vs plain BM25/160"),
+        ("e31-U-over-R-primary", "runs/phase25b/summary.json", ["e31", "primary", "B06"], "ratio", 0,
+         "25B: shard CPU with the router's stored bounds over the current path, primary runner"),
+        ("e31-U-over-R-replication", "runs/phase25b/summary.json", ["e31", "replication", "B06"], "ratio", 0,
+         "25B: the same on the independent runner"),
+        ("e31-exactness-mismatches", "runs/phase25b/summary.json", ["e31", "exactness_mismatches"], "requests", 0,
+         "25B: V/R/S/U, stored-vs-direct bounds and single-shard plan+repair mismatches, both runners, all cohorts"),
+        ("e31-joined-U", "runs/phase25b/summary.json", ["e31", "primary", "B12"], "core-s per miss", 0,
+         "25B: U joined work at g = 1 (953 first-wave shards + policy + 40 repairs)"),
+        ("e31-band-U-46-C", "runs/phase25b/summary.json", ["bands", "U-46-C", "pass"], "cells of 205", 0,
+         "25B: U on 46+7 at 59-61 misses/s, five confirmation seeds, runner CPU"),
+        ("e31-g-U-46", "runs/phase25b/summary.json", ["g", "U-46", "highest_pass"], "g", 0,
+         "25B: highest transfer factor at which 46 hosts keep the 1 s p99 (center)"),
+        ("e33-native-p50", "runs/phase25b/summary.json", ["e33", "B21"], "ms", 0,
+         "25B: native selector features + one-thread LightGBM + choose, p50 elapsed"),
     ]
 
 
@@ -402,6 +416,46 @@ def local(keep=False, updates=30, requests=1000):
     return ok, timings
 
 
+def checks_25b():
+    """25B (REGISTRY-25B.md): the unit arithmetic, the two-wave replay kernel against the directive's oracle, CPU
+    conservation, failed-host remap, repair sets without duplicates, ready repairs before a simultaneous arrival, the
+    causal controller, and the stored E29 lost-host cell. Standard library only."""
+    sys.path.insert(0, str(ROOT / "python")); sys.path.insert(0, str(ROOT))
+    ok = True
+    try:
+        import e31_account as EA          # the directive's check_units runs on import
+        t = EA.unit_table()
+        good = abs(t["A_core_s"] - 16.05643) < 1e-5 and abs(t["B_core_s"] - 10.21332) < 1e-5 and \
+            abs(t["spare_margin_ms_per_shard_A"] - 0.01354) < 1e-5 and abs(t["equal_util_saving"] - 0.148148) < 1e-6
+        ok &= check("25B: unit table (A, B, 46-host break-even, 14.81% equal-utilization saving)", good,
+                    A=round(t["A_core_s"], 5), B=round(t["B_core_s"], 5))
+    except Exception as e:  # noqa: BLE001
+        ok &= check("25B: unit table", False, error=repr(e)[:300])
+    try:
+        import io
+        import contextlib
+        import e31_replay as ER
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            ER.checks_stdlib()
+        ok &= check("25B: two-wave replay kernel = directive oracle; conservation; remap; ordering; causal controller; "
+                    "stored E29 lost-host cell", True, output=buf.getvalue().strip().splitlines()[-1])
+    except Exception as e:  # noqa: BLE001
+        ok &= check("25B: replay checks", False, error=repr(e)[:300])
+    return ok
+
+
+def rust_25b():
+    """25B engine checks: V/R/S/U agree, retries exact, swapped table rejected; native E33 features unit tests."""
+    ok = True
+    for name, args in (("25B: E31 arms agree, hybrid retries exact, swapped range table rejected (cargo test)",
+                        ["cargo", "test", "--release", "-q", "-p", "se", "--test", "engine", "e31_bound_sources"]),
+                       ("25B: E33 native feature helper unit tests (cargo test)", ["cargo", "test", "--release", "-q", "-p", "e33-native"])):
+        r = subprocess.run(args, cwd=ROOT, capture_output=True, text=True)
+        ok &= check(name, r.returncode == 0 and "test result: ok" in r.stdout, tail=(r.stdout + r.stderr).strip()[-160:])
+    return ok
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--claims-only", action="store_true")
@@ -414,10 +468,12 @@ def main():
         return write_manifest()
     t = time.time()
     ok = claims()
+    ok &= checks_25b()
     timings = {}
     if not a.claims_only:
         r = local(keep=a.keep_serving)
         ok, timings = (ok and r[0], r[1]) if isinstance(r, tuple) else (ok and r, {})
+        ok &= rust_25b()
     if a.bench:
         runs = []                 # D1: five complete fixture checks with one update each (prebuilt binary, warm)
         for i in range(5):

@@ -1,0 +1,43 @@
+{
+ "model": "credit",
+ "threads": "1",
+ "round": 1,
+ "requests": 1000,
+ "process_threads": [
+  2,
+  2
+ ],
+ "wall_ms": {
+  "p50": 11.0129845,
+  "p95": 13.259112099999998,
+  "mean": 11.576520664
+ },
+ "process_ms": {
+  "p50": 10.546975,
+  "mean": 11.103935388
+ },
+ "thread_ms": {
+  "p50": 10.547034,
+  "mean": 11.104121503999998
+ },
+ "process_over_elapsed_p50": 0.9576854484812904,
+ "whole_run": {
+  "wall_s": 11.661042079,
+  "process_s": 11.185006357
+ },
+ "phases_wall_ms_p50": {
+  "features": 10.233654999999999,
+  "array": 0.14237850000000002,
+  "predict": 0.486871,
+  "choose": 0.1110005
+ },
+ "phases_process_ms_p50": {
+  "features": 9.7788955,
+  "array": 0.1349695,
+  "predict": 0.4667205,
+  "choose": 0.106769
+ },
+ "selection_sha256": "3e0f8e3428621d6c",
+ "lightgbm": "4.7.0",
+ "numpy": "2.5.5"
+}

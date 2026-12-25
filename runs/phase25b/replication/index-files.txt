@@ -1,0 +1,9 @@
+total 35367564
+-rw-r--r-- 1 runner runner   839504568 Dec 25 17:34 docs.bin
+-rw-r--r-- 1 runner runner         317 Dec 25 17:47 e31-manifest.json
+-rw-r--r-- 1 runner runner     4808601 Dec 25 17:43 kth-200.bin
+-rw-r--r-- 1 runner runner    50931063 Dec 25 17:38 kth.bin
+-rw-r--r-- 1 runner runner        1740 Dec 25 17:34 meta.json
+-rw-r--r-- 1 runner runner 34588502007 Dec 25 17:34 postings.bin
+-rw-r--r-- 1 runner runner    22600528 Dec 25 17:47 rstats-64.bin
+-rw-r--r-- 1 runner runner   710006852 Dec 25 17:34 terms.fst

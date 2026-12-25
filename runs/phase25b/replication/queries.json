@@ -1,0 +1,10 @@
+{
+ "dataset": "msmarco-passage/dev/small",
+ "queries": 6980,
+ "qid_order_sha256": "745e717164dd2c652b82b39efffdf065eb5f65678746630398cd97d77d9e8639",
+ "warm_collisions_replaced": 0,
+ "confirm_warm_collisions_replaced": 0,
+ "measure_confirm_text_overlap": 1,
+ "spares_used": 0,
+ "ir_datasets": "0.6.3"
+}

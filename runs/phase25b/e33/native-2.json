@@ -1,0 +1,23 @@
+{
+ "round": 2,
+ "requests": 1000,
+ "wall_ms": {
+  "p50": 2.939953,
+  "p95": 3.54685,
+  "mean": 3.397990351
+ },
+ "process_ms": {
+  "p50": 2.735407,
+  "mean": 3.176289895
+ },
+ "thread_ms": {
+  "p50": 2.7354165,
+  "mean": 3.176323575
+ },
+ "phases_wall_ms_p50": {
+  "native_features": 2.1338855,
+  "predict": 0.6813560000000001,
+  "choose": 0.097401
+ },
+ "selection_sha256": "dd91e1dd710ee716"
+}

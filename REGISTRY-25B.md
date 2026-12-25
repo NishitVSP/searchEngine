@@ -160,3 +160,18 @@ in each bank and one light host.
 no-floor retry. Its 4,800/4,800 exact heads stand as measured on the 14 v1 shards with Q+1. The ≤40-repaired-shards
 guarantee of E23 requires the hybrid proof. The path priced in 25B (`se e31-bench` R/S/U) implements it: proof, a full
 no-floor rerun on failure, a recheck, and both passes charged. The live Q+1 14-shard results are not modeled Q+3 at 100B.
+
+## Results (25 Dec 2026, 18:25 UTC; details in DECISION-REPORT-25B.md)
+
+- **Runs.** Primary 51815464361 and replication 51820794884: both succeeded, both on AMD EPYC 9V45 VMs. The emitted
+  cells equal the planned cells, and no cell failed.
+- **Exactness.** Zero mismatches of every registered kind, on both runners and all three cohorts.
+- **Promotion.** U is promoted; S also qualifies. R stays as the rollback switch.
+- **Forecasts.** B01-B18, B20 and B21 held; **B19 missed** (9.15 against 0.90-6.0). The ledger goes to 370 evaluated,
+  277 held, 93 missed.
+- **E32.** Triggered (U fails 46 under the A anchor). Not retained: it fails the judge-stage gate on every seed,
+  narrows 28% of requests and exceeds the quality limits.
+- **E33.** The engineering gate passes: native p50 2.77 ms, with identical selections on 1,050 requests.
+- **Deviations.** An accidental partial MS MARCO download on the laptop, stopped and deleted, never used. Two E33 rounds
+  overlapped a build; they are kept, labelled and rerun. The 16-lane sensitivity, the three-coordinator E32 variant and
+  the per-query E32 quality replay were not run.

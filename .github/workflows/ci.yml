@@ -31,4 +31,4 @@ jobs:
       # the calculator page and PLAN.md's tables are generated from the model: they must be current
       - run: python -B python/calculator.py && python -B python/plan_cost.py && git diff --exit-code docs/calculator.html PLAN.md
       - run: python -B python/verify_sources.py   # 25A: committed directive copies restore the original digests
-      - run: python -B python/test_e27.py && python -B python/e28_overtake.py && python -B python/e29_fleet.py checks && python -B python/queue25a.py check && python -B python/e30_evidence.py checks   # 25A synthetic checks
+      - run: python -B python/test_e27.py && python -B python/e28_overtake.py && python -B python/e29_fleet.py checks && python -B python/queue25a.py check && python -B python/e30_evidence.py checks && python -B python/test_e31.py   # 25A and 25B synthetic checks

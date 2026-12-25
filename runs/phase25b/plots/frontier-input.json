@@ -1,0 +1,58 @@
+{
+ "selected_arm": "U",
+ "rows": [
+  {
+   "label": "Q+3/160 U 46+7 @50 (C)",
+   "cost": 26697,
+   "dev": 0.352,
+   "tested": true
+  },
+  {
+   "label": "Q+3/160 U 48+7 @50 (A)",
+   "cost": 27431,
+   "dev": 0.352,
+   "tested": true
+  },
+  {
+   "label": "Q+3/160 R 50+7 @50 (C)",
+   "cost": 28165,
+   "dev": 0.352,
+   "tested": true
+  },
+  {
+   "label": "Q+3/160 hist 54+7 @50",
+   "cost": 29634,
+   "dev": 0.352,
+   "tested": false
+  },
+  {
+   "label": "Q/160 U 46+9 @75",
+   "cost": 27300,
+   "dev": 0.3404,
+   "tested": true
+  },
+  {
+   "label": "Q/160 hist 52+9 @75",
+   "cost": 29502,
+   "dev": 0.3404,
+   "tested": false
+  },
+  {
+   "label": "Q/160 U 60+12 @100 (disk)",
+   "cost": 33341,
+   "dev": 0.3404,
+   "tested": true
+  },
+  {
+   "label": "Q/160 hist 70+12 @100",
+   "cost": 37012,
+   "dev": 0.3404,
+   "tested": false
+  }
+ ],
+ "unavailable": [
+  "Q+3/320 48+14 (two-child serving not replayed)",
+  "one index host down at 46+7 (judge-stage gate fails)"
+ ],
+ "note": "filled = band-guarded in the 25B replay at its own load; hollow = historical 25A rows (capacity or constant-work simulation)"
+}
