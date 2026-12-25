@@ -532,6 +532,78 @@ enum Cmd {
         #[arg(long)]
         out: PathBuf,
     },
+    /// E31 (25B): verify every stored range maximum of the table against its list and write the generation manifest
+    /// (DIR/e31-manifest.json) that binds the table to this index.
+    E31Manifest {
+        #[arg(long)]
+        index: PathBuf,
+        #[arg(long, default_value_t = 64)]
+        ranges: u32,
+    },
+    /// E31 exactness (untimed, one thread): per query, V/R/S/U replies compared field by field, the router's stored
+    /// bounds against the direct bounds, and the single-shard plan + repair against the tie-complete exact head.
+    E31Check {
+        #[arg(long)]
+        index: PathBuf,
+        #[arg(long)]
+        queries: PathBuf,
+        #[arg(long)]
+        route: PathBuf,
+        #[arg(long, default_value_t = 64)]
+        ranges: u32,
+        #[arg(long, default_value_t = 4)]
+        budget: u32,
+        #[arg(long)]
+        budgets: Option<PathBuf>,
+        #[arg(long, default_value_t = 4)]
+        m: usize,
+        #[arg(long, default_value_t = 160)]
+        k: usize,
+        #[arg(long)]
+        floor: bool,
+        #[arg(long)]
+        manifest: Option<PathBuf>,
+        #[arg(long)]
+        out: PathBuf,
+    },
+    /// E31 bench: one long-lived process, warm-up then one measured pass of ARM with WORKERS threads (atomic ticket),
+    /// per-request thread CPU and phase spans to OUT (TSV, ordinals only), a JSON header with process / cgroup
+    /// counters on stdout. --arrivals: one scheduled offset (s) per measured request (open loop).
+    E31Bench {
+        #[arg(long)]
+        index: PathBuf,
+        #[arg(long)]
+        queries: PathBuf,
+        #[arg(long)]
+        warm: Option<PathBuf>,
+        #[arg(long)]
+        route: PathBuf,
+        #[arg(long, default_value_t = 64)]
+        ranges: u32,
+        #[arg(long, default_value_t = 4)]
+        budget: u32,
+        #[arg(long)]
+        budgets: Option<PathBuf>,
+        #[arg(long, default_value_t = 4)]
+        m: usize,
+        #[arg(long, default_value_t = 160)]
+        k: usize,
+        #[arg(long)]
+        floor: bool,
+        #[arg(long)]
+        arm: String,
+        #[arg(long, default_value_t = 1)]
+        workers: usize,
+        #[arg(long)]
+        manifest: Option<PathBuf>,
+        #[arg(long)]
+        arrivals: Option<PathBuf>,
+        /// Per-request thread CPU only, no phase clocks.
+        #[arg(long)]
+        coarse: bool,
+        #[arg(long)]
+        out: PathBuf,
+    },
     /// 25A §5 live loop: one shard as a line server on stdin/stdout. Requests (JSON per line): {"id", "op": "shallow",
     /// "q", "route", "budget", "m", "k"}, {"id", "op": "repair", "q", "ranges", "floor", "k"} or {"id", "op": "b0", "q",
     /// "route", "budget", "k"}; one JSON reply per request, flushed, with the elapsed microseconds.
@@ -740,6 +812,56 @@ impl Mode<'_> {
 }
 
 /// Router output file: `qid<TAB>r1,r2,...` per line.
+/// E31: requests in file order with the frozen route and budget (a precomputed domain for the B0 / REPAIR proxies).
+fn e31_reqs(
+    ix: &Index,
+    queries: &Path,
+    route: &Path,
+    budget: u32,
+    budgets: Option<&Path>,
+    ranges: u32,
+    with_domain: bool,
+) -> Result<Vec<se::e31::Req>> {
+    let qs = read_queries(queries)?;
+    let routes = read_routes(route)?;
+    let mut per: HashMap<String, u32> = HashMap::new();
+    if let Some(p) = budgets {
+        for line in open_lines(p)?.lines() {
+            let line = line?;
+            if let Some((qid, b)) = line.split_once('\t') {
+                per.insert(qid.to_string(), b.trim().parse::<u32>()?);
+            }
+        }
+    }
+    let mut out = Vec::with_capacity(qs.len());
+    for (qid, q) in qs {
+        // an unrepresented query keeps the explicit empty route (an empty domain), never a default fixed route
+        let r = routes.get(&qid).cloned().unwrap_or_default();
+        anyhow::ensure!(
+            r.iter().all(|&x| x < ranges),
+            "route of {qid} names a range outside 0..{ranges}"
+        );
+        let b = *per.get(&qid).unwrap_or(&budget);
+        let dom = with_domain.then(|| ix.e17_domain(&q, ranges, b, &r));
+        out.push(se::e31::Req {
+            q,
+            route: r,
+            budget: b,
+            dom,
+        });
+    }
+    Ok(out)
+}
+
+/// E31: None when the manifest validates (U may reuse the stored bounds), else the reason it may not.
+fn e31_reuse(ix: &Index, dir: &Path, manifest: Option<&Path>) -> Result<Option<String>> {
+    let Some(p) = manifest else {
+        return Ok(Some("no manifest given".into()));
+    };
+    let m: se::e31::Manifest = serde_json::from_slice(&std::fs::read(p)?)?;
+    se::e31::validate_manifest(ix, dir, &m)
+}
+
 fn read_routes(path: &Path) -> Result<HashMap<String, Vec<u32>>> {
     let mut m = HashMap::new();
     for line in open_lines(path)?.lines() {
@@ -1926,6 +2048,215 @@ fn main() -> Result<()> {
                 zstd_dict_kb,
             )?;
             println!("{}", serde_json::to_string_pretty(&meta)?);
+        }
+        Cmd::E31Manifest { index, ranges } => {
+            let ix = Index::open(&index)?;
+            let m = se::e31::build_manifest(&ix, &index, ranges)?;
+            std::fs::write(
+                index.join("e31-manifest.json"),
+                serde_json::to_vec_pretty(&m)?,
+            )?;
+            println!("{}", serde_json::to_string(&m)?);
+        }
+        Cmd::E31Check {
+            index,
+            queries,
+            route,
+            ranges,
+            budget,
+            budgets,
+            m,
+            k,
+            floor,
+            manifest,
+            out,
+        } => {
+            use se::e31::{Arm, Opts, Phases};
+            let mut ix = Index::open(&index)?;
+            ix.opts.floor = floor;
+            let reuse = e31_reuse(&ix, &index, manifest.as_deref())?;
+            let reqs = e31_reqs(
+                &ix,
+                &queries,
+                &route,
+                budget,
+                budgets.as_deref(),
+                ranges,
+                false,
+            )?;
+            let o = Opts {
+                m,
+                k,
+                nranges: ranges,
+            };
+            let mut w = BufWriter::new(File::create(&out)?);
+            let mut sum: HashMap<&str, u64> = HashMap::new();
+            for (i, r) in reqs.iter().enumerate() {
+                let mut ph = Phases::default();
+                let mut get = |a: Arm| {
+                    ix.e31_request(
+                        &r.q,
+                        a,
+                        &r.route,
+                        r.budget,
+                        o,
+                        reuse.is_none(),
+                        None,
+                        false,
+                        &mut ph,
+                    )
+                };
+                let (v, rr, ss, uu) = (get(Arm::V)?, get(Arm::R)?, get(Arm::S)?, get(Arm::U)?);
+                let (ub_router, ub_direct) = ix.e31_bounds_pair(&r.q, ranges);
+                let (single_ok, repaired) = ix.e31_single_shard_ok(&r.q, &rr, o);
+                let t0 = se::e31::thread_ns();
+                let js = serde_json::to_vec(
+                    &serde_json::json!({"hits": rr.hits, "certs": rr.certs, "domain": rr.domain}),
+                )?;
+                let ser_ns = se::e31::thread_ns().saturating_sub(t0);
+                let same_domain =
+                    v.domain == rr.domain && rr.domain == ss.domain && ss.domain == uu.domain;
+                let same_first = v.first == rr.first
+                    && rr.first == ss.first
+                    && ss.first == uu.first
+                    && v.first_certs == rr.first_certs
+                    && rr.first_certs == ss.first_certs
+                    && ss.first_certs == uu.first_certs;
+                let same_accepted = rr.hits == ss.hits
+                    && ss.hits == uu.hits
+                    && rr.certs == ss.certs
+                    && ss.certs == uu.certs
+                    && rr.digest == ss.digest
+                    && ss.digest == uu.digest
+                    && rr.retried == ss.retried
+                    && ss.retried == uu.retried;
+                let same_feat = rr.feat == ss.feat && ss.feat == uu.feat;
+                let v_matches_r = rr.retried || (v.hits == rr.hits && v.certs == rr.certs);
+                let bounds_equal = ub_router == ub_direct;
+                for (key, bad) in [
+                    ("domain_mismatch", !same_domain),
+                    ("first_mismatch", !same_first),
+                    ("accepted_mismatch", !same_accepted),
+                    ("feature_mismatch", !same_feat),
+                    ("v_vs_r_mismatch", !v_matches_r),
+                    ("bounds_mismatch", !bounds_equal),
+                    ("single_shard_mismatch", !single_ok),
+                    ("unproven_after_retry", !rr.proof_ok),
+                    ("retried", rr.retried),
+                    ("v_unproven", !v.proof_first),
+                    ("u_bypass", uu.bypass),
+                ] {
+                    *sum.entry(key).or_default() += bad as u64;
+                }
+                *sum.entry("queries").or_default() += 1;
+                *sum.entry("serialize_ns").or_default() += ser_ns;
+                *sum.entry("reply_json_bytes").or_default() += js.len() as u64;
+                *sum.entry("repaired_ranges").or_default() += repaired as u64;
+                writeln!(
+                    w,
+                    "{}",
+                    serde_json::json!({"ord": i, "budget": r.budget, "ndomain": rr.domain.len(),
+                    "nhits": rr.hits.len(), "retried": rr.retried, "v_proof": v.proof_first, "same_domain": same_domain,
+                    "same_first": same_first, "same_accepted": same_accepted, "same_feat": same_feat, "bounds_equal": bounds_equal,
+                    "single_shard_ok": single_ok, "repaired_ranges": repaired, "serialize_ns": ser_ns, "reply_json_bytes": js.len(),
+                    "digest": format!("{:016x}", rr.digest)})
+                )?;
+            }
+            w.flush()?;
+            println!(
+                "{}",
+                serde_json::json!({"summary": sum, "u_reuse_rejected": reuse})
+            );
+        }
+        Cmd::E31Bench {
+            index,
+            queries,
+            warm,
+            route,
+            ranges,
+            budget,
+            budgets,
+            m,
+            k,
+            floor,
+            arm,
+            workers,
+            manifest,
+            arrivals,
+            coarse,
+            out,
+        } => {
+            use se::e31::{Arm, Opts};
+            let a: Arm = arm.parse()?;
+            let t_open = Instant::now();
+            let mut ix = Index::open(&index)?;
+            ix.opts.floor = floor;
+            let reuse = e31_reuse(&ix, &index, manifest.as_deref())?;
+            let proxy = matches!(a, Arm::B0 | Arm::Repair);
+            let reqs = e31_reqs(
+                &ix,
+                &queries,
+                &route,
+                budget,
+                budgets.as_deref(),
+                ranges,
+                proxy,
+            )?;
+            let wreqs = match &warm {
+                Some(p) => e31_reqs(&ix, p, &route, budget, budgets.as_deref(), ranges, proxy)?,
+                None => Vec::new(),
+            };
+            let sched: Option<Vec<f64>> = match &arrivals {
+                Some(p) => Some(
+                    open_lines(p)?
+                        .lines()
+                        .map(|l| Ok(l?.trim().parse::<f64>()?))
+                        .collect::<Result<Vec<_>>>()?,
+                ),
+                None => None,
+            };
+            let o = Opts {
+                m,
+                k,
+                nranges: ranges,
+            };
+            let setup_s = t_open.elapsed().as_secs_f64();
+            let t_warm = Instant::now();
+            let cw0 = se::e31::process_ns();
+            if !wreqs.is_empty() {
+                se::e31::run_pass(&ix, &wreqs, a, o, reuse.is_none(), workers, None, !coarse)?;
+            }
+            let warm_cpu = se::e31::process_ns() - cw0;
+            let warm_s = t_warm.elapsed().as_secs_f64();
+            let (rows, c0, c1, wall, wcpu) = se::e31::run_pass(
+                &ix,
+                &reqs,
+                a,
+                o,
+                reuse.is_none(),
+                workers,
+                sched.as_deref(),
+                !coarse,
+            )?;
+            let mut w = BufWriter::new(File::create(&out)?);
+            writeln!(w, "{}", se::e31::ROW_HEADER)?;
+            for r in &rows {
+                writeln!(w, "{}", r.tsv())?;
+            }
+            w.flush()?;
+            let sum_thread: u64 = rows.iter().map(|r| r.thread_ns).sum();
+            println!(
+                "{}",
+                serde_json::json!({"arm": arm, "workers": workers, "requests": rows.len(), "warm_requests": wreqs.len(),
+                    "coarse": coarse, "open_loop": sched.is_some(), "m": m, "k": k, "ranges": ranges,
+                    "u_reuse_rejected": reuse, "bypass": rows.iter().filter(|r| r.bypass).count(),
+                    "retried": rows.iter().filter(|r| r.retried).count(),
+                    "unproven_first": rows.iter().filter(|r| !r.proof_first).count(),
+                    "unproven_final": rows.iter().filter(|r| !r.proof_ok).count(),
+                    "wall_ns": wall, "process_cpu_ns": c1.process_cpu_ns - c0.process_cpu_ns, "sum_request_thread_ns": sum_thread,
+                    "worker_loop_thread_ns": wcpu, "setup_s": setup_s, "warm_s": warm_s, "warm_process_cpu_ns": warm_cpu,
+                    "before": c0, "after": c1})
+            );
         }
         Cmd::E17Serve {
             index,

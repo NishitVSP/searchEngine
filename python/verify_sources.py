@@ -46,6 +46,14 @@ def main():
         good = False
     ok &= good
     print(("OK  " if good else "BAD ") + "25A extraction rule on the handoff yields the committed 24F")
+    # 25B: the frozen original after the standalone marker of the committed handoff (LF-normalized UTF-8)
+    b = original("docs/astra-directive-2026-12-25b.md").replace(b"\r\n", b"\n")
+    m25b = b"\n<!-- BEGIN FROZEN ASTRA 25B ORIGINAL -->\n"
+    orig = b.split(m25b, 1)[1] if b.count(m25b) == 1 else b""
+    good = len(orig) == 72746 and hashlib.sha256(orig).hexdigest() == \
+        "f2d30e6dccd82072d6ea3b0dec18523bc9923bf1984a4a5ceee17cb69ff567e1"
+    ok &= good
+    print(("OK  " if good else "BAD ") + "25B original after its marker", len(orig), hashlib.sha256(orig).hexdigest())
     sys.exit(0 if ok else 1)
 
 

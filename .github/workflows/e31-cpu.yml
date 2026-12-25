@@ -1,0 +1,99 @@
+name: e31-cpu
+
+# E31 (25B §3, REGISTRY-25B.md): R/S/U/V on the merged 104.9M-page shard, forked from e26-depth. mode=primary: the
+# bridge, sanity, the three primary rounds (R S U / S U R / U R S at 2,906 MiB, 4 workers), then the confirmation
+# cohort, repair proxies, the 2,615 / 2,946 MiB cells, the Q..Q+2 controls, the instrumentation fixtures and the
+# open-loop check. mode=confirm: a fresh runner, rounds U S R / R U S / S R U, the confirmation cohort and the two
+# repair proxies. Per-request rows carry ordinals only; no query text, qrels or hit lists are uploaded.
+#   gh workflow run e31-cpu -f mode=primary
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        default: "primary"
+      index_run:
+        default: "51557419962"
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 335
+    steps:
+      - run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL; df -h /
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install ir_datasets numpy lightgbm
+      - run: command -v /usr/bin/time || (sudo apt-get update && sudo apt-get install -y time)
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo build --release -q -p se
+      - uses: actions/download-artifact@v4
+        timeout-minutes: 75
+        with:
+          pattern: s5idx-*
+          path: /home/runner/big
+          run-id: ${{ inputs.index_run }}
+          github-token: ${{ github.token }}
+      - name: Prep (merge, tables, manifest, routes, policies, digests)
+        timeout-minutes: 130
+        run: mkdir -p results; echo "mode ${{ inputs.mode }} run ${{ github.run_id }} attempt ${{ github.run_attempt }}" > results/run.txt; bash scripts/e31-runner.sh prep
+      - name: Exactness (untimed)
+        timeout-minutes: 40
+        run: bash scripts/e31-runner.sh check
+      - name: Core cells
+        timeout-minutes: 100
+        run: |
+          set -euo pipefail
+          if [ "${{ inputs.mode }}" = primary ]; then
+            bash scripts/e31-runner.sh bridge
+            bash scripts/e31-runner.sh cells L-B0f4-w4,2946,B0,4,fixed4,measure V-w4,2906,V,4,Q3,measure \
+              R-w1,2906,R,1,Q3,measure S-w1,2906,S,1,Q3,measure U-w1,2906,U,1,Q3,measure \
+              R-w2,2906,R,2,Q3,measure U-w2,2906,U,2,Q3,measure \
+              R-1,2906,R,4,Q3,measure S-1,2906,S,4,Q3,measure U-1,2906,U,4,Q3,measure \
+              S-2,2906,S,4,Q3,measure U-2,2906,U,4,Q3,measure R-2,2906,R,4,Q3,measure \
+              U-3,2906,U,4,Q3,measure R-3,2906,R,4,Q3,measure S-3,2906,S,4,Q3,measure
+          else
+            bash scripts/e31-runner.sh cells U-1,2906,U,4,Q3,measure S-1,2906,S,4,Q3,measure R-1,2906,R,4,Q3,measure \
+              R-2,2906,R,4,Q3,measure U-2,2906,U,4,Q3,measure S-2,2906,S,4,Q3,measure \
+              S-3,2906,S,4,Q3,measure R-3,2906,R,4,Q3,measure U-3,2906,U,4,Q3,measure
+          fi
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e31-${{ inputs.mode }}-early
+          path: results
+          retention-days: 30
+      - name: More cells
+        timeout-minutes: 110
+        run: |
+          set -euo pipefail
+          if [ "${{ inputs.mode }}" = primary ]; then
+            bash scripts/e31-runner.sh cells R-conf,2906,R,4,Q3,confirm U-conf,2906,U,4,Q3,confirm \
+              REP-Q3,2906,REPAIR,4,Q3,measure \
+              R-2615,2615,R,4,Q3,measure S-2615,2615,S,4,Q3,measure U-2615,2615,U,4,Q3,measure \
+              R-2946,2946,R,4,Q3,measure U-2946,2946,U,4,Q3,measure \
+              B0-Q3,2906,B0,4,Q3,measure R-Q,2906,R,4,Q,measure U-Q,2906,U,4,Q,measure REP-Q,2906,REPAIR,4,Q,measure \
+              R-Q1,2906,R,4,Q1,measure U-Q1,2906,U,4,Q1,measure R-Q2,2906,R,4,Q2,measure U-Q2,2906,U,4,Q2,measure \
+              NOOP-w4,2906,NOOP,4,Q3,measure R-coarse,2906,R,4,Q3,measure,--coarse
+          else
+            bash scripts/e31-runner.sh cells R-conf,2906,R,4,Q3,confirm U-conf,2906,U,4,Q3,confirm \
+              REP-Q3,2906,REPAIR,4,Q3,measure REP-Q,2906,REPAIR,4,Q,measure
+          fi
+      - name: Open loop (primary)
+        if: inputs.mode == 'primary'
+        timeout-minutes: 45
+        continue-on-error: true
+        run: bash scripts/e31-runner.sh openloop
+      - if: always()
+        run: gzip -f results/cells/*.tsv || true; du -sh results; ls results | head -50
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e31-${{ inputs.mode }}-results
+          path: results
+          retention-days: 30

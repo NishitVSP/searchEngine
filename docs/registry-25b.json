@@ -1,0 +1,310 @@
+{
+ "round": "25B",
+ "registered_utc": "2026-12-25T16:40Z",
+ "parent_commit": "f0c7ea74822a9b2aa22df82e8fa429beafeacb1e",
+ "directive": "docs/astra-directive-2026-12-25b.md",
+ "directive_25b_original": {
+  "bytes": 72746,
+  "sha256": "f2d30e6dccd82072d6ea3b0dec18523bc9923bf1984a4a5ceee17cb69ff567e1",
+  "verified": true
+ },
+ "ledger_start": {
+  "evaluated": 349,
+  "held": 257,
+  "missed": 92
+ },
+ "forecasts": [
+  {
+   "id": "B01",
+   "quantity": "R shard CPU per request (ms)",
+   "lo": 8.5,
+   "hi": 18.0,
+   "inclusive": true,
+   "definition": "E31 primary: mean over the 1,000 qids of each qid's mean over rounds R-1..R-3 of thread CPU x the pass's process/summed-thread ratio (equivalently pass process CPU / requests)"
+  },
+  {
+   "id": "B02",
+   "quantity": "R 4-worker / 1-worker CPU per request",
+   "lo": 0.92,
+   "hi": 1.4,
+   "inclusive": true,
+   "definition": "mean(R-1..3 process CPU/req) / R-w1 process CPU/req"
+  },
+  {
+   "id": "B03",
+   "quantity": "R throughput 4 vs 1 worker",
+   "lo": 1.65,
+   "hi": 3.85,
+   "inclusive": true,
+   "definition": "median(R-1..3 requests/wall s) / R-w1 requests/wall s"
+  },
+  {
+   "id": "B04",
+   "quantity": "R share needing a no-floor retry (before the retry)",
+   "lo": 0.0,
+   "hi": 0.03,
+   "inclusive": true,
+   "definition": "share of the 1,000 qids whose R first pass fails proven_local (deterministic; checked equal across rounds)"
+  },
+  {
+   "id": "B05",
+   "quantity": "S/R shard CPU",
+   "lo": 0.76,
+   "hi": 0.99,
+   "inclusive": true,
+   "definition": "ratio of the paired means over qids (each qid: mean over its 3 rounds), primary runner"
+  },
+  {
+   "id": "B06",
+   "quantity": "U/R shard CPU",
+   "lo": 0.6,
+   "hi": 0.93,
+   "inclusive": true,
+   "definition": "as B05"
+  },
+  {
+   "id": "B07",
+   "quantity": "U/S shard CPU",
+   "lo": 0.73,
+   "hi": 1.0,
+   "inclusive": true,
+   "definition": "as B05"
+  },
+  {
+   "id": "B08",
+   "quantity": "U/R physical read bytes per completed request",
+   "lo": 0.7,
+   "hi": 1.08,
+   "inclusive": true,
+   "definition": "ratio of pass means of /proc/self/io read_bytes delta over the measured interval / requests (U-1..3 vs R-1..3); cgroup io.stat rbytes reported as a cross-check"
+  },
+  {
+   "id": "B09",
+   "quantity": "U/R service p99 at 4 workers",
+   "lo": 0.65,
+   "hi": 1.12,
+   "inclusive": true,
+   "definition": "per round, nearest-rank p99 of (finish - start) for U over that of R in the same round; median of the 3 round ratios"
+  },
+  {
+   "id": "B10",
+   "quantity": "U/R shard CPU, independent runner, primary cap",
+   "lo": 0.6,
+   "hi": 0.96,
+   "inclusive": true,
+   "definition": "as B06 on the confirm-mode runner"
+  },
+  {
+   "id": "B11",
+   "quantity": "R joined work, primary 1,000, g=1 (core-s/miss)",
+   "lo": 9.0,
+   "hi": 18.5,
+   "inclusive": true,
+   "definition": "mean over qids of (953 x (R shard CPU + policy CPU + stem-df analysis CPU) + 40 x REP-Q3 CPU) / 1000, all per qid in ms"
+  },
+  {
+   "id": "B12",
+   "quantity": "U joined work, primary 1,000, g=1 (core-s/miss)",
+   "lo": 7.0,
+   "hi": 14.5,
+   "inclusive": true,
+   "definition": "as B11 with U shard CPU"
+  },
+  {
+   "id": "B13",
+   "quantity": "U/R joined work",
+   "lo": 0.66,
+   "hi": 0.96,
+   "inclusive": true,
+   "definition": "B12 / B11"
+  },
+  {
+   "id": "B14",
+   "quantity": "U 2,615 / 2,906 MiB physical read bytes per request",
+   "lo": 0.97,
+   "hi": 1.35,
+   "inclusive": true,
+   "definition": "U-2615 read_bytes/req over mean(U-1..3) read_bytes/req"
+  },
+  {
+   "id": "B15",
+   "quantity": "smallest center-only host count passing, R, g=1, ideal pool, SMT 1.31, 60/s, seeds 7-11, healthy",
+   "lo": 46,
+   "hi": 56,
+   "inclusive": true,
+   "definition": "E31d replay (REGISTRY-25B \u00a7E31d); a miss if no count 46..56 passes"
+  },
+  {
+   "id": "B16",
+   "quantity": "same for U under the A-anchored paired scenario",
+   "lo": 46,
+   "hi": 56,
+   "inclusive": true,
+   "definition": "U per-qid joined work x (16.05643 / mean R joined work)"
+  },
+  {
+   "id": "B17",
+   "quantity": "E32 share switched to Q after warm-up, 46 hosts, 60/s",
+   "lo": 0.01,
+   "hi": 0.35,
+   "inclusive": true,
+   "definition": "mean of the five confirmation-seed fractions (31001-31005); only if E32 triggers"
+  },
+  {
+   "id": "B18",
+   "quantity": "E32 p99 / better matched timing control",
+   "lo": 0.58,
+   "hi": 1.03,
+   "inclusive": true,
+   "definition": "ratio of mean through-judge p99 over the confirmation seeds; only if E32 triggers"
+  },
+  {
+   "id": "B19",
+   "quantity": "E33 Ranker default Python p50 process CPU / p50 elapsed",
+   "lo": 0.9,
+   "hi": 6.0,
+   "inclusive": true,
+   "definition": "1,000 web calibration requests if available; else unavailable"
+  },
+  {
+   "id": "B20",
+   "quantity": "E33 Ranker single-thread Python p50 elapsed (ms)",
+   "lo": 6.0,
+   "hi": 45.0,
+   "inclusive": true,
+   "definition": "same requests"
+  },
+  {
+   "id": "B21",
+   "quantity": "E33 native features + one-thread predict + choose p50 elapsed (ms)",
+   "lo": 0.35,
+   "hi": 5.0,
+   "inclusive": true,
+   "definition": "only if triggered (Python single-thread median > 5 ms)"
+  }
+ ],
+ "workflow": ".github/workflows/e31-cpu.yml",
+ "index_run": "51557419962",
+ "planned_cells": {
+  "primary": [
+   "bridge:fixed4-b0",
+   "bridge:E21-Q3-m4",
+   "L-B0f4-w4",
+   "V-w4",
+   "R-w1",
+   "S-w1",
+   "U-w1",
+   "R-w2",
+   "U-w2",
+   "R-1",
+   "S-1",
+   "U-1",
+   "S-2",
+   "U-2",
+   "R-2",
+   "U-3",
+   "R-3",
+   "S-3",
+   "R-conf",
+   "U-conf",
+   "REP-Q3",
+   "R-2615",
+   "S-2615",
+   "U-2615",
+   "R-2946",
+   "U-2946",
+   "B0-Q3",
+   "R-Q",
+   "U-Q",
+   "REP-Q",
+   "R-Q1",
+   "U-Q1",
+   "R-Q2",
+   "U-Q2",
+   "NOOP-w4",
+   "R-coarse",
+   "open-R-0.60",
+   "open-U-0.60",
+   "open-R-0.85",
+   "open-U-0.85"
+  ],
+  "confirm": [
+   "U-1",
+   "S-1",
+   "R-1",
+   "R-2",
+   "U-2",
+   "S-2",
+   "S-3",
+   "R-3",
+   "U-3",
+   "R-conf",
+   "U-conf",
+   "REP-Q3",
+   "REP-Q"
+  ]
+ },
+ "bootstrap": {
+  "draws": 10000,
+  "seed": 31050,
+  "unit": "qid, full vector of arms and rounds kept together",
+  "interval": "2.5th-97.5th percentile"
+ },
+ "promotion": {
+  "S": "S/R <= .95 with upper 97.5% < 1.00 on primary and replication; read bytes <= 1.05 x R, p99 <= 1.10 x R, throughput loss <= 3% on both; same resource limits at 2,615 MiB on the primary",
+  "U": "U/R <= .90 and U/S <= .97 with both upper endpoints < 1.00 on each runner; same resource limits; 2,615 MiB check on the primary",
+  "prefer": "U if it qualifies, else S, else R; any exactness mismatch vetoes the affected arm"
+ },
+ "replay": {
+  "seeds_screen": [
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "seeds_confirm": [
+   31001,
+   31002,
+   31003,
+   31004,
+   31005
+  ],
+  "hosts": [
+   46,
+   48,
+   50,
+   52,
+   54,
+   56,
+   58,
+   60
+  ],
+  "peak_misses": 60,
+  "seconds": 1800,
+  "warmup_frac": 0.1,
+  "repairs": 40,
+  "repair_seed_stream": "Random(3190000 + seed)",
+  "judge": {
+   "billed": 7,
+   "active": 6,
+   "transfer": "full",
+   "judge_stage_p99_ms_max": 250
+  },
+  "through_judge_p99_ms_max": 1000,
+  "band": "59.00..61.00 by .05 on all five confirmation seeds for the cheapest screened count and its lower neighbour",
+  "scenarios": {
+   "C": "runner g=1",
+   "A": "R mean rescaled to 16.05643 core-s, the same multiplier on S and U",
+   "B": "R mean rescaled to 10.21332"
+  }
+ },
+ "e32": {
+  "trigger": "Q+3 at 46 fails the 1 s gate in C or A and both Q and Q+3 traces are valid",
+  "feedback_ms": [
+   10,
+   0,
+   50
+  ]
+ }
+}

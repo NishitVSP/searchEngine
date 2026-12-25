@@ -605,3 +605,149 @@ fn e17_huge_ties_keep_the_global_winners() {
     );
     let _ = std::fs::remove_dir_all(&out);
 }
+
+/// E31 (25B): V, R, S and U give the same domain, first pass, accepted reply and certificates on random queries
+/// (duplicated and absent terms, short and long lists, mixed stored and decoded lists, ragged last range, K above the
+/// number of hits, floors from outside the domain); the hybrid retry is exercised; every accepted reply passes the
+/// single-shard plan + repair check against the tie-complete exact head; a foreign table with identical dimensions is
+/// rejected by the manifest and U then falls back to the direct bounds with the same reply.
+#[test]
+fn e31_bound_sources_agree_and_retries_are_exact() {
+    use se::e31::{Arm, Opts, Phases};
+    let docs = corpus(4093, 71); // 4,093 documents: the last of 64 ranges is ragged
+    let (_, out) = build_index("e31", &docs, 64);
+    se::index::write_kth(&out, 10).unwrap();
+    se::index::write_kth(&out, 200).unwrap();
+    assert!(se::index::write_range_stats(&out, 64, 30).unwrap() > 0); // long lists stored, short ones decoded
+    let mut ix = Index::open(&out).unwrap();
+    ix.opts.floor = true;
+    let man = se::e31::build_manifest(&ix, &out, 64).unwrap();
+    assert_eq!(man.mismatches, 0);
+    assert!(man.verified_entries > 0 && man.verified_entries == man.lists);
+    std::fs::write(
+        out.join("e31-manifest.json"),
+        serde_json::to_vec(&man).unwrap(),
+    )
+    .unwrap();
+    assert_eq!(se::e31::validate_manifest(&ix, &out, &man).unwrap(), None);
+    let mut r = Rng(1234);
+    let (mut retried, mut checked, mut unproven_v) = (0, 0, 0);
+    for i in 0..400 {
+        let n = 1 + (r.next() % 6) as usize;
+        let mut words: Vec<String> = (0..n).map(|_| format!("w{}", r.zipf(400))).collect();
+        if i % 9 == 0 {
+            words.push(words[0].clone()); // a duplicated term
+        }
+        if i % 11 == 0 {
+            words.push("absentword".into());
+        }
+        let q = words.join(" ");
+        let mut route: Vec<u32> = (0..64).collect();
+        for j in (1..64).rev() {
+            route.swap(j, (r.next() % (j as u64 + 1)) as usize);
+        }
+        let budget = (r.next() % 9) as u32; // 0 = every range
+        for (m, k) in [(4, 160), (4, 7), (1, 3)] {
+            let o = Opts { m, k, nranges: 64 };
+            let mut ph = Phases::default();
+            let mut get = |a: Arm| {
+                ix.e31_request(&q, a, &route, budget, o, true, None, true, &mut ph)
+                    .unwrap()
+            };
+            let (v, rr, ss, uu) = (get(Arm::V), get(Arm::R), get(Arm::S), get(Arm::U));
+            assert!(!uu.bypass, "U must reuse the validated table");
+            assert_eq!(rr.domain, v.domain, "{q:?}");
+            assert_eq!(ss.domain, rr.domain, "{q:?}");
+            assert_eq!(uu.domain, rr.domain, "{q:?}");
+            assert_eq!(
+                (&rr.first, &rr.first_certs),
+                (&v.first, &v.first_certs),
+                "{q:?}"
+            );
+            assert_eq!(
+                (&ss.first, &ss.first_certs),
+                (&rr.first, &rr.first_certs),
+                "{q:?}"
+            );
+            assert_eq!(
+                (&uu.first, &uu.first_certs),
+                (&rr.first, &rr.first_certs),
+                "{q:?}"
+            );
+            assert_eq!(
+                (&ss.hits, &ss.certs, ss.retried),
+                (&rr.hits, &rr.certs, rr.retried),
+                "{q:?}"
+            );
+            assert_eq!(
+                (&uu.hits, &uu.certs, uu.retried, uu.digest),
+                (&rr.hits, &rr.certs, rr.retried, rr.digest),
+                "{q:?}"
+            );
+            assert_eq!((ss.feat, uu.feat), (rr.feat, rr.feat));
+            assert!(rr.proof_ok, "accepted replies are proven: {q:?}");
+            let (ub, direct) = ix.e31_bounds_pair(&q, 64);
+            assert_eq!(ub, direct, "{q:?}");
+            let (ok, _) = ix.e31_single_shard_ok(&q, &rr, o);
+            assert!(
+                ok,
+                "single-shard plan + repair equals the exact head: {q:?} m {m} k {k}"
+            );
+            retried += rr.retried as usize;
+            unproven_v += (!v.proof_first) as usize;
+            checked += 1;
+        }
+    }
+    assert!(checked == 1200);
+    assert!(
+        retried > 0,
+        "at least one floor-run reply must fail its local proof and be rerun"
+    );
+    assert_eq!(retried, unproven_v);
+    // a foreign table with the same dimensions: rejected, and U falls back to the direct bounds
+    let docs2 = corpus(4093, 72);
+    let (_, out2) = build_index("e31-foreign", &docs2, 64);
+    se::index::write_range_stats(&out2, 64, 30).unwrap();
+    drop(ix);
+    std::fs::copy(out2.join("rstats-64.bin"), out.join("rstats-64.bin")).unwrap();
+    let mut ix = Index::open(&out).unwrap();
+    ix.opts.floor = true;
+    let why = se::e31::validate_manifest(&ix, &out, &man).unwrap();
+    assert!(why.is_some(), "a swapped table must be rejected");
+    let o = Opts {
+        m: 4,
+        k: 160,
+        nranges: 64,
+    };
+    let mut ph = Phases::default();
+    let a = ix
+        .e31_request(
+            "w1 w2 w3",
+            Arm::U,
+            &(0..64).collect::<Vec<_>>(),
+            4,
+            o,
+            false,
+            None,
+            true,
+            &mut ph,
+        )
+        .unwrap();
+    let b = ix
+        .e31_request(
+            "w1 w2 w3",
+            Arm::S,
+            &(0..64).collect::<Vec<_>>(),
+            4,
+            o,
+            false,
+            None,
+            true,
+            &mut ph,
+        )
+        .unwrap();
+    assert!(a.bypass && !b.bypass);
+    assert_eq!((a.hits, a.certs, a.domain), (b.hits, b.certs, b.domain));
+    std::fs::remove_dir_all(out).unwrap();
+    std::fs::remove_dir_all(out2).unwrap();
+}

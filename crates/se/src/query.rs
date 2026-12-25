@@ -490,6 +490,28 @@ pub fn certified_shallow(
     floor: u32,
     st: &mut QueryStats,
 ) -> (TopK, Vec<(usize, Certificate)>) {
+    if lists.is_empty() || ndocs == 0 {
+        return (TopK::new(k), domain.iter().map(|&r| (r, None)).collect());
+    }
+    let ub = range_bounds(lists, ndocs, nranges);
+    certified_shallow_with_bounds(lists, ndocs, nranges, domain, m, k, floor, st, &ub)
+}
+
+/// E31 (25B): [`certified_shallow`] with the per-range bounds supplied by the caller (the direct [`range_bounds`]
+/// shared with the domain, or the router's verified stored maxima). `ub` must equal `range_bounds(lists, ..)`; the
+/// thresholds, heap order, ties, floor and certificate semantics are those of [`certified_shallow`].
+#[allow(clippy::too_many_arguments)]
+pub fn certified_shallow_with_bounds(
+    lists: &[(PostingList<'_>, u32)],
+    ndocs: u32,
+    nranges: u32,
+    domain: &[usize],
+    m: usize,
+    k: usize,
+    floor: u32,
+    st: &mut QueryStats,
+    ub: &[u32],
+) -> (TopK, Vec<(usize, Certificate)>) {
     let mut shallow = TopK::with_floor(m, floor);
     let mut retained = TopK::new(k);
     let mut certs = Vec::with_capacity(domain.len());
@@ -497,7 +519,6 @@ pub fn certified_shallow(
         return (retained, domain.iter().map(|&r| (r, None)).collect());
     }
     let rl = ndocs.div_ceil(nranges.max(1));
-    let ub = range_bounds(lists, ndocs, nranges);
     for &r in domain {
         if r >= ub.len() {
             continue;

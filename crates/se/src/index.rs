@@ -296,7 +296,7 @@ impl Index {
     /// the largest weight x K-th-largest impact among its lists, from the smallest table with K >= k.
     /// Each such list holds K >= k pages scoring at least that, so the k-th best score is at least
     /// that, and nothing in the true top k is skipped.
-    fn floor_of(&self, k: usize, lists: impl Iterator<Item = (u64, u32)>) -> u32 {
+    pub(crate) fn floor_of(&self, k: usize, lists: impl Iterator<Item = (u64, u32)>) -> u32 {
         if !self.opts.floor {
             return 0;
         }
@@ -362,7 +362,12 @@ impl Index {
 
     /// E17 I/O pilot option C2 (E17.md section 11): with SE_POSTINGS_ADVICE=lookahead-heads, the first
     /// SE_LOOKAHEAD_KB of every list at the start of every routed range is requested before the search starts.
-    fn prefetch_heads(&self, lists: &[(PostingList<'_>, u32)], nranges: u32, domain: &[usize]) {
+    pub(crate) fn prefetch_heads(
+        &self,
+        lists: &[(PostingList<'_>, u32)],
+        nranges: u32,
+        domain: &[usize],
+    ) {
         static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
         if !*ON
             .get_or_init(|| std::env::var("SE_POSTINGS_ADVICE").as_deref() == Ok("lookahead-heads"))
@@ -380,7 +385,7 @@ impl Index {
 
     /// E17: the query's lists (with weights) and list offsets.
     #[allow(clippy::type_complexity)]
-    fn e17_lists(&self, q: &str) -> (Vec<(PostingList<'_>, u32)>, Vec<(u64, u32)>) {
+    pub(crate) fn e17_lists(&self, q: &str) -> (Vec<(PostingList<'_>, u32)>, Vec<(u64, u32)>) {
         let mut lists = Vec::new();
         let mut offs = Vec::new();
         for (t, w) in &self.query_terms(q) {
@@ -644,6 +649,50 @@ impl Index {
             }
         }
         (ub, mass)
+    }
+
+    /// E31 (25B): checks every stored range maximum of the `nranges` table against the direct [`query::range_bounds`]
+    /// of its own list (weight 1). Returns (entries checked, mismatches, stored ranges); errors if there is no table.
+    pub fn e31_verify_rstats(&self, nranges: u32) -> Result<(usize, usize, usize)> {
+        let tb = self
+            .rstats
+            .iter()
+            .find(|t| t.ranges == nranges)
+            .context("no range-stats table for these ranges")?;
+        let len = tb.entry_len();
+        let (mut checked, mut bad) = (0usize, 0usize);
+        for i in 0..tb.lists {
+            let p = RangeStats::HEADER + i * len;
+            let off = u64::from_le_bytes(tb.map[p..p + 8].try_into().unwrap());
+            let e = RangeEntry {
+                e: &tb.map[p..p + len],
+                stored: tb.stored,
+            };
+            let l = PostingList::parse(&self.postings, off as usize, self.meta.doc_codec);
+            let ub = query::range_bounds(&[(l, 1)], self.meta.docs, nranges);
+            checked += 1;
+            if ub.len() != tb.stored || ub.iter().enumerate().any(|(r, &u)| u != e.max(r)) {
+                bad += 1;
+            }
+        }
+        Ok((checked, bad, tb.stored))
+    }
+
+    /// E31: (stored ranges, lists) of the `nranges` table, if any.
+    pub fn e31_rstats_dims(&self, nranges: u32) -> Option<(usize, usize)> {
+        self.rstats
+            .iter()
+            .find(|t| t.ranges == nranges)
+            .map(|t| (t.stored, t.lists))
+    }
+
+    /// Byte lengths of the postings, terms and docs maps (E31 generation binding).
+    pub fn e31_sizes(&self) -> (usize, usize, usize) {
+        (
+            self.postings.len(),
+            self.terms.as_fst().as_bytes().len(),
+            self.docs.len(),
+        )
     }
 
     /// Range of `doc` when the segment is cut into `nranges` equal doc-id ranges.
