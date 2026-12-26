@@ -1,0 +1,16 @@
+{
+ "queries": 1600,
+ "F21_overlap_recovered": 0.938246000169305,
+ "oracle_overlap_gain": 44334,
+ "missing_H": 47252,
+ "positive_oracle_sees_judgments": {
+  "positives_gained_over_R_domain": 110
+ },
+ "certification": {
+  "omitted_ranges_beating_true_h160": 965668,
+  "omitted_ranges_beating_T0": 986379,
+  "visited_ranges": 322971,
+  "queries_needing_more_than_5pct_extra": 1480,
+  "fraction_queries_heavy": 0.925
+ }
+}

@@ -413,3 +413,12 @@ g × 1.31 / h ≤ 1.20.
 
 The engineering follow-up within $0 is E40's cost: random-access advice on the sidecar and a bounded record scan at Q,
 registered and re-measured on a runner before any default change.
+
+## Erratum (27 Dec 2026, from the 27A price audit)
+
+- **The judge GPU price.** §2 gives "$301.26 per judge GPU". The cost model prices a GEX45 at ($249 + $1.90 IPv4) ×
+  1.20 contingency = **$301.08**, and that is the marginal figure every bill used. The 46+8 bill is unchanged:
+  $26,697.03 + $301.08 = **$26,998.11**.
+- **The 75 and 100 q/s rows.** They were derived from rounded anchors ($29,502 and $37,012). From the unrounded
+  frontier components they are **$27,299.19** (75 q/s Q, 46+9; printed $27,299.52) and **$33,341.55** (100 q/s Q, 60+12;
+  printed $33,341.20). The regression is `python/test_e45.py`.

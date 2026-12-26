@@ -1,0 +1,35 @@
+{
+ "runner_jobs": [
+  {
+   "run": 51992569628,
+   "role": "A (E42)",
+   "revision": "4a56003",
+   "cpu": "Intel Xeon Platinum 8573C",
+   "kernel": "7.0.0-1024-azure",
+   "status": "success",
+   "minutes": 114
+  },
+  {
+   "run": 51993926812,
+   "role": "B (E44 + T2)",
+   "revision": "cda5294",
+   "cpu": "AMD EPYC 9V45",
+   "status": "success",
+   "minutes": 81
+  }
+ ],
+ "retries": 0,
+ "failed_launches": 0,
+ "analysis_corrections": [
+  "e41 audit first pass counted every cap under an open threshold (need = all); aligned to the 26A convention (need = 0) before any conclusion; then all lists reproduced",
+  "e45 matched guard file names fixed by a copy step (no data change)"
+ ],
+ "not_run": [
+  "E42 served check (the E38 handler has no E arm; time)",
+  "E42 rollout/rollback check",
+  "E44 evidence reads (capacity: E13h stores ~26.7 GB more on the runner)",
+  "E43 W and K branches (skipped by construction)",
+  "E46 scheduling pilot (R gate failed)",
+  "T8-T10 (deferred)"
+ ]
+}

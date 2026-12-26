@@ -313,5 +313,143 @@
   "25D",
   "27B",
   "promotion"
- ]
+ ],
+ "results": {
+  "filled_utc": "2026-12-26",
+  "note": "appended after measurement; protocol and forecasts above unchanged",
+  "forecasts": {
+   "27A-F01": {
+    "measured": 1,
+    "status": "held",
+    "direction": ""
+   },
+   "27A-F02": {
+    "measured": 1,
+    "status": "held",
+    "direction": ""
+   },
+   "27A-F03": {
+    "measured": 0.1210709333333333,
+    "status": "held",
+    "direction": ""
+   },
+   "27A-F04": {
+    "measured": 0.9827112330261887,
+    "status": "held",
+    "direction": ""
+   },
+   "27A-F05": {
+    "measured": 1.0469734588098678,
+    "status": "missed",
+    "direction": "above"
+   },
+   "27A-F06": {
+    "measured": 0.9976476471097938,
+    "status": "missed",
+    "direction": "below"
+   },
+   "27A-F07": {
+    "measured": 1.0039838798761962,
+    "status": "held",
+    "direction": ""
+   },
+   "27A-F08": {
+    "measured": 0.9322849486441935,
+    "status": "held",
+    "direction": ""
+   },
+   "27A-F09": {
+    "measured": 0.9973649560222094,
+    "status": "missed",
+    "direction": "below"
+   },
+   "27A-F10": {
+    "measured": 1.0085200011994724,
+    "status": "held",
+    "direction": ""
+   },
+   "27A-F11": {
+    "measured": 1.0003879057653884,
+    "status": "held",
+    "direction": ""
+   },
+   "27A-F12": {
+    "measured": 25,
+    "status": "held",
+    "direction": ""
+   },
+   "27A-F13": {
+    "measured": 44,
+    "status": "missed",
+    "direction": "above"
+   },
+   "27A-F14": {
+    "measured": 1,
+    "status": "held",
+    "direction": ""
+   },
+   "27A-F15": {
+    "measured": null,
+    "status": "not triggered",
+    "direction": ""
+   },
+   "27A-F16": {
+    "measured": null,
+    "status": "not triggered",
+    "direction": ""
+   },
+   "27A-F17": {
+    "measured": 0.9843580490620497,
+    "status": "held",
+    "direction": ""
+   },
+   "27A-F18": {
+    "measured": 0.7028736,
+    "status": "held",
+    "direction": ""
+   },
+   "27A-F19": {
+    "measured": 1.2922198069399453,
+    "status": "held",
+    "direction": ""
+   },
+   "27A-F20": {
+    "measured": 0.8462848000000004,
+    "status": "held",
+    "direction": ""
+   },
+   "27A-F21": {
+    "measured": 0.938246000169305,
+    "status": "missed",
+    "direction": "above"
+   },
+   "27A-F22": {
+    "measured": 5,
+    "status": "missed",
+    "direction": "above"
+   },
+   "27A-F23": {
+    "measured": 384.5669720647038,
+    "status": "held",
+    "direction": ""
+   },
+   "27A-F24": {
+    "measured": -0.003992813935507346,
+    "status": "held",
+    "direction": ""
+   }
+  },
+  "held": 16,
+  "missed": 6,
+  "not_triggered": [
+   "27A-F15",
+   "27A-F16"
+  ],
+  "runs": {
+   "A": 51992569628,
+   "B": 51993926812,
+   "index": 51557419962
+  },
+  "spent_usd": 0
+ }
 }

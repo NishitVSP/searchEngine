@@ -1,0 +1,176 @@
+{
+ "forecasts": {
+  "27A-F01": {
+   "measured": 1,
+   "status": "held",
+   "direction": ""
+  },
+  "27A-F02": {
+   "measured": 1,
+   "status": "held",
+   "direction": ""
+  },
+  "27A-F03": {
+   "measured": 0.1210709333333333,
+   "status": "held",
+   "direction": ""
+  },
+  "27A-F04": {
+   "measured": 0.9827112330261887,
+   "status": "held",
+   "direction": ""
+  },
+  "27A-F05": {
+   "measured": 1.0469734588098678,
+   "status": "missed",
+   "direction": "above"
+  },
+  "27A-F06": {
+   "measured": 0.9976476471097938,
+   "status": "missed",
+   "direction": "below"
+  },
+  "27A-F07": {
+   "measured": 1.0039838798761962,
+   "status": "held",
+   "direction": ""
+  },
+  "27A-F08": {
+   "measured": 0.9322849486441935,
+   "status": "held",
+   "direction": ""
+  },
+  "27A-F09": {
+   "measured": 0.9973649560222094,
+   "status": "missed",
+   "direction": "below"
+  },
+  "27A-F10": {
+   "measured": 1.0085200011994724,
+   "status": "held",
+   "direction": ""
+  },
+  "27A-F11": {
+   "measured": 1.0003879057653884,
+   "status": "held",
+   "direction": ""
+  },
+  "27A-F12": {
+   "measured": 25,
+   "status": "held",
+   "direction": ""
+  },
+  "27A-F13": {
+   "measured": 44,
+   "status": "missed",
+   "direction": "above"
+  },
+  "27A-F14": {
+   "measured": 1,
+   "status": "held",
+   "direction": ""
+  },
+  "27A-F15": {
+   "measured": null,
+   "status": "not triggered",
+   "direction": ""
+  },
+  "27A-F16": {
+   "measured": null,
+   "status": "not triggered",
+   "direction": ""
+  },
+  "27A-F17": {
+   "measured": 0.9843580490620497,
+   "status": "held",
+   "direction": ""
+  },
+  "27A-F18": {
+   "measured": 0.7028736,
+   "status": "held",
+   "direction": ""
+  },
+  "27A-F19": {
+   "measured": 1.2922198069399453,
+   "status": "held",
+   "direction": ""
+  },
+  "27A-F20": {
+   "measured": 0.8462848000000004,
+   "status": "held",
+   "direction": ""
+  },
+  "27A-F21": {
+   "measured": 0.938246000169305,
+   "status": "missed",
+   "direction": "above"
+  },
+  "27A-F22": {
+   "measured": 5,
+   "status": "missed",
+   "direction": "above"
+  },
+  "27A-F23": {
+   "measured": 384.5669720647038,
+   "status": "held",
+   "direction": ""
+  },
+  "27A-F24": {
+   "measured": -0.003992813935507346,
+   "status": "held",
+   "direction": ""
+  }
+ },
+ "held": 16,
+ "missed": 6,
+ "not_triggered": [
+  "27A-F15",
+  "27A-F16"
+ ],
+ "e42": {
+  "rule5_all_groups": true,
+  "engineering_target": true,
+  "persistent_b_per_page_incl_manifest": 0.7144070048705202,
+  "chosen": "stream-random"
+ },
+ "e44_forecast_inputs": {
+  "F17": 0.9843580490620497,
+  "F18": 0.7028736,
+  "F19": 1.2922198069399453,
+  "F20": 0.8462848000000004
+ },
+ "smt": {
+  "h1": 1.3268082549779563,
+  "h2": 1.2922198069399453,
+  "identity_2c1_c2": 1.3271953036338504,
+  "common_h_valid": true
+ },
+ "w1": {
+  "U-Q3 (smt cap-one)": {
+   "user_ms": 3.374403,
+   "sys_ms": 3.008819,
+   "cpu_ms": 6.392535200999999,
+   "matched_ms": 5.62014176558335,
+   "reps": 3
+  },
+  "U-Q": {
+   "user_ms": 2.2769,
+   "sys_ms": 2.253091,
+   "cpu_ms": 4.4749861950000005,
+   "matched_ms": 4.01509773273368,
+   "reps": 3
+  },
+  "REPAIR proxy Q3": {
+   "user_ms": 17.234293,
+   "sys_ms": 4.501752,
+   "cpu_ms": 21.672341603,
+   "matched_ms": 17.838719060435213,
+   "reps": 3
+  }
+ },
+ "runs": {
+  "A": 51992569628,
+  "B": 51993926812,
+  "index": 51557419962
+ }
+}

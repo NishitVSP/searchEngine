@@ -89,7 +89,7 @@ def group(rows, n):
     agg = st.median if n >= 3 else st.mean
     g = {k: agg(r[k] for r in rows) for k in ("cpu_ratio", "read_ratio", "p99_ratio")}
     ok = all(r["same_first_wave"] and not r["U"]["oom"] and not r["T"]["oom"] and not r["U"]["unproven_final"]
-             and not r["T"]["unproven_final"] for r in rows)
+             and not r["T"]["unproven_final"] and r["U"]["mb"] > 0 and r["T"]["mb"] > 0 for r in rows)   # zeros-only counters invalidate
     return {"valid": ok, "pairs": n, **g, "rule5": ok and g["cpu_ratio"] <= 1.05 and g["read_ratio"] <= 1.05 and g["p99_ratio"] <= 1.10,
             "pairs_meeting_cpu_and_reads": sum(r["cpu_ratio"] <= 1.05 and r["read_ratio"] <= 1.05 for r in rows), "rows": rows}
 

@@ -751,6 +751,26 @@ enum Cmd {
         #[arg(long)]
         manifest: Option<PathBuf>,
     },
+    /// E43 (27A), one v1 shard: per query (qid<TAB>domain csv, the frozen route's domain) the generalized champion rule
+    /// (--sel w4 | w5 | coord) with the full known ordering; --targets adds per-target traces. JSONL to --out.
+    E43Run {
+        #[arg(long)]
+        index: PathBuf,
+        #[arg(long)]
+        queries: PathBuf,
+        #[arg(long)]
+        domains: PathBuf,
+        #[arg(long)]
+        cutoff: u32,
+        #[arg(long, default_value = "w4")]
+        sel: String,
+        #[arg(long, default_value_t = 8)]
+        send: usize,
+        #[arg(long)]
+        targets: Option<PathBuf>,
+        #[arg(long)]
+        out: PathBuf,
+    },
     /// E40 (26A): build the range-champion sidecar rc40-R.bin (one streaming pass over the table's lists).
     E40Sidecar {
         #[arg(long)]
@@ -2994,6 +3014,89 @@ fn main() -> Result<()> {
                 serde_json::json!({"queries": reqs.len(), "probe_plans": probes, "probe_mismatch": probe_bad,
                 "nonempty_by_j": {"1": nonempty[0], "4": nonempty[1], "16": nonempty[2], "open": nonempty[3], "local160": nonempty[4]},
                 "local_plan_mismatch": local_bad, "completions": comp, "completion_mismatch": comp_bad, "reuse_rejected": reuse})
+            );
+        }
+        Cmd::E43Run {
+            index,
+            queries,
+            domains,
+            cutoff,
+            sel,
+            send,
+            targets,
+            out,
+        } => {
+            let ix = Index::open(&index)?;
+            let t = Instant::now();
+            let longs = ix.e43_long_offsets(cutoff);
+            let ords: HashMap<u64, u32> = longs
+                .iter()
+                .enumerate()
+                .map(|(i, &o)| (o, i as u32))
+                .collect();
+            let tab = if sel == "coord" {
+                Some(se::e43::CoordTable::build(&ix, 64, cutoff))
+            } else {
+                None
+            };
+            let build_s = t.elapsed().as_secs_f64();
+            let s = match sel.as_str() {
+                "w4" => se::e43::Sel::Width(4),
+                "w5" => se::e43::Sel::Width(5),
+                "coord" => se::e43::Sel::Coord(tab.as_ref().unwrap()),
+                _ => anyhow::bail!("--sel w4 | w5 | coord"),
+            };
+            let qs: HashMap<String, String> = read_queries(&queries)?.into_iter().collect();
+            let mut tg: HashMap<String, Vec<u32>> = HashMap::new();
+            if let Some(p) = &targets {
+                for l in open_lines(p)?.lines() {
+                    let l = l?;
+                    let (q, ds) = l.split_once('\t').context("qid<TAB>docs")?;
+                    tg.insert(
+                        q.to_string(),
+                        ds.split(',')
+                            .filter(|x| !x.is_empty())
+                            .map(|x| x.parse())
+                            .collect::<Result<_, _>>()?,
+                    );
+                }
+            }
+            let mut w = BufWriter::new(File::create(&out)?);
+            for l in open_lines(&domains)?.lines() {
+                let l = l?;
+                let (qid, ds) = l.split_once('\t').context("qid<TAB>domain")?;
+                let dom: Vec<usize> = ds
+                    .split(',')
+                    .filter(|x| !x.is_empty())
+                    .map(|x| x.parse())
+                    .collect::<Result<_, _>>()?;
+                let q = qs.get(qid).context("query missing")?;
+                let k = ix.e43_nominate(q, 64, &dom, cutoff, &s, &ords);
+                let top: Vec<(u32, u32, u32)> = k.known.iter().take(send).copied().collect();
+                let ids: Vec<u32> = top.iter().map(|x| x.0).collect();
+                let ex: Vec<u64> = ix
+                    .e43_trace(q, 64, cutoff, &ids)
+                    .iter()
+                    .map(|v| v["exact"].as_u64().unwrap())
+                    .collect();
+                let (ub, _) = ix.range_features(q, 64);
+                let mut rec = serde_json::json!({"qid": qid, "fallback": k.fallback, "triples": k.triples, "unseen": k.unseen(send), "ub": ub,
+                    "top": top.iter().zip(&ex).map(|(x, e)| serde_json::json!([x.0, x.1, x.2, e, ix.ext_id(x.0)])).collect::<Vec<_>>()});
+                if let Some(ds) = tg.get(qid) {
+                    let rank: Vec<Option<usize>> = ds
+                        .iter()
+                        .map(|d| k.known.iter().position(|x| x.0 == *d).map(|p| p + 1))
+                        .collect();
+                    rec["targets"] = serde_json::json!({"docs": ds, "known_rank": rank, "trace": ix.e43_trace(q, 64, cutoff, ds),
+                        "known": k.known.len()});
+                }
+                writeln!(w, "{rec}")?;
+            }
+            w.flush()?;
+            println!(
+                "{}",
+                serde_json::json!({"sel": sel, "long_lists": longs.len(), "build_s": build_s,
+                "coord": tab.as_ref().map(|t| serde_json::json!({"slots": t.slots, "matched": t.matched, "deeper": t.deeper, "fringe": t.fringe_entries, "assigned": t.fifth.len()}))})
             );
         }
         Cmd::E40Sidecar { index, ranges } => {

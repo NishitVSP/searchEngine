@@ -117,6 +117,16 @@ def claim_list():
         ("e40-dl20-N-R", "runs/phase26a/e40-dl20.json", ["N-R", "mean"], "nDCG@10", 0, "26A: the same, DL20 (A17)"),
         ("e40-dev-N-C", "runs/phase26a/e40-dev.json", ["N-C", "mean"], "MRR@10", 0, "26A: need vs lower-bound ordering, dev (A18; claim retired)"),
         ("e39-pilot-L-R", "runs/phase26a/e39-pilot.json", ["L-R", "mean"], "MRR@10", 0, "26A: local neighbour pilot vs split R, 400 train (A09)"),
+        ("e42-rule5", "runs/phase27a/e42-summary.json", ["rule5_all_groups"], "bool", 0, "27A: stream-random C nomination passes Rule 5 on all four groups"),
+        ("e42-q3-cpu", "runs/phase27a/e42-summary.json", ["groups", "Q3-2906-700", "cpu_ratio"], "ratio", 0, "27A: Q+3 700, median of five CPU ratios (F06)"),
+        ("e42-q3-reads", "runs/phase27a/e42-summary.json", ["groups", "Q3-2906-700", "read_ratio"], "ratio", 0, "27A: Q+3 700, median of five read ratios (F07)"),
+        ("e41-dev-cert-full", "runs/phase27a/e41-audit.json", ["dev", "corrected_cert_full_N"], "lists", 0, "27A: corrected fully certified dev N lists (552 -> 551)"),
+        ("e43-branch", "runs/phase27a/e43-waterfall.json", ["chosen_branch"], "branch", 0, "27A: registered branch from the 107-query waterfall"),
+        ("e43-t7", "runs/phase27a/e43-t7.json", ["F21_overlap_recovered"], "fraction", 0, "27A: H-oracle range choice, missing H overlap recovered (F21)"),
+        ("e44-probe-q3", "runs/phase27a/e44-summary.json", ["forecasts", "F17"], "MB per contact", 0, "27A: keyed probe incremental reads, Q+3 (F17)"),
+        ("e44-h2", "runs/phase27a/e44-summary.json", ["forecasts", "F19"], "ratio", 0, "27A: runner B hot four/spread throughput (F19)"),
+        ("e45-bill-46-8", "runs/phase27a/e45-price.json", ["bills", "50 Q+3 46+8"], "$/month", 0, "27A: 46+8 from unrounded components"),
+        ("e46-r128-dev", "runs/phase27a/e46.json", ["dev", "deltas", "R128-R160", "mean"], "MRR@10", 0, "27A: R at depth 128 vs 160, dev"),
     ]
 
 
@@ -572,6 +582,78 @@ def checks_26a():
     return ok
 
 
+def checks_27a():
+    """27A (REGISTRY-27A.md): the protocol's reference fixtures, negative mutations, the price regression, and the
+    committed aggregates recomputed: E41 corrected certification, E43 branch and screen, E46 gate, E42 rule 5 flags from
+    the raw pair ratios, E45 reproduction. Standard library only."""
+    import io
+    import contextlib
+    sys.path.insert(0, str(ROOT / "python")); sys.path.insert(0, str(ROOT))
+    ok = True
+    P = ROOT / "runs/phase27a"
+    for name, mod, fn in (("27A: protocol fixtures (strict_join, merge_c, nominate, fifth_slots, disk_row, paired_delta)", "e27a_ref", None),
+                          ("27A: negative mutations (truncation, order, missing shard, unknown coverage, deleted pair, zero counter, price)", "test_e27a", None),
+                          ("27A: price regression ($301.08, $367.08, $26,998.11) and real-placement loads", "test_e45", "main")):
+        try:
+            m = __import__(mod)
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                if mod == "e27a_ref":
+                    m.test_coverage(); m.test_nominate(); m.test_fifth(); m.test_disk(); m.test_paired()
+                elif mod == "test_e27a":
+                    assert m.e41() and m.e42() and m.e45()
+                else:
+                    getattr(m, fn)()
+            ok &= check(name, True)
+        except Exception as e:  # noqa: BLE001
+            ok &= check(name, False, error=repr(e)[:300])
+    try:
+        a = json.loads((P / "e41-audit.json").read_text())
+        good = all(a[s_]["clean"] for s_ in a) and a["dev"]["lost_full_cert_N"] == 1 and a["dev"]["fallback_parents"] == 1 \
+            and a["dev"]["corrected_cert_full_N"] == a["dev"]["old_cert_full_N"] - 1 and all(a[s_]["reproduces_published_old_cert_full_N"] for s_ in a)
+        ok &= check("27A E41: lists and old certificates reproduce; one dev parent loses full certification (unknown coverage)", good)
+    except Exception as e:  # noqa: BLE001
+        ok &= check("27A E41 audit", False, error=repr(e)[:300])
+    try:
+        w = json.loads((P / "e43-waterfall.json").read_text())
+        sc = json.loads((P / "e43-screen-send16.json").read_text())
+        b = w["branch"]
+        chosen = max(("W", "S", "K"), key=lambda k: (b[k], {"W": 2, "S": 1, "K": 0}[k]))
+        good = all(w["stats"]["reproduces_means_1e-8"].values()) and w["h_positive_r_negative"] == 107 and w["targets"] == 110 \
+            and chosen == w["chosen_branch"] == "S" and sc["net_positive_queries"] == sc["V_pos"] - sc["C_pos"] and not sc["passes"]
+        ok &= check("27A E43: C reproduces, branch S by the registered rule, send-16 lexical screen fails (+1 < +5)", good)
+    except Exception as e:  # noqa: BLE001
+        ok &= check("27A E43", False, error=repr(e)[:300])
+    try:
+        d = json.loads((P / "e46.json").read_text())
+        loss = {s_: -d[s_]["deltas"]["R128-R160"]["mean"] for s_ in ("dev", "dl19", "dl20")}
+        gate = loss["dev"] <= .003 and loss["dl19"] <= .005 and loss["dl20"] <= .005
+        good = gate == d["gate_R128"]["passes"] and all(all(d[s_]["reproduces_160"].values()) for s_ in ("dev", "dl19", "dl20"))
+        ok &= check("27A E46: depth-128 R gate recomputed from the deltas (fails)", good and not gate)
+    except Exception as e:  # noqa: BLE001
+        ok &= check("27A E46", False, error=repr(e)[:300])
+    try:
+        r = json.loads((P / "e45-repro.json").read_text())
+        ok &= check("27A E45: the 26A replay panel reproduces (decisions, p99 within 0.1 ms; guards complete)",
+                    r["reproduces"] and all(g["cells"] == g["unique"] == 205 for g in r["guards"].values()))
+    except Exception as e:  # noqa: BLE001
+        ok &= check("27A E45 reproduction", False, error=repr(e)[:300])
+    if (P / "e42-summary.json").exists():
+        try:
+            import e42_account as A
+            S = json.loads((P / "e42-summary.json").read_text())
+            good = True
+            for name, g in S["groups"].items():
+                if not g.get("rows"):
+                    continue
+                re_ = A.group(g["rows"], g["pairs"] if g.get("valid") else len(g["rows"]))
+                good &= re_.get("rule5") == g.get("rule5")
+            ok &= check("27A E42: rule 5 flags recomputed from the raw pair ratios", good)
+        except Exception as e:  # noqa: BLE001
+            ok &= check("27A E42 recomputation", False, error=repr(e)[:300])
+    return ok
+
+
 def rust_25b():
     """25B engine checks: V/R/S/U agree, retries exact, swapped table rejected; native E33 features unit tests."""
     ok = True
@@ -599,6 +681,7 @@ def main():
     ok = claims()
     ok &= checks_25b()
     ok &= checks_26a()
+    ok &= checks_27a()
     timings = {}
     if not a.claims_only:
         r = local(keep=a.keep_serving)

@@ -234,3 +234,40 @@ New files as planned by the protocol: `crates/se/src/e42.rs`, `e43.rs`, `e44.rs`
 `e42_account.py`, `e43_waterfall.py`, `e44_reads.py`, `e45_replay.py`, `e46_depth.py`; `scripts/e42-runner.sh`,
 `e44-runner.sh`, `reproduce_27a.py`; `.github/workflows/e42-prod.yml`, `e44-read.yml`; `runs/phase27a/`; plus
 `python/e27a_ref.py` (the quoted fixtures). Any adaptation is recorded in the report.
+
+## Results (appended 27 Dec 2026, after measurement; everything above is unchanged)
+
+Full report: [DECISION-REPORT-27A.md](DECISION-REPORT-27A.md); numbers: [runs/phase27a/summary.json](runs/phase27a/summary.json).
+
+| ID | Forecast | Measured | Status |
+|---|---|---:|---|
+| F01 | 1-4 | 1 | held |
+| F02 | 0-3 | 1 | held |
+| F03 | −.04 to +.24 | +0.121 | held |
+| F04 | .92-1.02 | 0.983 | held |
+| F05 | .94-1.04 | 1.047 | missed (above) |
+| F06 | 1.000-1.040 | 0.998 | missed (below) |
+| F07 | .985-1.045 | 1.004 | held |
+| F08 | .85-1.17 | 0.932 | held |
+| F09 | 1.000-1.050 | 0.997 | missed (below) |
+| F10 | .98-1.05 | 1.009 | held |
+| F11 | .98-1.06 | 1.000 | held |
+| F12 | 25-66 | 25 | held |
+| F13 | 5-40 | 44 | missed (above) |
+| F14 | −3 to +10 | +1 | held |
+| F15, F16 | | | not triggered (the lexical screen failed; no judging) |
+| F17 | −.10 to 3.80 | 0.984 | held |
+| F18 | −.10 to 3.30 | 0.703 | held |
+| F19 | 1.05-1.40 | 1.292 | held |
+| F20 | −.05 to .90 | 0.846 | held |
+| F21 | .35-.90 | 0.938 | missed (above) |
+| F22 | 0-4 | 5 | missed (above) |
+| F23 | 320-1,200 | 384.6 | held |
+| F24 | −.008 to −.001 | −.0040 | held |
+
+16 held, 6 missed; F15 and F16 not triggered.
+- **Runners:** A 51992569628 (Intel 8573C, 114 min) and B 51993926812 (EPYC 9V45, 81 min); 3.25 runner-hours, no
+  retries.
+- **Analysis correction:** the first E41 audit pass mishandled the open-threshold convention; this was fixed before any
+  conclusion.
+- **Money:** $0 spent.

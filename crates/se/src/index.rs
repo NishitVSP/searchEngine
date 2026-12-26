@@ -262,6 +262,17 @@ impl Index {
         v
     }
 
+    /// E43 (27A): every term's posting offset (dictionary order).
+    pub(crate) fn all_offsets(&self) -> Vec<u64> {
+        use fst::Streamer;
+        let mut v = Vec::new();
+        let mut s = self.terms.stream();
+        while let Some((_, off)) = s.next() {
+            v.push(off);
+        }
+        v
+    }
+
     pub fn list(&self, term: &str) -> Option<PostingList<'_>> {
         let off = self.terms.get(term)?;
         Some(PostingList::parse(

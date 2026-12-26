@@ -1,5 +1,5 @@
 {
- "generated_at_commit": "1aa1b9158136497b3c16c27f587bc369082610fe",
+ "generated_at_commit": "cda52942f0207de4b4c754f300eddcc3133b213f",
  "note": "expected = the value at generation time; sha256 of the source file",
  "claims": [
   {
@@ -551,6 +551,137 @@
    "units": "MRR@10",
    "tolerance": 0,
    "description": "26A: local neighbour pilot vs split R, 400 train (A09)"
+  },
+  {
+   "id": "e42-rule5",
+   "file": "runs/phase27a/e42-summary.json",
+   "sha256": "fc09a5d2947d2a81ad3d346df2b9d05a1ad77de1962b54affaea183d6437a1a4",
+   "path": [
+    "rule5_all_groups"
+   ],
+   "expected": true,
+   "units": "bool",
+   "tolerance": 0,
+   "description": "27A: stream-random C nomination passes Rule 5 on all four groups"
+  },
+  {
+   "id": "e42-q3-cpu",
+   "file": "runs/phase27a/e42-summary.json",
+   "sha256": "fc09a5d2947d2a81ad3d346df2b9d05a1ad77de1962b54affaea183d6437a1a4",
+   "path": [
+    "groups",
+    "Q3-2906-700",
+    "cpu_ratio"
+   ],
+   "expected": 0.9976476471097938,
+   "units": "ratio",
+   "tolerance": 0,
+   "description": "27A: Q+3 700, median of five CPU ratios (F06)"
+  },
+  {
+   "id": "e42-q3-reads",
+   "file": "runs/phase27a/e42-summary.json",
+   "sha256": "fc09a5d2947d2a81ad3d346df2b9d05a1ad77de1962b54affaea183d6437a1a4",
+   "path": [
+    "groups",
+    "Q3-2906-700",
+    "read_ratio"
+   ],
+   "expected": 1.0039838798761962,
+   "units": "ratio",
+   "tolerance": 0,
+   "description": "27A: Q+3 700, median of five read ratios (F07)"
+  },
+  {
+   "id": "e41-dev-cert-full",
+   "file": "runs/phase27a/e41-audit.json",
+   "sha256": "8b6ea43762ac43d7b6f1eca725179747213129ec0250eb432bd72b3dc4ac8bb3",
+   "path": [
+    "dev",
+    "corrected_cert_full_N"
+   ],
+   "expected": 551,
+   "units": "lists",
+   "tolerance": 0,
+   "description": "27A: corrected fully certified dev N lists (552 -> 551)"
+  },
+  {
+   "id": "e43-branch",
+   "file": "runs/phase27a/e43-waterfall.json",
+   "sha256": "1bd1eb80144422dc5d2d4532bcea08ecf4f824328a6eb8cf271cd49d3ac97454",
+   "path": [
+    "chosen_branch"
+   ],
+   "expected": "S",
+   "units": "branch",
+   "tolerance": 0,
+   "description": "27A: registered branch from the 107-query waterfall"
+  },
+  {
+   "id": "e43-t7",
+   "file": "runs/phase27a/e43-t7.json",
+   "sha256": "c032055b566a4e0fe79607457489c66005148c14a2ca262875cfba07b580a7b0",
+   "path": [
+    "F21_overlap_recovered"
+   ],
+   "expected": 0.938246000169305,
+   "units": "fraction",
+   "tolerance": 0,
+   "description": "27A: H-oracle range choice, missing H overlap recovered (F21)"
+  },
+  {
+   "id": "e44-probe-q3",
+   "file": "runs/phase27a/e44-summary.json",
+   "sha256": "954d94f3df6700fb9d87d6d888c50ca1a3f4310eb91f58ef2ff515c3f1a48619",
+   "path": [
+    "forecasts",
+    "F17"
+   ],
+   "expected": 0.9843580490620497,
+   "units": "MB per contact",
+   "tolerance": 0,
+   "description": "27A: keyed probe incremental reads, Q+3 (F17)"
+  },
+  {
+   "id": "e44-h2",
+   "file": "runs/phase27a/e44-summary.json",
+   "sha256": "954d94f3df6700fb9d87d6d888c50ca1a3f4310eb91f58ef2ff515c3f1a48619",
+   "path": [
+    "forecasts",
+    "F19"
+   ],
+   "expected": 1.2922198069399453,
+   "units": "ratio",
+   "tolerance": 0,
+   "description": "27A: runner B hot four/spread throughput (F19)"
+  },
+  {
+   "id": "e45-bill-46-8",
+   "file": "runs/phase27a/e45-price.json",
+   "sha256": "cfdf7b8a14c2da9698952ee0140b1d1cebf5f9ce3393dec35c3e99ab31715cf9",
+   "path": [
+    "bills",
+    "50 Q+3 46+8"
+   ],
+   "expected": 26998.11,
+   "units": "$/month",
+   "tolerance": 0,
+   "description": "27A: 46+8 from unrounded components"
+  },
+  {
+   "id": "e46-r128-dev",
+   "file": "runs/phase27a/e46.json",
+   "sha256": "8c05795b6498319754ef9d1b04283ea0c66fdc91429710b57194c8f5c63a2f27",
+   "path": [
+    "dev",
+    "deltas",
+    "R128-R160",
+    "mean"
+   ],
+   "expected": -0.004505616955473689,
+   "units": "MRR@10",
+   "tolerance": 0,
+   "description": "27A: R at depth 128 vs 160, dev"
   }
  ]
 }

@@ -49,8 +49,9 @@ def cell(spec):
     arr = list(QA.at_rate(QA.master(seed), rate, len(pol)))
     times = [a for a, _ in arr]; ids = [i for _, i in arr]
     mult = mult * spec.get("g", 1.0)
-    first = [mult * (A[i] + pol[i] + an) for i in ids]
-    rms = [mult * rep[i] for i in ids]
+    mf, mr = spec.get("mult_first", 1.0), spec.get("mult_rep", 1.0)   # 27A matched reference: per-component scaling
+    first = [mult * mf * (A[i] + pol[i] + an) for i in ids]
+    rms = [mult * mr * rep[i] for i in ids]
     rows = schedules(H, spec.get("lost"))[sched]
     rids = ER.repairs(seed, len(ids), N, spec.get("r", 40))
     done, busy = ER.waves(times, first, rms, rows, rids, smt, spec.get("outside_ms", 0.0))
@@ -60,7 +61,7 @@ def cell(spec):
     gf = spec.get("gpu_factor", 1.0)            # 26A: synchronized judge device service factor (host side fixed)
     parts = [[gf * x / 1e3 for x in gpu[i]] for i in ids]
     cache = spec.get("cache", 0.40)
-    workers = QA.workers_at(rate, cache)
+    workers = spec.get("workers_fixed") or QA.workers_at(rate, cache)   # 27A: fixed purchased coordinator capacity when given
     billed = spec.get("billed", 12)
     final = F.e2e_join(done, coord, oneway, parts, workers, billed - 1)
     tt = np.array(times); cut = len(tt) // 10
@@ -80,7 +81,7 @@ def cell(spec):
     p99, jp99 = nr(s, .99), nr(judge, .99)
     ok = bool(np.all(np.isfinite(final))) and util < 1 and rho_c < 1 and rho_g < 1 and not growing and jp99 < 250 and p99 <= 1000
     return {k: spec.get(k) for k in ("hosts", "seed", "rate", "schedule", "lost", "mult", "smt", "outside_ms", "billed", "scenario", "arm",
-                                     "transfer", "cache", "gpu_factor", "r", "g", "label")} | {
+                                     "transfer", "cache", "gpu_factor", "r", "g", "label", "workers_fixed", "mult_first", "mult_rep")} | {
         "parents": len(ids), "p50": nr(s, .5), "p95": nr(s, .95), "p99": p99, "first_p50": nr(fs, .5), "first_p95": nr(fs, .95),
         "first_p99": nr(fs, .99), "judge_p99": jp99, "max_host_util": util, "mean_busy_s": sum(busy) / len([b for b in busy if b > 0]),
         "rho_coord": rho_c, "rho_gpu": rho_g, "growing": growing, "passes": bool(ok),

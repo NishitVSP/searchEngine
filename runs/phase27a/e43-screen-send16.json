@@ -1,0 +1,16 @@
+{
+ "queries": 1600,
+ "C_pos": 1084,
+ "V_pos": 1085,
+ "H_inter_C": 220476,
+ "H_inter_V": 220556,
+ "fallback_shard_queries": 0,
+ "new_uncovered": 0,
+ "proof_violation": 0,
+ "completed_from_rank_gt8": 5344,
+ "sent_rank_gt8": 178951,
+ "positive_completed_from_rank_gt8": 1,
+ "net_positive_queries": 1,
+ "fallback_fraction": 0.0,
+ "passes": false
+}

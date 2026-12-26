@@ -1,0 +1,63 @@
+{
+ "stats": {
+  "queries": 1600,
+  "identity_mismatch": 0,
+  "invalid": 0,
+  "subtle": 0,
+  "reproduces_means_1e-8": {
+   "R": true,
+   "C": true,
+   "H": true
+  }
+ },
+ "means": {
+  "R": 0.33561458333333327,
+  "C": 0.3416969246031746,
+  "H": 0.35494618055555555
+ },
+ "published": {
+  "R": 0.3356145833333333,
+  "C": 0.34169692460317463,
+  "H": 0.35494618055555555
+ },
+ "h_positive_r_negative": 107,
+ "targets": 110,
+ "branch": {
+  "recovered": 35,
+  "K": 3,
+  "S": 44,
+  "W": 25,
+  "uncovered": 0,
+  "excluded_beyond_H_in_C": 0
+ },
+ "all_H_only_pages": {
+  "W": 18974,
+  "S": 15167,
+  "K": 1383,
+  "recovered": 11728,
+  "uncovered": 0,
+  "rejected": 0
+ },
+ "C_vs_R": {
+  "C_gain_queries": 35,
+  "C_loss_queries": 11,
+  "R_only_victims": 11,
+  "wins": 34,
+  "ties": 1511,
+  "losses": 55
+ },
+ "stage_counts_targets": {
+  "W": 26,
+  "S": 45,
+  "K": 4,
+  "recovered": 35,
+  "uncovered": 0,
+  "rejected": 0
+ },
+ "recovered_judge_ranks": {
+  "1": 17,
+  "2-10": 14,
+  ">10": 4
+ },
+ "chosen_branch": "S"
+}
