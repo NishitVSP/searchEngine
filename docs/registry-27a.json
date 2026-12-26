@@ -1,0 +1,317 @@
+{
+ "round": "27A",
+ "registered_utc": "2026-12-26T18:37:23Z (kickoff)",
+ "parent_commit": "074db75",
+ "handoff": "kept outside the repository (27A protocol from the advisor)",
+ "ledger_start": {
+  "evaluated": 396,
+  "held": 295,
+  "missed": 101
+ },
+ "window": {
+  "start": "2026-12-26T18:37:23Z",
+  "end": "2026-12-27T02:37:23Z",
+  "report_from": "2026-12-27T01:27:23Z"
+ },
+ "runners": {
+  "max_production_jobs": 2,
+  "max_minutes_per_job": 330,
+  "max_runner_hours": 10,
+  "retries": "one infrastructure-only",
+  "roles": {
+   "A": "E42 first-wave cost",
+   "B": "E44 repairs + E45 SMT matrix"
+  }
+ },
+ "laptop": {
+  "new_space_gb_max": 3,
+  "d_free_gb_min": 6,
+  "wsl_group_gib": 5,
+  "gpu_gib": 3.5,
+  "gpu_hours": 1,
+  "offline": true
+ },
+ "forecasts": [
+  {
+   "id": "27A-F01",
+   "endpoint": "Dev parents with an E40 fallback on >=1 of 14 shards, archived trace",
+   "lo": 1,
+   "hi": 4,
+   "inclusive": true
+  },
+  {
+   "id": "27A-F02",
+   "endpoint": "Old fully certified dev N lists losing full certification under E41",
+   "lo": 0,
+   "hi": 3,
+   "inclusive": true
+  },
+  {
+   "id": "27A-F03",
+   "endpoint": "E42 pilot Q+3 mean paired legacy-defer settled read MB/request, two rotations",
+   "lo": -0.04,
+   "hi": 0.24,
+   "inclusive": true
+  },
+  {
+   "id": "27A-F04",
+   "endpoint": "E42 pilot Q median paired stream-normal/defer paid CPU ratio",
+   "lo": 0.92,
+   "hi": 1.02,
+   "inclusive": true
+  },
+  {
+   "id": "27A-F05",
+   "endpoint": "E42 pilot Q+3 median paired stream-random/stream-normal physical read ratio",
+   "lo": 0.94,
+   "hi": 1.04,
+   "inclusive": true
+  },
+  {
+   "id": "27A-F06",
+   "endpoint": "Chosen stream/U Q+3 2906 MiB 700 median of five CPU ratios",
+   "lo": 1.0,
+   "hi": 1.04,
+   "inclusive": true
+  },
+  {
+   "id": "27A-F07",
+   "endpoint": "Same group median of five physical read ratios",
+   "lo": 0.985,
+   "hi": 1.045,
+   "inclusive": true
+  },
+  {
+   "id": "27A-F08",
+   "endpoint": "Same group median of five service p99 ratios",
+   "lo": 0.85,
+   "hi": 1.17,
+   "inclusive": true
+  },
+  {
+   "id": "27A-F09",
+   "endpoint": "Chosen stream/U Q 2906 MiB 700 median of five CPU ratios",
+   "lo": 1.0,
+   "hi": 1.05,
+   "inclusive": true
+  },
+  {
+   "id": "27A-F10",
+   "endpoint": "Same Q group median of five physical read ratios",
+   "lo": 0.98,
+   "hi": 1.05,
+   "inclusive": true
+  },
+  {
+   "id": "27A-F11",
+   "endpoint": "Chosen stream/U Q+3 2000 confirmation mean of two read ratios",
+   "lo": 0.98,
+   "hi": 1.06,
+   "inclusive": true
+  },
+  {
+   "id": "27A-F12",
+   "endpoint": "E43 exclusive W count among the original 107",
+   "lo": 25,
+   "hi": 66,
+   "inclusive": true
+  },
+  {
+   "id": "27A-F13",
+   "endpoint": "E43 exclusive S count",
+   "lo": 5,
+   "hi": 40,
+   "inclusive": true
+  },
+  {
+   "id": "27A-F14",
+   "endpoint": "E43 selected branch - C net positive-bearing queries on 1600",
+   "lo": -3,
+   "hi": 10,
+   "inclusive": true
+  },
+  {
+   "id": "27A-F15",
+   "endpoint": "E43 selected branch - C MRR@10 after lexical gate and cache validation",
+   "lo": -0.002,
+   "hi": 0.004,
+   "inclusive": true
+  },
+  {
+   "id": "27A-F16",
+   "endpoint": "Coordinated fifth - ordinary fifth training MRR@10 (only if W scored)",
+   "lo": -0.0015,
+   "hi": 0.002,
+   "inclusive": true
+  },
+  {
+   "id": "27A-F17",
+   "endpoint": "E44 Q+3 keyed probe median incremental read MB per nonempty contact",
+   "lo": -0.1,
+   "hi": 3.8,
+   "inclusive": true
+  },
+  {
+   "id": "27A-F18",
+   "endpoint": "E44 Q keyed probe, same estimator",
+   "lo": -0.1,
+   "hi": 3.3,
+   "inclusive": true
+  },
+  {
+   "id": "27A-F19",
+   "endpoint": "Runner B matched hot U-Q+3 h2 median four/spread throughput",
+   "lo": 1.05,
+   "hi": 1.4,
+   "inclusive": true
+  },
+  {
+   "id": "27A-F20",
+   "endpoint": "Runner B delayed Q+3 eight-nominee completion median incremental MB per nonempty batch",
+   "lo": -0.05,
+   "hi": 0.9,
+   "inclusive": true
+  },
+  {
+   "id": "27A-F21",
+   "endpoint": "T7 sum(overlap_oracle-overlap_R)/sum(len(H)-overlap_R) training",
+   "lo": 0.35,
+   "hi": 0.9,
+   "inclusive": true
+  },
+  {
+   "id": "27A-F22",
+   "endpoint": "E45 fixed-worker 46+8 loss-0 center matched g1=1 passing seeds of five",
+   "lo": 0,
+   "hi": 4,
+   "inclusive": true
+  },
+  {
+   "id": "27A-F23",
+   "endpoint": "Same row through-judge p99 seed 45101 ms if stable",
+   "lo": 320,
+   "hi": 1200,
+   "inclusive": true
+  },
+  {
+   "id": "27A-F24",
+   "endpoint": "Cached C lexical-prefix 128 - C160 dev MRR@10",
+   "lo": -0.008,
+   "hi": -0.001,
+   "inclusive": true
+  }
+ ],
+ "seeds": {
+  "heldout_bootstrap": 270037,
+  "training_bootstrap": 270043,
+  "sparse_repairs": 27044,
+  "replay_screen": [
+   45101,
+   45102,
+   45103,
+   45104,
+   45105
+  ],
+  "replay_guard": [
+   45201,
+   45202,
+   45203,
+   45204,
+   45205
+  ],
+  "served_check": [
+   38111,
+   38112,
+   38113
+  ],
+  "bootstrap_draws": 20000,
+  "prng": "xorshift32 (paired_delta)"
+ },
+ "e42": {
+  "pilot": "first 300 of the 1,000 measured ordinals",
+  "primary": "the other 700",
+  "confirmation": "E38 2,000 load manifest",
+  "selection": "min over arms of max over routes of (cpu/1.04, reads/1.03, p99/1.10); ties within .01: normal, random, pread",
+  "rule5": {
+   "cpu": 1.05,
+   "reads": 1.05,
+   "p99": 1.1,
+   "b_per_page": 1.0
+  },
+  "engineering_target": {
+   "reads": 1.02,
+   "cpu": 1.04,
+   "pairs_meeting_rule5": "4/5"
+  },
+  "served": {
+   "p99": 1.25,
+   "cpu": 1.1,
+   "throughput": 0.95
+  }
+ },
+ "e43": {
+  "branch": "largest exclusive of W,S,K (ties W,S,K); <8 queries: stop",
+  "lexical_screen": {
+   "net_positive_queries": 5,
+   "fallback_max": 0.05
+  },
+  "advance": {
+   "vs_C_mrr": 0.003,
+   "lower5": 0,
+   "W_vs_width5_mrr": 0.001,
+   "W_vs_width5_net_queries": 2
+  }
+ },
+ "e44": {
+  "probe_j": [
+   1,
+   4,
+   16,
+   "open"
+  ],
+  "release_lag": 16,
+  "pairs": "AB,BA,AB",
+  "weak_if": "<100 nonempty probes or 2 of 3 signs disagree"
+ },
+ "e45": {
+  "h_identity_tol": 0.05,
+  "h1_h2_tol": 0.1,
+  "judge_p99_ms": 250,
+  "through_judge_p99_ms": 1000,
+  "guard": "59-61 by .05, 205 cells"
+ },
+ "e46": {
+  "depths": [
+   160,
+   144,
+   128
+  ],
+  "R_gate": {
+   "dev": 0.003,
+   "dl": 0.005
+  }
+ },
+ "quality": {
+  "parity": 0.01,
+  "noninferiority_upper": 0.01,
+  "equivalence_lower": -0.01,
+  "primary": "dev MRR@10, DL19/DL20 nDCG@10",
+  "secondary": "dev nDCG@10"
+ },
+ "price": {
+  "judge_gpu_marginal": 301.08,
+  "ax102_marginal": 367.08,
+  "row_46_7": 26697.03,
+  "row_46_8": 26998.11
+ },
+ "deferred": [
+  "T8",
+  "T9",
+  "T10",
+  "new encoders",
+  "v2 rebuilds",
+  "25D",
+  "27B",
+  "promotion"
+ ]
+}
