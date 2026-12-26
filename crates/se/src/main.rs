@@ -613,6 +613,19 @@ enum Cmd {
         /// 27A E42: verify the champion manifest at startup (sidecar digest, geometry, sizes; timed apart).
         #[arg(long)]
         champion_manifest: Option<PathBuf>,
+        /// 27A E44: interleave follow-ups: local | probe | proxy | complete1 | complete8.
+        #[arg(long)]
+        followup: Option<String>,
+        #[arg(long, default_value_t = 16)]
+        followup_lag: usize,
+        /// The control: same job order and plan bookkeeping, no follow-up executed.
+        #[arg(long)]
+        followup_noop: bool,
+        /// Only these parent ordinals get a follow-up (one per line).
+        #[arg(long)]
+        followup_ords: Option<PathBuf>,
+        #[arg(long)]
+        followup_out: Option<PathBuf>,
         #[arg(long)]
         out: PathBuf,
     },
@@ -708,6 +721,23 @@ enum Cmd {
     /// E42: every nomination mode (legacy, defer, stream with each sidecar access) against the E40 oracle per query:
     /// full nominee records, order, fallback and unseen key; the oracle decoded once per request.
     E42Check {
+        #[arg(long)]
+        index: PathBuf,
+        #[arg(long)]
+        queries: PathBuf,
+        #[arg(long)]
+        route: PathBuf,
+        #[arg(long)]
+        budgets: PathBuf,
+        #[arg(long, default_value_t = 64)]
+        ranges: u32,
+        #[arg(long)]
+        manifest: Option<PathBuf>,
+    },
+    /// E44 (27A): untimed exactness of the follow-ups: each probe threshold (j = 1, 4, 16, open) and the local K-th
+    /// plan with its floor against the same ranges at floor 0, filtered by the threshold; the local plan's merged top K
+    /// against exhaustive scoring of the routed domain; completions against independent whole-list scores and [lo, hi].
+    E44Check {
         #[arg(long)]
         index: PathBuf,
         #[arg(long)]
@@ -2327,6 +2357,11 @@ fn main() -> Result<()> {
             nomination,
             champion_io,
             champion_manifest,
+            followup,
+            followup_lag,
+            followup_noop,
+            followup_ords,
+            followup_out,
             out,
         } => {
             use se::e31::{Arm, Opts};
@@ -2404,17 +2439,67 @@ fn main() -> Result<()> {
             }
             let warm_cpu = se::e31::process_ns() - cw0;
             let warm_s = t_warm.elapsed().as_secs_f64();
-            let (rows, c0, c1, wall, wcpu) = se::e31::run_pass_pinned(
-                &ix,
-                &reqs,
-                a,
-                o,
-                reuse.is_none(),
-                workers,
-                sched.as_deref(),
-                !coarse,
-                &cpus,
-            )?;
+            let mut fstats = serde_json::Value::Null;
+            let (rows, c0, c1, wall, wcpu) = match &followup {
+                None => se::e31::run_pass_pinned(
+                    &ix,
+                    &reqs,
+                    a,
+                    o,
+                    reuse.is_none(),
+                    workers,
+                    sched.as_deref(),
+                    !coarse,
+                    &cpus,
+                )?,
+                Some(kind) => {
+                    anyhow::ensure!(
+                        sched.is_none() && cpus.is_empty(),
+                        "follow-ups run closed-loop and unpinned"
+                    );
+                    let kind: se::e44::Kind = kind.parse()?;
+                    let ords: Option<std::collections::HashSet<usize>> = match &followup_ords {
+                        Some(p) => Some(
+                            open_lines(p)?
+                                .lines()
+                                .map(|l| Ok(l?.trim().parse::<usize>()?))
+                                .collect::<Result<_>>()?,
+                        ),
+                        None => None,
+                    };
+                    let elig = |i: usize| ords.as_ref().is_none_or(|s| s.contains(&i));
+                    let (rows, frows, c0, c1, wall) = se::e44::run(
+                        &ix,
+                        &reqs,
+                        a,
+                        o,
+                        reuse.is_none(),
+                        workers,
+                        kind,
+                        followup_lag,
+                        followup_noop,
+                        &elig,
+                    )?;
+                    if let Some(fp) = &followup_out {
+                        let mut w = BufWriter::new(File::create(fp)?);
+                        writeln!(w, "{}", se::e44::FROW_HEADER)?;
+                        for r in &frows {
+                            writeln!(w, "{}", r.tsv())?;
+                        }
+                        w.flush()?;
+                    }
+                    let by_j: Vec<(usize, usize)> = [1usize, 4, 16, 0, o.k]
+                        .iter()
+                        .map(|&j| (j, frows.iter().filter(|r| r.j == j && r.nonempty).count()))
+                        .collect();
+                    fstats = serde_json::json!({"kind": format!("{kind:?}"), "lag": followup_lag, "noop": followup_noop,
+                        "followups": frows.len(), "nonempty": frows.iter().filter(|r| r.nonempty).count(),
+                        "ranges": frows.iter().map(|r| r.nranges).sum::<usize>(), "targets": frows.iter().map(|r| r.targets).sum::<usize>(),
+                        "thread_ns": frows.iter().map(|r| r.thread_ns).sum::<u64>(), "wait_ns": frows.iter().map(|r| r.wait_ns).sum::<u64>(),
+                        "by_j": by_j});
+                    (rows, c0, c1, wall, Vec::new())
+                }
+            };
             let (settled, settle_samples) = se::e31::settled_counters();
             let mut w = BufWriter::new(File::create(&out)?);
             writeln!(w, "{}", se::e31::ROW_HEADER)?;
@@ -2435,7 +2520,7 @@ fn main() -> Result<()> {
                     "worker_loop_thread_ns": wcpu, "setup_s": setup_s, "warm_s": warm_s, "warm_process_cpu_ns": warm_cpu,
                     "before": c0, "after": c1, "settled": settled, "settle_samples": settle_samples, "cpus": cpus,
                     "nomination": nomination, "champion_io": champion_io, "champion_verify_s": champion_verify_s,
-                    "champion_advice_ok": advice_ok})
+                    "champion_advice_ok": advice_ok, "followup": fstats})
             );
         }
         Cmd::E17Serve {
@@ -2815,6 +2900,100 @@ fn main() -> Result<()> {
                 serde_json::json!({"queries": reqs.len(), "cutoff": cutoff, "different": per, "fallback": fallback,
                 "nonempty": nonempty, "legacy_ext_or_caps_mismatch": ext_mismatch, "mean_frame_bytes": frame_bytes as f64 / reqs.len().max(1) as f64,
                 "advice_ok": readers.iter().map(|r| r.advice_ok).collect::<Vec<_>>(), "reuse_rejected": reuse})
+            );
+        }
+        Cmd::E44Check {
+            index,
+            queries,
+            route,
+            budgets,
+            ranges,
+            manifest,
+        } => {
+            use se::e31::{Arm, Opts, Phases};
+            let mut ix = Index::open(&index)?;
+            ix.opts.floor = true;
+            ix.e40 = Some(se::e40::Sidecar::open(&index, ranges)?);
+            ix.e42 = se::e42::Nomination::Stream;
+            ix.e42_reader = Some(se::e42::ListReader::open(
+                &index,
+                ranges,
+                se::e42::ChampionIo::Normal,
+            )?);
+            let reuse = e31_reuse(&ix, &index, manifest.as_deref())?;
+            let reqs = e31_reqs(&ix, &queries, &route, 4, Some(&budgets), ranges, false)?;
+            let o = Opts {
+                m: 4,
+                k: 160,
+                nranges: ranges,
+            };
+            let rl = ix.meta.docs.div_ceil(ranges);
+            let (mut probes, mut probe_bad, mut local_bad, mut comp, mut comp_bad, mut nonempty) =
+                (0usize, 0usize, 0usize, 0usize, 0usize, [0usize; 5]);
+            for r in &reqs {
+                let mut ph = Phases::default();
+                let rep = ix.e31_request(
+                    &r.q,
+                    Arm::E,
+                    &r.route,
+                    r.budget,
+                    o,
+                    reuse.is_none(),
+                    None,
+                    false,
+                    &mut ph,
+                )?;
+                for (slot, j) in [1usize, 4, 16, 0, 160].into_iter().enumerate() {
+                    let kth = if j == 0 {
+                        None
+                    } else {
+                        rep.hits.get(j - 1).map(|h| (h.1, h.2))
+                    };
+                    let (need, floor) = se::e44::plan(&rep, kth, rl);
+                    if need.is_empty() {
+                        continue;
+                    }
+                    nonempty[slot] += 1;
+                    probes += 1;
+                    let (a, _) = ix.e17_repair(&r.q, 160, ranges, &need, floor);
+                    let (b, _) = ix.e17_repair(&r.q, 160, ranges, &need, 0);
+                    let keep = |h: &[se::query::Hit]| -> Vec<(u32, u32)> {
+                        let mut v: Vec<(u32, u32)> = h
+                            .iter()
+                            .map(|x| (x.score, x.doc))
+                            .filter(|&(sc, d)| match kth {
+                                None => true,
+                                Some((t, td)) => sc > t || (sc == t && d <= td),
+                            })
+                            .collect();
+                        v.sort_unstable_by(|x, y| y.0.cmp(&x.0).then(x.1.cmp(&y.1)));
+                        v.truncate(160);
+                        v
+                    };
+                    if keep(&a) != keep(&b) {
+                        probe_bad += 1;
+                    }
+                }
+                let (ok, _) = ix.e31_single_shard_ok(&r.q, &rep, o);
+                local_bad += (!ok) as usize;
+                let docs: Vec<u32> = rep.nominees.iter().map(|x| x.0).collect();
+                if !docs.is_empty() {
+                    let sc = ix.e44_complete(&r.q, &docs)?;
+                    let (_, rows) = ix.e28_contrib(&r.q, &docs);
+                    for ((x, &e), row) in rep.nominees.iter().zip(&sc).zip(&rows) {
+                        comp += 1;
+                        let want: u64 = row.iter().map(|&v| v as u64).sum();
+                        if e != want || e < x.1 as u64 || e > x.2 as u64 {
+                            comp_bad += 1;
+                        }
+                    }
+                }
+            }
+            println!(
+                "{}",
+                serde_json::json!({"queries": reqs.len(), "probe_plans": probes, "probe_mismatch": probe_bad,
+                "nonempty_by_j": {"1": nonempty[0], "4": nonempty[1], "16": nonempty[2], "open": nonempty[3], "local160": nonempty[4]},
+                "local_plan_mismatch": local_bad, "completions": comp, "completion_mismatch": comp_bad, "reuse_rejected": reuse})
             );
         }
         Cmd::E40Sidecar { index, ranges } => {

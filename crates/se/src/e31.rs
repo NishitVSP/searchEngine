@@ -141,6 +141,8 @@ pub struct Reply {
     pub nominated: usize,
     pub nom_bytes: usize,
     pub nom_fallback: bool,
+    /// 27A E44: the emitted nominees (internal doc, lo, hi) of a framed E arm, for a later completion.
+    pub nominees: Vec<(u32, u32, u32)>,
 }
 
 /// E23's `proven_local`: no non-null certificate, or at least m fully scored hits with the m-th at least the largest.
@@ -493,6 +495,7 @@ impl Index {
                     rep.nominated = nm.top.len();
                     rep.nom_bytes = len;
                     rep.nom_fallback = nm.fallback;
+                    rep.nominees = nm.top;
                 }
             }
             ck.lap(&mut ph.nominate);
