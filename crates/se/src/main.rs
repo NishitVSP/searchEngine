@@ -601,6 +601,9 @@ enum Cmd {
         /// Per-request thread CPU only, no phase clocks.
         #[arg(long)]
         coarse: bool,
+        /// 26A X11: pin worker w to CPU cpus[w % n] (comma-separated logical CPU ids).
+        #[arg(long)]
+        cpus: Option<String>,
         #[arg(long)]
         out: PathBuf,
     },
@@ -614,6 +617,44 @@ enum Cmd {
         ranges: u32,
         #[arg(long)]
         floor: bool,
+        /// 26A: u (strict router-bound reuse with proof and retry), r (rollback) or legacy (the 25A path).
+        #[arg(long, default_value = "legacy")]
+        engine: String,
+        #[arg(long)]
+        manifest: Option<PathBuf>,
+        #[arg(long)]
+        stamp: Option<PathBuf>,
+    },
+    /// E38 (26A): the multi-worker line server over one immutable index (the shared request function of e17-serve),
+    /// a bounded queue, per-request server timestamps and process counters written to --summary at end of input.
+    E38Serve {
+        #[arg(long)]
+        index: PathBuf,
+        #[arg(long, default_value_t = 64)]
+        ranges: u32,
+        #[arg(long)]
+        floor: bool,
+        #[arg(long, default_value = "u")]
+        engine: String,
+        #[arg(long)]
+        manifest: Option<PathBuf>,
+        #[arg(long)]
+        stamp: Option<PathBuf>,
+        #[arg(long, default_value_t = 4)]
+        workers: usize,
+        #[arg(long, default_value_t = 256)]
+        queue: usize,
+        #[arg(long)]
+        summary: Option<PathBuf>,
+    },
+    /// E38: stream every generation file once and write a stamp binding their digests, sizes and mtimes to the manifest.
+    E38Verify {
+        #[arg(long)]
+        index: PathBuf,
+        #[arg(long)]
+        manifest: PathBuf,
+        #[arg(long)]
+        stamp: PathBuf,
     },
     /// E30: the production snippet's raw window for each JSONL line {key, text, query}; writes {key, start, end}
     /// (UTF-8 byte offsets into text).
@@ -2184,9 +2225,17 @@ fn main() -> Result<()> {
             manifest,
             arrivals,
             coarse,
+            cpus,
             out,
         } => {
             use se::e31::{Arm, Opts};
+            let cpus: Vec<usize> = match &cpus {
+                Some(c) => c
+                    .split(',')
+                    .map(|x| x.trim().parse::<usize>())
+                    .collect::<std::result::Result<Vec<_>, _>>()?,
+                None => Vec::new(),
+            };
             let a: Arm = arm.parse()?;
             let t_open = Instant::now();
             let mut ix = Index::open(&index)?;
@@ -2224,11 +2273,21 @@ fn main() -> Result<()> {
             let t_warm = Instant::now();
             let cw0 = se::e31::process_ns();
             if !wreqs.is_empty() {
-                se::e31::run_pass(&ix, &wreqs, a, o, reuse.is_none(), workers, None, !coarse)?;
+                se::e31::run_pass_pinned(
+                    &ix,
+                    &wreqs,
+                    a,
+                    o,
+                    reuse.is_none(),
+                    workers,
+                    None,
+                    !coarse,
+                    &cpus,
+                )?;
             }
             let warm_cpu = se::e31::process_ns() - cw0;
             let warm_s = t_warm.elapsed().as_secs_f64();
-            let (rows, c0, c1, wall, wcpu) = se::e31::run_pass(
+            let (rows, c0, c1, wall, wcpu) = se::e31::run_pass_pinned(
                 &ix,
                 &reqs,
                 a,
@@ -2237,7 +2296,9 @@ fn main() -> Result<()> {
                 workers,
                 sched.as_deref(),
                 !coarse,
+                &cpus,
             )?;
+            let (settled, settle_samples) = se::e31::settled_counters();
             let mut w = BufWriter::new(File::create(&out)?);
             writeln!(w, "{}", se::e31::ROW_HEADER)?;
             for r in &rows {
@@ -2255,69 +2316,71 @@ fn main() -> Result<()> {
                     "unproven_final": rows.iter().filter(|r| !r.proof_ok).count(),
                     "wall_ns": wall, "process_cpu_ns": c1.process_cpu_ns - c0.process_cpu_ns, "sum_request_thread_ns": sum_thread,
                     "worker_loop_thread_ns": wcpu, "setup_s": setup_s, "warm_s": warm_s, "warm_process_cpu_ns": warm_cpu,
-                    "before": c0, "after": c1})
+                    "before": c0, "after": c1, "settled": settled, "settle_samples": settle_samples, "cpus": cpus})
             );
         }
         Cmd::E17Serve {
             index,
             ranges,
             floor,
+            engine,
+            manifest,
+            stamp,
         } => {
-            let mut ix = Index::open(&index)?;
-            ix.opts.floor = floor;
+            let srv = se::e38::Server::open(
+                &index,
+                ranges,
+                floor,
+                engine.parse()?,
+                manifest.as_deref(),
+                stamp.as_deref(),
+            )?;
             let stdin = std::io::stdin();
             let mut out = std::io::stdout().lock();
-            let hits = |ix: &Index, v: &[se::query::Hit]| -> Vec<(u64, u32, u32)> {
-                v.iter()
-                    .map(|h| (ix.ext_id(h.doc), h.score, h.doc))
-                    .collect()
-            };
             for line in stdin.lock().lines() {
                 let line = line?;
-                let v: serde_json::Value = serde_json::from_str(&line)?;
-                let t = std::time::Instant::now();
-                let q = v["q"].as_str().context("q")?;
-                let k = v["k"].as_u64().unwrap_or(160) as usize;
-                let route: Vec<u32> = v["route"]
-                    .as_array()
-                    .map(|a| {
-                        a.iter()
-                            .filter_map(|x| x.as_u64().map(|x| x as u32))
-                            .collect()
-                    })
-                    .unwrap_or_default();
-                let budget = v["budget"].as_u64().unwrap_or(4) as u32;
-                let reply = match v["op"].as_str() {
-                    Some("shallow") => {
-                        let m = v["m"].as_u64().unwrap_or(4) as usize;
-                        let dom = ix.e17_domain(q, ranges, budget, &route);
-                        let (rh, certs, _) = ix.e17_shallow(q, m, k, ranges, &dom);
-                        serde_json::json!({"id": v["id"], "retained": hits(&ix, &rh), "certs": certs,
-                            "domain": dom, "us": t.elapsed().as_secs_f64() * 1e6})
-                    }
-                    Some("repair") => {
-                        let rs: Vec<usize> = v["ranges"]
-                            .as_array()
-                            .map(|a| {
-                                a.iter()
-                                    .filter_map(|x| x.as_u64().map(|x| x as usize))
-                                    .collect()
-                            })
-                            .unwrap_or_default();
-                        let fl = v["floor"].as_u64().unwrap_or(0) as u32;
-                        let (h, _) = ix.e17_repair(q, k, ranges, &rs, fl);
-                        serde_json::json!({"id": v["id"], "hits": hits(&ix, &h), "us": t.elapsed().as_secs_f64() * 1e6})
-                    }
-                    Some("b0") => {
-                        let dom = ix.e17_domain(q, ranges, budget, &route);
-                        let (h, _) = ix.e17_exact(q, k, ranges, &dom);
-                        serde_json::json!({"id": v["id"], "hits": hits(&ix, &h), "us": t.elapsed().as_secs_f64() * 1e6})
-                    }
-                    _ => serde_json::json!({"id": v["id"], "error": "unknown op"}),
-                };
+                let v: serde_json::Value = serde_json::from_str(&line)
+                    .unwrap_or_else(|e| serde_json::json!({"id": null, "op": "invalid", "parse_error": e.to_string()}));
+                let reply = srv.handle(&v);
                 writeln!(out, "{reply}")?;
                 out.flush()?;
             }
+        }
+        Cmd::E38Serve {
+            index,
+            ranges,
+            floor,
+            engine,
+            manifest,
+            stamp,
+            workers,
+            queue,
+            summary,
+        } => {
+            let srv = se::e38::Server::open(
+                &index,
+                ranges,
+                floor,
+                engine.parse()?,
+                manifest.as_deref(),
+                stamp.as_deref(),
+            )?;
+            eprintln!(
+                "{}",
+                serde_json::json!({"ready": true, "generation": srv.generation, "reuse": srv.reuse_ok})
+            );
+            se::e38::serve(&srv, workers, queue, summary.as_deref())?;
+        }
+        Cmd::E38Verify {
+            index,
+            manifest,
+            stamp,
+        } => {
+            let v = se::e38::verify_generation(&index, &manifest, &stamp)?;
+            println!(
+                "{}",
+                serde_json::json!({"files": v["files"].as_array().map(|a| a.len()), "checked_against_manifest": v["checked_against_manifest"]})
+            );
         }
         Cmd::E28Trace {
             index,

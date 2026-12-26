@@ -581,6 +581,40 @@ fn cgroup_dir() -> Option<std::path::PathBuf> {
     )))
 }
 
+/// Pin the calling thread to one CPU (Linux); returns the CPU the thread reports afterwards.
+#[cfg(target_os = "linux")]
+pub fn pin_to(cpu: usize) -> Option<usize> {
+    // SAFETY: a zeroed cpu_set_t is a valid empty set; sched_setaffinity reads it.
+    unsafe {
+        let mut set: libc::cpu_set_t = std::mem::zeroed();
+        libc::CPU_SET(cpu, &mut set);
+        if libc::sched_setaffinity(0, std::mem::size_of::<libc::cpu_set_t>(), &set) != 0 {
+            return None;
+        }
+        let c = libc::sched_getcpu();
+        (c >= 0).then_some(c as usize)
+    }
+}
+
+#[cfg(not(target_os = "linux"))]
+pub fn pin_to(_cpu: usize) -> Option<usize> {
+    None
+}
+
+/// Counters after the pass has drained: re-read the cgroup io.stat until two samples 250 ms apart agree or 5 s pass.
+pub fn settled_counters() -> (Counters, u32) {
+    let mut a = counters();
+    for i in 0..20u32 {
+        std::thread::sleep(std::time::Duration::from_millis(250));
+        let b = counters();
+        if b.cgroup.get("io.stat") == a.cgroup.get("io.stat") {
+            return (b, i + 1);
+        }
+        a = b;
+    }
+    (a, 20)
+}
+
 pub fn counters() -> Counters {
     let mut c = Counters {
         process_cpu_ns: process_ns(),
@@ -635,6 +669,22 @@ pub fn run_pass(
     sched: Option<&[f64]>,
     clocks: bool,
 ) -> Result<(Vec<Row>, Counters, Counters, u64, Vec<u64>)> {
+    run_pass_pinned(ix, reqs, arm, o, reuse_ok, workers, sched, clocks, &[])
+}
+
+/// [`run_pass`] with worker `w` pinned to `cpus[w % len]` (no pinning when `cpus` is empty).
+#[allow(clippy::too_many_arguments, clippy::type_complexity)]
+pub fn run_pass_pinned(
+    ix: &Index,
+    reqs: &[Req],
+    arm: Arm,
+    o: Opts,
+    reuse_ok: bool,
+    workers: usize,
+    sched: Option<&[f64]>,
+    clocks: bool,
+    cpus: &[usize],
+) -> Result<(Vec<Row>, Counters, Counters, u64, Vec<u64>)> {
     use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
     use std::sync::{Barrier, OnceLock};
     use std::time::{Duration, Instant};
@@ -662,6 +712,9 @@ pub fn run_pass(
             .map(|w| {
                 let (next, failed, barrier, go) = (&next, &failed, &barrier, &go);
                 s.spawn(move || -> Result<(Vec<Row>, u64)> {
+                    if !cpus.is_empty() {
+                        pin_to(cpus[w % cpus.len()]);
+                    }
                     let mut out = Vec::with_capacity(n / workers + 8);
                     barrier.wait();
                     let t_go = *go.get().expect("start time");

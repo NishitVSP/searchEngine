@@ -114,7 +114,9 @@ check() {
 # cell NAME CAP_MIB ARM WORKERS BUDGET COHORT [EXTRA...]   BUDGET in Q Q1 Q2 Q3 fixed4; COHORT in measure confirm
 cell() {
   local name=$1 cap=$2 arm=$3 wk=$4 bud=$5 coh=$6; shift 6
-  local warm=warm; [ "$coh" = confirm ] && warm=cwarm
+  local warm=warm; { [ "$coh" = confirm ] || [ "$coh" = load ]; } && warm=cwarm
+  local qf=$coh; [ "$coh" = hot ] && { qf=measure; warm=measure; }   # 26A X11: compute-only, inputs pre-warmed
+  local extra="$*"; extra=${extra//+/,}                                   # 26A: '+' separates CPU ids inside a spec
   local B=""
   case $bud in
     fixed4) B="--budget 4" ;;
@@ -127,7 +129,7 @@ cell() {
     echo "export SE_POSTINGS_ADVICE=lookahead-heads SE_LOOKAHEAD_KB=32"
     echo 'CG=/sys/fs/cgroup$(cut -d: -f3 /proc/self/cgroup)'
     echo "{ echo max \$(cat \$CG/memory.max); echo swapmax \$(cat \$CG/memory.swap.max 2>/dev/null); } > $R/cells/$name.cg"
-    echo "/usr/bin/time -f '%e %U %S %F %R %M' -o $R/cells/$name.time $SE e31-bench --index $I --queries $W/$coh.tsv --warm $W/$warm.tsv --route $W/q.route $B --m 4 --k 160 --floor --arm $arm --workers $wk --manifest $I/e31-manifest.json --out $R/cells/$name.tsv $* > $R/cells/$name.json"
+    echo "/usr/bin/time -f '%e %U %S %F %R %M' -o $R/cells/$name.time $SE e31-bench --index $I --queries $W/$qf.tsv --warm $W/$warm.tsv --route $W/q.route $B --m 4 --k 160 --floor --arm $arm --workers $wk --manifest $I/e31-manifest.json --out $R/cells/$name.tsv $extra > $R/cells/$name.json"
   } > "$s"
   sync; sudo sh -c 'echo 3 > /proc/sys/vm/drop_caches'
   local t0=$SECONDS

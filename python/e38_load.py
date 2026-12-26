@@ -1,0 +1,146 @@
+"""E38 (26A): drive `se e38-serve` (the live multi-worker request handler) with a closed or open loop.
+
+  e38_load.py run --server "CMD ..." --requests REQ.jsonl --mode closed:4|open:ARRIVALS.txt --out ROWS.tsv --summary S.json
+
+REQ.jsonl lines: {"ord", "q", "route", "budget"} in ordinal order (kept on the runner; never uploaded). ARRIVALS.txt: one
+intended offset (s) per request, fixed before the pair. Latency is counted from the intended arrival (open loop) even
+when dispatch is late. Every request must get a reply; timeouts and error replies are counted, never dropped.
+Timestamps are CLOCK_MONOTONIC on both sides (time.monotonic_ns and the server's clock_gettime).
+"""
+import argparse
+import json
+import math
+import shlex
+import subprocess
+import sys
+import threading
+import time
+
+
+def pct(xs, p):
+    s = sorted(xs)
+    return s[max(0, math.ceil(len(s) * p) - 1)] if s else float("nan")
+
+
+def run(a):
+    reqs = [json.loads(l) for l in open(a.requests, encoding="utf-8")]
+    n = len(reqs)
+    mode, arg = a.mode.split(":", 1)
+    proc = subprocess.Popen(shlex.split(a.server), stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, bufsize=0)
+    ready = proc.stderr.readline().decode()
+    assert '"ready":true' in ready.replace(" ", ""), ready
+    recv = [None] * n
+    reply = [None] * n
+    sem = threading.Semaphore(int(arg)) if mode == "closed" else None
+    done = threading.Event()
+
+    def reader():
+        got = 0
+        for line in proc.stdout:
+            t = time.monotonic_ns()
+            r = json.loads(line)
+            i = r.get("id")
+            if isinstance(i, int) and 0 <= i < n and recv[i] is None:
+                recv[i] = t
+                reply[i] = r
+                got += 1
+            if sem:
+                sem.release()
+            if got == n:
+                break
+        done.set()
+    if a.warm:                                 # warm-up through the same process, then a counter mark
+        warm = [json.loads(l) for l in open(a.warm, encoding="utf-8")]
+        wsem = threading.Semaphore(4)
+        wleft = [len(warm)]
+        wdone = threading.Event()
+
+        def wreader():
+            for line in proc.stdout:
+                wsem.release()
+                wleft[0] -= 1
+                if wleft[0] == 0:
+                    break
+            wdone.set()
+        wt = threading.Thread(target=wreader, daemon=True)
+        wt.start()
+        for j, r in enumerate(warm):
+            wsem.acquire()
+            proc.stdin.write((json.dumps({"id": 1_000_000 + j, "op": "shallow", "q": r["q"], "route": r["route"], "budget": r["budget"], "m": 4, "k": 160}) + "\n").encode())
+        assert wdone.wait(timeout=a.timeout), "warm-up did not finish"
+        wt.join()
+        proc.stdin.write(b'{"op": "mark"}\n')
+    th = threading.Thread(target=reader, daemon=True)
+    th.start()
+    intended = [-1] * n
+    send = [0] * n
+    sched = [float(x) for x in open(arg).read().split()] if mode == "open" else None
+    if sched is not None:
+        assert len(sched) == n and all(b >= x for x, b in zip(sched, sched[1:]))
+    t0 = time.monotonic_ns() + 300_000_000
+    for i, r in enumerate(reqs):
+        assert r["ord"] == i
+        line = (json.dumps({"id": i, "op": "shallow", "q": r["q"], "route": r["route"], "budget": r["budget"], "m": 4, "k": 160}) + "\n").encode()
+        if sched is not None:
+            target = t0 + int(sched[i] * 1e9)
+            intended[i] = target
+            while True:
+                left = target - time.monotonic_ns()
+                if left <= 0:
+                    break
+                time.sleep(min(left, 2_000_000) / 1e9 if left > 300_000 else 0)
+        else:
+            sem.acquire()
+        send[i] = time.monotonic_ns()
+        proc.stdin.write(line)
+    finished = done.wait(timeout=a.timeout)
+    proc.stdin.close()
+    rc = proc.wait(timeout=300)
+    err = proc.stderr.read().decode()[-500:]
+    S = json.load(open(a.summary_in))
+    rows = {r[0]: r for r in S["rows"] if r[0] < n}   # id -> [id, read, start, done, written, cpu]
+    out = open(a.out, "w")
+    out.write("ord\tintended_ns\tsend_ns\trecv_ns\tread_ns\tstart_ns\tdone_ns\twritten_ns\tcpu_ns\tok\tretried\tdigest\n")
+    lat_srv, lat_cli, errors, missing = [], [], 0, 0
+    for i in range(n):
+        r = reply[i]
+        sr = rows.get(i)
+        ok = r is not None and "error" not in r
+        errors += int(r is not None and "error" in r)
+        missing += int(r is None)
+        base = intended[i] if intended[i] >= 0 else send[i]
+        if sr and r is not None:
+            lat_srv.append((sr[4] - base) / 1e6)
+            lat_cli.append((recv[i] - base) / 1e6)
+        out.write("\t".join(str(x) for x in (i, intended[i], send[i], recv[i] or -1, *(sr[1:6] if sr else [-1] * 5), int(ok),
+                                             int(bool(r and r.get("retried"))), (r or {}).get("digest", ""))) + "\n")
+    out.close()
+    b, e = (S["marks"][-1]["counters"] if S.get("marks") else S["before"]), S["after"]
+    S["rows"] = [r for r in S["rows"] if r[0] < n]
+    span = (max(r[4] for r in S["rows"]) - min(r[1] for r in S["rows"])) / 1e9 if S["rows"] else float("nan")
+    res = {"requests": n, "errors": errors, "missing": missing, "finished": finished, "rc": rc,
+           "process_cpu_ms_per_req": (e["process_cpu_ns"] - b["process_cpu_ns"]) / n / 1e6,
+           "worker_cpu_ms_per_req": sum(r[5] for r in S["rows"]) / max(1, len(S["rows"])) / 1e6,
+           "req_per_s": n / span if span == span and span > 0 else None, "span_s": span,
+           "server_latency_ms": {"p50": pct(lat_srv, .5), "p95": pct(lat_srv, .95), "p99": pct(lat_srv, .99), "max": max(lat_srv) if lat_srv else None},
+           "client_latency_ms": {"p50": pct(lat_cli, .5), "p95": pct(lat_cli, .95), "p99": pct(lat_cli, .99)},
+           "retried": sum(int(bool(r and r.get("retried"))) for r in reply), "stderr_tail": err,
+           "before": b, "after": e, "generation": S.get("generation")}
+    json.dump(res, open(a.summary, "w"))
+    print(json.dumps({k: v for k, v in res.items() if k not in ("before", "after", "stderr_tail")}))
+    if missing or errors or not finished:
+        sys.exit(2)
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("cmd")
+    ap.add_argument("--server", required=True)
+    ap.add_argument("--requests", required=True)
+    ap.add_argument("--mode", required=True)
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--summary", required=True)
+    ap.add_argument("--summary-in", required=True, help="the server's --summary path")
+    ap.add_argument("--timeout", type=float, default=600)
+    ap.add_argument("--warm", help="warm-up requests (same format), sent closed-loop before a counter mark")
+    run(ap.parse_args())
