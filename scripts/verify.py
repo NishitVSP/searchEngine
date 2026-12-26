@@ -104,6 +104,19 @@ def claim_list():
          "25C: every fleet size 46-100, healthy and each one-host loss, both packers feasible and valid"),
         ("e34-pack-vs-spread", "runs/phase25c/summary.json", ["forecasts", "G02"], "ratio", 0,
          "25C: 70-host healthy first-wave contacts, flow-pack / spread (packing retired: needed <= .90)"),
+        ("e38-p99-ratio-085", "runs/phase26a/e38-runner.json", ["open", "0.85", "median_p99_ratio"], "ratio", 0,
+         "26A: live handler / direct bench, p99 at .85 offered load, median of three seeds (A01)"),
+        ("e38-cpu-ratio-085", "runs/phase26a/e38-runner.json", ["open", "0.85", "median_cpu_ratio"], "ratio", 0,
+         "26A: the same, CPU per request (A02)"),
+        ("e38-digest-mismatches", "runs/phase26a/e38-runner.json", ["pass_rule", "digest_mismatches"], "replies", 0,
+         "26A: served replies whose digest differs from the direct bench (18,000 served)"),
+        ("e38-guard-46-8-lost0", "runs/phase26a/laptop.json", ["e38_replay", "guard-46+8-lost0", "guard 46+8-lost0", "pass"], "cells of 205", 0,
+         "26A: C0 46+8 with the hottest first-bank owner lost, 59-61 misses/s, five confirmation seeds"),
+        ("e40-dev-N-R", "runs/phase26a/e40-dev.json", ["N-R", "mean"], "MRR@10", 0, "26A: range champions vs Q+3/160, full dev (A15)"),
+        ("e40-dl19-N-R", "runs/phase26a/e40-dl19.json", ["N-R", "mean"], "nDCG@10", 0, "26A: the same, DL19 (A16)"),
+        ("e40-dl20-N-R", "runs/phase26a/e40-dl20.json", ["N-R", "mean"], "nDCG@10", 0, "26A: the same, DL20 (A17)"),
+        ("e40-dev-N-C", "runs/phase26a/e40-dev.json", ["N-C", "mean"], "MRR@10", 0, "26A: need vs lower-bound ordering, dev (A18; claim retired)"),
+        ("e39-pilot-L-R", "runs/phase26a/e39-pilot.json", ["L-R", "mean"], "MRR@10", 0, "26A: local neighbour pilot vs split R, 400 train (A09)"),
     ]
 
 
@@ -461,12 +474,112 @@ def checks_25b():
     return ok
 
 
+def ledger_counts(text):
+    """(rows, held, missed) from the evaluated table, ranged rows ("49-54 ... 6 held") included, and the totals line."""
+    import re
+    n = held = missed = 0
+    for l in text.splitlines():
+        m = re.match(r"^\| *(\d+)(?:-(\d+))? *\|", l)
+        if not m:
+            continue
+        a, b = int(m.group(1)), int(m.group(2) or m.group(1))
+        st = l.split("|")[7].strip()
+        k = b - a + 1
+        n += k
+        h = re.search(r"(\d+) held", st); mi = re.search(r"(\d+) missed", st)
+        if h or mi:
+            held += int(h.group(1)) if h else 0; missed += int(mi.group(1)) if mi else 0
+        else:
+            held += k * (st == "held"); missed += k * (st == "missed")
+    t = re.search(r"Totals of evaluated predictions: (\d+), of which (\d+) held and (\d+) missed", text)
+    return (n, held, missed), tuple(int(x) for x in t.groups()) if t else None
+
+
+def checks_26a():
+    """26A (REGISTRY-26A.md): the directive's test_budget / test_reach / test_shadow_oracle with negative mutations, the
+    measured RC40 sidecar's placement, the disk-inclusive hot-owner demand, cohort counts, the E40 held-out means and the
+    small-set paired bootstrap recomputed from the per-query vectors, the E38 pass rule and the ledger arithmetic.
+    Standard library only."""
+    import io
+    import contextlib
+    sys.path.insert(0, str(ROOT / "python"))
+    ok = True
+    try:
+        import test_e40
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            test_e40.main()
+        ok &= check("26A: test_budget, test_reach, test_shadow_oracle and negative mutations", True,
+                    output=" | ".join(buf.getvalue().strip().splitlines()))
+    except Exception as e:  # noqa: BLE001
+        ok &= check("26A: directive fixtures", False, error=repr(e)[:300])
+    P = ROOT / "runs/phase26a"
+    try:
+        import e40_ref as E
+        S = json.loads((P / "summary.json").read_text())
+        sc = S["e40_prod"]["sidecar"]
+        b = sc["bytes"] / 104938071
+        good = abs(b - (128 + sc["lists"] * 64 * 17) / 104938071) < 1e-12 and E.co_located(b)[0] == 46 and b <= 1.0 and E.co_located(32)[0] != 46
+        ok &= check("26A: measured RC40 sidecar bytes = 128 + lists x 64 x 17, keeps 46 hosts, <= 1.0 B/page (32 B/page would not)",
+                    good, b_per_page=round(b, 5), lists=sc["lists"])
+    except Exception as e:  # noqa: BLE001
+        ok &= check("26A: sidecar placement", False, error=repr(e)[:300])
+    try:
+        import e26a_summary as ES
+        L = json.loads((P / "laptop.json").read_text())
+        d = ES.disk()
+        good = all(abs(d[k]["hot_MB_s_first_wave"] - v["hot_MB_s_first_wave"]) < 1e-6 for k, v in L["e38_replay"]["disk_check"].items())
+        good &= d["50 Q+3 46+7 healthy"]["a"] == 42 and abs(ES.disk(f_q3=3.8315 * 1.3)["50 Q+3 46+7 healthy"]["break_even_GB_s"] - 6.276) < 0.01
+        ok &= check("26A: disk-inclusive hot-owner demand recomputed (and moves with the measured MB/request)", good,
+                    hot_46_7_GB_s=round(d["50 Q+3 46+7 healthy"]["break_even_GB_s"], 3))
+    except Exception as e:  # noqa: BLE001
+        ok &= check("26A: disk check", False, error=repr(e)[:300])
+    try:
+        from random import Random
+        want = {"t2ktrain": 1600, "t2kval": 400, "dev": 6980, "dl19": 43, "dl20": 54}
+        good = True
+        for st_, n in want.items():
+            e = json.loads((P / f"e40-{st_}.json").read_text())
+            pq = json.loads((P / f"e40-{st_}-per-query.json").read_text())["per_query"]
+            good &= e["queries"] == n == len(pq["N"]) == len(pq["R"])
+            good &= abs(sum(pq["N"]) / n - sum(pq["R"]) / n - e["N-R"]["mean"]) < 1e-12
+            if n < 100:              # the full hierarchical bootstrap on the small sets: N-R, then N-C, then N-P
+                rng = Random(40051)
+                for a, b2 in (("N", "R"), ("N", "C"), ("N", "P")):
+                    dd = [x - y for x, y in zip(pq[a], pq[b2])]
+                    v = sorted(sum(dd[rng.randrange(n)] for _ in range(n)) / n for _ in range(20000))
+                    good &= abs(v[1000] - e[f"{a}-{b2}"]["lo95_one"]) < 1e-12 and abs(v[500] - e[f"{a}-{b2}"]["lo95_two"]) < 1e-12
+            good &= sum(pq["R"]) - sum(pq["N"]) != e["N-R"]["mean"] * n      # a swapped arm is caught
+        ok &= check("26A: cohort counts, E40 held-out means and the DL paired bootstrap recomputed from per-query vectors", good)
+    except Exception as e:  # noqa: BLE001
+        ok &= check("26A: E40 recomputation", False, error=repr(e)[:300])
+    try:
+        R = json.loads((P / "e38-runner.json").read_text())
+        pr = R["pass_rule"]
+        good = pr["pass"] and pr["errors_or_missing"] == 0 and pr["digest_mismatches"] == 0 and R["open"]["0.85"]["valid"]
+        ok &= check("26A: E38 live handler pass rule (0 errors, 0 digest mismatches, p99/CPU/throughput ratios at .85)", good,
+                    p99=round(R["open"]["0.85"]["median_p99_ratio"], 3), cpu=round(R["open"]["0.85"]["median_cpu_ratio"], 3))
+    except Exception as e:  # noqa: BLE001
+        ok &= check("26A: E38 pass rule", False, error=repr(e)[:300])
+    try:
+        text = (ROOT / "LEDGER.md").read_text(encoding="utf-8")
+        counted, stated = ledger_counts(text)
+        bad = text.replace(f"of which {stated[1]} held", f"of which {stated[1] + 1} held")
+        ok &= check("26A: ledger totals equal the counted rows (and an altered total is caught)",
+                    counted == stated and ledger_counts(bad)[1] != counted, counted=counted, stated=stated)
+    except Exception as e:  # noqa: BLE001
+        ok &= check("26A: ledger arithmetic", False, error=repr(e)[:300])
+    return ok
+
+
 def rust_25b():
     """25B engine checks: V/R/S/U agree, retries exact, swapped table rejected; native E33 features unit tests."""
     ok = True
     for name, args in (("25B: E31 arms agree, hybrid retries exact, swapped range table rejected (cargo test)",
                         ["cargo", "test", "--release", "-q", "-p", "se", "--test", "engine", "e31_bound_sources"]),
-                       ("25B: E33 native feature helper unit tests (cargo test)", ["cargo", "test", "--release", "-q", "-p", "e33-native"])):
+                       ("25B: E33 native feature helper unit tests (cargo test)", ["cargo", "test", "--release", "-q", "-p", "e33-native"]),
+                       ("26A: RC40 sidecar nomination = whole-list oracle, U reply unchanged, truncated sidecar refused (cargo test)",
+                        ["cargo", "test", "--release", "-q", "-p", "se", "--test", "engine", "e40_sidecar"])):
         r = subprocess.run(args, cwd=ROOT, capture_output=True, text=True)
         ok &= check(name, r.returncode == 0 and "test result: ok" in r.stdout, tail=(r.stdout + r.stderr).strip()[-160:])
     return ok
@@ -485,6 +598,7 @@ def main():
     t = time.time()
     ok = claims()
     ok &= checks_25b()
+    ok &= checks_26a()
     timings = {}
     if not a.claims_only:
         r = local(keep=a.keep_serving)

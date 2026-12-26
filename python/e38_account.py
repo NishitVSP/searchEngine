@@ -44,9 +44,14 @@ def bench(R, name):
     return out
 
 
+def jload(p):
+    p = Path(p)
+    return json.load(gzip.open(str(p) + ".gz", "rt")) if not p.exists() and Path(str(p) + ".gz").exists() else json.load(open(p))
+
+
 def serve(R, name):
     j = json.load(open(R / "serve" / f"{name}.json"))
-    s = json.load(open(R / "serve" / f"{name}.srv.json"))
+    s = jload(R / "serve" / f"{name}.srv.json")
     rows = tsv(R / "serve" / f"{name}.tsv")
     n = j["requests"]
     a = s["after"]
@@ -121,7 +126,7 @@ def summarize(res, out):
     pr = S["pass_rule"]
     pr["pass"] = pr["errors_or_missing"] == 0 and pr["digest_mismatches"] == 0 and all(
         pr[k] is True for k in ("exactness_checks_clean", "open_085_valid", "p99_ratio_le_1_25", "throughput_ge_0_95", "cpu_le_1_10"))
-    Path(out).write_text(json.dumps(S, indent=1))
+    Path(out).write_text(json.dumps(S, indent=1), newline="\n")
     print(json.dumps({"forecasts": S["forecasts"], "pass_rule": S["pass_rule"],
                       "pairs": {k: {kk: vv for kk, vv in v.items() if kk != "reps"} for k, v in S["pairs"].items()}}, indent=1))
 

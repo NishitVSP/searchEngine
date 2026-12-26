@@ -1,0 +1,61 @@
+{
+ "queries": 1600,
+ "A07_micro_reach_best8_14way": 0.33636363636363636,
+ "reach_best8_14way": {
+  "hits": 37,
+  "total": 110,
+  "queries": 109,
+  "accessible_queries": 37,
+  "micro": 0.33636363636363636,
+  "macro": 0.3348623853211009
+ },
+ "reach_first80_14way": {
+  "hits": 105,
+  "total": 110,
+  "queries": 109,
+  "accessible_queries": 104,
+  "micro": 0.9545454545454546,
+  "macro": 0.9541284403669725
+ },
+ "uniform_model_b80_n953": 0.08055909812574513,
+ "uniform_model_b8_n14": 0.44725791420965777,
+ "salted953_b80": {
+  "median": 0.08181818181818182,
+  "min": 0.03636363636363636,
+  "max": 0.15454545454545454
+ },
+ "salted953_b8": {
+  "median": 0.00909090909090909,
+  "min": 0.0,
+  "max": 0.02727272727272727
+ },
+ "clustered_by_parent_url": "not run: MS MARCO v1 passages carry no parent URL",
+ "decomposition": {
+  "J(H)-J(R)": [
+   0.019331597222222222,
+   0.010104414682539682,
+   0.028816468253968254
+  ],
+  "O(H)-O(R)": [
+   0.05125,
+   0.0375,
+   0.065
+  ],
+  "exchange_term": [
+   -0.03191840277777778,
+   -0.041593005952380954,
+   -0.022602926587301585
+  ],
+  "A08_O(HuR)-O(R)": [
+   0.066875,
+   0.055,
+   0.079375
+  ]
+ },
+ "pilot_gate": {
+  "queries_with_positive_in_M": 109,
+  "queries_accessible_from_best8": 37,
+  "pilot_eligible": true,
+  "fleet_local_graph_eligible": false
+ }
+}

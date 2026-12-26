@@ -61,6 +61,12 @@ def specs(traces, plan):
             for sd in SCREEN:
                 out += [b3 | {"hosts": 46, "seed": sd, "g": g, "billed": 8, "lost": 0, "label": f"46+8 lost0 g{g} smt1.31"},
                         b3 | {"hosts": 46, "seed": sd, "g": g, "smt": 1.15, "label": f"46+7 g{g} smt1.15"}]
+    elif plan == "e40load":                     # E40 completion contacts charged as full repairs: 40 + 8 (8x8) or 40 + 64 (64x1)
+        for r in (48, 104):
+            for sd in SCREEN:
+                out += [b3 | {"hosts": 46, "seed": sd, "r": r, "label": f"46+7 repairs{r}"},
+                        b3 | {"hosts": 46, "seed": sd, "r": r, "billed": 8, "lost": 0, "label": f"46+8 lost0 repairs{r}"},
+                        b3 | {"hosts": 48, "seed": sd, "r": r, "label": f"48+7 repairs{r}"}]
     elif plan.startswith("guard:"):
         name = plan.split(":", 1)[1]
         base = {"46+7": b3 | {"hosts": 46}, "46+8-lost0": b3 | {"hosts": 46, "billed": 8, "lost": 0}}[name]

@@ -1,4 +1,4 @@
-# Prediction ledger: E10-E26 and their tests (as of 24 Dec 2026)
+# Prediction ledger: E10-E40 and their tests (as of 26 Dec 2026)
 
 Every numeric prediction made before a run in the E10 series and after, with its outcome.
 - **Predictions are not gates.** A method can beat its prediction interval and miss its gate, and the other way round. Gates are listed separately below.
@@ -368,10 +368,28 @@ Key to the "Category" column: **E10** = the original matched-substitution method
 | 376 | E34 | T02 70 primary loss: the same ratio | 0.89-1.00 | 0.954 |  | held | Review | e1dad2c / 25C |
 | 377 | E34 | T03 70 healthy: mean p99 packed / spread | 0.90-1.12 | 1.005 |  | held | Review | e1dad2c / 25C |
 | 378 | E34 | T04 70 healthy: repair / first-wave contacts, packed | 0.35-0.90 | 0.595 |  | held | Review | e1dad2c / 25C |
+| 379 | E38 | A01 serialized service / direct p99 at .85 offered load (median of 3) | 1.00-1.25 | 0.951 | below | missed | Review | 8a361e7 / 26A |
+| 380 | E38 | A02 serialized service / direct CPU per request at .85 (median of 3) | 1.00-1.14 | 1.038 |  | held | Review | 8a361e7 / 26A |
+| 381 | E38 | A03 two sibling workers / one, same core, hot compute throughput | 1.02-1.40 | 1.265 |  | held | Review | 8a361e7 / 26A |
+| 382 | E38 | A04 physical MB/request, 4-worker U-Q+3 first wave (bench pass mean) | 3.15-4.80 | 3.83 |  | held | Review | 8a361e7 / 26A |
+| 383 | E38 | A05 C0 46+7 Q+3 g=1, worst through-judge p99, five screening seeds | 320-900 ms | 493 ms |  | held | Review | 8a361e7 / 26A |
+| 384 | E38 | A06 C0 46+8 Q+3 g=1, hottest first-bank host lost: passing seeds | 4-5 of 5 | 5 of 5 |  | held | Review | 8a361e7 / 26A |
+| 385 | E39 | A07 14-way micro reach of H-only train positives from the best 8 seeds | .25-.70 | .336 |  | held | Review | 8a361e7 / 26A |
+| 386 | E39 | A08 mean O(H u R) - O(R), training | .010-.090 | .067 |  | held | Review | 8a361e7 / 26A |
+| 387 | E39 | A09 reduced local-neighbour pilot, MRR vs split R (400 train) | -.020 to +.008 | -.0028 |  | held | Review | 8a361e7 / 26A |
+| 388 | E40 | A10 R-negative training queries rescuable by proposals | 2-45 of 1,600 | 44 |  | held | Review | 8a361e7 / 26A |
+| 389 | E40 | A11 N - R net positive-bearing pools, training | -4 to +18 | +24 | above | missed | Review | 8a361e7 / 26A |
+| 390 | E40 | A12 mean newly admitted off-domain hits in the final 160, training | 1-22 | 8.82 |  | held | Review | 8a361e7 / 26A |
+| 391 | E40 | A13 N - R training MRR@10 | -.003 to +.009 | +.0061 |  | held | Review | 8a361e7 / 26A |
+| 392 | E40 | A14 105M first-wave CPU with sidecar nomination / plain U-Q+3 | 1.005-1.15 | 1.020 |  | held | Review | 8a361e7 / 26A |
+| 393 | E40 | A15 N - R full dev MRR@10 | -.002 to +.008 | +.0085 | above | missed | Review | 8a361e7 / 26A |
+| 394 | E40 | A16 N - R DL19 nDCG@10 | -.010 to +.016 | +.0171 | above | missed | Review | 8a361e7 / 26A |
+| 395 | E40 | A17 N - R DL20 nDCG@10 | -.011 to +.019 | +.0121 |  | held | Review | 8a361e7 / 26A |
+| 396 | E40 | A18 N - C full dev MRR@10 | -.002 to +.003 | +.0001 |  | held | Review | 8a361e7 / 26A |
 
 \* The review set the size intervals before the sizes were measured; the sizes were measured before E13.md was committed, in the same commit.
 
-**Totals of evaluated predictions: 378, of which 281 held and 97 missed.** Rows 371-378 are 25C (G01-G04 and T01-T04 quoted from Astra's 25C cover, registered at e1dad2c before any production geometry or trace, category Review): 4 held, 4 missed. Rows 350-370 are 25B (B01-B21 quoted from Astra's 25B directive, registered at 003ed16 before measurement, category Review): 20 held, 1 missed. Rows 311-349 are 25A (E27 quoted from 24F, the 25A and overnight forecasts quoted from Astra, category Review). Descriptive (not counted): N04, N06 (a cell seen before registration), D1-D3 (a laptop preview of the runner measurement). Not evaluated: N07 (no host-row trace), N13 (gated off: E30 gate failed), N14 (optional, not run). Rows 308-310 are the AUDIT-24F boundary forecasts (quoted from the 24F follow-up, category Review): 3 held. The original 24F directive's 23 forecasts are not registered here: that file was never received. Rows 239-290 are the 24 Dec round (24D): 37 held, 15 missed. Rows 291-307 are 24E (forecasts quoted from the directive, category Review): 17 held, 0 missed. Code facts (A1-A3, X1) and the regression invariant R1 are not counted.
+**Totals of evaluated predictions: 396, of which 295 held and 101 missed.** Rows 379-396 are 26A (A01-A18 quoted from Astra's 26A directive, registered at 8a361e7 before any endpoint, category Review): 14 held, 4 missed (A01 below; A11, A15, A16 above, all three E40 results better than forecast). Gates that failed in 26A are not predictions: production rule 5 (E40 cost), the N − C attribution, the E39 pilot's viability and 46+7 with one host lost. Rows 371-378 are 25C (G01-G04 and T01-T04 quoted from Astra's 25C cover, registered at e1dad2c before any production geometry or trace, category Review): 4 held, 4 missed. Rows 350-370 are 25B (B01-B21 quoted from Astra's 25B directive, registered at 003ed16 before measurement, category Review): 20 held, 1 missed. Rows 311-349 are 25A (E27 quoted from 24F, the 25A and overnight forecasts quoted from Astra, category Review). Descriptive (not counted): N04, N06 (a cell seen before registration), D1-D3 (a laptop preview of the runner measurement). Not evaluated: N07 (no host-row trace), N13 (gated off: E30 gate failed), N14 (optional, not run). Rows 308-310 are the AUDIT-24F boundary forecasts (quoted from the 24F follow-up, category Review): 3 held. The original 24F directive's 23 forecasts are not registered here: that file was never received. Rows 239-290 are the 24 Dec round (24D): 37 held, 15 missed. Rows 291-307 are 24E (forecasts quoted from the directive, category Review): 17 held, 0 missed. Code facts (A1-A3, X1) and the regression invariant R1 are not counted.
 - Rows 1-115: 89 held.
 - This round's rows 116-238: 81 of 123 held. They cover E13h, E15, E16, E17 (with its capped run), E18 and E19, with Astra's predictions marked Review.
 - Most of this round's misses are results better than predicted: E17's CPU savings, E13h's timings and E15's dev gain.
@@ -450,5 +468,14 @@ Not evaluated in the 24 Dec round: J-P1 and J-P2 (E20b's J2 was not built, since
 | E14b rule (third sample ≤ 263.200, exact) | pass (257.94): E13g nominal at $29,525 |
 | Rust E13g selection identical to Python | pass (14,080 / 14,080) |
 | E13g robustness (all four checks) | fail on 2 and 3: **nominal**, not robust |
+| 26A E38 live-handler pass rule (exactness, p99/CPU/throughput at .85) | pass (0.951 / 1.038 / 1.00) |
+| 26A C0 46+7, one host lost, 7 judges | fail (judge, 2 of 15 cells) |
+| 26A C0 46+8, hottest owner lost, guarded band | pass (205 / 205) |
+| 26A E39 local pilot viability (≥ 2 pools, ≥ +.005) | fail (−1 pool, −.0028): no graph |
+| 26A E40 stop rules 1-4 (discoverability, pools, judge reuse, train/locked) | pass |
+| 26A E40 rule 5, production cost (≤ 1.05 CPU and reads, ≤ 1.10 p99, ≤ 1 B/page) | **fail** (reads 1.065 at Q+3, CPU 1.069 at Q): not promoted |
+| 26A E40 held-out N vs R (dev ≥ +.005 with lower bound > 0; DL each ≥ −.003, mean ≥ +.005) | pass (+.0085; +.0171 / +.0121) |
+| 26A E40 N vs C attribution (≥ +.001, lower bound > 0) | fail: need ordering retired |
+| 26A E40 N vs P (≥ .002 on dev) | relevance pass (+.0047); no efficiency claim (P unmeasured) |
 
 No prediction made after its result was seen is counted above. The post hoc items are the D4 gates applied to stages 0-4, the extrapolation bootstrap and the error decomposition; they are reported where they appear and labelled as post hoc.

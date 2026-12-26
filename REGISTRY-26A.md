@@ -106,3 +106,49 @@ known rows and dollar cross-checks are checks, not forecasts.
 - **Graph reach across 953 shards is conditional:** about 8.06% under uniform placement from 80 seeds.
 - **The selector's economics are stale.** E33 excluded flattening, and the current 160 path has no selector.
 - **Disk.** The mmap figure is unverified for this workload, and evidence reads are omitted from the 25B disk check.
+
+## Results (appended 26 Dec 2026, after measurement; everything above is unchanged)
+
+Full report: [DECISION-REPORT-26A.md](DECISION-REPORT-26A.md). Numbers: [runs/phase26a/summary.json](runs/phase26a/summary.json).
+
+| ID | Interval | Measured | Status |
+|---|---|---:|---|
+| A01 | 1.00-1.25 | 0.951 | missed (below) |
+| A02 | 1.00-1.14 | 1.038 | held |
+| A03 | 1.02-1.40 | 1.265 | held (attempt-2 runner, Intel 8573C) |
+| A04 | 3.15-4.80 | 3.83 MB | held |
+| A05 | 320-900 ms | 493 ms | held |
+| A06 | 4-5 of 5 | 5 of 5 | held |
+| A07 | .25-.70 | .336 | held |
+| A08 | .010-.090 | .067 | held |
+| A09 | −.020 to +.008 | −.0028 | held |
+| A10 | 2-45 | 44 | held |
+| A11 | −4 to +18 | +24 | missed (above) |
+| A12 | 1-22 | 8.82 | held |
+| A13 | −.003 to +.009 | +.0061 | held |
+| A14 | 1.005-1.15 | 1.020 | held |
+| A15 | −.002 to +.008 | +.0085 | missed (above) |
+| A16 | −.010 to +.016 | +.0171 | missed (above) |
+| A17 | −.011 to +.019 | +.0121 | held |
+| A18 | −.002 to +.003 | +.0001 | held |
+
+14 held, 4 missed. Gates and stop rules:
+- **Pass:**
+  - the E38 pass rule;
+  - E40 stop rules 1-4;
+  - the held-out N vs R screen;
+  - 46+8 with the hottest owner lost (guarded 205/205).
+- **Fail:**
+  - E40 rule 5, on production cost: reads 1.065 at Q+3, CPU 1.069 at Q;
+  - the N vs C attribution, so the need ordering is retired;
+  - the E39 pilot's viability;
+  - C0 46+7 with one host lost, at the judge.
+- **N vs P:** relevance pass, with no efficiency claim.
+
+**Failed attempts:**
+- The first E38 SMT step stopped on a topology probe and was rerun once.
+- The first `e40v1` launch used a wrong subcommand name.
+- An over-strict cache-validation design was replaced before any score.
+- The E40 production hedge was cancelled unread once the first run completed, as fixed before any result.
+
+$0 spent.

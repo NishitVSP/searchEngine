@@ -26,16 +26,16 @@ After an update to that page (crawler parse, then build, then swap), the same qu
 |---|---|---|
 | Index | one 104,938,071-page FineWeb shard, built on free runners | 953 such shards for 100B pages |
 | Relevance (MiniLM judge over routed BM25, Q+3/160) | v1 dev MRR@10 .352, DL19 .713, DL20 .666 (14 shards, 8.8M passages); DL21 .632, DL22 .467 (138.4M passages) | not extrapolated to the open web |
-| Shard CPU and reads | the full priced request (router inputs, domain, certified shallow pass, hybrid proof and retry, reply) on 4-vCPU runners, two machines: 11.5 ms per shard search, 8.2 ms with the router's stored bounds reused (25B, exact on every request) | AX102 hosts |
+| Shard CPU and reads | the full priced request (router inputs, domain, certified shallow pass, hybrid proof and retry, reply) on 4-vCPU runners, two machines: 11.5 ms per shard search, 8.2 ms with the router's stored bounds reused (25B, exact on every request); the same path through the live handler `se e38-serve` gives identical replies at 1.01-1.04× the CPU (26A) | AX102 hosts |
 | Judge | per-request service on a laptop RTX 3050 | GEX45 GPUs |
-| Bill at 50 q/s | | $26,697/month (46 index hosts + 7 judge GPUs); $29,935 with 30% cache; combined stress needs the Q+1 route, $28,768 (50 + 9) |
+| Bill at 50 q/s | | $26,697/month (46 index hosts + 7 judge GPUs), healthy; $26,998 with an eighth judge GPU, which a lost host needs (26A, [DECISION-REPORT-26A.md](DECISION-REPORT-26A.md)); $29,935 with 30% cache; combined stress needs the Q+1 route, $28,768 (50 + 9) |
 | Latency | live 14-shard path with the real judge (8.8M passages, one laptop): p99 0.29-0.51 s at 5 requests/s with the priced fp16 judge; local loopback API p95 0.78 ms (256 pages) | simulated through-judge p99 at 46 hosts from measured per-request traces: ≤ 0.51 s across the 59-61 misses/s band if an AX102 core matches the runner's CPU (g = 1); 46 hosts keep 1 s up to g = 1.24 (see the scope note) |
 
 **Scope note: burst latency.** 25B ([DECISION-REPORT-25B.md](DECISION-REPORT-25B.md)) measured what one shard search actually costs on the production-size shard and removed redundant bound computation: 9.2 core-seconds per cache miss instead of 12.4, with identical results. Replaying those per-request costs through the two-wave queue model (40 repairs per miss, the guarded judge) gives 46+7 a through-judge p99 of at most 0.51 s at 59-61 misses/s, but only if an AX102 core does the runner's work within 1.24× its CPU time; the historical view A corresponds to 1.30×, where 48 hosts are needed ($27,431). One lost index host still fails the judge-stage limit at 46. Larger fleets and failed hosts (25C, [DECISION-REPORT-25C.md](DECISION-REPORT-25C.md)) keep the simple schedule: alternating replica banks with redirection beat flow-balanced and packed schedules in the replay. End-to-end latency at 100B is unmeasured.
 
 The index and judge counts above exclude the ancillary roles (coordinators, builders, backups) that the bill also prices ([COSTS.md](COSTS.md), [cost_model.py](cost_model.py), [docs/calculator.html](docs/calculator.html)).
 
-**Quality gap.** Exhaustive search over all ranges (H) still leads the routed default by .022 dev MRR@10 and .031 DL19/DL20 nDCG@10. Judging 320 instead of 160 rows adds .011 dev for +$2,842/month.
+**Quality gap.** Exhaustive search over all ranges (H) still leads the routed default by .022 dev MRR@10 and .031 DL19/DL20 nDCG@10. Judging 320 instead of 160 rows adds .011 dev for +$2,842/month. 26A's range champions (E40) close 39% of the dev gap at the same judge depth (dev +.0085, DL19 +.017, DL20 +.012, held-out). They are exact on the production shard, but are not adopted: they add 6.5% reads at Q+3 and 6.9% CPU at Q, over the 5% limit.
 
 **What failed, and changed the design:**
 - The DL22 "near parity" at depth 320 was retracted: at equal depth, H leads by .047 (DECISION-REPORT-24E §1).

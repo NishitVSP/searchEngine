@@ -1,5 +1,5 @@
 {
- "generated_at_commit": "e1dad2cc081af27c6b821499c6cc29175a27b150",
+ "generated_at_commit": "1aa1b9158136497b3c16c27f587bc369082610fe",
  "note": "expected = the value at generation time; sha256 of the source file",
  "claims": [
   {
@@ -430,6 +430,127 @@
    "units": "ratio",
    "tolerance": 0,
    "description": "25C: 70-host healthy first-wave contacts, flow-pack / spread (packing retired: needed <= .90)"
+  },
+  {
+   "id": "e38-p99-ratio-085",
+   "file": "runs/phase26a/e38-runner.json",
+   "sha256": "478f1c19c0f457bdab2d8fcea8f5d29d6008a97fe9d40960ac7c15f5905d04fc",
+   "path": [
+    "open",
+    "0.85",
+    "median_p99_ratio"
+   ],
+   "expected": 0.9507519176161963,
+   "units": "ratio",
+   "tolerance": 0,
+   "description": "26A: live handler / direct bench, p99 at .85 offered load, median of three seeds (A01)"
+  },
+  {
+   "id": "e38-cpu-ratio-085",
+   "file": "runs/phase26a/e38-runner.json",
+   "sha256": "478f1c19c0f457bdab2d8fcea8f5d29d6008a97fe9d40960ac7c15f5905d04fc",
+   "path": [
+    "open",
+    "0.85",
+    "median_cpu_ratio"
+   ],
+   "expected": 1.0382434316929379,
+   "units": "ratio",
+   "tolerance": 0,
+   "description": "26A: the same, CPU per request (A02)"
+  },
+  {
+   "id": "e38-digest-mismatches",
+   "file": "runs/phase26a/e38-runner.json",
+   "sha256": "478f1c19c0f457bdab2d8fcea8f5d29d6008a97fe9d40960ac7c15f5905d04fc",
+   "path": [
+    "pass_rule",
+    "digest_mismatches"
+   ],
+   "expected": 0,
+   "units": "replies",
+   "tolerance": 0,
+   "description": "26A: served replies whose digest differs from the direct bench (18,000 served)"
+  },
+  {
+   "id": "e38-guard-46-8-lost0",
+   "file": "runs/phase26a/laptop.json",
+   "sha256": "3a888f68ef2bb907965b6a1de6f18faa2101034b4e1a603cb7a7f354cb12759f",
+   "path": [
+    "e38_replay",
+    "guard-46+8-lost0",
+    "guard 46+8-lost0",
+    "pass"
+   ],
+   "expected": 205,
+   "units": "cells of 205",
+   "tolerance": 0,
+   "description": "26A: C0 46+8 with the hottest first-bank owner lost, 59-61 misses/s, five confirmation seeds"
+  },
+  {
+   "id": "e40-dev-N-R",
+   "file": "runs/phase26a/e40-dev.json",
+   "sha256": "1a35c0cfea62615bb6e28e5249081002b55cfcb821c13d64e695c6d2c84fe3c9",
+   "path": [
+    "N-R",
+    "mean"
+   ],
+   "expected": 0.008487060535771137,
+   "units": "MRR@10",
+   "tolerance": 0,
+   "description": "26A: range champions vs Q+3/160, full dev (A15)"
+  },
+  {
+   "id": "e40-dl19-N-R",
+   "file": "runs/phase26a/e40-dl19.json",
+   "sha256": "6f1399953f60fb60f658e540ba20fdaf3ad1af174dd15704b4b3b8e6a1209bf0",
+   "path": [
+    "N-R",
+    "mean"
+   ],
+   "expected": 0.017066300597268276,
+   "units": "nDCG@10",
+   "tolerance": 0,
+   "description": "26A: the same, DL19 (A16)"
+  },
+  {
+   "id": "e40-dl20-N-R",
+   "file": "runs/phase26a/e40-dl20.json",
+   "sha256": "546d1747d0dbef7b16031f543f8e24f2597dcd3e4c5ac5c439eae9b473d7628d",
+   "path": [
+    "N-R",
+    "mean"
+   ],
+   "expected": 0.012073747605112452,
+   "units": "nDCG@10",
+   "tolerance": 0,
+   "description": "26A: the same, DL20 (A17)"
+  },
+  {
+   "id": "e40-dev-N-C",
+   "file": "runs/phase26a/e40-dev.json",
+   "sha256": "1a35c0cfea62615bb6e28e5249081002b55cfcb821c13d64e695c6d2c84fe3c9",
+   "path": [
+    "N-C",
+    "mean"
+   ],
+   "expected": 8.357211079274116e-05,
+   "units": "MRR@10",
+   "tolerance": 0,
+   "description": "26A: need vs lower-bound ordering, dev (A18; claim retired)"
+  },
+  {
+   "id": "e39-pilot-L-R",
+   "file": "runs/phase26a/e39-pilot.json",
+   "sha256": "60bd519260e3dc06e66faf6a8b803ef5ab153f866ef1745ff44fd5695bfaeb24",
+   "path": [
+    "L-R",
+    "mean"
+   ],
+   "expected": -0.0027668650793650795,
+   "units": "MRR@10",
+   "tolerance": 0,
+   "description": "26A: local neighbour pilot vs split R, 400 train (A09)"
   }
  ]
 }

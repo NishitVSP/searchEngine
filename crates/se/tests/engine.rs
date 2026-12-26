@@ -751,3 +751,88 @@ fn e31_bound_sources_agree_and_retries_are_exact() {
     std::fs::remove_dir_all(out).unwrap();
     std::fs::remove_dir_all(out2).unwrap();
 }
+
+/// E40 (26A): the RC40 sidecar's production nomination (stored lists' four champions and fifth impact, short lists'
+/// kept postings) equals the whole-list oracle with cutoff = the table's min df, for random queries and domains; the
+/// E arm leaves U's reply unchanged; a truncated sidecar is refused.
+#[test]
+fn e40_sidecar_nomination_equals_oracle() {
+    use se::e31::{Arm, Opts, Phases};
+    let docs = corpus(4093, 71);
+    let (_, out) = build_index("e40", &docs, 64);
+    se::index::write_kth(&out, 10).unwrap();
+    se::index::write_kth(&out, 200).unwrap();
+    assert!(se::index::write_range_stats(&out, 64, 30).unwrap() > 0);
+    let mut ix = Index::open(&out).unwrap();
+    ix.opts.floor = true;
+    let cutoff = ix
+        .e40_table_offsets(64)
+        .unwrap()
+        .iter()
+        .map(|&o| ix.e40_list(o).df)
+        .min()
+        .unwrap();
+    let (lists, bytes) = se::e40::write_sidecar(&ix, &out, 64, cutoff).unwrap();
+    assert_eq!(
+        bytes as usize,
+        se::e40::SIDECAR_HEADER + lists * 64 * se::e40::RECORD
+    );
+    ix.e40 = Some(se::e40::Sidecar::open(&out, 64).unwrap());
+    let mut r = Rng(4040);
+    let (mut nonempty, mut same) = (0, 0);
+    for _ in 0..300 {
+        let n = 1 + (r.next() % 6) as usize;
+        let q = (0..n)
+            .map(|_| format!("w{}", r.zipf(400)))
+            .collect::<Vec<_>>()
+            .join(" ");
+        let mut route: Vec<u32> = (0..64).collect();
+        for j in (1..64).rev() {
+            route.swap(j, (r.next() % (j as u64 + 1)) as usize);
+        }
+        let budget = 1 + (r.next() % 8) as u32;
+        let o = Opts {
+            m: 4,
+            k: 160,
+            nranges: 64,
+        };
+        let mut ph = Phases::default();
+        let u = ix
+            .e31_request(&q, Arm::U, &route, budget, o, true, None, true, &mut ph)
+            .unwrap();
+        let e = ix
+            .e31_request(&q, Arm::E, &route, budget, o, true, None, true, &mut ph)
+            .unwrap();
+        assert_eq!(
+            (u.digest, &u.domain),
+            (e.digest, &e.domain),
+            "nomination must not change U's reply: {q:?}"
+        );
+        let (_, _, terms) = ix.e40_features(&q, 64);
+        let prod = ix.e40_nominate(&terms, 64, &u.domain, ix.e40.as_ref().unwrap(), 8);
+        let orc = ix.e40_champions(&q, 64, &u.domain, cutoff, 4, 8);
+        let key = |c: &se::e40::Champions| {
+            (
+                c.fallback,
+                c.proposals
+                    .iter()
+                    .map(|p| (p.doc, p.lo, p.hi, p.caps.clone()))
+                    .collect::<Vec<_>>(),
+                c.unseen_best,
+            )
+        };
+        assert_eq!(key(&prod), key(&orc), "{q:?} budget {budget}");
+        nonempty += !orc.proposals.is_empty() as usize;
+        same += 1;
+    }
+    assert!(
+        nonempty > 100,
+        "the fixture must exercise nomination ({nonempty})"
+    );
+    assert_eq!(same, 300);
+    // a truncated sidecar is refused
+    let p = out.join("rc40-64.bin");
+    let b = std::fs::read(&p).unwrap();
+    std::fs::write(&p, &b[..b.len() - 1]).unwrap();
+    assert!(se::e40::Sidecar::open(&out, 64).is_err());
+}

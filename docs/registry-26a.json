@@ -61,7 +61,7 @@
   },
   {
    "id": "A08",
-   "endpoint": "E39 mean O(H\u222aR)-O(R), training 1,600",
+   "endpoint": "E39 mean O(H∪R)-O(R), training 1,600",
    "lo": 0.01,
    "hi": 0.09,
    "inclusive": true
@@ -211,5 +211,128 @@
   "v2 rebuild",
   "10k distillation",
   "external calls"
- ]
+ ],
+ "results": {
+  "filled_utc": "2026-12-26",
+  "note": "appended after measurement; forecasts, seeds and rules above unchanged",
+  "forecasts": {
+   "A01": {
+    "measured": 0.9507519176161963,
+    "status": "missed",
+    "direction": "below"
+   },
+   "A02": {
+    "measured": 1.0382434316929379,
+    "status": "held",
+    "direction": ""
+   },
+   "A03": {
+    "measured": 1.2651320275580693,
+    "status": "held",
+    "direction": ""
+   },
+   "A04": {
+    "measured": 3.8315035306666667,
+    "status": "held",
+    "direction": ""
+   },
+   "A05": {
+    "measured": 493.00611750163625,
+    "status": "held",
+    "direction": ""
+   },
+   "A06": {
+    "measured": 5,
+    "status": "held",
+    "direction": ""
+   },
+   "A07": {
+    "measured": 0.33636363636363636,
+    "status": "held",
+    "direction": ""
+   },
+   "A08": {
+    "measured": 0.066875,
+    "status": "held",
+    "direction": ""
+   },
+   "A09": {
+    "measured": -0.0027668650793650795,
+    "status": "held",
+    "direction": ""
+   },
+   "A10": {
+    "measured": 44,
+    "status": "held",
+    "direction": ""
+   },
+   "A11": {
+    "measured": 24,
+    "status": "missed",
+    "direction": "above"
+   },
+   "A12": {
+    "measured": 8.818125,
+    "status": "held",
+    "direction": ""
+   },
+   "A13": {
+    "measured": 0.006082341269841269,
+    "status": "held",
+    "direction": ""
+   },
+   "A14": {
+    "measured": 1.0196759958266275,
+    "status": "held",
+    "direction": ""
+   },
+   "A15": {
+    "measured": 0.008487060535771137,
+    "status": "missed",
+    "direction": "above"
+   },
+   "A16": {
+    "measured": 0.017066300597268276,
+    "status": "missed",
+    "direction": "above"
+   },
+   "A17": {
+    "measured": 0.012073747605112452,
+    "status": "held",
+    "direction": ""
+   },
+   "A18": {
+    "measured": 8.357211079274116e-05,
+    "status": "held",
+    "direction": ""
+   }
+  },
+  "held": 14,
+  "missed": 4,
+  "gates": {
+   "e38_pass_rule": "pass",
+   "e40_stop_1_4": "pass",
+   "e40_rule5_production": "fail (reads 1.065 at Q+3, CPU 1.069 at Q)",
+   "e40_heldout_N_vs_R": "pass",
+   "e40_N_vs_C_attribution": "fail (need ordering retired)",
+   "e40_N_vs_P": "relevance pass, no efficiency claim",
+   "e39_pilot_viability": "fail",
+   "c0_46_7_one_host_lost": "fail (judge)",
+   "c0_46_8_hottest_lost_guard": "pass 205/205"
+  },
+  "runs": {
+   "e38": 51959197251,
+   "e38_smt_attempt2": 51966356537,
+   "e40_prod": 51962088594,
+   "e40_prod_hedge_cancelled": 51972696889,
+   "index_artifact_run": 51557419962
+  },
+  "failed_attempts": [
+   "e38 SMT step attempt 1 (topology probe under set -e); rerun once as 51966356537",
+   "e40v1 first launch used a wrong subcommand name",
+   "first cache-validation design too strict; replaced before any score",
+   "e40-prod hedge 51972696889 cancelled unread after the first run completed (rule fixed before any result)"
+  ],
+  "spent_usd": 0
+ }
 }
