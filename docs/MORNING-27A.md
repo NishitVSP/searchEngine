@@ -30,3 +30,6 @@ two free runner jobs (3.25 h), no retries. Ledger 418 / 311 / 107. Nothing was p
     deficit or costs > 2% first-wave CPU.
 
 CI: see the last line.
+
+---
+CI: run 52006802600 on de95cca passed (rust, cost-model). `python3 scripts/verify.py --claims-only`: 71 of 71 checks pass.
