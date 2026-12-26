@@ -50,6 +50,17 @@ def specs(traces, plan):
                                          "label": f"50 {tr} gf{gf} b{billed}"})
                     out.append(bq | {"hosts": 46, "seed": sd, "rate": 90.0, "billed": 9, "gpu_factor": gf, "transfer": tr, "label": f"75 {tr} gf{gf} b9"})
                     out.append(bq | {"hosts": 60, "seed": sd, "rate": 120.0, "billed": 12, "gpu_factor": gf, "transfer": tr, "label": f"100 {tr} gf{gf} b12"})
+    elif plan == "gsweep":                      # g break-even on healthy 46+7 at SMT 1.31 and 1.15, and 46+8 hottest lost
+        for g in (1.24, 1.27, 1.30, 1.33, 1.36, 1.40, 1.45):
+            for sd in SCREEN:
+                out += [b3 | {"hosts": 46, "seed": sd, "g": g, "label": f"46+7 g{g} smt1.31"},
+                        b3 | {"hosts": 46, "seed": sd, "g": g, "smt": 1.15, "label": f"46+7 g{g} smt1.15"},
+                        b3 | {"hosts": 46, "seed": sd, "g": g, "billed": 8, "lost": 0, "label": f"46+8 lost0 g{g} smt1.31"}]
+    elif plan == "gloss":                       # g break-even with the hottest first-bank owner lost (8 judges), SMT 1.31 / 1.15
+        for g in (1.05, 1.10, 1.15, 1.20):
+            for sd in SCREEN:
+                out += [b3 | {"hosts": 46, "seed": sd, "g": g, "billed": 8, "lost": 0, "label": f"46+8 lost0 g{g} smt1.31"},
+                        b3 | {"hosts": 46, "seed": sd, "g": g, "smt": 1.15, "label": f"46+7 g{g} smt1.15"}]
     elif plan.startswith("guard:"):
         name = plan.split(":", 1)[1]
         base = {"46+7": b3 | {"hosts": 46}, "46+8-lost0": b3 | {"hosts": 46, "billed": 8, "lost": 0}}[name]

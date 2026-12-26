@@ -9,6 +9,9 @@ on:
     inputs:
       index_run:
         default: "51557419962"
+      only:
+        description: "all, or smt (prep + the SMT cells only; 26A attempt 2 after the topology-probe fault)"
+        default: "all"
 
 permissions:
   contents: read
@@ -39,18 +42,21 @@ jobs:
         timeout-minutes: 140
         run: mkdir -p results; echo "run ${{ github.run_id }} attempt ${{ github.run_attempt }}" > results/run.txt; bash scripts/e38-runner.sh prep
       - name: Exactness (untimed)
+        if: inputs.only != 'smt'
         timeout-minutes: 40
         run: bash scripts/e31-runner.sh check && bash scripts/e38-runner.sh correctness
       - name: Paired closed loop (service vs direct)
+        if: inputs.only != 'smt'
         timeout-minutes: 60
         run: bash scripts/e38-runner.sh pairs
-      - if: always()
+      - if: always() && inputs.only != 'smt'
         uses: actions/upload-artifact@v4
         with:
           name: e38-early
           path: results
           retention-days: 30
       - name: Open loop
+        if: inputs.only != 'smt'
         timeout-minutes: 60
         run: bash scripts/e38-runner.sh openloop
       - name: SMT (X11)

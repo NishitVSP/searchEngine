@@ -17,6 +17,7 @@ pub mod e20;
 pub mod e24;
 pub mod e31;
 pub mod e38;
+pub mod e39;
 pub mod e40;
 pub mod evidence;
 pub mod format;

@@ -267,10 +267,19 @@ impl Index {
     }
 
     pub fn search(&self, q: &str, k: usize, algo: Algo) -> (Vec<Hit>, QueryStats) {
+        self.search_terms(&self.query_terms(q), k, algo)
+    }
+
+    /// [`Index::search`] over already analyzed terms with their weights.
+    pub fn search_terms(
+        &self,
+        terms: &[(String, u32)],
+        k: usize,
+        algo: Algo,
+    ) -> (Vec<Hit>, QueryStats) {
         let mut st = QueryStats::default();
-        let terms = self.query_terms(q);
         let mut lists = Vec::new();
-        for (t, w) in &terms {
+        for (t, w) in terms {
             if let Some(off) = self.terms.get(t) {
                 let l = PostingList::parse(&self.postings, off as usize, self.meta.doc_codec);
                 st.postings += l.df as u64;

@@ -672,6 +672,21 @@ enum Cmd {
         #[arg(long)]
         out: PathBuf,
     },
+    /// E39 (26A) pilot, one shard. `local`: seeds (ext<TAB>text) that live here get five terms from this shard's
+    /// statistics and their 9 local neighbours. `global`: every seed's selected terms (ext<TAB>t1 t2 ...) queried here.
+    /// `build`: construction accounting over sampled pages (ord<TAB>ext<TAB>text) with 1 and 4 workers.
+    E39Pilot {
+        #[arg(long)]
+        index: PathBuf,
+        #[arg(long)]
+        mode: String,
+        #[arg(long)]
+        input: PathBuf,
+        #[arg(long)]
+        out: PathBuf,
+        #[arg(long, default_value_t = 9)]
+        k: usize,
+    },
     /// E40 (26A): build the range-champion sidecar rc40-R.bin (one streaming pass over the table's lists).
     E40Sidecar {
         #[arg(long)]
@@ -2496,6 +2511,123 @@ fn main() -> Result<()> {
                 serde_json::json!({"queries": qs.len(), "score_unit": ix.meta.score_unit, "docs": ix.meta.docs, "cutoff": cutoff,
                 "fallback": fallback, "retried": retried})
             );
+        }
+        Cmd::E39Pilot {
+            index,
+            mode,
+            input,
+            out,
+            k,
+        } => {
+            let ix = Index::open(&index)?;
+            let mut w = BufWriter::new(File::create(&out)?);
+            let lines: Vec<String> = open_lines(&input)?.lines().collect::<Result<_, _>>()?;
+            match mode.as_str() {
+                "local" => {
+                    let here: HashMap<u64, u32> =
+                        (0..ix.meta.docs).map(|d| (ix.ext_id(d), d)).collect();
+                    for l in &lines {
+                        let (e, text) = l.split_once('\t').context("ext<TAB>text")?;
+                        let ext: u64 = e.parse()?;
+                        if !here.contains_key(&ext) {
+                            continue;
+                        }
+                        let t0 = Instant::now();
+                        let tf = se::e39::prefix_terms(&ix, text, 240);
+                        let t1 = Instant::now();
+                        let sel = se::e39::select_terms(&ix, &tf, 5);
+                        let t2 = Instant::now();
+                        let terms: Vec<String> = sel.iter().map(|x| x.0.clone()).collect();
+                        let hits = se::e39::neighbours(&ix, &terms, k);
+                        let t3 = Instant::now();
+                        writeln!(
+                            w,
+                            "{}",
+                            serde_json::json!({"seed": ext, "terms": terms, "weights": sel.iter().map(|x| x.1).collect::<Vec<_>>(),
+                            "hits": hits, "extract_ns": (t1 - t0).as_nanos() as u64, "select_ns": (t2 - t1).as_nanos() as u64,
+                            "query_ns": (t3 - t2).as_nanos() as u64})
+                        )?;
+                    }
+                }
+                "global" => {
+                    for l in &lines {
+                        let (e, ts) = l.split_once('\t').context("ext<TAB>terms")?;
+                        let terms: Vec<String> = ts.split_whitespace().map(str::to_owned).collect();
+                        let t0 = Instant::now();
+                        let hits = se::e39::neighbours(&ix, &terms, k);
+                        writeln!(
+                            w,
+                            "{}",
+                            serde_json::json!({"seed": e.parse::<u64>()?, "hits": hits, "query_ns": t0.elapsed().as_nanos() as u64})
+                        )?;
+                    }
+                }
+                "build" => {
+                    let pages: Vec<(u32, u64, &str)> = lines
+                        .iter()
+                        .map(|l| {
+                            let mut it = l.splitn(3, '\t');
+                            Ok((
+                                it.next().unwrap().parse()?,
+                                it.next().unwrap().parse()?,
+                                it.next().unwrap_or(""),
+                            ))
+                        })
+                        .collect::<Result<_>>()?;
+                    let one = |p: &(u32, u64, &str)| -> serde_json::Value {
+                        let t0 = Instant::now();
+                        let tf = se::e39::prefix_terms(&ix, p.2, 240);
+                        let t1 = Instant::now();
+                        let sel = se::e39::select_terms(&ix, &tf, 5);
+                        let t2 = Instant::now();
+                        let terms: Vec<String> = sel.iter().map(|x| x.0.clone()).collect();
+                        let q: Vec<(String, u32)> = terms.iter().map(|t| (t.clone(), 1)).collect();
+                        let (hits, _) = ix.search_terms(&q, k, Algo::BlockMaxScore);
+                        let t3 = Instant::now();
+                        let ids: Vec<u32> = hits
+                            .iter()
+                            .map(|h| h.doc)
+                            .filter(|&d| d != p.0)
+                            .take(8)
+                            .collect();
+                        let t4 = Instant::now();
+                        let mut rec = [0u8; 32];
+                        for (i, d) in ids.iter().enumerate() {
+                            rec[4 * i..4 * i + 4].copy_from_slice(&d.to_le_bytes());
+                        }
+                        std::hint::black_box(&rec);
+                        let t5 = Instant::now();
+                        serde_json::json!({"ord": p.0, "len": p.2.len(), "edges": ids.len(), "extract_ns": (t1 - t0).as_nanos() as u64,
+                            "select_ns": (t2 - t1).as_nanos() as u64, "query_ns": (t3 - t2).as_nanos() as u64,
+                            "map_ns": (t4 - t3).as_nanos() as u64, "write_ns": (t5 - t4).as_nanos() as u64})
+                    };
+                    let c0 = se::e31::process_ns();
+                    let t = Instant::now();
+                    let rows: Vec<_> = pages.iter().map(one).collect();
+                    let (wall1, cpu1) = (
+                        t.elapsed().as_secs_f64(),
+                        (se::e31::process_ns() - c0) as f64 / 1e9,
+                    );
+                    let pool = rayon::ThreadPoolBuilder::new().num_threads(4).build()?;
+                    let c0 = se::e31::process_ns();
+                    let t = Instant::now();
+                    let n4 = pool.install(|| pages.par_iter().map(one).count());
+                    let (wall4, cpu4) = (
+                        t.elapsed().as_secs_f64(),
+                        (se::e31::process_ns() - c0) as f64 / 1e9,
+                    );
+                    for r in &rows {
+                        writeln!(w, "{r}")?;
+                    }
+                    println!(
+                        "{}",
+                        serde_json::json!({"pages": pages.len(), "wall_1": wall1, "cpu_1": cpu1, "pages_per_s_1": pages.len() as f64 / wall1,
+                        "pages_4": n4, "wall_4": wall4, "cpu_4": cpu4, "pages_per_s_4": n4 as f64 / wall4})
+                    );
+                }
+                _ => anyhow::bail!("mode: local | global | build"),
+            }
+            w.flush()?;
         }
         Cmd::E40Sidecar { index, ranges } => {
             let ix = Index::open(&index)?;

@@ -126,9 +126,10 @@ PY
 }
 
 smt() {   # X11: topology, then pinned configurations, capped service and hot compute, three rotated repetitions
-  { lscpu -e=CPU,CORE,SOCKET,ONLINE 2>/dev/null; for c in /sys/devices/system/cpu/cpu[0-9]*; do
-      echo "$(basename $c) siblings=$(cat $c/topology/thread_siblings_list 2>/dev/null) core=$(cat $c/topology/core_id 2>/dev/null)"; done
-    cat /sys/fs/cgroup/cpu.max 2>/dev/null; nproc; taskset -p $$; } > "$R/topology.txt" 2>&1
+  # every probe is optional: a missing file must not end the step (26A attempt 1 stopped here on cgroup cpu.max)
+  { lscpu -e=CPU,CORE,SOCKET,ONLINE 2>/dev/null || true; for c in /sys/devices/system/cpu/cpu[0-9]*; do
+      echo "$(basename $c) siblings=$(cat $c/topology/thread_siblings_list 2>/dev/null || true) core=$(cat $c/topology/core_id 2>/dev/null || true)"; done
+    cat /sys/fs/cgroup/cpu.max 2>/dev/null || echo "cpu.max: none"; nproc || true; taskset -p $$ || true; } > "$R/topology.txt" 2>&1
   local cfg
   cfg=$(python3 - <<'PY'
 import glob, re
