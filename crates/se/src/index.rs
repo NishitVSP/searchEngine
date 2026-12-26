@@ -63,6 +63,8 @@ pub struct Index {
     /// Per-range impact mass and maximum of the long lists (`rstats-R.bin`, from `se range-stats`),
     /// so router features need not decode them.
     rstats: Vec<RangeStats>,
+    /// E40 (26A): the range-champion sidecar, when a bench or server opens it.
+    pub e40: Option<crate::e40::Sidecar>,
 }
 
 /// The K of `kth.bin`: each list's 10th largest impact. Other depths are in `kth-K.bin`.
@@ -145,6 +147,7 @@ impl Index {
             opts: QueryOpts::for_meta(&meta),
             kth: read_kths(dir)?,
             rstats: read_rstats(dir)?,
+            e40: None,
             meta,
         })
     }
@@ -651,6 +654,77 @@ impl Index {
         (ub, mass)
     }
 
+    /// E40 (26A): [`Index::range_features`] that also keeps, per query term (query order): its weight, its table
+    /// position when the table stores it, and otherwise its decoded postings (decoded once, also used for the mass).
+    #[allow(clippy::type_complexity)]
+    pub fn e40_features(
+        &self,
+        q: &str,
+        nranges: u32,
+    ) -> (
+        Vec<u32>,
+        Vec<u64>,
+        Vec<(u32, Option<usize>, Option<(Vec<u32>, Vec<u32>)>)>,
+    ) {
+        let mut lists = Vec::new();
+        let mut stored = Vec::new();
+        let mut terms = Vec::new();
+        let table = self.rstats.iter().find(|t| t.ranges == nranges);
+        let n = self.meta.docs;
+        let rl = n.div_ceil(nranges.max(1));
+        let mut mass = vec![0u64; if n == 0 { 0 } else { n.div_ceil(rl) as usize }];
+        for (t, w) in self.query_terms(q) {
+            if let Some(off) = self.terms.get(&t) {
+                match table.and_then(|tb| tb.index_of(off).map(|i| (i, tb.get(off).unwrap()))) {
+                    Some((i, e)) => {
+                        stored.push((e, w));
+                        terms.push((w, Some(i), None));
+                    }
+                    None => {
+                        let l =
+                            PostingList::parse(&self.postings, off as usize, self.meta.doc_codec);
+                        let (d, x) = l.decode_all();
+                        for (&dd, &xx) in d.iter().zip(&x) {
+                            mass[(dd / rl) as usize] += (xx * w) as u64;
+                        }
+                        lists.push((l, w));
+                        terms.push((w, None, Some((d, x))));
+                    }
+                }
+            }
+        }
+        if lists.is_empty() && stored.is_empty() {
+            return (Vec::new(), Vec::new(), terms);
+        }
+        let mut ub = query::range_bounds(&lists, n, nranges);
+        for (e, w) in stored {
+            for (r, (u, m)) in ub.iter_mut().zip(mass.iter_mut()).enumerate() {
+                *u += e.max(r) * w;
+                *m += e.mass(r) as u64 * w as u64;
+            }
+        }
+        (ub, mass, terms)
+    }
+
+    /// E40: the list offsets of the `nranges` table, in table (ascending offset) order.
+    pub fn e40_table_offsets(&self, nranges: u32) -> Option<Vec<u64>> {
+        let tb = self.rstats.iter().find(|t| t.ranges == nranges)?;
+        let len = tb.entry_len();
+        Some(
+            (0..tb.lists)
+                .map(|i| {
+                    let p = RangeStats::HEADER + i * len;
+                    u64::from_le_bytes(tb.map[p..p + 8].try_into().unwrap())
+                })
+                .collect(),
+        )
+    }
+
+    /// E40: a posting list at an offset.
+    pub fn e40_list(&self, off: u64) -> PostingList<'_> {
+        PostingList::parse(&self.postings, off as usize, self.meta.doc_codec)
+    }
+
     /// E31 (25B): checks every stored range maximum of the `nranges` table against the direct [`query::range_bounds`]
     /// of its own list (weight 1). Returns (entries checked, mismatches, stored ranges); errors if there is no table.
     pub fn e31_verify_rstats(&self, nranges: u32) -> Result<(usize, usize, usize)> {
@@ -808,6 +882,25 @@ impl RangeStats {
 
     fn entry_len(&self) -> usize {
         8 + 5 * self.stored
+    }
+
+    /// E40: the position of a list in the table (the sidecar uses the same order).
+    fn index_of(&self, off: u64) -> Option<usize> {
+        let (n, len) = (self.lists, self.entry_len());
+        let at = |i: usize| {
+            let p = Self::HEADER + i * len;
+            u64::from_le_bytes(self.map[p..p + 8].try_into().unwrap())
+        };
+        let (mut lo, mut hi) = (0usize, n);
+        while lo < hi {
+            let mid = (lo + hi) / 2;
+            match at(mid).cmp(&off) {
+                std::cmp::Ordering::Less => lo = mid + 1,
+                std::cmp::Ordering::Greater => hi = mid,
+                std::cmp::Ordering::Equal => return Some(mid),
+            }
+        }
+        None
     }
 
     fn get(&self, off: u64) -> Option<RangeEntry<'_>> {

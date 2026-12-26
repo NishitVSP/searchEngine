@@ -647,6 +647,55 @@ enum Cmd {
         #[arg(long)]
         summary: Option<PathBuf>,
     },
+    /// E40 (26A) v1 oracle, one shard: per query the routed domain, the accepted shallow reply (S path, proof and
+    /// retry), B0 on the routed domain (R), on the domain one range wider (P = Q+4) and on the whole shard (H), and
+    /// the range-champion proposals with their bounds and exact scores. Gzipped JSONL.
+    E40V1 {
+        #[arg(long)]
+        index: PathBuf,
+        #[arg(long)]
+        queries: PathBuf,
+        #[arg(long)]
+        route: PathBuf,
+        #[arg(long)]
+        budgets: PathBuf,
+        #[arg(long, default_value_t = 64)]
+        ranges: u32,
+        #[arg(long, default_value_t = 160)]
+        k: usize,
+        #[arg(long, default_value_t = 4)]
+        m: usize,
+        #[arg(long)]
+        floor: bool,
+        #[arg(long)]
+        cutoff: u32,
+        #[arg(long)]
+        out: PathBuf,
+    },
+    /// E40 (26A): build the range-champion sidecar rc40-R.bin (one streaming pass over the table's lists).
+    E40Sidecar {
+        #[arg(long)]
+        index: PathBuf,
+        #[arg(long, default_value_t = 64)]
+        ranges: u32,
+    },
+    /// E40: production nomination (sidecar + kept short lists) against the oracle (cutoff = table min-df) per query.
+    E40Check {
+        #[arg(long)]
+        index: PathBuf,
+        #[arg(long)]
+        queries: PathBuf,
+        #[arg(long)]
+        route: PathBuf,
+        #[arg(long)]
+        budgets: PathBuf,
+        #[arg(long, default_value_t = 64)]
+        ranges: u32,
+        #[arg(long, default_value_t = 4096)]
+        cutoff: u32,
+        #[arg(long)]
+        manifest: Option<PathBuf>,
+    },
     /// E38: stream every generation file once and write a stamp binding their digests, sizes and mtimes to the manifest.
     E38Verify {
         #[arg(long)]
@@ -2241,6 +2290,9 @@ fn main() -> Result<()> {
             let mut ix = Index::open(&index)?;
             ix.opts.floor = floor;
             let reuse = e31_reuse(&ix, &index, manifest.as_deref())?;
+            if a == Arm::E {
+                ix.e40 = Some(se::e40::Sidecar::open(&index, ranges)?);
+            }
             let proxy = matches!(a, Arm::B0 | Arm::Repair);
             let reqs = e31_reqs(
                 &ix,
@@ -2370,6 +2422,162 @@ fn main() -> Result<()> {
                 serde_json::json!({"ready": true, "generation": srv.generation, "reuse": srv.reuse_ok})
             );
             se::e38::serve(&srv, workers, queue, summary.as_deref())?;
+        }
+        Cmd::E40V1 {
+            index,
+            queries,
+            route,
+            budgets,
+            ranges,
+            k,
+            m,
+            floor,
+            cutoff,
+            out,
+        } => {
+            use se::e31::{Arm, Opts, Phases};
+            let mut ix = Index::open(&index)?;
+            ix.opts.floor = floor;
+            let reqs = e31_reqs(&ix, &queries, &route, 4, Some(&budgets), ranges, false)?;
+            let qs = read_queries(&queries)?;
+            let f = File::create(&out)?;
+            let mut w = BufWriter::new(flate2::write::GzEncoder::new(
+                f,
+                flate2::Compression::fast(),
+            ));
+            let h3 = |v: &[se::query::Hit]| {
+                v.iter()
+                    .map(|h| serde_json::json!([h.score, h.doc, ix.ext_id(h.doc)]))
+                    .collect::<Vec<_>>()
+            };
+            let (mut fallback, mut retried) = (0usize, 0usize);
+            for ((qid, _), r) in qs.iter().zip(&reqs) {
+                let mut ph = Phases::default();
+                let rep = ix.e31_request(
+                    &r.q,
+                    Arm::S,
+                    &r.route,
+                    r.budget,
+                    Opts {
+                        m,
+                        k,
+                        nranges: ranges,
+                    },
+                    false,
+                    None,
+                    false,
+                    &mut ph,
+                )?;
+                retried += rep.retried as usize;
+                let (b0, _) = ix.e17_exact(&r.q, k, ranges, &rep.domain);
+                let dom4 = ix.e17_domain(&r.q, ranges, (r.budget + 1).min(64), &r.route);
+                let (p4, _) = ix.e17_exact(&r.q, k, ranges, &dom4);
+                let full = ix.e17_domain(&r.q, ranges, 0, &(0..ranges).collect::<Vec<u32>>());
+                let (hh, _) = ix.e17_exact(&r.q, k, ranges, &full);
+                let ch = ix.e40_champions(&r.q, ranges, &rep.domain, cutoff, 4, 8);
+                fallback += ch.fallback as usize;
+                let shallow: Vec<_> = rep
+                    .hits
+                    .iter()
+                    .map(|x| serde_json::json!([x.1, x.2, x.0]))
+                    .collect();
+                writeln!(
+                    w,
+                    "{}",
+                    serde_json::json!({"qid": qid, "budget": r.budget, "domain": rep.domain, "retried": rep.retried,
+                    "shallow": shallow, "certs": rep.certs, "b0": h3(&b0), "p4": h3(&p4), "h": h3(&hh), "champ": ch})
+                )?;
+            }
+            w.into_inner()
+                .map_err(|e| anyhow::anyhow!("{e}"))?
+                .finish()?;
+            println!(
+                "{}",
+                serde_json::json!({"queries": qs.len(), "score_unit": ix.meta.score_unit, "docs": ix.meta.docs, "cutoff": cutoff,
+                "fallback": fallback, "retried": retried})
+            );
+        }
+        Cmd::E40Sidecar { index, ranges } => {
+            let ix = Index::open(&index)?;
+            let t = Instant::now();
+            let c0 = se::e31::process_ns();
+            let (lists, bytes) = se::e40::write_sidecar(&ix, &index, ranges, 4096)?;
+            println!(
+                "{}",
+                serde_json::json!({"lists": lists, "bytes": bytes, "bytes_per_page": bytes as f64 / ix.meta.docs as f64,
+                "wall_s": t.elapsed().as_secs_f64(), "cpu_s": (se::e31::process_ns() - c0) as f64 / 1e9})
+            );
+        }
+        Cmd::E40Check {
+            index,
+            queries,
+            route,
+            budgets,
+            ranges,
+            cutoff,
+            manifest,
+        } => {
+            use se::e31::{Arm, Opts, Phases};
+            let mut ix = Index::open(&index)?;
+            ix.opts.floor = true;
+            ix.e40 = Some(se::e40::Sidecar::open(&index, ranges)?);
+            let reuse = e31_reuse(&ix, &index, manifest.as_deref())?;
+            let reqs = e31_reqs(&ix, &queries, &route, 4, Some(&budgets), ranges, false)?;
+            // cutoff 0: the table's own min df (stored lists are exactly the "long" ones)
+            let cutoff = if cutoff == 0 {
+                ix.e40_table_offsets(ranges)
+                    .unwrap_or_default()
+                    .iter()
+                    .map(|&o| ix.e40_list(o).df)
+                    .min()
+                    .unwrap_or(1)
+            } else {
+                cutoff
+            };
+            let (mut same, mut diff, mut fallback, mut props) = (0usize, 0usize, 0usize, 0usize);
+            for r in &reqs {
+                let mut ph = Phases::default();
+                let rep = ix.e31_request(
+                    &r.q,
+                    Arm::U,
+                    &r.route,
+                    r.budget,
+                    Opts {
+                        m: 4,
+                        k: 160,
+                        nranges: ranges,
+                    },
+                    reuse.is_none(),
+                    None,
+                    false,
+                    &mut ph,
+                )?;
+                let (_, _, terms) = ix.e40_features(&r.q, ranges);
+                let prod =
+                    ix.e40_nominate(&terms, ranges, &rep.domain, ix.e40.as_ref().unwrap(), 8);
+                let orc = ix.e40_champions(&r.q, ranges, &rep.domain, cutoff, 4, 8);
+                fallback += (prod.fallback || orc.fallback) as usize;
+                props += prod.proposals.len();
+                let key = |c: &se::e40::Champions| {
+                    (
+                        c.proposals
+                            .iter()
+                            .map(|p| (p.doc, p.lo, p.hi, p.caps.clone()))
+                            .collect::<Vec<_>>(),
+                        c.unseen_best,
+                    )
+                };
+                if key(&prod) == key(&orc) {
+                    same += 1
+                } else {
+                    diff += 1
+                }
+            }
+            println!(
+                "{}",
+                serde_json::json!({"queries": reqs.len(), "cutoff": cutoff, "identical": same, "different": diff, "fallback": fallback,
+                "mean_proposals": props as f64 / reqs.len().max(1) as f64, "reuse_rejected": reuse})
+            );
         }
         Cmd::E38Verify {
             index,

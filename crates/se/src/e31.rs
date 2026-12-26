@@ -29,6 +29,8 @@ pub enum Arm {
     R,
     S,
     U,
+    /// 26A E40: U plus range-champion nomination from the sidecar (`Index::e40`).
+    E,
     B0,
     Repair,
     Noop,
@@ -42,6 +44,7 @@ impl FromStr for Arm {
             "R" => Arm::R,
             "S" => Arm::S,
             "U" => Arm::U,
+            "E" => Arm::E,
             "B0" => Arm::B0,
             "REPAIR" => Arm::Repair,
             "NOOP" => Arm::Noop,
@@ -132,6 +135,10 @@ pub struct Reply {
     /// U only: the stored bounds were not used (manifest invalid or shape mismatch).
     pub bypass: bool,
     pub digest: u64,
+    /// E arm: proposals sent and their message bytes (13 + 4 per cap each), and whether nomination fell back.
+    pub nominated: usize,
+    pub nom_bytes: usize,
+    pub nom_fallback: bool,
 }
 
 /// E23's `proven_local`: no non-null certificate, or at least m fully scored hits with the m-th at least the largest.
@@ -355,7 +362,14 @@ impl Index {
         }
         // router inputs (R, S, U): the same work in every priced arm
         let mut router_ub = Vec::new();
-        if arm != Arm::V {
+        let mut e40_terms = Vec::new();
+        if arm == Arm::E {
+            let (ub, mass, terms) = self.e40_features(q, nr);
+            rep.feat = std::hint::black_box(feat_sum(&ub, &mass));
+            router_ub = ub;
+            e40_terms = terms;
+            ck.lap(&mut ph.router);
+        } else if arm != Arm::V {
             let (ub, mass) = self.range_features(q, nr);
             rep.feat = std::hint::black_box(feat_sum(&ub, &mass));
             router_ub = ub;
@@ -381,10 +395,11 @@ impl Index {
                 } else {
                     ndocs.div_ceil(ndocs.div_ceil(nr.max(1))) as usize
                 };
-                let ub = if arm == Arm::U && reuse_ok && router_ub.len() == expect {
+                let ub = if matches!(arm, Arm::U | Arm::E) && reuse_ok && router_ub.len() == expect
+                {
                     std::mem::take(&mut router_ub)
                 } else {
-                    if arm == Arm::U {
+                    if matches!(arm, Arm::U | Arm::E) {
                         rep.bypass = true;
                     }
                     query::range_bounds(&l, ndocs, nr)
@@ -426,6 +441,23 @@ impl Index {
         rep.certs = certs;
         rep.domain = domain;
         rep.digest = reply_digest(&rep.domain, &rep.hits, &rep.certs);
+        if arm == Arm::E {
+            let sc = self
+                .e40
+                .as_ref()
+                .context("arm E needs the sidecar (Index::e40)")?;
+            let ch = self.e40_nominate(&e40_terms, nr, &rep.domain, sc, 8);
+            rep.nominated = ch.proposals.len();
+            rep.nom_bytes = ch
+                .proposals
+                .iter()
+                .map(|p| 13 + 4 * p.caps.len())
+                .sum::<usize>()
+                + 8;
+            rep.nom_fallback = ch.fallback;
+            std::hint::black_box(&ch);
+            ck.lap(&mut ph.retry);
+        }
         ck.lap(&mut ph.reply);
         Ok(rep)
     }
@@ -512,14 +544,16 @@ pub struct Row {
     pub nhits: usize,
     pub ncerts: usize,
     pub digest: u64,
+    pub nominated: usize,
+    pub nom_bytes: usize,
 }
 
-pub const ROW_HEADER: &str = "ord\tworker\tsched_ns\tstart_ns\tfinish_ns\tthread_ns\trouter_ns\tdomain_ns\tscore_ns\tretry_ns\treply_ns\tretried\tproof_first\tproof_ok\tbypass\tbudget\tndomain\tevaluated\tnhits\tncerts\tdigest";
+pub const ROW_HEADER: &str = "ord\tworker\tsched_ns\tstart_ns\tfinish_ns\tthread_ns\trouter_ns\tdomain_ns\tscore_ns\tretry_ns\treply_ns\tretried\tproof_first\tproof_ok\tbypass\tbudget\tndomain\tevaluated\tnhits\tncerts\tdigest\tnominated\tnom_bytes";
 
 impl Row {
     pub fn tsv(&self) -> String {
         format!(
-            "{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{:016x}",
+            "{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{:016x}\t{}\t{}",
             self.ord,
             self.worker,
             self.sched_ns,
@@ -540,7 +574,9 @@ impl Row {
             self.evaluated,
             self.nhits,
             self.ncerts,
-            self.digest
+            self.digest,
+            self.nominated,
+            self.nom_bytes
         )
     }
 }
@@ -782,6 +818,8 @@ pub fn run_pass_pinned(
                             nhits: rep.hits.len(),
                             ncerts: rep.certs.len(),
                             digest: rep.digest,
+                            nominated: rep.nominated,
+                            nom_bytes: rep.nom_bytes,
                         });
                     }
                     Ok((out, thread_ns().saturating_sub(tc0)))
