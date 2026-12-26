@@ -604,6 +604,15 @@ enum Cmd {
         /// 26A X11: pin worker w to CPU cpus[w % n] (comma-separated logical CPU ids).
         #[arg(long)]
         cpus: Option<String>,
+        /// 27A E42, arm E only: original | legacy | defer | stream.
+        #[arg(long, default_value = "original")]
+        nomination: String,
+        /// 27A E42: sidecar access for stream: normal | random | pread-random.
+        #[arg(long, default_value = "normal")]
+        champion_io: String,
+        /// 27A E42: verify the champion manifest at startup (sidecar digest, geometry, sizes; timed apart).
+        #[arg(long)]
+        champion_manifest: Option<PathBuf>,
         #[arg(long)]
         out: PathBuf,
     },
@@ -686,6 +695,31 @@ enum Cmd {
         out: PathBuf,
         #[arg(long, default_value_t = 9)]
         k: usize,
+    },
+    /// E42 (27A): write the champion manifest (or verify it: --verify, all file digests).
+    E42Manifest {
+        #[arg(long)]
+        index: PathBuf,
+        #[arg(long, default_value_t = 64)]
+        ranges: u32,
+        #[arg(long)]
+        verify: bool,
+    },
+    /// E42: every nomination mode (legacy, defer, stream with each sidecar access) against the E40 oracle per query:
+    /// full nominee records, order, fallback and unseen key; the oracle decoded once per request.
+    E42Check {
+        #[arg(long)]
+        index: PathBuf,
+        #[arg(long)]
+        queries: PathBuf,
+        #[arg(long)]
+        route: PathBuf,
+        #[arg(long)]
+        budgets: PathBuf,
+        #[arg(long, default_value_t = 64)]
+        ranges: u32,
+        #[arg(long)]
+        manifest: Option<PathBuf>,
     },
     /// E40 (26A): build the range-champion sidecar rc40-R.bin (one streaming pass over the table's lists).
     E40Sidecar {
@@ -2290,6 +2324,9 @@ fn main() -> Result<()> {
             arrivals,
             coarse,
             cpus,
+            nomination,
+            champion_io,
+            champion_manifest,
             out,
         } => {
             use se::e31::{Arm, Opts};
@@ -2305,8 +2342,21 @@ fn main() -> Result<()> {
             let mut ix = Index::open(&index)?;
             ix.opts.floor = floor;
             let reuse = e31_reuse(&ix, &index, manifest.as_deref())?;
+            let mut champion_verify_s = None;
+            let mut advice_ok = None;
             if a == Arm::E {
                 ix.e40 = Some(se::e40::Sidecar::open(&index, ranges)?);
+                ix.e42 = nomination.parse()?;
+                if let Some(mp) = &champion_manifest {
+                    let t = Instant::now();
+                    se::e42::verify_manifest(&ix, &index, mp, ranges, false)?;
+                    champion_verify_s = Some(t.elapsed().as_secs_f64());
+                }
+                if ix.e42 == se::e42::Nomination::Stream {
+                    let rd = se::e42::ListReader::open(&index, ranges, champion_io.parse()?)?;
+                    advice_ok = Some(rd.advice_ok);
+                    ix.e42_reader = Some(rd);
+                }
             }
             let proxy = matches!(a, Arm::B0 | Arm::Repair);
             let reqs = e31_reqs(
@@ -2383,7 +2433,9 @@ fn main() -> Result<()> {
                     "unproven_final": rows.iter().filter(|r| !r.proof_ok).count(),
                     "wall_ns": wall, "process_cpu_ns": c1.process_cpu_ns - c0.process_cpu_ns, "sum_request_thread_ns": sum_thread,
                     "worker_loop_thread_ns": wcpu, "setup_s": setup_s, "warm_s": warm_s, "warm_process_cpu_ns": warm_cpu,
-                    "before": c0, "after": c1, "settled": settled, "settle_samples": settle_samples, "cpus": cpus})
+                    "before": c0, "after": c1, "settled": settled, "settle_samples": settle_samples, "cpus": cpus,
+                    "nomination": nomination, "champion_io": champion_io, "champion_verify_s": champion_verify_s,
+                    "champion_advice_ok": advice_ok})
             );
         }
         Cmd::E17Serve {
@@ -2629,6 +2681,142 @@ fn main() -> Result<()> {
             }
             w.flush()?;
         }
+        Cmd::E42Manifest {
+            index,
+            ranges,
+            verify,
+        } => {
+            let ix = Index::open(&index)?;
+            let mp = index.join(format!("rc40-{ranges}.manifest.json"));
+            let t = Instant::now();
+            if verify {
+                se::e42::verify_manifest(&ix, &index, &mp, ranges, true)?;
+                println!(
+                    "{}",
+                    serde_json::json!({"verified": true, "full": true, "wall_s": t.elapsed().as_secs_f64()})
+                );
+            } else {
+                let cutoff = ix
+                    .e40_table_offsets(ranges)
+                    .unwrap_or_default()
+                    .iter()
+                    .map(|&o| ix.e40_list(o).df)
+                    .min()
+                    .unwrap_or(1);
+                let v = se::e42::write_manifest(&ix, &index, ranges, cutoff)?;
+                println!(
+                    "{}",
+                    serde_json::json!({"written": mp, "cutoff": cutoff, "lists": v["lists"], "wall_s": t.elapsed().as_secs_f64()})
+                );
+            }
+        }
+        Cmd::E42Check {
+            index,
+            queries,
+            route,
+            budgets,
+            ranges,
+            manifest,
+        } => {
+            use se::e31::{Arm, Opts, Phases};
+            use se::e42::{ChampionIo, ListReader, Nominees};
+            let mut ix = Index::open(&index)?;
+            ix.opts.floor = true;
+            let sc = se::e40::Sidecar::open(&index, ranges)?;
+            let readers = [
+                ChampionIo::Normal,
+                ChampionIo::Random,
+                ChampionIo::PreadRandom,
+            ]
+            .map(|io| ListReader::open(&index, ranges, io));
+            let readers: Vec<ListReader> = readers.into_iter().collect::<Result<_>>()?;
+            let reuse = e31_reuse(&ix, &index, manifest.as_deref())?;
+            let reqs = e31_reqs(&ix, &queries, &route, 4, Some(&budgets), ranges, false)?;
+            let cutoff = ix
+                .e40_table_offsets(ranges)
+                .unwrap_or_default()
+                .iter()
+                .map(|&o| ix.e40_list(o).df)
+                .min()
+                .unwrap_or(1);
+            let names = [
+                "legacy",
+                "defer",
+                "stream-normal",
+                "stream-random",
+                "stream-pread-random",
+            ];
+            let mut diff = [0usize; 5];
+            let (mut fallback, mut nonempty, mut frame_bytes, mut ext_mismatch) =
+                (0usize, 0usize, 0usize, 0usize);
+            for r in &reqs {
+                let mut ph = Phases::default();
+                let rep = ix.e31_request(
+                    &r.q,
+                    Arm::U,
+                    &r.route,
+                    r.budget,
+                    Opts {
+                        m: 4,
+                        k: 160,
+                        nranges: ranges,
+                    },
+                    reuse.is_none(),
+                    None,
+                    false,
+                    &mut ph,
+                )?;
+                let (_, _, terms) = ix.e40_features(&r.q, ranges);
+                let orc = ix.e40_champions(&r.q, ranges, &rep.domain, cutoff, 4, 8);
+                let want = Nominees::from_champions(&orc);
+                let legacy = ix.e40_nominate(&terms, ranges, &rep.domain, &sc, 8, true);
+                ext_mismatch += legacy
+                    .proposals
+                    .iter()
+                    .zip(&orc.proposals)
+                    .filter(|(a, b)| a.ext != b.ext || a.caps != b.caps)
+                    .count();
+                let got = [
+                    Nominees::from_champions(&legacy),
+                    Nominees::from_champions(&ix.e40_nominate(
+                        &terms,
+                        ranges,
+                        &rep.domain,
+                        &sc,
+                        8,
+                        false,
+                    )),
+                    se::e42::stream(&ix, &terms, ranges, &rep.domain, &readers[0], 8)?,
+                    se::e42::stream(&ix, &terms, ranges, &rep.domain, &readers[1], 8)?,
+                    se::e42::stream(&ix, &terms, ranges, &rep.domain, &readers[2], 8)?,
+                ];
+                let key = |n: &Nominees| (n.fallback, n.top.clone(), n.unseen);
+                for (j, g) in got.iter().enumerate() {
+                    // the frame round-trips too
+                    let mut b = Vec::new();
+                    se::e42::encode(g, &mut b);
+                    let back = se::e42::decode(&b)?;
+                    if key(g) != key(&want) || key(&back) != key(&want) {
+                        diff[j] += 1;
+                    }
+                }
+                fallback += want.fallback as usize;
+                nonempty += !want.top.is_empty() as usize;
+                let mut b = Vec::new();
+                frame_bytes += se::e42::encode(&want, &mut b);
+            }
+            let per: serde_json::Map<String, serde_json::Value> = names
+                .iter()
+                .zip(diff)
+                .map(|(n, d)| (n.to_string(), serde_json::json!(d)))
+                .collect();
+            println!(
+                "{}",
+                serde_json::json!({"queries": reqs.len(), "cutoff": cutoff, "different": per, "fallback": fallback,
+                "nonempty": nonempty, "legacy_ext_or_caps_mismatch": ext_mismatch, "mean_frame_bytes": frame_bytes as f64 / reqs.len().max(1) as f64,
+                "advice_ok": readers.iter().map(|r| r.advice_ok).collect::<Vec<_>>(), "reuse_rejected": reuse})
+            );
+        }
         Cmd::E40Sidecar { index, ranges } => {
             let ix = Index::open(&index)?;
             let t = Instant::now();
@@ -2685,8 +2873,14 @@ fn main() -> Result<()> {
                     &mut ph,
                 )?;
                 let (_, _, terms) = ix.e40_features(&r.q, ranges);
-                let prod =
-                    ix.e40_nominate(&terms, ranges, &rep.domain, ix.e40.as_ref().unwrap(), 8);
+                let prod = ix.e40_nominate(
+                    &terms,
+                    ranges,
+                    &rep.domain,
+                    ix.e40.as_ref().unwrap(),
+                    8,
+                    true,
+                );
                 let orc = ix.e40_champions(&r.q, ranges, &rep.domain, cutoff, 4, 8);
                 fallback += (prod.fallback || orc.fallback) as usize;
                 props += prod.proposals.len();

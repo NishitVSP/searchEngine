@@ -310,6 +310,7 @@ impl Index {
         domain: &[usize],
         sc: &Sidecar,
         send: usize,
+        resolve_ext: bool,
     ) -> Champions {
         let n = self.meta.docs;
         let mut out = Champions::default();
@@ -418,7 +419,8 @@ impl Index {
             .take(send)
             .map(|(d, lo, hi, rest)| Proposal {
                 doc: d,
-                ext: self.ext_id(d),
+                // 27A E42 `defer`: identities are resolved only for completed nominees, later
+                ext: if resolve_ext { self.ext_id(d) } else { 0 },
                 lo,
                 hi,
                 caps: rest,

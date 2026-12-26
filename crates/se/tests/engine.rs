@@ -809,7 +809,7 @@ fn e40_sidecar_nomination_equals_oracle() {
             "nomination must not change U's reply: {q:?}"
         );
         let (_, _, terms) = ix.e40_features(&q, 64);
-        let prod = ix.e40_nominate(&terms, 64, &u.domain, ix.e40.as_ref().unwrap(), 8);
+        let prod = ix.e40_nominate(&terms, 64, &u.domain, ix.e40.as_ref().unwrap(), 8, true);
         let orc = ix.e40_champions(&q, 64, &u.domain, cutoff, 4, 8);
         let key = |c: &se::e40::Champions| {
             (
@@ -835,4 +835,101 @@ fn e40_sidecar_nomination_equals_oracle() {
     let b = std::fs::read(&p).unwrap();
     std::fs::write(&p, &b[..b.len() - 1]).unwrap();
     assert!(se::e40::Sidecar::open(&out, 64).is_err());
+}
+
+/// E42 (27A): streaming nomination with deferred identities equals the whole-list oracle in every sidecar access mode
+/// (full records, order, fallback, unseen key); the C frame round-trips; a one-byte-changed sidecar fails the manifest.
+#[test]
+fn e42_stream_equals_oracle_and_manifest_binds() {
+    use se::e31::{Arm, Opts, Phases};
+    use se::e42::{ChampionIo, ListReader, Nominees};
+    let docs = corpus(4093, 71);
+    let (_, out) = build_index("e42", &docs, 64);
+    se::index::write_kth(&out, 10).unwrap();
+    se::index::write_kth(&out, 200).unwrap();
+    assert!(se::index::write_range_stats(&out, 64, 30).unwrap() > 0);
+    let mut ix = Index::open(&out).unwrap();
+    ix.opts.floor = true;
+    let cutoff = ix
+        .e40_table_offsets(64)
+        .unwrap()
+        .iter()
+        .map(|&o| ix.e40_list(o).df)
+        .min()
+        .unwrap();
+    se::e40::write_sidecar(&ix, &out, 64, cutoff).unwrap();
+    se::e42::write_manifest(&ix, &out, 64, cutoff).unwrap();
+    let man = out.join("rc40-64.manifest.json");
+    se::e42::verify_manifest(&ix, &out, &man, 64, true).unwrap();
+    let readers: Vec<ListReader> = [
+        ChampionIo::Normal,
+        ChampionIo::Random,
+        ChampionIo::PreadRandom,
+    ]
+    .into_iter()
+    .map(|io| ListReader::open(&out, 64, io).unwrap())
+    .collect();
+    let mut r = Rng(4242);
+    let mut nonempty = 0;
+    for _ in 0..300 {
+        let n = 1 + (r.next() % 6) as usize;
+        let q = (0..n)
+            .map(|_| format!("w{}", r.zipf(400)))
+            .collect::<Vec<_>>()
+            .join(" ");
+        let mut route: Vec<u32> = (0..64).collect();
+        for j in (1..64).rev() {
+            route.swap(j, (r.next() % (j as u64 + 1)) as usize);
+        }
+        let budget = 1 + (r.next() % 8) as u32;
+        let mut ph = Phases::default();
+        let u = ix
+            .e31_request(
+                &q,
+                Arm::U,
+                &route,
+                budget,
+                Opts {
+                    m: 4,
+                    k: 160,
+                    nranges: 64,
+                },
+                true,
+                None,
+                true,
+                &mut ph,
+            )
+            .unwrap();
+        let (_, _, terms) = ix.e40_features(&q, 64);
+        let want = Nominees::from_champions(&ix.e40_champions(&q, 64, &u.domain, cutoff, 4, 8));
+        for rd in &readers {
+            let got = se::e42::stream(&ix, &terms, 64, &u.domain, rd, 8).unwrap();
+            assert_eq!(
+                (got.fallback, &got.top, got.unseen),
+                (want.fallback, &want.top, want.unseen),
+                "{q:?}"
+            );
+            let mut b = Vec::new();
+            se::e42::encode(&got, &mut b);
+            let back = se::e42::decode(&b).unwrap();
+            assert_eq!(
+                (back.fallback, back.top, back.unseen),
+                (want.fallback, want.top.clone(), want.unseen)
+            );
+        }
+        nonempty += !want.top.is_empty() as usize;
+    }
+    assert!(nonempty > 100);
+    let mut bad = vec![1u8, 4, 1, 0];
+    bad.extend_from_slice(&[0; 8]);
+    bad.extend_from_slice(&[0; 12]);
+    assert!(se::e42::decode(&bad).is_err(), "unknown flag accepted");
+    let p = out.join("rc40-64.bin");
+    let mut b = std::fs::read(&p).unwrap();
+    b[200] ^= 1;
+    std::fs::write(&p, &b).unwrap();
+    assert!(
+        se::e42::verify_manifest(&ix, &out, &man, 64, false).is_err(),
+        "stale sidecar accepted"
+    );
 }

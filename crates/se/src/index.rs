@@ -65,6 +65,9 @@ pub struct Index {
     rstats: Vec<RangeStats>,
     /// E40 (26A): the range-champion sidecar, when a bench or server opens it.
     pub e40: Option<crate::e40::Sidecar>,
+    /// E42 (27A): the nomination mode of arm E and its sidecar reader.
+    pub e42: crate::e42::Nomination,
+    pub e42_reader: Option<crate::e42::ListReader>,
 }
 
 /// The K of `kth.bin`: each list's 10th largest impact. Other depths are in `kth-K.bin`.
@@ -148,6 +151,8 @@ impl Index {
             kth: read_kths(dir)?,
             rstats: read_rstats(dir)?,
             e40: None,
+            e42: crate::e42::Nomination::Original,
+            e42_reader: None,
             meta,
         })
     }

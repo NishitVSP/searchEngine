@@ -26,6 +26,8 @@ def cell(R, name):
            "p99_ms": pct(lat, .99), "p50_ms": pct(lat, .5), "req_per_s": n / (j["wall_ns"] / 1e9), "oom": oom,
            "peak_mib": int(after["cgroup"].get("memory.peak", "0").strip() or 0) / 2 ** 20, "bypass": j["bypass"],
            "unproven_final": j["unproven_final"]}
+    if "nominate_ns" in rows[0]:
+        out["nominate_ms"] = sum(int(r["nominate_ns"]) for r in rows) / n / 1e6
     if "nominated" in rows[0]:
         out["nominated_per_req"] = sum(int(r["nominated"]) for r in rows) / n
         out["nom_bytes_per_req"] = sum(int(r["nom_bytes"]) for r in rows) / n

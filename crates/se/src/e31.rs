@@ -93,6 +93,8 @@ pub struct Phases {
     pub score: u64,
     pub retry: u64,
     pub reply: u64,
+    /// 27A: arm E's nomination, timed apart from the retry and the reply.
+    pub nominate: u64,
 }
 
 struct Clock {
@@ -442,21 +444,58 @@ impl Index {
         rep.domain = domain;
         rep.digest = reply_digest(&rep.domain, &rep.hits, &rep.certs);
         if arm == Arm::E {
-            let sc = self
-                .e40
-                .as_ref()
-                .context("arm E needs the sidecar (Index::e40)")?;
-            let ch = self.e40_nominate(&e40_terms, nr, &rep.domain, sc, 8);
-            rep.nominated = ch.proposals.len();
-            rep.nom_bytes = ch
-                .proposals
-                .iter()
-                .map(|p| 13 + 4 * p.caps.len())
-                .sum::<usize>()
-                + 8;
-            rep.nom_fallback = ch.fallback;
-            std::hint::black_box(&ch);
-            ck.lap(&mut ph.retry);
+            use crate::e42::Nomination as Nm;
+            ck.lap(&mut ph.reply);
+            match self.e42 {
+                Nm::Original => {
+                    let sc = self
+                        .e40
+                        .as_ref()
+                        .context("arm E needs the sidecar (Index::e40)")?;
+                    let ch = self.e40_nominate(&e40_terms, nr, &rep.domain, sc, 8, true);
+                    rep.nominated = ch.proposals.len();
+                    rep.nom_bytes = ch
+                        .proposals
+                        .iter()
+                        .map(|p| 13 + 4 * p.caps.len())
+                        .sum::<usize>()
+                        + 8;
+                    rep.nom_fallback = ch.fallback;
+                    std::hint::black_box(&ch);
+                }
+                Nm::Legacy | Nm::Defer => {
+                    let sc = self
+                        .e40
+                        .as_ref()
+                        .context("arm E needs the sidecar (Index::e40)")?;
+                    let ch = self.e40_nominate(
+                        &e40_terms,
+                        nr,
+                        &rep.domain,
+                        sc,
+                        8,
+                        self.e42 == Nm::Legacy,
+                    );
+                    std::hint::black_box(&ch);
+                    let nm = crate::e42::Nominees::from_champions(&ch);
+                    let (len, _) = crate::e42::emit(&nm);
+                    rep.nominated = nm.top.len();
+                    rep.nom_bytes = len;
+                    rep.nom_fallback = nm.fallback;
+                }
+                Nm::Stream => {
+                    let rd = self
+                        .e42_reader
+                        .as_ref()
+                        .context("stream nomination needs the sidecar reader")?;
+                    let nm = crate::e42::stream(self, &e40_terms, nr, &rep.domain, rd, 8)?;
+                    let (len, _) = crate::e42::emit(&nm);
+                    rep.nominated = nm.top.len();
+                    rep.nom_bytes = len;
+                    rep.nom_fallback = nm.fallback;
+                }
+            }
+            ck.lap(&mut ph.nominate);
         }
         ck.lap(&mut ph.reply);
         Ok(rep)
@@ -548,12 +587,12 @@ pub struct Row {
     pub nom_bytes: usize,
 }
 
-pub const ROW_HEADER: &str = "ord\tworker\tsched_ns\tstart_ns\tfinish_ns\tthread_ns\trouter_ns\tdomain_ns\tscore_ns\tretry_ns\treply_ns\tretried\tproof_first\tproof_ok\tbypass\tbudget\tndomain\tevaluated\tnhits\tncerts\tdigest\tnominated\tnom_bytes";
+pub const ROW_HEADER: &str = "ord\tworker\tsched_ns\tstart_ns\tfinish_ns\tthread_ns\trouter_ns\tdomain_ns\tscore_ns\tretry_ns\treply_ns\tretried\tproof_first\tproof_ok\tbypass\tbudget\tndomain\tevaluated\tnhits\tncerts\tdigest\tnominated\tnom_bytes\tnominate_ns";
 
 impl Row {
     pub fn tsv(&self) -> String {
         format!(
-            "{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{:016x}\t{}\t{}",
+            "{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{:016x}\t{}\t{}\t{}",
             self.ord,
             self.worker,
             self.sched_ns,
@@ -576,7 +615,8 @@ impl Row {
             self.ncerts,
             self.digest,
             self.nominated,
-            self.nom_bytes
+            self.nom_bytes,
+            self.ph.nominate
         )
     }
 }
