@@ -150,3 +150,6 @@ MRR@10 +0.0085). It is not adopted, because it adds 6-7% to reads or CPU.
 
 You can replay the evidence, change those assumptions and see which performance claim fails first. The 100-billion-page
 fleet has not been deployed.
+
+---
+CI: run 51976726855 on f2fb274 passed (rust, cost-model). `python3 scripts/verify.py --claims-only`: 53 of 53 checks pass.
