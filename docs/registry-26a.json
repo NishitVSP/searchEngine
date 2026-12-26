@@ -1,0 +1,215 @@
+{
+ "round": "26A",
+ "registered_utc": "2026-12-26T14:10Z",
+ "parent_commit": "5be6f1d238f133b10266f088fc9bab37120e06ea",
+ "handoff": "kept external (Astra 26A)",
+ "relation_to_25D": "25D never received or run; 26A standalone",
+ "ledger_start": {
+  "evaluated": 378,
+  "held": 281,
+  "missed": 97
+ },
+ "forecasts": [
+  {
+   "id": "A01",
+   "endpoint": "E38 service/direct p99 ratio at .85 load, U-Q+3",
+   "lo": 1.0,
+   "hi": 1.25,
+   "inclusive": true
+  },
+  {
+   "id": "A02",
+   "endpoint": "E38 service/direct mean CPU per completed request at .85",
+   "lo": 1.0,
+   "hi": 1.14,
+   "inclusive": true
+  },
+  {
+   "id": "A03",
+   "endpoint": "E38 two sibling workers vs one, same core, hot compute throughput ratio",
+   "lo": 1.02,
+   "hi": 1.4,
+   "inclusive": true
+  },
+  {
+   "id": "A04",
+   "endpoint": "E38 physical MB/request, four-worker U-Q+3 first wave",
+   "lo": 3.15,
+   "hi": 4.8,
+   "inclusive": true
+  },
+  {
+   "id": "A05",
+   "endpoint": "E38 healthy C0 46+7 Q+3 g=1 worst through-judge p99, seeds 38201-38205 (ms)",
+   "lo": 320,
+   "hi": 900,
+   "inclusive": true
+  },
+  {
+   "id": "A06",
+   "endpoint": "E38 C0 46+8 Q+3 g=1 hottest first-bank host lost: passing seeds of 5",
+   "lo": 4,
+   "hi": 5,
+   "inclusive": true
+  },
+  {
+   "id": "A07",
+   "endpoint": "E39 14-way micro reach from top-8 judged seeds of first 80 R",
+   "lo": 0.25,
+   "hi": 0.7,
+   "inclusive": true
+  },
+  {
+   "id": "A08",
+   "endpoint": "E39 mean O(H\u222aR)-O(R), training 1,600",
+   "lo": 0.01,
+   "hi": 0.09,
+   "inclusive": true
+  },
+  {
+   "id": "A09",
+   "endpoint": "E39 reduced local-neighbour pilot, MRR change vs split R, 400 training",
+   "lo": -0.02,
+   "hi": 0.008,
+   "inclusive": true
+  },
+  {
+   "id": "A10",
+   "endpoint": "E40 R-negative training queries rescuable by proposals (of 1,600)",
+   "lo": 2,
+   "hi": 45,
+   "inclusive": true
+  },
+  {
+   "id": "A11",
+   "endpoint": "E40 N-R net positive-bearing pools, training",
+   "lo": -4,
+   "hi": 18,
+   "inclusive": true
+  },
+  {
+   "id": "A12",
+   "endpoint": "E40 mean newly admitted off-domain hits in final 160, training",
+   "lo": 1,
+   "hi": 22,
+   "inclusive": true
+  },
+  {
+   "id": "A13",
+   "endpoint": "E40 N-R training MRR@10",
+   "lo": -0.003,
+   "hi": 0.009,
+   "inclusive": true
+  },
+  {
+   "id": "A14",
+   "endpoint": "E40 first-wave CPU with sidecar+nomination / plain U-Q+3, 105M shard",
+   "lo": 1.005,
+   "hi": 1.15,
+   "inclusive": true
+  },
+  {
+   "id": "A15",
+   "endpoint": "E40 N-R full dev MRR@10",
+   "lo": -0.002,
+   "hi": 0.008,
+   "inclusive": true
+  },
+  {
+   "id": "A16",
+   "endpoint": "E40 N-R DL19 nDCG@10",
+   "lo": -0.01,
+   "hi": 0.016,
+   "inclusive": true
+  },
+  {
+   "id": "A17",
+   "endpoint": "E40 N-R DL20 nDCG@10",
+   "lo": -0.011,
+   "hi": 0.019,
+   "inclusive": true
+  },
+  {
+   "id": "A18",
+   "endpoint": "E40 N-C full dev MRR@10",
+   "lo": -0.002,
+   "hi": 0.003,
+   "inclusive": true
+  }
+ ],
+ "seeds": {
+  "open_loop": [
+   38111,
+   38112,
+   38113
+  ],
+  "live160": [
+   38101,
+   38102,
+   38103
+  ],
+  "replay_screen": [
+   38201,
+   38202,
+   38203,
+   38204,
+   38205
+  ],
+  "replay_confirm": [
+   38301,
+   38302,
+   38303,
+   38304,
+   38305
+  ],
+  "reach_salts": [
+   39001,
+   39064
+  ],
+  "graph_build_sample": 39080,
+  "bootstrap": 40051
+ },
+ "e40": {
+  "R": 64,
+  "K": 160,
+  "m": 4,
+  "champions": 4,
+  "fifth_impact": true,
+  "proposals_per_shard": 8,
+  "probes_per_parent": 64,
+  "short_cutoff": "ceil(4096*n/104938071)",
+  "scratch_triples": 32768,
+  "max_terms": 16,
+  "arms": [
+   "N need",
+   "C lower",
+   "P Q+4/160",
+   "matched unguided backfill (training)"
+  ],
+  "stop_rules": [
+   "discoverability: >=8 rescuable R-negative queries and >=20 missing targets; <=5% fallback; no invariant failure",
+   "N-R >= +5 net positive pools on training; no lexical-overlap violation",
+   "judge cache validation (>=300 pairs, 100 lists, <=1e-4, same top ten)",
+   "training MRR N-R >= .003; locked 400 N-R >= -.002 and N-C >= -.002",
+   "production: <=1.05x CPU, <=1.05x bytes, <=1.10x p99, <=1.0 B/page",
+   "held-out: dev N-R >= +.005 (one-sided lower > 0); DL19, DL20 >= -.003 each and mean >= +.005; N-C dev >= +.001 (lower > 0)"
+  ]
+ },
+ "e38_pass": "no mismatch/unresolved/fallback; p99 ratio <= 1.25, throughput >= .95, CPU <= 1.10 at .85, median of three valid pairs",
+ "e39_gates": {
+  "pilot": ">=20 queries with positive in M and >=8 accessible from best-8 seeds",
+  "fleet_local_graph": "953-way median accessible fraction from 80 >= .25"
+ },
+ "untested_by_design": [
+  "full graph",
+  "new embeddings",
+  "8-shard repartition",
+  "X6",
+  "X7",
+  "X8",
+  "X10",
+  "v2 rebuild",
+  "10k distillation",
+  "external calls"
+ ]
+}
