@@ -9,6 +9,9 @@ on:
     inputs:
       index_run:
         default: "51557419962"
+      check_n:
+        description: "queries in the nomination-vs-oracle check (the oracle decodes whole lists; 26A hedge run uses 100)"
+        default: "1000"
 
 permissions:
   contents: read
@@ -44,8 +47,9 @@ jobs:
           SE=$PWD/target/release/se; I=$HOME/m; W=$HOME/w; R=$PWD/results
           /usr/bin/time -f "%e %U %S %M" -o $R/time-sidecar.txt $SE e40-sidecar --index $I --ranges 64 | tee $R/sidecar.json
           ls -l $I/rc40-64.bin | tee -a $R/sidecar.json
-          $SE e40-check --index $I --queries $W/measure.tsv --route $W/q.route --budgets $W/budgets-E21-Q3.tsv --cutoff 0 --manifest $I/e31-manifest.json | tee $R/e40-check-Q3.json
-          $SE e40-check --index $I --queries $W/measure.tsv --route $W/q.route --budgets $W/budgets-E21-Q.tsv --cutoff 0 --manifest $I/e31-manifest.json | tee $R/e40-check-Q.json
+          head -n ${{ inputs.check_n }} $W/measure.tsv > $W/check.tsv
+          $SE e40-check --index $I --queries $W/check.tsv --route $W/q.route --budgets $W/budgets-E21-Q3.tsv --cutoff 0 --manifest $I/e31-manifest.json | tee $R/e40-check-Q3.json
+          $SE e40-check --index $I --queries $W/check.tsv --route $W/q.route --budgets $W/budgets-E21-Q.tsv --cutoff 0 --manifest $I/e31-manifest.json | tee $R/e40-check-Q.json
       - name: Paired cells
         timeout-minutes: 120
         run: |
