@@ -1,0 +1,24 @@
+{
+ "q": 75,
+ "policy": "Q",
+ "hosts": 46,
+ "lost": 0,
+ "seed": 49101,
+ "lambda": 90.0,
+ "parents": 160436,
+ "evidence_kB_per_page": 3.3273695320745866,
+ "C0": {
+  "max_1s_GB_s": 10.208002234551163,
+  "p99_1s_GB_s_hottest_host": 9.251108334115395,
+  "max_10s_GB_s": 7.3722099678426805,
+  "p99_10s_GB_s_hottest_host": 6.971768598577666,
+  "mean_GB_s_hottest": 6.1182688202166835
+ },
+ "spread": {
+  "max_1s_GB_s": 9.835839476151158,
+  "p99_1s_GB_s_hottest_host": 8.902624090019472,
+  "max_10s_GB_s": 7.098273944802645,
+  "p99_10s_GB_s_hottest_host": 6.710120416898152,
+  "mean_GB_s_hottest": 5.889695985237945
+ }
+}

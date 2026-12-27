@@ -11,10 +11,7 @@ from itertools import islice
 from math import ceil, log10
 from pathlib import Path
 
-import numpy as np
-
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import e43_waterfall as W  # noqa: E402
 
 HOME = Path.home()
 SIZES = (1, 2, 7, 14)
@@ -57,6 +54,7 @@ def test_windows():
 
 
 def xs_indices(seed, draws, n):
+    import numpy as np
     mask = (1 << 32) - 1
     out = np.empty(draws * n, np.uint16)
     for i in range(draws * n):
@@ -68,6 +66,8 @@ def xs_indices(seed, draws, n):
 
 
 def main(out, arms="R,I"):
+    import numpy as np
+    import e43_waterfall as W
     test_windows()
     arms = arms.split(",")
     units, ndocs, _ = W.meta()

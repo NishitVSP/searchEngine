@@ -1,0 +1,45 @@
+{
+ "75Q_46+9_spread_incident": {
+  "pol": "Q",
+  "q": 75,
+  "cache": 0.4,
+  "hosts": 46,
+  "billed": 9,
+  "states": [
+   null,
+   0,
+   10,
+   23
+  ]
+ },
+ "stress_50Q3": "50+10",
+ "highest_screened_Q3": 60,
+ "q3_best": {
+  "52": {
+   "billed": 8,
+   "bill": 26998.11,
+   "per_million": 200.31
+  },
+  "54": {
+   "billed": 8,
+   "bill": 26998.11,
+   "per_million": 192.89
+  },
+  "56": {
+   "billed": 8,
+   "bill": 26998.11,
+   "per_million": 186.0
+  },
+  "58": {
+   "billed": 8,
+   "bill": 26998.11,
+   "per_million": 179.59
+  },
+  "60": {
+   "billed": 9,
+   "bill": 27299.19,
+   "per_million": 175.53
+  }
+ },
+ "sha256": "f0caa509a587f033e3d4b3866a5d9ac2f79303df6a7bd32cd70987c3223e37e5"
+}

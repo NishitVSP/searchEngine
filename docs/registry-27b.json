@@ -263,5 +263,154 @@
    "hi": 0.08,
    "condition": null
   }
- ]
+ ],
+ "results": {
+  "forecasts": {
+   "27B-F01": {
+    "measured": 0.05855836789977144,
+    "status": "held",
+    "direction": ""
+   },
+   "27B-F02": {
+    "measured": 0.45060526538559215,
+    "status": "missed",
+    "direction": "above"
+   },
+   "27B-F03": {
+    "measured": 0.4737788876661305,
+    "status": "missed",
+    "direction": "above"
+   },
+   "27B-F04": {
+    "measured": 0.023173622280538375,
+    "status": "held",
+    "direction": ""
+   },
+   "27B-F05": {
+    "measured": 0.07668750000000002,
+    "status": "missed",
+    "direction": "above"
+   },
+   "27B-F06": {
+    "measured": 0.07973214285714281,
+    "status": "missed",
+    "direction": "above"
+   },
+   "27B-F07": {
+    "measured": 0,
+    "status": "held",
+    "direction": ""
+   },
+   "27B-F08": {
+    "measured": 55,
+    "status": "held",
+    "direction": ""
+   },
+   "27B-F09": {
+    "measured": 0.01235689484126984,
+    "status": "held",
+    "direction": ""
+   },
+   "27B-F10": {
+    "measured": null,
+    "status": "not evaluated"
+   },
+   "27B-F11": {
+    "measured": null,
+    "status": "not evaluated"
+   },
+   "27B-F12": {
+    "measured": 0.048828125,
+    "status": "held",
+    "direction": ""
+   },
+   "27B-F13": {
+    "measured": 0.9952455184632409,
+    "status": "held",
+    "direction": ""
+   },
+   "27B-F14": {
+    "measured": 5,
+    "status": "held",
+    "direction": ""
+   },
+   "27B-F15": {
+    "measured": 205,
+    "status": "held",
+    "direction": ""
+   },
+   "27B-F16": {
+    "measured": 0,
+    "status": "missed",
+    "direction": "below"
+   },
+   "27B-F17": {
+    "measured": 10,
+    "status": "held",
+    "direction": ""
+   },
+   "27B-F18": {
+    "measured": 60,
+    "status": "held",
+    "direction": ""
+   },
+   "27B-F19": {
+    "measured": null,
+    "status": "not evaluated"
+   },
+   "27B-F20": {
+    "measured": null,
+    "status": "not evaluated"
+   },
+   "27B-F21": {
+    "measured": null,
+    "status": "not evaluated"
+   },
+   "27B-F22": {
+    "measured": null,
+    "status": "not evaluated"
+   },
+   "27B-F23": {
+    "measured": null,
+    "status": "not evaluated"
+   },
+   "27B-F24": {
+    "measured": null,
+    "status": "not evaluated"
+   },
+   "27B-F25": {
+    "measured": 3.3273695320745866,
+    "status": "missed",
+    "direction": "below"
+   },
+   "27B-F26": {
+    "measured": 0.7092570922193595,
+    "status": "held",
+    "direction": ""
+   },
+   "27B-F27": {
+    "measured": 0.016269594710009442,
+    "status": "held",
+    "direction": ""
+   }
+  },
+  "held": 13,
+  "missed": 6,
+  "not_evaluated": [
+   "27B-F10",
+   "27B-F11",
+   "27B-F19",
+   "27B-F20",
+   "27B-F21",
+   "27B-F22",
+   "27B-F23",
+   "27B-F24"
+  ],
+  "ledger": {
+   "evaluated": 437,
+   "held": 324,
+   "missed": 113
+  },
+  "report": "DECISION-REPORT-27B.md"
+ }
 }

@@ -35,7 +35,7 @@ After an update to that page (crawler parse, then build, then swap), the same qu
 
 The index and judge counts above exclude the ancillary roles (coordinators, builders, backups) that the bill also prices ([COSTS.md](COSTS.md), [cost_model.py](cost_model.py), [docs/calculator.html](docs/calculator.html)).
 
-**Quality gap.** Exhaustive search over all ranges (H) still leads the routed default by .022 dev MRR@10 and .031 DL19/DL20 nDCG@10. Judging 320 instead of 160 rows adds .011 dev for +$2,842/month. 26A's range champions (E40) close 39% of the dev gap at the same judge depth (dev +.0085, DL19 +.017, DL20 +.012, held-out). They are exact on the production shard, but are not adopted: they add 6.5% reads at Q+3 and 6.9% CPU at Q, over the 5% limit.
+**Quality gap.** Exhaustive search over all ranges (H) still leads the routed default by .022 dev MRR@10 and .031 DL19/DL20 nDCG@10. Judging 320 instead of 160 rows adds .011 dev for +$2,842/month. 26A's range champions (E40) close 39% of the dev gap at the same judge depth (dev +.0085, DL19 +.017, DL20 +.012, held-out). They are exact on the production shard, but are not adopted: they add 6.5% reads at Q+3 and 6.9% CPU at Q, over the 5% limit. 27B's interval router (E48) recovers 47% of the whole-domain pages the route misses at the same budget (training cross-validation; training MRR@10 +.012 over the route, +.006 over the champions); its production cost is not yet measured and it is not adopted (DECISION-REPORT-27B.md).
 
 **What failed, and changed the design:**
 - The DL22 "near parity" at depth 320 was retracted: at equal depth, H leads by .047 (DECISION-REPORT-24E §1).

@@ -1,5 +1,5 @@
 {
- "generated_at_commit": "cda52942f0207de4b4c754f300eddcc3133b213f",
+ "generated_at_commit": "628709dd9e26fd4a43fc628bf5acc6a78387ad8b",
  "note": "expected = the value at generation time; sha256 of the source file",
  "claims": [
   {
@@ -682,6 +682,190 @@
    "units": "MRR@10",
    "tolerance": 0,
    "description": "27A: R at depth 128 vs 160, dev"
+  },
+  {
+   "id": "e47-75q-worst-noC",
+   "file": "runs/phase27b/e47-audit.json",
+   "sha256": "68e5a9481fd48f17d9fec29a2b4b8b28b07d6e58a398d3299411bdfec31d06f3",
+   "path": [
+    "capacity",
+    "quoted_values",
+    "75 Q 46+9 | worst single loss",
+    "no_C"
+   ],
+   "expected": 6.027717000125919,
+   "units": "GB/s",
+   "tolerance": 0,
+   "description": "27B: the no-C hottest owner at 75 Q with one host lost (27A quoted the C 8x8 row)"
+  },
+  {
+   "id": "e48-G-I",
+   "file": "runs/phase27b/e48-oof.json",
+   "sha256": "4af61e370b582b507d1462b246c405ab635d3ca71700f94337a263631f7077fc",
+   "path": [
+    "G",
+    "I"
+   ],
+   "expected": 0.4737788876661305,
+   "units": "fraction of 47,252",
+   "tolerance": 0,
+   "description": "27B: out-of-fold missing-H recovery of the interval router (F03)"
+  },
+  {
+   "id": "e48-G-W",
+   "file": "runs/phase27b/e48-oof.json",
+   "sha256": "4af61e370b582b507d1462b246c405ab635d3ca71700f94337a263631f7077fc",
+   "path": [
+    "G",
+    "W"
+   ],
+   "expected": 0.45060526538559215,
+   "units": "fraction of 47,252",
+   "tolerance": 0,
+   "description": "27B: the witness control (F02)"
+  },
+  {
+   "id": "e48-G-C",
+   "file": "runs/phase27b/e48-oof.json",
+   "sha256": "4af61e370b582b507d1462b246c405ab635d3ca71700f94337a263631f7077fc",
+   "path": [
+    "G",
+    "C"
+   ],
+   "expected": 0.24820113434351984,
+   "units": "fraction of 47,252",
+   "tolerance": 0,
+   "description": "27B: C, archived (27A: 11,728 hits)"
+  },
+  {
+   "id": "e48-gate3-net",
+   "file": "runs/phase27b/e48-gate3.json",
+   "sha256": "0d57e804921d7fc78aa6caa5ba693705fc57a17ad978f69a4a9ab38823eef27f",
+   "path": [
+    "net_vs_R"
+   ],
+   "expected": 55,
+   "units": "queries",
+   "tolerance": 0,
+   "description": "27B: I - R net positive-bearing queries after Rust retrieval (F08)"
+  },
+  {
+   "id": "e48-mrr-I-R",
+   "file": "runs/phase27b/e48-gate4.json",
+   "sha256": "e9123d5fdef93e21c34c468e51e27490393309603f9f7dfd932b3c431793d040",
+   "path": [
+    "I-R",
+    "mean"
+   ],
+   "expected": 0.01235689484126984,
+   "units": "MRR@10",
+   "tolerance": 0,
+   "description": "27B: out-of-fold I - R, training 1,600 (F09)"
+  },
+  {
+   "id": "e48-prod-served-mismatch",
+   "file": "runs/phase27b/e50-served.json",
+   "sha256": "d25ff831af20d8c74519fb011cd36903401d258a12a76bfc79aee30a63ab3465",
+   "path": [
+    "e48_check_Q3_1000",
+    "served_vs_exact_mismatch"
+   ],
+   "expected": 0,
+   "units": "requests",
+   "tolerance": 0,
+   "description": "27B: production shard, served U-with-router replies differing from exhaustive retrieval on their own domain"
+  },
+  {
+   "id": "e48-prod-route-ms",
+   "file": "runs/phase27b/e50-served.json",
+   "sha256": "d25ff831af20d8c74519fb011cd36903401d258a12a76bfc79aee30a63ab3465",
+   "path": [
+    "e48_check_Q3_1000",
+    "route_model_ms_mean"
+   ],
+   "expected": 0.433959887,
+   "units": "ms",
+   "tolerance": 0,
+   "description": "27B: production shard, features + model + sort per request, one thread (flag above 0.164)"
+  },
+  {
+   "id": "e49-75q-lost0-guard",
+   "file": "runs/phase27b/e49-confirm-all.json",
+   "sha256": "d2458bb611a81b497b44af3d0dccb5882f15faba3cbf49dbbe8e4873731f7955",
+   "path": [
+    "summary",
+    "confirm 75Q 46+9 lost 0 spread",
+    "pass"
+   ],
+   "expected": 205,
+   "units": "cells of 205",
+   "tolerance": 0,
+   "description": "27B: 75 Q 46+9, spread during the loss of host 0, confirmation band (F15)"
+  },
+  {
+   "id": "e49-75q-contacts",
+   "file": "runs/phase27b/e49-screen75.json",
+   "sha256": "e3387ab4b82fe0041cc60aab03c57297913cdcfd28edcc9a1a2195ae064eeb1e",
+   "path": [
+    "extra_first_contacts_spread_vs_C0",
+    "lost 0"
+   ],
+   "expected": 0.21176319087412954,
+   "units": "ratio - 1",
+   "tolerance": 0,
+   "description": "27B: extra distinct first-wave contacts of spread vs C0 (remedy limit .15)"
+  },
+  {
+   "id": "e49-q3-58-lost0",
+   "file": "runs/phase27b/e49-confirm-q3amend.json",
+   "sha256": "886e917673e93218c43a61277775a0d647dbdae6230107fd88c99670fa4a52cb",
+   "path": [
+    "summary",
+    "confirm Q3 58 46+8 lost 0 spread",
+    "pass"
+   ],
+   "expected": 205,
+   "units": "cells of 205",
+   "tolerance": 0,
+   "description": "27B: same-quality Q+3 at 58 q/s on 46+8, spread during the loss of host 0 (amended confirmation)"
+  },
+  {
+   "id": "e49-stress-cheapest",
+   "file": "runs/phase27b/e49-stress.json",
+   "sha256": "1a421e3beb635a6f396847b0324841061230fdacc4555530a4e9c6919f5916e8",
+   "path": [
+    "cheapest_passing_spread_incident"
+   ],
+   "expected": "50+10",
+   "units": "fleet",
+   "tolerance": 0,
+   "description": "27B: cheapest combined-stress row passing every state (50 q/s Q+3, 30% cache, SMT 1.15, no transfer)"
+  },
+  {
+   "id": "e51-kb-per-page",
+   "file": "runs/phase27b/e51-reads.json",
+   "sha256": "96f342b5a9bdf5f642d937b09c3e166d993297a9f607aee240edf0ddb98c7598",
+   "path": [
+    "shapes",
+    "B1",
+    "median_kB_per_page"
+   ],
+   "expected": 3.3273695320745866,
+   "units": "kB per fetched page",
+   "tolerance": 0,
+   "description": "27B: evidence-only physical reads, singletons, 2,906 MiB (F25)"
+  },
+  {
+   "id": "e52-slope",
+   "file": "runs/phase27b/e52-scale.json",
+   "sha256": "a9c9a6d0dc56d4a62aa440544c57324b451bb616a004559c01cccbff6ab2cf90",
+   "path": [
+    "slope_delta_per_decade"
+   ],
+   "expected": 0.016269594710009442,
+   "units": "coverage per decade",
+   "tolerance": 0,
+   "description": "27B: I - R coverage slope over 1-14 shard groups (F27)"
   }
  ]
 }

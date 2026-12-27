@@ -1,0 +1,6418 @@
+{
+ "evidence_MB_per_page": 0.0,
+ "evidence_source": "unmeasured (tolerated values reported)",
+ "precheck": {
+  "50 Q+3 46 40%": {
+   "lambda": 60.0,
+   "a": 21.177777777777777,
+   "D_MB": 82.01764048808889,
+   "spread_center_GB_s": 4.921058429285333,
+   "spread_upper_GB_s": 5.003076069773422,
+   "headroom_MB_upper": 16.34301524961603
+  },
+  "50 Q+3 46 30%": {
+   "lambda": 70.0,
+   "a": 21.177777777777777,
+   "D_MB": 82.01764048808889,
+   "spread_center_GB_s": 5.741234834166222,
+   "spread_upper_GB_s": 5.8232524746543115,
+   "headroom_MB_upper": 2.489401765432234
+  },
+  "75 Q 46 40%": {
+   "lambda": 90.0,
+   "a": 21.177777777777777,
+   "D_MB": 64.47154097777778,
+   "spread_center_GB_s": 5.8024386880000005,
+   "spread_upper_GB_s": 5.866910228977778,
+   "headroom_MB_upper": 1.4625249562881493
+  },
+  "100 Q 60 40%": {
+   "lambda": 120.0,
+   "a": 16.152542372881356,
+   "D_MB": 49.17320922033899,
+   "spread_center_GB_s": 5.900785106440678,
+   "spread_upper_GB_s": 5.949958315661018,
+   "headroom_MB_upper": 0.4135676391651444
+  },
+  "100 Q 58 40%": {
+   "lambda": 120.0,
+   "a": 16.719298245614034,
+   "D_MB": 50.89858498245614,
+   "spread_center_GB_s": 6.107830197894738,
+   "spread_upper_GB_s": 6.158728782877193,
+   "headroom_MB_upper": -1.3118081229520087
+  }
+ },
+ "rows": {
+  "75 Q 46 40% | direct": {
+   "C0 | lost None": {
+    "lost": null,
+    "hottest": 0,
+    "a_first": 21.0,
+    "MB_per_parent": 63.93033181951732,
+    "need_GB_s": 5.7537298637565595,
+    "need_GB_s_upper": 5.817660195576076,
+    "headroom_MB_upper": 2.0037341145486067,
+    "evidence_MB_per_page_tolerated": 0.7761092587301572,
+    "evidence_MB_per_page_tolerated_upper": 0.568321015227625,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42
+     ],
+     "survivors": 46
+    }
+   },
+   "C0 | lost 0": {
+    "lost": 0,
+    "hottest": 23,
+    "a_first": 22.0,
+    "MB_per_parent": 66.97463333473243,
+    "need_GB_s": 6.027717000125919,
+    "need_GB_s_upper": 6.094691633460651,
+    "headroom_MB_upper": -1.0405674006665038,
+    "evidence_MB_per_page_tolerated": -0.08734887936507992,
+    "evidence_MB_per_page_tolerated_upper": -0.2951371228676122,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 23,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42,
+      43,
+      44
+     ],
+     "survivors": 45
+    }
+   },
+   "C0 | lost 10": {
+    "lost": 10,
+    "hottest": 23,
+    "a_first": 22.0,
+    "MB_per_parent": 66.97463333473243,
+    "need_GB_s": 6.027717000125919,
+    "need_GB_s_upper": 6.094691633460651,
+    "headroom_MB_upper": -1.0405674006665038,
+    "evidence_MB_per_page_tolerated": -0.08734887936507992,
+    "evidence_MB_per_page_tolerated_upper": -0.2951371228676122,
+    "hottest_evidence_owner": 2,
+    "hottest_first_owner": 23,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42,
+      43,
+      44
+     ],
+     "survivors": 45
+    }
+   },
+   "C0 | lost 23": {
+    "lost": 23,
+    "hottest": 0,
+    "a_first": 22.0,
+    "MB_per_parent": 66.97463333473243,
+    "need_GB_s": 6.027717000125919,
+    "need_GB_s_upper": 6.094691633460651,
+    "headroom_MB_upper": -1.0405674006665038,
+    "evidence_MB_per_page_tolerated": -0.08734887936507992,
+    "evidence_MB_per_page_tolerated_upper": -0.2951371228676122,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42,
+      43,
+      44
+     ],
+     "survivors": 45
+    }
+   },
+   "C0 | lost 30": {
+    "lost": 30,
+    "hottest": 0,
+    "a_first": 22.0,
+    "MB_per_parent": 66.97463333473243,
+    "need_GB_s": 6.027717000125919,
+    "need_GB_s_upper": 6.094691633460651,
+    "headroom_MB_upper": -1.0405674006665038,
+    "evidence_MB_per_page_tolerated": -0.08734887936507992,
+    "evidence_MB_per_page_tolerated_upper": -0.2951371228676122,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42,
+      43,
+      44
+     ],
+     "survivors": 45
+    }
+   },
+   "C0 | worst": {
+    "lost": 0,
+    "hottest": 23,
+    "a_first": 22.0,
+    "MB_per_parent": 66.97463333473243,
+    "need_GB_s": 6.027717000125919,
+    "need_GB_s_upper": 6.094691633460651,
+    "headroom_MB_upper": -1.0405674006665038,
+    "evidence_MB_per_page_tolerated": -0.08734887936507992,
+    "evidence_MB_per_page_tolerated_upper": -0.2951371228676122,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 23,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42,
+      43,
+      44
+     ],
+     "survivors": 45
+    }
+   },
+   "spread | lost None": {
+    "lost": null,
+    "hottest": 0,
+    "a_first": 21.0,
+    "MB_per_parent": 63.93033181951732,
+    "need_GB_s": 5.7537298637565595,
+    "need_GB_s_upper": 5.817660195576076,
+    "headroom_MB_upper": 2.0037341145486067,
+    "evidence_MB_per_page_tolerated": 0.7761092587301572,
+    "evidence_MB_per_page_tolerated_upper": 0.568321015227625,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42
+     ],
+     "survivors": 46
+    }
+   },
+   "spread | lost 0": {
+    "lost": 0,
+    "hottest": 1,
+    "a_first": 21.177777777777777,
+    "MB_per_parent": 64.47154097777778,
+    "need_GB_s": 5.8024386880000005,
+    "need_GB_s_upper": 5.866910228977778,
+    "headroom_MB_upper": 1.4625249562881493,
+    "evidence_MB_per_page_tolerated": 0.594305335656567,
+    "evidence_MB_per_page_tolerated_upper": 0.39596201231324046,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 1,
+    "geometry": {
+     "turns": 90,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 45
+    }
+   },
+   "spread | lost 10": {
+    "lost": 10,
+    "hottest": 0,
+    "a_first": 21.177777777777777,
+    "MB_per_parent": 64.47154097777778,
+    "need_GB_s": 5.8024386880000005,
+    "need_GB_s_upper": 5.866910228977778,
+    "headroom_MB_upper": 1.4625249562881493,
+    "evidence_MB_per_page_tolerated": 0.594305335656567,
+    "evidence_MB_per_page_tolerated_upper": 0.39596201231324046,
+    "hottest_evidence_owner": 2,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 90,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 45
+    }
+   },
+   "spread | lost 23": {
+    "lost": 23,
+    "hottest": 0,
+    "a_first": 21.177777777777777,
+    "MB_per_parent": 64.47154097777778,
+    "need_GB_s": 5.8024386880000005,
+    "need_GB_s_upper": 5.866910228977778,
+    "headroom_MB_upper": 1.4625249562881493,
+    "evidence_MB_per_page_tolerated": 0.594305335656567,
+    "evidence_MB_per_page_tolerated_upper": 0.39596201231324046,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 90,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 45
+    }
+   },
+   "spread | lost 30": {
+    "lost": 30,
+    "hottest": 0,
+    "a_first": 21.177777777777777,
+    "MB_per_parent": 64.47154097777778,
+    "need_GB_s": 5.8024386880000005,
+    "need_GB_s_upper": 5.866910228977778,
+    "headroom_MB_upper": 1.4625249562881493,
+    "evidence_MB_per_page_tolerated": 0.594305335656567,
+    "evidence_MB_per_page_tolerated_upper": 0.39596201231324046,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 90,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 45
+    }
+   },
+   "spread | worst": {
+    "lost": 0,
+    "hottest": 1,
+    "a_first": 21.177777777777777,
+    "MB_per_parent": 64.47154097777778,
+    "need_GB_s": 5.8024386880000005,
+    "need_GB_s_upper": 5.866910228977778,
+    "headroom_MB_upper": 1.4625249562881493,
+    "evidence_MB_per_page_tolerated": 0.594305335656567,
+    "evidence_MB_per_page_tolerated_upper": 0.39596201231324046,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 1,
+    "geometry": {
+     "turns": 90,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 45
+    }
+   }
+  },
+  "75 Q 46 40% | served": {
+   "C0 | lost None": {
+    "lost": null,
+    "hottest": 0,
+    "a_first": 21.000000000000004,
+    "MB_per_parent": 64.87953181951733,
+    "need_GB_s": 5.839157863756559,
+    "need_GB_s_upper": 5.9040373955760765,
+    "headroom_MB_upper": 1.054534114548602,
+    "evidence_MB_per_page_tolerated": 0.5068867587301562,
+    "evidence_MB_per_page_tolerated_upper": 0.299098515227624,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42
+     ],
+     "survivors": 46
+    }
+   },
+   "C0 | lost 0": {
+    "lost": 0,
+    "hottest": 23,
+    "a_first": 22.0,
+    "MB_per_parent": 67.96903333473243,
+    "need_GB_s": 6.117213000125918,
+    "need_GB_s_upper": 6.185182033460651,
+    "headroom_MB_upper": -2.0349674006665026,
+    "evidence_MB_per_page_tolerated": -0.3693914984126983,
+    "evidence_MB_per_page_tolerated_upper": -0.5771797419152306,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 23,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42,
+      43,
+      44
+     ],
+     "survivors": 45
+    }
+   },
+   "C0 | lost 10": {
+    "lost": 10,
+    "hottest": 23,
+    "a_first": 22.0,
+    "MB_per_parent": 67.96903333473243,
+    "need_GB_s": 6.117213000125918,
+    "need_GB_s_upper": 6.185182033460651,
+    "headroom_MB_upper": -2.0349674006665026,
+    "evidence_MB_per_page_tolerated": -0.3693914984126983,
+    "evidence_MB_per_page_tolerated_upper": -0.5771797419152306,
+    "hottest_evidence_owner": 2,
+    "hottest_first_owner": 23,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42,
+      43,
+      44
+     ],
+     "survivors": 45
+    }
+   },
+   "C0 | lost 23": {
+    "lost": 23,
+    "hottest": 0,
+    "a_first": 22.0,
+    "MB_per_parent": 67.96903333473243,
+    "need_GB_s": 6.117213000125918,
+    "need_GB_s_upper": 6.185182033460651,
+    "headroom_MB_upper": -2.0349674006665026,
+    "evidence_MB_per_page_tolerated": -0.3693914984126983,
+    "evidence_MB_per_page_tolerated_upper": -0.5771797419152306,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42,
+      43,
+      44
+     ],
+     "survivors": 45
+    }
+   },
+   "C0 | lost 30": {
+    "lost": 30,
+    "hottest": 0,
+    "a_first": 22.0,
+    "MB_per_parent": 67.96903333473243,
+    "need_GB_s": 6.117213000125918,
+    "need_GB_s_upper": 6.185182033460651,
+    "headroom_MB_upper": -2.0349674006665026,
+    "evidence_MB_per_page_tolerated": -0.3693914984126983,
+    "evidence_MB_per_page_tolerated_upper": -0.5771797419152306,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42,
+      43,
+      44
+     ],
+     "survivors": 45
+    }
+   },
+   "C0 | worst": {
+    "lost": 0,
+    "hottest": 23,
+    "a_first": 22.0,
+    "MB_per_parent": 67.96903333473243,
+    "need_GB_s": 6.117213000125918,
+    "need_GB_s_upper": 6.185182033460651,
+    "headroom_MB_upper": -2.0349674006665026,
+    "evidence_MB_per_page_tolerated": -0.3693914984126983,
+    "evidence_MB_per_page_tolerated_upper": -0.5771797419152306,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 23,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42,
+      43,
+      44
+     ],
+     "survivors": 45
+    }
+   },
+   "spread | lost None": {
+    "lost": null,
+    "hottest": 0,
+    "a_first": 21.000000000000004,
+    "MB_per_parent": 64.87953181951733,
+    "need_GB_s": 5.839157863756559,
+    "need_GB_s_upper": 5.9040373955760765,
+    "headroom_MB_upper": 1.054534114548602,
+    "evidence_MB_per_page_tolerated": 0.5068867587301562,
+    "evidence_MB_per_page_tolerated_upper": 0.299098515227624,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42
+     ],
+     "survivors": 46
+    }
+   },
+   "spread | lost 0": {
+    "lost": 0,
+    "hottest": 1,
+    "a_first": 21.177777777777777,
+    "MB_per_parent": 65.42877653333333,
+    "need_GB_s": 5.888589888,
+    "need_GB_s_upper": 5.954018664533334,
+    "headroom_MB_upper": 0.5052894007325932,
+    "evidence_MB_per_page_tolerated": 0.3351446866666678,
+    "evidence_MB_per_page_tolerated_upper": 0.1368013633233413,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 1,
+    "geometry": {
+     "turns": 90,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 45
+    }
+   },
+   "spread | lost 10": {
+    "lost": 10,
+    "hottest": 0,
+    "a_first": 21.177777777777777,
+    "MB_per_parent": 65.42877653333333,
+    "need_GB_s": 5.888589888,
+    "need_GB_s_upper": 5.954018664533334,
+    "headroom_MB_upper": 0.5052894007325932,
+    "evidence_MB_per_page_tolerated": 0.3351446866666678,
+    "evidence_MB_per_page_tolerated_upper": 0.1368013633233413,
+    "hottest_evidence_owner": 2,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 90,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 45
+    }
+   },
+   "spread | lost 23": {
+    "lost": 23,
+    "hottest": 0,
+    "a_first": 21.177777777777777,
+    "MB_per_parent": 65.42877653333333,
+    "need_GB_s": 5.888589888,
+    "need_GB_s_upper": 5.954018664533334,
+    "headroom_MB_upper": 0.5052894007325932,
+    "evidence_MB_per_page_tolerated": 0.3351446866666678,
+    "evidence_MB_per_page_tolerated_upper": 0.1368013633233413,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 90,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 45
+    }
+   },
+   "spread | lost 30": {
+    "lost": 30,
+    "hottest": 0,
+    "a_first": 21.177777777777777,
+    "MB_per_parent": 65.42877653333333,
+    "need_GB_s": 5.888589888,
+    "need_GB_s_upper": 5.954018664533334,
+    "headroom_MB_upper": 0.5052894007325932,
+    "evidence_MB_per_page_tolerated": 0.3351446866666678,
+    "evidence_MB_per_page_tolerated_upper": 0.1368013633233413,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 90,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 45
+    }
+   },
+   "spread | worst": {
+    "lost": 0,
+    "hottest": 1,
+    "a_first": 21.177777777777777,
+    "MB_per_parent": 65.42877653333333,
+    "need_GB_s": 5.888589888,
+    "need_GB_s_upper": 5.954018664533334,
+    "headroom_MB_upper": 0.5052894007325932,
+    "evidence_MB_per_page_tolerated": 0.3351446866666678,
+    "evidence_MB_per_page_tolerated_upper": 0.1368013633233413,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 1,
+    "geometry": {
+     "turns": 90,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 45
+    }
+   }
+  },
+  "50 Q+3 46 40% | direct": {
+   "C0 | lost None": {
+    "lost": null,
+    "hottest": 0,
+    "a_first": 21.0,
+    "MB_per_parent": 81.32913983341449,
+    "need_GB_s": 4.8797483900048695,
+    "need_GB_s_upper": 4.961077529838284,
+    "headroom_MB_upper": 17.03151590429043,
+    "evidence_MB_per_page_tolerated": 5.29563385082023,
+    "evidence_MB_per_page_tolerated_upper": 4.830665076425226,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42
+     ],
+     "survivors": 46
+    }
+   },
+   "C0 | lost 0": {
+    "lost": 0,
+    "hottest": 23,
+    "a_first": 22.0,
+    "MB_per_parent": 85.20195601595803,
+    "need_GB_s": 5.112117360957481,
+    "need_GB_s_upper": 5.19731931697344,
+    "headroom_MB_upper": 13.158699721746885,
+    "evidence_MB_per_page_tolerated": 4.197183308569041,
+    "evidence_MB_per_page_tolerated_upper": 3.7322145341740374,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 23,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42,
+      43,
+      44
+     ],
+     "survivors": 45
+    }
+   },
+   "C0 | lost 10": {
+    "lost": 10,
+    "hottest": 23,
+    "a_first": 22.0,
+    "MB_per_parent": 85.20195601595803,
+    "need_GB_s": 5.112117360957481,
+    "need_GB_s_upper": 5.19731931697344,
+    "headroom_MB_upper": 13.158699721746885,
+    "evidence_MB_per_page_tolerated": 4.197183308569041,
+    "evidence_MB_per_page_tolerated_upper": 3.7322145341740374,
+    "hottest_evidence_owner": 2,
+    "hottest_first_owner": 23,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42,
+      43,
+      44
+     ],
+     "survivors": 45
+    }
+   },
+   "C0 | lost 23": {
+    "lost": 23,
+    "hottest": 0,
+    "a_first": 22.0,
+    "MB_per_parent": 85.20195601595803,
+    "need_GB_s": 5.112117360957481,
+    "need_GB_s_upper": 5.19731931697344,
+    "headroom_MB_upper": 13.158699721746885,
+    "evidence_MB_per_page_tolerated": 4.197183308569041,
+    "evidence_MB_per_page_tolerated_upper": 3.7322145341740374,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42,
+      43,
+      44
+     ],
+     "survivors": 45
+    }
+   },
+   "C0 | lost 30": {
+    "lost": 30,
+    "hottest": 0,
+    "a_first": 22.0,
+    "MB_per_parent": 85.20195601595803,
+    "need_GB_s": 5.112117360957481,
+    "need_GB_s_upper": 5.19731931697344,
+    "headroom_MB_upper": 13.158699721746885,
+    "evidence_MB_per_page_tolerated": 4.0064022490886355,
+    "evidence_MB_per_page_tolerated_upper": 3.562568418984313,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42,
+      43,
+      44
+     ],
+     "survivors": 45
+    }
+   },
+   "C0 | worst": {
+    "lost": 0,
+    "hottest": 23,
+    "a_first": 22.0,
+    "MB_per_parent": 85.20195601595803,
+    "need_GB_s": 5.112117360957481,
+    "need_GB_s_upper": 5.19731931697344,
+    "headroom_MB_upper": 13.158699721746885,
+    "evidence_MB_per_page_tolerated": 4.197183308569041,
+    "evidence_MB_per_page_tolerated_upper": 3.7322145341740374,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 23,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42,
+      43,
+      44
+     ],
+     "survivors": 45
+    }
+   },
+   "spread | lost None": {
+    "lost": null,
+    "hottest": 0,
+    "a_first": 21.0,
+    "MB_per_parent": 81.32913983341449,
+    "need_GB_s": 4.8797483900048695,
+    "need_GB_s_upper": 4.961077529838284,
+    "headroom_MB_upper": 17.03151590429043,
+    "evidence_MB_per_page_tolerated": 5.29563385082023,
+    "evidence_MB_per_page_tolerated_upper": 4.830665076425226,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42
+     ],
+     "survivors": 46
+    }
+   },
+   "spread | lost 0": {
+    "lost": 0,
+    "hottest": 1,
+    "a_first": 21.177777777777777,
+    "MB_per_parent": 82.01764048808889,
+    "need_GB_s": 4.921058429285333,
+    "need_GB_s_upper": 5.003076069773422,
+    "headroom_MB_upper": 16.34301524961603,
+    "evidence_MB_per_page_tolerated": 4.868519492855481,
+    "evidence_MB_per_page_tolerated_upper": 4.424685662751158,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 1,
+    "geometry": {
+     "turns": 90,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 45
+    }
+   },
+   "spread | lost 10": {
+    "lost": 10,
+    "hottest": 0,
+    "a_first": 21.177777777777777,
+    "MB_per_parent": 82.01764048808889,
+    "need_GB_s": 4.921058429285333,
+    "need_GB_s_upper": 5.003076069773422,
+    "headroom_MB_upper": 16.34301524961603,
+    "evidence_MB_per_page_tolerated": 4.868519492855481,
+    "evidence_MB_per_page_tolerated_upper": 4.424685662751158,
+    "hottest_evidence_owner": 2,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 90,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 45
+    }
+   },
+   "spread | lost 23": {
+    "lost": 23,
+    "hottest": 0,
+    "a_first": 21.177777777777777,
+    "MB_per_parent": 82.01764048808889,
+    "need_GB_s": 4.921058429285333,
+    "need_GB_s_upper": 5.003076069773422,
+    "headroom_MB_upper": 16.34301524961603,
+    "evidence_MB_per_page_tolerated": 4.868519492855481,
+    "evidence_MB_per_page_tolerated_upper": 4.424685662751158,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 90,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 45
+    }
+   },
+   "spread | lost 30": {
+    "lost": 30,
+    "hottest": 0,
+    "a_first": 21.177777777777777,
+    "MB_per_parent": 82.01764048808889,
+    "need_GB_s": 4.921058429285333,
+    "need_GB_s_upper": 5.003076069773422,
+    "headroom_MB_upper": 16.34301524961603,
+    "evidence_MB_per_page_tolerated": 4.868519492855481,
+    "evidence_MB_per_page_tolerated_upper": 4.424685662751158,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 90,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 45
+    }
+   },
+   "spread | worst": {
+    "lost": 0,
+    "hottest": 1,
+    "a_first": 21.177777777777777,
+    "MB_per_parent": 82.01764048808889,
+    "need_GB_s": 4.921058429285333,
+    "need_GB_s_upper": 5.003076069773422,
+    "headroom_MB_upper": 16.34301524961603,
+    "evidence_MB_per_page_tolerated": 4.868519492855481,
+    "evidence_MB_per_page_tolerated_upper": 4.424685662751158,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 1,
+    "geometry": {
+     "turns": 90,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 45
+    }
+   }
+  },
+  "50 Q+3 46 40% | served": {
+   "C0 | lost None": {
+    "lost": null,
+    "hottest": 0,
+    "a_first": 21.0,
+    "MB_per_parent": 82.55763983341448,
+    "need_GB_s": 4.95345839000487,
+    "need_GB_s_upper": 5.036016029838283,
+    "headroom_MB_upper": 15.803015904290433,
+    "evidence_MB_per_page_tolerated": 4.947193225820231,
+    "evidence_MB_per_page_tolerated_upper": 4.482224451425227,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42
+     ],
+     "survivors": 46
+    }
+   },
+   "C0 | lost 0": {
+    "lost": 0,
+    "hottest": 23,
+    "a_first": 22.0,
+    "MB_per_parent": 86.48895601595802,
+    "need_GB_s": 5.189337360957481,
+    "need_GB_s_upper": 5.275826316973439,
+    "headroom_MB_upper": 11.871699721746893,
+    "evidence_MB_per_page_tolerated": 3.8321502728547583,
+    "evidence_MB_per_page_tolerated_upper": 3.3671814984597543,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 23,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42,
+      43,
+      44
+     ],
+     "survivors": 45
+    }
+   },
+   "C0 | lost 10": {
+    "lost": 10,
+    "hottest": 23,
+    "a_first": 22.0,
+    "MB_per_parent": 86.48895601595802,
+    "need_GB_s": 5.189337360957481,
+    "need_GB_s_upper": 5.275826316973439,
+    "headroom_MB_upper": 11.871699721746893,
+    "evidence_MB_per_page_tolerated": 3.8321502728547583,
+    "evidence_MB_per_page_tolerated_upper": 3.3671814984597543,
+    "hottest_evidence_owner": 2,
+    "hottest_first_owner": 23,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42,
+      43,
+      44
+     ],
+     "survivors": 45
+    }
+   },
+   "C0 | lost 23": {
+    "lost": 23,
+    "hottest": 0,
+    "a_first": 22.0,
+    "MB_per_parent": 86.48895601595802,
+    "need_GB_s": 5.189337360957481,
+    "need_GB_s_upper": 5.275826316973439,
+    "headroom_MB_upper": 11.871699721746893,
+    "evidence_MB_per_page_tolerated": 3.8321502728547583,
+    "evidence_MB_per_page_tolerated_upper": 3.3671814984597543,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42,
+      43,
+      44
+     ],
+     "survivors": 45
+    }
+   },
+   "C0 | lost 30": {
+    "lost": 30,
+    "hottest": 0,
+    "a_first": 22.0,
+    "MB_per_parent": 86.48895601595802,
+    "need_GB_s": 5.189337360957481,
+    "need_GB_s_upper": 5.275826316973439,
+    "headroom_MB_upper": 11.871699721746893,
+    "evidence_MB_per_page_tolerated": 3.6579616240886375,
+    "evidence_MB_per_page_tolerated_upper": 3.214127793984315,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42,
+      43,
+      44
+     ],
+     "survivors": 45
+    }
+   },
+   "C0 | worst": {
+    "lost": 0,
+    "hottest": 23,
+    "a_first": 22.0,
+    "MB_per_parent": 86.48895601595802,
+    "need_GB_s": 5.189337360957481,
+    "need_GB_s_upper": 5.275826316973439,
+    "headroom_MB_upper": 11.871699721746893,
+    "evidence_MB_per_page_tolerated": 3.8321502728547583,
+    "evidence_MB_per_page_tolerated_upper": 3.3671814984597543,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 23,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42,
+      43,
+      44
+     ],
+     "survivors": 45
+    }
+   },
+   "spread | lost None": {
+    "lost": null,
+    "hottest": 0,
+    "a_first": 21.0,
+    "MB_per_parent": 82.55763983341448,
+    "need_GB_s": 4.95345839000487,
+    "need_GB_s_upper": 5.036016029838283,
+    "headroom_MB_upper": 15.803015904290433,
+    "evidence_MB_per_page_tolerated": 4.947193225820231,
+    "evidence_MB_per_page_tolerated_upper": 4.482224451425227,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42
+     ],
+     "survivors": 46
+    }
+   },
+   "spread | lost 0": {
+    "lost": 0,
+    "hottest": 1,
+    "a_first": 21.177777777777777,
+    "MB_per_parent": 83.25654048808889,
+    "need_GB_s": 4.995392429285333,
+    "need_GB_s_upper": 5.078648969773423,
+    "headroom_MB_upper": 15.10411524961603,
+    "evidence_MB_per_page_tolerated": 4.533101396264572,
+    "evidence_MB_per_page_tolerated_upper": 4.089267566160249,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 1,
+    "geometry": {
+     "turns": 90,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 45
+    }
+   },
+   "spread | lost 10": {
+    "lost": 10,
+    "hottest": 0,
+    "a_first": 21.177777777777777,
+    "MB_per_parent": 83.25654048808889,
+    "need_GB_s": 4.995392429285333,
+    "need_GB_s_upper": 5.078648969773423,
+    "headroom_MB_upper": 15.10411524961603,
+    "evidence_MB_per_page_tolerated": 4.533101396264572,
+    "evidence_MB_per_page_tolerated_upper": 4.089267566160249,
+    "hottest_evidence_owner": 2,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 90,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 45
+    }
+   },
+   "spread | lost 23": {
+    "lost": 23,
+    "hottest": 0,
+    "a_first": 21.177777777777777,
+    "MB_per_parent": 83.25654048808889,
+    "need_GB_s": 4.995392429285333,
+    "need_GB_s_upper": 5.078648969773423,
+    "headroom_MB_upper": 15.10411524961603,
+    "evidence_MB_per_page_tolerated": 4.533101396264572,
+    "evidence_MB_per_page_tolerated_upper": 4.089267566160249,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 90,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 45
+    }
+   },
+   "spread | lost 30": {
+    "lost": 30,
+    "hottest": 0,
+    "a_first": 21.177777777777777,
+    "MB_per_parent": 83.25654048808889,
+    "need_GB_s": 4.995392429285333,
+    "need_GB_s_upper": 5.078648969773423,
+    "headroom_MB_upper": 15.10411524961603,
+    "evidence_MB_per_page_tolerated": 4.533101396264572,
+    "evidence_MB_per_page_tolerated_upper": 4.089267566160249,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 90,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 45
+    }
+   },
+   "spread | worst": {
+    "lost": 0,
+    "hottest": 1,
+    "a_first": 21.177777777777777,
+    "MB_per_parent": 83.25654048808889,
+    "need_GB_s": 4.995392429285333,
+    "need_GB_s_upper": 5.078648969773423,
+    "headroom_MB_upper": 15.10411524961603,
+    "evidence_MB_per_page_tolerated": 4.533101396264572,
+    "evidence_MB_per_page_tolerated_upper": 4.089267566160249,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 1,
+    "geometry": {
+     "turns": 90,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 45
+    }
+   }
+  },
+  "50 Q+3 46 30% | direct": {
+   "C0 | lost None": {
+    "lost": null,
+    "hottest": 0,
+    "a_first": 21.0,
+    "MB_per_parent": 81.32913983341449,
+    "need_GB_s": 5.693039788339014,
+    "need_GB_s_upper": 5.774368928172429,
+    "headroom_MB_upper": 3.1779024201066335,
+    "evidence_MB_per_page_tolerated": 1.2437631025209133,
+    "evidence_MB_per_page_tolerated_upper": 0.9013514899885768,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42
+     ],
+     "survivors": 46
+    }
+   },
+   "C0 | lost 0": {
+    "lost": 0,
+    "hottest": 23,
+    "a_first": 22.0,
+    "MB_per_parent": 85.20195601595803,
+    "need_GB_s": 5.9641369211170625,
+    "need_GB_s_upper": 6.04933887713302,
+    "headroom_MB_upper": -0.6949137624369115,
+    "evidence_MB_per_page_tolerated": 0.14531256026972458,
+    "evidence_MB_per_page_tolerated_upper": -0.19709905226261187,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 23,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42,
+      43,
+      44
+     ],
+     "survivors": 45
+    }
+   },
+   "C0 | lost 10": {
+    "lost": 10,
+    "hottest": 23,
+    "a_first": 22.0,
+    "MB_per_parent": 85.20195601595803,
+    "need_GB_s": 5.9641369211170625,
+    "need_GB_s_upper": 6.04933887713302,
+    "headroom_MB_upper": -0.6949137624369115,
+    "evidence_MB_per_page_tolerated": 0.14531256026972458,
+    "evidence_MB_per_page_tolerated_upper": -0.19709905226261187,
+    "hottest_evidence_owner": 2,
+    "hottest_first_owner": 23,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42,
+      43,
+      44
+     ],
+     "survivors": 45
+    }
+   },
+   "C0 | lost 23": {
+    "lost": 23,
+    "hottest": 0,
+    "a_first": 22.0,
+    "MB_per_parent": 85.20195601595803,
+    "need_GB_s": 5.9641369211170625,
+    "need_GB_s_upper": 6.04933887713302,
+    "headroom_MB_upper": -0.6949137624369115,
+    "evidence_MB_per_page_tolerated": 0.14531256026972458,
+    "evidence_MB_per_page_tolerated_upper": -0.19709905226261187,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42,
+      43,
+      44
+     ],
+     "survivors": 45
+    }
+   },
+   "C0 | lost 30": {
+    "lost": 30,
+    "hottest": 0,
+    "a_first": 22.0,
+    "MB_per_parent": 85.20195601595803,
+    "need_GB_s": 5.9641369211170625,
+    "need_GB_s_upper": 6.04933887713302,
+    "headroom_MB_upper": -0.6949137624369115,
+    "evidence_MB_per_page_tolerated": 0.1387074438938282,
+    "evidence_MB_per_page_tolerated_upper": -0.19709905226261187,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42,
+      43,
+      44
+     ],
+     "survivors": 45
+    }
+   },
+   "C0 | worst": {
+    "lost": 0,
+    "hottest": 23,
+    "a_first": 22.0,
+    "MB_per_parent": 85.20195601595803,
+    "need_GB_s": 5.9641369211170625,
+    "need_GB_s_upper": 6.04933887713302,
+    "headroom_MB_upper": -0.6949137624369115,
+    "evidence_MB_per_page_tolerated": 0.14531256026972458,
+    "evidence_MB_per_page_tolerated_upper": -0.19709905226261187,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 23,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42,
+      43,
+      44
+     ],
+     "survivors": 45
+    }
+   },
+   "spread | lost None": {
+    "lost": null,
+    "hottest": 0,
+    "a_first": 21.0,
+    "MB_per_parent": 81.32913983341449,
+    "need_GB_s": 5.693039788339014,
+    "need_GB_s_upper": 5.774368928172429,
+    "headroom_MB_upper": 3.1779024201066335,
+    "evidence_MB_per_page_tolerated": 1.2437631025209133,
+    "evidence_MB_per_page_tolerated_upper": 0.9013514899885768,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42
+     ],
+     "survivors": 46
+    }
+   },
+   "spread | lost 0": {
+    "lost": 0,
+    "hottest": 1,
+    "a_first": 21.177777777777777,
+    "MB_per_parent": 82.01764048808889,
+    "need_GB_s": 5.741234834166222,
+    "need_GB_s_upper": 5.8232524746543115,
+    "headroom_MB_upper": 2.489401765432234,
+    "evidence_MB_per_page_tolerated": 1.0008246876606737,
+    "evidence_MB_per_page_tolerated_upper": 0.673977239334352,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 1,
+    "geometry": {
+     "turns": 90,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 45
+    }
+   },
+   "spread | lost 10": {
+    "lost": 10,
+    "hottest": 0,
+    "a_first": 21.177777777777777,
+    "MB_per_parent": 82.01764048808889,
+    "need_GB_s": 5.741234834166222,
+    "need_GB_s_upper": 5.8232524746543115,
+    "headroom_MB_upper": 2.489401765432234,
+    "evidence_MB_per_page_tolerated": 1.0008246876606737,
+    "evidence_MB_per_page_tolerated_upper": 0.673977239334352,
+    "hottest_evidence_owner": 2,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 90,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 45
+    }
+   },
+   "spread | lost 23": {
+    "lost": 23,
+    "hottest": 0,
+    "a_first": 21.177777777777777,
+    "MB_per_parent": 82.01764048808889,
+    "need_GB_s": 5.741234834166222,
+    "need_GB_s_upper": 5.8232524746543115,
+    "headroom_MB_upper": 2.489401765432234,
+    "evidence_MB_per_page_tolerated": 1.0008246876606737,
+    "evidence_MB_per_page_tolerated_upper": 0.673977239334352,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 90,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 45
+    }
+   },
+   "spread | lost 30": {
+    "lost": 30,
+    "hottest": 0,
+    "a_first": 21.177777777777777,
+    "MB_per_parent": 82.01764048808889,
+    "need_GB_s": 5.741234834166222,
+    "need_GB_s_upper": 5.8232524746543115,
+    "headroom_MB_upper": 2.489401765432234,
+    "evidence_MB_per_page_tolerated": 1.0008246876606737,
+    "evidence_MB_per_page_tolerated_upper": 0.673977239334352,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 90,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 45
+    }
+   },
+   "spread | worst": {
+    "lost": 0,
+    "hottest": 1,
+    "a_first": 21.177777777777777,
+    "MB_per_parent": 82.01764048808889,
+    "need_GB_s": 5.741234834166222,
+    "need_GB_s_upper": 5.8232524746543115,
+    "headroom_MB_upper": 2.489401765432234,
+    "evidence_MB_per_page_tolerated": 1.0008246876606737,
+    "evidence_MB_per_page_tolerated_upper": 0.673977239334352,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 1,
+    "geometry": {
+     "turns": 90,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 45
+    }
+   }
+  },
+  "50 Q+3 46 30% | served": {
+   "C0 | lost None": {
+    "lost": null,
+    "hottest": 0,
+    "a_first": 21.0,
+    "MB_per_parent": 82.55763983341448,
+    "need_GB_s": 5.779034788339014,
+    "need_GB_s_upper": 5.861592428172428,
+    "headroom_MB_upper": 1.9494024201066367,
+    "evidence_MB_per_page_tolerated": 0.8953224775209145,
+    "evidence_MB_per_page_tolerated_upper": 0.5529108649885781,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42
+     ],
+     "survivors": 46
+    }
+   },
+   "C0 | lost 0": {
+    "lost": 0,
+    "hottest": 23,
+    "a_first": 22.0,
+    "MB_per_parent": 86.48895601595802,
+    "need_GB_s": 6.054226921117062,
+    "need_GB_s_upper": 6.14071587713302,
+    "headroom_MB_upper": -1.9819137624369034,
+    "evidence_MB_per_page_tolerated": -0.21972047544455842,
+    "evidence_MB_per_page_tolerated_upper": -0.5621320879768948,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 23,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42,
+      43,
+      44
+     ],
+     "survivors": 45
+    }
+   },
+   "C0 | lost 10": {
+    "lost": 10,
+    "hottest": 23,
+    "a_first": 22.0,
+    "MB_per_parent": 86.48895601595802,
+    "need_GB_s": 6.054226921117062,
+    "need_GB_s_upper": 6.14071587713302,
+    "headroom_MB_upper": -1.9819137624369034,
+    "evidence_MB_per_page_tolerated": -0.21972047544455842,
+    "evidence_MB_per_page_tolerated_upper": -0.5621320879768948,
+    "hottest_evidence_owner": 2,
+    "hottest_first_owner": 23,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42,
+      43,
+      44
+     ],
+     "survivors": 45
+    }
+   },
+   "C0 | lost 23": {
+    "lost": 23,
+    "hottest": 0,
+    "a_first": 22.0,
+    "MB_per_parent": 86.48895601595802,
+    "need_GB_s": 6.054226921117062,
+    "need_GB_s_upper": 6.14071587713302,
+    "headroom_MB_upper": -1.9819137624369034,
+    "evidence_MB_per_page_tolerated": -0.21972047544455842,
+    "evidence_MB_per_page_tolerated_upper": -0.5621320879768948,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42,
+      43,
+      44
+     ],
+     "survivors": 45
+    }
+   },
+   "C0 | lost 30": {
+    "lost": 30,
+    "hottest": 0,
+    "a_first": 22.0,
+    "MB_per_parent": 86.48895601595802,
+    "need_GB_s": 6.054226921117062,
+    "need_GB_s_upper": 6.14071587713302,
+    "headroom_MB_upper": -1.9819137624369034,
+    "evidence_MB_per_page_tolerated": -0.21972047544455842,
+    "evidence_MB_per_page_tolerated_upper": -0.5621320879768948,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42,
+      43,
+      44
+     ],
+     "survivors": 45
+    }
+   },
+   "C0 | worst": {
+    "lost": 0,
+    "hottest": 23,
+    "a_first": 22.0,
+    "MB_per_parent": 86.48895601595802,
+    "need_GB_s": 6.054226921117062,
+    "need_GB_s_upper": 6.14071587713302,
+    "headroom_MB_upper": -1.9819137624369034,
+    "evidence_MB_per_page_tolerated": -0.21972047544455842,
+    "evidence_MB_per_page_tolerated_upper": -0.5621320879768948,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 23,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42,
+      43,
+      44
+     ],
+     "survivors": 45
+    }
+   },
+   "spread | lost None": {
+    "lost": null,
+    "hottest": 0,
+    "a_first": 21.0,
+    "MB_per_parent": 82.55763983341448,
+    "need_GB_s": 5.779034788339014,
+    "need_GB_s_upper": 5.861592428172428,
+    "headroom_MB_upper": 1.9494024201066367,
+    "evidence_MB_per_page_tolerated": 0.8953224775209145,
+    "evidence_MB_per_page_tolerated_upper": 0.5529108649885781,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42
+     ],
+     "survivors": 46
+    }
+   },
+   "spread | lost 0": {
+    "lost": 0,
+    "hottest": 1,
+    "a_first": 21.177777777777777,
+    "MB_per_parent": 83.25654048808889,
+    "need_GB_s": 5.827957834166222,
+    "need_GB_s_upper": 5.91121437465431,
+    "headroom_MB_upper": 1.250501765432233,
+    "evidence_MB_per_page_tolerated": 0.6654065910697642,
+    "evidence_MB_per_page_tolerated_upper": 0.3385591427434427,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 1,
+    "geometry": {
+     "turns": 90,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 45
+    }
+   },
+   "spread | lost 10": {
+    "lost": 10,
+    "hottest": 0,
+    "a_first": 21.177777777777777,
+    "MB_per_parent": 83.25654048808889,
+    "need_GB_s": 5.827957834166222,
+    "need_GB_s_upper": 5.91121437465431,
+    "headroom_MB_upper": 1.250501765432233,
+    "evidence_MB_per_page_tolerated": 0.6654065910697642,
+    "evidence_MB_per_page_tolerated_upper": 0.3385591427434427,
+    "hottest_evidence_owner": 2,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 90,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 45
+    }
+   },
+   "spread | lost 23": {
+    "lost": 23,
+    "hottest": 0,
+    "a_first": 21.177777777777777,
+    "MB_per_parent": 83.25654048808889,
+    "need_GB_s": 5.827957834166222,
+    "need_GB_s_upper": 5.91121437465431,
+    "headroom_MB_upper": 1.250501765432233,
+    "evidence_MB_per_page_tolerated": 0.6654065910697642,
+    "evidence_MB_per_page_tolerated_upper": 0.3385591427434427,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 90,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 45
+    }
+   },
+   "spread | lost 30": {
+    "lost": 30,
+    "hottest": 0,
+    "a_first": 21.177777777777777,
+    "MB_per_parent": 83.25654048808889,
+    "need_GB_s": 5.827957834166222,
+    "need_GB_s_upper": 5.91121437465431,
+    "headroom_MB_upper": 1.250501765432233,
+    "evidence_MB_per_page_tolerated": 0.6654065910697642,
+    "evidence_MB_per_page_tolerated_upper": 0.3385591427434427,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 90,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 45
+    }
+   },
+   "spread | worst": {
+    "lost": 0,
+    "hottest": 1,
+    "a_first": 21.177777777777777,
+    "MB_per_parent": 83.25654048808889,
+    "need_GB_s": 5.827957834166222,
+    "need_GB_s_upper": 5.91121437465431,
+    "headroom_MB_upper": 1.250501765432233,
+    "evidence_MB_per_page_tolerated": 0.6654065910697642,
+    "evidence_MB_per_page_tolerated_upper": 0.3385591427434427,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 1,
+    "geometry": {
+     "turns": 90,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 45
+    }
+   }
+  },
+  "50 Q+3 48 30% | direct": {
+   "C0 | lost None": {
+    "lost": null,
+    "hottest": 0,
+    "a_first": 19.999999999999996,
+    "MB_per_parent": 77.45632365087093,
+    "need_GB_s": 5.421942655560965,
+    "need_GB_s_upper": 5.499398979211835,
+    "headroom_MB_upper": 7.050718602650193,
+    "evidence_MB_per_page_tolerated": 2.459324327010718,
+    "evidence_MB_per_page_tolerated_upper": 2.0997921338517638,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      39,
+      40
+     ],
+     "survivors": 48
+    }
+   },
+   "C0 | lost 0": {
+    "lost": 0,
+    "hottest": 24,
+    "a_first": 21.0,
+    "MB_per_parent": 81.32913983341449,
+    "need_GB_s": 5.693039788339014,
+    "need_GB_s_upper": 5.774368928172429,
+    "headroom_MB_upper": 3.1779024201066335,
+    "evidence_MB_per_page_tolerated": 1.2437631025209133,
+    "evidence_MB_per_page_tolerated_upper": 0.9013514899885768,
+    "hottest_evidence_owner": 11,
+    "hottest_first_owner": 24,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      39,
+      40,
+      41,
+      42
+     ],
+     "survivors": 47
+    }
+   },
+   "C0 | lost 10": {
+    "lost": 10,
+    "hottest": 24,
+    "a_first": 21.0,
+    "MB_per_parent": 81.32913983341449,
+    "need_GB_s": 5.693039788339014,
+    "need_GB_s_upper": 5.774368928172429,
+    "headroom_MB_upper": 3.1779024201066335,
+    "evidence_MB_per_page_tolerated": 1.2437631025209133,
+    "evidence_MB_per_page_tolerated_upper": 0.9013514899885768,
+    "hottest_evidence_owner": 13,
+    "hottest_first_owner": 24,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      39,
+      40,
+      41,
+      42
+     ],
+     "survivors": 47
+    }
+   },
+   "C0 | lost 23": {
+    "lost": 23,
+    "hottest": 24,
+    "a_first": 21.0,
+    "MB_per_parent": 81.32913983341449,
+    "need_GB_s": 5.693039788339014,
+    "need_GB_s_upper": 5.774368928172429,
+    "headroom_MB_upper": 3.1779024201066335,
+    "evidence_MB_per_page_tolerated": 1.2437631025209133,
+    "evidence_MB_per_page_tolerated_upper": 0.9013514899885768,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 24,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      39,
+      40,
+      41,
+      42
+     ],
+     "survivors": 47
+    }
+   },
+   "C0 | lost 30": {
+    "lost": 30,
+    "hottest": 0,
+    "a_first": 21.0,
+    "MB_per_parent": 81.32913983341449,
+    "need_GB_s": 5.693039788339014,
+    "need_GB_s_upper": 5.774368928172429,
+    "headroom_MB_upper": 3.1779024201066335,
+    "evidence_MB_per_page_tolerated": 1.2437631025209133,
+    "evidence_MB_per_page_tolerated_upper": 0.9013514899885768,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      39,
+      40,
+      41,
+      42
+     ],
+     "survivors": 47
+    }
+   },
+   "C0 | worst": {
+    "lost": 0,
+    "hottest": 24,
+    "a_first": 21.0,
+    "MB_per_parent": 81.32913983341449,
+    "need_GB_s": 5.693039788339014,
+    "need_GB_s_upper": 5.774368928172429,
+    "headroom_MB_upper": 3.1779024201066335,
+    "evidence_MB_per_page_tolerated": 1.2437631025209133,
+    "evidence_MB_per_page_tolerated_upper": 0.9013514899885768,
+    "hottest_evidence_owner": 11,
+    "hottest_first_owner": 24,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      39,
+      40,
+      41,
+      42
+     ],
+     "survivors": 47
+    }
+   },
+   "spread | lost None": {
+    "lost": null,
+    "hottest": 0,
+    "a_first": 19.999999999999996,
+    "MB_per_parent": 77.45632365087093,
+    "need_GB_s": 5.421942655560965,
+    "need_GB_s_upper": 5.499398979211835,
+    "headroom_MB_upper": 7.050718602650193,
+    "evidence_MB_per_page_tolerated": 2.459324327010718,
+    "evidence_MB_per_page_tolerated_upper": 2.0997921338517638,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      39,
+      40
+     ],
+     "survivors": 48
+    }
+   },
+   "spread | lost 0": {
+    "lost": 0,
+    "hottest": 1,
+    "a_first": 20.27659574468085,
+    "MB_per_parent": 78.52752812689361,
+    "need_GB_s": 5.496926968882553,
+    "need_GB_s_upper": 5.575454497009447,
+    "headroom_MB_upper": 5.979514126627507,
+    "evidence_MB_per_page_tolerated": 2.038386899043053,
+    "evidence_MB_per_page_tolerated_upper": 1.6959752865107163,
+    "hottest_evidence_owner": 11,
+    "hottest_first_owner": 1,
+    "geometry": {
+     "turns": 94,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 47
+    }
+   },
+   "spread | lost 10": {
+    "lost": 10,
+    "hottest": 0,
+    "a_first": 20.27659574468085,
+    "MB_per_parent": 78.52752812689361,
+    "need_GB_s": 5.496926968882553,
+    "need_GB_s_upper": 5.575454497009447,
+    "headroom_MB_upper": 5.979514126627507,
+    "evidence_MB_per_page_tolerated": 2.038386899043053,
+    "evidence_MB_per_page_tolerated_upper": 1.6959752865107163,
+    "hottest_evidence_owner": 13,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 94,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 47
+    }
+   },
+   "spread | lost 23": {
+    "lost": 23,
+    "hottest": 0,
+    "a_first": 20.27659574468085,
+    "MB_per_parent": 78.52752812689361,
+    "need_GB_s": 5.496926968882553,
+    "need_GB_s_upper": 5.575454497009447,
+    "headroom_MB_upper": 5.979514126627507,
+    "evidence_MB_per_page_tolerated": 2.038386899043053,
+    "evidence_MB_per_page_tolerated_upper": 1.6959752865107163,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 94,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 47
+    }
+   },
+   "spread | lost 30": {
+    "lost": 30,
+    "hottest": 0,
+    "a_first": 20.27659574468085,
+    "MB_per_parent": 78.52752812689361,
+    "need_GB_s": 5.496926968882553,
+    "need_GB_s_upper": 5.575454497009447,
+    "headroom_MB_upper": 5.979514126627507,
+    "evidence_MB_per_page_tolerated": 2.038386899043053,
+    "evidence_MB_per_page_tolerated_upper": 1.6959752865107163,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 94,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 47
+    }
+   },
+   "spread | worst": {
+    "lost": 0,
+    "hottest": 1,
+    "a_first": 20.27659574468085,
+    "MB_per_parent": 78.52752812689361,
+    "need_GB_s": 5.496926968882553,
+    "need_GB_s_upper": 5.575454497009447,
+    "headroom_MB_upper": 5.979514126627507,
+    "evidence_MB_per_page_tolerated": 2.038386899043053,
+    "evidence_MB_per_page_tolerated_upper": 1.6959752865107163,
+    "hottest_evidence_owner": 11,
+    "hottest_first_owner": 1,
+    "geometry": {
+     "turns": 94,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 47
+    }
+   }
+  },
+  "50 Q+3 48 30% | served": {
+   "C0 | lost None": {
+    "lost": null,
+    "hottest": 0,
+    "a_first": 20.0,
+    "MB_per_parent": 78.62632365087093,
+    "need_GB_s": 5.503842655560965,
+    "need_GB_s_upper": 5.5824689792118365,
+    "headroom_MB_upper": 5.880718602650191,
+    "evidence_MB_per_page_tolerated": 2.110883702010717,
+    "evidence_MB_per_page_tolerated_upper": 1.7513515088517628,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      39,
+      40
+     ],
+     "survivors": 48
+    }
+   },
+   "C0 | lost 0": {
+    "lost": 0,
+    "hottest": 24,
+    "a_first": 21.0,
+    "MB_per_parent": 82.55763983341448,
+    "need_GB_s": 5.779034788339014,
+    "need_GB_s_upper": 5.861592428172428,
+    "headroom_MB_upper": 1.9494024201066367,
+    "evidence_MB_per_page_tolerated": 0.8953224775209145,
+    "evidence_MB_per_page_tolerated_upper": 0.5529108649885781,
+    "hottest_evidence_owner": 11,
+    "hottest_first_owner": 24,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      39,
+      40,
+      41,
+      42
+     ],
+     "survivors": 47
+    }
+   },
+   "C0 | lost 10": {
+    "lost": 10,
+    "hottest": 24,
+    "a_first": 21.0,
+    "MB_per_parent": 82.55763983341448,
+    "need_GB_s": 5.779034788339014,
+    "need_GB_s_upper": 5.861592428172428,
+    "headroom_MB_upper": 1.9494024201066367,
+    "evidence_MB_per_page_tolerated": 0.8953224775209145,
+    "evidence_MB_per_page_tolerated_upper": 0.5529108649885781,
+    "hottest_evidence_owner": 13,
+    "hottest_first_owner": 24,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      39,
+      40,
+      41,
+      42
+     ],
+     "survivors": 47
+    }
+   },
+   "C0 | lost 23": {
+    "lost": 23,
+    "hottest": 24,
+    "a_first": 21.0,
+    "MB_per_parent": 82.55763983341448,
+    "need_GB_s": 5.779034788339014,
+    "need_GB_s_upper": 5.861592428172428,
+    "headroom_MB_upper": 1.9494024201066367,
+    "evidence_MB_per_page_tolerated": 0.8953224775209145,
+    "evidence_MB_per_page_tolerated_upper": 0.5529108649885781,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 24,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      39,
+      40,
+      41,
+      42
+     ],
+     "survivors": 47
+    }
+   },
+   "C0 | lost 30": {
+    "lost": 30,
+    "hottest": 0,
+    "a_first": 21.0,
+    "MB_per_parent": 82.55763983341448,
+    "need_GB_s": 5.779034788339014,
+    "need_GB_s_upper": 5.861592428172428,
+    "headroom_MB_upper": 1.9494024201066367,
+    "evidence_MB_per_page_tolerated": 0.8953224775209145,
+    "evidence_MB_per_page_tolerated_upper": 0.5529108649885781,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      39,
+      40,
+      41,
+      42
+     ],
+     "survivors": 47
+    }
+   },
+   "C0 | worst": {
+    "lost": 0,
+    "hottest": 24,
+    "a_first": 21.0,
+    "MB_per_parent": 82.55763983341448,
+    "need_GB_s": 5.779034788339014,
+    "need_GB_s_upper": 5.861592428172428,
+    "headroom_MB_upper": 1.9494024201066367,
+    "evidence_MB_per_page_tolerated": 0.8953224775209145,
+    "evidence_MB_per_page_tolerated_upper": 0.5529108649885781,
+    "hottest_evidence_owner": 11,
+    "hottest_first_owner": 24,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      39,
+      40,
+      41,
+      42
+     ],
+     "survivors": 47
+    }
+   },
+   "spread | lost None": {
+    "lost": null,
+    "hottest": 0,
+    "a_first": 20.0,
+    "MB_per_parent": 78.62632365087093,
+    "need_GB_s": 5.503842655560965,
+    "need_GB_s_upper": 5.5824689792118365,
+    "headroom_MB_upper": 5.880718602650191,
+    "evidence_MB_per_page_tolerated": 2.110883702010717,
+    "evidence_MB_per_page_tolerated_upper": 1.7513515088517628,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      39,
+      40
+     ],
+     "survivors": 48
+    }
+   },
+   "spread | lost 0": {
+    "lost": 0,
+    "hottest": 1,
+    "a_first": 20.27659574468085,
+    "MB_per_parent": 79.71370897795745,
+    "need_GB_s": 5.579959628457021,
+    "need_GB_s_upper": 5.659673337434978,
+    "headroom_MB_upper": 4.793333275563668,
+    "evidence_MB_per_page_tolerated": 1.701949294559768,
+    "evidence_MB_per_page_tolerated_upper": 1.3595376820274316,
+    "hottest_evidence_owner": 11,
+    "hottest_first_owner": 1,
+    "geometry": {
+     "turns": 94,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 47
+    }
+   },
+   "spread | lost 10": {
+    "lost": 10,
+    "hottest": 0,
+    "a_first": 20.27659574468085,
+    "MB_per_parent": 79.71370897795745,
+    "need_GB_s": 5.579959628457021,
+    "need_GB_s_upper": 5.659673337434978,
+    "headroom_MB_upper": 4.793333275563668,
+    "evidence_MB_per_page_tolerated": 1.701949294559768,
+    "evidence_MB_per_page_tolerated_upper": 1.3595376820274316,
+    "hottest_evidence_owner": 13,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 94,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 47
+    }
+   },
+   "spread | lost 23": {
+    "lost": 23,
+    "hottest": 0,
+    "a_first": 20.27659574468085,
+    "MB_per_parent": 79.71370897795745,
+    "need_GB_s": 5.579959628457021,
+    "need_GB_s_upper": 5.659673337434978,
+    "headroom_MB_upper": 4.793333275563668,
+    "evidence_MB_per_page_tolerated": 1.701949294559768,
+    "evidence_MB_per_page_tolerated_upper": 1.3595376820274316,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 94,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 47
+    }
+   },
+   "spread | lost 30": {
+    "lost": 30,
+    "hottest": 0,
+    "a_first": 20.27659574468085,
+    "MB_per_parent": 79.71370897795745,
+    "need_GB_s": 5.579959628457021,
+    "need_GB_s_upper": 5.659673337434978,
+    "headroom_MB_upper": 4.793333275563668,
+    "evidence_MB_per_page_tolerated": 1.701949294559768,
+    "evidence_MB_per_page_tolerated_upper": 1.3595376820274316,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 94,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 47
+    }
+   },
+   "spread | worst": {
+    "lost": 0,
+    "hottest": 1,
+    "a_first": 20.27659574468085,
+    "MB_per_parent": 79.71370897795745,
+    "need_GB_s": 5.579959628457021,
+    "need_GB_s_upper": 5.659673337434978,
+    "headroom_MB_upper": 4.793333275563668,
+    "evidence_MB_per_page_tolerated": 1.701949294559768,
+    "evidence_MB_per_page_tolerated_upper": 1.3595376820274316,
+    "hottest_evidence_owner": 11,
+    "hottest_first_owner": 1,
+    "geometry": {
+     "turns": 94,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 47
+    }
+   }
+  },
+  "50 Q+3 50 30% | direct": {
+   "C0 | lost None": {
+    "lost": null,
+    "hottest": 0,
+    "a_first": 19.5,
+    "MB_per_parent": 75.51991555959916,
+    "need_GB_s": 5.286394089171941,
+    "need_GB_s_upper": 5.36191400473154,
+    "headroom_MB_upper": 8.987126693921965,
+    "evidence_MB_per_page_tolerated": 3.036010861692594,
+    "evidence_MB_per_page_tolerated_upper": 2.6764786685336395,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      38,
+      39
+     ],
+     "survivors": 50
+    }
+   },
+   "C0 | lost 0": {
+    "lost": 0,
+    "hottest": 38,
+    "a_first": 20.5,
+    "MB_per_parent": 79.39273174214271,
+    "need_GB_s": 5.557491221949991,
+    "need_GB_s_upper": 5.6368839536921325,
+    "headroom_MB_upper": 5.114310511378406,
+    "evidence_MB_per_page_tolerated": 1.9817239919250902,
+    "evidence_MB_per_page_tolerated_upper": 1.6032690517577706,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 38,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      38,
+      39,
+      40,
+      41
+     ],
+     "survivors": 49
+    }
+   },
+   "C0 | lost 10": {
+    "lost": 10,
+    "hottest": 38,
+    "a_first": 20.5,
+    "MB_per_parent": 79.39273174214271,
+    "need_GB_s": 5.557491221949991,
+    "need_GB_s_upper": 5.6368839536921325,
+    "headroom_MB_upper": 5.114310511378406,
+    "evidence_MB_per_page_tolerated": 1.9817239919250902,
+    "evidence_MB_per_page_tolerated_upper": 1.6032690517577706,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 38,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      38,
+      39,
+      40,
+      41
+     ],
+     "survivors": 49
+    }
+   },
+   "C0 | lost 23": {
+    "lost": 23,
+    "hottest": 25,
+    "a_first": 19.999999999999996,
+    "MB_per_parent": 77.45632365087093,
+    "need_GB_s": 5.421942655560965,
+    "need_GB_s_upper": 5.499398979211835,
+    "headroom_MB_upper": 7.050718602650193,
+    "evidence_MB_per_page_tolerated": 2.459324327010718,
+    "evidence_MB_per_page_tolerated_upper": 2.0997921338517638,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 25,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      38,
+      39,
+      40
+     ],
+     "survivors": 49
+    }
+   },
+   "C0 | lost 30": {
+    "lost": 30,
+    "hottest": 0,
+    "a_first": 20.5,
+    "MB_per_parent": 79.39273174214271,
+    "need_GB_s": 5.557491221949991,
+    "need_GB_s_upper": 5.6368839536921325,
+    "headroom_MB_upper": 5.114310511378406,
+    "evidence_MB_per_page_tolerated": 1.7929883736465075,
+    "evidence_MB_per_page_tolerated_upper": 1.450576761114171,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      38,
+      39,
+      40,
+      41
+     ],
+     "survivors": 49
+    }
+   },
+   "C0 | worst": {
+    "lost": 0,
+    "hottest": 38,
+    "a_first": 20.5,
+    "MB_per_parent": 79.39273174214271,
+    "need_GB_s": 5.557491221949991,
+    "need_GB_s_upper": 5.6368839536921325,
+    "headroom_MB_upper": 5.114310511378406,
+    "evidence_MB_per_page_tolerated": 1.9817239919250902,
+    "evidence_MB_per_page_tolerated_upper": 1.6032690517577706,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 38,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      38,
+      39,
+      40,
+      41
+     ],
+     "survivors": 49
+    }
+   },
+   "spread | lost None": {
+    "lost": null,
+    "hottest": 0,
+    "a_first": 19.5,
+    "MB_per_parent": 75.51991555959916,
+    "need_GB_s": 5.286394089171941,
+    "need_GB_s_upper": 5.36191400473154,
+    "headroom_MB_upper": 8.987126693921965,
+    "evidence_MB_per_page_tolerated": 3.036010861692594,
+    "evidence_MB_per_page_tolerated_upper": 2.6764786685336395,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      38,
+      39
+     ],
+     "survivors": 50
+    }
+   },
+   "spread | lost 0": {
+    "lost": 0,
+    "hottest": 1,
+    "a_first": 19.448979591836736,
+    "MB_per_parent": 75.3223228972245,
+    "need_GB_s": 5.272562602805715,
+    "need_GB_s_upper": 5.347884925702939,
+    "headroom_MB_upper": 9.184719356296625,
+    "evidence_MB_per_page_tolerated": 3.0948564264560474,
+    "evidence_MB_per_page_tolerated_upper": 2.735324233297093,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 1,
+    "geometry": {
+     "turns": 98,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 49
+    }
+   },
+   "spread | lost 10": {
+    "lost": 10,
+    "hottest": 0,
+    "a_first": 19.448979591836736,
+    "MB_per_parent": 75.3223228972245,
+    "need_GB_s": 5.272562602805715,
+    "need_GB_s_upper": 5.347884925702939,
+    "headroom_MB_upper": 9.184719356296625,
+    "evidence_MB_per_page_tolerated": 3.0948564264560474,
+    "evidence_MB_per_page_tolerated_upper": 2.735324233297093,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 98,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 49
+    }
+   },
+   "spread | lost 23": {
+    "lost": 23,
+    "hottest": 0,
+    "a_first": 19.448979591836736,
+    "MB_per_parent": 75.3223228972245,
+    "need_GB_s": 5.272562602805715,
+    "need_GB_s_upper": 5.347884925702939,
+    "headroom_MB_upper": 9.184719356296625,
+    "evidence_MB_per_page_tolerated": 3.0948564264560474,
+    "evidence_MB_per_page_tolerated_upper": 2.735324233297093,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 98,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 49
+    }
+   },
+   "spread | lost 30": {
+    "lost": 30,
+    "hottest": 0,
+    "a_first": 19.448979591836736,
+    "MB_per_parent": 75.3223228972245,
+    "need_GB_s": 5.272562602805715,
+    "need_GB_s_upper": 5.347884925702939,
+    "headroom_MB_upper": 9.184719356296625,
+    "evidence_MB_per_page_tolerated": 2.947482310910513,
+    "evidence_MB_per_page_tolerated_upper": 2.6050706983781766,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 98,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 49
+    }
+   },
+   "spread | worst": {
+    "lost": null,
+    "hottest": 0,
+    "a_first": 19.5,
+    "MB_per_parent": 75.51991555959916,
+    "need_GB_s": 5.286394089171941,
+    "need_GB_s_upper": 5.36191400473154,
+    "headroom_MB_upper": 8.987126693921965,
+    "evidence_MB_per_page_tolerated": 3.036010861692594,
+    "evidence_MB_per_page_tolerated_upper": 2.6764786685336395,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      38,
+      39
+     ],
+     "survivors": 50
+    }
+   }
+  },
+  "50 Q+3 50 30% | served": {
+   "C0 | lost None": {
+    "lost": null,
+    "hottest": 0,
+    "a_first": 19.5,
+    "MB_per_parent": 76.66066555959917,
+    "need_GB_s": 5.366246589171942,
+    "need_GB_s_upper": 5.442907254731541,
+    "headroom_MB_upper": 7.846376693921954,
+    "evidence_MB_per_page_tolerated": 2.69628125231759,
+    "evidence_MB_per_page_tolerated_upper": 2.3367490591586355,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      38,
+      39
+     ],
+     "survivors": 50
+    }
+   },
+   "C0 | lost 0": {
+    "lost": 0,
+    "hottest": 38,
+    "a_first": 20.5,
+    "MB_per_parent": 80.5919817421427,
+    "need_GB_s": 5.6414387219499895,
+    "need_GB_s_upper": 5.722030703692132,
+    "headroom_MB_upper": 3.915060511378414,
+    "evidence_MB_per_page_tolerated": 1.6057748965303558,
+    "evidence_MB_per_page_tolerated_upper": 1.227319956363036,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 38,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      38,
+      39,
+      40,
+      41
+     ],
+     "survivors": 49
+    }
+   },
+   "C0 | lost 10": {
+    "lost": 10,
+    "hottest": 38,
+    "a_first": 20.5,
+    "MB_per_parent": 80.5919817421427,
+    "need_GB_s": 5.6414387219499895,
+    "need_GB_s_upper": 5.722030703692132,
+    "headroom_MB_upper": 3.915060511378414,
+    "evidence_MB_per_page_tolerated": 1.6057748965303558,
+    "evidence_MB_per_page_tolerated_upper": 1.227319956363036,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 38,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      38,
+      39,
+      40,
+      41
+     ],
+     "survivors": 49
+    }
+   },
+   "C0 | lost 23": {
+    "lost": 23,
+    "hottest": 25,
+    "a_first": 20.0,
+    "MB_per_parent": 78.62632365087093,
+    "need_GB_s": 5.503842655560965,
+    "need_GB_s_upper": 5.5824689792118365,
+    "headroom_MB_upper": 5.880718602650191,
+    "evidence_MB_per_page_tolerated": 2.110883702010717,
+    "evidence_MB_per_page_tolerated_upper": 1.7513515088517628,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 25,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      38,
+      39,
+      40
+     ],
+     "survivors": 49
+    }
+   },
+   "C0 | lost 30": {
+    "lost": 30,
+    "hottest": 0,
+    "a_first": 20.5,
+    "MB_per_parent": 80.5919817421427,
+    "need_GB_s": 5.6414387219499895,
+    "need_GB_s_upper": 5.722030703692132,
+    "headroom_MB_upper": 3.915060511378414,
+    "evidence_MB_per_page_tolerated": 1.452843954003653,
+    "evidence_MB_per_page_tolerated_upper": 1.1104323414713166,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      38,
+      39,
+      40,
+      41
+     ],
+     "survivors": 49
+    }
+   },
+   "C0 | worst": {
+    "lost": 0,
+    "hottest": 38,
+    "a_first": 20.5,
+    "MB_per_parent": 80.5919817421427,
+    "need_GB_s": 5.6414387219499895,
+    "need_GB_s_upper": 5.722030703692132,
+    "headroom_MB_upper": 3.915060511378414,
+    "evidence_MB_per_page_tolerated": 1.6057748965303558,
+    "evidence_MB_per_page_tolerated_upper": 1.227319956363036,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 38,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      38,
+      39,
+      40,
+      41
+     ],
+     "survivors": 49
+    }
+   },
+   "spread | lost None": {
+    "lost": null,
+    "hottest": 0,
+    "a_first": 19.5,
+    "MB_per_parent": 76.66066555959917,
+    "need_GB_s": 5.366246589171942,
+    "need_GB_s_upper": 5.442907254731541,
+    "headroom_MB_upper": 7.846376693921954,
+    "evidence_MB_per_page_tolerated": 2.69628125231759,
+    "evidence_MB_per_page_tolerated_upper": 2.3367490591586355,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      38,
+      39
+     ],
+     "survivors": 50
+    }
+   },
+   "spread | lost 0": {
+    "lost": 0,
+    "hottest": 1,
+    "a_first": 19.448979591836736,
+    "MB_per_parent": 76.46008820334694,
+    "need_GB_s": 5.3522061742342855,
+    "need_GB_s_upper": 5.428666262437633,
+    "headroom_MB_upper": 8.046954050174179,
+    "evidence_MB_per_page_tolerated": 2.7560156962264557,
+    "evidence_MB_per_page_tolerated_upper": 2.3964835030675014,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 1,
+    "geometry": {
+     "turns": 98,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 49
+    }
+   },
+   "spread | lost 10": {
+    "lost": 10,
+    "hottest": 0,
+    "a_first": 19.448979591836736,
+    "MB_per_parent": 76.46008820334694,
+    "need_GB_s": 5.3522061742342855,
+    "need_GB_s_upper": 5.428666262437633,
+    "headroom_MB_upper": 8.046954050174179,
+    "evidence_MB_per_page_tolerated": 2.7560156962264557,
+    "evidence_MB_per_page_tolerated_upper": 2.3964835030675014,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 98,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 49
+    }
+   },
+   "spread | lost 23": {
+    "lost": 23,
+    "hottest": 0,
+    "a_first": 19.448979591836736,
+    "MB_per_parent": 76.46008820334694,
+    "need_GB_s": 5.3522061742342855,
+    "need_GB_s_upper": 5.428666262437633,
+    "headroom_MB_upper": 8.046954050174179,
+    "evidence_MB_per_page_tolerated": 2.7560156962264557,
+    "evidence_MB_per_page_tolerated_upper": 2.3964835030675014,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 98,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 49
+    }
+   },
+   "spread | lost 30": {
+    "lost": 30,
+    "hottest": 0,
+    "a_first": 19.448979591836736,
+    "MB_per_parent": 76.46008820334694,
+    "need_GB_s": 5.3522061742342855,
+    "need_GB_s_upper": 5.428666262437633,
+    "headroom_MB_upper": 8.046954050174179,
+    "evidence_MB_per_page_tolerated": 2.624776853548998,
+    "evidence_MB_per_page_tolerated_upper": 2.2823652410166617,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 98,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 49
+    }
+   },
+   "spread | worst": {
+    "lost": null,
+    "hottest": 0,
+    "a_first": 19.5,
+    "MB_per_parent": 76.66066555959917,
+    "need_GB_s": 5.366246589171942,
+    "need_GB_s_upper": 5.442907254731541,
+    "headroom_MB_upper": 7.846376693921954,
+    "evidence_MB_per_page_tolerated": 2.69628125231759,
+    "evidence_MB_per_page_tolerated_upper": 2.3367490591586355,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      38,
+      39
+     ],
+     "survivors": 50
+    }
+   }
+  },
+  "100 Q 60 40% | direct": {
+   "C0 | lost None": {
+    "lost": null,
+    "hottest": 0,
+    "a_first": 16.0,
+    "MB_per_parent": 48.70882424344177,
+    "need_GB_s": 5.845058909213012,
+    "need_GB_s_upper": 5.893767733456454,
+    "headroom_MB_upper": 0.8779526160623661,
+    "evidence_MB_per_page_tolerated": 0.48066034999999835,
+    "evidence_MB_per_page_tolerated_upper": 0.32683157933884194,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      31,
+      32
+     ],
+     "survivors": 60
+    }
+   },
+   "C0 | lost 0": {
+    "lost": 0,
+    "hottest": 31,
+    "a_first": 17.0,
+    "MB_per_parent": 51.75312575865688,
+    "need_GB_s": 6.210375091038825,
+    "need_GB_s_upper": 6.262128216797482,
+    "headroom_MB_upper": -2.1663488991527444,
+    "evidence_MB_per_page_tolerated": -0.6526284562500024,
+    "evidence_MB_per_page_tolerated_upper": -0.8064572269111588,
+    "hottest_evidence_owner": 33,
+    "hottest_first_owner": 31,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      31,
+      32,
+      33,
+      34
+     ],
+     "survivors": 59
+    }
+   },
+   "C0 | lost 10": {
+    "lost": 10,
+    "hottest": 40,
+    "a_first": 17.0,
+    "MB_per_parent": 51.75312575865688,
+    "need_GB_s": 6.210375091038825,
+    "need_GB_s_upper": 6.262128216797482,
+    "headroom_MB_upper": -2.1663488991527444,
+    "evidence_MB_per_page_tolerated": -0.6142385470588252,
+    "evidence_MB_per_page_tolerated_upper": -0.7590185665046194,
+    "hottest_evidence_owner": 26,
+    "hottest_first_owner": 40,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      31,
+      32,
+      33,
+      34
+     ],
+     "survivors": 59
+    }
+   },
+   "C0 | lost 23": {
+    "lost": 23,
+    "hottest": 53,
+    "a_first": 17.0,
+    "MB_per_parent": 51.75312575865688,
+    "need_GB_s": 6.210375091038825,
+    "need_GB_s_upper": 6.262128216797482,
+    "headroom_MB_upper": -2.1663488991527444,
+    "evidence_MB_per_page_tolerated": -0.6142385470588252,
+    "evidence_MB_per_page_tolerated_upper": -0.7590185665046194,
+    "hottest_evidence_owner": 24,
+    "hottest_first_owner": 53,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      31,
+      32,
+      33,
+      34
+     ],
+     "survivors": 59
+    }
+   },
+   "C0 | lost 30": {
+    "lost": 30,
+    "hottest": 0,
+    "a_first": 17.0,
+    "MB_per_parent": 51.75312575865688,
+    "need_GB_s": 6.210375091038825,
+    "need_GB_s_upper": 6.262128216797482,
+    "headroom_MB_upper": -2.1663488991527444,
+    "evidence_MB_per_page_tolerated": -0.6526284562500024,
+    "evidence_MB_per_page_tolerated_upper": -0.8064572269111588,
+    "hottest_evidence_owner": 2,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      31,
+      32,
+      33,
+      34
+     ],
+     "survivors": 59
+    }
+   },
+   "C0 | worst": {
+    "lost": 0,
+    "hottest": 31,
+    "a_first": 17.0,
+    "MB_per_parent": 51.75312575865688,
+    "need_GB_s": 6.210375091038825,
+    "need_GB_s_upper": 6.262128216797482,
+    "headroom_MB_upper": -2.1663488991527444,
+    "evidence_MB_per_page_tolerated": -0.6526284562500024,
+    "evidence_MB_per_page_tolerated_upper": -0.8064572269111588,
+    "hottest_evidence_owner": 33,
+    "hottest_first_owner": 31,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      31,
+      32,
+      33,
+      34
+     ],
+     "survivors": 59
+    }
+   },
+   "spread | lost None": {
+    "lost": null,
+    "hottest": 0,
+    "a_first": 16.0,
+    "MB_per_parent": 48.70882424344177,
+    "need_GB_s": 5.845058909213012,
+    "need_GB_s_upper": 5.893767733456454,
+    "headroom_MB_upper": 0.8779526160623661,
+    "evidence_MB_per_page_tolerated": 0.48066034999999835,
+    "evidence_MB_per_page_tolerated_upper": 0.32683157933884194,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      31,
+      32
+     ],
+     "survivors": 60
+    }
+   },
+   "spread | lost 0": {
+    "lost": 0,
+    "hottest": 1,
+    "a_first": 16.152542372881356,
+    "MB_per_parent": 49.17320922033899,
+    "need_GB_s": 5.900785106440678,
+    "need_GB_s_upper": 5.949958315661018,
+    "headroom_MB_upper": 0.4135676391651444,
+    "evidence_MB_per_page_tolerated": 0.2896807400797583,
+    "evidence_MB_per_page_tolerated_upper": 0.14490072063396414,
+    "hottest_evidence_owner": 33,
+    "hottest_first_owner": 1,
+    "geometry": {
+     "turns": 118,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 59
+    }
+   },
+   "spread | lost 10": {
+    "lost": 10,
+    "hottest": 0,
+    "a_first": 16.152542372881356,
+    "MB_per_parent": 49.17320922033899,
+    "need_GB_s": 5.900785106440678,
+    "need_GB_s_upper": 5.949958315661018,
+    "headroom_MB_upper": 0.4135676391651444,
+    "evidence_MB_per_page_tolerated": 0.2896807400797583,
+    "evidence_MB_per_page_tolerated_upper": 0.14490072063396414,
+    "hottest_evidence_owner": 26,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 118,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 59
+    }
+   },
+   "spread | lost 23": {
+    "lost": 23,
+    "hottest": 0,
+    "a_first": 16.152542372881356,
+    "MB_per_parent": 49.17320922033899,
+    "need_GB_s": 5.900785106440678,
+    "need_GB_s_upper": 5.949958315661018,
+    "headroom_MB_upper": 0.4135676391651444,
+    "evidence_MB_per_page_tolerated": 0.2896807400797583,
+    "evidence_MB_per_page_tolerated_upper": 0.14490072063396414,
+    "hottest_evidence_owner": 24,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 118,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 59
+    }
+   },
+   "spread | lost 30": {
+    "lost": 30,
+    "hottest": 0,
+    "a_first": 16.152542372881356,
+    "MB_per_parent": 49.17320922033899,
+    "need_GB_s": 5.900785106440678,
+    "need_GB_s_upper": 5.949958315661018,
+    "headroom_MB_upper": 0.4135676391651444,
+    "evidence_MB_per_page_tolerated": 0.2896807400797583,
+    "evidence_MB_per_page_tolerated_upper": 0.14490072063396414,
+    "hottest_evidence_owner": 2,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 118,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 59
+    }
+   },
+   "spread | worst": {
+    "lost": 0,
+    "hottest": 1,
+    "a_first": 16.152542372881356,
+    "MB_per_parent": 49.17320922033899,
+    "need_GB_s": 5.900785106440678,
+    "need_GB_s_upper": 5.949958315661018,
+    "headroom_MB_upper": 0.4135676391651444,
+    "evidence_MB_per_page_tolerated": 0.2896807400797583,
+    "evidence_MB_per_page_tolerated_upper": 0.14490072063396414,
+    "hottest_evidence_owner": 33,
+    "hottest_first_owner": 1,
+    "geometry": {
+     "turns": 118,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 59
+    }
+   }
+  },
+  "100 Q 60 40% | served": {
+   "C0 | lost None": {
+    "lost": null,
+    "hottest": 0,
+    "a_first": 16.0,
+    "MB_per_parent": 49.43202424344177,
+    "need_GB_s": 5.931842909213012,
+    "need_GB_s_upper": 5.981274933456454,
+    "headroom_MB_upper": 0.15475261606236757,
+    "evidence_MB_per_page_tolerated": 0.21143784999999876,
+    "evidence_MB_per_page_tolerated_upper": 0.05760907933884233,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      31,
+      32
+     ],
+     "survivors": 60
+    }
+   },
+   "C0 | lost 0": {
+    "lost": 0,
+    "hottest": 31,
+    "a_first": 17.0,
+    "MB_per_parent": 52.52152575865688,
+    "need_GB_s": 6.302583091038825,
+    "need_GB_s_upper": 6.355104616797482,
+    "headroom_MB_upper": -2.934748899152744,
+    "evidence_MB_per_page_tolerated": -0.9386773625000024,
+    "evidence_MB_per_page_tolerated_upper": -1.092506133161159,
+    "hottest_evidence_owner": 33,
+    "hottest_first_owner": 31,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      31,
+      32,
+      33,
+      34
+     ],
+     "survivors": 59
+    }
+   },
+   "C0 | lost 10": {
+    "lost": 10,
+    "hottest": 40,
+    "a_first": 17.0,
+    "MB_per_parent": 52.52152575865688,
+    "need_GB_s": 6.302583091038825,
+    "need_GB_s_upper": 6.355104616797482,
+    "headroom_MB_upper": -2.934748899152744,
+    "evidence_MB_per_page_tolerated": -0.883461047058825,
+    "evidence_MB_per_page_tolerated_upper": -1.028241066504619,
+    "hottest_evidence_owner": 26,
+    "hottest_first_owner": 40,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      31,
+      32,
+      33,
+      34
+     ],
+     "survivors": 59
+    }
+   },
+   "C0 | lost 23": {
+    "lost": 23,
+    "hottest": 53,
+    "a_first": 17.0,
+    "MB_per_parent": 52.52152575865688,
+    "need_GB_s": 6.302583091038825,
+    "need_GB_s_upper": 6.355104616797482,
+    "headroom_MB_upper": -2.934748899152744,
+    "evidence_MB_per_page_tolerated": -0.883461047058825,
+    "evidence_MB_per_page_tolerated_upper": -1.028241066504619,
+    "hottest_evidence_owner": 24,
+    "hottest_first_owner": 53,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      31,
+      32,
+      33,
+      34
+     ],
+     "survivors": 59
+    }
+   },
+   "C0 | lost 30": {
+    "lost": 30,
+    "hottest": 0,
+    "a_first": 17.0,
+    "MB_per_parent": 52.52152575865688,
+    "need_GB_s": 6.302583091038825,
+    "need_GB_s_upper": 6.355104616797482,
+    "headroom_MB_upper": -2.934748899152744,
+    "evidence_MB_per_page_tolerated": -0.9386773625000024,
+    "evidence_MB_per_page_tolerated_upper": -1.092506133161159,
+    "hottest_evidence_owner": 2,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      31,
+      32,
+      33,
+      34
+     ],
+     "survivors": 59
+    }
+   },
+   "C0 | worst": {
+    "lost": 0,
+    "hottest": 31,
+    "a_first": 17.0,
+    "MB_per_parent": 52.52152575865688,
+    "need_GB_s": 6.302583091038825,
+    "need_GB_s_upper": 6.355104616797482,
+    "headroom_MB_upper": -2.934748899152744,
+    "evidence_MB_per_page_tolerated": -0.9386773625000024,
+    "evidence_MB_per_page_tolerated_upper": -1.092506133161159,
+    "hottest_evidence_owner": 33,
+    "hottest_first_owner": 31,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      31,
+      32,
+      33,
+      34
+     ],
+     "survivors": 59
+    }
+   },
+   "spread | lost None": {
+    "lost": null,
+    "hottest": 0,
+    "a_first": 16.0,
+    "MB_per_parent": 49.43202424344177,
+    "need_GB_s": 5.931842909213012,
+    "need_GB_s_upper": 5.981274933456454,
+    "headroom_MB_upper": 0.15475261606236757,
+    "evidence_MB_per_page_tolerated": 0.21143784999999876,
+    "evidence_MB_per_page_tolerated_upper": 0.05760907933884233,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      31,
+      32
+     ],
+     "survivors": 60
+    }
+   },
+   "spread | lost 0": {
+    "lost": 0,
+    "hottest": 1,
+    "a_first": 16.152542372881356,
+    "MB_per_parent": 49.903304135593224,
+    "need_GB_s": 5.988396496271187,
+    "need_GB_s_upper": 6.03829980040678,
+    "headroom_MB_upper": -0.31652727608909004,
+    "evidence_MB_per_page_tolerated": 0.03387910249252111,
+    "evidence_MB_per_page_tolerated_upper": -0.12568770588037637,
+    "hottest_evidence_owner": 33,
+    "hottest_first_owner": 1,
+    "geometry": {
+     "turns": 118,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 59
+    }
+   },
+   "spread | lost 10": {
+    "lost": 10,
+    "hottest": 0,
+    "a_first": 16.152542372881356,
+    "MB_per_parent": 49.903304135593224,
+    "need_GB_s": 5.988396496271187,
+    "need_GB_s_upper": 6.03829980040678,
+    "headroom_MB_upper": -0.31652727608909004,
+    "evidence_MB_per_page_tolerated": 0.03387910249252111,
+    "evidence_MB_per_page_tolerated_upper": -0.12568770588037637,
+    "hottest_evidence_owner": 26,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 118,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 59
+    }
+   },
+   "spread | lost 23": {
+    "lost": 23,
+    "hottest": 0,
+    "a_first": 16.152542372881356,
+    "MB_per_parent": 49.903304135593224,
+    "need_GB_s": 5.988396496271187,
+    "need_GB_s_upper": 6.03829980040678,
+    "headroom_MB_upper": -0.31652727608909004,
+    "evidence_MB_per_page_tolerated": 0.03387910249252111,
+    "evidence_MB_per_page_tolerated_upper": -0.12568770588037637,
+    "hottest_evidence_owner": 24,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 118,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 59
+    }
+   },
+   "spread | lost 30": {
+    "lost": 30,
+    "hottest": 0,
+    "a_first": 16.152542372881356,
+    "MB_per_parent": 49.903304135593224,
+    "need_GB_s": 5.988396496271187,
+    "need_GB_s_upper": 6.03829980040678,
+    "headroom_MB_upper": -0.31652727608909004,
+    "evidence_MB_per_page_tolerated": 0.03387910249252111,
+    "evidence_MB_per_page_tolerated_upper": -0.12568770588037637,
+    "hottest_evidence_owner": 2,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 118,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 59
+    }
+   },
+   "spread | worst": {
+    "lost": 0,
+    "hottest": 1,
+    "a_first": 16.152542372881356,
+    "MB_per_parent": 49.903304135593224,
+    "need_GB_s": 5.988396496271187,
+    "need_GB_s_upper": 6.03829980040678,
+    "headroom_MB_upper": -0.31652727608909004,
+    "evidence_MB_per_page_tolerated": 0.03387910249252111,
+    "evidence_MB_per_page_tolerated_upper": -0.12568770588037637,
+    "hottest_evidence_owner": 33,
+    "hottest_first_owner": 1,
+    "geometry": {
+     "turns": 118,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 59
+    }
+   }
+  },
+  "100 Q 62 40% | direct": {
+   "C0 | lost None": {
+    "lost": null,
+    "hottest": 0,
+    "a_first": 15.5,
+    "MB_per_parent": 47.18667348583421,
+    "need_GB_s": 5.662400818300105,
+    "need_GB_s_upper": 5.70958749178594,
+    "headroom_MB_upper": 2.4001033736699213,
+    "evidence_MB_per_page_tolerated": 1.0473047531249988,
+    "evidence_MB_per_page_tolerated_upper": 0.8934759824638423,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      30,
+      31
+     ],
+     "survivors": 62
+    }
+   },
+   "C0 | lost 0": {
+    "lost": 0,
+    "hottest": 31,
+    "a_first": 16.0,
+    "MB_per_parent": 48.70882424344177,
+    "need_GB_s": 5.845058909213012,
+    "need_GB_s_upper": 5.893767733456454,
+    "headroom_MB_upper": 0.8779526160623661,
+    "evidence_MB_per_page_tolerated": 0.5127043733333306,
+    "evidence_MB_per_page_tolerated_upper": 0.3486203512947641,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 31,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      30,
+      31,
+      32
+     ],
+     "survivors": 61
+    }
+   },
+   "C0 | lost 10": {
+    "lost": 10,
+    "hottest": 31,
+    "a_first": 16.0,
+    "MB_per_parent": 48.70882424344177,
+    "need_GB_s": 5.845058909213012,
+    "need_GB_s_upper": 5.893767733456454,
+    "headroom_MB_upper": 0.8779526160623661,
+    "evidence_MB_per_page_tolerated": 0.5127043733333306,
+    "evidence_MB_per_page_tolerated_upper": 0.3486203512947641,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 31,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      30,
+      31,
+      32
+     ],
+     "survivors": 61
+    }
+   },
+   "C0 | lost 23": {
+    "lost": 23,
+    "hottest": 31,
+    "a_first": 16.0,
+    "MB_per_parent": 48.70882424344177,
+    "need_GB_s": 5.845058909213012,
+    "need_GB_s_upper": 5.893767733456454,
+    "headroom_MB_upper": 0.8779526160623661,
+    "evidence_MB_per_page_tolerated": 0.5127043733333306,
+    "evidence_MB_per_page_tolerated_upper": 0.3486203512947641,
+    "hottest_evidence_owner": 7,
+    "hottest_first_owner": 31,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      30,
+      31,
+      32
+     ],
+     "survivors": 61
+    }
+   },
+   "C0 | lost 30": {
+    "lost": 30,
+    "hottest": 31,
+    "a_first": 16.0,
+    "MB_per_parent": 48.70882424344177,
+    "need_GB_s": 5.845058909213012,
+    "need_GB_s_upper": 5.893767733456454,
+    "headroom_MB_upper": 0.8779526160623661,
+    "evidence_MB_per_page_tolerated": 0.48066034999999835,
+    "evidence_MB_per_page_tolerated_upper": 0.32683157933884194,
+    "hottest_evidence_owner": 12,
+    "hottest_first_owner": 31,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      30,
+      31,
+      32
+     ],
+     "survivors": 61
+    }
+   },
+   "C0 | worst": {
+    "lost": 0,
+    "hottest": 31,
+    "a_first": 16.0,
+    "MB_per_parent": 48.70882424344177,
+    "need_GB_s": 5.845058909213012,
+    "need_GB_s_upper": 5.893767733456454,
+    "headroom_MB_upper": 0.8779526160623661,
+    "evidence_MB_per_page_tolerated": 0.5127043733333306,
+    "evidence_MB_per_page_tolerated_upper": 0.3486203512947641,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 31,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      30,
+      31,
+      32
+     ],
+     "survivors": 61
+    }
+   },
+   "spread | lost None": {
+    "lost": null,
+    "hottest": 0,
+    "a_first": 15.5,
+    "MB_per_parent": 47.18667348583421,
+    "need_GB_s": 5.662400818300105,
+    "need_GB_s_upper": 5.70958749178594,
+    "headroom_MB_upper": 2.4001033736699213,
+    "evidence_MB_per_page_tolerated": 1.0473047531249988,
+    "evidence_MB_per_page_tolerated_upper": 0.8934759824638423,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      30,
+      31
+     ],
+     "survivors": 62
+    }
+   },
+   "spread | lost 0": {
+    "lost": 0,
+    "hottest": 1,
+    "a_first": 15.622950819672129,
+    "MB_per_parent": 47.56097285245902,
+    "need_GB_s": 5.707316742295082,
+    "need_GB_s_upper": 5.754877715147541,
+    "headroom_MB_upper": 2.0258040070451173,
+    "evidence_MB_per_page_tolerated": 0.854556202796528,
+    "evidence_MB_per_page_tolerated_upper": 0.7097761833507339,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 1,
+    "geometry": {
+     "turns": 122,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 61
+    }
+   },
+   "spread | lost 10": {
+    "lost": 10,
+    "hottest": 0,
+    "a_first": 15.622950819672129,
+    "MB_per_parent": 47.56097285245902,
+    "need_GB_s": 5.707316742295082,
+    "need_GB_s_upper": 5.754877715147541,
+    "headroom_MB_upper": 2.0258040070451173,
+    "evidence_MB_per_page_tolerated": 0.854556202796528,
+    "evidence_MB_per_page_tolerated_upper": 0.7097761833507339,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 122,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 61
+    }
+   },
+   "spread | lost 23": {
+    "lost": 23,
+    "hottest": 0,
+    "a_first": 15.622950819672129,
+    "MB_per_parent": 47.56097285245902,
+    "need_GB_s": 5.707316742295082,
+    "need_GB_s_upper": 5.754877715147541,
+    "headroom_MB_upper": 2.0258040070451173,
+    "evidence_MB_per_page_tolerated": 0.854556202796528,
+    "evidence_MB_per_page_tolerated_upper": 0.7097761833507339,
+    "hottest_evidence_owner": 7,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 122,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 61
+    }
+   },
+   "spread | lost 30": {
+    "lost": 30,
+    "hottest": 0,
+    "a_first": 15.622950819672129,
+    "MB_per_parent": 47.56097285245902,
+    "need_GB_s": 5.707316742295082,
+    "need_GB_s_upper": 5.754877715147541,
+    "headroom_MB_upper": 2.0258040070451173,
+    "evidence_MB_per_page_tolerated": 0.854556202796528,
+    "evidence_MB_per_page_tolerated_upper": 0.7097761833507339,
+    "hottest_evidence_owner": 12,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 122,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 61
+    }
+   },
+   "spread | worst": {
+    "lost": 0,
+    "hottest": 1,
+    "a_first": 15.622950819672129,
+    "MB_per_parent": 47.56097285245902,
+    "need_GB_s": 5.707316742295082,
+    "need_GB_s_upper": 5.754877715147541,
+    "headroom_MB_upper": 2.0258040070451173,
+    "evidence_MB_per_page_tolerated": 0.854556202796528,
+    "evidence_MB_per_page_tolerated_upper": 0.7097761833507339,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 1,
+    "geometry": {
+     "turns": 122,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 61
+    }
+   }
+  },
+  "100 Q 62 40% | served": {
+   "C0 | lost None": {
+    "lost": null,
+    "hottest": 0,
+    "a_first": 15.500000000000002,
+    "MB_per_parent": 47.887273485834214,
+    "need_GB_s": 5.746472818300107,
+    "need_GB_s_upper": 5.79436009178594,
+    "headroom_MB_upper": 1.6995033736699199,
+    "evidence_MB_per_page_tolerated": 0.7864954562499981,
+    "evidence_MB_per_page_tolerated_upper": 0.6326666855888416,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      30,
+      31
+     ],
+     "survivors": 62
+    }
+   },
+   "C0 | lost 0": {
+    "lost": 0,
+    "hottest": 31,
+    "a_first": 16.0,
+    "MB_per_parent": 49.43202424344177,
+    "need_GB_s": 5.931842909213012,
+    "need_GB_s_upper": 5.981274933456454,
+    "headroom_MB_upper": 0.15475261606236757,
+    "evidence_MB_per_page_tolerated": 0.22553370666666558,
+    "evidence_MB_per_page_tolerated_upper": 0.06144968462809855,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 31,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      30,
+      31,
+      32
+     ],
+     "survivors": 61
+    }
+   },
+   "C0 | lost 10": {
+    "lost": 10,
+    "hottest": 31,
+    "a_first": 16.0,
+    "MB_per_parent": 49.43202424344177,
+    "need_GB_s": 5.931842909213012,
+    "need_GB_s_upper": 5.981274933456454,
+    "headroom_MB_upper": 0.15475261606236757,
+    "evidence_MB_per_page_tolerated": 0.22553370666666558,
+    "evidence_MB_per_page_tolerated_upper": 0.06144968462809855,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 31,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      30,
+      31,
+      32
+     ],
+     "survivors": 61
+    }
+   },
+   "C0 | lost 23": {
+    "lost": 23,
+    "hottest": 31,
+    "a_first": 16.0,
+    "MB_per_parent": 49.43202424344177,
+    "need_GB_s": 5.931842909213012,
+    "need_GB_s_upper": 5.981274933456454,
+    "headroom_MB_upper": 0.15475261606236757,
+    "evidence_MB_per_page_tolerated": 0.22553370666666558,
+    "evidence_MB_per_page_tolerated_upper": 0.06144968462809855,
+    "hottest_evidence_owner": 7,
+    "hottest_first_owner": 31,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      30,
+      31,
+      32
+     ],
+     "survivors": 61
+    }
+   },
+   "C0 | lost 30": {
+    "lost": 30,
+    "hottest": 31,
+    "a_first": 16.0,
+    "MB_per_parent": 49.43202424344177,
+    "need_GB_s": 5.931842909213012,
+    "need_GB_s_upper": 5.981274933456454,
+    "headroom_MB_upper": 0.15475261606236757,
+    "evidence_MB_per_page_tolerated": 0.21143784999999876,
+    "evidence_MB_per_page_tolerated_upper": 0.05760907933884233,
+    "hottest_evidence_owner": 12,
+    "hottest_first_owner": 31,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      30,
+      31,
+      32
+     ],
+     "survivors": 61
+    }
+   },
+   "C0 | worst": {
+    "lost": 0,
+    "hottest": 31,
+    "a_first": 16.0,
+    "MB_per_parent": 49.43202424344177,
+    "need_GB_s": 5.931842909213012,
+    "need_GB_s_upper": 5.981274933456454,
+    "headroom_MB_upper": 0.15475261606236757,
+    "evidence_MB_per_page_tolerated": 0.22553370666666558,
+    "evidence_MB_per_page_tolerated_upper": 0.06144968462809855,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 31,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      30,
+      31,
+      32
+     ],
+     "survivors": 61
+    }
+   },
+   "spread | lost None": {
+    "lost": null,
+    "hottest": 0,
+    "a_first": 15.500000000000002,
+    "MB_per_parent": 47.887273485834214,
+    "need_GB_s": 5.746472818300107,
+    "need_GB_s_upper": 5.79436009178594,
+    "headroom_MB_upper": 1.6995033736699199,
+    "evidence_MB_per_page_tolerated": 0.7864954562499981,
+    "evidence_MB_per_page_tolerated_upper": 0.6326666855888416,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      30,
+      31
+     ],
+     "survivors": 62
+    }
+   },
+   "spread | lost 0": {
+    "lost": 0,
+    "hottest": 1,
+    "a_first": 15.62295081967213,
+    "MB_per_parent": 48.2671302295082,
+    "need_GB_s": 5.792055627540983,
+    "need_GB_s_upper": 5.840322757770492,
+    "headroom_MB_upper": 1.3196466299959368,
+    "evidence_MB_per_page_tolerated": 0.6071415041465763,
+    "evidence_MB_per_page_tolerated_upper": 0.4623614847007821,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 1,
+    "geometry": {
+     "turns": 122,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 61
+    }
+   },
+   "spread | lost 10": {
+    "lost": 10,
+    "hottest": 0,
+    "a_first": 15.62295081967213,
+    "MB_per_parent": 48.2671302295082,
+    "need_GB_s": 5.792055627540983,
+    "need_GB_s_upper": 5.840322757770492,
+    "headroom_MB_upper": 1.3196466299959368,
+    "evidence_MB_per_page_tolerated": 0.6071415041465763,
+    "evidence_MB_per_page_tolerated_upper": 0.4623614847007821,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 122,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 61
+    }
+   },
+   "spread | lost 23": {
+    "lost": 23,
+    "hottest": 0,
+    "a_first": 15.62295081967213,
+    "MB_per_parent": 48.2671302295082,
+    "need_GB_s": 5.792055627540983,
+    "need_GB_s_upper": 5.840322757770492,
+    "headroom_MB_upper": 1.3196466299959368,
+    "evidence_MB_per_page_tolerated": 0.6071415041465763,
+    "evidence_MB_per_page_tolerated_upper": 0.4623614847007821,
+    "hottest_evidence_owner": 7,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 122,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 61
+    }
+   },
+   "spread | lost 30": {
+    "lost": 30,
+    "hottest": 0,
+    "a_first": 15.62295081967213,
+    "MB_per_parent": 48.2671302295082,
+    "need_GB_s": 5.792055627540983,
+    "need_GB_s_upper": 5.840322757770492,
+    "headroom_MB_upper": 1.3196466299959368,
+    "evidence_MB_per_page_tolerated": 0.6071415041465763,
+    "evidence_MB_per_page_tolerated_upper": 0.4623614847007821,
+    "hottest_evidence_owner": 12,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 122,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 61
+    }
+   },
+   "spread | worst": {
+    "lost": 0,
+    "hottest": 1,
+    "a_first": 15.62295081967213,
+    "MB_per_parent": 48.2671302295082,
+    "need_GB_s": 5.792055627540983,
+    "need_GB_s_upper": 5.840322757770492,
+    "headroom_MB_upper": 1.3196466299959368,
+    "evidence_MB_per_page_tolerated": 0.6071415041465763,
+    "evidence_MB_per_page_tolerated_upper": 0.4623614847007821,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 1,
+    "geometry": {
+     "turns": 122,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 61
+    }
+   }
+  },
+  "52 Q+3 46 40% | direct": {
+   "C0 | lost None": {
+    "lost": null,
+    "hottest": 0,
+    "a_first": 21.0,
+    "MB_per_parent": 81.32913983341449,
+    "need_GB_s": 5.074938325605064,
+    "need_GB_s_upper": 5.156267465438479,
+    "headroom_MB_upper": 13.308084141348928,
+    "evidence_MB_per_page_tolerated": 4.204745572431954,
+    "evidence_MB_per_page_tolerated_upper": 3.774584579376641,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42
+     ],
+     "survivors": 46
+    }
+   },
+   "C0 | lost 0": {
+    "lost": 0,
+    "hottest": 23,
+    "a_first": 22.0,
+    "MB_per_parent": 85.20195601595803,
+    "need_GB_s": 5.316602055395782,
+    "need_GB_s_upper": 5.401804011411739,
+    "headroom_MB_upper": 9.435267958805383,
+    "evidence_MB_per_page_tolerated": 3.1062950301807657,
+    "evidence_MB_per_page_tolerated_upper": 2.6761340371254523,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 23,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42,
+      43,
+      44
+     ],
+     "survivors": 45
+    }
+   },
+   "C0 | lost 10": {
+    "lost": 10,
+    "hottest": 23,
+    "a_first": 22.0,
+    "MB_per_parent": 85.20195601595803,
+    "need_GB_s": 5.316602055395782,
+    "need_GB_s_upper": 5.401804011411739,
+    "headroom_MB_upper": 9.435267958805383,
+    "evidence_MB_per_page_tolerated": 3.1062950301807657,
+    "evidence_MB_per_page_tolerated_upper": 2.6761340371254523,
+    "hottest_evidence_owner": 2,
+    "hottest_first_owner": 23,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42,
+      43,
+      44
+     ],
+     "survivors": 45
+    }
+   },
+   "C0 | lost 23": {
+    "lost": 23,
+    "hottest": 0,
+    "a_first": 22.0,
+    "MB_per_parent": 85.20195601595803,
+    "need_GB_s": 5.316602055395782,
+    "need_GB_s_upper": 5.401804011411739,
+    "headroom_MB_upper": 9.435267958805383,
+    "evidence_MB_per_page_tolerated": 3.1062950301807657,
+    "evidence_MB_per_page_tolerated_upper": 2.6761340371254523,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42,
+      43,
+      44
+     ],
+     "survivors": 45
+    }
+   },
+   "C0 | lost 30": {
+    "lost": 30,
+    "hottest": 0,
+    "a_first": 22.0,
+    "MB_per_parent": 85.20195601595803,
+    "need_GB_s": 5.316602055395782,
+    "need_GB_s_upper": 5.401804011411739,
+    "headroom_MB_upper": 9.435267958805383,
+    "evidence_MB_per_page_tolerated": 2.9650998015361894,
+    "evidence_MB_per_page_tolerated_upper": 2.5544915808924804,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42,
+      43,
+      44
+     ],
+     "survivors": 45
+    }
+   },
+   "C0 | worst": {
+    "lost": 0,
+    "hottest": 23,
+    "a_first": 22.0,
+    "MB_per_parent": 85.20195601595803,
+    "need_GB_s": 5.316602055395782,
+    "need_GB_s_upper": 5.401804011411739,
+    "headroom_MB_upper": 9.435267958805383,
+    "evidence_MB_per_page_tolerated": 3.1062950301807657,
+    "evidence_MB_per_page_tolerated_upper": 2.6761340371254523,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 23,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42,
+      43,
+      44
+     ],
+     "survivors": 45
+    }
+   },
+   "spread | lost None": {
+    "lost": null,
+    "hottest": 0,
+    "a_first": 21.0,
+    "MB_per_parent": 81.32913983341449,
+    "need_GB_s": 5.074938325605064,
+    "need_GB_s_upper": 5.156267465438479,
+    "headroom_MB_upper": 13.308084141348928,
+    "evidence_MB_per_page_tolerated": 4.204745572431954,
+    "evidence_MB_per_page_tolerated_upper": 3.774584579376641,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42
+     ],
+     "survivors": 46
+    }
+   },
+   "spread | lost 0": {
+    "lost": 0,
+    "hottest": 1,
+    "a_first": 21.177777777777777,
+    "MB_per_parent": 82.01764048808889,
+    "need_GB_s": 5.117900766456746,
+    "need_GB_s_upper": 5.199918406944835,
+    "headroom_MB_upper": 12.619583486674529,
+    "evidence_MB_per_page_tolerated": 3.8272170453030347,
+    "evidence_MB_per_page_tolerated_upper": 3.416608824659326,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 1,
+    "geometry": {
+     "turns": 90,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 45
+    }
+   },
+   "spread | lost 10": {
+    "lost": 10,
+    "hottest": 0,
+    "a_first": 21.177777777777777,
+    "MB_per_parent": 82.01764048808889,
+    "need_GB_s": 5.117900766456746,
+    "need_GB_s_upper": 5.199918406944835,
+    "headroom_MB_upper": 12.619583486674529,
+    "evidence_MB_per_page_tolerated": 3.8272170453030347,
+    "evidence_MB_per_page_tolerated_upper": 3.416608824659326,
+    "hottest_evidence_owner": 2,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 90,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 45
+    }
+   },
+   "spread | lost 23": {
+    "lost": 23,
+    "hottest": 0,
+    "a_first": 21.177777777777777,
+    "MB_per_parent": 82.01764048808889,
+    "need_GB_s": 5.117900766456746,
+    "need_GB_s_upper": 5.199918406944835,
+    "headroom_MB_upper": 12.619583486674529,
+    "evidence_MB_per_page_tolerated": 3.8272170453030347,
+    "evidence_MB_per_page_tolerated_upper": 3.416608824659326,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 90,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 45
+    }
+   },
+   "spread | lost 30": {
+    "lost": 30,
+    "hottest": 0,
+    "a_first": 21.177777777777777,
+    "MB_per_parent": 82.01764048808889,
+    "need_GB_s": 5.117900766456746,
+    "need_GB_s_upper": 5.199918406944835,
+    "headroom_MB_upper": 12.619583486674529,
+    "evidence_MB_per_page_tolerated": 3.8272170453030347,
+    "evidence_MB_per_page_tolerated_upper": 3.416608824659326,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 90,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 45
+    }
+   },
+   "spread | worst": {
+    "lost": 0,
+    "hottest": 1,
+    "a_first": 21.177777777777777,
+    "MB_per_parent": 82.01764048808889,
+    "need_GB_s": 5.117900766456746,
+    "need_GB_s_upper": 5.199918406944835,
+    "headroom_MB_upper": 12.619583486674529,
+    "evidence_MB_per_page_tolerated": 3.8272170453030347,
+    "evidence_MB_per_page_tolerated_upper": 3.416608824659326,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 1,
+    "geometry": {
+     "turns": 90,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 45
+    }
+   }
+  },
+  "52 Q+3 46 40% | served": {
+   "C0 | lost None": {
+    "lost": null,
+    "hottest": 0,
+    "a_first": 21.0,
+    "MB_per_parent": 82.55763983341448,
+    "need_GB_s": 5.151596725605064,
+    "need_GB_s_upper": 5.234154365438478,
+    "headroom_MB_upper": 12.079584141348931,
+    "evidence_MB_per_page_tolerated": 3.8563049474319557,
+    "evidence_MB_per_page_tolerated_upper": 3.4261439543766423,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42
+     ],
+     "survivors": 46
+    }
+   },
+   "C0 | lost 0": {
+    "lost": 0,
+    "hottest": 23,
+    "a_first": 22.0,
+    "MB_per_parent": 86.48895601595802,
+    "need_GB_s": 5.39691085539578,
+    "need_GB_s_upper": 5.483399811411738,
+    "headroom_MB_upper": 8.148267958805391,
+    "evidence_MB_per_page_tolerated": 2.741261994466483,
+    "evidence_MB_per_page_tolerated_upper": 2.3111010014111693,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 23,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42,
+      43,
+      44
+     ],
+     "survivors": 45
+    }
+   },
+   "C0 | lost 10": {
+    "lost": 10,
+    "hottest": 23,
+    "a_first": 22.0,
+    "MB_per_parent": 86.48895601595802,
+    "need_GB_s": 5.39691085539578,
+    "need_GB_s_upper": 5.483399811411738,
+    "headroom_MB_upper": 8.148267958805391,
+    "evidence_MB_per_page_tolerated": 2.741261994466483,
+    "evidence_MB_per_page_tolerated_upper": 2.3111010014111693,
+    "hottest_evidence_owner": 2,
+    "hottest_first_owner": 23,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42,
+      43,
+      44
+     ],
+     "survivors": 45
+    }
+   },
+   "C0 | lost 23": {
+    "lost": 23,
+    "hottest": 0,
+    "a_first": 22.0,
+    "MB_per_parent": 86.48895601595802,
+    "need_GB_s": 5.39691085539578,
+    "need_GB_s_upper": 5.483399811411738,
+    "headroom_MB_upper": 8.148267958805391,
+    "evidence_MB_per_page_tolerated": 2.741261994466483,
+    "evidence_MB_per_page_tolerated_upper": 2.3111010014111693,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42,
+      43,
+      44
+     ],
+     "survivors": 45
+    }
+   },
+   "C0 | lost 30": {
+    "lost": 30,
+    "hottest": 0,
+    "a_first": 22.0,
+    "MB_per_parent": 86.48895601595802,
+    "need_GB_s": 5.39691085539578,
+    "need_GB_s_upper": 5.483399811411738,
+    "headroom_MB_upper": 8.148267958805391,
+    "evidence_MB_per_page_tolerated": 2.6166591765361917,
+    "evidence_MB_per_page_tolerated_upper": 2.2060509558924823,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42,
+      43,
+      44
+     ],
+     "survivors": 45
+    }
+   },
+   "C0 | worst": {
+    "lost": 0,
+    "hottest": 23,
+    "a_first": 22.0,
+    "MB_per_parent": 86.48895601595802,
+    "need_GB_s": 5.39691085539578,
+    "need_GB_s_upper": 5.483399811411738,
+    "headroom_MB_upper": 8.148267958805391,
+    "evidence_MB_per_page_tolerated": 2.741261994466483,
+    "evidence_MB_per_page_tolerated_upper": 2.3111010014111693,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 23,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42,
+      43,
+      44
+     ],
+     "survivors": 45
+    }
+   },
+   "spread | lost None": {
+    "lost": null,
+    "hottest": 0,
+    "a_first": 21.0,
+    "MB_per_parent": 82.55763983341448,
+    "need_GB_s": 5.151596725605064,
+    "need_GB_s_upper": 5.234154365438478,
+    "headroom_MB_upper": 12.079584141348931,
+    "evidence_MB_per_page_tolerated": 3.8563049474319557,
+    "evidence_MB_per_page_tolerated_upper": 3.4261439543766423,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42
+     ],
+     "survivors": 46
+    }
+   },
+   "spread | lost 0": {
+    "lost": 0,
+    "hottest": 1,
+    "a_first": 21.177777777777777,
+    "MB_per_parent": 83.25654048808889,
+    "need_GB_s": 5.1952081264567465,
+    "need_GB_s_upper": 5.278464666944836,
+    "headroom_MB_upper": 11.380683486674528,
+    "evidence_MB_per_page_tolerated": 3.4917989487121255,
+    "evidence_MB_per_page_tolerated_upper": 3.0811907280684165,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 1,
+    "geometry": {
+     "turns": 90,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 45
+    }
+   },
+   "spread | lost 10": {
+    "lost": 10,
+    "hottest": 0,
+    "a_first": 21.177777777777777,
+    "MB_per_parent": 83.25654048808889,
+    "need_GB_s": 5.1952081264567465,
+    "need_GB_s_upper": 5.278464666944836,
+    "headroom_MB_upper": 11.380683486674528,
+    "evidence_MB_per_page_tolerated": 3.4917989487121255,
+    "evidence_MB_per_page_tolerated_upper": 3.0811907280684165,
+    "hottest_evidence_owner": 2,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 90,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 45
+    }
+   },
+   "spread | lost 23": {
+    "lost": 23,
+    "hottest": 0,
+    "a_first": 21.177777777777777,
+    "MB_per_parent": 83.25654048808889,
+    "need_GB_s": 5.1952081264567465,
+    "need_GB_s_upper": 5.278464666944836,
+    "headroom_MB_upper": 11.380683486674528,
+    "evidence_MB_per_page_tolerated": 3.4917989487121255,
+    "evidence_MB_per_page_tolerated_upper": 3.0811907280684165,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 90,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 45
+    }
+   },
+   "spread | lost 30": {
+    "lost": 30,
+    "hottest": 0,
+    "a_first": 21.177777777777777,
+    "MB_per_parent": 83.25654048808889,
+    "need_GB_s": 5.1952081264567465,
+    "need_GB_s_upper": 5.278464666944836,
+    "headroom_MB_upper": 11.380683486674528,
+    "evidence_MB_per_page_tolerated": 3.4917989487121255,
+    "evidence_MB_per_page_tolerated_upper": 3.0811907280684165,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 90,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 45
+    }
+   },
+   "spread | worst": {
+    "lost": 0,
+    "hottest": 1,
+    "a_first": 21.177777777777777,
+    "MB_per_parent": 83.25654048808889,
+    "need_GB_s": 5.1952081264567465,
+    "need_GB_s_upper": 5.278464666944836,
+    "headroom_MB_upper": 11.380683486674528,
+    "evidence_MB_per_page_tolerated": 3.4917989487121255,
+    "evidence_MB_per_page_tolerated_upper": 3.0811907280684165,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 1,
+    "geometry": {
+     "turns": 90,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 45
+    }
+   }
+  },
+  "54 Q+3 46 40% | direct": {
+   "C0 | lost None": {
+    "lost": null,
+    "hottest": 0,
+    "a_first": 21.0,
+    "MB_per_parent": 81.32913983341449,
+    "need_GB_s": 5.270128261205258,
+    "need_GB_s_upper": 5.351457401038673,
+    "headroom_MB_upper": 9.856270500932027,
+    "evidence_MB_per_page_tolerated": 3.1946638331835486,
+    "evidence_MB_per_page_tolerated_upper": 2.795543389103634,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42
+     ],
+     "survivors": 46
+    }
+   },
+   "C0 | lost 0": {
+    "lost": 0,
+    "hottest": 23,
+    "a_first": 22.0,
+    "MB_per_parent": 85.20195601595803,
+    "need_GB_s": 5.5210867498340805,
+    "need_GB_s_upper": 5.606288705850038,
+    "headroom_MB_upper": 5.983454318388482,
+    "evidence_MB_per_page_tolerated": 2.09621329093236,
+    "evidence_MB_per_page_tolerated_upper": 1.6970928468524453,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 23,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42,
+      43,
+      44
+     ],
+     "survivors": 45
+    }
+   },
+   "C0 | lost 10": {
+    "lost": 10,
+    "hottest": 23,
+    "a_first": 22.0,
+    "MB_per_parent": 85.20195601595803,
+    "need_GB_s": 5.5210867498340805,
+    "need_GB_s_upper": 5.606288705850038,
+    "headroom_MB_upper": 5.983454318388482,
+    "evidence_MB_per_page_tolerated": 2.09621329093236,
+    "evidence_MB_per_page_tolerated_upper": 1.6970928468524453,
+    "hottest_evidence_owner": 2,
+    "hottest_first_owner": 23,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42,
+      43,
+      44
+     ],
+     "survivors": 45
+    }
+   },
+   "C0 | lost 23": {
+    "lost": 23,
+    "hottest": 0,
+    "a_first": 22.0,
+    "MB_per_parent": 85.20195601595803,
+    "need_GB_s": 5.5210867498340805,
+    "need_GB_s_upper": 5.606288705850038,
+    "headroom_MB_upper": 5.983454318388482,
+    "evidence_MB_per_page_tolerated": 2.09621329093236,
+    "evidence_MB_per_page_tolerated_upper": 1.6970928468524453,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42,
+      43,
+      44
+     ],
+     "survivors": 45
+    }
+   },
+   "C0 | lost 30": {
+    "lost": 30,
+    "hottest": 0,
+    "a_first": 22.0,
+    "MB_per_parent": 85.20195601595803,
+    "need_GB_s": 5.5210867498340805,
+    "need_GB_s_upper": 5.606288705850038,
+    "headroom_MB_upper": 5.983454318388482,
+    "evidence_MB_per_page_tolerated": 2.0009308686172553,
+    "evidence_MB_per_page_tolerated_upper": 1.619952262904609,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42,
+      43,
+      44
+     ],
+     "survivors": 45
+    }
+   },
+   "C0 | worst": {
+    "lost": 0,
+    "hottest": 23,
+    "a_first": 22.0,
+    "MB_per_parent": 85.20195601595803,
+    "need_GB_s": 5.5210867498340805,
+    "need_GB_s_upper": 5.606288705850038,
+    "headroom_MB_upper": 5.983454318388482,
+    "evidence_MB_per_page_tolerated": 2.09621329093236,
+    "evidence_MB_per_page_tolerated_upper": 1.6970928468524453,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 23,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42,
+      43,
+      44
+     ],
+     "survivors": 45
+    }
+   },
+   "spread | lost None": {
+    "lost": null,
+    "hottest": 0,
+    "a_first": 21.0,
+    "MB_per_parent": 81.32913983341449,
+    "need_GB_s": 5.270128261205258,
+    "need_GB_s_upper": 5.351457401038673,
+    "headroom_MB_upper": 9.856270500932027,
+    "evidence_MB_per_page_tolerated": 3.1946638331835486,
+    "evidence_MB_per_page_tolerated_upper": 2.795543389103634,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42
+     ],
+     "survivors": 46
+    }
+   },
+   "spread | lost 0": {
+    "lost": 0,
+    "hottest": 1,
+    "a_first": 21.177777777777777,
+    "MB_per_parent": 82.01764048808889,
+    "need_GB_s": 5.314743103628159,
+    "need_GB_s_upper": 5.396760744116248,
+    "headroom_MB_upper": 9.167769846257627,
+    "evidence_MB_per_page_tolerated": 2.8630481123841007,
+    "evidence_MB_per_page_tolerated_upper": 2.482069506671454,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 1,
+    "geometry": {
+     "turns": 90,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 45
+    }
+   },
+   "spread | lost 10": {
+    "lost": 10,
+    "hottest": 0,
+    "a_first": 21.177777777777777,
+    "MB_per_parent": 82.01764048808889,
+    "need_GB_s": 5.314743103628159,
+    "need_GB_s_upper": 5.396760744116248,
+    "headroom_MB_upper": 9.167769846257627,
+    "evidence_MB_per_page_tolerated": 2.8630481123841007,
+    "evidence_MB_per_page_tolerated_upper": 2.482069506671454,
+    "hottest_evidence_owner": 2,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 90,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 45
+    }
+   },
+   "spread | lost 23": {
+    "lost": 23,
+    "hottest": 0,
+    "a_first": 21.177777777777777,
+    "MB_per_parent": 82.01764048808889,
+    "need_GB_s": 5.314743103628159,
+    "need_GB_s_upper": 5.396760744116248,
+    "headroom_MB_upper": 9.167769846257627,
+    "evidence_MB_per_page_tolerated": 2.8630481123841007,
+    "evidence_MB_per_page_tolerated_upper": 2.482069506671454,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 90,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 45
+    }
+   },
+   "spread | lost 30": {
+    "lost": 30,
+    "hottest": 0,
+    "a_first": 21.177777777777777,
+    "MB_per_parent": 82.01764048808889,
+    "need_GB_s": 5.314743103628159,
+    "need_GB_s_upper": 5.396760744116248,
+    "headroom_MB_upper": 9.167769846257627,
+    "evidence_MB_per_page_tolerated": 2.8630481123841007,
+    "evidence_MB_per_page_tolerated_upper": 2.482069506671454,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 90,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 45
+    }
+   },
+   "spread | worst": {
+    "lost": 0,
+    "hottest": 1,
+    "a_first": 21.177777777777777,
+    "MB_per_parent": 82.01764048808889,
+    "need_GB_s": 5.314743103628159,
+    "need_GB_s_upper": 5.396760744116248,
+    "headroom_MB_upper": 9.167769846257627,
+    "evidence_MB_per_page_tolerated": 2.8630481123841007,
+    "evidence_MB_per_page_tolerated_upper": 2.482069506671454,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 1,
+    "geometry": {
+     "turns": 90,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 45
+    }
+   }
+  },
+  "54 Q+3 46 40% | served": {
+   "C0 | lost None": {
+    "lost": null,
+    "hottest": 0,
+    "a_first": 21.0,
+    "MB_per_parent": 82.55763983341448,
+    "need_GB_s": 5.3497350612052585,
+    "need_GB_s_upper": 5.432292701038673,
+    "headroom_MB_upper": 8.62777050093203,
+    "evidence_MB_per_page_tolerated": 2.84622320818355,
+    "evidence_MB_per_page_tolerated_upper": 2.447102764103635,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42
+     ],
+     "survivors": 46
+    }
+   },
+   "C0 | lost 0": {
+    "lost": 0,
+    "hottest": 23,
+    "a_first": 22.0,
+    "MB_per_parent": 86.48895601595802,
+    "need_GB_s": 5.604484349834079,
+    "need_GB_s_upper": 5.690973305850038,
+    "headroom_MB_upper": 4.69645431838849,
+    "evidence_MB_per_page_tolerated": 1.731180255218077,
+    "evidence_MB_per_page_tolerated_upper": 1.3320598111381623,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 23,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42,
+      43,
+      44
+     ],
+     "survivors": 45
+    }
+   },
+   "C0 | lost 10": {
+    "lost": 10,
+    "hottest": 23,
+    "a_first": 22.0,
+    "MB_per_parent": 86.48895601595802,
+    "need_GB_s": 5.604484349834079,
+    "need_GB_s_upper": 5.690973305850038,
+    "headroom_MB_upper": 4.69645431838849,
+    "evidence_MB_per_page_tolerated": 1.731180255218077,
+    "evidence_MB_per_page_tolerated_upper": 1.3320598111381623,
+    "hottest_evidence_owner": 2,
+    "hottest_first_owner": 23,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42,
+      43,
+      44
+     ],
+     "survivors": 45
+    }
+   },
+   "C0 | lost 23": {
+    "lost": 23,
+    "hottest": 0,
+    "a_first": 22.0,
+    "MB_per_parent": 86.48895601595802,
+    "need_GB_s": 5.604484349834079,
+    "need_GB_s_upper": 5.690973305850038,
+    "headroom_MB_upper": 4.69645431838849,
+    "evidence_MB_per_page_tolerated": 1.731180255218077,
+    "evidence_MB_per_page_tolerated_upper": 1.3320598111381623,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42,
+      43,
+      44
+     ],
+     "survivors": 45
+    }
+   },
+   "C0 | lost 30": {
+    "lost": 30,
+    "hottest": 0,
+    "a_first": 22.0,
+    "MB_per_parent": 86.48895601595802,
+    "need_GB_s": 5.604484349834079,
+    "need_GB_s_upper": 5.690973305850038,
+    "headroom_MB_upper": 4.69645431838849,
+    "evidence_MB_per_page_tolerated": 1.6524902436172575,
+    "evidence_MB_per_page_tolerated_upper": 1.2715116379046112,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42,
+      43,
+      44
+     ],
+     "survivors": 45
+    }
+   },
+   "C0 | worst": {
+    "lost": 0,
+    "hottest": 23,
+    "a_first": 22.0,
+    "MB_per_parent": 86.48895601595802,
+    "need_GB_s": 5.604484349834079,
+    "need_GB_s_upper": 5.690973305850038,
+    "headroom_MB_upper": 4.69645431838849,
+    "evidence_MB_per_page_tolerated": 1.731180255218077,
+    "evidence_MB_per_page_tolerated_upper": 1.3320598111381623,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 23,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42,
+      43,
+      44
+     ],
+     "survivors": 45
+    }
+   },
+   "spread | lost None": {
+    "lost": null,
+    "hottest": 0,
+    "a_first": 21.0,
+    "MB_per_parent": 82.55763983341448,
+    "need_GB_s": 5.3497350612052585,
+    "need_GB_s_upper": 5.432292701038673,
+    "headroom_MB_upper": 8.62777050093203,
+    "evidence_MB_per_page_tolerated": 2.84622320818355,
+    "evidence_MB_per_page_tolerated_upper": 2.447102764103635,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42
+     ],
+     "survivors": 46
+    }
+   },
+   "spread | lost 0": {
+    "lost": 0,
+    "hottest": 1,
+    "a_first": 21.177777777777777,
+    "MB_per_parent": 83.25654048808889,
+    "need_GB_s": 5.39502382362816,
+    "need_GB_s_upper": 5.478280364116248,
+    "headroom_MB_upper": 7.928869846257626,
+    "evidence_MB_per_page_tolerated": 2.5276300157931915,
+    "evidence_MB_per_page_tolerated_upper": 2.146651410080545,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 1,
+    "geometry": {
+     "turns": 90,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 45
+    }
+   },
+   "spread | lost 10": {
+    "lost": 10,
+    "hottest": 0,
+    "a_first": 21.177777777777777,
+    "MB_per_parent": 83.25654048808889,
+    "need_GB_s": 5.39502382362816,
+    "need_GB_s_upper": 5.478280364116248,
+    "headroom_MB_upper": 7.928869846257626,
+    "evidence_MB_per_page_tolerated": 2.5276300157931915,
+    "evidence_MB_per_page_tolerated_upper": 2.146651410080545,
+    "hottest_evidence_owner": 2,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 90,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 45
+    }
+   },
+   "spread | lost 23": {
+    "lost": 23,
+    "hottest": 0,
+    "a_first": 21.177777777777777,
+    "MB_per_parent": 83.25654048808889,
+    "need_GB_s": 5.39502382362816,
+    "need_GB_s_upper": 5.478280364116248,
+    "headroom_MB_upper": 7.928869846257626,
+    "evidence_MB_per_page_tolerated": 2.5276300157931915,
+    "evidence_MB_per_page_tolerated_upper": 2.146651410080545,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 90,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 45
+    }
+   },
+   "spread | lost 30": {
+    "lost": 30,
+    "hottest": 0,
+    "a_first": 21.177777777777777,
+    "MB_per_parent": 83.25654048808889,
+    "need_GB_s": 5.39502382362816,
+    "need_GB_s_upper": 5.478280364116248,
+    "headroom_MB_upper": 7.928869846257626,
+    "evidence_MB_per_page_tolerated": 2.5276300157931915,
+    "evidence_MB_per_page_tolerated_upper": 2.146651410080545,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 90,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 45
+    }
+   },
+   "spread | worst": {
+    "lost": 0,
+    "hottest": 1,
+    "a_first": 21.177777777777777,
+    "MB_per_parent": 83.25654048808889,
+    "need_GB_s": 5.39502382362816,
+    "need_GB_s_upper": 5.478280364116248,
+    "headroom_MB_upper": 7.928869846257626,
+    "evidence_MB_per_page_tolerated": 2.5276300157931915,
+    "evidence_MB_per_page_tolerated_upper": 2.146651410080545,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 1,
+    "geometry": {
+     "turns": 90,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 45
+    }
+   }
+  },
+  "56 Q+3 46 40% | direct": {
+   "C0 | lost None": {
+    "lost": null,
+    "hottest": 0,
+    "a_first": 21.0,
+    "MB_per_parent": 81.32913983341449,
+    "need_GB_s": 5.4653181968054545,
+    "need_GB_s_upper": 5.546647336638868,
+    "headroom_MB_upper": 6.647399756028321,
+    "evidence_MB_per_page_tolerated": 2.2567307895957414,
+    "evidence_MB_per_page_tolerated_upper": 1.885408323659221,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42
+     ],
+     "survivors": 46
+    }
+   },
+   "C0 | lost 0": {
+    "lost": 0,
+    "hottest": 23,
+    "a_first": 22.0,
+    "MB_per_parent": 85.20195601595803,
+    "need_GB_s": 5.72557144427238,
+    "need_GB_s_upper": 5.810773400288338,
+    "headroom_MB_upper": 2.774583573484776,
+    "evidence_MB_per_page_tolerated": 1.1582802473445526,
+    "evidence_MB_per_page_tolerated_upper": 0.7869577814080322,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 23,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42,
+      43,
+      44
+     ],
+     "survivors": 45
+    }
+   },
+   "C0 | lost 10": {
+    "lost": 10,
+    "hottest": 23,
+    "a_first": 22.0,
+    "MB_per_parent": 85.20195601595803,
+    "need_GB_s": 5.72557144427238,
+    "need_GB_s_upper": 5.810773400288338,
+    "headroom_MB_upper": 2.774583573484776,
+    "evidence_MB_per_page_tolerated": 1.1582802473445526,
+    "evidence_MB_per_page_tolerated_upper": 0.7869577814080322,
+    "hottest_evidence_owner": 2,
+    "hottest_first_owner": 23,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42,
+      43,
+      44
+     ],
+     "survivors": 45
+    }
+   },
+   "C0 | lost 23": {
+    "lost": 23,
+    "hottest": 0,
+    "a_first": 22.0,
+    "MB_per_parent": 85.20195601595803,
+    "need_GB_s": 5.72557144427238,
+    "need_GB_s_upper": 5.810773400288338,
+    "headroom_MB_upper": 2.774583573484776,
+    "evidence_MB_per_page_tolerated": 1.1582802473445526,
+    "evidence_MB_per_page_tolerated_upper": 0.7869577814080322,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42,
+      43,
+      44
+     ],
+     "survivors": 45
+    }
+   },
+   "C0 | lost 30": {
+    "lost": 30,
+    "hottest": 0,
+    "a_first": 22.0,
+    "MB_per_parent": 85.20195601595803,
+    "need_GB_s": 5.72557144427238,
+    "need_GB_s_upper": 5.810773400288338,
+    "headroom_MB_upper": 2.774583573484776,
+    "evidence_MB_per_page_tolerated": 1.105631145192529,
+    "evidence_MB_per_page_tolerated_upper": 0.7511869731622135,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42,
+      43,
+      44
+     ],
+     "survivors": 45
+    }
+   },
+   "C0 | worst": {
+    "lost": 0,
+    "hottest": 23,
+    "a_first": 22.0,
+    "MB_per_parent": 85.20195601595803,
+    "need_GB_s": 5.72557144427238,
+    "need_GB_s_upper": 5.810773400288338,
+    "headroom_MB_upper": 2.774583573484776,
+    "evidence_MB_per_page_tolerated": 1.1582802473445526,
+    "evidence_MB_per_page_tolerated_upper": 0.7869577814080322,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 23,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42,
+      43,
+      44
+     ],
+     "survivors": 45
+    }
+   },
+   "spread | lost None": {
+    "lost": null,
+    "hottest": 0,
+    "a_first": 21.0,
+    "MB_per_parent": 81.32913983341449,
+    "need_GB_s": 5.4653181968054545,
+    "need_GB_s_upper": 5.546647336638868,
+    "headroom_MB_upper": 6.647399756028321,
+    "evidence_MB_per_page_tolerated": 2.2567307895957414,
+    "evidence_MB_per_page_tolerated_upper": 1.885408323659221,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42
+     ],
+     "survivors": 46
+    }
+   },
+   "spread | lost 0": {
+    "lost": 0,
+    "hottest": 1,
+    "a_first": 21.177777777777777,
+    "MB_per_parent": 82.01764048808889,
+    "need_GB_s": 5.511585440799573,
+    "need_GB_s_upper": 5.593603081287663,
+    "headroom_MB_upper": 5.958899101353921,
+    "evidence_MB_per_page_tolerated": 1.9677483889593743,
+    "evidence_MB_per_page_tolerated_upper": 1.613304216929059,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 1,
+    "geometry": {
+     "turns": 90,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 45
+    }
+   },
+   "spread | lost 10": {
+    "lost": 10,
+    "hottest": 0,
+    "a_first": 21.177777777777777,
+    "MB_per_parent": 82.01764048808889,
+    "need_GB_s": 5.511585440799573,
+    "need_GB_s_upper": 5.593603081287663,
+    "headroom_MB_upper": 5.958899101353921,
+    "evidence_MB_per_page_tolerated": 1.9677483889593743,
+    "evidence_MB_per_page_tolerated_upper": 1.613304216929059,
+    "hottest_evidence_owner": 2,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 90,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 45
+    }
+   },
+   "spread | lost 23": {
+    "lost": 23,
+    "hottest": 0,
+    "a_first": 21.177777777777777,
+    "MB_per_parent": 82.01764048808889,
+    "need_GB_s": 5.511585440799573,
+    "need_GB_s_upper": 5.593603081287663,
+    "headroom_MB_upper": 5.958899101353921,
+    "evidence_MB_per_page_tolerated": 1.9677483889593743,
+    "evidence_MB_per_page_tolerated_upper": 1.613304216929059,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 90,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 45
+    }
+   },
+   "spread | lost 30": {
+    "lost": 30,
+    "hottest": 0,
+    "a_first": 21.177777777777777,
+    "MB_per_parent": 82.01764048808889,
+    "need_GB_s": 5.511585440799573,
+    "need_GB_s_upper": 5.593603081287663,
+    "headroom_MB_upper": 5.958899101353921,
+    "evidence_MB_per_page_tolerated": 1.9677483889593743,
+    "evidence_MB_per_page_tolerated_upper": 1.613304216929059,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 90,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 45
+    }
+   },
+   "spread | worst": {
+    "lost": 0,
+    "hottest": 1,
+    "a_first": 21.177777777777777,
+    "MB_per_parent": 82.01764048808889,
+    "need_GB_s": 5.511585440799573,
+    "need_GB_s_upper": 5.593603081287663,
+    "headroom_MB_upper": 5.958899101353921,
+    "evidence_MB_per_page_tolerated": 1.9677483889593743,
+    "evidence_MB_per_page_tolerated_upper": 1.613304216929059,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 1,
+    "geometry": {
+     "turns": 90,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 45
+    }
+   }
+  },
+  "56 Q+3 46 40% | served": {
+   "C0 | lost None": {
+    "lost": null,
+    "hottest": 0,
+    "a_first": 21.0,
+    "MB_per_parent": 82.55763983341448,
+    "need_GB_s": 5.547873396805454,
+    "need_GB_s_upper": 5.630431036638869,
+    "headroom_MB_upper": 5.418899756028324,
+    "evidence_MB_per_page_tolerated": 1.9082901645957426,
+    "evidence_MB_per_page_tolerated_upper": 1.5369676986592222,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42
+     ],
+     "survivors": 46
+    }
+   },
+   "C0 | lost 0": {
+    "lost": 0,
+    "hottest": 23,
+    "a_first": 22.0,
+    "MB_per_parent": 86.48895601595802,
+    "need_GB_s": 5.812057844272379,
+    "need_GB_s_upper": 5.898546800288337,
+    "headroom_MB_upper": 1.487583573484784,
+    "evidence_MB_per_page_tolerated": 0.7932472116302697,
+    "evidence_MB_per_page_tolerated_upper": 0.4219247456937492,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 23,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42,
+      43,
+      44
+     ],
+     "survivors": 45
+    }
+   },
+   "C0 | lost 10": {
+    "lost": 10,
+    "hottest": 23,
+    "a_first": 22.0,
+    "MB_per_parent": 86.48895601595802,
+    "need_GB_s": 5.812057844272379,
+    "need_GB_s_upper": 5.898546800288337,
+    "headroom_MB_upper": 1.487583573484784,
+    "evidence_MB_per_page_tolerated": 0.7932472116302697,
+    "evidence_MB_per_page_tolerated_upper": 0.4219247456937492,
+    "hottest_evidence_owner": 2,
+    "hottest_first_owner": 23,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42,
+      43,
+      44
+     ],
+     "survivors": 45
+    }
+   },
+   "C0 | lost 23": {
+    "lost": 23,
+    "hottest": 0,
+    "a_first": 22.0,
+    "MB_per_parent": 86.48895601595802,
+    "need_GB_s": 5.812057844272379,
+    "need_GB_s_upper": 5.898546800288337,
+    "headroom_MB_upper": 1.487583573484784,
+    "evidence_MB_per_page_tolerated": 0.7932472116302697,
+    "evidence_MB_per_page_tolerated_upper": 0.4219247456937492,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42,
+      43,
+      44
+     ],
+     "survivors": 45
+    }
+   },
+   "C0 | lost 30": {
+    "lost": 30,
+    "hottest": 0,
+    "a_first": 22.0,
+    "MB_per_parent": 86.48895601595802,
+    "need_GB_s": 5.812057844272379,
+    "need_GB_s_upper": 5.898546800288337,
+    "headroom_MB_upper": 1.487583573484784,
+    "evidence_MB_per_page_tolerated": 0.7571905201925312,
+    "evidence_MB_per_page_tolerated_upper": 0.4027463481622157,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42,
+      43,
+      44
+     ],
+     "survivors": 45
+    }
+   },
+   "C0 | worst": {
+    "lost": 0,
+    "hottest": 23,
+    "a_first": 22.0,
+    "MB_per_parent": 86.48895601595802,
+    "need_GB_s": 5.812057844272379,
+    "need_GB_s_upper": 5.898546800288337,
+    "headroom_MB_upper": 1.487583573484784,
+    "evidence_MB_per_page_tolerated": 0.7932472116302697,
+    "evidence_MB_per_page_tolerated_upper": 0.4219247456937492,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 23,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42,
+      43,
+      44
+     ],
+     "survivors": 45
+    }
+   },
+   "spread | lost None": {
+    "lost": null,
+    "hottest": 0,
+    "a_first": 21.0,
+    "MB_per_parent": 82.55763983341448,
+    "need_GB_s": 5.547873396805454,
+    "need_GB_s_upper": 5.630431036638869,
+    "headroom_MB_upper": 5.418899756028324,
+    "evidence_MB_per_page_tolerated": 1.9082901645957426,
+    "evidence_MB_per_page_tolerated_upper": 1.5369676986592222,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42
+     ],
+     "survivors": 46
+    }
+   },
+   "spread | lost 0": {
+    "lost": 0,
+    "hottest": 1,
+    "a_first": 21.177777777777777,
+    "MB_per_parent": 83.25654048808889,
+    "need_GB_s": 5.594839520799574,
+    "need_GB_s_upper": 5.678096061287662,
+    "headroom_MB_upper": 4.71999910135392,
+    "evidence_MB_per_page_tolerated": 1.632330292368465,
+    "evidence_MB_per_page_tolerated_upper": 1.2778861203381495,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 1,
+    "geometry": {
+     "turns": 90,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 45
+    }
+   },
+   "spread | lost 10": {
+    "lost": 10,
+    "hottest": 0,
+    "a_first": 21.177777777777777,
+    "MB_per_parent": 83.25654048808889,
+    "need_GB_s": 5.594839520799574,
+    "need_GB_s_upper": 5.678096061287662,
+    "headroom_MB_upper": 4.71999910135392,
+    "evidence_MB_per_page_tolerated": 1.632330292368465,
+    "evidence_MB_per_page_tolerated_upper": 1.2778861203381495,
+    "hottest_evidence_owner": 2,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 90,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 45
+    }
+   },
+   "spread | lost 23": {
+    "lost": 23,
+    "hottest": 0,
+    "a_first": 21.177777777777777,
+    "MB_per_parent": 83.25654048808889,
+    "need_GB_s": 5.594839520799574,
+    "need_GB_s_upper": 5.678096061287662,
+    "headroom_MB_upper": 4.71999910135392,
+    "evidence_MB_per_page_tolerated": 1.632330292368465,
+    "evidence_MB_per_page_tolerated_upper": 1.2778861203381495,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 90,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 45
+    }
+   },
+   "spread | lost 30": {
+    "lost": 30,
+    "hottest": 0,
+    "a_first": 21.177777777777777,
+    "MB_per_parent": 83.25654048808889,
+    "need_GB_s": 5.594839520799574,
+    "need_GB_s_upper": 5.678096061287662,
+    "headroom_MB_upper": 4.71999910135392,
+    "evidence_MB_per_page_tolerated": 1.632330292368465,
+    "evidence_MB_per_page_tolerated_upper": 1.2778861203381495,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 90,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 45
+    }
+   },
+   "spread | worst": {
+    "lost": 0,
+    "hottest": 1,
+    "a_first": 21.177777777777777,
+    "MB_per_parent": 83.25654048808889,
+    "need_GB_s": 5.594839520799574,
+    "need_GB_s_upper": 5.678096061287662,
+    "headroom_MB_upper": 4.71999910135392,
+    "evidence_MB_per_page_tolerated": 1.632330292368465,
+    "evidence_MB_per_page_tolerated_upper": 1.2778861203381495,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 1,
+    "geometry": {
+     "turns": 90,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 45
+    }
+   }
+  },
+  "58 Q+3 46 40% | direct": {
+   "C0 | lost None": {
+    "lost": null,
+    "hottest": 0,
+    "a_first": 21.0,
+    "MB_per_parent": 81.32913983341449,
+    "need_GB_s": 5.660508132405648,
+    "need_GB_s_upper": 5.741837272239062,
+    "headroom_MB_upper": 3.6566958606365176,
+    "evidence_MB_per_page_tolerated": 1.3834827834967547,
+    "evidence_MB_per_page_tolerated_upper": 1.0371521295198205,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42
+     ],
+     "survivors": 46
+    }
+   },
+   "C0 | lost 0": {
+    "lost": 0,
+    "hottest": 23,
+    "a_first": 22.0,
+    "MB_per_parent": 85.20195601595803,
+    "need_GB_s": 5.930056138710678,
+    "need_GB_s_upper": 6.0152580947266365,
+    "headroom_MB_upper": -0.21612032190702735,
+    "evidence_MB_per_page_tolerated": 0.285032241245566,
+    "evidence_MB_per_page_tolerated_upper": -0.0612984127313681,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 23,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42,
+      43,
+      44
+     ],
+     "survivors": 45
+    }
+   },
+   "C0 | lost 10": {
+    "lost": 10,
+    "hottest": 23,
+    "a_first": 22.0,
+    "MB_per_parent": 85.20195601595803,
+    "need_GB_s": 5.930056138710678,
+    "need_GB_s_upper": 6.0152580947266365,
+    "headroom_MB_upper": -0.21612032190702735,
+    "evidence_MB_per_page_tolerated": 0.285032241245566,
+    "evidence_MB_per_page_tolerated_upper": -0.0612984127313681,
+    "hottest_evidence_owner": 2,
+    "hottest_first_owner": 23,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42,
+      43,
+      44
+     ],
+     "survivors": 45
+    }
+   },
+   "C0 | lost 23": {
+    "lost": 23,
+    "hottest": 0,
+    "a_first": 22.0,
+    "MB_per_parent": 85.20195601595803,
+    "need_GB_s": 5.930056138710678,
+    "need_GB_s_upper": 6.0152580947266365,
+    "headroom_MB_upper": -0.21612032190702735,
+    "evidence_MB_per_page_tolerated": 0.285032241245566,
+    "evidence_MB_per_page_tolerated_upper": -0.0612984127313681,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42,
+      43,
+      44
+     ],
+     "survivors": 45
+    }
+   },
+   "C0 | lost 30": {
+    "lost": 30,
+    "hottest": 0,
+    "a_first": 22.0,
+    "MB_per_parent": 85.20195601595803,
+    "need_GB_s": 5.930056138710678,
+    "need_GB_s_upper": 6.0152580947266365,
+    "headroom_MB_upper": -0.21612032190702735,
+    "evidence_MB_per_page_tolerated": 0.2720762302798588,
+    "evidence_MB_per_page_tolerated_upper": -0.0612984127313681,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42,
+      43,
+      44
+     ],
+     "survivors": 45
+    }
+   },
+   "C0 | worst": {
+    "lost": 0,
+    "hottest": 23,
+    "a_first": 22.0,
+    "MB_per_parent": 85.20195601595803,
+    "need_GB_s": 5.930056138710678,
+    "need_GB_s_upper": 6.0152580947266365,
+    "headroom_MB_upper": -0.21612032190702735,
+    "evidence_MB_per_page_tolerated": 0.285032241245566,
+    "evidence_MB_per_page_tolerated_upper": -0.0612984127313681,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 23,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42,
+      43,
+      44
+     ],
+     "survivors": 45
+    }
+   },
+   "spread | lost None": {
+    "lost": null,
+    "hottest": 0,
+    "a_first": 21.0,
+    "MB_per_parent": 81.32913983341449,
+    "need_GB_s": 5.660508132405648,
+    "need_GB_s_upper": 5.741837272239062,
+    "headroom_MB_upper": 3.6566958606365176,
+    "evidence_MB_per_page_tolerated": 1.3834827834967547,
+    "evidence_MB_per_page_tolerated_upper": 1.0371521295198205,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42
+     ],
+     "survivors": 46
+    }
+   },
+   "spread | lost 0": {
+    "lost": 0,
+    "hottest": 1,
+    "a_first": 21.177777777777777,
+    "MB_per_parent": 82.01764048808889,
+    "need_GB_s": 5.708427777970987,
+    "need_GB_s_upper": 5.790445418459075,
+    "headroom_MB_upper": 2.968195205962118,
+    "evidence_MB_per_page_tolerated": 1.1341934740467041,
+    "evidence_MB_per_page_tolerated_upper": 0.8036051225232667,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 1,
+    "geometry": {
+     "turns": 90,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 45
+    }
+   },
+   "spread | lost 10": {
+    "lost": 10,
+    "hottest": 0,
+    "a_first": 21.177777777777777,
+    "MB_per_parent": 82.01764048808889,
+    "need_GB_s": 5.708427777970987,
+    "need_GB_s_upper": 5.790445418459075,
+    "headroom_MB_upper": 2.968195205962118,
+    "evidence_MB_per_page_tolerated": 1.1341934740467041,
+    "evidence_MB_per_page_tolerated_upper": 0.8036051225232667,
+    "hottest_evidence_owner": 2,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 90,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 45
+    }
+   },
+   "spread | lost 23": {
+    "lost": 23,
+    "hottest": 0,
+    "a_first": 21.177777777777777,
+    "MB_per_parent": 82.01764048808889,
+    "need_GB_s": 5.708427777970987,
+    "need_GB_s_upper": 5.790445418459075,
+    "headroom_MB_upper": 2.968195205962118,
+    "evidence_MB_per_page_tolerated": 1.1341934740467041,
+    "evidence_MB_per_page_tolerated_upper": 0.8036051225232667,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 90,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 45
+    }
+   },
+   "spread | lost 30": {
+    "lost": 30,
+    "hottest": 0,
+    "a_first": 21.177777777777777,
+    "MB_per_parent": 82.01764048808889,
+    "need_GB_s": 5.708427777970987,
+    "need_GB_s_upper": 5.790445418459075,
+    "headroom_MB_upper": 2.968195205962118,
+    "evidence_MB_per_page_tolerated": 1.1341934740467041,
+    "evidence_MB_per_page_tolerated_upper": 0.8036051225232667,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 90,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 45
+    }
+   },
+   "spread | worst": {
+    "lost": 0,
+    "hottest": 1,
+    "a_first": 21.177777777777777,
+    "MB_per_parent": 82.01764048808889,
+    "need_GB_s": 5.708427777970987,
+    "need_GB_s_upper": 5.790445418459075,
+    "headroom_MB_upper": 2.968195205962118,
+    "evidence_MB_per_page_tolerated": 1.1341934740467041,
+    "evidence_MB_per_page_tolerated_upper": 0.8036051225232667,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 1,
+    "geometry": {
+     "turns": 90,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 45
+    }
+   }
+  },
+  "58 Q+3 46 40% | served": {
+   "C0 | lost None": {
+    "lost": null,
+    "hottest": 0,
+    "a_first": 21.0,
+    "MB_per_parent": 82.55763983341448,
+    "need_GB_s": 5.746011732405647,
+    "need_GB_s_upper": 5.828569372239063,
+    "headroom_MB_upper": 2.428195860636521,
+    "evidence_MB_per_page_tolerated": 1.035042158496756,
+    "evidence_MB_per_page_tolerated_upper": 0.6887115045198219,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42
+     ],
+     "survivors": 46
+    }
+   },
+   "C0 | lost 0": {
+    "lost": 0,
+    "hottest": 23,
+    "a_first": 22.0,
+    "MB_per_parent": 86.48895601595802,
+    "need_GB_s": 6.019631338710679,
+    "need_GB_s_upper": 6.106120294726636,
+    "headroom_MB_upper": -1.5031203219070193,
+    "evidence_MB_per_page_tolerated": -0.08000079446871698,
+    "evidence_MB_per_page_tolerated_upper": -0.4263314484456511,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 23,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42,
+      43,
+      44
+     ],
+     "survivors": 45
+    }
+   },
+   "C0 | lost 10": {
+    "lost": 10,
+    "hottest": 23,
+    "a_first": 22.0,
+    "MB_per_parent": 86.48895601595802,
+    "need_GB_s": 6.019631338710679,
+    "need_GB_s_upper": 6.106120294726636,
+    "headroom_MB_upper": -1.5031203219070193,
+    "evidence_MB_per_page_tolerated": -0.08000079446871698,
+    "evidence_MB_per_page_tolerated_upper": -0.4263314484456511,
+    "hottest_evidence_owner": 2,
+    "hottest_first_owner": 23,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42,
+      43,
+      44
+     ],
+     "survivors": 45
+    }
+   },
+   "C0 | lost 23": {
+    "lost": 23,
+    "hottest": 0,
+    "a_first": 22.0,
+    "MB_per_parent": 86.48895601595802,
+    "need_GB_s": 6.019631338710679,
+    "need_GB_s_upper": 6.106120294726636,
+    "headroom_MB_upper": -1.5031203219070193,
+    "evidence_MB_per_page_tolerated": -0.08000079446871698,
+    "evidence_MB_per_page_tolerated_upper": -0.4263314484456511,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42,
+      43,
+      44
+     ],
+     "survivors": 45
+    }
+   },
+   "C0 | lost 30": {
+    "lost": 30,
+    "hottest": 0,
+    "a_first": 22.0,
+    "MB_per_parent": 86.48895601595802,
+    "need_GB_s": 6.019631338710679,
+    "need_GB_s_upper": 6.106120294726636,
+    "headroom_MB_upper": -1.5031203219070193,
+    "evidence_MB_per_page_tolerated": -0.08000079446871698,
+    "evidence_MB_per_page_tolerated_upper": -0.4263314484456511,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42,
+      43,
+      44
+     ],
+     "survivors": 45
+    }
+   },
+   "C0 | worst": {
+    "lost": 0,
+    "hottest": 23,
+    "a_first": 22.0,
+    "MB_per_parent": 86.48895601595802,
+    "need_GB_s": 6.019631338710679,
+    "need_GB_s_upper": 6.106120294726636,
+    "headroom_MB_upper": -1.5031203219070193,
+    "evidence_MB_per_page_tolerated": -0.08000079446871698,
+    "evidence_MB_per_page_tolerated_upper": -0.4263314484456511,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 23,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42,
+      43,
+      44
+     ],
+     "survivors": 45
+    }
+   },
+   "spread | lost None": {
+    "lost": null,
+    "hottest": 0,
+    "a_first": 21.0,
+    "MB_per_parent": 82.55763983341448,
+    "need_GB_s": 5.746011732405647,
+    "need_GB_s_upper": 5.828569372239063,
+    "headroom_MB_upper": 2.428195860636521,
+    "evidence_MB_per_page_tolerated": 1.035042158496756,
+    "evidence_MB_per_page_tolerated_upper": 0.6887115045198219,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42
+     ],
+     "survivors": 46
+    }
+   },
+   "spread | lost 0": {
+    "lost": 0,
+    "hottest": 1,
+    "a_first": 21.177777777777777,
+    "MB_per_parent": 83.25654048808889,
+    "need_GB_s": 5.794655217970986,
+    "need_GB_s_upper": 5.877911758459075,
+    "headroom_MB_upper": 1.7292952059621172,
+    "evidence_MB_per_page_tolerated": 0.7987753774557949,
+    "evidence_MB_per_page_tolerated_upper": 0.46818702593235734,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 1,
+    "geometry": {
+     "turns": 90,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 45
+    }
+   },
+   "spread | lost 10": {
+    "lost": 10,
+    "hottest": 0,
+    "a_first": 21.177777777777777,
+    "MB_per_parent": 83.25654048808889,
+    "need_GB_s": 5.794655217970986,
+    "need_GB_s_upper": 5.877911758459075,
+    "headroom_MB_upper": 1.7292952059621172,
+    "evidence_MB_per_page_tolerated": 0.7987753774557949,
+    "evidence_MB_per_page_tolerated_upper": 0.46818702593235734,
+    "hottest_evidence_owner": 2,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 90,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 45
+    }
+   },
+   "spread | lost 23": {
+    "lost": 23,
+    "hottest": 0,
+    "a_first": 21.177777777777777,
+    "MB_per_parent": 83.25654048808889,
+    "need_GB_s": 5.794655217970986,
+    "need_GB_s_upper": 5.877911758459075,
+    "headroom_MB_upper": 1.7292952059621172,
+    "evidence_MB_per_page_tolerated": 0.7987753774557949,
+    "evidence_MB_per_page_tolerated_upper": 0.46818702593235734,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 90,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 45
+    }
+   },
+   "spread | lost 30": {
+    "lost": 30,
+    "hottest": 0,
+    "a_first": 21.177777777777777,
+    "MB_per_parent": 83.25654048808889,
+    "need_GB_s": 5.794655217970986,
+    "need_GB_s_upper": 5.877911758459075,
+    "headroom_MB_upper": 1.7292952059621172,
+    "evidence_MB_per_page_tolerated": 0.7987753774557949,
+    "evidence_MB_per_page_tolerated_upper": 0.46818702593235734,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 90,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 45
+    }
+   },
+   "spread | worst": {
+    "lost": 0,
+    "hottest": 1,
+    "a_first": 21.177777777777777,
+    "MB_per_parent": 83.25654048808889,
+    "need_GB_s": 5.794655217970986,
+    "need_GB_s_upper": 5.877911758459075,
+    "headroom_MB_upper": 1.7292952059621172,
+    "evidence_MB_per_page_tolerated": 0.7987753774557949,
+    "evidence_MB_per_page_tolerated_upper": 0.46818702593235734,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 1,
+    "geometry": {
+     "turns": 90,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 45
+    }
+   }
+  },
+  "60 Q+3 46 40% | direct": {
+   "C0 | lost None": {
+    "lost": null,
+    "hottest": 0,
+    "a_first": 21.0,
+    "MB_per_parent": 81.32913983341449,
+    "need_GB_s": 5.855698068005843,
+    "need_GB_s_upper": 5.937027207839257,
+    "headroom_MB_upper": 0.8626409885033155,
+    "evidence_MB_per_page_tolerated": 0.5684513111376945,
+    "evidence_MB_per_page_tolerated_upper": 0.24467168513204127,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42
+     ],
+     "survivors": 46
+    }
+   },
+   "C0 | lost 0": {
+    "lost": 0,
+    "hottest": 23,
+    "a_first": 22.0,
+    "MB_per_parent": 85.20195601595803,
+    "need_GB_s": 6.134540833148978,
+    "need_GB_s_upper": 6.219742789164937,
+    "headroom_MB_upper": -3.0101751940402295,
+    "evidence_MB_per_page_tolerated": -0.5299992311134942,
+    "evidence_MB_per_page_tolerated_upper": -0.8537788571191474,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 23,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42,
+      43,
+      44
+     ],
+     "survivors": 45
+    }
+   },
+   "C0 | lost 10": {
+    "lost": 10,
+    "hottest": 23,
+    "a_first": 22.0,
+    "MB_per_parent": 85.20195601595803,
+    "need_GB_s": 6.134540833148978,
+    "need_GB_s_upper": 6.219742789164937,
+    "headroom_MB_upper": -3.0101751940402295,
+    "evidence_MB_per_page_tolerated": -0.5299992311134942,
+    "evidence_MB_per_page_tolerated_upper": -0.8537788571191474,
+    "hottest_evidence_owner": 2,
+    "hottest_first_owner": 23,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42,
+      43,
+      44
+     ],
+     "survivors": 45
+    }
+   },
+   "C0 | lost 23": {
+    "lost": 23,
+    "hottest": 0,
+    "a_first": 22.0,
+    "MB_per_parent": 85.20195601595803,
+    "need_GB_s": 6.134540833148978,
+    "need_GB_s_upper": 6.219742789164937,
+    "headroom_MB_upper": -3.0101751940402295,
+    "evidence_MB_per_page_tolerated": -0.5299992311134942,
+    "evidence_MB_per_page_tolerated_upper": -0.8537788571191474,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42,
+      43,
+      44
+     ],
+     "survivors": 45
+    }
+   },
+   "C0 | lost 30": {
+    "lost": 30,
+    "hottest": 0,
+    "a_first": 22.0,
+    "MB_per_parent": 85.20195601595803,
+    "need_GB_s": 6.134540833148978,
+    "need_GB_s_upper": 6.219742789164937,
+    "headroom_MB_upper": -3.0101751940402295,
+    "evidence_MB_per_page_tolerated": -0.5299992311134942,
+    "evidence_MB_per_page_tolerated_upper": -0.8537788571191474,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42,
+      43,
+      44
+     ],
+     "survivors": 45
+    }
+   },
+   "C0 | worst": {
+    "lost": 0,
+    "hottest": 23,
+    "a_first": 22.0,
+    "MB_per_parent": 85.20195601595803,
+    "need_GB_s": 6.134540833148978,
+    "need_GB_s_upper": 6.219742789164937,
+    "headroom_MB_upper": -3.0101751940402295,
+    "evidence_MB_per_page_tolerated": -0.5299992311134942,
+    "evidence_MB_per_page_tolerated_upper": -0.8537788571191474,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 23,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42,
+      43,
+      44
+     ],
+     "survivors": 45
+    }
+   },
+   "spread | lost None": {
+    "lost": null,
+    "hottest": 0,
+    "a_first": 21.0,
+    "MB_per_parent": 81.32913983341449,
+    "need_GB_s": 5.855698068005843,
+    "need_GB_s_upper": 5.937027207839257,
+    "headroom_MB_upper": 0.8626409885033155,
+    "evidence_MB_per_page_tolerated": 0.5684513111376945,
+    "evidence_MB_per_page_tolerated_upper": 0.24467168513204127,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42
+     ],
+     "survivors": 46
+    }
+   },
+   "spread | lost 0": {
+    "lost": 0,
+    "hottest": 1,
+    "a_first": 21.177777777777777,
+    "MB_per_parent": 82.01764048808889,
+    "need_GB_s": 5.905270115142399,
+    "need_GB_s_upper": 5.987287755630488,
+    "headroom_MB_upper": 0.17414033382891603,
+    "evidence_MB_per_page_tolerated": 0.35620888679487306,
+    "evidence_MB_per_page_tolerated_upper": 0.04714651651674914,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 1,
+    "geometry": {
+     "turns": 90,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 45
+    }
+   },
+   "spread | lost 10": {
+    "lost": 10,
+    "hottest": 0,
+    "a_first": 21.177777777777777,
+    "MB_per_parent": 82.01764048808889,
+    "need_GB_s": 5.905270115142399,
+    "need_GB_s_upper": 5.987287755630488,
+    "headroom_MB_upper": 0.17414033382891603,
+    "evidence_MB_per_page_tolerated": 0.35620888679487306,
+    "evidence_MB_per_page_tolerated_upper": 0.04714651651674914,
+    "hottest_evidence_owner": 2,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 90,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 45
+    }
+   },
+   "spread | lost 23": {
+    "lost": 23,
+    "hottest": 0,
+    "a_first": 21.177777777777777,
+    "MB_per_parent": 82.01764048808889,
+    "need_GB_s": 5.905270115142399,
+    "need_GB_s_upper": 5.987287755630488,
+    "headroom_MB_upper": 0.17414033382891603,
+    "evidence_MB_per_page_tolerated": 0.35620888679487306,
+    "evidence_MB_per_page_tolerated_upper": 0.04714651651674914,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 90,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 45
+    }
+   },
+   "spread | lost 30": {
+    "lost": 30,
+    "hottest": 0,
+    "a_first": 21.177777777777777,
+    "MB_per_parent": 82.01764048808889,
+    "need_GB_s": 5.905270115142399,
+    "need_GB_s_upper": 5.987287755630488,
+    "headroom_MB_upper": 0.17414033382891603,
+    "evidence_MB_per_page_tolerated": 0.35620888679487306,
+    "evidence_MB_per_page_tolerated_upper": 0.04714651651674914,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 90,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 45
+    }
+   },
+   "spread | worst": {
+    "lost": 0,
+    "hottest": 1,
+    "a_first": 21.177777777777777,
+    "MB_per_parent": 82.01764048808889,
+    "need_GB_s": 5.905270115142399,
+    "need_GB_s_upper": 5.987287755630488,
+    "headroom_MB_upper": 0.17414033382891603,
+    "evidence_MB_per_page_tolerated": 0.35620888679487306,
+    "evidence_MB_per_page_tolerated_upper": 0.04714651651674914,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 1,
+    "geometry": {
+     "turns": 90,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 45
+    }
+   }
+  },
+  "60 Q+3 46 40% | served": {
+   "C0 | lost None": {
+    "lost": null,
+    "hottest": 0,
+    "a_first": 21.0,
+    "MB_per_parent": 82.55763983341448,
+    "need_GB_s": 5.944150068005842,
+    "need_GB_s_upper": 6.0267077078392575,
+    "headroom_MB_upper": -0.3658590114966813,
+    "evidence_MB_per_page_tolerated": 0.2200106861376958,
+    "evidence_MB_per_page_tolerated_upper": -0.1037689398679574,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42
+     ],
+     "survivors": 46
+    }
+   },
+   "C0 | lost 0": {
+    "lost": 0,
+    "hottest": 23,
+    "a_first": 22.0,
+    "MB_per_parent": 86.48895601595802,
+    "need_GB_s": 6.227204833148978,
+    "need_GB_s_upper": 6.313693789164936,
+    "headroom_MB_upper": -4.297175194040221,
+    "evidence_MB_per_page_tolerated": -0.8950322668277771,
+    "evidence_MB_per_page_tolerated_upper": -1.2188118928334304,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 23,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42,
+      43,
+      44
+     ],
+     "survivors": 45
+    }
+   },
+   "C0 | lost 10": {
+    "lost": 10,
+    "hottest": 23,
+    "a_first": 22.0,
+    "MB_per_parent": 86.48895601595802,
+    "need_GB_s": 6.227204833148978,
+    "need_GB_s_upper": 6.313693789164936,
+    "headroom_MB_upper": -4.297175194040221,
+    "evidence_MB_per_page_tolerated": -0.8950322668277771,
+    "evidence_MB_per_page_tolerated_upper": -1.2188118928334304,
+    "hottest_evidence_owner": 2,
+    "hottest_first_owner": 23,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42,
+      43,
+      44
+     ],
+     "survivors": 45
+    }
+   },
+   "C0 | lost 23": {
+    "lost": 23,
+    "hottest": 0,
+    "a_first": 22.0,
+    "MB_per_parent": 86.48895601595802,
+    "need_GB_s": 6.227204833148978,
+    "need_GB_s_upper": 6.313693789164936,
+    "headroom_MB_upper": -4.297175194040221,
+    "evidence_MB_per_page_tolerated": -0.8950322668277771,
+    "evidence_MB_per_page_tolerated_upper": -1.2188118928334304,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42,
+      43,
+      44
+     ],
+     "survivors": 45
+    }
+   },
+   "C0 | lost 30": {
+    "lost": 30,
+    "hottest": 0,
+    "a_first": 22.0,
+    "MB_per_parent": 86.48895601595802,
+    "need_GB_s": 6.227204833148978,
+    "need_GB_s_upper": 6.313693789164936,
+    "headroom_MB_upper": -4.297175194040221,
+    "evidence_MB_per_page_tolerated": -0.8950322668277771,
+    "evidence_MB_per_page_tolerated_upper": -1.2188118928334304,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42,
+      43,
+      44
+     ],
+     "survivors": 45
+    }
+   },
+   "C0 | worst": {
+    "lost": 0,
+    "hottest": 23,
+    "a_first": 22.0,
+    "MB_per_parent": 86.48895601595802,
+    "need_GB_s": 6.227204833148978,
+    "need_GB_s_upper": 6.313693789164936,
+    "headroom_MB_upper": -4.297175194040221,
+    "evidence_MB_per_page_tolerated": -0.8950322668277771,
+    "evidence_MB_per_page_tolerated_upper": -1.2188118928334304,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 23,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42,
+      43,
+      44
+     ],
+     "survivors": 45
+    }
+   },
+   "spread | lost None": {
+    "lost": null,
+    "hottest": 0,
+    "a_first": 21.0,
+    "MB_per_parent": 82.55763983341448,
+    "need_GB_s": 5.944150068005842,
+    "need_GB_s_upper": 6.0267077078392575,
+    "headroom_MB_upper": -0.3658590114966813,
+    "evidence_MB_per_page_tolerated": 0.2200106861376958,
+    "evidence_MB_per_page_tolerated_upper": -0.1037689398679574,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 2,
+     "calls_per_survivor": [
+      41,
+      42
+     ],
+     "survivors": 46
+    }
+   },
+   "spread | lost 0": {
+    "lost": 0,
+    "hottest": 1,
+    "a_first": 21.177777777777777,
+    "MB_per_parent": 83.25654048808889,
+    "need_GB_s": 5.9944709151424,
+    "need_GB_s_upper": 6.077727455630489,
+    "headroom_MB_upper": -1.064759666171085,
+    "evidence_MB_per_page_tolerated": 0.020790790203963676,
+    "evidence_MB_per_page_tolerated_upper": -0.31709873808157674,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 1,
+    "geometry": {
+     "turns": 90,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 45
+    }
+   },
+   "spread | lost 10": {
+    "lost": 10,
+    "hottest": 0,
+    "a_first": 21.177777777777777,
+    "MB_per_parent": 83.25654048808889,
+    "need_GB_s": 5.9944709151424,
+    "need_GB_s_upper": 6.077727455630489,
+    "headroom_MB_upper": -1.064759666171085,
+    "evidence_MB_per_page_tolerated": 0.020790790203963676,
+    "evidence_MB_per_page_tolerated_upper": -0.31709873808157674,
+    "hottest_evidence_owner": 2,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 90,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 45
+    }
+   },
+   "spread | lost 23": {
+    "lost": 23,
+    "hottest": 0,
+    "a_first": 21.177777777777777,
+    "MB_per_parent": 83.25654048808889,
+    "need_GB_s": 5.9944709151424,
+    "need_GB_s_upper": 6.077727455630489,
+    "headroom_MB_upper": -1.064759666171085,
+    "evidence_MB_per_page_tolerated": 0.020790790203963676,
+    "evidence_MB_per_page_tolerated_upper": -0.31709873808157674,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 90,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 45
+    }
+   },
+   "spread | lost 30": {
+    "lost": 30,
+    "hottest": 0,
+    "a_first": 21.177777777777777,
+    "MB_per_parent": 83.25654048808889,
+    "need_GB_s": 5.9944709151424,
+    "need_GB_s_upper": 6.077727455630489,
+    "headroom_MB_upper": -1.064759666171085,
+    "evidence_MB_per_page_tolerated": 0.020790790203963676,
+    "evidence_MB_per_page_tolerated_upper": -0.31709873808157674,
+    "hottest_evidence_owner": 0,
+    "hottest_first_owner": 0,
+    "geometry": {
+     "turns": 90,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 45
+    }
+   },
+   "spread | worst": {
+    "lost": 0,
+    "hottest": 1,
+    "a_first": 21.177777777777777,
+    "MB_per_parent": 83.25654048808889,
+    "need_GB_s": 5.9944709151424,
+    "need_GB_s_upper": 6.077727455630489,
+    "headroom_MB_upper": -1.064759666171085,
+    "evidence_MB_per_page_tolerated": 0.020790790203963676,
+    "evidence_MB_per_page_tolerated_upper": -0.31709873808157674,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 1,
+    "geometry": {
+     "turns": 90,
+     "calls_per_survivor": [
+      1906
+     ],
+     "survivors": 45
+    }
+   }
+  }
+ },
+ "sensitivity_75Q_46": {
+  "repairs0": {
+   "C0 | worst": {
+    "need_GB_s": 6.0588000000000015,
+    "need_GB_s_upper": 6.126120000000001,
+    "headroom_MB_upper": -1.3859340659340802,
+    "evidence_MB_per_page_tolerated": -0.18530555555555608,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 23
+   },
+   "spread | worst": {
+    "need_GB_s": 5.83236,
+    "need_GB_s_upper": 5.897164,
+    "headroom_MB_upper": 1.1300659340659251,
+    "evidence_MB_per_page_tolerated": 0.504295833333334,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 1
+   }
+  },
+  "repairs80": {
+   "C0 | worst": {
+    "need_GB_s": 6.175626000251836,
+    "need_GB_s_upper": 6.244244066921302,
+    "headroom_MB_upper": -2.684000735398925,
+    "evidence_MB_per_page_tolerated": -0.5534774412698404,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 23
+   },
+   "spread | worst": {
+    "need_GB_s": 5.944819776,
+    "need_GB_s_upper": 6.0108733290666665,
+    "headroom_MB_upper": -0.11948713260073873,
+    "evidence_MB_per_page_tolerated": 0.1659935400000015,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 1
+   }
+  },
+  "gbps3": {
+   "C0 | worst": {
+    "need_GB_s": 6.117213000125918,
+    "need_GB_s_upper": 6.185182033460651,
+    "headroom_MB_upper": -35.002000367699466,
+    "evidence_MB_per_page_tolerated": -9.854898321666683,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 23
+   },
+   "spread | worst": {
+    "need_GB_s": 5.888589888,
+    "need_GB_s_upper": 5.954018664533334,
+    "headroom_MB_upper": -32.46174356630037,
+    "evidence_MB_per_page_tolerated": -9.558424178000015,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 1
+   }
+  },
+  "gbps4.5": {
+   "C0 | worst": {
+    "need_GB_s": 6.117213000125918,
+    "need_GB_s_upper": 6.185182033460651,
+    "headroom_MB_upper": -18.518483884182977,
+    "evidence_MB_per_page_tolerated": -5.096574038095234,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 23
+   },
+   "spread | worst": {
+    "need_GB_s": 5.888589888,
+    "need_GB_s_upper": 5.954018664533334,
+    "headroom_MB_upper": -15.978227082783881,
+    "evidence_MB_per_page_tolerated": -4.594882511333341,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 1
+   }
+  },
+  "gbps7.5": {
+   "C0 | worst": {
+    "need_GB_s": 6.117213000125918,
+    "need_GB_s_upper": 6.185182033460651,
+    "headroom_MB_upper": 14.448549082849993,
+    "evidence_MB_per_page_tolerated": 4.357791041269833,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 23
+   },
+   "spread | worst": {
+    "need_GB_s": 5.888589888,
+    "need_GB_s_upper": 5.954018664533334,
+    "headroom_MB_upper": 16.98880588424909,
+    "evidence_MB_per_page_tolerated": 4.847455292727272,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 1
+   }
+  },
+  "reserve10": {
+   "C0 | worst": {
+    "need_GB_s": 6.117213000125918,
+    "need_GB_s_upper": 6.185182033460651,
+    "headroom_MB_upper": -8.628373994073087,
+    "evidence_MB_per_page_tolerated": -2.2602645142857134,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 23
+   },
+   "spread | worst": {
+    "need_GB_s": 5.888589888,
+    "need_GB_s_upper": 5.954018664533334,
+    "headroom_MB_upper": -6.088117192673991,
+    "evidence_MB_per_page_tolerated": -1.6167575113333361,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 1
+   }
+  },
+  "cache30": {
+   "C0 | worst": {
+    "need_GB_s": 7.136748500146905,
+    "need_GB_s_upper": 7.204717533481637,
+    "headroom_MB_upper": -11.36525974982677,
+    "evidence_MB_per_page_tolerated": -3.070638663945575,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 23
+   },
+   "spread | worst": {
+    "need_GB_s": 6.870021536,
+    "need_GB_s_upper": 6.935450312533333,
+    "headroom_MB_upper": -8.825002948427674,
+    "evidence_MB_per_page_tolerated": -2.467650368476194,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 1
+   }
+  },
+  "skew_low96": {
+   "C0 | worst": {
+    "need_GB_s": 6.117213000125918,
+    "need_GB_s_upper": 6.185182033460651,
+    "headroom_MB_upper": -2.0349674006665026,
+    "evidence_MB_per_page_tolerated": -0.37856243115851396,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 23
+   },
+   "spread | worst": {
+    "need_GB_s": 5.888589888,
+    "need_GB_s_upper": 5.954018664533334,
+    "headroom_MB_upper": 0.5052894007325932,
+    "evidence_MB_per_page_tolerated": 0.2896578414379984,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 1
+   }
+  },
+  "skew_busy_owner": {
+   "C0 | worst": {
+    "need_GB_s": 6.117213000125918,
+    "need_GB_s_upper": 6.185182033460651,
+    "headroom_MB_upper": -2.0349674006665026,
+    "evidence_MB_per_page_tolerated": -0.48230244200173866,
+    "hottest_evidence_owner": 23,
+    "hottest_first_owner": 23
+   },
+   "spread | worst": {
+    "need_GB_s": 5.888589888,
+    "need_GB_s_upper": 5.954018664533334,
+    "headroom_MB_upper": 0.5052894007325932,
+    "evidence_MB_per_page_tolerated": 0.06752128000000024,
+    "hottest_evidence_owner": 1,
+    "hottest_first_owner": 1
+   }
+  }
+ }
+}

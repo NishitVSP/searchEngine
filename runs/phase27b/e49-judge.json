@@ -1,0 +1,38 @@
+{
+ "guard": "standalone, depth 160, no transfer, center 70 misses/s, 30% cache (queue25a.guard)",
+ "tried": [
+  {
+   "billed": 9,
+   "passes": false,
+   "first_fail": [
+    160,
+    "none",
+    71.0,
+    9,
+    45,
+    9
+   ],
+   "cells": 13
+  },
+  {
+   "billed": 10,
+   "passes": true,
+   "first_fail": null,
+   "cells": 235
+  },
+  {
+   "billed": 11,
+   "passes": true,
+   "first_fail": null,
+   "cells": 235
+  },
+  {
+   "billed": 12,
+   "passes": true,
+   "first_fail": null,
+   "cells": 235
+  }
+ ],
+ "first_passing_billed": 10,
+ "forecast_27B-F17": 10
+}

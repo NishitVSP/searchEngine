@@ -58,6 +58,7 @@ jobs:
         run: bash scripts/e50-runner.sh rollback
       - if: always()
         run: |
+          shopt -s nullglob
           mkdir -p upload/cells upload/serve upload/e48 upload/e50
           cd results
           cp *.json *.txt *.log ../upload/ 2>/dev/null || true

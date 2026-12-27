@@ -44,6 +44,7 @@ jobs:
         run: bash scripts/e51-runner.sh cells
       - if: always()
         run: |
+          shopt -s nullglob
           mkdir -p upload/cells
           cp results/*.json results/*.txt results/*.log upload/ 2>/dev/null || true
           for f in results/cells/*.json results/cells/*.ds0 results/cells/*.ds1 results/cells/*.io0 results/cells/*.io1 results/cells/*.cpu0 results/cells/*.cpu1 results/cells/*.time results/cells/*.cg results/cells/*.mempeak results/cells/*.memevents; do cp "$f" upload/cells/ 2>/dev/null || true; done

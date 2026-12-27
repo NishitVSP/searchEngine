@@ -1,0 +1,89 @@
+{
+ "round": "27B",
+ "registration": "5e69b62",
+ "runner_A": {
+  "run": 52177547766,
+  "revision": "782f302",
+  "status": "failed (E48 check step timeout; later steps skipped; upload failed)"
+ },
+ "runner_B": {
+  "run": 52177923512,
+  "revision": "628709d",
+  "status": "success"
+ },
+ "e48": {
+  "G": {
+   "R": 0.0,
+   "M": 0.05855836789977144,
+   "W": 0.45060526538559215,
+   "I": 0.4737788876661305,
+   "C": 0.24820113434351984
+  },
+  "gates": {
+   "0": "pass",
+   "1": "pass",
+   "2": "pass",
+   "3": "pass",
+   "4": "pass",
+   "5": "correctness pass; CPU unverified; overhead flag 0.434 ms > 0.164 ms"
+  }
+ },
+ "e49": {
+  "75Q_46+9_spread_guards": "205/205 x4",
+  "disk_remedy_gate": "fail (contacts +21-22%)",
+  "stress_cheapest": "50+10",
+  "q3_same_quality_screen": "58 q/s on 46+8",
+  "q3_same_quality_guarded": "58 q/s on 46+8: 205/205 healthy, losses 0, 10, 23",
+  "burst_caveat": "75 Q spread hottest host: mean 5.890 GB/s, 1 s max 9.84, 10 s max 7.10 (served bytes, evidence)"
+ },
+ "e50": "laptop v1 milestone only (production tier not run)",
+ "e51_kB_per_page": 3.3273695320745866,
+ "e52_slope": 0.016269594710009442,
+ "ledger": {
+  "evaluated": 437,
+  "held": 324,
+  "missed": 113
+ },
+ "files": [
+  "attempts.json",
+  "e47-audit.json",
+  "e48-I-all.txt",
+  "e48-build.json",
+  "e48-export-headers.jsonl",
+  "e48-fit.json",
+  "e48-gate3.json",
+  "e48-gate4.json",
+  "e48-gate5-predict.json",
+  "e48-judge-validate.json",
+  "e48-model-I-all.sha256",
+  "e48-oof.json",
+  "e48-qshadow.json",
+  "e49-capacity-z.json",
+  "e49-capacity.json",
+  "e49-choices.json",
+  "e49-confirm-all.json",
+  "e49-confirm-q3amend.json",
+  "e49-f18.json",
+  "e49-judge.json",
+  "e49-q100.json",
+  "e49-q3grid.json",
+  "e49-repro.json",
+  "e49-screen75.json",
+  "e49-stress.json",
+  "e49-windows-75Q.json",
+  "e50-served.json",
+  "e51-reads.json",
+  "e51/check-1.json",
+  "e51/check-160.json",
+  "e51/check-8.json",
+  "e51/machine.txt",
+  "e51/run.txt",
+  "e51/stages.log",
+  "e51/stores.json",
+  "e51/trace.json",
+  "e52-scale.json",
+  "inputs.sha",
+  "registry-lock.json",
+  "summary.json"
+ ]
+}

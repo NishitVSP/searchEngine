@@ -1,0 +1,252 @@
+{
+ "cells": {
+  "B1-r1": {
+   "shape": "B1",
+   "pages": 68216,
+   "requests": 68216,
+   "rbytes": 226979840,
+   "rios": 51899,
+   "kB_per_page": 3.3273695320745866,
+   "diskstats_bytes": 228118528,
+   "logical_bytes": 19366456,
+   "read_amplification": 11.720256922588211,
+   "cpu_s": 8.79,
+   "wall_s": 28.94,
+   "lat_ms": {
+    "max": 304.43152499999997,
+    "mean": 0.3342276241497604,
+    "p50": 0.15752799999999997,
+    "p95": 0.217217,
+    "p99": 0.710551
+   },
+   "oom_kill": 0,
+   "mismatches": 0
+  },
+  "B1-r2": {
+   "shape": "B1",
+   "pages": 68216,
+   "requests": 68216,
+   "rbytes": 226979840,
+   "rios": 51899,
+   "kB_per_page": 3.3273695320745866,
+   "diskstats_bytes": 229724160,
+   "logical_bytes": 19366456,
+   "read_amplification": 11.720256922588211,
+   "cpu_s": 8.85,
+   "wall_s": 27.52,
+   "lat_ms": {
+    "max": 440.187004,
+    "mean": 0.3134074581916264,
+    "p50": 0.165169,
+    "p95": 0.250818,
+    "p99": 1.9952070000000002
+   },
+   "oom_kill": 0,
+   "mismatches": 0
+  },
+  "B1-r3": {
+   "shape": "B1",
+   "pages": 68216,
+   "requests": 68216,
+   "rbytes": 226979840,
+   "rios": 51899,
+   "kB_per_page": 3.3273695320745866,
+   "diskstats_bytes": 229687296,
+   "logical_bytes": 19366456,
+   "read_amplification": 11.720256922588211,
+   "cpu_s": 8.77,
+   "wall_s": 46.24,
+   "lat_ms": {
+    "max": 436.667701,
+    "mean": 0.5878952582531951,
+    "p50": 0.160031,
+    "p95": 0.227383,
+    "p99": 2.588311
+   },
+   "oom_kill": 0,
+   "mismatches": 0
+  },
+  "B160-r1": {
+   "shape": "B160",
+   "pages": 68216,
+   "requests": 800,
+   "rbytes": 226279424,
+   "rios": 51896,
+   "kB_per_page": 3.317101911574997,
+   "diskstats_bytes": 226279424,
+   "logical_bytes": 19366456,
+   "read_amplification": 11.684090470657098,
+   "cpu_s": 8.44,
+   "wall_s": 11.01,
+   "lat_ms": {
+    "max": 185.276749,
+    "mean": 6.10953774125,
+    "p50": 3.728238,
+    "p95": 17.196906000000002,
+    "p99": 35.612668
+   },
+   "oom_kill": 0,
+   "mismatches": 0
+  },
+  "B160-r2": {
+   "shape": "B160",
+   "pages": 68216,
+   "requests": 800,
+   "rbytes": 226279424,
+   "rios": 51896,
+   "kB_per_page": 3.317101911574997,
+   "diskstats_bytes": 226279424,
+   "logical_bytes": 19366456,
+   "read_amplification": 11.684090470657098,
+   "cpu_s": 8.17,
+   "wall_s": 13.2,
+   "lat_ms": {
+    "max": 387.106903,
+    "mean": 8.894018526250001,
+    "p50": 3.446284,
+    "p95": 22.386202,
+    "p99": 190.751415
+   },
+   "oom_kill": 0,
+   "mismatches": 0
+  },
+  "B160-r3": {
+   "shape": "B160",
+   "pages": 68216,
+   "requests": 800,
+   "rbytes": 226279424,
+   "rios": 51896,
+   "kB_per_page": 3.317101911574997,
+   "diskstats_bytes": 228986880,
+   "logical_bytes": 19366456,
+   "read_amplification": 11.684090470657098,
+   "cpu_s": 8.280000000000001,
+   "wall_s": 18.84,
+   "lat_ms": {
+    "max": 644.503794,
+    "mean": 15.992123117500007,
+    "p50": 3.618863,
+    "p95": 89.255519,
+    "p99": 222.814544
+   },
+   "oom_kill": 0,
+   "mismatches": 0
+  },
+  "B8-r1": {
+   "shape": "B8",
+   "pages": 68216,
+   "requests": 8813,
+   "rbytes": 226361344,
+   "rios": 51896,
+   "kB_per_page": 3.318302802861499,
+   "diskstats_bytes": 230481920,
+   "logical_bytes": 19366456,
+   "read_amplification": 11.688320465035007,
+   "cpu_s": 8.48,
+   "wall_s": 14.59,
+   "lat_ms": {
+    "max": 295.26510099999996,
+    "mean": 0.9540873127198461,
+    "p50": 0.554215,
+    "p95": 1.498418,
+    "p99": 12.547709000000001
+   },
+   "oom_kill": 0,
+   "mismatches": 0
+  },
+  "B8-r2": {
+   "shape": "B8",
+   "pages": 68216,
+   "requests": 8813,
+   "rbytes": 226361344,
+   "rios": 51896,
+   "kB_per_page": 3.318302802861499,
+   "diskstats_bytes": 226398208,
+   "logical_bytes": 19366456,
+   "read_amplification": 11.688320465035007,
+   "cpu_s": 8.5,
+   "wall_s": 17.7,
+   "lat_ms": {
+    "max": 348.587896,
+    "mean": 1.3192057384545546,
+    "p50": 0.543469,
+    "p95": 1.407411,
+    "p99": 8.312768
+   },
+   "oom_kill": 0,
+   "mismatches": 0
+  },
+  "B8-r3": {
+   "shape": "B8",
+   "pages": 68216,
+   "requests": 8813,
+   "rbytes": 226361344,
+   "rios": 51896,
+   "kB_per_page": 3.318302802861499,
+   "diskstats_bytes": 226361344,
+   "logical_bytes": 19366456,
+   "read_amplification": 11.688320465035007,
+   "cpu_s": 8.34,
+   "wall_s": 15.99,
+   "lat_ms": {
+    "max": 334.95728,
+    "mean": 1.127485415522524,
+    "p50": 0.530689,
+    "p95": 1.394721,
+    "p99": 13.044435
+   },
+   "oom_kill": 0,
+   "mismatches": 0
+  }
+ },
+ "shapes": {
+  "B1": {
+   "cells": 3,
+   "median_kB_per_page": 3.3273695320745866,
+   "kB_per_page": [
+    3.327,
+    3.327,
+    3.327
+   ],
+   "median_MB_per_parent": 0.2837248,
+   "median_read_amplification": 11.720256922588211,
+   "median_cpu_ms_per_page": 0.12885540049255306,
+   "median_p50_ms": 0.160031,
+   "median_p99_ms": 1.9952070000000002,
+   "oom": 0
+  },
+  "B160": {
+   "cells": 3,
+   "median_kB_per_page": 3.317101911574997,
+   "kB_per_page": [
+    3.317,
+    3.317,
+    3.317
+   ],
+   "median_MB_per_parent": 0.28284928,
+   "median_read_amplification": 11.684090470657098,
+   "median_cpu_ms_per_page": 0.12137914858684182,
+   "median_p50_ms": 3.618863,
+   "median_p99_ms": 190.751415,
+   "oom": 0
+  },
+  "B8": {
+   "cells": 3,
+   "median_kB_per_page": 3.318302802861499,
+   "kB_per_page": [
+    3.318,
+    3.318,
+    3.318
+   ],
+   "median_MB_per_parent": 0.28295168,
+   "median_read_amplification": 11.688320465035007,
+   "median_cpu_ms_per_page": 0.12431101207927758,
+   "median_p50_ms": 0.543469,
+   "median_p99_ms": 12.547709000000001,
+   "oom": 0
+  }
+ },
+ "conservative_high_kB_per_page": 3.3273695320745866,
+ "forecast_27B-F25": 3.3273695320745866,
+ "label": "evidence-only proxy (stores alone, no co-resident index); not the all-in disk requirement"
+}

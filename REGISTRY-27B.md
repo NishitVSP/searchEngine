@@ -199,3 +199,35 @@ crates/se/src/e48.rs, e50.rs, e51.rs; python/e47_audit.py, e48_train.py, e48_eva
 e50_client.py, e51_account.py, e52_scale.py, test_e27b.py; scripts/e48-local.sh, e50-runner.sh, e51-runner.sh,
 reproduce_27b.py, verify.py; .github/workflows/e50-served.yml, e51-reads.yml; runs/phase27b/*; DECISION-REPORT-27B.md,
 docs/MORNING-27B.md, LEDGER.md. Machine-readable copy: docs/registry-27b.json.
+
+## Results (appended 28 Dec 2026 after the runs; the protocol above is unchanged)
+
+Full account: DECISION-REPORT-27B.md. Aggregates: runs/phase27b/ (summary.json lists every file).
+
+| ID | Measured | Status |
+|---|---:|---|
+| 27B-F01 | .0586 | held |
+| 27B-F02 | .4506 | missed (above) |
+| 27B-F03 | .4738 | missed (above) |
+| 27B-F04 | .0232 | held |
+| 27B-F05 | .0767 | missed (above) |
+| 27B-F06 | .0797 | missed (above) |
+| 27B-F07 | 0 | held |
+| 27B-F08 | 55 | held |
+| 27B-F09 | .0124 | held |
+| 27B-F10, F11 | not measured: runner A timed out before the pairs | not evaluated |
+| 27B-F12 | .0488 | held |
+| 27B-F13 | .9952 | held |
+| 27B-F14 | 5 | held |
+| 27B-F15 | 205 | held |
+| 27B-F16 | 0 | missed (below) |
+| 27B-F17 | 10 | held |
+| 27B-F18 | 60 | held |
+| 27B-F19-F22 | not measured: runner A timed out | not evaluated |
+| 27B-F23, F24 | mixed job not attempted | not evaluated |
+| 27B-F25 | 3.327 kB/page | missed (below) |
+| 27B-F26 | .7093 | held |
+| 27B-F27 | .0163 | held |
+
+Gates: E48 0-4 pass, Gate 5 correctness pass / CPU unverified / overhead flag (0.434 ms); E49 disk remedy fails on
+contacts (+21%); E52 stability holds. Deviations and failed attempts: runs/phase27b/attempts.json.

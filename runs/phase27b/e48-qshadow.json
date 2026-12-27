@@ -1,0 +1,26 @@
+{
+ "budget": "E21-Q",
+ "visited_Q": 255792,
+ "visited_Q3": 322971,
+ "R_overlap": 191966,
+ "missing_H_at_Q": 64034,
+ "G": {
+  "R": 0.0,
+  "M": 0.04382047037511322,
+  "W": 0.3842021426117375,
+  "I": 0.4041759065496455
+ },
+ "net_hits": {
+  "R": 0,
+  "M": 2806,
+  "W": 24602,
+  "I": 25881
+ },
+ "coverage_160": {
+  "R": 0.7498671875,
+  "M": 0.760828125,
+  "W": 0.84596875,
+  "I": 0.85096484375
+ },
+ "note": "secondary shadow calculation; models fitted at Q+3 sizes; not a gate"
+}

@@ -127,6 +127,28 @@ def claim_list():
         ("e44-h2", "runs/phase27a/e44-summary.json", ["forecasts", "F19"], "ratio", 0, "27A: runner B hot four/spread throughput (F19)"),
         ("e45-bill-46-8", "runs/phase27a/e45-price.json", ["bills", "50 Q+3 46+8"], "$/month", 0, "27A: 46+8 from unrounded components"),
         ("e46-r128-dev", "runs/phase27a/e46.json", ["dev", "deltas", "R128-R160", "mean"], "MRR@10", 0, "27A: R at depth 128 vs 160, dev"),
+        ("e47-75q-worst-noC", "runs/phase27b/e47-audit.json", ["capacity", "quoted_values", "75 Q 46+9 | worst single loss", "no_C"], "GB/s", 0,
+         "27B: the no-C hottest owner at 75 Q with one host lost (27A quoted the C 8x8 row)"),
+        ("e48-G-I", "runs/phase27b/e48-oof.json", ["G", "I"], "fraction of 47,252", 0, "27B: out-of-fold missing-H recovery of the interval router (F03)"),
+        ("e48-G-W", "runs/phase27b/e48-oof.json", ["G", "W"], "fraction of 47,252", 0, "27B: the witness control (F02)"),
+        ("e48-G-C", "runs/phase27b/e48-oof.json", ["G", "C"], "fraction of 47,252", 0, "27B: C, archived (27A: 11,728 hits)"),
+        ("e48-gate3-net", "runs/phase27b/e48-gate3.json", ["net_vs_R"], "queries", 0, "27B: I - R net positive-bearing queries after Rust retrieval (F08)"),
+        ("e48-mrr-I-R", "runs/phase27b/e48-gate4.json", ["I-R", "mean"], "MRR@10", 0, "27B: out-of-fold I - R, training 1,600 (F09)"),
+        ("e48-prod-served-mismatch", "runs/phase27b/e50-served.json", ["e48_check_Q3_1000", "served_vs_exact_mismatch"], "requests", 0,
+         "27B: production shard, served U-with-router replies differing from exhaustive retrieval on their own domain"),
+        ("e48-prod-route-ms", "runs/phase27b/e50-served.json", ["e48_check_Q3_1000", "route_model_ms_mean"], "ms", 0,
+         "27B: production shard, features + model + sort per request, one thread (flag above 0.164)"),
+        ("e49-75q-lost0-guard", "runs/phase27b/e49-confirm-all.json", ["summary", "confirm 75Q 46+9 lost 0 spread", "pass"], "cells of 205", 0,
+         "27B: 75 Q 46+9, spread during the loss of host 0, confirmation band (F15)"),
+        ("e49-75q-contacts", "runs/phase27b/e49-screen75.json", ["extra_first_contacts_spread_vs_C0", "lost 0"], "ratio - 1", 0,
+         "27B: extra distinct first-wave contacts of spread vs C0 (remedy limit .15)"),
+        ("e49-q3-58-lost0", "runs/phase27b/e49-confirm-q3amend.json", ["summary", "confirm Q3 58 46+8 lost 0 spread", "pass"], "cells of 205", 0,
+         "27B: same-quality Q+3 at 58 q/s on 46+8, spread during the loss of host 0 (amended confirmation)"),
+        ("e49-stress-cheapest", "runs/phase27b/e49-stress.json", ["cheapest_passing_spread_incident"], "fleet", 0,
+         "27B: cheapest combined-stress row passing every state (50 q/s Q+3, 30% cache, SMT 1.15, no transfer)"),
+        ("e51-kb-per-page", "runs/phase27b/e51-reads.json", ["shapes", "B1", "median_kB_per_page"], "kB per fetched page", 0,
+         "27B: evidence-only physical reads, singletons, 2,906 MiB (F25)"),
+        ("e52-slope", "runs/phase27b/e52-scale.json", ["slope_delta_per_decade"], "coverage per decade", 0, "27B: I - R coverage slope over 1-14 shard groups (F27)"),
     ]
 
 
@@ -654,6 +676,41 @@ def checks_27a():
     return ok
 
 
+def checks_27b():
+    """27B (REGISTRY-27B.md): the E48 reference interval rule (exhaustive randomized check) and recovery ratio, the
+    E49 owner-load fixtures, the E52 window fixtures, and the committed 27B aggregates recomputed with their negative
+    mutations (python/test_e27b.py). Standard library only."""
+    import io
+    import contextlib
+    sys.path.insert(0, str(ROOT / "python")); sys.path.insert(0, str(ROOT))
+    ok = True
+    try:
+        import test_e48 as T48
+        T48.test_intervals(); T48.test_recovery()
+        ok &= check("27B E48: reference interval counts enclose every exact order (1,000 randomized), recovery ratio", True)
+    except Exception as e:  # noqa: BLE001
+        ok &= check("27B E48 fixtures", False, error=repr(e)[:300])
+    try:
+        import e49_capacity as C49
+        C49.test_owners()
+        import e52_scale as S52
+        S52.test_windows()
+        ok &= check("27B E49 owner-load and E52 window fixtures", True)
+    except Exception as e:  # noqa: BLE001
+        ok &= check("27B E49 / E52 fixtures", False, error=repr(e)[:300])
+    try:
+        import test_e27b as T
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            good = T.main()
+        ok &= check("27B: aggregates recomputed (E47, E48 gates 1-4, E49 cells, E52 slope, prices) and every mutation refused", bool(good))
+    except SystemExit:
+        ok &= check("27B aggregates and mutations", False, error="test_e27b failed")
+    except Exception as e:  # noqa: BLE001
+        ok &= check("27B aggregates and mutations", False, error=repr(e)[:300])
+    return ok
+
+
 def rust_25b():
     """25B engine checks: V/R/S/U agree, retries exact, swapped table rejected; native E33 features unit tests."""
     ok = True
@@ -682,6 +739,7 @@ def main():
     ok &= checks_25b()
     ok &= checks_26a()
     ok &= checks_27a()
+    ok &= checks_27b()
     timings = {}
     if not a.claims_only:
         r = local(keep=a.keep_serving)

@@ -1,0 +1,9 @@
+{
+ "toy_kernels": true,
+ "e34_cells": 12,
+ "e34_max_abs_diff": 0.0,
+ "e34_decisions_identical": true,
+ "e45_cells": 5,
+ "e45_max_abs_p99_diff_ms": 0.0,
+ "reproduces": true
+}

@@ -1,0 +1,71 @@
+{
+ "run": 52177547766,
+ "revision": "782f302",
+ "dispatched_utc": "2026-12-27T21:57:34Z",
+ "status": "failed",
+ "failure": "the E48 router correctness step exceeded its 40-minute step timeout during the second (Q) pass; every later step was skipped; the upload step then failed on a literal '*' file name (empty-glob bug), so no artifact exists",
+ "source": "job log lines (aggregates only)",
+ "machine": [],
+ "prep": {
+  "sidecar_manifest": {
+   "bytes": 74967680,
+   "bytes_per_page": 0.7143992574439452,
+   "cpu_s": 129.922693639,
+   "lists": 68904,
+   "wall_s": 184.819146744
+  },
+  "champion_manifest_full_verify": {
+   "full": true,
+   "verified": true,
+   "wall_s": 54.784258944
+  },
+  "range_length": 1639658,
+  "model_sha256": "fe102e5122fc51486361d5b8412e1e41095921ed71353baa8925cf186dfdb517"
+ },
+ "e48_check_Q3_1000": {
+  "certified_prefix_hits": 2706,
+  "cutoff": 4096,
+  "fallback": 0,
+  "feature_mismatch": 0,
+  "requests": 1000,
+  "route_changed": 984,
+  "route_model_ms_mean": 0.433959887,
+  "served_vs_exact_mismatch": 0,
+  "size_changed": 0,
+  "u_reuse_rejected": null,
+  "web": {
+   "den": [
+    256,
+    1024,
+    4096
+   ],
+   "local_cov_I": [
+    0.3828125,
+    0.3759765625,
+    0.365966796875
+   ],
+   "local_cov_U": [
+    0.3125,
+    0.3271484375,
+    0.31689453125
+   ],
+   "queries": 256
+  }
+ },
+ "e48_check_Q_1000": "not completed (timeout)",
+ "web_local_coverage_delta_I_minus_U": [
+  0.0703125,
+  0.048828125,
+  0.049072265625
+ ],
+ "forecast_27B-F12": 0.048828125,
+ "route_model_ms_mean_vs_0.164": 0.433959887,
+ "not_run": [
+  "E50 served correctness (equal Q+3/Q, completion shapes, selftest)",
+  "E48 U/I timing pairs (F10, F11)",
+  "E50 U/C serve pairs (F19-F21)",
+  "E50 completion RPC latency (F22)",
+  "E50 rollback on the production shard"
+ ],
+ "runner_minutes": 70
+}

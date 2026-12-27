@@ -1,4 +1,4 @@
-# Prediction ledger: E10-E46 and their tests (as of 27 Dec 2026)
+# Prediction ledger: E10-E52 and their tests (as of 28 Dec 2026)
 
 Every numeric prediction made before a run in the E10 series and after, with its outcome.
 - **Predictions are not gates.** A method can beat its prediction interval and miss its gate, and the other way round. Gates are listed separately below.
@@ -408,10 +408,29 @@ Key to the "Category" column: **E10** = the original matched-substitution method
 | 416 | E45 | 27A-F22 E45 fixed-worker 46+8 loss-0 center matched g1=1 passing seeds of five | 0-4 | 5 | above | missed | Review | 0bb4d12 / 27A |
 | 417 | E45 | 27A-F23 Same row through-judge p99 seed 45101 ms if stable | 320-1200 | 384.6 |  | held | Review | 0bb4d12 / 27A |
 | 418 | E46 | 27A-F24 Cached C lexical-prefix 128 - C160 dev MRR@10 | -0.008 to -0.001 | -0.0040 |  | held | Review | 0bb4d12 / 27A |
+| 419 | E48 | 27B-F01 E48 out-of-fold G(M), Q+3, training 1,600 | -0.06 to 0.15 | 0.0586 |  | held | Review | 5e69b62 / 27B |
+| 420 | E48 | 27B-F02 E48 out-of-fold G(Witness) | 0.06-0.35 | 0.4506 | above | missed | Review | 5e69b62 / 27B |
+| 421 | E48 | 27B-F03 E48 out-of-fold G(I) | 0.10-0.40 | 0.4738 | above | missed | Review | 5e69b62 / 27B |
+| 422 | E48 | 27B-F04 G(I) - G(Witness) | -0.010 to 0.050 | 0.0232 |  | held | Review | 5e69b62 / 27B |
+| 423 | E48 | 27B-F05 I - R global top-10 coverage, pooled | -0.010 to 0.035 | 0.0767 | above | missed | Review | 5e69b62 / 27B |
+| 424 | E48 | 27B-F06 I - R local top-one coverage, pooled | -0.015 to 0.050 | 0.0797 | above | missed | Review | 5e69b62 / 27B |
+| 425 | E48 | 27B-F07 All-range extractor fallbacks of 22,400 shard-queries | 0-30 | 0 |  | held | Review | 5e69b62 / 27B |
+| 426 | E48 | 27B-F08 I - R net positive-bearing training queries after routed retrieval | 5 to 55 | 55 |  | held | Review | 5e69b62 / 27B |
+| 427 | E48 | 27B-F09 Out-of-fold I - R MRR@10 | -0.002 to 0.014 | 0.0124 |  | held | Review | 5e69b62 / 27B |
+| 428 | E48 | 27B-F12 Web shard local top-four coverage I - R, 256 queries | -0.030 to 0.060 | 0.0488 |  | held | Review | 5e69b62 / 27B |
+| 429 | E49 | 27B-F13 Spread/C0 mean through-judge p99, 75 Q 46+9 lost 0, five center seeds | 0.97-1.10 | 0.9952 |  | held | Review | 5e69b62 / 27B |
+| 430 | E49 | 27B-F14 Same treatment, passing integrated center cells of five | 3-5 | 5 |  | held | Review | 5e69b62 / 27B |
+| 431 | E49 | 27B-F15 Same treatment, lost-0 guard successes of 205 | 180-205 | 205 |  | held | Review | 5e69b62 / 27B |
+| 432 | E49 | 27B-F16 Combined stress 50 Q+3 46+10 loss 0 spread, center passes of five | 1-5 | 0 | below | missed | Review | 5e69b62 / 27B |
+| 433 | E49 | 27B-F17 First passing billed judge count 9..12, standalone 70 misses/s no transfer | 10-11 | 10 |  | held | Review | 5e69b62 / 27B |
+| 434 | E49 | 27B-F18 Highest passing healthy Q+3 rate 50..60 for 46+9, CPU-only diagnostic | 54-60 | 60 |  | held | Review | 5e69b62 / 27B |
+| 435 | E51 | 27B-F25 Evidence-only singleton physical decimal kB per fetched page, 2,906 MiB | 4-180 | 3.327 | below | missed | Review | 5e69b62 / 27B |
+| 436 | E52 | 27B-F26 R coverage of the pooled top-160 windows at m = 1 | 0.38-0.77 | 0.7093 |  | held | Review | 5e69b62 / 27B |
+| 437 | E52 | 27B-F27 I - R coverage slope per decade of pages | -0.030 to 0.080 | 0.0163 |  | held | Review | 5e69b62 / 27B |
 
 \* The review set the size intervals before the sizes were measured; the sizes were measured before E13.md was committed, in the same commit.
 
-**Totals of evaluated predictions: 418, of which 311 held and 107 missed.** Rows 397-418 are 27A (F01-F24 quoted from the 27A protocol, registered at 0bb4d12 before any 27A endpoint, category Review): 16 held, 6 missed (F05 above, F06 and F09 below by under .003, F13, F21 and F22 above). F15 and F16 were not triggered (the E43 lexical screen failed before any judging) and are not counted. 27A gate outcomes are in the gate table, not here. Rows 379-396 are 26A (A01-A18 quoted from Astra's 26A directive, registered at 8a361e7 before any endpoint, category Review): 14 held, 4 missed (A01 below; A11, A15, A16 above, all three E40 results better than forecast). Gates that failed in 26A are not predictions: production rule 5 (E40 cost), the N − C attribution, the E39 pilot's viability and 46+7 with one host lost. Rows 371-378 are 25C (G01-G04 and T01-T04 quoted from Astra's 25C cover, registered at e1dad2c before any production geometry or trace, category Review): 4 held, 4 missed. Rows 350-370 are 25B (B01-B21 quoted from Astra's 25B directive, registered at 003ed16 before measurement, category Review): 20 held, 1 missed. Rows 311-349 are 25A (E27 quoted from 24F, the 25A and overnight forecasts quoted from Astra, category Review). Descriptive (not counted): N04, N06 (a cell seen before registration), D1-D3 (a laptop preview of the runner measurement). Not evaluated: N07 (no host-row trace), N13 (gated off: E30 gate failed), N14 (optional, not run). Rows 308-310 are the AUDIT-24F boundary forecasts (quoted from the 24F follow-up, category Review): 3 held. The original 24F directive's 23 forecasts are not registered here: that file was never received. Rows 239-290 are the 24 Dec round (24D): 37 held, 15 missed. Rows 291-307 are 24E (forecasts quoted from the directive, category Review): 17 held, 0 missed. Code facts (A1-A3, X1) and the regression invariant R1 are not counted.
+**Totals of evaluated predictions: 437, of which 324 held and 113 missed.** Rows 419-437 are 27B (F01-F27 quoted from the 27B directive, registered at 5e69b62 before any 27B endpoint, category Review): 13 held, 6 missed (F02, F03, F05, F06 above: the router recovered more than forecast; F16 and F25 below). F10, F11 and F19-F22 were not evaluated (runner A timed out before its timing steps) and F23-F24 were not run (the mixed evidence job was not attempted); they are not counted. Rows 397-418 are 27A (F01-F24 quoted from the 27A protocol, registered at 0bb4d12 before any 27A endpoint, category Review): 16 held, 6 missed (F05 above, F06 and F09 below by under .003, F13, F21 and F22 above). F15 and F16 were not triggered (the E43 lexical screen failed before any judging) and are not counted. 27A gate outcomes are in the gate table, not here. Rows 379-396 are 26A (A01-A18 quoted from Astra's 26A directive, registered at 8a361e7 before any endpoint, category Review): 14 held, 4 missed (A01 below; A11, A15, A16 above, all three E40 results better than forecast). Gates that failed in 26A are not predictions: production rule 5 (E40 cost), the N − C attribution, the E39 pilot's viability and 46+7 with one host lost. Rows 371-378 are 25C (G01-G04 and T01-T04 quoted from Astra's 25C cover, registered at e1dad2c before any production geometry or trace, category Review): 4 held, 4 missed. Rows 350-370 are 25B (B01-B21 quoted from Astra's 25B directive, registered at 003ed16 before measurement, category Review): 20 held, 1 missed. Rows 311-349 are 25A (E27 quoted from 24F, the 25A and overnight forecasts quoted from Astra, category Review). Descriptive (not counted): N04, N06 (a cell seen before registration), D1-D3 (a laptop preview of the runner measurement). Not evaluated: N07 (no host-row trace), N13 (gated off: E30 gate failed), N14 (optional, not run). Rows 308-310 are the AUDIT-24F boundary forecasts (quoted from the 24F follow-up, category Review): 3 held. The original 24F directive's 23 forecasts are not registered here: that file was never received. Rows 239-290 are the 24 Dec round (24D): 37 held, 15 missed. Rows 291-307 are 24E (forecasts quoted from the directive, category Review): 17 held, 0 missed. Code facts (A1-A3, X1) and the regression invariant R1 are not counted.
 - Rows 1-115: 89 held.
 - This round's rows 116-238: 81 of 123 held. They cover E13h, E15, E16, E17 (with its capped run), E18 and E19, with Astra's predictions marked Review.
 - Most of this round's misses are results better than predicted: E17's CPU savings, E13h's timings and E15's dev gain.
@@ -452,6 +471,8 @@ By category (rows 1-115):
 | E12c | store size 225-263 B/page at 105M, 100% exact, gather + decode CPU, disk reads per gather, W model ms with the store resident | not launched: the body-only replay failed W192 (third review, Case B) |
 | E13c | exact reconstruction; extra query CPU for 160 candidates (0.10-2.00 ms) | no Rust path built after its quality gate failed |
 | E13d (learned selector) | none registered | skipped: E13b's rule-based selection already passed, and no free GPU time to train one |
+| 27B E48 production timing and E50 served path | F10, F11 (I/U CPU and reads), F19-F22 (served C CPU, p99, reads, completion RPC) | runner A 52177547766 timed out in the untimed E48 check; every later step was skipped; not rerun (third run not authorized) |
+| 27B E51 mixed evidence job | F23, F24 (incremental kB per page next to the index) | not attempted: peak storage on one runner not established; evidence-only proxy measured instead |
 
 ## Pending (pre-registered, not yet measured)
 
@@ -510,5 +531,18 @@ Not evaluated in the 24 Dec round: J-P1 and J-P2 (E20b's J2 was not built, since
 | 27A E45 46+8 fixed-worker guards (healthy, losses 0, 23, 10), historical and matched | pass (205/205 each) |
 | 27A E45 46+7 named losses | fail (judge, both conventions) |
 | 27A E46 R depth-128 gate | fail (dev −.0045, DL20 −.0110) |
+| 27B E47 audit (capacity rows, multipliers, trace path, guard panels) | confirmed: the quoted disk rows are C 8x8 (no status change); Q rows at 0.722 as reported; gzip trace unreadable by its loader; panels complete |
+| 27B E48 Gate 0 integrity | pass (identity on 1,600 queries; 0 of 4,300,800 interval violations; 0 fallbacks; byte-identical rebuild) |
+| 27B E48 Gate 1 viability (G(I) >= .300, p5 > 0, >= 4/5 folds, top-10 and local top-1 losses <= .002) | pass (.474; 5/5 folds; +.077 / +.080) |
+| 27B E48 Gate 2 mechanism (I - M >= .030, I - W >= .015, p5 > 0) | pass (+.415, +.0232; p5 +.397, +.0177) |
+| 27B E48 Gate 3 actual retrieval (>= +10 net positive-bearing, >= C, exact identity) | pass (+55 vs C +24; 231,135 = 231,135) |
+| 27B E48 Gate 4 judge (I - R >= .006 lower > 0; I - C >= .001 lower >= -.001) | pass (+.0124 / +.0063; lower +.0059 / +.0015) |
+| 27B E48 Gate 5 price | correctness pass (bit-exact tree walk; production features and served replies exact); CPU and reads unverified (pairs not run); overhead flag raised (0.434 ms > 0.164 ms) |
+| 27B E49 75 Q disk remedy (spread fits where C0 fails incl. upper tick; p99 <= +5%; contacts <= +15%) | **fail** on contacts (+21-22%); disk and p99 components pass |
+| 27B E49 75 Q 46+9 spread incident guards (historical) | pass (205/205 healthy, loss 0, 10, 23) |
+| 27B E49 50 Q+3 combined stress (SMT 1.15, 30% cache, no transfer) | 46 and 48 hosts fail (index CPU); 50+10 cheapest pass (205/205 x4) |
+| 27B E49 same-quality Q+3 frontier on 46 hosts | 58 q/s on 46+8 guarded (205/205 x4; served-byte mean disk fits; 1 s bursts exceed 6 GB/s); 60 q/s on 46+9 guarded on CPU but fails served-byte disk |
+| 27B E50 nomination-only engineering screen | not run on the production shard; laptop milestone (v1) pass |
+| 27B E52 stability screen (14-shard gain > 0, slope >= -.005) | holds (+.087; +.0163 per decade) |
 
 No prediction made after its result was seen is counted above. The post hoc items are the D4 gates applied to stages 0-4, the extrapolation bootstrap and the error decomposition; they are reported where they appear and labelled as post hoc.

@@ -36,6 +36,30 @@
    "issue": "engine c started against a champion manifest whose base-file digest was corrupted (the quick check streams only the sidecar)",
    "fix": "base-file digests bound to the generation stamp, full streaming verification without a stamp; refused in both modes",
    "outcome_seen": "smoke only"
+  },
+  {
+   "what": "E49 choose (frozen 22:22:17 UTC)",
+   "issue": "the Q+3 confirmation choice used the CPU / judge screen only; the registered order screens the static disk first. 60 q/s on 46+9 fails the served-byte static disk at the upper tick (6.079 GB/s) though it passes with direct bytes (5.988)",
+   "fix": "dated amendment at 22:23 UTC, before any confirmation output: also confirm 58 q/s on 46+8 (highest rate passing CPU, judge and served-byte disk at the upper tick); the frozen 60 q/s confirmation is kept and labelled disk-failing",
+   "outcome_seen": false
+  },
+  {
+   "what": "E49 q100 stage",
+   "issue": "e31_replay.named_losses builds an E29 rotation plan that is illegal for 62 hosts (crash before any 100 Q cell)",
+   "fix": "the same named-loss rule computed on the E24 pairs; rerun",
+   "outcome_seen": false
+  },
+  {
+   "what": "E51 512 MiB singleton sensitivity",
+   "issue": "the fetcher peaks at ~2.2 GB (memory.peak 2,204 MB at 2,906 MiB); all three 512 MiB cells were killed before the warm-up finished",
+   "fix": "none: the sensitivity is infeasible with this fetcher; reported as failed cells",
+   "outcome_seen": true
+  },
+  {
+   "what": "runner A 52177547766 (782f302)",
+   "issue": "the untimed E48 production check (decode-all comparison plus served and exhaustive runs per request, Q+3 then Q) needed about 27 minutes per budget against a 40-minute step limit; the Q pass timed out, every later step (E50 correctness, E48 pairs, E50 pairs, rollback) was skipped, and the upload failed on an empty-glob file name",
+   "fix": "workflow upload made empty-glob safe (shopt -s nullglob) for the record; not rerun: the failure is not infrastructure-only and the directive forbids a third run to rescue a failed arm",
+   "outcome_seen": "Q+3 check line in the job log"
   }
  ]
 }
