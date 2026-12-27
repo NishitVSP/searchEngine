@@ -1,0 +1,48 @@
+{
+ "arm": "I",
+ "stat": {
+  "queries": 1600,
+  "domain_mismatch": 0,
+  "identity_mismatch": 0,
+  "offline_overlap": 231135,
+  "replay_overlap": 231135,
+  "retried": 0,
+  "shallow_vs_exact_differ": 22327,
+  "budget_differs": 0
+ },
+ "positive_bearing_queries": {
+  "R": 1060,
+  "C": 1084,
+  "I": 1115
+ },
+ "net_vs_R": 55,
+ "C_net_vs_R": 24,
+ "gain_loss_vs_R": [
+  73,
+  18
+ ],
+ "gain_loss_vs_C": [
+  43,
+  12
+ ],
+ "positive_docs_R_only": 19,
+ "positive_docs_arm_only": 76,
+ "first_relevant_rank_mean_when_found": {
+  "R": 25.934905660377357,
+  "I": 26.041255605381167
+ },
+ "found_queries": {
+  "R": 1060,
+  "I": 1115
+ },
+ "gate3": {
+  "checks": {
+   "net_pos_bearing_ge_10": true,
+   "ge_C": true,
+   "identity": true,
+   "overlap_not_below_offline": true
+  },
+  "pass": true
+ },
+ "forecast_27B-F08": 55
+}

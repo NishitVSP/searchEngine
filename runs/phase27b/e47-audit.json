@@ -1,0 +1,410 @@
+{
+ "capacity": {
+  "rows": 54,
+  "recompute_max_abs_diff_GB_s": 0.0,
+  "quoted_values": {
+   "75 Q 46+9 | healthy": {
+    "quoted": 5.767,
+    "matches_C_mode": [
+     "C 8x8"
+    ],
+    "no_C": 5.753729863756559,
+    "C_8x8": 5.767156753762854
+   },
+   "75 Q 46+9 | worst single loss": {
+    "quoted": 6.042,
+    "matches_C_mode": [
+     "C 8x8"
+    ],
+    "no_C": 6.027717000125919,
+    "C_8x8": 6.0417832658468
+   },
+   "100 Q 60+12 | healthy": {
+    "quoted": 5.859,
+    "matches_C_mode": [
+     "C 8x8"
+    ],
+    "no_C": 5.845058909213012,
+    "C_8x8": 5.858698924457503
+   },
+   "100 Q 60+12 | worst single loss": {
+    "quoted": 6.225,
+    "matches_C_mode": [
+     "C 8x8"
+    ],
+    "no_C": 6.210375091038825,
+    "C_8x8": 6.224867607236097
+   },
+   "50 Q+3 46+8 | healthy": {
+    "quoted": 4.889,
+    "matches_C_mode": [
+     "C 8x8"
+    ],
+    "no_C": 4.879748390002862,
+    "C_8x8": 4.888699650007059
+   },
+   "50 Q+3 46+8 | worst single loss": {
+    "quoted": 5.121,
+    "matches_C_mode": [
+     "C 8x8"
+    ],
+    "no_C": 5.112117360955379,
+    "C_8x8": 5.121494871435967
+   }
+  },
+  "pass_status_at_6": {
+   "75 Q 46+9 | healthy": {
+    "fits6_no_C": true,
+    "fits6_C8x8": true
+   },
+   "75 Q 46+9 | worst single loss": {
+    "fits6_no_C": false,
+    "fits6_C8x8": false
+   },
+   "100 Q 60+12 | healthy": {
+    "fits6_no_C": true,
+    "fits6_C8x8": true
+   },
+   "100 Q 60+12 | worst single loss": {
+    "fits6_no_C": false,
+    "fits6_C8x8": false
+   },
+   "50 Q+3 46+8 | healthy": {
+    "fits6_no_C": true,
+    "fits6_C8x8": true
+   },
+   "50 Q+3 46+8 | worst single loss": {
+    "fits6_no_C": true,
+    "fits6_C8x8": true
+   }
+  },
+  "pass_status_changed_by_label": [],
+  "note": "the C completion bytes are the Q+3 measurement in every row; on the Q rows they are a sensitivity"
+ },
+ "multipliers": {
+  "trace_means_ms": {
+   "U": 8.18749272189124,
+   "UQ": 5.557590921736834,
+   "rep_Q3": 29.20121900249433,
+   "rep_Q": 21.447001374170526
+  },
+  "policy_plus_analysis_ms": 0.264003293877551,
+  "implied_denominators": {
+   "Q3_first_den": 8.18749272189124,
+   "Q_first_den": 5.557590921736834,
+   "rep_den": 29.20121900249433
+  },
+  "denominators_match": {
+   "Q3": true,
+   "Q": true,
+   "repair_Q3": true
+  },
+  "files": {
+   "e45-gsweep-matched.json": [
+    {
+     "mult_first": 0.6864301388087396,
+     "mult_rep": 0.6108895337181456,
+     "smt": 1.0,
+     "arm": "U",
+     "rep": null
+    }
+   ],
+   "e45-guard-historical-10.json": [
+    {
+     "mult_first": null,
+     "mult_rep": null,
+     "smt": 1.31,
+     "arm": "U",
+     "rep": null
+    }
+   ],
+   "e45-guard-historical-23.json": [
+    {
+     "mult_first": null,
+     "mult_rep": null,
+     "smt": 1.31,
+     "arm": "U",
+     "rep": null
+    }
+   ],
+   "e45-guard-historical-healthy.json": [
+    {
+     "mult_first": null,
+     "mult_rep": null,
+     "smt": 1.31,
+     "arm": "U",
+     "rep": null
+    }
+   ],
+   "e45-guard-historical.json": [
+    {
+     "mult_first": null,
+     "mult_rep": null,
+     "smt": 1.31,
+     "arm": "U",
+     "rep": null
+    }
+   ],
+   "e45-guard-matched-0.json": [
+    {
+     "mult_first": 0.6864301388087396,
+     "mult_rep": 0.6108895337181456,
+     "smt": 1.0,
+     "arm": "U",
+     "rep": null
+    }
+   ],
+   "e45-guard-matched-10.json": [
+    {
+     "mult_first": 0.6864301388087396,
+     "mult_rep": 0.6108895337181456,
+     "smt": 1.0,
+     "arm": "U",
+     "rep": null
+    }
+   ],
+   "e45-guard-matched-23.json": [
+    {
+     "mult_first": 0.6864301388087396,
+     "mult_rep": 0.6108895337181456,
+     "smt": 1.0,
+     "arm": "U",
+     "rep": null
+    }
+   ],
+   "e45-guard-matched-healthy.json": [
+    {
+     "mult_first": 0.6864301388087396,
+     "mult_rep": 0.6108895337181456,
+     "smt": 1.0,
+     "arm": "U",
+     "rep": null
+    }
+   ],
+   "e45-screen-historical.json": [
+    {
+     "mult_first": null,
+     "mult_rep": null,
+     "smt": 1.31,
+     "arm": "U",
+     "rep": null
+    },
+    {
+     "mult_first": null,
+     "mult_rep": null,
+     "smt": 1.31,
+     "arm": "UQ",
+     "rep": null
+    }
+   ],
+   "e45-screen-matched-q.json": [
+    {
+     "mult_first": 0.7224529097724414,
+     "mult_rep": 0.6108895337181456,
+     "smt": 1.0,
+     "arm": "U",
+     "rep": null
+    },
+    {
+     "mult_first": 0.7224529097724414,
+     "mult_rep": 0.6108895337181456,
+     "smt": 1.0,
+     "arm": "UQ",
+     "rep": null
+    }
+   ],
+   "e45-screen-matched-q3.json": [
+    {
+     "mult_first": 0.6864301388087396,
+     "mult_rep": 0.6108895337181456,
+     "smt": 1.0,
+     "arm": "U",
+     "rep": null
+    },
+    {
+     "mult_first": 0.6864301388087396,
+     "mult_rep": 0.6108895337181456,
+     "smt": 1.0,
+     "arm": "UQ",
+     "rep": null
+    }
+   ],
+   "e45-sens-historical.json": [
+    {
+     "mult_first": null,
+     "mult_rep": null,
+     "smt": 1.0,
+     "arm": "U",
+     "rep": null
+    },
+    {
+     "mult_first": null,
+     "mult_rep": null,
+     "smt": 1.15,
+     "arm": "U",
+     "rep": null
+    },
+    {
+     "mult_first": null,
+     "mult_rep": null,
+     "smt": 1.31,
+     "arm": "U",
+     "rep": null
+    }
+   ]
+  },
+  "report_rows_from": {
+   "Q+3 rows quoted (e.g. 46+7 healthy 395.7 ms)": "e45-screen-matched-q3.json (0.686 on every row)",
+   "75 Q / 100 Q rows quoted '(Q multipliers)'": "e45-screen-matched-q.json (0.722 on every row)",
+   "46+8 guards": "e45-guard-matched-*.json (0.686 / 0.611)"
+  },
+  "first_wave_ms_per_shard": {
+   "U": 5.801361583245681,
+   "U_conservative_pa_unscaled": 5.884145059460901,
+   "UQ": 4.205827680585026,
+   "UQ_conservative_pa_unscaled": 4.279101026611231
+  },
+  "findings": [
+   "first-wave factors are per route (0.686 Q+3 on U, 0.722 Q on UQ) with matching arm-only denominators",
+   "each matched screen file applies one factor to all its rows; the report takes Q+3 rows from the 0.686 file and the 75/100 Q rows from the 0.722 file, so the Q rows were recomposed separately as reported",
+   "the replay multiplies arm + policy + analysis by the arm's factor; policy and analysis have no W1 of their own (conservative sensitivity: leave them unscaled, +0.083 ms/shard on U, +0.073 on UQ)",
+   "the repair factor 0.611 is the Q+3 paired W1; on Q rows it is a proxy (no Q-specific repair W1)"
+  ]
+ },
+ "traces": {
+  "path": "runs/phase25b/replay/traces.json.gz",
+  "magic": "1f8b",
+  "is_gzip": true,
+  "loader_reads_it": false,
+  "gunzipped_bytes": 349493,
+  "gunzipped_sha256": "43b7fa680059cf7e9290b0691cf30d2801b4fc68849e28aae8b27479eb8a59c8",
+  "finding": "e31_replay._traces reads plain JSON text; the committed trace is gzip, so the reproduce_27a command with this path fails as written and needs a gunzipped copy (the 27A runs used one; their 85-cell reproduction is exact)"
+ },
+ "strict": {
+  "panels": {
+   "e38-replay-guard-46+7.json": {
+    "pass": 205,
+    "cells": 205,
+    "seeds": [
+     38301,
+     38302,
+     38303,
+     38304,
+     38305
+    ]
+   },
+   "e38-replay-guard-46+8-lost0.json": {
+    "pass": 205,
+    "cells": 205,
+    "seeds": [
+     38301,
+     38302,
+     38303,
+     38304,
+     38305
+    ]
+   },
+   "e45-guard-historical-10.json": {
+    "pass": 205,
+    "cells": 205,
+    "seeds": [
+     45201,
+     45202,
+     45203,
+     45204,
+     45205
+    ]
+   },
+   "e45-guard-historical-23.json": {
+    "pass": 205,
+    "cells": 205,
+    "seeds": [
+     45201,
+     45202,
+     45203,
+     45204,
+     45205
+    ]
+   },
+   "e45-guard-historical-healthy.json": {
+    "pass": 205,
+    "cells": 205,
+    "seeds": [
+     45201,
+     45202,
+     45203,
+     45204,
+     45205
+    ]
+   },
+   "e45-guard-historical.json": {
+    "pass": 205,
+    "cells": 205,
+    "seeds": [
+     45201,
+     45202,
+     45203,
+     45204,
+     45205
+    ]
+   },
+   "e45-guard-matched-0.json": {
+    "pass": 205,
+    "cells": 205,
+    "seeds": [
+     45201,
+     45202,
+     45203,
+     45204,
+     45205
+    ]
+   },
+   "e45-guard-matched-10.json": {
+    "pass": 205,
+    "cells": 205,
+    "seeds": [
+     45201,
+     45202,
+     45203,
+     45204,
+     45205
+    ]
+   },
+   "e45-guard-matched-23.json": {
+    "pass": 205,
+    "cells": 205,
+    "seeds": [
+     45201,
+     45202,
+     45203,
+     45204,
+     45205
+    ]
+   },
+   "e45-guard-matched-healthy.json": {
+    "pass": 205,
+    "cells": 205,
+    "seeds": [
+     45201,
+     45202,
+     45203,
+     45204,
+     45205
+    ]
+   }
+  },
+  "mutations_caught": {
+   "missing_seed": true,
+   "shifted_rate": true,
+   "wrong_arm": true,
+   "wrong_workers": true,
+   "extra_row": true,
+   "nonfinite": true
+  },
+  "all_caught": true
+ },
+ "errata": [
+  "27A quoted the C 8x8 disk rows (75 Q worst 6.042, 100 Q worst 6.225, 50 Q+3 worst 5.121; healthy 5.767, 5.859, 4.889) beside a priced frontier that excludes C. The no-C rows are 6.027717, 6.210375 and 5.112117 (healthy 5.753, 5.845, 4.880). No pass status at 6 GB/s changes; neither includes final evidence reads.",
+  "The reproduce_27a.py E45 command names the gzip trace that e31_replay._traces cannot read; gunzip first."
+ ]
+}

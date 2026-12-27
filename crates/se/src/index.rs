@@ -68,6 +68,10 @@ pub struct Index {
     /// E42 (27A): the nomination mode of arm E and its sidecar reader.
     pub e42: crate::e42::Nomination,
     pub e42_reader: Option<crate::e42::ListReader>,
+    /// 27B E48: the opt-in learned range order of the U path (None = the original route).
+    pub e48: Option<crate::e48::Router>,
+    /// 27B E50: keep the encoded champion frame on the reply (served engine C)
+    pub e50_frame: bool,
 }
 
 /// The K of `kth.bin`: each list's 10th largest impact. Other depths are in `kth-K.bin`.
@@ -153,6 +157,8 @@ impl Index {
             e40: None,
             e42: crate::e42::Nomination::Original,
             e42_reader: None,
+            e48: None,
+            e50_frame: false,
             meta,
         })
     }

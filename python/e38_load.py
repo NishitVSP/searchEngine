@@ -6,6 +6,9 @@ REQ.jsonl lines: {"ord", "q", "route", "budget"} in ordinal order (kept on the r
 intended offset (s) per request, fixed before the pair. Latency is counted from the intended arrival (open loop) even
 when dispatch is late. Every request must get a reply; timeouts and error replies are counted, never dropped.
 Timestamps are CLOCK_MONOTONIC on both sides (time.monotonic_ns and the server's clock_gettime).
+27B E50: --c-shard S drives engine c (every request carries the logical shard and the generation from the ready
+line; each stored parent is released as soon as its reply is consumed, warm-up included; release replies are read
+and counted but never released as closed-loop permits).
 """
 import argparse
 import json
@@ -29,6 +32,25 @@ def run(a):
     proc = subprocess.Popen(shlex.split(a.server), stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, bufsize=0)
     ready = proc.stderr.readline().decode()
     assert '"ready":true' in ready.replace(" ", ""), ready
+    gen = json.loads(ready).get("generation")
+    cshard = a.c_shard
+    wlock = threading.Lock()
+    rel = {"sent": 0, "recv": 0, "released": 0}
+
+    def write(obj):
+        with wlock:
+            proc.stdin.write((json.dumps(obj) + "\n").encode())
+
+    def req(i, r):
+        o = {"id": i, "op": "shallow", "q": r["q"], "route": r["route"], "budget": r["budget"], "m": 4, "k": 160}
+        if cshard is not None:
+            o |= {"shard": cshard, "gen": gen}
+        return o
+
+    def maybe_release(r, q):
+        if cshard is not None and r.get("completion_stored"):
+            rel["sent"] += 1
+            write({"id": 50_000_000 + r["id"], "op": "release", "q": q, "parent": r["id"], "shard": cshard, "gen": gen})
     recv = [None] * n
     reply = [None] * n
     sem = threading.Semaphore(int(arg)) if mode == "closed" else None
@@ -40,13 +62,18 @@ def run(a):
             t = time.monotonic_ns()
             r = json.loads(line)
             i = r.get("id")
-            if isinstance(i, int) and 0 <= i < n and recv[i] is None:
-                recv[i] = t
-                reply[i] = r
-                got += 1
-            if sem:
-                sem.release()
-            if got == n:
+            if isinstance(i, int) and i >= 50_000_000:
+                rel["recv"] += 1
+                rel["released"] += bool(r.get("released"))
+            else:
+                if isinstance(i, int) and 0 <= i < n and recv[i] is None:
+                    recv[i] = t
+                    reply[i] = r
+                    got += 1
+                    maybe_release(r, reqs[i]["q"])
+                if sem:
+                    sem.release()
+            if got == n and rel["recv"] == rel["sent"]:
                 break
         done.set()
     if a.warm:                                 # warm-up through the same process, then a counter mark
@@ -55,21 +82,32 @@ def run(a):
         wleft = [len(warm)]
         wdone = threading.Event()
 
+        wpend = {"sent": 0, "recv": 0}
+
         def wreader():
             for line in proc.stdout:
-                wsem.release()
-                wleft[0] -= 1
-                if wleft[0] == 0:
+                r = json.loads(line)
+                i = r.get("id")
+                if isinstance(i, int) and i >= 50_000_000:
+                    wpend["recv"] += 1
+                else:
+                    wsem.release()
+                    wleft[0] -= 1
+                    if cshard is not None and r.get("completion_stored"):
+                        wpend["sent"] += 1
+                        write({"id": 50_000_000 + r["id"], "op": "release", "q": warm[r["id"] - 1_000_000]["q"],
+                               "parent": r["id"], "shard": cshard, "gen": gen})
+                if wleft[0] == 0 and wpend["recv"] == wpend["sent"]:
                     break
             wdone.set()
         wt = threading.Thread(target=wreader, daemon=True)
         wt.start()
         for j, r in enumerate(warm):
             wsem.acquire()
-            proc.stdin.write((json.dumps({"id": 1_000_000 + j, "op": "shallow", "q": r["q"], "route": r["route"], "budget": r["budget"], "m": 4, "k": 160}) + "\n").encode())
+            write(req(1_000_000 + j, r))
         assert wdone.wait(timeout=a.timeout), "warm-up did not finish"
         wt.join()
-        proc.stdin.write(b'{"op": "mark"}\n')
+        write({"op": "mark"})
     th = threading.Thread(target=reader, daemon=True)
     th.start()
     intended = [-1] * n
@@ -80,7 +118,7 @@ def run(a):
     t0 = time.monotonic_ns() + 300_000_000
     for i, r in enumerate(reqs):
         assert r["ord"] == i
-        line = (json.dumps({"id": i, "op": "shallow", "q": r["q"], "route": r["route"], "budget": r["budget"], "m": 4, "k": 160}) + "\n").encode()
+        line = req(i, r)
         if sched is not None:
             target = t0 + int(sched[i] * 1e9)
             intended[i] = target
@@ -92,7 +130,7 @@ def run(a):
         else:
             sem.acquire()
         send[i] = time.monotonic_ns()
-        proc.stdin.write(line)
+        write(line)
     finished = done.wait(timeout=a.timeout)
     proc.stdin.close()
     rc = proc.wait(timeout=300)
@@ -125,6 +163,7 @@ def run(a):
            "server_latency_ms": {"p50": pct(lat_srv, .5), "p95": pct(lat_srv, .95), "p99": pct(lat_srv, .99), "max": max(lat_srv) if lat_srv else None},
            "client_latency_ms": {"p50": pct(lat_cli, .5), "p95": pct(lat_cli, .95), "p99": pct(lat_cli, .99)},
            "retried": sum(int(bool(r and r.get("retried"))) for r in reply), "stderr_tail": err,
+           "c_shard": cshard, "releases": rel, "ready": json.loads(ready),
            "before": b, "after": e, "generation": S.get("generation")}
     json.dump(res, open(a.summary, "w"))
     print(json.dumps({k: v for k, v in res.items() if k not in ("before", "after", "stderr_tail")}))
@@ -143,4 +182,5 @@ if __name__ == "__main__":
     ap.add_argument("--summary-in", required=True, help="the server's --summary path")
     ap.add_argument("--timeout", type=float, default=600)
     ap.add_argument("--warm", help="warm-up requests (same format), sent closed-loop before a counter mark")
+    ap.add_argument("--c-shard", type=int, default=None, help="27B E50: drive engine c for this logical shard")
     run(ap.parse_args())

@@ -5,6 +5,8 @@
 //!   `se e38-verify` binding the full streaming content digests); a foreign or stale table is a startup error.
 //! - `r`: the R rollback (same proof and retry, bounds built from the postings).
 //! - `legacy`: the original `e17_domain` + `e17_shallow` path, kept for reproducing 25A.
+//! - `c` (27B E50): strict U plus the E42 champion frame of the omitted ranges (see `crate::e50`); requires
+//!   [`Server::with_champions`] before serving.
 
 use std::path::{Path, PathBuf};
 
@@ -19,6 +21,7 @@ pub enum Engine {
     U,
     R,
     Legacy,
+    C,
 }
 
 impl std::str::FromStr for Engine {
@@ -28,7 +31,8 @@ impl std::str::FromStr for Engine {
             "u" => Engine::U,
             "r" => Engine::R,
             "legacy" => Engine::Legacy,
-            _ => bail!("engine must be u, r or legacy"),
+            "c" => Engine::C,
+            _ => bail!("engine must be u, r, legacy or c"),
         })
     }
 }
@@ -157,6 +161,10 @@ pub struct Server {
     pub nranges: u32,
     pub reuse_ok: bool,
     pub generation: String,
+    /// engine C only: the logical shard this process serves, its outstanding-parent table, the startup check time
+    pub logical_shard: Option<u32>,
+    pub table: Option<crate::e50::Table>,
+    pub champion_verify_s: Option<f64>,
 }
 
 impl Server {
@@ -182,13 +190,15 @@ impl Server {
             generation = format!("{d:016x}");
             match why {
                 None => reuse_ok = true,
-                Some(w) if engine == Engine::U => bail!("strict U refuses this generation: {w}"),
+                Some(w) if matches!(engine, Engine::U | Engine::C) => {
+                    bail!("strict U refuses this generation: {w}")
+                }
                 Some(_) => {}
             }
-        } else if engine == Engine::U {
+        } else if matches!(engine, Engine::U | Engine::C) {
             bail!("strict U needs --manifest");
         }
-        if engine == Engine::U && m_stamp_required() && stamp.is_none() {
+        if matches!(engine, Engine::U | Engine::C) && m_stamp_required() && stamp.is_none() {
             bail!("strict U needs --stamp (SE_E38_REQUIRE_STAMP is set)");
         }
         Ok(Self {
@@ -197,7 +207,49 @@ impl Server {
             nranges,
             reuse_ok,
             generation,
+            logical_shard: None,
+            table: None,
+            champion_verify_s: None,
         })
+    }
+
+    /// Engine C: verify the champion manifest against this generation (timed as startup), open the sidecar reader
+    /// and the outstanding-parent table, and bind the logical shard. Any other engine refuses.
+    pub fn with_champions(
+        mut self,
+        dir: &Path,
+        champion_manifest: &Path,
+        stamp: Option<&Path>,
+        io: crate::e42::ChampionIo,
+        logical_shard: u32,
+    ) -> Result<Self> {
+        if self.engine != Engine::C {
+            bail!("champions are served by engine c only");
+        }
+        let t = std::time::Instant::now();
+        match stamp {
+            // the sidecar streamed against the manifest; the base files' digests bound to the generation's stamp
+            Some(st) => {
+                crate::e42::verify_manifest(&self.ix, dir, champion_manifest, self.nranges, false)?;
+                champions_bound_to_stamp(champion_manifest, st)?;
+            }
+            // no stamp: stream every file of the champion manifest
+            None => {
+                crate::e42::verify_manifest(&self.ix, dir, champion_manifest, self.nranges, true)?
+            }
+        }
+        self.champion_verify_s = Some(t.elapsed().as_secs_f64());
+        self.ix.e40 = Some(crate::e40::Sidecar::open(dir, self.nranges)?);
+        self.ix.e42 = crate::e42::Nomination::Stream;
+        self.ix.e42_reader = Some(crate::e42::ListReader::open(dir, self.nranges, io)?);
+        self.ix.e50_frame = true;
+        self.logical_shard = Some(logical_shard);
+        self.table = Some(crate::e50::Table::new(
+            crate::e50::CAPACITY,
+            crate::e50::TTL,
+            crate::e50::MAX_BYTES,
+        ));
+        Ok(self)
     }
 
     /// Handle one JSON request; every malformed or stale request gets an explicit error reply.
@@ -213,6 +265,9 @@ impl Server {
     fn try_handle(&self, v: &Value) -> Result<Value> {
         let id = v.get("id").cloned().context("missing id")?;
         let q = v["q"].as_str().context("q must be a string")?;
+        if self.engine == Engine::C {
+            return self.handle_c(v, q);
+        }
         let k = uint(v, "k", 160)? as usize;
         let m = uint(v, "m", 4)? as usize;
         if !(1..=4096).contains(&k) || !(1..=256).contains(&m) {
@@ -246,6 +301,7 @@ impl Server {
                             .collect();
                         json!({"id": id, "engine": "legacy", "retained": hits(&h), "certs": certs, "domain": dom})
                     }
+                    Engine::C => bail!("engine c is handled by handle_c"),
                     e => {
                         let arm = if e == Engine::U { Arm::U } else { Arm::R };
                         let mut ph = Phases::default();
@@ -304,6 +360,125 @@ impl Server {
         reply["cpu_ns"] = json!(e31::thread_ns().saturating_sub(c0));
         Ok(reply)
     }
+}
+
+impl Server {
+    /// Engine C: every request bound to (request ID, logical shard, generation); ops shallow / complete / release.
+    fn handle_c(&self, v: &Value, q: &str) -> Result<Value> {
+        let shard = self
+            .logical_shard
+            .context("engine c was not bound to champions")?;
+        let table = self
+            .table
+            .as_ref()
+            .context("engine c has no completion table")?;
+        let nr = self.nranges;
+        let (id, route) = crate::e50::check_request(v, shard, &self.generation, nr)?;
+        let t0 = mono_ns();
+        let c0 = e31::thread_ns();
+        let k = uint(v, "k", 160)? as usize;
+        let m = uint(v, "m", 4)? as usize;
+        if k != 160 || m != 4 {
+            bail!("engine c serves m = 4, k = 160 only");
+        }
+        let mut reply = match v["op"].as_str() {
+            Some("shallow") => {
+                let budget = uint(v, "budget", 4)?;
+                if budget > nr as u64 {
+                    bail!("budget above the range count");
+                }
+                let mut ph = Phases::default();
+                let r = self.ix.e31_request(
+                    q,
+                    Arm::E,
+                    &route,
+                    budget as u32,
+                    Opts { m, k, nranges: nr },
+                    self.reuse_ok,
+                    None,
+                    false,
+                    &mut ph,
+                )?;
+                if r.bypass {
+                    bail!("strict U bypassed the stored bounds");
+                }
+                if !r.proof_ok {
+                    bail!("unresolved local proof after the retry");
+                }
+                let frame = r.frame.as_ref().context("no champion frame")?;
+                let stored = !r.nominees.is_empty()
+                    && table.insert((self.generation.clone(), shard, id), q, &r.nominees);
+                let hits = r
+                    .hits
+                    .iter()
+                    .map(|x| json!([x.0, x.1, x.2]))
+                    .collect::<Vec<_>>();
+                json!({"id": id, "engine": "c", "shard": shard, "retained": hits, "certs": r.certs, "domain": r.domain,
+                       "retried": r.retried, "proof_first": r.proof_first, "digest": format!("{:016x}", r.digest),
+                       "frame": crate::e50::hex(frame), "frame_bytes": frame.len(),
+                       "omitted_coverage": if r.nom_fallback { "unknown (fallback)" } else { "bounded" },
+                       "completion_stored": stored})
+            }
+            Some("complete") => {
+                let parent = uint(v, "parent", u64::MAX)?;
+                let docs = ints(v, "docs")?;
+                let key = (self.generation.clone(), shard, parent);
+                let permitted = match table.take(&key, q) {
+                    Ok(p) => p,
+                    Err(miss) => {
+                        return Ok(
+                            json!({"id": id, "shard": shard, "gen": self.generation, "parent": parent,
+                            "error": format!("no outstanding parent: {miss:?}"), "retryable": true}),
+                        );
+                    }
+                };
+                let want = crate::e50::check_targets(&docs, &permitted)?;
+                let ids: Vec<u32> = want.iter().map(|x| x.0).collect();
+                let sums = self.ix.e44_complete(q, &ids)?;
+                let mut out = Vec::with_capacity(ids.len());
+                for (i, (&(d, lo, hi), &s)) in want.iter().zip(&sums).enumerate() {
+                    if s < lo as u64 || s > hi as u64 {
+                        bail!("exact score of {d} outside its nominated bounds");
+                    }
+                    out.push(json!([i, d, self.ix.ext_id(d), s]));
+                }
+                json!({"id": id, "shard": shard, "parent": parent, "completions": out})
+            }
+            Some("release") => {
+                let parent = uint(v, "parent", u64::MAX)?;
+                let gone = table.release(&(self.generation.clone(), shard, parent));
+                json!({"id": id, "shard": shard, "parent": parent, "released": gone})
+            }
+            _ => bail!("engine c ops: shallow, complete, release"),
+        };
+        let (entries, bytes) = table.stats();
+        reply["outstanding"] = json!([entries, bytes]);
+        reply["gen"] = json!(self.generation);
+        reply["us"] = json!((mono_ns() - t0) as f64 / 1e3);
+        reply["cpu_ns"] = json!(e31::thread_ns().saturating_sub(c0));
+        Ok(reply)
+    }
+}
+
+/// 27B E50: every base file the champion manifest names (all but the sidecar itself) must carry the digest and size
+/// that the generation's streaming verification recorded in the stamp.
+pub fn champions_bound_to_stamp(champion_manifest: &Path, stamp: &Path) -> Result<()> {
+    let m: Value = serde_json::from_slice(&std::fs::read(champion_manifest)?)?;
+    let st: Value = serde_json::from_slice(&std::fs::read(stamp)?)?;
+    let files = st["files"].as_array().context("stamp files")?;
+    for (name, want) in m["files"].as_object().context("champion manifest files")? {
+        if name.starts_with("rc40-") {
+            continue;
+        }
+        let hit = files
+            .iter()
+            .find(|f| f["name"] == name.as_str())
+            .with_context(|| format!("{name} is not bound by the generation stamp"))?;
+        if hit["digest"] != want["digest"] || hit["bytes"] != want["bytes"] {
+            bail!("{name}: the champion manifest belongs to another generation");
+        }
+    }
+    Ok(())
 }
 
 fn m_stamp_required() -> bool {

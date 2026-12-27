@@ -1,0 +1,41 @@
+{
+ "round": "27B",
+ "attempts": [
+  {
+   "what": "registration commit 5e69b62",
+   "issue": "runs/phase27b/inputs.sha committed empty (the WSL /tmp copy was gone)",
+   "fix": "regenerated; its sha256 equals the registered digest 2fc6c011...2e3937; committed with the next commit",
+   "outcome_seen": false
+  },
+  {
+   "what": "E48 Rust unit test",
+   "issue": "expected 16 unseen upper keys where two places are taken by observed docs (14)",
+   "fix": "test expectation corrected before any data",
+   "outcome_seen": false
+  },
+  {
+   "what": "E48 Gate 4 first score",
+   "issue": "every MRR 0.0: string document IDs joined to integer qrels IDs (invalid computation)",
+   "fix": "IDs as integers; the rerun reproduces the 26A R/C/H MRR exactly; no arm, gate or prediction changed",
+   "outcome_seen": "invalid zeros only"
+  },
+  {
+   "what": "e48-check served-vs-exact (v1 smoke)",
+   "issue": "compared the whole certified shallow head with the exhaustive top 160 (1,596 of 1,600 flagged)",
+   "fix": "compare the certified prefix (hits above the largest certificate) and every reply score; 0 mismatches",
+   "outcome_seen": "smoke only"
+  },
+  {
+   "what": "E50 client (v1 smoke)",
+   "issue": "frame validator given range length 9,868 instead of ceil(631,559/64) = 9,869 (7 frames flagged)",
+   "fix": "runner derives the range length from meta.json; 0 invalid frames",
+   "outcome_seen": "smoke only"
+  },
+  {
+   "what": "E50 rollback (v1 smoke)",
+   "issue": "engine c started against a champion manifest whose base-file digest was corrupted (the quick check streams only the sidecar)",
+   "fix": "base-file digests bound to the generation stamp, full streaming verification without a stamp; refused in both modes",
+   "outcome_seen": "smoke only"
+  }
+ ]
+}

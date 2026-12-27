@@ -139,6 +139,10 @@ pub struct Reply {
     pub digest: u64,
     /// E arm: proposals sent and their message bytes (13 + 4 per cap each), and whether nomination fell back.
     pub nominated: usize,
+    /// 27B E48: 0 = learned order used, 1/2 = fallback to the original route (lists / triples)
+    pub e48_fallback: u8,
+    /// 27B E50: the encoded E42 frame of a served C reply
+    pub frame: Option<Vec<u8>>,
     pub nom_bytes: usize,
     pub nom_fallback: bool,
     /// 27A E44: the emitted nominees (internal doc, lo, hi) of a framed E arm, for a later completion.
@@ -366,11 +370,20 @@ impl Index {
         }
         // router inputs (R, S, U): the same work in every priced arm
         let mut router_ub = Vec::new();
+        let mut router_mass: Vec<u64> = Vec::new();
         let mut e40_terms = Vec::new();
         if arm == Arm::E {
             let (ub, mass, terms) = self.e40_features(q, nr);
             rep.feat = std::hint::black_box(feat_sum(&ub, &mass));
             router_ub = ub;
+            e40_terms = terms;
+            ck.lap(&mut ph.router);
+        } else if arm == Arm::U && self.e48.is_some() {
+            // 27B E48: the same router inputs, kept with the serving terms for the all-range features
+            let (ub, mass, terms) = self.e40_features(q, nr);
+            rep.feat = std::hint::black_box(feat_sum(&ub, &mass));
+            router_ub = ub;
+            router_mass = mass;
             e40_terms = terms;
             ck.lap(&mut ph.router);
         } else if arm != Arm::V {
@@ -408,7 +421,23 @@ impl Index {
                     }
                     query::range_bounds(&l, ndocs, nr)
                 };
-                let d = query::frozen_domain(&ub, route, budget);
+                let d = match (&self.e48, arm) {
+                    (Some(rt), Arm::U) if !rep.bypass => {
+                        let (routed, _) = crate::e48::route_from_sidecar(
+                            ndocs,
+                            &e40_terms,
+                            nr,
+                            &ub,
+                            &router_mass,
+                            route,
+                            budget,
+                            rt,
+                        )?;
+                        rep.e48_fallback = routed.fallback;
+                        query::frozen_domain(&ub, &routed.route, budget)
+                    }
+                    _ => query::frozen_domain(&ub, route, budget),
+                };
                 ck.lap(&mut ph.domain);
                 (l, f, d, Some(ub))
             }
@@ -492,6 +521,12 @@ impl Index {
                         .context("stream nomination needs the sidecar reader")?;
                     let nm = crate::e42::stream(self, &e40_terms, nr, &rep.domain, rd, 8)?;
                     let (len, _) = crate::e42::emit(&nm);
+                    if self.e50_frame {
+                        // 27B E50: the served reply carries the frame itself (one extra copy, charged)
+                        let mut f = Vec::with_capacity(len);
+                        crate::e42::encode(&nm, &mut f);
+                        rep.frame = Some(f);
+                    }
                     rep.nominated = nm.top.len();
                     rep.nom_bytes = len;
                     rep.nom_fallback = nm.fallback;

@@ -1,0 +1,36 @@
+{
+ "queries": 1600,
+ "rows": 1432359,
+ "eligible_rows": 1432359,
+ "missing_H": 47252,
+ "base_overlap": 208748,
+ "H_total": 256000,
+ "C_overlap": 220476,
+ "C_recovered": 11728,
+ "oracle_gain": 44334,
+ "checks": {
+  "identity_fail": 0,
+  "domain_mismatch": 0,
+  "local_count_violations": 0,
+  "local_count_checks": 4300800,
+  "route_not_permutation": 0,
+  "fallback_groups": 0,
+  "h_short_queries": 0,
+  "visited": 322971
+ },
+ "folds": {
+  "queries": [
+   320,
+   320,
+   320,
+   320,
+   320
+  ],
+  "group_sizes": {
+   "1": 1600
+  },
+  "assignment_sha256": "44583e84168fc827ed5d1cb24dd3f86acc22bfb85f8c12ebbe0cd9c92e232ff3"
+ },
+ "features_sha256": "eabc8652004fd1193d8323441f8b81cef38c1c4425a648bea566c3083cd836ff",
+ "y_sha256": "c1311495ea295bf1a4e7956b179f60a62beb03635f7328c695071081425be04f"
+}

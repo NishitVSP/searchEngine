@@ -32,6 +32,7 @@ fn default_threads() -> usize {
 }
 
 #[derive(Subcommand)]
+#[allow(clippy::large_enum_variant)]
 enum Cmd {
     /// Build a segment from JSONL (optionally .zst) of {"id", "text", "url", "title", "anchor"}.
     Index {
@@ -626,6 +627,10 @@ enum Cmd {
         followup_ords: Option<PathBuf>,
         #[arg(long)]
         followup_out: Option<PathBuf>,
+        /// 27B E48, arm U only: the learned range order (LightGBM text model) over the E42 sidecar blocks
+        /// (--champion-io access mode; --champion-manifest verified at startup when given).
+        #[arg(long)]
+        route_model: Option<PathBuf>,
         #[arg(long)]
         out: PathBuf,
     },
@@ -668,6 +673,14 @@ enum Cmd {
         queue: usize,
         #[arg(long)]
         summary: Option<PathBuf>,
+        /// 27B E50, engine c: the champion manifest bound to this generation (verified at startup).
+        #[arg(long)]
+        champion_manifest: Option<PathBuf>,
+        #[arg(long, default_value = "random")]
+        champion_io: String,
+        /// 27B E50, engine c: the logical shard this process serves (every request must name it).
+        #[arg(long)]
+        logical_shard: Option<u32>,
     },
     /// E40 (26A) v1 oracle, one shard: per query the routed domain, the accepted shallow reply (S path, proof and
     /// retry), B0 on the routed domain (R), on the domain one range wider (P = Q+4) and on the whole shard (H), and
@@ -768,6 +781,80 @@ enum Cmd {
         send: usize,
         #[arg(long)]
         targets: Option<PathBuf>,
+        #[arg(long)]
+        out: PathBuf,
+    },
+    /// E48 (27B): all-range interval summaries per query (queries file order) as little-endian i32 rows of
+    /// se::e48 columns (OUT) with a JSON header (OUT.json); --dump N writes the first N queries' raw ranges to
+    /// --dump-out for the differential check.
+    E48Export {
+        #[arg(long)]
+        index: PathBuf,
+        #[arg(long)]
+        queries: PathBuf,
+        #[arg(long)]
+        cutoff: u32,
+        #[arg(long)]
+        out: PathBuf,
+        #[arg(long, default_value_t = 0)]
+        dump: usize,
+        #[arg(long)]
+        dump_out: Option<PathBuf>,
+    },
+    /// E48 (27B) Gate 5: the compiled tree walk on raw little-endian f32 feature rows (COLS per row) -> f64 scores.
+    E48Predict {
+        #[arg(long)]
+        model: PathBuf,
+        #[arg(long)]
+        features: PathBuf,
+        #[arg(long, default_value_t = 41)]
+        cols: usize,
+        #[arg(long)]
+        out: PathBuf,
+    },
+    /// E48 (27B) Gate 5 correctness on one shard: per request the serving-path features against an independent
+    /// decode-all extraction (cutoff = the table's min df), the served U-with-model reply against an exhaustive
+    /// e17_exact on the model's own domain, and for the first --web requests the local whole-domain top-1/4/16
+    /// coverage of the model's domain and of U's.
+    E48Check {
+        #[arg(long)]
+        index: PathBuf,
+        #[arg(long)]
+        queries: PathBuf,
+        #[arg(long)]
+        route: PathBuf,
+        #[arg(long)]
+        budgets: PathBuf,
+        #[arg(long)]
+        model: PathBuf,
+        #[arg(long)]
+        manifest: Option<PathBuf>,
+        #[arg(long, default_value = "random")]
+        champion_io: String,
+        #[arg(long, default_value_t = 256)]
+        web: usize,
+        #[arg(long, default_value_t = 64)]
+        ranges: u32,
+    },
+    /// E50 (27B): the direct E42 stream frame per request (no server) with independent exact scores (e43_trace) and
+    /// external IDs of its nominees: JSONL {ord, digest, frame, domain, oracle: [[doc, exact, ext], ...]} (private).
+    E50Direct {
+        #[arg(long)]
+        index: PathBuf,
+        #[arg(long)]
+        queries: PathBuf,
+        #[arg(long)]
+        route: PathBuf,
+        #[arg(long)]
+        budgets: PathBuf,
+        #[arg(long)]
+        manifest: PathBuf,
+        #[arg(long)]
+        champion_manifest: PathBuf,
+        #[arg(long, default_value = "random")]
+        champion_io: String,
+        #[arg(long, default_value_t = 64)]
+        ranges: u32,
         #[arg(long)]
         out: PathBuf,
     },
@@ -2382,6 +2469,7 @@ fn main() -> Result<()> {
             followup_noop,
             followup_ords,
             followup_out,
+            route_model,
             out,
         } => {
             use se::e31::{Arm, Opts};
@@ -2412,6 +2500,20 @@ fn main() -> Result<()> {
                     advice_ok = Some(rd.advice_ok);
                     ix.e42_reader = Some(rd);
                 }
+            }
+            if let Some(mp) = &route_model {
+                anyhow::ensure!(a == Arm::U, "--route-model applies to arm U");
+                if let Some(cm) = &champion_manifest {
+                    let t = Instant::now();
+                    se::e42::verify_manifest(&ix, &index, cm, ranges, false)?;
+                    champion_verify_s = Some(t.elapsed().as_secs_f64());
+                }
+                let rd = se::e42::ListReader::open(&index, ranges, champion_io.parse()?)?;
+                advice_ok = Some(rd.advice_ok);
+                ix.e48 = Some(se::e48::Router {
+                    forest: se::e48::Forest::parse(&std::fs::read_to_string(mp)?)?,
+                    reader: rd,
+                });
             }
             let proxy = matches!(a, Arm::B0 | Arm::Repair);
             let reqs = e31_reqs(
@@ -2540,7 +2642,8 @@ fn main() -> Result<()> {
                     "worker_loop_thread_ns": wcpu, "setup_s": setup_s, "warm_s": warm_s, "warm_process_cpu_ns": warm_cpu,
                     "before": c0, "after": c1, "settled": settled, "settle_samples": settle_samples, "cpus": cpus,
                     "nomination": nomination, "champion_io": champion_io, "champion_verify_s": champion_verify_s,
-                    "champion_advice_ok": advice_ok, "followup": fstats})
+                    "champion_advice_ok": advice_ok, "followup": fstats,
+                    "route_model": route_model.as_ref().map(|p| p.display().to_string())})
             );
         }
         Cmd::E17Serve {
@@ -2580,18 +2683,40 @@ fn main() -> Result<()> {
             workers,
             queue,
             summary,
+            champion_manifest,
+            champion_io,
+            logical_shard,
         } => {
-            let srv = se::e38::Server::open(
+            let t_start = Instant::now();
+            let eng: se::e38::Engine = engine.parse()?;
+            let mut srv = se::e38::Server::open(
                 &index,
                 ranges,
                 floor,
-                engine.parse()?,
+                eng,
                 manifest.as_deref(),
                 stamp.as_deref(),
             )?;
+            if eng == se::e38::Engine::C {
+                srv = srv.with_champions(
+                    &index,
+                    champion_manifest
+                        .as_deref()
+                        .context("engine c needs --champion-manifest")?,
+                    stamp.as_deref(),
+                    champion_io.parse()?,
+                    logical_shard.context("engine c needs --logical-shard")?,
+                )?;
+            } else {
+                anyhow::ensure!(
+                    champion_manifest.is_none() && logical_shard.is_none(),
+                    "champion flags need engine c"
+                );
+            }
             eprintln!(
                 "{}",
-                serde_json::json!({"ready": true, "generation": srv.generation, "reuse": srv.reuse_ok})
+                serde_json::json!({"ready": true, "generation": srv.generation, "reuse": srv.reuse_ok, "engine": engine,
+                    "startup_s": t_start.elapsed().as_secs_f64(), "champion_verify_s": srv.champion_verify_s})
             );
             se::e38::serve(&srv, workers, queue, summary.as_deref())?;
         }
@@ -3097,6 +3222,359 @@ fn main() -> Result<()> {
                 "{}",
                 serde_json::json!({"sel": sel, "long_lists": longs.len(), "build_s": build_s,
                 "coord": tab.as_ref().map(|t| serde_json::json!({"slots": t.slots, "matched": t.matched, "deeper": t.deeper, "fringe": t.fringe_entries, "assigned": t.fifth.len()}))})
+            );
+        }
+        Cmd::E48Export {
+            index,
+            queries,
+            cutoff,
+            out,
+            dump,
+            dump_out,
+        } => {
+            use rayon::prelude::*;
+            let ix = Index::open(&index)?;
+            let t = Instant::now();
+            let qs = read_queries(&queries)?;
+            let n = ix.meta.docs;
+            let rl = n.div_ceil(64);
+            let nr = n.div_ceil(rl) as usize;
+            let rows: Vec<(Vec<[i32; 31]>, u8, Option<serde_json::Value>)> = qs
+                .par_iter()
+                .enumerate()
+                .map(|(qi, (_, q))| {
+                    let e = ix.e48_extract(q, 64, cutoff, qi < dump);
+                    let mut v = vec![[0i32; 31]; nr];
+                    let c = if e.ranges.is_empty() { Vec::new() } else { se::e48::interval_counts(&e.ranges) };
+                    let ii = |x: u32| i32::try_from(x).expect("i32");
+                    let il = |x: i64| i32::try_from(x).expect("i32");
+                    for (r, row) in v.iter_mut().enumerate() {
+                        row[0] = qi as i32;
+                        row[1] = r as i32;
+                        row[2] = e.fallback as i32;
+                        if let Some(x) = e.ranges.get(r) {
+                            for (j, &k) in [1usize, 2, 4, 8, 16].iter().enumerate() {
+                                row[3 + j] = x.lower.get(k - 1).map_or(0, |p| ii(p.0));
+                                row[8 + j] = x.upper.get(k - 1).map_or(0, |p| ii(p.0));
+                            }
+                            row[13] = ii(x.s);
+                            row[14] = ii(x.obs);
+                            row[15] = ii(x.triples);
+                            row[16] = ii(x.multi);
+                            row[17] = ii(x.second_max);
+                            row[18] = ii(x.lower.iter().take(4).map(|p| p.0).sum());
+                            let (lc, uc, ml, mu) = c[r];
+                            for i in 0..3 {
+                                row[19 + i] = ii(lc[i]);
+                                row[22 + i] = ii(uc[i]);
+                                row[25 + i] = il(ml[i]);
+                                row[28 + i] = il(mu[i]);
+                            }
+                        }
+                    }
+                    let raw = e.raw.as_ref().map(|raw| {
+                        serde_json::json!({"qord": qi, "fallback": e.fallback, "ranges": raw.iter().enumerate().map(|(r, (caps, obs))| {
+                            let x = &e.ranges[r];
+                            serde_json::json!({"first": r as u32 * rl, "stop": ((r as u32 + 1) * rl).min(n), "caps": caps,
+                                "obs": obs, "lower": x.lower, "upper": x.upper, "counts": [c[r].0, c[r].1, c[r].2, c[r].3]})
+                        }).collect::<Vec<_>>()})
+                    });
+                    (v, e.fallback, raw)
+                })
+                .collect();
+            let mut w = BufWriter::new(File::create(&out)?);
+            let mut fnv: u64 = 0xcbf29ce484222325;
+            let mut fb = [0usize; 3];
+            for (v, f, _) in &rows {
+                fb[*f as usize] += 1;
+                for row in v {
+                    for x in row {
+                        for b in x.to_le_bytes() {
+                            fnv = (fnv ^ b as u64).wrapping_mul(0x100000001b3);
+                        }
+                        w.write_all(&x.to_le_bytes())?;
+                    }
+                }
+            }
+            w.flush()?;
+            if let Some(p) = &dump_out {
+                let mut d = BufWriter::new(File::create(p)?);
+                for (_, _, raw) in &rows {
+                    if let Some(r) = raw {
+                        writeln!(d, "{r}")?;
+                    }
+                }
+                d.flush()?;
+            }
+            let cols = [
+                "qord",
+                "range",
+                "fallback",
+                "L1",
+                "L2",
+                "L4",
+                "L8",
+                "L16",
+                "U1",
+                "U2",
+                "U4",
+                "U8",
+                "U16",
+                "S",
+                "obs",
+                "triples",
+                "multi",
+                "second_max",
+                "sumL4",
+                "lc1",
+                "lc4",
+                "lc16",
+                "uc1",
+                "uc4",
+                "uc16",
+                "mL1",
+                "mL4",
+                "mL16",
+                "mU1",
+                "mU4",
+                "mU16",
+            ];
+            let head = serde_json::json!({"columns": cols, "queries": qs.len(), "ranges": nr, "docs": n, "range_len": rl,
+                "cutoff": cutoff, "rows": qs.len() * nr, "fnv64": format!("{fnv:016x}"),
+                "fallback": {"none": fb[0], "lists": fb[1], "triples": fb[2]}, "wall_s": t.elapsed().as_secs_f64()});
+            std::fs::write(out.with_extension("json"), format!("{head}\n"))?;
+            println!("{head}");
+        }
+        Cmd::E48Predict {
+            model,
+            features,
+            cols,
+            out,
+        } => {
+            let f = se::e48::Forest::parse(&std::fs::read_to_string(&model)?)?;
+            anyhow::ensure!(f.features <= cols, "model wants {} features", f.features);
+            let raw = std::fs::read(&features)?;
+            anyhow::ensure!(raw.len() % (4 * cols) == 0, "feature file size");
+            let x: Vec<f32> = raw
+                .as_chunks::<4>()
+                .0
+                .iter()
+                .map(|b| f32::from_le_bytes(*b))
+                .collect();
+            let t = Instant::now();
+            let mut w = BufWriter::new(File::create(&out)?);
+            let n = x.len() / cols;
+            for row in x.chunks_exact(cols) {
+                w.write_all(&f.predict(row).to_le_bytes())?;
+            }
+            w.flush()?;
+            println!(
+                "{}",
+                serde_json::json!({"rows": n, "trees": f.trees.len(), "features": f.features, "ns_per_row": t.elapsed().as_nanos() as f64 / n.max(1) as f64})
+            );
+        }
+        Cmd::E48Check {
+            index,
+            queries,
+            route,
+            budgets,
+            model,
+            manifest,
+            champion_io,
+            web,
+            ranges,
+        } => {
+            use se::e31::{Arm, Opts, Phases};
+            let mut ix = Index::open(&index)?;
+            ix.opts.floor = true;
+            let reuse = e31_reuse(&ix, &index, manifest.as_deref())?;
+            let cutoff = ix
+                .e40_table_offsets(ranges)
+                .unwrap_or_default()
+                .iter()
+                .map(|&o| ix.e40_list(o).df)
+                .min()
+                .unwrap_or(1);
+            let reqs = e31_reqs(&ix, &queries, &route, 4, Some(&budgets), ranges, false)?;
+            let rt = se::e48::Router {
+                forest: se::e48::Forest::parse(&std::fs::read_to_string(&model)?)?,
+                reader: se::e42::ListReader::open(&index, ranges, champion_io.parse()?)?,
+            };
+            let (mut feat_bad, mut served_bad, mut fallback, mut route_changed, mut n) =
+                (0usize, 0usize, 0usize, 0usize, 0usize);
+            let mut size_bad = 0usize;
+            let mut certified_prefix = 0usize;
+            let mut cov = [[0usize; 3]; 2];
+            let mut cov_den = [0usize; 3];
+            let mut model_ns = 0u128;
+            let mut q_web = 0usize;
+            for (i, r) in reqs.iter().enumerate() {
+                n += 1;
+                let (ub, mass, terms) = ix.e40_features(&r.q, ranges);
+                let t = Instant::now();
+                let (routed, sums) = se::e48::route_from_sidecar(
+                    ix.meta.docs,
+                    &terms,
+                    ranges,
+                    &ub,
+                    &mass,
+                    &r.route,
+                    r.budget,
+                    &rt,
+                )?;
+                model_ns += t.elapsed().as_nanos();
+                fallback += (routed.fallback != 0) as usize;
+                let ex = ix.e48_extract(&r.q, ranges, cutoff, false);
+                if routed.fallback == 0 && ex.fallback == 0 && !sums.is_empty() && sums != ex.ranges
+                {
+                    feat_bad += 1;
+                }
+                let d_u = se::query::frozen_domain(&ub, &r.route, r.budget);
+                let d_i = se::query::frozen_domain(&ub, &routed.route, r.budget);
+                size_bad += (d_u.len() != d_i.len()) as usize;
+                route_changed += (d_u != d_i) as usize;
+                // served reply (U with the model) against an exhaustive run on the model's own domain
+                ix.e48 = Some(se::e48::Router {
+                    forest: rt.forest.clone(),
+                    reader: se::e42::ListReader::open(&index, ranges, champion_io.parse()?)?,
+                });
+                let mut ph = Phases::default();
+                let rep = ix.e31_request(
+                    &r.q,
+                    Arm::U,
+                    &r.route,
+                    r.budget,
+                    Opts {
+                        m: 4,
+                        k: 160,
+                        nranges: ranges,
+                    },
+                    reuse.is_none(),
+                    None,
+                    false,
+                    &mut ph,
+                )?;
+                ix.e48 = None;
+                // the shard reply is a certified shallow head: every hit scoring above the largest certificate must
+                // be the exhaustive head above it, in order, and every reply score must be the doc's exact score
+                let (exact, _) = ix.e17_exact(&r.q, 160, ranges, &d_i);
+                let c = rep.certs.iter().filter_map(|(_, c)| *c).max().unwrap_or(0);
+                let got: Vec<(u32, u32)> = rep
+                    .hits
+                    .iter()
+                    .map(|h| (h.1, h.2))
+                    .filter(|h| h.0 > c)
+                    .collect();
+                let want: Vec<(u32, u32)> = exact
+                    .iter()
+                    .map(|h| (h.score, h.doc))
+                    .filter(|h| h.0 > c)
+                    .collect();
+                let exact_of: HashMap<u32, u32> = exact.iter().map(|h| (h.doc, h.score)).collect();
+                let scores_ok = rep
+                    .hits
+                    .iter()
+                    .all(|h| exact_of.get(&h.2).is_none_or(|&x| x == h.1));
+                if rep.domain != d_i || !rep.proof_ok || got != want || !scores_ok {
+                    served_bad += 1;
+                }
+                certified_prefix += got.len();
+                if i < web {
+                    q_web += 1;
+                    let full = ix.e17_domain(&r.q, ranges, 0, &(0..ranges).collect::<Vec<u32>>());
+                    let (h16, _) = ix.e17_exact(&r.q, 16, ranges, &full);
+                    let rl = ix.meta.docs.div_ceil(ranges);
+                    for (j, &k) in [1usize, 4, 16].iter().enumerate() {
+                        for h in h16.iter().take(k) {
+                            let rg = (h.doc / rl) as usize;
+                            cov_den[j] += 1;
+                            cov[0][j] += d_u.contains(&rg) as usize;
+                            cov[1][j] += d_i.contains(&rg) as usize;
+                        }
+                    }
+                }
+            }
+            let frac = |a: usize, b: usize| if b == 0 { 0.0 } else { a as f64 / b as f64 };
+            println!(
+                "{}",
+                serde_json::json!({"requests": n, "cutoff": cutoff, "feature_mismatch": feat_bad, "served_vs_exact_mismatch": served_bad,
+                "size_changed": size_bad, "route_changed": route_changed, "certified_prefix_hits": certified_prefix, "fallback": fallback, "u_reuse_rejected": reuse,
+                "route_model_ms_mean": model_ns as f64 / 1e6 / n.max(1) as f64,
+                "web": {"queries": q_web, "local_cov_U": [frac(cov[0][0], cov_den[0]), frac(cov[0][1], cov_den[1]), frac(cov[0][2], cov_den[2])],
+                        "local_cov_I": [frac(cov[1][0], cov_den[0]), frac(cov[1][1], cov_den[1]), frac(cov[1][2], cov_den[2])],
+                        "den": cov_den}})
+            );
+        }
+        Cmd::E50Direct {
+            index,
+            queries,
+            route,
+            budgets,
+            manifest,
+            champion_manifest,
+            champion_io,
+            ranges,
+            out,
+        } => {
+            use se::e31::{Arm, Opts, Phases};
+            let mut ix = Index::open(&index)?;
+            ix.opts.floor = true;
+            let reuse = e31_reuse(&ix, &index, Some(&manifest))?;
+            anyhow::ensure!(reuse.is_none(), "the manifest does not validate: {reuse:?}");
+            se::e42::verify_manifest(&ix, &index, &champion_manifest, ranges, false)?;
+            ix.e40 = Some(se::e40::Sidecar::open(&index, ranges)?);
+            ix.e42 = se::e42::Nomination::Stream;
+            ix.e42_reader = Some(se::e42::ListReader::open(
+                &index,
+                ranges,
+                champion_io.parse()?,
+            )?);
+            ix.e50_frame = true;
+            let cutoff = ix
+                .e40_table_offsets(ranges)
+                .unwrap_or_default()
+                .iter()
+                .map(|&o| ix.e40_list(o).df)
+                .min()
+                .unwrap_or(1);
+            let reqs = e31_reqs(&ix, &queries, &route, 4, Some(&budgets), ranges, false)?;
+            let mut w = BufWriter::new(File::create(&out)?);
+            for (i, r) in reqs.iter().enumerate() {
+                let mut ph = Phases::default();
+                let rep = ix.e31_request(
+                    &r.q,
+                    Arm::E,
+                    &r.route,
+                    r.budget,
+                    Opts {
+                        m: 4,
+                        k: 160,
+                        nranges: ranges,
+                    },
+                    true,
+                    None,
+                    false,
+                    &mut ph,
+                )?;
+                let frame = rep.frame.clone().unwrap_or_default();
+                let ids: Vec<u32> = rep.nominees.iter().map(|x| x.0).collect();
+                let tr = ix.e43_trace(&r.q, ranges, cutoff, &ids);
+                let oracle: Vec<serde_json::Value> = ids
+                    .iter()
+                    .zip(&tr)
+                    .map(|(d, t)| serde_json::json!([d, t["exact"], ix.ext_id(*d)]))
+                    .collect();
+                writeln!(
+                    w,
+                    "{}",
+                    serde_json::json!({"ord": i, "digest": format!("{:016x}", rep.digest), "frame": se::e50::hex(&frame),
+                    "domain": rep.domain, "proof_ok": rep.proof_ok, "oracle": oracle})
+                )?;
+            }
+            w.flush()?;
+            println!(
+                "{}",
+                serde_json::json!({"requests": reqs.len(), "cutoff": cutoff})
             );
         }
         Cmd::E40Sidecar { index, ranges } => {

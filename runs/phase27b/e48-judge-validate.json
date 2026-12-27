@@ -1,0 +1,8 @@
+{
+ "lists": 100,
+ "pairs": 16000,
+ "reused_cache_pairs_checked": 15086,
+ "max_abs_logit_delta": 1.0018493652452776e-05,
+ "identical_top10_lists": 100,
+ "pass": true
+}

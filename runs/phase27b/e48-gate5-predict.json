@@ -1,0 +1,46 @@
+{
+ "I-all": {
+  "rows": 1432359,
+  "max_abs_diff": 0.0,
+  "identical_routes": true,
+  "rust": {
+   "features": 41,
+   "ns_per_row": 466.93011598349295,
+   "rows": 1432359,
+   "trees": 48
+  }
+ },
+ "I-0": {
+  "rows": 1432359,
+  "max_abs_diff": 0.0,
+  "identical_routes": true,
+  "rust": {
+   "features": 41,
+   "ns_per_row": 448.5877346391512,
+   "rows": 1432359,
+   "trees": 48
+  }
+ },
+ "M-0": {
+  "rows": 1432359,
+  "max_abs_diff": 0.0,
+  "identical_routes": true,
+  "rust": {
+   "features": 13,
+   "ns_per_row": 453.1614378797494,
+   "rows": 1432359,
+   "trees": 48
+  }
+ },
+ "W-0": {
+  "rows": 1432359,
+  "max_abs_diff": 0.0,
+  "identical_routes": true,
+  "rust": {
+   "features": 29,
+   "ns_per_row": 451.9027757705994,
+   "rows": 1432359,
+   "trees": 48
+  }
+ }
+}
