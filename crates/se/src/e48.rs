@@ -261,128 +261,6 @@ impl Index {
     }
 }
 
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    struct Rng(u64);
-    impl Rng {
-        fn next(&mut self, m: u64) -> u64 {
-            self.0 ^= self.0 << 13;
-            self.0 ^= self.0 >> 7;
-            self.0 ^= self.0 << 17;
-            self.0 % m
-        }
-    }
-
-    #[test]
-    fn fallback_thresholds() {
-        assert_eq!(fallback_code(16, 32_768), 0);
-        assert_eq!(fallback_code(17, 0), 1);
-        assert_eq!(fallback_code(16, 32_769), 2);
-        assert_eq!(fallback_code(0, 0), 0);
-    }
-
-    #[test]
-    fn summary_matches_reference_cases() {
-        let s = range_summary(7, 10, &[4, 2], &[(7, vec![(0, 8)]), (9, vec![(1, 9)])]);
-        assert_eq!(s.lower, vec![(9, 9), (8, 7)]);
-        assert_eq!(s.upper, vec![(13, 9), (10, 7), (6, 8)]);
-        let s = range_summary(5, 6, &[3], &[(5, vec![(0, 7)])]);
-        assert_eq!(
-            (s.lower.clone(), s.upper.clone()),
-            (vec![(7, 5)], vec![(7, 5)])
-        );
-        let s = range_summary(5, 6, &[0], &[]);
-        assert!(s.lower.is_empty() && s.upper.is_empty());
-    }
-
-    #[test]
-    fn counts_enclose_every_exact_choice() {
-        // three ranges of two docs; per doc an interval [a, b]; sampled exact scores inside every interval
-        let mut g = Rng(4801);
-        for _ in 0..2000 {
-            let iv: Vec<(u32, u32)> = (0..6)
-                .map(|_| {
-                    let (a, b) = (g.next(5) as u32, g.next(5) as u32);
-                    (a.min(b), a.max(b))
-                })
-                .collect();
-            let rows: Vec<RangeSum> = (0..3)
-                .map(|r| {
-                    let mut lo: Vec<(u32, u32)> = (0..2)
-                        .map(|j| (iv[2 * r + j].0, (2 * r + j) as u32))
-                        .filter(|x| x.0 > 0)
-                        .collect();
-                    let mut hi: Vec<(u32, u32)> = (0..2)
-                        .map(|j| (iv[2 * r + j].1, (2 * r + j) as u32))
-                        .filter(|x| x.0 > 0)
-                        .collect();
-                    key_sort(&mut lo);
-                    key_sort(&mut hi);
-                    RangeSum {
-                        lower: lo,
-                        upper: hi,
-                        ..Default::default()
-                    }
-                })
-                .collect();
-            let c = interval_counts(&rows);
-            for _ in 0..20 {
-                let mut exact: Vec<(u32, u32, usize)> = (0..6)
-                    .map(|d| {
-                        let (a, b) = iv[d];
-                        (a + g.next((b - a + 1) as u64) as u32, d as u32, d / 2)
-                    })
-                    .filter(|x| x.0 > 0)
-                    .collect();
-                exact.sort_unstable_by(|a, b| b.0.cmp(&a.0).then(a.1.cmp(&b.1)));
-                for (r, cr) in c.iter().enumerate() {
-                    for (i, &k) in KS.iter().enumerate() {
-                        let z = exact.iter().take(k).filter(|x| x.2 == r).count() as u32;
-                        assert!(
-                            cr.0[i] <= z && z <= cr.1[i],
-                            "{r} k{k}: {} {z} {}",
-                            cr.0[i],
-                            cr.1[i]
-                        );
-                    }
-                }
-            }
-        }
-    }
-
-    #[test]
-    fn two_k_shortcut_with_a_full_range() {
-        let full: Vec<(u32, u32)> = (0..16).map(|d| (10, d)).collect();
-        let rows = vec![
-            RangeSum {
-                lower: full.clone(),
-                upper: full,
-                ..Default::default()
-            },
-            RangeSum {
-                lower: vec![(9, 16)],
-                upper: vec![(9, 16)],
-                ..Default::default()
-            },
-        ];
-        let c = interval_counts(&rows);
-        assert_eq!((c[0].0, c[0].1), ([1, 4, 16], [1, 4, 16]));
-        assert_eq!((c[1].0, c[1].1), ([0, 0, 0], [0, 0, 0]));
-    }
-
-    #[test]
-    fn unused_ids_skip_observed_and_stop_at_range_end() {
-        let s = range_summary(0, 20, &[5], &[(0, vec![(0, 9)]), (2, vec![(0, 6)])]);
-        let unseen: Vec<u32> = s.upper.iter().filter(|x| x.0 == 5).map(|x| x.1).collect();
-        assert_eq!(unseen.len(), 14); // 16 unseen candidates, two places taken by the observed docs
-        assert_eq!(&unseen[..3], &[1, 3, 4]);
-        let s = range_summary(18, 20, &[5], &[]);
-        assert_eq!(s.upper, vec![(5, 18), (5, 19)]);
-    }
-}
-
 // ---------------------------------------------------------------------------------------------------------------
 // Serving path (Gate 5): a LightGBM text-model tree walk, the router's historical statistics, and the all-range
 // features computed from the E42 sidecar blocks (stored lists) plus the decoded short lists, before domain selection.
@@ -768,4 +646,126 @@ pub fn route_from_sidecar(
         )
         .collect();
     Ok((out, sums))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    struct Rng(u64);
+    impl Rng {
+        fn next(&mut self, m: u64) -> u64 {
+            self.0 ^= self.0 << 13;
+            self.0 ^= self.0 >> 7;
+            self.0 ^= self.0 << 17;
+            self.0 % m
+        }
+    }
+
+    #[test]
+    fn fallback_thresholds() {
+        assert_eq!(fallback_code(16, 32_768), 0);
+        assert_eq!(fallback_code(17, 0), 1);
+        assert_eq!(fallback_code(16, 32_769), 2);
+        assert_eq!(fallback_code(0, 0), 0);
+    }
+
+    #[test]
+    fn summary_matches_reference_cases() {
+        let s = range_summary(7, 10, &[4, 2], &[(7, vec![(0, 8)]), (9, vec![(1, 9)])]);
+        assert_eq!(s.lower, vec![(9, 9), (8, 7)]);
+        assert_eq!(s.upper, vec![(13, 9), (10, 7), (6, 8)]);
+        let s = range_summary(5, 6, &[3], &[(5, vec![(0, 7)])]);
+        assert_eq!(
+            (s.lower.clone(), s.upper.clone()),
+            (vec![(7, 5)], vec![(7, 5)])
+        );
+        let s = range_summary(5, 6, &[0], &[]);
+        assert!(s.lower.is_empty() && s.upper.is_empty());
+    }
+
+    #[test]
+    fn counts_enclose_every_exact_choice() {
+        // three ranges of two docs; per doc an interval [a, b]; sampled exact scores inside every interval
+        let mut g = Rng(4801);
+        for _ in 0..2000 {
+            let iv: Vec<(u32, u32)> = (0..6)
+                .map(|_| {
+                    let (a, b) = (g.next(5) as u32, g.next(5) as u32);
+                    (a.min(b), a.max(b))
+                })
+                .collect();
+            let rows: Vec<RangeSum> = (0..3)
+                .map(|r| {
+                    let mut lo: Vec<(u32, u32)> = (0..2)
+                        .map(|j| (iv[2 * r + j].0, (2 * r + j) as u32))
+                        .filter(|x| x.0 > 0)
+                        .collect();
+                    let mut hi: Vec<(u32, u32)> = (0..2)
+                        .map(|j| (iv[2 * r + j].1, (2 * r + j) as u32))
+                        .filter(|x| x.0 > 0)
+                        .collect();
+                    key_sort(&mut lo);
+                    key_sort(&mut hi);
+                    RangeSum {
+                        lower: lo,
+                        upper: hi,
+                        ..Default::default()
+                    }
+                })
+                .collect();
+            let c = interval_counts(&rows);
+            for _ in 0..20 {
+                let mut exact: Vec<(u32, u32, usize)> = (0..6)
+                    .map(|d| {
+                        let (a, b) = iv[d];
+                        (a + g.next((b - a + 1) as u64) as u32, d as u32, d / 2)
+                    })
+                    .filter(|x| x.0 > 0)
+                    .collect();
+                exact.sort_unstable_by(|a, b| b.0.cmp(&a.0).then(a.1.cmp(&b.1)));
+                for (r, cr) in c.iter().enumerate() {
+                    for (i, &k) in KS.iter().enumerate() {
+                        let z = exact.iter().take(k).filter(|x| x.2 == r).count() as u32;
+                        assert!(
+                            cr.0[i] <= z && z <= cr.1[i],
+                            "{r} k{k}: {} {z} {}",
+                            cr.0[i],
+                            cr.1[i]
+                        );
+                    }
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn two_k_shortcut_with_a_full_range() {
+        let full: Vec<(u32, u32)> = (0..16).map(|d| (10, d)).collect();
+        let rows = vec![
+            RangeSum {
+                lower: full.clone(),
+                upper: full,
+                ..Default::default()
+            },
+            RangeSum {
+                lower: vec![(9, 16)],
+                upper: vec![(9, 16)],
+                ..Default::default()
+            },
+        ];
+        let c = interval_counts(&rows);
+        assert_eq!((c[0].0, c[0].1), ([1, 4, 16], [1, 4, 16]));
+        assert_eq!((c[1].0, c[1].1), ([0, 0, 0], [0, 0, 0]));
+    }
+
+    #[test]
+    fn unused_ids_skip_observed_and_stop_at_range_end() {
+        let s = range_summary(0, 20, &[5], &[(0, vec![(0, 9)]), (2, vec![(0, 6)])]);
+        let unseen: Vec<u32> = s.upper.iter().filter(|x| x.0 == 5).map(|x| x.1).collect();
+        assert_eq!(unseen.len(), 14); // 16 unseen candidates, two places taken by the observed docs
+        assert_eq!(&unseen[..3], &[1, 3, 4]);
+        let s = range_summary(18, 20, &[5], &[]);
+        assert_eq!(s.upper, vec![(5, 18), (5, 19)]);
+    }
 }
