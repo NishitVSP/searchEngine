@@ -35,7 +35,11 @@ STAGES = [
     ("E49 owner model", [], "python3 python/e49_capacity.py runs/phase27b/e49-capacity.json [EVIDENCE_KB_PER_PAGE]"),
     ("E49 replay (frozen 25B traces, gunzipped first)", [ROOT / "runs/phase25b/replay/traces.json.gz"],
      "gunzip -c runs/phase25b/replay/traces.json.gz > TRACES && for s in repro screen75 judge stress q3grid f18 q100 choose confirm; "
-     "do E31_POOL=4 python3 python/e49_replay.py TRACES runs/phase27b $s; done"),
+     "do E31_POOL=4 python3 python/e49_replay.py TRACES runs/phase27b $s; done && "
+     "E31_POOL=4 python3 python/e49_replay.py TRACES runs/phase27b confirm q3amend && "
+     "python3 python/e49_capacity.py runs/phase27b/e49-capacity-z.json 3.3273695320745866 && "
+     "python3 python/e49_capacity.py windows runs/phase27b/e49-windows-75Q.json 3.3273695320745866"),
+    ("27B chart", [], "python3 python/e27b_chart.py docs/27b-frontier.png"),
     ("E52 shard-group scaling", [R / "e48/sel-I.npy"], "python3 python/e52_scale.py runs/phase27b/e52-scale.json"),
 ]
 

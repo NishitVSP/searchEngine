@@ -47,6 +47,10 @@ laptop, about 0.01 GPU-hours).
   text; the 27A runs used a gunzipped copy.
 - **Ledger:** 437 evaluated (+19), 324 held (+13), 113 missed (+6). Not triggered or blocked: F10, F11, F19-F24.
 
+![Bill vs supported q/s](docs/27b-frontier.png)
+
+*Rows of §4-§6 (`python/e27b_chart.py`). Filled = replay-guarded with the modeled disk fitting; hollow = conditional (a mean-rate disk model, a failed side gate, or a five-seed screen); cross = fails the served-byte disk model.*
+
 ## 1 · Which 27A rows used C, which matched scalings applied, did any pass status change? (E47)
 
 - **Disk rows, labels only.** The 27A report's disk figures are the **C 8×8** rows, matched by structured key
@@ -394,7 +398,9 @@ heads, truncated to 160.
 
 **Resources and CI.**
 - Runners about 1.4 h of the 9 h cap: A ≈ 70 min, B ≈ 14 min.
-- Laptop: 0.2 GB new files in the WSL home; D: free stayed ≥ 9.6 GB. GPU peak 199 MB.
+- Laptop: the WSL virtual disk grew 2.96 GB (E48 working files ~1.1 GB, release builds, and a Rust toolchain update to
+  CI's 1.101 to reproduce its clippy). That is at the 3.0 GB cap. D: free fell from 9.67 to 6.70 GB, above the 6 GB floor.
+  Scratch feature copies were deleted afterwards. GPU peak 199 MB.
 - No job is running. CI status is in docs/MORNING-27B.md.
 
 **What a reviewer can check in five minutes without trusting a headline.**

@@ -60,6 +60,18 @@
    "issue": "the untimed E48 production check (decode-all comparison plus served and exhaustive runs per request, Q+3 then Q) needed about 27 minutes per budget against a 40-minute step limit; the Q pass timed out, every later step (E50 correctness, E48 pairs, E50 pairs, rollback) was skipped, and the upload failed on an empty-glob file name",
    "fix": "workflow upload made empty-glob safe (shopt -s nullglob) for the record; not rerun: the failure is not infrastructure-only and the directive forbids a third run to rescue a failed arm",
    "outcome_seen": "Q+3 check line in the job log"
+  },
+  {
+   "what": "CI on 782f302, 628709d, ae94bc2",
+   "issue": "the CI toolchain's clippy (1.101) rejects items after the E48 test module; the local toolchain did not flag it",
+   "fix": "test module moved to the end of e48.rs (4e2549f); the WSL toolchain was updated to 1.101 to reproduce CI's clippy (an unplanned, free toolchain change)",
+   "outcome_seen": false
+  },
+  {
+   "what": "laptop disk",
+   "issue": "WSL virtual disk growth 2.96 GB, at the 3.0 GB cap (D: free 6.70 GB)",
+   "fix": "no further writes; scratch feature copies deleted",
+   "outcome_seen": false
   }
  ]
 }
