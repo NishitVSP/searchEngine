@@ -1,0 +1,267 @@
+{
+ "registered_utc": "2026-12-27T21:30Z",
+ "kickoff_utc": "2026-12-27T21:09:00Z",
+ "window_end_utc": "2026-12-28T05:09:00Z",
+ "last_dispatch_utc": "2026-12-28T01:49:00Z",
+ "jobs_finish_by_utc": "2026-12-28T04:04:00Z",
+ "anchors": {
+  "registration_27a": "0bb4d12",
+  "results_27a": "de95cca",
+  "tip": "c37bd60",
+  "ledger": {
+   "evaluated": 418,
+   "held": 311,
+   "missed": 107
+  },
+  "claims": 71
+ },
+ "inputs_sha_digest": "2fc6c011934aae6d636f6dcf02fed3a089d5494c73801dae1d6425959e2e3937",
+ "seeds": {
+  "lgb": 48011,
+  "bootstrap_e48": 48051,
+  "bootstrap_e52": 52001,
+  "e49_screen": [
+   49101,
+   49102,
+   49103,
+   49104,
+   49105
+  ],
+  "e49_confirm": [
+   49201,
+   49202,
+   49203,
+   49204,
+   49205
+  ],
+  "e50_open_loop": [
+   50101,
+   50102,
+   50103
+  ]
+ },
+ "e48": {
+  "denominator_missing_H": 47252,
+  "oracle_gain": 44334,
+  "visited": 322971,
+  "gate1_net_hits": 14176,
+  "lgb_params": {
+   "objective": "poisson",
+   "learning_rate": 0.075,
+   "num_leaves": 15,
+   "max_depth": 5,
+   "min_data_in_leaf": 160,
+   "min_sum_hessian_in_leaf": 0.01,
+   "lambda_l2": 2.0,
+   "max_bin": 63,
+   "seed": 48011,
+   "num_threads": 2,
+   "rounds": 48
+  },
+  "columns": {
+   "M": 13,
+   "W": 29,
+   "I": 41
+  },
+  "ks": [
+   1,
+   4,
+   16
+  ],
+  "K": 16,
+  "fold_salt": "27B-E48/",
+  "folds": 5,
+  "bootstrap_draws": 20000
+ },
+ "forecasts": [
+  {
+   "id": "27B-F01",
+   "endpoint": "E48 out-of-fold G(M)",
+   "lo": -0.06,
+   "hi": 0.15,
+   "condition": null
+  },
+  {
+   "id": "27B-F02",
+   "endpoint": "E48 out-of-fold G(Witness)",
+   "lo": 0.06,
+   "hi": 0.35,
+   "condition": null
+  },
+  {
+   "id": "27B-F03",
+   "endpoint": "E48 out-of-fold G(I)",
+   "lo": 0.1,
+   "hi": 0.4,
+   "condition": null
+  },
+  {
+   "id": "27B-F04",
+   "endpoint": "G(I)-G(Witness)",
+   "lo": -0.01,
+   "hi": 0.05,
+   "condition": null
+  },
+  {
+   "id": "27B-F05",
+   "endpoint": "I-R global top-10 coverage",
+   "lo": -0.01,
+   "hi": 0.035,
+   "condition": null
+  },
+  {
+   "id": "27B-F06",
+   "endpoint": "I-R local top-one coverage",
+   "lo": -0.015,
+   "hi": 0.05,
+   "condition": null
+  },
+  {
+   "id": "27B-F07",
+   "endpoint": "extractor fallback count of 22,400",
+   "lo": 0,
+   "hi": 30,
+   "condition": null
+  },
+  {
+   "id": "27B-F08",
+   "endpoint": "I-R net positive-bearing queries after routed retrieval",
+   "lo": 5,
+   "hi": 55,
+   "condition": "Gate 1 passes"
+  },
+  {
+   "id": "27B-F09",
+   "endpoint": "out-of-fold I-R MRR@10",
+   "lo": -0.002,
+   "hi": 0.014,
+   "condition": "Gate 3 passes and scored"
+  },
+  {
+   "id": "27B-F10",
+   "endpoint": "production paid first-wave CPU ratio I/U Q+3",
+   "lo": 0.98,
+   "hi": 1.09,
+   "condition": "production I measured"
+  },
+  {
+   "id": "27B-F11",
+   "endpoint": "production physical read ratio I/U",
+   "lo": 0.96,
+   "hi": 1.08,
+   "condition": "production I measured"
+  },
+  {
+   "id": "27B-F12",
+   "endpoint": "web local top-four coverage I-R",
+   "lo": -0.03,
+   "hi": 0.06,
+   "condition": "256 top-16 web cases available"
+  },
+  {
+   "id": "27B-F13",
+   "endpoint": "E49 spread/C0 mean through-judge p99 ratio, 75 Q 46+9 lost 0",
+   "lo": 0.97,
+   "hi": 1.1,
+   "condition": null
+  },
+  {
+   "id": "27B-F14",
+   "endpoint": "75 Q spread passing center cells of 5",
+   "lo": 3,
+   "hi": 5,
+   "condition": null
+  },
+  {
+   "id": "27B-F15",
+   "endpoint": "75 Q spread lost-0 guard successes of 205",
+   "lo": 180,
+   "hi": 205,
+   "condition": "full run"
+  },
+  {
+   "id": "27B-F16",
+   "endpoint": "50 Q+3 stress 46+10 spread center passes of 5",
+   "lo": 1,
+   "hi": 5,
+   "condition": "run"
+  },
+  {
+   "id": "27B-F17",
+   "endpoint": "first passing billed judge count 9..12 (13 none)",
+   "lo": 10,
+   "hi": 11,
+   "condition": null
+  },
+  {
+   "id": "27B-F18",
+   "endpoint": "highest passing healthy Q+3 rate 46+9",
+   "lo": 54,
+   "hi": 60,
+   "condition": "grid completes"
+  },
+  {
+   "id": "27B-F19",
+   "endpoint": "E50 served C/U CPU at .85 load",
+   "lo": 0.98,
+   "hi": 1.12,
+   "condition": null
+  },
+  {
+   "id": "27B-F20",
+   "endpoint": "E50 intended-arrival p99 ratio",
+   "lo": 0.8,
+   "hi": 1.3,
+   "condition": null
+  },
+  {
+   "id": "27B-F21",
+   "endpoint": "E50 physical read ratio",
+   "lo": 0.97,
+   "hi": 1.06,
+   "condition": null
+  },
+  {
+   "id": "27B-F22",
+   "endpoint": "E50 eight-doc completion RPC median ms",
+   "lo": 0.3,
+   "hi": 18,
+   "condition": ">=100 complete requests"
+  },
+  {
+   "id": "27B-F23",
+   "endpoint": "E51 mixed Q single kB/page",
+   "lo": -30,
+   "hi": 210,
+   "condition": null
+  },
+  {
+   "id": "27B-F24",
+   "endpoint": "E51 mixed Q eight kB/page",
+   "lo": -10,
+   "hi": 150,
+   "condition": null
+  },
+  {
+   "id": "27B-F25",
+   "endpoint": "E51 evidence-only singleton kB/page",
+   "lo": 4,
+   "hi": 180,
+   "condition": "collected"
+  },
+  {
+   "id": "27B-F26",
+   "endpoint": "E52 R coverage m=1",
+   "lo": 0.38,
+   "hi": 0.77,
+   "condition": null
+  },
+  {
+   "id": "27B-F27",
+   "endpoint": "E52 I-R coverage slope per decade",
+   "lo": -0.03,
+   "hi": 0.08,
+   "condition": null
+  }
+ ]
+}
