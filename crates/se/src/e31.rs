@@ -423,7 +423,7 @@ impl Index {
                 };
                 let d = match (&self.e48, arm) {
                     (Some(rt), Arm::U) if !rep.bypass => {
-                        let (routed, _) = crate::e48::route_from_sidecar(
+                        let dd = crate::e48::route_detail(
                             ndocs,
                             &e40_terms,
                             nr,
@@ -432,9 +432,11 @@ impl Index {
                             route,
                             budget,
                             rt,
+                            rt.imp,
+                            false,
                         )?;
-                        rep.e48_fallback = routed.fallback;
-                        query::frozen_domain(&ub, &routed.route, budget)
+                        rep.e48_fallback = dd.routed.fallback;
+                        query::frozen_domain(&ub, &dd.routed.route, budget)
                     }
                     _ => query::frozen_domain(&ub, route, budget),
                 };

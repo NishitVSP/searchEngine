@@ -1,0 +1,100 @@
+name: e54-router
+
+# 27C E54 (REGISTRY-27C.md): two independent production cost measurements of the stable E48 router on the merged
+# 104,938,071-page shard (Stage 5 parts of run 51557419962): job I3 (I3 vs R3 at Q+3) and job I0 (I0 vs R3, plus R0/I0
+# diagnostic pairs). One 1,000-query correctness check per job, then paired cells; a sanitized checkpoint is uploaded
+# after every milestone and an always-run collector keeps partial results. Upload allowlist: counts, timings, ordinals,
+# digests and cgroup snapshots; no query text, routes, lists, labels or credentials.
+#   gh workflow run e54-router
+on:
+  workflow_dispatch:
+    inputs:
+      index_run:
+        default: "51557419962"
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 255
+    strategy:
+      fail-fast: false
+      matrix:
+        arm: [I3, I0]
+    env:
+      ARM: ${{ matrix.arm }}
+      MODEL: ${{ github.workspace }}/runs/phase27c/models/I-full.txt
+    steps:
+      - run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL; df -h /
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install ir_datasets numpy lightgbm
+      - run: command -v /usr/bin/time || (sudo apt-get update && sudo apt-get install -y time)
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo build --release -q -p se
+      - uses: actions/download-artifact@v4
+        timeout-minutes: 75
+        with:
+          pattern: s5idx-*
+          path: /home/runner/big
+          run-id: ${{ inputs.index_run }}
+          github-token: ${{ github.token }}
+      - name: Prep
+        timeout-minutes: 90
+        run: mkdir -p results; echo "run ${{ github.run_id }} job ${{ matrix.arm }} attempt ${{ github.run_attempt }} sha ${{ github.sha }}" > results/run.txt; lscpu | grep -E "Model name|^CPU\(s\)" >> results/run.txt; uname -a >> results/run.txt; df -h / >> results/run.txt; bash scripts/e54-runner.sh prep
+      - name: Checkpoint prep
+        if: always()
+        run: bash scripts/e54-collect.sh prep
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: e54-${{ matrix.arm }}-prep
+          path: upload
+          retention-days: 14
+      - name: Correctness check (untimed, 1,000)
+        timeout-minutes: 80
+        run: bash scripts/e54-runner.sh check
+      - name: Checkpoint check
+        if: always()
+        run: bash scripts/e54-collect.sh check
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: e54-${{ matrix.arm }}-check
+          path: upload
+          retention-days: 14
+      - name: Primary pairs (measure 1,000)
+        timeout-minutes: 60
+        run: bash scripts/e54-runner.sh primary
+      - name: Checkpoint primary
+        if: always()
+        run: bash scripts/e54-collect.sh primary
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: e54-${{ matrix.arm }}-primary
+          path: upload
+          retention-days: 14
+      - name: Load pairs (2,000)
+        timeout-minutes: 40
+        run: bash scripts/e54-runner.sh load
+      - name: Native Q diagnostic pairs (I0 only)
+        timeout-minutes: 40
+        run: bash scripts/e54-runner.sh qdiag && bash scripts/e54-runner.sh qload
+      - name: Summary
+        if: always()
+        run: bash scripts/e54-runner.sh summary || true
+      - name: Final collector
+        if: always()
+        run: bash scripts/e54-collect.sh final
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: e54-${{ matrix.arm }}-final
+          path: upload
+          retention-days: 14

@@ -1,0 +1,24 @@
+{
+ "round": "27C",
+ "attempts": [
+  {
+   "what": "E53 stable reference features (27B serving code)",
+   "issue": "Rust's f64 sum of an empty iterator is -0.0, so features41 wrote -0.0 into column 28 for ranges with no lower keys (443 of 102,306 rows on shard 0); Python and the training matrices hold +0.0. No score or order changed (both zeros compare equal) but signs allow no tolerance",
+   "fix": "column 28 folds from +0.0 in both the reference and the fast path; parity rerun: 0 mismatching cells at both budgets",
+   "when": "before freezing, before any production comparison",
+   "outcome_seen": "parity only"
+  },
+  {
+   "what": "E53 build of main.rs",
+   "issue": "the E48Check replacement dropped the e50-direct match arm (compile error)",
+   "fix": "arm restored from 9ec892e",
+   "outcome_seen": false
+  },
+  {
+   "what": "E53 training I0 coverage",
+   "issue": "rescored I0, truncated stable I3 and the 27B shadow all cover exactly 217,847 H slots",
+   "fix": "none: verified independently (222 rows differ, 32 H hits on each side)",
+   "outcome_seen": true
+  }
+ ]
+}

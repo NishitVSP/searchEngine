@@ -27,6 +27,15 @@ struct Cli {
     cmd: Cmd,
 }
 
+/// FNV-1a 64 of a byte string (the loaded route model's digest, printed beside the file's sha256).
+fn fnv64(b: &[u8]) -> u64 {
+    let mut h: u64 = 0xcbf29ce484222325;
+    for &x in b {
+        h = (h ^ x as u64).wrapping_mul(0x100000001b3);
+    }
+    h
+}
+
 fn default_threads() -> usize {
     std::thread::available_parallelism().map_or(4, |n| n.get())
 }
@@ -631,6 +640,9 @@ enum Cmd {
         /// (--champion-io access mode; --champion-manifest verified at startup when given).
         #[arg(long)]
         route_model: Option<PathBuf>,
+        /// 27C: the exact routing implementation (fast | reference).
+        #[arg(long, default_value = "fast")]
+        route_impl: String,
         #[arg(long)]
         out: PathBuf,
     },
@@ -812,10 +824,12 @@ enum Cmd {
         #[arg(long)]
         out: PathBuf,
     },
-    /// E48 (27B) Gate 5 correctness on one shard: per request the serving-path features against an independent
-    /// decode-all extraction (cutoff = the table's min df), the served U-with-model reply against an exhaustive
-    /// e17_exact on the model's own domain, and for the first --web requests the local whole-domain top-1/4/16
-    /// coverage of the model's domain and of U's.
+    /// E48 (27B, 27C) correctness on one shard: per request the serving-path features of the reference and the fast
+    /// implementation against an independent decode-all extraction (cutoff = the table's min df): fallback codes,
+    /// summaries, counts, 41-column rows, raw scores, routes; the domain size against the native route; the served
+    /// U-with-model reply (proof, certified prefix, every returned hit's score recomputed independently, domain
+    /// membership, external IDs); long-list classification against the range table; for the first --web requests the
+    /// local whole-domain top-1/4/16 coverage of the model's domain, the native domain and the --ref-budgets domain.
     E48Check {
         #[arg(long)]
         index: PathBuf,
@@ -826,15 +840,41 @@ enum Cmd {
         #[arg(long)]
         budgets: PathBuf,
         #[arg(long)]
+        ref_budgets: Option<PathBuf>,
+        #[arg(long)]
         model: PathBuf,
         #[arg(long)]
         manifest: Option<PathBuf>,
         #[arg(long, default_value = "random")]
         champion_io: String,
+        #[arg(long, default_value = "fast")]
+        route_impl: String,
         #[arg(long, default_value_t = 256)]
         web: usize,
         #[arg(long, default_value_t = 64)]
         ranges: u32,
+        /// partial counters every 100 requests (JSON, overwritten)
+        #[arg(long)]
+        progress: Option<PathBuf>,
+    },
+    /// E53 (27C): the 41 E48 features of every eligible range from the decode-all extraction at --cutoff, the router
+    /// statistics (stable ties) and the realized size of --budgets: little-endian rows (u32 query ordinal, u32 range,
+    /// 41 f32) to --out; --compare-fast also checks the fast summaries, counts and rows against the reference.
+    E53Features {
+        #[arg(long)]
+        index: PathBuf,
+        #[arg(long)]
+        queries: PathBuf,
+        #[arg(long)]
+        route: PathBuf,
+        #[arg(long)]
+        budgets: PathBuf,
+        #[arg(long)]
+        cutoff: u32,
+        #[arg(long)]
+        out: PathBuf,
+        #[arg(long)]
+        compare_fast: bool,
     },
     /// E50 (27B): the direct E42 stream frame per request (no server) with independent exact scores (e43_trace) and
     /// external IDs of its nominees: JSONL {ord, digest, frame, domain, oracle: [[doc, exact, ext], ...]} (private).
@@ -2470,6 +2510,7 @@ fn main() -> Result<()> {
             followup_ords,
             followup_out,
             route_model,
+            route_impl,
             out,
         } => {
             use se::e31::{Arm, Opts};
@@ -2487,6 +2528,7 @@ fn main() -> Result<()> {
             let reuse = e31_reuse(&ix, &index, manifest.as_deref())?;
             let mut champion_verify_s = None;
             let mut advice_ok = None;
+            let mut model_digest: Option<(u64, usize, usize)> = None;
             if a == Arm::E {
                 ix.e40 = Some(se::e40::Sidecar::open(&index, ranges)?);
                 ix.e42 = nomination.parse()?;
@@ -2510,9 +2552,17 @@ fn main() -> Result<()> {
                 }
                 let rd = se::e42::ListReader::open(&index, ranges, champion_io.parse()?)?;
                 advice_ok = Some(rd.advice_ok);
+                let text = std::fs::read_to_string(mp)?;
+                let forest = se::e48::Forest::parse(&text)?;
+                anyhow::ensure!(
+                    forest.features == 41,
+                    "the route model must take the 41 E48 features"
+                );
+                model_digest = Some((fnv64(text.as_bytes()), text.len(), forest.trees.len()));
                 ix.e48 = Some(se::e48::Router {
-                    forest: se::e48::Forest::parse(&std::fs::read_to_string(mp)?)?,
+                    forest,
                     reader: rd,
+                    imp: route_impl.parse()?,
                 });
             }
             let proxy = matches!(a, Arm::B0 | Arm::Repair);
@@ -2643,7 +2693,14 @@ fn main() -> Result<()> {
                     "before": c0, "after": c1, "settled": settled, "settle_samples": settle_samples, "cpus": cpus,
                     "nomination": nomination, "champion_io": champion_io, "champion_verify_s": champion_verify_s,
                     "champion_advice_ok": advice_ok, "followup": fstats,
-                    "route_model": route_model.as_ref().map(|p| p.display().to_string())})
+                    "route_model": route_model.as_ref().map(|p| p.display().to_string()),
+                    "route_impl": route_model.as_ref().map(|_| route_impl.clone()),
+                    "route_model_fnv64": model_digest.map(|d| format!("{:016x}", d.0)), "route_model_bytes": model_digest.map(|d| d.1),
+                    "route_model_trees": model_digest.map(|d| d.2),
+                    "router_calls": se::e48::ROUTER_CALLS.load(std::sync::atomic::Ordering::Relaxed),
+                    "router_fallback_lists": se::e48::ROUTER_FALLBACK_LISTS.load(std::sync::atomic::Ordering::Relaxed),
+                    "router_fallback_triples": se::e48::ROUTER_FALLBACK_TRIPLES.load(std::sync::atomic::Ordering::Relaxed),
+                    "router_empty": se::e48::ROUTER_EMPTY.load(std::sync::atomic::Ordering::Relaxed)})
             );
         }
         Cmd::E17Serve {
@@ -3378,41 +3435,77 @@ fn main() -> Result<()> {
             queries,
             route,
             budgets,
+            ref_budgets,
             model,
             manifest,
             champion_io,
+            route_impl,
             web,
             ranges,
+            progress,
         } => {
             use se::e31::{Arm, Opts, Phases};
+            use se::e48::RouteImpl;
             let mut ix = Index::open(&index)?;
             ix.opts.floor = true;
             let reuse = e31_reuse(&ix, &index, manifest.as_deref())?;
-            let cutoff = ix
+            let table: std::collections::HashSet<u64> = ix
                 .e40_table_offsets(ranges)
                 .unwrap_or_default()
-                .iter()
-                .map(|&o| ix.e40_list(o).df)
-                .min()
-                .unwrap_or(1);
+                .into_iter()
+                .collect();
+            let cutoff = table.iter().map(|&o| ix.e40_list(o).df).min().unwrap_or(1);
             let reqs = e31_reqs(&ix, &queries, &route, 4, Some(&budgets), ranges, false)?;
-            let rt = se::e48::Router {
-                forest: se::e48::Forest::parse(&std::fs::read_to_string(&model)?)?,
-                reader: se::e42::ListReader::open(&index, ranges, champion_io.parse()?)?,
+            let rreqs = match &ref_budgets {
+                Some(b) => Some(e31_reqs(&ix, &queries, &route, 4, Some(b), ranges, false)?),
+                None => None,
             };
-            let (mut feat_bad, mut served_bad, mut fallback, mut route_changed, mut n) =
-                (0usize, 0usize, 0usize, 0usize, 0usize);
-            let mut size_bad = 0usize;
-            let mut certified_prefix = 0usize;
-            let mut cov = [[0usize; 3]; 2];
+            let text = std::fs::read_to_string(&model)?;
+            let forest = se::e48::Forest::parse(&text)?;
+            anyhow::ensure!(
+                forest.features == 41,
+                "the route model must take the 41 E48 features"
+            );
+            let imp: RouteImpl = route_impl.parse()?;
+            ix.e48 = Some(se::e48::Router {
+                forest,
+                reader: se::e42::ListReader::open(&index, ranges, champion_io.parse()?)?,
+                imp,
+            });
+            let mut c: std::collections::BTreeMap<&str, u64> = std::collections::BTreeMap::new();
+            let add = |c: &mut std::collections::BTreeMap<&str, u64>, k: &'static str, v: u64| {
+                *c.entry(k).or_insert(0) += v
+            };
+            let (mut ref_ns, mut fast_ns, mut ref_cpu, mut fast_cpu) = (0u128, 0u128, 0u64, 0u64);
+            let mut cov = [[0usize; 3]; 3];
             let mut cov_den = [0usize; 3];
-            let mut model_ns = 0u128;
             let mut q_web = 0usize;
+            let rl = ix.meta.docs.div_ceil(ranges);
+            let flush = |c: &std::collections::BTreeMap<&str, u64>, n: usize| -> Result<()> {
+                if let Some(p) = &progress {
+                    std::fs::write(
+                        p,
+                        serde_json::to_vec(
+                            &serde_json::json!({"requests_done": n, "counters": c}),
+                        )?,
+                    )?;
+                }
+                Ok(())
+            };
             for (i, r) in reqs.iter().enumerate() {
-                n += 1;
+                add(&mut c, "requests", 1);
+                let rt = ix.e48.as_ref().unwrap();
                 let (ub, mass, terms) = ix.e40_features(&r.q, ranges);
-                let t = Instant::now();
-                let (routed, sums) = se::e48::route_from_sidecar(
+                // long-list classification: stored in the table exactly when df >= the table cutoff
+                let (lists, offs) = ix.e17_lists_pub(&r.q);
+                for ((l, _), (off, _)) in lists.iter().zip(&offs) {
+                    add(&mut c, "lists_checked", 1);
+                    if (l.df >= cutoff) != table.contains(off) {
+                        add(&mut c, "long_list_classification_mismatch", 1);
+                    }
+                }
+                let (t0, c0) = (Instant::now(), se::e31::thread_ns());
+                let dr = se::e48::route_detail(
                     ix.meta.docs,
                     &terms,
                     ranges,
@@ -3420,24 +3513,73 @@ fn main() -> Result<()> {
                     &mass,
                     &r.route,
                     r.budget,
-                    &rt,
+                    rt,
+                    RouteImpl::Reference,
+                    true,
                 )?;
-                model_ns += t.elapsed().as_nanos();
-                fallback += (routed.fallback != 0) as usize;
+                ref_ns += t0.elapsed().as_nanos();
+                ref_cpu += se::e31::thread_ns().saturating_sub(c0);
+                let (t1, c1) = (Instant::now(), se::e31::thread_ns());
+                let df = se::e48::route_detail(
+                    ix.meta.docs,
+                    &terms,
+                    ranges,
+                    &ub,
+                    &mass,
+                    &r.route,
+                    r.budget,
+                    rt,
+                    RouteImpl::Fast,
+                    true,
+                )?;
+                fast_ns += t1.elapsed().as_nanos();
+                fast_cpu += se::e31::thread_ns().saturating_sub(c1);
                 let ex = ix.e48_extract(&r.q, ranges, cutoff, false);
-                if routed.fallback == 0 && ex.fallback == 0 && !sums.is_empty() && sums != ex.ranges
-                {
-                    feat_bad += 1;
+                if dr.routed.fallback != 0 {
+                    add(&mut c, "fallback", 1);
                 }
-                let d_u = se::query::frozen_domain(&ub, &r.route, r.budget);
-                let d_i = se::query::frozen_domain(&ub, &routed.route, r.budget);
-                size_bad += (d_u.len() != d_i.len()) as usize;
-                route_changed += (d_u != d_i) as usize;
-                // served reply (U with the model) against an exhaustive run on the model's own domain
-                ix.e48 = Some(se::e48::Router {
-                    forest: rt.forest.clone(),
-                    reader: se::e42::ListReader::open(&index, ranges, champion_io.parse()?)?,
-                });
+                if dr.routed.fallback != df.routed.fallback || dr.routed.fallback != ex.fallback {
+                    add(&mut c, "fallback_code_mismatch", 1);
+                }
+                if dr.routed.fallback == 0 && !dr.sums.is_empty() {
+                    add(&mut c, "summaries_checked", dr.sums.len() as u64);
+                    if dr.sums != ex.ranges {
+                        add(&mut c, "reference_vs_decode_summary_mismatch", 1);
+                    }
+                    if df.sums != dr.sums {
+                        add(&mut c, "fast_vs_reference_summary_mismatch", 1);
+                    }
+                    if df.counts != dr.counts || dr.counts != se::e48::interval_counts(&ex.ranges) {
+                        add(&mut c, "count_mismatch", 1);
+                    }
+                    let same_rows = dr.rows.len() == df.rows.len()
+                        && dr.rows.iter().zip(&df.rows).all(|(a, b)| {
+                            a.0 == b.0
+                                && a.2.to_bits() == b.2.to_bits()
+                                && a.1
+                                    .iter()
+                                    .zip(&b.1)
+                                    .all(|(x, y)| x.to_bits() == y.to_bits())
+                        });
+                    if !same_rows {
+                        add(&mut c, "row_or_score_mismatch", 1);
+                    }
+                    add(&mut c, "rows_checked", dr.rows.len() as u64);
+                } else if dr.routed.fallback == 0 {
+                    add(&mut c, "empty_queries", 1);
+                }
+                if dr.routed.route != df.routed.route {
+                    add(&mut c, "route_mismatch", 1);
+                }
+                let d_n = se::query::frozen_domain(&ub, &r.route, r.budget);
+                let d_i = se::query::frozen_domain(&ub, &df.routed.route, r.budget);
+                if d_n.len() != d_i.len() {
+                    add(&mut c, "size_changed", 1);
+                }
+                if d_n != d_i {
+                    add(&mut c, "route_changed_domain", 1);
+                }
+                // the served reply with the model (the chosen implementation)
                 let mut ph = Phases::default();
                 let rep = ix.e31_request(
                     &r.q,
@@ -3454,55 +3596,245 @@ fn main() -> Result<()> {
                     false,
                     &mut ph,
                 )?;
-                ix.e48 = None;
-                // the shard reply is a certified shallow head: every hit scoring above the largest certificate must
-                // be the exhaustive head above it, in order, and every reply score must be the doc's exact score
+                if rep.bypass {
+                    add(&mut c, "bypass", 1);
+                }
+                if !rep.proof_ok {
+                    add(&mut c, "unproved", 1);
+                }
+                if rep.domain != d_i {
+                    add(&mut c, "served_domain_mismatch", 1);
+                }
                 let (exact, _) = ix.e17_exact(&r.q, 160, ranges, &d_i);
-                let c = rep.certs.iter().filter_map(|(_, c)| *c).max().unwrap_or(0);
+                let cert = rep.certs.iter().filter_map(|(_, x)| *x).max().unwrap_or(0);
                 let got: Vec<(u32, u32)> = rep
                     .hits
                     .iter()
                     .map(|h| (h.1, h.2))
-                    .filter(|h| h.0 > c)
+                    .filter(|h| h.0 > cert)
                     .collect();
                 let want: Vec<(u32, u32)> = exact
                     .iter()
                     .map(|h| (h.score, h.doc))
-                    .filter(|h| h.0 > c)
+                    .filter(|h| h.0 > cert)
                     .collect();
+                if got != want {
+                    add(&mut c, "certified_prefix_mismatch", 1);
+                }
+                add(&mut c, "certified_prefix_hits", got.len() as u64);
                 let exact_of: HashMap<u32, u32> = exact.iter().map(|h| (h.doc, h.score)).collect();
-                let scores_ok = rep
+                let outside: Vec<u32> = rep
                     .hits
                     .iter()
-                    .all(|h| exact_of.get(&h.2).is_none_or(|&x| x == h.1));
-                if rep.domain != d_i || !rep.proof_ok || got != want || !scores_ok {
-                    served_bad += 1;
+                    .map(|h| h.2)
+                    .filter(|d| !exact_of.contains_key(d))
+                    .collect();
+                let indep: HashMap<u32, u64> = if outside.is_empty() {
+                    HashMap::new()
+                } else {
+                    ix.e43_trace(&r.q, ranges, cutoff, &outside)
+                        .iter()
+                        .map(|v| {
+                            (
+                                v["doc"].as_u64().unwrap() as u32,
+                                v["exact"].as_u64().unwrap(),
+                            )
+                        })
+                        .collect()
+                };
+                let mut seen = std::collections::HashSet::new();
+                let dom: std::collections::HashSet<usize> = d_i.iter().copied().collect();
+                for h in &rep.hits {
+                    if !seen.insert(h.2) {
+                        add(&mut c, "duplicate_hit", 1);
+                    }
+                    if !dom.contains(&((h.2 / rl) as usize)) {
+                        add(&mut c, "hit_outside_domain", 1);
+                    }
+                    if ix.ext_id(h.2) != h.0 {
+                        add(&mut c, "external_id_mismatch", 1);
+                    }
+                    match exact_of.get(&h.2) {
+                        Some(&x) => {
+                            add(&mut c, "hits_checked_in_160", 1);
+                            if x != h.1 {
+                                add(&mut c, "score_mismatch", 1);
+                            }
+                        }
+                        None => {
+                            add(&mut c, "hits_checked_outside_160", 1);
+                            if indep.get(&h.2).copied() != Some(h.1 as u64) {
+                                add(&mut c, "score_mismatch", 1);
+                            }
+                        }
+                    }
                 }
-                certified_prefix += got.len();
                 if i < web {
                     q_web += 1;
                     let full = ix.e17_domain(&r.q, ranges, 0, &(0..ranges).collect::<Vec<u32>>());
                     let (h16, _) = ix.e17_exact(&r.q, 16, ranges, &full);
-                    let rl = ix.meta.docs.div_ceil(ranges);
+                    let d_r = match &rreqs {
+                        Some(v) => se::query::frozen_domain(&ub, &v[i].route, v[i].budget),
+                        None => d_n.clone(),
+                    };
                     for (j, &k) in [1usize, 4, 16].iter().enumerate() {
                         for h in h16.iter().take(k) {
                             let rg = (h.doc / rl) as usize;
                             cov_den[j] += 1;
-                            cov[0][j] += d_u.contains(&rg) as usize;
+                            cov[0][j] += d_n.contains(&rg) as usize;
                             cov[1][j] += d_i.contains(&rg) as usize;
+                            cov[2][j] += d_r.contains(&rg) as usize;
                         }
                     }
                 }
+                if (i + 1) % 100 == 0 {
+                    flush(&c, i + 1)?;
+                    eprintln!(
+                        "{}",
+                        serde_json::json!({"requests_done": i + 1, "counters": c})
+                    );
+                }
             }
+            flush(&c, reqs.len())?;
             let frac = |a: usize, b: usize| if b == 0 { 0.0 } else { a as f64 / b as f64 };
+            let covj = |k: usize| {
+                [
+                    frac(cov[k][0], cov_den[0]),
+                    frac(cov[k][1], cov_den[1]),
+                    frac(cov[k][2], cov_den[2]),
+                ]
+            };
+            let n = reqs.len().max(1) as f64;
+            let bad = [
+                "long_list_classification_mismatch",
+                "fallback_code_mismatch",
+                "reference_vs_decode_summary_mismatch",
+                "fast_vs_reference_summary_mismatch",
+                "count_mismatch",
+                "row_or_score_mismatch",
+                "route_mismatch",
+                "size_changed",
+                "bypass",
+                "unproved",
+                "served_domain_mismatch",
+                "certified_prefix_mismatch",
+                "duplicate_hit",
+                "hit_outside_domain",
+                "external_id_mismatch",
+                "score_mismatch",
+            ];
+            let clean = bad.iter().all(|k| c.get(k).copied().unwrap_or(0) == 0);
             println!(
                 "{}",
-                serde_json::json!({"requests": n, "cutoff": cutoff, "feature_mismatch": feat_bad, "served_vs_exact_mismatch": served_bad,
-                "size_changed": size_bad, "route_changed": route_changed, "certified_prefix_hits": certified_prefix, "fallback": fallback, "u_reuse_rejected": reuse,
-                "route_model_ms_mean": model_ns as f64 / 1e6 / n.max(1) as f64,
-                "web": {"queries": q_web, "local_cov_U": [frac(cov[0][0], cov_den[0]), frac(cov[0][1], cov_den[1]), frac(cov[0][2], cov_den[2])],
-                        "local_cov_I": [frac(cov[1][0], cov_den[0]), frac(cov[1][1], cov_den[1]), frac(cov[1][2], cov_den[2])],
-                        "den": cov_den}})
+                serde_json::json!({"requests": reqs.len(), "cutoff": cutoff, "table_lists": table.len(), "counters": c, "clean": clean,
+                "u_reuse_rejected": reuse, "route_impl_served": route_impl, "model_fnv64": format!("{:016x}", fnv64(text.as_bytes())),
+                "reference_wall_ms_mean": ref_ns as f64 / 1e6 / n, "fast_wall_ms_mean": fast_ns as f64 / 1e6 / n,
+                "reference_thread_cpu_ms_mean": ref_cpu as f64 / 1e6 / n, "fast_thread_cpu_ms_mean": fast_cpu as f64 / 1e6 / n,
+                "web": {"queries": q_web, "den": cov_den, "local_cov_native": covj(0), "local_cov_I": covj(1), "local_cov_ref_budget": covj(2)}})
+            );
+        }
+        Cmd::E53Features {
+            index,
+            queries,
+            route,
+            budgets,
+            cutoff,
+            out,
+            compare_fast,
+        } => {
+            let ix = Index::open(&index)?;
+            let reqs = e31_reqs(&ix, &queries, &route, 4, Some(&budgets), 64, false)?;
+            let mut w = BufWriter::new(File::create(&out)?);
+            let (mut rows_n, mut fb, mut sum_bad, mut cnt_bad, mut row_bad, mut checked) =
+                (0usize, 0usize, 0usize, 0usize, 0usize, 0usize);
+            let n = ix.meta.docs;
+            let rl = n.div_ceil(64);
+            for (qi, r) in reqs.iter().enumerate() {
+                let e = ix.e48_extract(&r.q, 64, cutoff, compare_fast);
+                if e.fallback != 0 {
+                    fb += 1;
+                    continue;
+                }
+                if e.ranges.is_empty() {
+                    continue;
+                }
+                let (ub, mass) = ix.range_features(&r.q, 64);
+                let nr = e.ranges.len();
+                anyhow::ensure!(ub.len() == nr, "range count");
+                let counts = se::e48::interval_counts(&e.ranges);
+                let m11 = se::e48::router_features(&ub, &mass);
+                let b = se::query::frozen_domain(&ub, &r.route, r.budget).len();
+                let big_b = ub.iter().copied().max().unwrap_or(0).max(1) as f64;
+                let mut posn = vec![usize::MAX; nr];
+                for (p, &x) in r.route.iter().enumerate() {
+                    if (x as usize) < nr {
+                        posn[x as usize] = p;
+                    }
+                }
+                let fast = if compare_fast {
+                    let raw = e.raw.as_ref().unwrap();
+                    let mut fs = Vec::with_capacity(nr);
+                    for (ri, (caps, obs)) in raw.iter().enumerate() {
+                        let mut rows: Vec<(u32, u32, u32)> = obs
+                            .iter()
+                            .flat_map(|(d, ts)| ts.iter().map(move |&(t, x)| (*d, t, x)))
+                            .collect();
+                        rows.sort_unstable();
+                        let first = ri as u32 * rl;
+                        let f = se::e48::summary_fast(first, (first + rl).min(n), caps, &rows)?;
+                        checked += 1;
+                        if f.to_range_sum() != e.ranges[ri] {
+                            sum_bad += 1;
+                        }
+                        fs.push(f);
+                    }
+                    if se::e48::counts_fast(&fs) != counts {
+                        cnt_bad += 1;
+                    }
+                    Some(fs)
+                } else {
+                    None
+                };
+                for rg in 0..nr {
+                    if ub[rg] == 0 {
+                        continue;
+                    }
+                    let f = se::e48::features41(
+                        &m11[rg],
+                        posn[rg],
+                        nr,
+                        b,
+                        big_b,
+                        &e.ranges[rg],
+                        &counts[rg],
+                    );
+                    if let Some(fs) = &fast {
+                        let g = se::e48::features41_fast(
+                            &m11[rg],
+                            posn[rg],
+                            nr,
+                            b,
+                            big_b,
+                            &fs[rg],
+                            &counts[rg],
+                        );
+                        if f.iter().zip(&g).any(|(x, y)| x.to_bits() != y.to_bits()) {
+                            row_bad += 1;
+                        }
+                    }
+                    w.write_all(&(qi as u32).to_le_bytes())?;
+                    w.write_all(&(rg as u32).to_le_bytes())?;
+                    for x in f {
+                        w.write_all(&x.to_le_bytes())?;
+                    }
+                    rows_n += 1;
+                }
+            }
+            w.flush()?;
+            println!(
+                "{}",
+                serde_json::json!({"queries": reqs.len(), "rows": rows_n, "fallback": fb, "cutoff": cutoff,
+                "fast_ranges_checked": checked, "fast_summary_mismatch": sum_bad, "fast_count_mismatch": cnt_bad, "fast_row_mismatch": row_bad})
             );
         }
         Cmd::E50Direct {

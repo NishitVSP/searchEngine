@@ -1,0 +1,140 @@
+{
+ "Q3": {
+  "rust": {
+   "cutoff": 25,
+   "fallback": 0,
+   "fast_count_mismatch": 0,
+   "fast_ranges_checked": 102400,
+   "fast_row_mismatch": 0,
+   "fast_summary_mismatch": 0,
+   "queries": 1600,
+   "rows": 102306
+  },
+  "rows": 102306,
+  "python_rows": 102306,
+  "same_keys": true,
+  "mismatch_cells_by_column": {},
+  "max_ulp": 0
+ },
+ "Q": {
+  "rust": {
+   "cutoff": 25,
+   "fallback": 0,
+   "fast_count_mismatch": 0,
+   "fast_ranges_checked": 102400,
+   "fast_row_mismatch": 0,
+   "fast_summary_mismatch": 0,
+   "queries": 1600,
+   "rows": 102306
+  },
+  "rows": 102306,
+  "python_rows": 102306,
+  "same_keys": true,
+  "mismatch_cells_by_column": {},
+  "max_ulp": 0
+ },
+ "predict-I-Q3": {
+  "I-0": {
+   "max_abs": 0.0,
+   "same_permutation": true
+  },
+  "I-1": {
+   "max_abs": 0.0,
+   "same_permutation": true
+  },
+  "I-2": {
+   "max_abs": 0.0,
+   "same_permutation": true
+  },
+  "I-3": {
+   "max_abs": 0.0,
+   "same_permutation": true
+  },
+  "I-4": {
+   "max_abs": 0.0,
+   "same_permutation": true
+  },
+  "I-full": {
+   "max_abs": 0.0,
+   "same_permutation": true
+  }
+ },
+ "predict-I-Q": {
+  "I-0": {
+   "max_abs": 0.0,
+   "same_permutation": true
+  },
+  "I-1": {
+   "max_abs": 0.0,
+   "same_permutation": true
+  },
+  "I-2": {
+   "max_abs": 0.0,
+   "same_permutation": true
+  },
+  "I-3": {
+   "max_abs": 0.0,
+   "same_permutation": true
+  },
+  "I-4": {
+   "max_abs": 0.0,
+   "same_permutation": true
+  },
+  "I-full": {
+   "max_abs": 0.0,
+   "same_permutation": true
+  }
+ },
+ "predict-W-Q3": {
+  "W-0": {
+   "max_abs": 0.0,
+   "same_permutation": true
+  },
+  "W-1": {
+   "max_abs": 0.0,
+   "same_permutation": true
+  },
+  "W-2": {
+   "max_abs": 0.0,
+   "same_permutation": true
+  },
+  "W-3": {
+   "max_abs": 0.0,
+   "same_permutation": true
+  },
+  "W-4": {
+   "max_abs": 0.0,
+   "same_permutation": true
+  },
+  "W-full": {
+   "max_abs": 0.0,
+   "same_permutation": true
+  }
+ },
+ "predict-W-Q": {
+  "W-0": {
+   "max_abs": 0.0,
+   "same_permutation": true
+  },
+  "W-1": {
+   "max_abs": 0.0,
+   "same_permutation": true
+  },
+  "W-2": {
+   "max_abs": 0.0,
+   "same_permutation": true
+  },
+  "W-3": {
+   "max_abs": 0.0,
+   "same_permutation": true
+  },
+  "W-4": {
+   "max_abs": 0.0,
+   "same_permutation": true
+  },
+  "W-full": {
+   "max_abs": 0.0,
+   "same_permutation": true
+  }
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "anchors": {
+  "features": true,
+  "y": true,
+  "folds": true
+ },
+ "rows": 1432359,
+ "groups_with_rows": 22400,
+ "rank_vectors_changed": 22400,
+ "rows_with_changed_rank_columns": 747488,
+ "visits_Q3": 322971,
+ "visits_Q": 255792,
+ "stable_X3_sha256": "10a9aa24bddfbe8eb82e405a335fb263c79ea08d63ccf09221ad610c218c11e1",
+ "bq_sha256": "b61e7a4544634fd70e2875753a1a0f3b9870be46316eab45329ef02c2ae629a8"
+}

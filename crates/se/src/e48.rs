@@ -480,7 +480,14 @@ pub fn features41(
     v[25] = (x.triples as f64).ln_1p();
     v[26] = (x.multi as f64).ln_1p();
     v[27] = x.second_max as f64 / big_b;
-    v[28] = x.lower.iter().take(4).map(|p| p.0 as f64).sum::<f64>() / (4.0 * big_b);
+    // 27C: fold from +0.0 (an empty f64 sum is -0.0 in Rust; Python and the training matrices use +0.0)
+    v[28] = x
+        .lower
+        .iter()
+        .take(4)
+        .map(|p| p.0 as f64)
+        .fold(0.0, |a, b| a + b)
+        / (4.0 * big_b);
     for (i, &k) in KS.iter().enumerate() {
         v[29 + 4 * i] = c.0[i] as f64 / k as f64;
         v[30 + 4 * i] = c.1[i] as f64 / k as f64;
@@ -519,6 +526,15 @@ pub fn range_summary_rows(
 pub struct Router {
     pub forest: Forest,
     pub reader: crate::e42::ListReader,
+    /// 27C: which exact implementation the serving path uses
+    pub imp: RouteImpl,
+}
+
+impl Router {
+    /// Bytes of one list's 64-range sidecar block.
+    pub fn reader_block_len(&self) -> usize {
+        self.reader.block_len()
+    }
 }
 
 /// What the router did for one request.
@@ -527,6 +543,346 @@ pub struct Routed {
     pub route: Vec<u32>,
     pub fallback: u8,
     pub triples: usize,
+}
+
+/// Which exact implementation computes the per-range summaries and interval counts (27C E53).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum RouteImpl {
+    /// the 27B reference: `range_summary` per range and `interval_counts` (allocating, kept for property tests)
+    Reference,
+    /// streaming summaries into bounded 16-key arrays and shared outside competitors (no per-range allocation)
+    Fast,
+}
+
+impl std::str::FromStr for RouteImpl {
+    type Err = anyhow::Error;
+    fn from_str(s: &str) -> anyhow::Result<Self> {
+        Ok(match s {
+            "reference" => RouteImpl::Reference,
+            "fast" => RouteImpl::Fast,
+            _ => anyhow::bail!("--route-impl: reference | fast"),
+        })
+    }
+}
+
+/// Process-wide router counters (27C): invocations and fallbacks by reason, for the bench summary.
+pub static ROUTER_CALLS: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+pub static ROUTER_FALLBACK_LISTS: std::sync::atomic::AtomicU64 =
+    std::sync::atomic::AtomicU64::new(0);
+pub static ROUTER_FALLBACK_TRIPLES: std::sync::atomic::AtomicU64 =
+    std::sync::atomic::AtomicU64::new(0);
+pub static ROUTER_EMPTY: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+
+/// Everything one routing call decided, optionally with its intermediate data for checks.
+#[derive(Clone, Debug, Default)]
+pub struct RouteDetail {
+    pub routed: Routed,
+    pub sums: Vec<RangeSum>,
+    pub counts: Vec<Counts>,
+    /// (range, the 41 features, raw score) per eligible range, in range order
+    pub rows: Vec<(u32, [f32; 41], f64)>,
+}
+
+/// A range summary in fixed storage: packed keys ((u32::MAX − score) << 32 | doc), best (smallest) first.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct FastSum {
+    pub lower: [u64; K],
+    pub nl: u8,
+    pub upper: [u64; K],
+    pub nu: u8,
+    pub s: u32,
+    pub obs: u32,
+    pub triples: u32,
+    pub multi: u32,
+    pub second_max: u32,
+}
+
+#[inline]
+pub fn pack(score: u32, doc: u32) -> u64 {
+    (((u32::MAX - score) as u64) << 32) | doc as u64
+}
+
+#[inline]
+pub fn unpack(k: u64) -> (u32, u32) {
+    (u32::MAX - (k >> 32) as u32, k as u32)
+}
+
+/// Insert into a sorted bounded array of at most K keys (smaller = better); a full array discards worse keys.
+#[inline]
+fn bounded_insert(a: &mut [u64; K], n: &mut u8, key: u64) {
+    let len = *n as usize;
+    if len == K && key >= a[K - 1] {
+        return;
+    }
+    let i = a[..len].partition_point(|&x| x < key);
+    let end = if len == K { K - 1 } else { len };
+    a.copy_within(i..end, i + 1);
+    a[i] = key;
+    if len < K {
+        *n += 1;
+    }
+}
+
+impl FastSum {
+    pub fn to_range_sum(&self) -> RangeSum {
+        RangeSum {
+            lower: self.lower[..self.nl as usize]
+                .iter()
+                .map(|&k| unpack(k))
+                .collect(),
+            upper: self.upper[..self.nu as usize]
+                .iter()
+                .map(|&k| unpack(k))
+                .collect(),
+            s: self.s,
+            obs: self.obs,
+            triples: self.triples,
+            multi: self.multi,
+            second_max: self.second_max,
+        }
+    }
+    #[inline]
+    fn lower_score(&self, rank: usize) -> u32 {
+        if rank <= self.nl as usize {
+            unpack(self.lower[rank - 1]).0
+        } else {
+            0
+        }
+    }
+    #[inline]
+    fn upper_score(&self, rank: usize) -> u32 {
+        if rank <= self.nu as usize {
+            unpack(self.upper[rank - 1]).0
+        } else {
+            0
+        }
+    }
+}
+
+/// One streaming pass over a range's (doc, term, weighted impact) rows sorted by (doc, term): the same summary as
+/// [`range_summary`] (validated: a (doc, term) pair at most once, every impact > 0, docs inside the range).
+pub fn summary_fast(
+    first: u32,
+    stop: u32,
+    caps: &[u32],
+    rows: &[(u32, u32, u32)],
+) -> anyhow::Result<FastSum> {
+    anyhow::ensure!(first < stop, "geometry");
+    let s64: u64 = caps.iter().map(|&c| c as u64).sum();
+    let s = u32::try_from(s64).map_err(|_| anyhow::anyhow!("cap sum overflow"))?;
+    let mut out = FastSum {
+        s,
+        ..Default::default()
+    };
+    let mut unseen = 0usize;
+    let mut next_free = first; // the smallest ID not yet scanned for unused-ID emission
+    let emit_gap = |out: &mut FastSum, upto: u32, unseen: &mut usize, next_free: &mut u32| {
+        while *unseen < K && *next_free < upto {
+            bounded_insert(&mut out.upper, &mut out.nu, pack(s, *next_free));
+            *unseen += 1;
+            *next_free += 1;
+        }
+        *next_free = (*next_free).max(upto);
+    };
+    let mut i = 0;
+    while i < rows.len() {
+        let d = rows[i].0;
+        anyhow::ensure!(d >= first && d < stop, "doc outside range");
+        if s > 0 {
+            emit_gap(&mut out, d, &mut unseen, &mut next_free);
+        }
+        next_free = next_free.max(d + 1);
+        let (mut lo, mut covered, mut terms) = (0u64, 0u64, 0u32);
+        let (mut top1, mut top2) = (0u32, 0u32);
+        let mut last_t: Option<u32> = None;
+        while i < rows.len() && rows[i].0 == d {
+            let (_, t, x) = rows[i];
+            anyhow::ensure!(x > 0, "nonpositive observation");
+            anyhow::ensure!(last_t != Some(t), "a posting counted twice");
+            anyhow::ensure!((t as usize) < caps.len(), "term index");
+            last_t = Some(t);
+            lo += x as u64;
+            covered += caps[t as usize] as u64;
+            terms += 1;
+            if x >= top1 {
+                top2 = top1;
+                top1 = x;
+            } else if x > top2 {
+                top2 = x;
+            }
+            i += 1;
+        }
+        out.obs += 1;
+        out.triples += terms;
+        if terms >= 2 {
+            out.multi += 1;
+            out.second_max = out.second_max.max(top2);
+        }
+        let hi = lo + s64 - covered;
+        let lo32 = u32::try_from(lo).map_err(|_| anyhow::anyhow!("score overflow"))?;
+        let hi32 = u32::try_from(hi).map_err(|_| anyhow::anyhow!("score overflow"))?;
+        if lo32 > 0 {
+            bounded_insert(&mut out.lower, &mut out.nl, pack(lo32, d));
+        }
+        if hi32 > 0 {
+            bounded_insert(&mut out.upper, &mut out.nu, pack(hi32, d));
+        }
+    }
+    if s > 0 {
+        emit_gap(&mut out, stop, &mut unseen, &mut next_free);
+    }
+    Ok(out)
+}
+
+/// The interval counts of [`interval_counts`] from fixed summaries: the best 32 keys of each side are built once from
+/// the per-range heads; a range that owns none of the first 16 reuses them as its outside competitors.
+pub fn counts_fast(rows: &[FastSum]) -> Vec<Counts> {
+    use std::cmp::Reverse;
+    use std::collections::BinaryHeap;
+    let nr = rows.len();
+    let best32 = |upper: bool| -> Vec<(u64, usize)> {
+        let mut h: BinaryHeap<Reverse<(u64, usize, usize)>> = BinaryHeap::with_capacity(nr);
+        for (r, x) in rows.iter().enumerate() {
+            let (a, n) = if upper {
+                (&x.upper, x.nu)
+            } else {
+                (&x.lower, x.nl)
+            };
+            if n > 0 {
+                h.push(Reverse((a[0], r, 0)));
+            }
+        }
+        let mut out = Vec::with_capacity(2 * K);
+        while out.len() < 2 * K {
+            let Some(Reverse((k, r, i))) = h.pop() else {
+                break;
+            };
+            out.push((k, r));
+            let x = &rows[r];
+            let (a, n) = if upper {
+                (&x.upper, x.nu)
+            } else {
+                (&x.lower, x.nl)
+            };
+            if i + 1 < n as usize {
+                h.push(Reverse((a[i + 1], r, i + 1)));
+            }
+        }
+        out
+    };
+    let (gl, gu) = (best32(false), best32(true));
+    assert!(nr <= 64, "more than 64 ranges");
+    let mask = |g: &[(u64, usize)]| g.iter().take(K).fold(0u64, |m, &(_, r)| m | (1u64 << r));
+    let (ml, mu) = (mask(&gl), mask(&gu));
+    let mut out = Vec::with_capacity(nr);
+    let mut buf = [0u64; K];
+    for (r, x) in rows.iter().enumerate() {
+        let side =
+            |own: &[u64], g: &[(u64, usize)], m: u64, buf: &mut [u64; K]| -> ([u32; 3], [i64; 3]) {
+                let mut no = 0usize;
+                if m & (1u64 << r) == 0 {
+                    // not among the owners of the first K: the common first K are its outside competitors
+                    for &(k, _) in g.iter().take(K) {
+                        buf[no] = k;
+                        no += 1;
+                    }
+                } else {
+                    for &(k, t) in g.iter() {
+                        if t != r {
+                            buf[no] = k;
+                            no += 1;
+                            if no == K {
+                                break;
+                            }
+                        }
+                    }
+                }
+                let out_keys = &buf[..no];
+                let best = own.first().map_or(0, |&k| unpack(k).0) as i64;
+                let mut c = [0u32; 3];
+                let mut mg = [0i64; 3];
+                for (j, &k) in KS.iter().enumerate() {
+                    mg[j] = best - out_keys.get(k - 1).map_or(0, |&q| unpack(q).0) as i64;
+                }
+                if !own.is_empty() && !(no == K && own[0] > out_keys[K - 1]) {
+                    // truncated two-way merge of the first K
+                    let (mut a, mut b, mut taken, mut own_n) = (0usize, 0usize, 0usize, 0u32);
+                    while taken < K && (a < own.len() || b < no) {
+                        let take_own = b >= no || (a < own.len() && own[a] < out_keys[b]);
+                        if take_own {
+                            a += 1;
+                            own_n += 1;
+                        } else {
+                            b += 1;
+                        }
+                        taken += 1;
+                        for (j, &k) in KS.iter().enumerate() {
+                            if taken == k {
+                                c[j] = own_n;
+                            }
+                        }
+                    }
+                    for (j, &k) in KS.iter().enumerate() {
+                        if taken < k {
+                            c[j] = own_n;
+                        }
+                    }
+                }
+                (c, mg)
+            };
+        let (lc, mlg) = side(&x.lower[..x.nl as usize], &gu, mu, &mut buf);
+        let (uc, mug) = side(&x.upper[..x.nu as usize], &gl, ml, &mut buf);
+        out.push((lc, uc, mlg, mug));
+    }
+    out
+}
+
+/// The 41 features from a fixed summary (identical arithmetic to [`features41`]).
+pub fn features41_fast(
+    m11: &[f64; 11],
+    pos: usize,
+    nr: usize,
+    b: usize,
+    big_b: f64,
+    x: &FastSum,
+    c: &Counts,
+) -> [f32; 41] {
+    let mut v = [0f64; 41];
+    v[..11].copy_from_slice(m11);
+    v[11] = pos as f64 / (nr.saturating_sub(1)).max(1) as f64;
+    v[12] = b as f64 / nr as f64;
+    for (j, &k) in [1usize, 2, 4, 8, 16].iter().enumerate() {
+        v[13 + j] = x.lower_score(k) as f64 / big_b;
+        v[18 + j] = x.upper_score(k) as f64 / big_b;
+    }
+    v[23] = x.s as f64 / big_b;
+    v[24] = (x.obs as f64).ln_1p();
+    v[25] = (x.triples as f64).ln_1p();
+    v[26] = (x.multi as f64).ln_1p();
+    v[27] = x.second_max as f64 / big_b;
+    v[28] = (1..=4)
+        .map(|k| x.lower_score(k) as f64)
+        .fold(0.0, |a, b| a + b)
+        / (4.0 * big_b);
+    for (i, &k) in KS.iter().enumerate() {
+        v[29 + 4 * i] = c.0[i] as f64 / k as f64;
+        v[30 + 4 * i] = c.1[i] as f64 / k as f64;
+        v[31 + 4 * i] = c.2[i] as f64 / big_b;
+        v[32 + 4 * i] = c.3[i] as f64 / big_b;
+    }
+    let mut out = [0f32; 41];
+    for (o, x) in out.iter_mut().zip(v) {
+        *o = x as f32;
+    }
+    out
+}
+
+/// Per-worker reusable buffers of the routing call: (rows, fast summaries, sidecar blocks).
+type RouteScratch = (Vec<(u32, u32, u32)>, Vec<FastSum>, Vec<u8>);
+
+thread_local! {
+    static ROUTE_SCRATCH: std::cell::RefCell<RouteScratch> =
+        const { std::cell::RefCell::new((Vec::new(), Vec::new(), Vec::new())) };
 }
 
 /// All-range extraction from the serving representation: `terms` as returned by `Index::e40_features` (stored lists
@@ -543,16 +899,52 @@ pub fn route_from_sidecar(
     budget: u32,
     rt: &Router,
 ) -> anyhow::Result<(Routed, Vec<RangeSum>)> {
-    let mut out = Routed {
-        route: route.to_vec(),
+    let d = route_detail(
+        ndocs,
+        terms,
+        nranges,
+        ub,
+        mass,
+        route,
+        budget,
+        rt,
+        RouteImpl::Reference,
+        true,
+    )?;
+    Ok((d.routed, d.sums))
+}
+
+/// The routing call with a chosen implementation; `keep` returns summaries, counts and feature rows for checks.
+#[allow(clippy::too_many_arguments)]
+pub fn route_detail(
+    ndocs: u32,
+    terms: &[ServingTerm],
+    nranges: u32,
+    ub: &[u32],
+    mass: &[u64],
+    route: &[u32],
+    budget: u32,
+    rt: &Router,
+    imp: RouteImpl,
+    keep: bool,
+) -> anyhow::Result<RouteDetail> {
+    use std::sync::atomic::Ordering::Relaxed;
+    ROUTER_CALLS.fetch_add(1, Relaxed);
+    let mut out = RouteDetail {
+        routed: Routed {
+            route: route.to_vec(),
+            ..Default::default()
+        },
         ..Default::default()
     };
     if terms.is_empty() || ndocs == 0 {
-        return Ok((out, Vec::new()));
+        ROUTER_EMPTY.fetch_add(1, Relaxed);
+        return Ok(out);
     }
     if terms.len() > MAX_LISTS {
-        out.fallback = 1;
-        return Ok((out, Vec::new()));
+        out.routed.fallback = 1;
+        ROUTER_FALLBACK_LISTS.fetch_add(1, Relaxed);
+        return Ok(out);
     }
     let rl = ndocs.div_ceil(nranges.max(1));
     let nr = ndocs.div_ceil(rl) as usize;
@@ -560,92 +952,129 @@ pub fn route_from_sidecar(
         ub.len() == nr && mass.len() == nr,
         "router inputs do not match the range count"
     );
-    let mut buf = Vec::new();
-    let mut blocks: Vec<Option<Vec<u8>>> = Vec::with_capacity(terms.len());
-    for (_, pos, _) in terms {
-        blocks.push(match pos {
-            Some(i) => Some(rt.reader.block(*i, &mut buf)?.to_vec()),
-            None => None,
-        });
-    }
-    let mut cur = vec![0usize; terms.len()];
-    let mut rows: Vec<(u32, u32, u32)> = Vec::new();
-    let mut caps = vec![0u32; terms.len()];
-    let mut sums = Vec::with_capacity(nr);
-    for r in 0..nr {
-        let (lo, hi) = (r as u32 * rl, ((r as u32 + 1) * rl).min(ndocs));
-        rows.clear();
-        for (t, (w, _, dec)) in terms.iter().enumerate() {
-            caps[t] = 0;
-            if let Some(b) = &blocks[t] {
-                let p = &b[r * crate::e40::RECORD..(r + 1) * crate::e40::RECORD];
-                for k in 0..4 {
-                    let x = u32::from_le_bytes(p[4 * k..4 * k + 4].try_into().unwrap());
-                    let (o, imp) = (x >> 8, x & 0xff);
-                    if imp > 0 {
-                        rows.push((lo + o, t as u32, imp * w));
-                    }
-                }
-                caps[t] = p[16] as u32 * w;
-            } else if let Some((d, x)) = dec {
-                let a = cur[t];
-                let e = a + d[a..].partition_point(|&v| v < hi);
-                for j in a..e {
-                    if x[j] > 0 {
-                        rows.push((d[j], t as u32, x[j] * w));
-                    }
-                }
-                cur[t] = e;
+    ROUTE_SCRATCH.with(|sc| -> anyhow::Result<RouteDetail> {
+        let sc = &mut *sc.borrow_mut();
+        let (rows, fsums, blocks) = (&mut sc.0, &mut sc.1, &mut sc.2);
+        let blen = rt.reader_block_len();
+        blocks.clear();
+        let mut block_of = [usize::MAX; MAX_LISTS];
+        let mut buf = Vec::new();
+        for (t, (_, pos, _)) in terms.iter().enumerate() {
+            if let Some(i) = pos {
+                block_of[t] = blocks.len() / blen.max(1);
+                let b = rt.reader.block(*i, &mut buf)?;
+                blocks.extend_from_slice(b);
             }
         }
-        out.triples += rows.len();
-        if out.triples > MAX_TRIPLES {
-            out.fallback = 2;
-            return Ok((out, Vec::new()));
+        let mut cur = [0usize; MAX_LISTS];
+        let mut caps = [0u32; MAX_LISTS];
+        let mut sums: Vec<RangeSum> = Vec::new();
+        fsums.clear();
+        for r in 0..nr {
+            let (lo, hi) = (r as u32 * rl, ((r as u32 + 1) * rl).min(ndocs));
+            rows.clear();
+            for (t, (w, _, dec)) in terms.iter().enumerate() {
+                caps[t] = 0;
+                if block_of[t] != usize::MAX {
+                    let base = block_of[t] * blen;
+                    let p =
+                        &blocks[base + r * crate::e40::RECORD..base + (r + 1) * crate::e40::RECORD];
+                    for k in 0..4 {
+                        let x = u32::from_le_bytes(p[4 * k..4 * k + 4].try_into().unwrap());
+                        let (o, imp_) = (x >> 8, x & 0xff);
+                        if imp_ > 0 {
+                            rows.push((lo + o, t as u32, imp_ * w));
+                        }
+                    }
+                    caps[t] = p[16] as u32 * w;
+                } else if let Some((d, x)) = dec {
+                    let a = cur[t];
+                    let e = a + d[a..].partition_point(|&v| v < hi);
+                    for j in a..e {
+                        if x[j] > 0 {
+                            rows.push((d[j], t as u32, x[j] * w));
+                        }
+                    }
+                    cur[t] = e;
+                }
+            }
+            out.routed.triples += rows.len();
+            if out.routed.triples > MAX_TRIPLES {
+                out.routed.fallback = 2;
+                ROUTER_FALLBACK_TRIPLES.fetch_add(1, Relaxed);
+                out.sums.clear();
+                return Ok(std::mem::take(&mut out));
+            }
+            rows.sort_unstable();
+            match imp {
+                RouteImpl::Reference => {
+                    sums.push(range_summary_rows(lo, hi, &caps[..terms.len()], rows))
+                }
+                RouteImpl::Fast => fsums.push(summary_fast(lo, hi, &caps[..terms.len()], rows)?),
+            }
         }
-        rows.sort_unstable();
-        sums.push(range_summary_rows(lo, hi, &caps, &rows));
-    }
-    let counts = interval_counts(&sums);
-    let m11 = router_features(ub, mass);
-    let b = crate::query::frozen_domain(ub, route, budget).len();
-    let big_b = ub.iter().copied().max().unwrap_or(0).max(1) as f64;
-    let mut posn = vec![usize::MAX; nr];
-    for (p, &r) in route.iter().enumerate() {
-        if (r as usize) < nr {
-            posn[r as usize] = p;
+        let counts = match imp {
+            RouteImpl::Reference => interval_counts(&sums),
+            RouteImpl::Fast => counts_fast(fsums),
+        };
+        let m11 = router_features(ub, mass);
+        let b = crate::query::frozen_domain(ub, route, budget).len();
+        let big_b = ub.iter().copied().max().unwrap_or(0).max(1) as f64;
+        let mut posn = [usize::MAX; 64];
+        anyhow::ensure!(nr <= 64, "more than 64 ranges");
+        for (p, &r) in route.iter().enumerate() {
+            if (r as usize) < nr {
+                posn[r as usize] = p;
+            }
         }
-    }
-    let mut scored: Vec<(f64, usize, u32)> = Vec::with_capacity(nr);
-    for r in 0..nr {
-        if ub[r] == 0 {
-            continue;
+        let mut scored: Vec<(f64, usize, u32)> = Vec::with_capacity(nr);
+        for r in 0..nr {
+            if ub[r] == 0 {
+                continue;
+            }
+            anyhow::ensure!(posn[r] != usize::MAX, "route is not a permutation");
+            let f = match imp {
+                RouteImpl::Reference => {
+                    features41(&m11[r], posn[r], nr, b, big_b, &sums[r], &counts[r])
+                }
+                RouteImpl::Fast => {
+                    features41_fast(&m11[r], posn[r], nr, b, big_b, &fsums[r], &counts[r])
+                }
+            };
+            let sc = rt.forest.predict(&f);
+            if keep {
+                out.rows.push((r as u32, f, sc));
+            }
+            scored.push((sc, posn[r], r as u32));
         }
-        anyhow::ensure!(posn[r] != usize::MAX, "route is not a permutation");
-        let f = features41(&m11[r], posn[r], nr, b, big_b, &sums[r], &counts[r]);
-        scored.push((rt.forest.predict(&f), posn[r], r as u32));
-    }
-    scored.sort_by(|a, b| {
-        b.0.partial_cmp(&a.0)
-            .unwrap()
-            .then(a.1.cmp(&b.1))
-            .then(a.2.cmp(&b.2))
-    });
-    let head: Vec<u32> = scored.iter().map(|x| x.2).collect();
-    let mut seen = vec![false; nr];
-    for &r in &head {
-        seen[r as usize] = true;
-    }
-    out.route = head
-        .into_iter()
-        .chain(
+        scored.sort_by(|a, b| {
+            b.0.partial_cmp(&a.0)
+                .unwrap()
+                .then(a.1.cmp(&b.1))
+                .then(a.2.cmp(&b.2))
+        });
+        let mut seen = 0u64;
+        let mut head: Vec<u32> = Vec::with_capacity(route.len());
+        for x in &scored {
+            seen |= 1u64 << x.2;
+            head.push(x.2);
+        }
+        head.extend(
             route
                 .iter()
                 .copied()
-                .filter(|&r| (r as usize) >= nr || !seen[r as usize]),
-        )
-        .collect();
-    Ok((out, sums))
+                .filter(|&r| (r as usize) >= nr || seen & (1u64 << r) == 0),
+        );
+        out.routed.route = head;
+        if keep {
+            out.sums = match imp {
+                RouteImpl::Reference => sums,
+                RouteImpl::Fast => fsums.iter().map(|x| x.to_range_sum()).collect(),
+            };
+            out.counts = counts;
+        }
+        Ok(out)
+    })
 }
 
 #[cfg(test)]
@@ -767,5 +1196,148 @@ mod tests {
         assert_eq!(&unseen[..3], &[1, 3, 4]);
         let s = range_summary(18, 20, &[5], &[]);
         assert_eq!(s.upper, vec![(5, 18), (5, 19)]);
+    }
+
+    #[test]
+    fn fast_summary_equals_reference_on_random_ranges() {
+        let mut g = Rng(53002);
+        for case in 0..10_000u64 {
+            let nterms = 1 + g.next(6) as usize;
+            let first = g.next(50) as u32;
+            let len = 1 + g.next(if case % 7 == 0 { 3 } else { 60 }) as u32;
+            let stop = first + len;
+            let caps: Vec<u32> = (0..nterms)
+                .map(|_| if g.next(3) == 0 { 0 } else { g.next(9) as u32 })
+                .collect();
+            let mut rows: Vec<(u32, u32, u32)> = Vec::new();
+            for d in first..stop {
+                for t in 0..nterms as u32 {
+                    if g.next(4) == 0 {
+                        // repeated maxima and equal contributions are common
+                        rows.push((d, t, 1 + g.next(if case % 3 == 0 { 2 } else { 9 }) as u32));
+                    }
+                }
+            }
+            rows.sort_unstable();
+            let reference = range_summary_rows(first, stop, &caps, &rows);
+            let fast = summary_fast(first, stop, &caps, &rows)
+                .unwrap()
+                .to_range_sum();
+            assert_eq!(fast, reference, "case {case}");
+        }
+    }
+
+    #[test]
+    fn fast_summary_rejects_duplicates_and_overflow() {
+        assert!(summary_fast(0, 4, &[1, 1], &[(1, 0, 3), (1, 0, 3)]).is_err());
+        assert!(summary_fast(0, 4, &[1], &[(5, 0, 3)]).is_err());
+        assert!(summary_fast(0, 4, &[1], &[(1, 0, 0)]).is_err());
+        assert!(summary_fast(0, 4, &[u32::MAX, 2], &[]).is_err());
+        assert!(summary_fast(0, 4, &[0, 0], &[(1, 0, u32::MAX), (1, 1, 2)]).is_err());
+        // last partial range: unused IDs stop at the exclusive end
+        let f = summary_fast(18, 20, &[5], &[]).unwrap();
+        assert_eq!(f.to_range_sum().upper, vec![(5, 18), (5, 19)]);
+    }
+
+    fn rand_sums(g: &mut Rng, nr: usize) -> Vec<RangeSum> {
+        (0..nr)
+            .map(|r| {
+                let mut lo: Vec<(u32, u32)> = Vec::new();
+                let mut hi: Vec<(u32, u32)> = Vec::new();
+                for i in 0..g.next(25) {
+                    let d = (100 * r as u64 + i) as u32;
+                    let a = g.next(7) as u32;
+                    let b = a + g.next(4) as u32;
+                    if a > 0 {
+                        lo.push((a, d));
+                    }
+                    if b > 0 {
+                        hi.push((b, d));
+                    }
+                }
+                key_sort(&mut lo);
+                key_sort(&mut hi);
+                lo.truncate(K);
+                hi.truncate(K);
+                RangeSum {
+                    lower: lo,
+                    upper: hi,
+                    ..Default::default()
+                }
+            })
+            .collect()
+    }
+
+    fn to_fast(x: &RangeSum) -> FastSum {
+        let mut f = FastSum::default();
+        for &(s, d) in &x.lower {
+            f.lower[f.nl as usize] = pack(s, d);
+            f.nl += 1;
+        }
+        for &(s, d) in &x.upper {
+            f.upper[f.nu as usize] = pack(s, d);
+            f.nu += 1;
+        }
+        f
+    }
+
+    #[test]
+    fn fast_counts_equal_reference_counts() {
+        let mut g = Rng(53001);
+        for it in 0..2000 {
+            let nr = if it % 100 == 0 {
+                64
+            } else {
+                1 + g.next(9) as usize
+            };
+            let sums = rand_sums(&mut g, nr);
+            let fast: Vec<FastSum> = sums.iter().map(to_fast).collect();
+            assert_eq!(counts_fast(&fast), interval_counts(&sums), "iteration {it}");
+        }
+        // one range holding the 40 best keys of both sides, another with a single worse key
+        let full: Vec<(u32, u32)> = (0..16).map(|d| (90, d)).collect();
+        let sums = vec![
+            RangeSum {
+                lower: full.clone(),
+                upper: full,
+                ..Default::default()
+            },
+            RangeSum {
+                lower: vec![(2, 40)],
+                upper: vec![(3, 40)],
+                ..Default::default()
+            },
+            RangeSum::default(),
+        ];
+        let fast: Vec<FastSum> = sums.iter().map(to_fast).collect();
+        assert_eq!(counts_fast(&fast), interval_counts(&sums));
+    }
+
+    #[test]
+    fn bounded_insert_keeps_the_best_sixteen_in_order() {
+        let mut g = Rng(7);
+        for _ in 0..500 {
+            let mut a = [0u64; K];
+            let mut n = 0u8;
+            let mut all = Vec::new();
+            for d in 0..(g.next(40) as u32) {
+                let k = pack(g.next(5) as u32 + 1, d);
+                all.push(k);
+                bounded_insert(&mut a, &mut n, k);
+            }
+            all.sort_unstable();
+            all.truncate(K);
+            assert_eq!(&a[..n as usize], &all[..]);
+        }
+    }
+
+    #[test]
+    fn route_impl_parse_rejects_unknown() {
+        assert_eq!("fast".parse::<RouteImpl>().unwrap(), RouteImpl::Fast);
+        assert_eq!(
+            "reference".parse::<RouteImpl>().unwrap(),
+            RouteImpl::Reference
+        );
+        assert!("quick".parse::<RouteImpl>().is_err());
     }
 }

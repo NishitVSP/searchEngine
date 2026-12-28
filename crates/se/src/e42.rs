@@ -121,6 +121,11 @@ impl ListReader {
         })
     }
 
+    /// Bytes of one list's block (`nr * 17`).
+    pub fn block_len(&self) -> usize {
+        self.nr * RECORD
+    }
+
     /// The 64 records of list `i` (`nr * 17` bytes).
     pub fn block<'a>(&'a self, i: usize, buf: &'a mut Vec<u8>) -> Result<&'a [u8]> {
         ensure!(i < self.lists, "list ordinal {i} outside the sidecar");

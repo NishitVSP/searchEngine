@@ -417,6 +417,12 @@ impl Index {
         }
     }
 
+    /// 27C: the query's lists and (offset, weight) pairs, for the long-list classification check.
+    #[allow(clippy::type_complexity)]
+    pub fn e17_lists_pub(&self, q: &str) -> (Vec<(PostingList<'_>, u32)>, Vec<(u64, u32)>) {
+        self.e17_lists(q)
+    }
+
     /// E17: the query's lists (with weights) and list offsets.
     #[allow(clippy::type_complexity)]
     pub(crate) fn e17_lists(&self, q: &str) -> (Vec<(PostingList<'_>, u32)>, Vec<(u64, u32)>) {

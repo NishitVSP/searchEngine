@@ -1,0 +1,63 @@
+{
+ "lightgbm": "4.7.0",
+ "params": {
+  "objective": "poisson",
+  "metric": "None",
+  "learning_rate": 0.075,
+  "num_leaves": 15,
+  "max_depth": 5,
+  "min_data_in_leaf": 160,
+  "min_sum_hessian_in_leaf": 0.01,
+  "lambda_l2": 2.0,
+  "max_bin": 63,
+  "feature_fraction": 1.0,
+  "bagging_fraction": 1.0,
+  "bagging_freq": 0,
+  "seed": 48011,
+  "deterministic": true,
+  "force_col_wise": true,
+  "num_threads": 2,
+  "verbosity": -1
+ },
+ "rounds": 48,
+ "arms": {
+  "M": {
+   "columns": 13,
+   "fold_model_sha256": [
+    "dd40766891a99aa97dc988a2d81509d65f1c4254e7574ef00e93a146a84f21f6",
+    "29dd357279126966df81a29c928e9ace1a6f93aae0c3041e47201cdf070b9f27",
+    "b842ff274613172bd2378947b632bf73e32e48b4406b70c2ada1d5e9bee5c6c4",
+    "9e921cc94ec3ef532263be8bae0a3a8152843fd35ff53083a4f9002f98c36717",
+    "c9b11adfdb9042fdba906ae5f89f51231dad52413c082003b0e8d2dbfd9330be"
+   ],
+   "oof_Q3_sha256": "3efea2ada4c20a57d06d9f0d3f00c01d75808564e106cecd9c0251d47e9d6e62",
+   "oof_Q_sha256": "59b3da8836072ecf3c8466a775f32f7995d41bb3c387f0f47d63e627b094ea86"
+  },
+  "W": {
+   "columns": 29,
+   "fold_model_sha256": [
+    "b5b87c5a720b33687ddbfdee2c235a5d747fd4630a5864f8461856da2a3c1496",
+    "9f2bc56dc0f83de6edfcac8ea61ea1e355c30187e7dfcccc7037e4e4a920a875",
+    "e2544c194ecbc5d7323ab3098b8b9f563da65fc33c05b464e0138262bc364ce1",
+    "73c2ec973af0f6bf98b2885e1a4301981811b71c2c390afa0bd9cf1855287e95",
+    "cebe15bc6525e697798e5c6c1192b3abc536f4f5411c5ed879ca05d676e1b23a"
+   ],
+   "oof_Q3_sha256": "12d43440ddb987eb2f71aed62e2468a3b98f27e989ecb86a9ba56a1f1473192b",
+   "oof_Q_sha256": "fed1e4da47ce56f1168782820a145fe7ba43ef54da1623100f7a80da5ccda05e",
+   "full_sha256": "f50bb9cb51463ec01b46a529db2f29dc4c885c0ae7badeea219fab5a109773be"
+  },
+  "I": {
+   "columns": 41,
+   "fold_model_sha256": [
+    "0f7971c6dfb649cdc41059539b9bc798d348143ec1987139ebc0f4b2215d41ef",
+    "f593e4a7d00b1cc77cf045a335ee8b4b3f89fe75cea93ff5ddc5a184f63ac768",
+    "3c1ad1002429329d3193efe025e7006ddf4427c24288c11c28be2a892449d478",
+    "82e7696f2d4d26780591957170e7c5456b97422f904b6d3009927d56c32d92c6",
+    "65c2931c02b36eb730458db82fac924b0ef99aa79af25e44d202f00431f31775"
+   ],
+   "oof_Q3_sha256": "3630d570745c1a97cafdd4969282391115f76cb4fd1314612c1a85a931d0f5d2",
+   "oof_Q_sha256": "21d359edc9617939d9a6f65e7c3a06a2c9be31afb6b2950ad1a36bf725cba3b7",
+   "full_sha256": "b041816971bcb607579b687b261f9fb37cc9eab05763d6071ff900b313ca3bf5"
+  }
+ }
+}
