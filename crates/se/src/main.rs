@@ -693,6 +693,26 @@ enum Cmd {
         /// 27B E50, engine c: the logical shard this process serves (every request must name it).
         #[arg(long)]
         logical_shard: Option<u32>,
+        /// E58: opt into the frozen fast I0 router inside strict U.
+        #[arg(long)]
+        route_model: Option<PathBuf>,
+    },
+    /// E58: check private, captured E38 wire replies with the reference route and exact search.
+    E58Audit {
+        #[arg(long)]
+        index: PathBuf,
+        #[arg(long)]
+        manifest: PathBuf,
+        #[arg(long)]
+        stamp: PathBuf,
+        #[arg(long)]
+        champion_manifest: Option<PathBuf>,
+        #[arg(long)]
+        route_model: Option<PathBuf>,
+        #[arg(long)]
+        requests: PathBuf,
+        #[arg(long)]
+        replies: PathBuf,
     },
     /// E40 (26A) v1 oracle, one shard: per query the routed domain, the accepted shallow reply (S path, proof and
     /// retry), B0 on the routed domain (R), on the domain one range wider (P = Q+4) and on the whole shard (H), and
@@ -2730,6 +2750,37 @@ fn main() -> Result<()> {
                 out.flush()?;
             }
         }
+        Cmd::E58Audit {
+            index,
+            manifest,
+            stamp,
+            champion_manifest,
+            route_model,
+            requests,
+            replies,
+        } => {
+            let mut srv = se::e38::Server::open(
+                &index,
+                64,
+                true,
+                se::e38::Engine::U,
+                Some(&manifest),
+                Some(&stamp),
+            )?;
+            if let Some(mp) = route_model {
+                se::e58::bind(
+                    &mut srv,
+                    &index,
+                    &mp,
+                    champion_manifest
+                        .as_deref()
+                        .context("missing champion manifest")?,
+                    &stamp,
+                    se::e48::RouteImpl::Reference,
+                )?;
+            }
+            println!("{}", se::e58::audit(&srv, &requests, &replies)?);
+        }
         Cmd::E38Serve {
             index,
             ranges,
@@ -2743,6 +2794,7 @@ fn main() -> Result<()> {
             champion_manifest,
             champion_io,
             logical_shard,
+            route_model,
         } => {
             let t_start = Instant::now();
             let eng: se::e38::Engine = engine.parse()?;
@@ -2754,7 +2806,22 @@ fn main() -> Result<()> {
                 manifest.as_deref(),
                 stamp.as_deref(),
             )?;
-            if eng == se::e38::Engine::C {
+            if let Some(mp) = &route_model {
+                anyhow::ensure!(
+                    logical_shard.is_none() && champion_io == "random" && floor,
+                    "E58 needs U, floor and random advice"
+                );
+                se::e58::bind(
+                    &mut srv,
+                    &index,
+                    mp,
+                    champion_manifest
+                        .as_deref()
+                        .context("missing champion manifest")?,
+                    stamp.as_deref().context("missing generation stamp")?,
+                    se::e48::RouteImpl::Fast,
+                )?;
+            } else if eng == se::e38::Engine::C {
                 srv = srv.with_champions(
                     &index,
                     champion_manifest
@@ -2773,7 +2840,8 @@ fn main() -> Result<()> {
             eprintln!(
                 "{}",
                 serde_json::json!({"ready": true, "generation": srv.generation, "reuse": srv.reuse_ok, "engine": engine,
-                    "startup_s": t_start.elapsed().as_secs_f64(), "champion_verify_s": srv.champion_verify_s})
+                    "startup_s": t_start.elapsed().as_secs_f64(), "champion_verify_s": srv.champion_verify_s,
+                    "route_model": route_model.as_ref().map(|_| se::e58::MODEL_ID)})
             );
             se::e38::serve(&srv, workers, queue, summary.as_deref())?;
         }

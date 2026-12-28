@@ -323,7 +323,9 @@ impl Server {
                             bail!("unresolved local proof after the retry");
                         }
                         json!({"id": id, "engine": if e == Engine::U {"u"} else {"r"}, "retained": hits(&r.hits), "certs": r.certs,
-                               "domain": r.domain, "retried": r.retried, "proof_first": r.proof_first, "digest": format!("{:016x}", r.digest)})
+                               "domain": r.domain, "retried": r.retried, "proof_first": r.proof_first,
+                               "proof_ok": r.proof_ok, "bypass": r.bypass, "fallback": r.e48_fallback,
+                               "digest": format!("{:016x}", r.digest)})
                     }
                 }
             }

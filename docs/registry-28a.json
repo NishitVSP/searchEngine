@@ -1,0 +1,253 @@
+{
+  "round": "28A",
+  "base": "271a027",
+  "start_utc": "2026-12-28T17:40:15Z",
+  "end_utc": "2026-12-29T01:40:15Z",
+  "arms": {
+    "R3": "U Q3",
+    "I0": "U Q frozen I-full fast 7f75aef7eec26979"
+  },
+  "cohorts": {
+    "measure": [
+      1000,
+      "RI IR RI IR RI"
+    ],
+    "load": [
+      2000,
+      "RI IR"
+    ]
+  },
+  "e58": {
+    "workers": 4,
+    "m": 4,
+    "k": 160,
+    "cap_MiB": 2906,
+    "swap": 0,
+    "paid_max": 0.9,
+    "read_max": 0.9,
+    "p99_max": 1.1,
+    "invalid_max": 0,
+    "mismatch_max": 0,
+    "unproven_max": 0,
+    "bypass_max": 0,
+    "fallback_max": 0.01
+  },
+  "e59": {
+    "thresholds": [
+      1,
+      4,
+      16,
+      0
+    ],
+    "contacts_scenario": 40,
+    "shards": 953
+  },
+  "e60": {
+    "hosts": 46,
+    "billed": 8,
+    "active": [
+      8,
+      7
+    ],
+    "qps": [
+      50,
+      58
+    ],
+    "cache": 0.4,
+    "loss": [
+      null,
+      0,
+      10,
+      23
+    ],
+    "views": [
+      "historical",
+      "matched"
+    ],
+    "seeds": [
+      49201,
+      49202,
+      49203,
+      49204,
+      49205
+    ],
+    "ticks": [
+      -20,
+      20
+    ],
+    "step": 0.05,
+    "required": 205,
+    "p99_max_ms": 1000,
+    "judge_p99_lt_ms": 250,
+    "disk_max_GBs": 6
+  },
+  "e61": {
+    "gate": "both deltas vs R3 >= -0.003, average >= 0.005",
+    "requires": "complete existing indexes, side files and judge inputs; otherwise blocked"
+  },
+  "stops": "No changed thresholds, retraining, downloads of corpora, promotion or fleet changes. Missing inputs block dependants. Keep all failures. See REGISTRY-28A.md.",
+  "endpoints": "runs/phase28a/summary.json, inclusive ranges",
+  "forecasts": [
+    {
+      "id": "28A-F01",
+      "path": "e58.measure.paid",
+      "unit": "ratio",
+      "min": 0.68,
+      "max": 0.84
+    },
+    {
+      "id": "28A-F02",
+      "path": "e58.measure.read",
+      "unit": "ratio",
+      "min": 0.7,
+      "max": 0.87
+    },
+    {
+      "id": "28A-F03",
+      "path": "e58.measure.p99",
+      "unit": "ratio",
+      "min": 0.62,
+      "max": 1.08
+    },
+    {
+      "id": "28A-F04",
+      "path": "e58.load.paid",
+      "unit": "ratio",
+      "min": 0.68,
+      "max": 0.85
+    },
+    {
+      "id": "28A-F05",
+      "path": "e58.load.read",
+      "unit": "ratio",
+      "min": 0.7,
+      "max": 0.89
+    },
+    {
+      "id": "28A-F06",
+      "path": "e58.load.p99",
+      "unit": "ratio",
+      "min": 0.6,
+      "max": 1.12
+    },
+    {
+      "id": "28A-F07",
+      "path": "e58.measure.I0_MB",
+      "unit": "MB/request",
+      "min": 2.7,
+      "max": 3.38
+    },
+    {
+      "id": "28A-F08",
+      "path": "e58.measure.R3_MB",
+      "unit": "MB/request",
+      "min": 3.45,
+      "max": 4.28
+    },
+    {
+      "id": "28A-F09",
+      "path": "e58.measure.I0_retries",
+      "unit": "requests per 1000",
+      "min": 0,
+      "max": 2
+    },
+    {
+      "id": "28A-F10",
+      "path": "e58.measure.I0_fallback",
+      "unit": "requests per 1000",
+      "min": 0,
+      "max": 4
+    },
+    {
+      "id": "28A-F11",
+      "path": "e58.correctness.mismatches",
+      "unit": "replies",
+      "min": 0,
+      "max": 0
+    },
+    {
+      "id": "28A-F12",
+      "path": "e59.measure.probe_delta",
+      "unit": "I0 minus R3 contact fraction",
+      "min": -0.12,
+      "max": 0.1
+    },
+    {
+      "id": "28A-F13",
+      "path": "e59.load.probe_delta",
+      "unit": "I0 minus R3 contact fraction",
+      "min": -0.12,
+      "max": 0.1
+    },
+    {
+      "id": "28A-F14",
+      "path": "e59.measure.I0.probe_MB",
+      "unit": "modeled MB per probe parent",
+      "min": 0.1,
+      "max": 0.6
+    },
+    {
+      "id": "28A-F15",
+      "path": "e60.disk.50.I0.worst",
+      "unit": "GB/s upper tick",
+      "min": 3.7,
+      "max": 4.85
+    },
+    {
+      "id": "28A-F16",
+      "path": "e60.disk.58.I0.worst",
+      "unit": "GB/s upper tick",
+      "min": 4.25,
+      "max": 5.55
+    },
+    {
+      "id": "28A-F17",
+      "path": "e60.disk.58.R3.worst",
+      "unit": "GB/s upper tick",
+      "min": 5.45,
+      "max": 6.85
+    },
+    {
+      "id": "28A-F18",
+      "path": "e60.band.50.historical.down.healthy.passed",
+      "unit": "cells",
+      "min": 205,
+      "max": 205
+    },
+    {
+      "id": "28A-F19",
+      "path": "e60.band.58.historical.down.lost0.passed",
+      "unit": "cells",
+      "min": 185,
+      "max": 205
+    },
+    {
+      "id": "28A-F20",
+      "path": "e60.band.58.matched.down.lost23.max_judge_ms",
+      "unit": "ms",
+      "min": 180,
+      "max": 253
+    },
+    {
+      "id": "28A-F21",
+      "path": "e60.band.58.historical.all.healthy.max_p99_ms",
+      "unit": "ms",
+      "min": 230,
+      "max": 520
+    },
+    {
+      "id": "28A-F22",
+      "path": "e61.dl21.I0_R3",
+      "unit": "nDCG@10",
+      "min": -0.008,
+      "max": 0.03
+    },
+    {
+      "id": "28A-F23",
+      "path": "e61.dl22.I0_R3",
+      "unit": "nDCG@10",
+      "min": -0.012,
+      "max": 0.04
+    }
+  ]
+}

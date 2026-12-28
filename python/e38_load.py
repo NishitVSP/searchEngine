@@ -53,6 +53,7 @@ def run(a):
             write({"id": 50_000_000 + r["id"], "op": "release", "q": q, "parent": r["id"], "shard": cshard, "gen": gen})
     recv = [None] * n
     reply = [None] * n
+    unexpected = []
     sem = threading.Semaphore(int(arg)) if mode == "closed" else None
     done = threading.Event()
 
@@ -71,6 +72,8 @@ def run(a):
                     reply[i] = r
                     got += 1
                     maybe_release(r, reqs[i]["q"])
+                else:
+                    unexpected.append(i)
                 if sem:
                     sem.release()
             if got == n and rel["recv"] == rel["sent"]:
@@ -136,6 +139,21 @@ def run(a):
     rc = proc.wait(timeout=300)
     err = proc.stderr.read().decode()[-500:]
     S = json.load(open(a.summary_in))
+    if a.capture:
+        # Private E58 evidence only, after server exit. Compare every semantic
+        # field across repeats, excluding just the two elapsed clocks.
+        import hashlib
+        if unexpected or not finished or rc or any(r is None or "error" in r for r in reply):
+            raise RuntimeError("invalid E58 response stream")
+        if sorted(x[0] for x in S["rows"] if x[0] < 1_000_000) != list(range(n)):
+            raise RuntimeError("invalid server ordinals")
+        h = hashlib.sha256()
+        with open(a.capture, "wb") as private:
+            for r in reply:
+                row = {k: v for k, v in r.items() if k not in ("us", "cpu_ns")}
+                data = (json.dumps(row, sort_keys=True, separators=(",", ":")) + "\n").encode()
+                h.update(data)
+                private.write(data)
     rows = {r[0]: r for r in S["rows"] if r[0] < n}   # id -> [id, read, start, done, written, cpu]
     out = open(a.out, "w")
     out.write("ord\tintended_ns\tsend_ns\trecv_ns\tread_ns\tstart_ns\tdone_ns\twritten_ns\tcpu_ns\tok\tretried\tdigest\n")
@@ -165,6 +183,12 @@ def run(a):
            "retried": sum(int(bool(r and r.get("retried"))) for r in reply), "stderr_tail": err,
            "c_shard": cshard, "releases": rel, "ready": json.loads(ready),
            "before": b, "after": e, "generation": S.get("generation")}
+    if a.capture:
+        res.update(wire_sha256=h.hexdigest(), marks=len(S["marks"]),
+                   unproven=sum(r["proof_ok"] is not True for r in reply),
+                   bypass=sum(r["bypass"] is not False for r in reply),
+                   fallback=sum(r["fallback"] != 0 for r in reply))
+        res.pop("stderr_tail")
     json.dump(res, open(a.summary, "w"))
     print(json.dumps({k: v for k, v in res.items() if k not in ("before", "after", "stderr_tail")}))
     if missing or errors or not finished:
@@ -183,4 +207,5 @@ if __name__ == "__main__":
     ap.add_argument("--timeout", type=float, default=600)
     ap.add_argument("--warm", help="warm-up requests (same format), sent closed-loop before a counter mark")
     ap.add_argument("--c-shard", type=int, default=None, help="27B E50: drive engine c for this logical shard")
+    ap.add_argument("--capture", help="E58 only: private normalized post-clock replies")
     run(ap.parse_args())
