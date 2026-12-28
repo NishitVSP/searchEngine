@@ -1,0 +1,25 @@
+{
+ "source": "E54 job A prep on the 104,938,071-page shard (run 52233019733)",
+ "sidecar": {
+  "bytes": 74967680,
+  "bytes_per_page": 0.7143992574439452,
+  "cpu_s": 143.733479079,
+  "lists": 68904,
+  "wall_s": 281.110102542
+ },
+ "manifest_bytes": 813,
+ "time_wall_s_user_s_sys_s_maxrss_kb": [
+  282.23,
+  108.34,
+  36.43,
+  15129772
+ ],
+ "index_files_bytes": {
+  "docs.bin": 839504568,
+  "meta.json": 1739,
+  "postings.bin": 34588502007,
+  "rc40-64.bin": 74967680,
+  "rstats-64.bin": 22600528,
+  "terms.fst": 710006852
+ }
+}

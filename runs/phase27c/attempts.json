@@ -39,6 +39,13 @@
    "issue": "job A ran on AMD EPYC 9V74, job B on Intel Xeon Platinum 8573C (no runner selection, as registered); absolute ms differ between jobs (R3 rust 9.8 vs 12.7 ms)",
    "fix": "none: every gate is a within-job paired ratio; no cross-job absolute comparison is made",
    "outcome_seen": true
+  },
+  {
+   "what": "E55 held-out judge cache merge (dl19, dl20, dev)",
+   "issue": "the archived E40 caches hold each set's 100 validation lists twice: judge-cached.tsv and the fresh judge.tsv; their fp32 rescoring differs by up to 9e-6 (dl19 1,514 shared pairs, dl20 1,949, dev 2,640), and e55_score's merge refused any difference above 1e-6",
+   "fix": "the merge follows e40_judge.logits exactly (judge.tsv wins on a shared pair) and refuses only beyond e40_judge's validation limit 1e-4; t2ktrain and t2kval have no second file, so their results are unchanged",
+   "when": "after retrieval, before any dev/DL judgment was read",
+   "outcome_seen": false
   }
  ]
 }

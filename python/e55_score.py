@@ -43,8 +43,14 @@ def lists(work, set_, arms):
     return out
 
 
-def cached(set_):
+CACHE_TOL = 1e-4      # e40_judge.validate_heldout's limit for a fresh rescoring of a cached pair
+
+
+def cached(set_, report=None):
+    """E40 merge semantics (e40_judge.logits): judge-cached.tsv first, then judge.tsv, whose fresh rescoring of the
+    validation lists wins on a shared pair. A shared pair differing by more than the validation limit refuses."""
     z = {}
+    worst, shared = 0.0, 0
     C = cache_dir(set_)
     for name in ("judge-cached.tsv", "judge.tsv"):
         p = C / name
@@ -53,9 +59,18 @@ def cached(set_):
                 s, q, d, v = l.split()
                 if s != set_:
                     raise ValueError("cross-set cache row")
-                if (q, d) in z and abs(z[(q, d)] - float(v)) > 1e-6:
-                    raise ValueError(f"inconsistent cached logit {q} {d}")
-                z[(q, d)] = float(v)
+                v = float(v)
+                if (q, d) in z:
+                    dv = abs(z[(q, d)] - v)
+                    if dv > CACHE_TOL:
+                        raise ValueError(f"inconsistent cached logit {q} {d} ({dv})")
+                    worst, shared = max(worst, dv), shared + 1
+                    if name == "judge.tsv":
+                        z[(q, d)] = v
+                else:
+                    z[(q, d)] = v
+    if report is not None:
+        report.update({"shared_pairs": shared, "max_abs_delta": worst})
     return z
 
 
@@ -109,11 +124,14 @@ def tokens(a):
 
 
 def score_new(a):
+    score_dir(Path(a.work) / f"judge-{a.set}")
+
+
+def score_dir(W):
     import numpy as np
     import torch
     from transformers import AutoModelForSequenceClassification, AutoTokenizer
     from e10_models import JUDGE, JUDGE_REV
-    W = Path(a.work) / f"judge-{a.set}"
     todo = [tuple(l.rstrip("\n").split("\t")) for l in open(W / "pairs.tsv")]
     if not todo:
         (W / "judge.tsv").write_text("")
@@ -151,9 +169,57 @@ def score_new(a):
     print(json.dumps({"scored": len(new), "batch": bs, "oom_at": oom, "peak_gpu_mib": round(torch.cuda.max_memory_allocated() / 2 ** 20, 1)}))
 
 
+def validate_heldout(a):
+    """Held-out sets (no training tokens.pkl): fresh inference, with no cache, of every pair of the first min(100, N)
+    R3 lists (sorted query IDs) through the same tokens/score path, against the merged cached logits (E40 semantics).
+    Pass = >= min(300, pairs) pairs, max |delta| <= 1e-4 and identical top tens on every list."""
+    import e27_v1 as V27
+    V = Path(a.work) / f"judge-{a.set}" / "validate"
+    if V.exists():
+        shutil.rmtree(V)
+    V.mkdir(parents=True)
+    L = lists(a.work, a.set, ["R3"])["R3"]
+    rep = {}
+    z = cached(a.set, rep)
+    qs = [q for q in sorted(L) if all((q, d) in z for d in L[q])][:100]
+    with open(V / "pairs.tsv", "w") as f:
+        for q in qs:
+            for d in L[q]:
+                f.write(f"{a.set}\t{q}\t{d}\n")
+    want = {d for q in qs for d in L[q]}
+    with open(V / "texts.jsonl", "w", encoding="utf-8") as fo:
+        have = set()
+        for l in open(cache_dir(a.set) / "texts.jsonl", encoding="utf-8"):
+            o = json.loads(l)
+            if str(o["id"]) in want and str(o["id"]) not in have:
+                fo.write(l if l.endswith("\n") else l + "\n")
+                have.add(str(o["id"]))
+    if want - have:
+        raise ValueError(f"{len(want - have)} validation passages missing from the cache texts")
+    for name in ("df.json", f"{a.set}.tsv"):
+        shutil.copy(cache_dir(a.set) / name, V / name)
+    V27.tokens(str(V), a.set)
+    score_dir(V)
+    fresh = {(q, d): float(v) for _, q, d, v in (l.split() for l in open(V / "judge.tsv"))}
+    worst, same, pairs = 0.0, 0, 0
+    for q in qs:
+        ids = [str(d) for d in L[q]]
+        worst = max(worst, max(abs(fresh[(q, d)] - z[(q, d)]) for d in ids))
+        top = lambda zz: [d for _, _, d in sorted((-zz[(q, d)], i, d) for i, d in enumerate(ids))[:10]]
+        same += int(top(fresh) == top(z))
+        pairs += len(ids)
+    res = {"set": a.set, "lists": len(qs), "pairs": pairs, "max_abs_logit_delta": worst, "identical_top10_lists": same,
+           "cache_merge": rep, "pass": len(qs) == min(100, COUNTS[a.set]) and worst <= CACHE_TOL and same == len(qs)}
+    (V / "validate.json").write_text(json.dumps(res, indent=1))
+    (V / "tokens.pkl").unlink()
+    print(json.dumps(res))
+
+
 def validate(a):
     """Fresh inference (no cache) of every pair of the first min(100, N) complete R3 lists, against the cached logits."""
     import e40_judge as J
+    if a.set != "t2ktrain":
+        return validate_heldout(a)
     V = Path(a.work) / f"judge-{a.set}" / "validate"
     V.mkdir(parents=True, exist_ok=True)
     C = cache_dir(a.set)

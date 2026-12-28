@@ -50,10 +50,11 @@ def cell(spec):
     times = [a for a, _ in arr]; ids = [i for _, i in arr]
     mult = mult * spec.get("g", 1.0)
     mf, mr = spec.get("mult_first", 1.0), spec.get("mult_rep", 1.0)   # 27A matched reference: per-component scaling
+    ar = spec.get("arm_ratio", 1.0)    # 27C E57: a measured Rust ratio on the arm term only (policy, analysis unchanged)
     if spec.get("mf_arm_only"):        # 27B E47 conservative sensitivity: policy and analysis keep their trace time
-        first = [mult * (mf * A[i] + pol[i] + an) for i in ids]
+        first = [mult * (mf * ar * A[i] + pol[i] + an) for i in ids]
     else:
-        first = [mult * mf * (A[i] + pol[i] + an) for i in ids]
+        first = [mult * mf * (ar * A[i] + pol[i] + an) for i in ids]
     rms = [mult * mr * rep[i] for i in ids]
     rows = schedules(H, spec.get("lost"))[sched]
     rids = ER.repairs(seed, len(ids), N, spec.get("r", 40))
@@ -84,7 +85,7 @@ def cell(spec):
     p99, jp99 = nr(s, .99), nr(judge, .99)
     ok = bool(np.all(np.isfinite(final))) and util < 1 and rho_c < 1 and rho_g < 1 and not growing and jp99 < 250 and p99 <= 1000
     return {k: spec.get(k) for k in ("hosts", "seed", "rate", "schedule", "lost", "mult", "smt", "outside_ms", "billed", "scenario", "arm",
-                                     "transfer", "cache", "gpu_factor", "r", "g", "label", "workers_fixed", "mult_first", "mult_rep", "mf_arm_only")} | {
+                                     "transfer", "cache", "gpu_factor", "r", "g", "label", "workers_fixed", "mult_first", "mult_rep", "mf_arm_only", "arm_ratio")} | {
         "parents": len(ids), "p50": nr(s, .5), "p95": nr(s, .95), "p99": p99, "first_p50": nr(fs, .5), "first_p95": nr(fs, .95),
         "first_p99": nr(fs, .99), "judge_p99": jp99, "max_host_util": util, "mean_busy_s": sum(busy) / len([b for b in busy if b > 0]),
         "rho_coord": rho_c, "rho_gpu": rho_g, "growing": growing, "passes": bool(ok),
