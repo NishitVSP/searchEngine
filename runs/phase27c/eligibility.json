@@ -1,0 +1,94 @@
+{
+ "written_before_t2kval": true,
+ "inputs_sha_file": "095f4f4ecd1e5ebb186a158b9b2732126e9c0b2c075e80cfe3b27d15521f52f9",
+ "models": {
+  "I-full": {
+   "sha256": "b041816971bcb607579b687b261f9fb37cc9eab05763d6071ff900b313ca3bf5",
+   "fnv64": "7f75aef7eec26979"
+  },
+  "W-full": {
+   "sha256": "f50bb9cb51463ec01b46a529db2f29dc4c885c0ae7badeea219fab5a109773be",
+   "fnv64": "9da89054dd730b80"
+  }
+ },
+ "budgets": {
+  "Q3": {
+   "arm": "I3",
+   "items": {
+    "E53 screen": true,
+    "E53 mechanism": true,
+    "E53 Rust/Python parity": true,
+    "E53 raw LightGBM scores (full I)": true,
+    "E53 v1 serving check": true,
+    "E53 training judgment": true,
+    "E54 job A 104.9M correctness check": true,
+    "E54 job A cells valid": true,
+    "E54 job A price gate": false
+   },
+   "e54_ratios": {
+    "measure": {
+     "paid": 1.0140652878828331,
+     "rust": 1.0146262716600978,
+     "io": 1.0033303819047443,
+     "p99": 1.0185162586672933
+    },
+    "load": {
+     "paid": 1.0229456251802844,
+     "rust": 1.0237866117646242,
+     "io": 1.0074278413055704,
+     "p99": 1.0151071070476478
+    }
+   },
+   "e54_file_sha256": "7bdb7490a53224c0ab5671b9914fd17116c34aaaf16b13e17ef66eea69c49f9c",
+   "blockers": [
+    "E54 job A price gate"
+   ],
+   "eligible": false
+  },
+  "Q": {
+   "arm": "I0",
+   "items": {
+    "E53 screen": true,
+    "E53 mechanism": true,
+    "E53 Rust/Python parity": true,
+    "E53 raw LightGBM scores (full I)": true,
+    "E53 v1 serving check": true,
+    "E53 training judgment": true,
+    "E53 I0 vs R3 coverage": true,
+    "E54 job B 104.9M correctness check": true,
+    "E54 job B cells valid": true,
+    "E54 job B price gate": true
+   },
+   "e54_ratios": {
+    "measure": {
+     "paid": 0.7228070624096609,
+     "rust": 0.7129425902148324,
+     "io": 0.7717615242458723,
+     "p99": 0.81528405270692
+    },
+    "load": {
+     "paid": 0.7279950886202418,
+     "rust": 0.7184243649024196,
+     "io": 0.7837899075155141,
+     "p99": 0.8618431876827206
+    }
+   },
+   "e54_file_sha256": "0683bcd98fce5a178a7104a2aeb9fa0d16ca37347c6a6ca89d4a75a6650b98ac",
+   "blockers": [],
+   "eligible": true
+  }
+ },
+ "eligible": [
+  "I0"
+ ],
+ "diagnostic_only": [
+  "W3",
+  "W0"
+ ],
+ "controls": [
+  "R3",
+  "C",
+  "H",
+  "R0"
+ ]
+}

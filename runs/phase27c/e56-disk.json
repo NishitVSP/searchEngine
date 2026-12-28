@@ -1,0 +1,6492 @@
+{
+ "evidence_kB_per_page": 3.3273695320745866,
+ "gbps": 6.0,
+ "hosts": 46,
+ "cache": 0.4,
+ "served_MB": {
+  "Q3": 3.89,
+  "Q": 3.06
+ },
+ "repair_MB": {
+  "Q3": 0.9843580491,
+  "Q": 0.7028736
+ },
+ "rows": {
+  "50 Q+3 | C0 healthy": {
+   "seeds": [
+    {
+     "seed": 49101,
+     "parents": 106913,
+     "lambda": 60.0,
+     "late_lower_bound": 0,
+     "p99_limit": 1069,
+     "rules_out_p99_le_1s": false,
+     "overloaded_windows": 0,
+     "selected": [],
+     "selected_count": 0,
+     "mean_hottest_GB_s": 4.904613978567101
+    },
+    {
+     "seed": 49102,
+     "parents": 107614,
+     "lambda": 60.0,
+     "late_lower_bound": 0,
+     "p99_limit": 1076,
+     "rules_out_p99_le_1s": false,
+     "overloaded_windows": 0,
+     "selected": [],
+     "selected_count": 0,
+     "mean_hottest_GB_s": 4.936710078162759
+    },
+    {
+     "seed": 49103,
+     "parents": 108236,
+     "lambda": 60.0,
+     "late_lower_bound": 0,
+     "p99_limit": 1082,
+     "rules_out_p99_le_1s": false,
+     "overloaded_windows": 0,
+     "selected": [],
+     "selected_count": 0,
+     "mean_hottest_GB_s": 4.96530076228052
+    },
+    {
+     "seed": 49104,
+     "parents": 107912,
+     "lambda": 60.0,
+     "late_lower_bound": 0,
+     "p99_limit": 1079,
+     "rules_out_p99_le_1s": false,
+     "overloaded_windows": 0,
+     "selected": [],
+     "selected_count": 0,
+     "mean_hottest_GB_s": 4.950400860224055
+    },
+    {
+     "seed": 49105,
+     "parents": 107410,
+     "lambda": 60.0,
+     "late_lower_bound": 0,
+     "p99_limit": 1074,
+     "rules_out_p99_le_1s": false,
+     "overloaded_windows": 0,
+     "selected": [],
+     "selected_count": 0,
+     "mean_hottest_GB_s": 4.92731437908146
+    }
+   ],
+   "seeds_ruling_out": 0,
+   "seeds_positive_bound": 0
+  },
+  "50 Q+3 | C0 lost 0": {
+   "seeds": [
+    {
+     "seed": 49101,
+     "parents": 106913,
+     "lambda": 60.0,
+     "late_lower_bound": 0,
+     "p99_limit": 1069,
+     "rules_out_p99_le_1s": false,
+     "overloaded_windows": 0,
+     "selected": [],
+     "selected_count": 0,
+     "mean_hottest_GB_s": 5.137998312904667
+    },
+    {
+     "seed": 49102,
+     "parents": 107614,
+     "lambda": 60.0,
+     "late_lower_bound": 0,
+     "p99_limit": 1076,
+     "rules_out_p99_le_1s": false,
+     "overloaded_windows": 0,
+     "selected": [],
+     "selected_count": 0,
+     "mean_hottest_GB_s": 5.171732956342294
+    },
+    {
+     "seed": 49103,
+     "parents": 108236,
+     "lambda": 60.0,
+     "late_lower_bound": 2,
+     "p99_limit": 1082,
+     "rules_out_p99_le_1s": false,
+     "overloaded_windows": 1,
+     "selected": [
+      {
+       "window_s": [
+        1300.5,
+        1305.5
+       ],
+       "host": 26,
+       "excess_MB": 174.03998794950735,
+       "late": 2
+      }
+     ],
+     "selected_count": 1,
+     "mean_hottest_GB_s": 5.201694647984976
+    },
+    {
+     "seed": 49104,
+     "parents": 107912,
+     "lambda": 60.0,
+     "late_lower_bound": 5,
+     "p99_limit": 1079,
+     "rules_out_p99_le_1s": false,
+     "overloaded_windows": 3,
+     "selected": [
+      {
+       "window_s": [
+        385.0,
+        390.0
+       ],
+       "host": 25,
+       "excess_MB": 683.6529436783146,
+       "late": 5
+      }
+     ],
+     "selected_count": 1,
+     "mean_hottest_GB_s": 5.185944157893103
+    },
+    {
+     "seed": 49105,
+     "parents": 107410,
+     "lambda": 60.0,
+     "late_lower_bound": 0,
+     "p99_limit": 1074,
+     "rules_out_p99_le_1s": false,
+     "overloaded_windows": 0,
+     "selected": [],
+     "selected_count": 0,
+     "mean_hottest_GB_s": 5.161866859852779
+    }
+   ],
+   "seeds_ruling_out": 0,
+   "seeds_positive_bound": 2
+  },
+  "50 Q+3 | spread lost 0": {
+   "seeds": [
+    {
+     "seed": 49101,
+     "parents": 106913,
+     "lambda": 60.0,
+     "late_lower_bound": 0,
+     "p99_limit": 1069,
+     "rules_out_p99_le_1s": false,
+     "overloaded_windows": 0,
+     "selected": [],
+     "selected_count": 0,
+     "mean_hottest_GB_s": 4.9461293505215735
+    },
+    {
+     "seed": 49102,
+     "parents": 107614,
+     "lambda": 60.0,
+     "late_lower_bound": 0,
+     "p99_limit": 1076,
+     "rules_out_p99_le_1s": false,
+     "overloaded_windows": 0,
+     "selected": [],
+     "selected_count": 0,
+     "mean_hottest_GB_s": 4.9785383103712535
+    },
+    {
+     "seed": 49103,
+     "parents": 108236,
+     "lambda": 60.0,
+     "late_lower_bound": 0,
+     "p99_limit": 1082,
+     "rules_out_p99_le_1s": false,
+     "overloaded_windows": 0,
+     "selected": [],
+     "selected_count": 0,
+     "mean_hottest_GB_s": 5.007335685710233
+    },
+    {
+     "seed": 49104,
+     "parents": 107912,
+     "lambda": 60.0,
+     "late_lower_bound": 0,
+     "p99_limit": 1079,
+     "rules_out_p99_le_1s": false,
+     "overloaded_windows": 0,
+     "selected": [],
+     "selected_count": 0,
+     "mean_hottest_GB_s": 4.99231075353684
+    },
+    {
+     "seed": 49105,
+     "parents": 107410,
+     "lambda": 60.0,
+     "late_lower_bound": 0,
+     "p99_limit": 1074,
+     "rules_out_p99_le_1s": false,
+     "overloaded_windows": 0,
+     "selected": [],
+     "selected_count": 0,
+     "mean_hottest_GB_s": 4.969043967086061
+    }
+   ],
+   "seeds_ruling_out": 0,
+   "seeds_positive_bound": 0
+  },
+  "50 Q+3 | spread lost 10": {
+   "seeds": [
+    {
+     "seed": 49101,
+     "parents": 106913,
+     "lambda": 60.0,
+     "late_lower_bound": 0,
+     "p99_limit": 1069,
+     "rules_out_p99_le_1s": false,
+     "overloaded_windows": 0,
+     "selected": [],
+     "selected_count": 0,
+     "mean_hottest_GB_s": 4.946141954781196
+    },
+    {
+     "seed": 49102,
+     "parents": 107614,
+     "lambda": 60.0,
+     "late_lower_bound": 0,
+     "p99_limit": 1076,
+     "rules_out_p99_le_1s": false,
+     "overloaded_windows": 0,
+     "selected": [],
+     "selected_count": 0,
+     "mean_hottest_GB_s": 4.978529494670657
+    },
+    {
+     "seed": 49103,
+     "parents": 108236,
+     "lambda": 60.0,
+     "late_lower_bound": 0,
+     "p99_limit": 1082,
+     "rules_out_p99_le_1s": false,
+     "overloaded_windows": 0,
+     "selected": [],
+     "selected_count": 0,
+     "mean_hottest_GB_s": 5.007360088473081
+    },
+    {
+     "seed": 49104,
+     "parents": 107912,
+     "lambda": 60.0,
+     "late_lower_bound": 0,
+     "p99_limit": 1079,
+     "rules_out_p99_le_1s": false,
+     "overloaded_windows": 0,
+     "selected": [],
+     "selected_count": 0,
+     "mean_hottest_GB_s": 4.992352447303523
+    },
+    {
+     "seed": 49105,
+     "parents": 107410,
+     "lambda": 60.0,
+     "late_lower_bound": 0,
+     "p99_limit": 1074,
+     "rules_out_p99_le_1s": false,
+     "overloaded_windows": 0,
+     "selected": [],
+     "selected_count": 0,
+     "mean_hottest_GB_s": 4.969064721627321
+    }
+   ],
+   "seeds_ruling_out": 0,
+   "seeds_positive_bound": 0
+  },
+  "50 Q+3 | spread lost 23": {
+   "seeds": [
+    {
+     "seed": 49101,
+     "parents": 106913,
+     "lambda": 60.0,
+     "late_lower_bound": 0,
+     "p99_limit": 1069,
+     "rules_out_p99_le_1s": false,
+     "overloaded_windows": 0,
+     "selected": [],
+     "selected_count": 0,
+     "mean_hottest_GB_s": 4.9461430485148306
+    },
+    {
+     "seed": 49102,
+     "parents": 107614,
+     "lambda": 60.0,
+     "late_lower_bound": 0,
+     "p99_limit": 1076,
+     "rules_out_p99_le_1s": false,
+     "overloaded_windows": 0,
+     "selected": [],
+     "selected_count": 0,
+     "mean_hottest_GB_s": 4.978509326494224
+    },
+    {
+     "seed": 49103,
+     "parents": 108236,
+     "lambda": 60.0,
+     "late_lower_bound": 0,
+     "p99_limit": 1082,
+     "rules_out_p99_le_1s": false,
+     "overloaded_windows": 0,
+     "selected": [],
+     "selected_count": 0,
+     "mean_hottest_GB_s": 5.007356492952295
+    },
+    {
+     "seed": 49104,
+     "parents": 107912,
+     "lambda": 60.0,
+     "late_lower_bound": 0,
+     "p99_limit": 1079,
+     "rules_out_p99_le_1s": false,
+     "overloaded_windows": 0,
+     "selected": [],
+     "selected_count": 0,
+     "mean_hottest_GB_s": 4.992286691449678
+    },
+    {
+     "seed": 49105,
+     "parents": 107410,
+     "lambda": 60.0,
+     "late_lower_bound": 0,
+     "p99_limit": 1074,
+     "rules_out_p99_le_1s": false,
+     "overloaded_windows": 0,
+     "selected": [],
+     "selected_count": 0,
+     "mean_hottest_GB_s": 4.9690784196163085
+    }
+   ],
+   "seeds_ruling_out": 0,
+   "seeds_positive_bound": 0
+  },
+  "58 Q+3 | C0 healthy": {
+   "seeds": [
+    {
+     "seed": 49101,
+     "parents": 124066,
+     "lambda": 69.6,
+     "late_lower_bound": 221,
+     "p99_limit": 1240,
+     "rules_out_p99_le_1s": false,
+     "overloaded_windows": 254,
+     "selected": [
+      {
+       "window_s": [
+        119.5,
+        129.5
+       ],
+       "host": 0,
+       "excess_MB": 2252.444995606737,
+       "late": 14
+      },
+      {
+       "window_s": [
+        215.5,
+        220.5
+       ],
+       "host": 0,
+       "excess_MB": 696.8622224446893,
+       "late": 5
+      },
+      {
+       "window_s": [
+        311.5,
+        313.5
+       ],
+       "host": 2,
+       "excess_MB": 179.1156346076469,
+       "late": 2
+      },
+      {
+       "window_s": [
+        358.0,
+        378.0
+       ],
+       "host": 0,
+       "excess_MB": 5785.876761796744,
+       "late": 35
+      },
+      {
+       "window_s": [
+        494.5,
+        524.5
+       ],
+       "host": 0,
+       "excess_MB": 4272.503988802103,
+       "late": 26
+      },
+      {
+       "window_s": [
+        643.5,
+        673.5
+       ],
+       "host": 7,
+       "excess_MB": 7277.737858386674,
+       "late": 44
+      },
+      {
+       "window_s": [
+        780.5,
+        790.5
+       ],
+       "host": 0,
+       "excess_MB": 598.7232080372205,
+       "late": 4
+      },
+      {
+       "window_s": [
+        1131.5,
+        1136.5
+       ],
+       "host": 23,
+       "excess_MB": 2804.3731500733757,
+       "late": 17
+      },
+      {
+       "window_s": [
+        1189.5,
+        1194.5
+       ],
+       "host": 41,
+       "excess_MB": 1010.8724931022039,
+       "late": 7
+      },
+      {
+       "window_s": [
+        1255.0,
+        1260.0
+       ],
+       "host": 1,
+       "excess_MB": 343.477629802794,
+       "late": 3
+      },
+      {
+       "window_s": [
+        1310.5,
+        1320.5
+       ],
+       "host": 1,
+       "excess_MB": 1063.328555396879,
+       "late": 7
+      },
+      {
+       "window_s": [
+        1464.5,
+        1484.5
+       ],
+       "host": 0,
+       "excess_MB": 2970.6005592699044,
+       "late": 18
+      }
+     ],
+     "selected_count": 16,
+     "mean_hottest_GB_s": 5.691542200946476
+    },
+    {
+     "seed": 49102,
+     "parents": 124674,
+     "lambda": 69.6,
+     "late_lower_bound": 197,
+     "p99_limit": 1246,
+     "rules_out_p99_le_1s": false,
+     "overloaded_windows": 141,
+     "selected": [
+      {
+       "window_s": [
+        38.0,
+        68.0
+       ],
+       "host": 2,
+       "excess_MB": 5223.39402307251,
+       "late": 32
+      },
+      {
+       "window_s": [
+        132.0,
+        152.0
+       ],
+       "host": 5,
+       "excess_MB": 2054.174788109062,
+       "late": 13
+      },
+      {
+       "window_s": [
+        247.5,
+        252.5
+       ],
+       "host": 1,
+       "excess_MB": 343.4893611503276,
+       "late": 3
+      },
+      {
+       "window_s": [
+        316.5,
+        321.5
+       ],
+       "host": 6,
+       "excess_MB": 1185.115625636213,
+       "late": 8
+      },
+      {
+       "window_s": [
+        556.0,
+        576.0
+       ],
+       "host": 1,
+       "excess_MB": 3372.230427937361,
+       "late": 21
+      },
+      {
+       "window_s": [
+        587.5,
+        597.5
+       ],
+       "host": 0,
+       "excess_MB": 1232.638166435948,
+       "late": 8
+      },
+      {
+       "window_s": [
+        921.0,
+        941.0
+       ],
+       "host": 23,
+       "excess_MB": 6282.9659246236315,
+       "late": 38
+      },
+      {
+       "window_s": [
+        1094.0,
+        1124.0
+       ],
+       "host": 24,
+       "excess_MB": 200.20234547732912,
+       "late": 2
+      },
+      {
+       "window_s": [
+        1198.5,
+        1208.5
+       ],
+       "host": 0,
+       "excess_MB": 731.5998398286747,
+       "late": 5
+      },
+      {
+       "window_s": [
+        1392.5,
+        1412.5
+       ],
+       "host": 0,
+       "excess_MB": 3329.8913002976296,
+       "late": 20
+      },
+      {
+       "window_s": [
+        1475.0,
+        1485.0
+       ],
+       "host": 23,
+       "excess_MB": 2186.481274810184,
+       "late": 14
+      },
+      {
+       "window_s": [
+        1517.5,
+        1522.5
+       ],
+       "host": 0,
+       "excess_MB": 1816.0892410385686,
+       "late": 11
+      }
+     ],
+     "selected_count": 14,
+     "mean_hottest_GB_s": 5.719321336436176
+    },
+    {
+     "seed": 49103,
+     "parents": 126084,
+     "lambda": 69.6,
+     "late_lower_bound": 438,
+     "p99_limit": 1260,
+     "rules_out_p99_le_1s": false,
+     "overloaded_windows": 482,
+     "selected": [
+      {
+       "window_s": [
+        119.5,
+        139.5
+       ],
+       "host": 9,
+       "excess_MB": 717.4163454237357,
+       "late": 5
+      },
+      {
+       "window_s": [
+        146.5,
+        156.5
+       ],
+       "host": 0,
+       "excess_MB": 1367.495245631058,
+       "late": 9
+      },
+      {
+       "window_s": [
+        168.5,
+        178.5
+       ],
+       "host": 0,
+       "excess_MB": 2023.0895436733974,
+       "late": 13
+      },
+      {
+       "window_s": [
+        190.5,
+        220.5
+       ],
+       "host": 3,
+       "excess_MB": 7109.412605254012,
+       "late": 43
+      },
+      {
+       "window_s": [
+        306.0,
+        311.0
+       ],
+       "host": 0,
+       "excess_MB": 184.0115993591224,
+       "late": 2
+      },
+      {
+       "window_s": [
+        328.0,
+        333.0
+       ],
+       "host": 0,
+       "excess_MB": 1291.4263214463028,
+       "late": 8
+      },
+      {
+       "window_s": [
+        337.0,
+        342.0
+       ],
+       "host": 1,
+       "excess_MB": 6.838855355321538,
+       "late": 1
+      },
+      {
+       "window_s": [
+        400.0,
+        410.0
+       ],
+       "host": 0,
+       "excess_MB": 193.1559075816199,
+       "late": 2
+      },
+      {
+       "window_s": [
+        418.0,
+        428.0
+       ],
+       "host": 2,
+       "excess_MB": 3527.177149915673,
+       "late": 22
+      },
+      {
+       "window_s": [
+        794.0,
+        804.0
+       ],
+       "host": 0,
+       "excess_MB": 241.40118320880802,
+       "late": 2
+      },
+      {
+       "window_s": [
+        831.0,
+        851.0
+       ],
+       "host": 6,
+       "excess_MB": 3556.305409422142,
+       "late": 22
+      },
+      {
+       "window_s": [
+        899.5,
+        909.5
+       ],
+       "host": 0,
+       "excess_MB": 79.96643666896749,
+       "late": 1
+      }
+     ],
+     "selected_count": 29,
+     "mean_hottest_GB_s": 5.783938437224228
+    },
+    {
+     "seed": 49104,
+     "parents": 124837,
+     "lambda": 69.6,
+     "late_lower_bound": 283,
+     "p99_limit": 1248,
+     "rules_out_p99_le_1s": false,
+     "overloaded_windows": 290,
+     "selected": [
+      {
+       "window_s": [
+        36.0,
+        41.0
+       ],
+       "host": 3,
+       "excess_MB": 1011.8803138472183,
+       "late": 7
+      },
+      {
+       "window_s": [
+        69.5,
+        99.5
+       ],
+       "host": 0,
+       "excess_MB": 5078.6816320333355,
+       "late": 31
+      },
+      {
+       "window_s": [
+        154.0,
+        164.0
+       ],
+       "host": 0,
+       "excess_MB": 1554.5350327921444,
+       "late": 10
+      },
+      {
+       "window_s": [
+        319.5,
+        339.5
+       ],
+       "host": 0,
+       "excess_MB": 6600.925358868981,
+       "late": 40
+      },
+      {
+       "window_s": [
+        392.5,
+        422.5
+       ],
+       "host": 0,
+       "excess_MB": 1823.4090337754367,
+       "late": 11
+      },
+      {
+       "window_s": [
+        431.0,
+        441.0
+       ],
+       "host": 23,
+       "excess_MB": 2875.5320154033097,
+       "late": 18
+      },
+      {
+       "window_s": [
+        463.0,
+        493.0
+       ],
+       "host": 24,
+       "excess_MB": 1196.3845818242442,
+       "late": 8
+      },
+      {
+       "window_s": [
+        499.5,
+        501.5
+       ],
+       "host": 2,
+       "excess_MB": 30.489274049635004,
+       "late": 1
+      },
+      {
+       "window_s": [
+        666.5,
+        671.5
+       ],
+       "host": 3,
+       "excess_MB": 845.5120457422391,
+       "late": 6
+      },
+      {
+       "window_s": [
+        724.0,
+        734.0
+       ],
+       "host": 24,
+       "excess_MB": 5384.661080043419,
+       "late": 33
+      },
+      {
+       "window_s": [
+        744.0,
+        754.0
+       ],
+       "host": 24,
+       "excess_MB": 1895.1112393763083,
+       "late": 12
+      },
+      {
+       "window_s": [
+        868.5,
+        873.5
+       ],
+       "host": 27,
+       "excess_MB": 176.13673495558731,
+       "late": 2
+      }
+     ],
+     "selected_count": 19,
+     "mean_hottest_GB_s": 5.72689049765875
+    },
+    {
+     "seed": 49105,
+     "parents": 124887,
+     "lambda": 69.6,
+     "late_lower_bound": 409,
+     "p99_limit": 1248,
+     "rules_out_p99_le_1s": false,
+     "overloaded_windows": 592,
+     "selected": [
+      {
+       "window_s": [
+        67.0,
+        87.0
+       ],
+       "host": 2,
+       "excess_MB": 1196.7870634622861,
+       "late": 8
+      },
+      {
+       "window_s": [
+        140.5,
+        150.5
+       ],
+       "host": 1,
+       "excess_MB": 2692.441391731454,
+       "late": 17
+      },
+      {
+       "window_s": [
+        324.0,
+        354.0
+       ],
+       "host": 6,
+       "excess_MB": 7955.972391317492,
+       "late": 48
+      },
+      {
+       "window_s": [
+        554.5,
+        574.5
+       ],
+       "host": 3,
+       "excess_MB": 13424.496441958852,
+       "late": 81
+      },
+      {
+       "window_s": [
+        593.0,
+        603.0
+       ],
+       "host": 0,
+       "excess_MB": 932.408908459998,
+       "late": 6
+      },
+      {
+       "window_s": [
+        704.5,
+        734.5
+       ],
+       "host": 6,
+       "excess_MB": 9073.207231415598,
+       "late": 55
+      },
+      {
+       "window_s": [
+        884.0,
+        894.0
+       ],
+       "host": 1,
+       "excess_MB": 2200.2740189433575,
+       "late": 14
+      },
+      {
+       "window_s": [
+        925.5,
+        935.5
+       ],
+       "host": 0,
+       "excess_MB": 703.065187747416,
+       "late": 5
+      },
+      {
+       "window_s": [
+        973.0,
+        993.0
+       ],
+       "host": 0,
+       "excess_MB": 7.694085905353417,
+       "late": 1
+      },
+      {
+       "window_s": [
+        1015.0,
+        1035.0
+       ],
+       "host": 24,
+       "excess_MB": 694.7643788189192,
+       "late": 5
+      },
+      {
+       "window_s": [
+        1095.5,
+        1105.5
+       ],
+       "host": 0,
+       "excess_MB": 2393.196491722331,
+       "late": 15
+      },
+      {
+       "window_s": [
+        1178.0,
+        1183.0
+       ],
+       "host": 23,
+       "excess_MB": 44.2327298706211,
+       "late": 1
+      }
+     ],
+     "selected_count": 19,
+     "mean_hottest_GB_s": 5.72906319498767
+    }
+   ],
+   "seeds_ruling_out": 0,
+   "seeds_positive_bound": 5
+  },
+  "58 Q+3 | C0 lost 0": {
+   "seeds": [
+    {
+     "seed": 49101,
+     "parents": 124066,
+     "lambda": 69.6,
+     "late_lower_bound": 950,
+     "p99_limit": 1240,
+     "rules_out_p99_le_1s": false,
+     "overloaded_windows": 1410,
+     "selected": [
+      {
+       "window_s": [
+        28.0,
+        48.0
+       ],
+       "host": 23,
+       "excess_MB": 2200.5212752550538,
+       "late": 14
+      },
+      {
+       "window_s": [
+        119.5,
+        129.5
+       ],
+       "host": 23,
+       "excess_MB": 5473.459859642522,
+       "late": 33
+      },
+      {
+       "window_s": [
+        184.0,
+        204.0
+       ],
+       "host": 24,
+       "excess_MB": 2556.5860801547224,
+       "late": 16
+      },
+      {
+       "window_s": [
+        215.5,
+        220.5
+       ],
+       "host": 23,
+       "excess_MB": 2246.861209609103,
+       "late": 14
+      },
+      {
+       "window_s": [
+        228.5,
+        238.5
+       ],
+       "host": 23,
+       "excess_MB": 591.8138140535526,
+       "late": 4
+      },
+      {
+       "window_s": [
+        249.0,
+        254.0
+       ],
+       "host": 23,
+       "excess_MB": 1367.4024362349471,
+       "late": 9
+      },
+      {
+       "window_s": [
+        272.5,
+        292.5
+       ],
+       "host": 25,
+       "excess_MB": 3035.767069454668,
+       "late": 19
+      },
+      {
+       "window_s": [
+        294.0,
+        314.0
+       ],
+       "host": 23,
+       "excess_MB": 3746.094229330187,
+       "late": 23
+      },
+      {
+       "window_s": [
+        358.0,
+        378.0
+       ],
+       "host": 23,
+       "excess_MB": 12107.51793671429,
+       "late": 73
+      },
+      {
+       "window_s": [
+        447.5,
+        452.5
+       ],
+       "host": 23,
+       "excess_MB": 882.3984316897416,
+       "late": 6
+      },
+      {
+       "window_s": [
+        478.0,
+        483.0
+       ],
+       "host": 23,
+       "excess_MB": 1393.980103548944,
+       "late": 9
+      },
+      {
+       "window_s": [
+        487.5,
+        517.5
+       ],
+       "host": 23,
+       "excess_MB": 11463.195224970626,
+       "late": 69
+      }
+     ],
+     "selected_count": 41,
+     "mean_hottest_GB_s": 5.962395846250383
+    },
+    {
+     "seed": 49102,
+     "parents": 124674,
+     "lambda": 69.6,
+     "late_lower_bound": 1017,
+     "p99_limit": 1246,
+     "rules_out_p99_le_1s": false,
+     "overloaded_windows": 1469,
+     "selected": [
+      {
+       "window_s": [
+        18.0,
+        28.0
+       ],
+       "host": 23,
+       "excess_MB": 445.1561695817416,
+       "late": 3
+      },
+      {
+       "window_s": [
+        38.0,
+        68.0
+       ],
+       "host": 23,
+       "excess_MB": 14308.429591969514,
+       "late": 86
+      },
+      {
+       "window_s": [
+        92.0,
+        112.0
+       ],
+       "host": 23,
+       "excess_MB": 4592.167962090017,
+       "late": 28
+      },
+      {
+       "window_s": [
+        118.5,
+        148.5
+       ],
+       "host": 25,
+       "excess_MB": 10598.58495542152,
+       "late": 64
+      },
+      {
+       "window_s": [
+        225.5,
+        227.5
+       ],
+       "host": 23,
+       "excess_MB": 528.2674842493539,
+       "late": 4
+      },
+      {
+       "window_s": [
+        232.5,
+        252.5
+       ],
+       "host": 23,
+       "excess_MB": 5483.355899001781,
+       "late": 33
+      },
+      {
+       "window_s": [
+        302.5,
+        307.5
+       ],
+       "host": 23,
+       "excess_MB": 1540.637748041055,
+       "late": 10
+      },
+      {
+       "window_s": [
+        316.5,
+        321.5
+       ],
+       "host": 23,
+       "excess_MB": 2888.366439116321,
+       "late": 18
+      },
+      {
+       "window_s": [
+        328.5,
+        348.5
+       ],
+       "host": 23,
+       "excess_MB": 4274.409988017419,
+       "late": 26
+      },
+      {
+       "window_s": [
+        398.0,
+        403.0
+       ],
+       "host": 23,
+       "excess_MB": 855.8207643708553,
+       "late": 6
+      },
+      {
+       "window_s": [
+        417.0,
+        437.0
+       ],
+       "host": 23,
+       "excess_MB": 1523.6622889747387,
+       "late": 10
+      },
+      {
+       "window_s": [
+        459.0,
+        469.0
+       ],
+       "host": 23,
+       "excess_MB": 2695.1501352469572,
+       "late": 17
+      }
+     ],
+     "selected_count": 41,
+     "mean_hottest_GB_s": 5.991685808905686
+    },
+    {
+     "seed": 49103,
+     "parents": 126084,
+     "lambda": 69.6,
+     "late_lower_bound": 1485,
+     "p99_limit": 1260,
+     "rules_out_p99_le_1s": true,
+     "overloaded_windows": 2376,
+     "selected": [
+      {
+       "window_s": [
+        6.5,
+        16.5
+       ],
+       "host": 25,
+       "excess_MB": 2708.848014901107,
+       "late": 17
+      },
+      {
+       "window_s": [
+        41.5,
+        61.5
+       ],
+       "host": 23,
+       "excess_MB": 1039.4763764394354,
+       "late": 7
+      },
+      {
+       "window_s": [
+        119.5,
+        139.5
+       ],
+       "host": 23,
+       "excess_MB": 6727.988098914912,
+       "late": 41
+      },
+      {
+       "window_s": [
+        146.5,
+        156.5
+       ],
+       "host": 23,
+       "excess_MB": 4409.854702863074,
+       "late": 27
+      },
+      {
+       "window_s": [
+        168.5,
+        178.5
+       ],
+       "host": 23,
+       "excess_MB": 5259.949000888058,
+       "late": 32
+      },
+      {
+       "window_s": [
+        191.0,
+        221.0
+       ],
+       "host": 27,
+       "excess_MB": 16296.773992330114,
+       "late": 98
+      },
+      {
+       "window_s": [
+        236.0,
+        266.0
+       ],
+       "host": 23,
+       "excess_MB": 3820.957899925187,
+       "late": 23
+      },
+      {
+       "window_s": [
+        306.0,
+        311.0
+       ],
+       "host": 23,
+       "excess_MB": 1708.7018704293846,
+       "late": 11
+      },
+      {
+       "window_s": [
+        328.0,
+        333.0
+       ],
+       "host": 23,
+       "excess_MB": 3114.6739525139274,
+       "late": 19
+      },
+      {
+       "window_s": [
+        337.0,
+        342.0
+       ],
+       "host": 23,
+       "excess_MB": 1696.972706898645,
+       "late": 11
+      },
+      {
+       "window_s": [
+        353.5,
+        358.5
+       ],
+       "host": 23,
+       "excess_MB": 1203.1094799170703,
+       "late": 8
+      },
+      {
+       "window_s": [
+        397.5,
+        427.5
+       ],
+       "host": 23,
+       "excess_MB": 10754.018689250757,
+       "late": 64
+      }
+     ],
+     "selected_count": 44,
+     "mean_hottest_GB_s": 6.059259843539784
+    },
+    {
+     "seed": 49104,
+     "parents": 124837,
+     "lambda": 69.6,
+     "late_lower_bound": 1132,
+     "p99_limit": 1248,
+     "rules_out_p99_le_1s": false,
+     "overloaded_windows": 1874,
+     "selected": [
+      {
+       "window_s": [
+        7.5,
+        17.5
+       ],
+       "host": 27,
+       "excess_MB": 2192.344552799052,
+       "late": 14
+      },
+      {
+       "window_s": [
+        28.0,
+        48.0
+       ],
+       "host": 23,
+       "excess_MB": 4384.396985550546,
+       "late": 27
+      },
+      {
+       "window_s": [
+        68.0,
+        98.0
+       ],
+       "host": 26,
+       "excess_MB": 14095.013571055802,
+       "late": 85
+      },
+      {
+       "window_s": [
+        154.0,
+        164.0
+       ],
+       "host": 23,
+       "excess_MB": 4791.67908318334,
+       "late": 29
+      },
+      {
+       "window_s": [
+        204.5,
+        234.5
+       ],
+       "host": 27,
+       "excess_MB": 344.1333122464838,
+       "late": 3
+      },
+      {
+       "window_s": [
+        243.0,
+        248.0
+       ],
+       "host": 23,
+       "excess_MB": 1050.5456871459987,
+       "late": 7
+      },
+      {
+       "window_s": [
+        253.0,
+        258.0
+       ],
+       "host": 25,
+       "excess_MB": 1018.228137647219,
+       "late": 7
+      },
+      {
+       "window_s": [
+        270.0,
+        280.0
+       ],
+       "host": 23,
+       "excess_MB": 1287.3756031983746,
+       "late": 8
+      },
+      {
+       "window_s": [
+        284.5,
+        304.5
+       ],
+       "host": 23,
+       "excess_MB": 5502.0587019336635,
+       "late": 33
+      },
+      {
+       "window_s": [
+        319.5,
+        339.5
+       ],
+       "host": 23,
+       "excess_MB": 12958.5134597653,
+       "late": 78
+      },
+      {
+       "window_s": [
+        380.0,
+        400.0
+       ],
+       "host": 24,
+       "excess_MB": 6560.6589353717,
+       "late": 40
+      },
+      {
+       "window_s": [
+        408.0,
+        438.0
+       ],
+       "host": 23,
+       "excess_MB": 12108.6378866767,
+       "late": 73
+      }
+     ],
+     "selected_count": 35,
+     "mean_hottest_GB_s": 5.9992752704994965
+    },
+    {
+     "seed": 49105,
+     "parents": 124887,
+     "lambda": 69.6,
+     "late_lower_bound": 1409,
+     "p99_limit": 1248,
+     "rules_out_p99_le_1s": true,
+     "overloaded_windows": 2003,
+     "selected": [
+      {
+       "window_s": [
+        53.5,
+        63.5
+       ],
+       "host": 23,
+       "excess_MB": 2012.385000772577,
+       "late": 12
+      },
+      {
+       "window_s": [
+        67.0,
+        87.0
+       ],
+       "host": 23,
+       "excess_MB": 7077.162397547693,
+       "late": 43
+      },
+      {
+       "window_s": [
+        101.0,
+        131.0
+       ],
+       "host": 27,
+       "excess_MB": 5732.439239434908,
+       "late": 35
+      },
+      {
+       "window_s": [
+        139.5,
+        159.5
+       ],
+       "host": 24,
+       "excess_MB": 6910.082633163676,
+       "late": 42
+      },
+      {
+       "window_s": [
+        172.5,
+        192.5
+       ],
+       "host": 23,
+       "excess_MB": 2382.3664102992493,
+       "late": 15
+      },
+      {
+       "window_s": [
+        250.0,
+        270.0
+       ],
+       "host": 23,
+       "excess_MB": 2372.6059628663083,
+       "late": 15
+      },
+      {
+       "window_s": [
+        324.0,
+        354.0
+       ],
+       "host": 26,
+       "excess_MB": 17160.566169969785,
+       "late": 103
+      },
+      {
+       "window_s": [
+        390.0,
+        420.0
+       ],
+       "host": 23,
+       "excess_MB": 8649.44861082097,
+       "late": 52
+      },
+      {
+       "window_s": [
+        456.0,
+        486.0
+       ],
+       "host": 23,
+       "excess_MB": 739.5724390791646,
+       "late": 5
+      },
+      {
+       "window_s": [
+        554.5,
+        574.5
+       ],
+       "host": 23,
+       "excess_MB": 20031.17512112532,
+       "late": 120
+      },
+      {
+       "window_s": [
+        593.0,
+        613.0
+       ],
+       "host": 23,
+       "excess_MB": 5704.741622121363,
+       "late": 34
+      },
+      {
+       "window_s": [
+        639.5,
+        669.5
+       ],
+       "host": 41,
+       "excess_MB": 5903.705835111901,
+       "late": 36
+      }
+     ],
+     "selected_count": 37,
+     "mean_hottest_GB_s": 6.001689458586252
+    }
+   ],
+   "seeds_ruling_out": 2,
+   "seeds_positive_bound": 5
+  },
+  "58 Q+3 | spread lost 0": {
+   "seeds": [
+    {
+     "seed": 49101,
+     "parents": 124066,
+     "lambda": 69.6,
+     "late_lower_bound": 309,
+     "p99_limit": 1240,
+     "rules_out_p99_le_1s": false,
+     "overloaded_windows": 357,
+     "selected": [
+      {
+       "window_s": [
+        119.5,
+        129.5
+       ],
+       "host": 15,
+       "excess_MB": 2793.2844026268017,
+       "late": 18
+      },
+      {
+       "window_s": [
+        215.5,
+        220.5
+       ],
+       "host": 12,
+       "excess_MB": 1008.1096546191577,
+       "late": 7
+      },
+      {
+       "window_s": [
+        249.0,
+        254.0
+       ],
+       "host": 17,
+       "excess_MB": 7.365285723226696,
+       "late": 1
+      },
+      {
+       "window_s": [
+        280.5,
+        285.5
+       ],
+       "host": 3,
+       "excess_MB": 175.43747696670889,
+       "late": 2
+      },
+      {
+       "window_s": [
+        311.5,
+        313.5
+       ],
+       "host": 12,
+       "excess_MB": 345.638437530866,
+       "late": 3
+      },
+      {
+       "window_s": [
+        358.0,
+        378.0
+       ],
+       "host": 10,
+       "excess_MB": 6898.559058169952,
+       "late": 43
+      },
+      {
+       "window_s": [
+        478.0,
+        483.0
+       ],
+       "host": 5,
+       "excess_MB": 9.092671513606902,
+       "late": 1
+      },
+      {
+       "window_s": [
+        494.5,
+        524.5
+       ],
+       "host": 36,
+       "excess_MB": 5908.794458655594,
+       "late": 37
+      },
+      {
+       "window_s": [
+        643.5,
+        673.5
+       ],
+       "host": 12,
+       "excess_MB": 8903.852722416965,
+       "late": 55
+      },
+      {
+       "window_s": [
+        757.5,
+        762.5
+       ],
+       "host": 14,
+       "excess_MB": 4.123449025756383,
+       "late": 1
+      },
+      {
+       "window_s": [
+        771.5,
+        791.5
+       ],
+       "host": 11,
+       "excess_MB": 1325.5972050945443,
+       "late": 9
+      },
+      {
+       "window_s": [
+        1131.5,
+        1136.5
+       ],
+       "host": 28,
+       "excess_MB": 3134.1810885975133,
+       "late": 20
+      }
+     ],
+     "selected_count": 21,
+     "mean_hottest_GB_s": 5.73971789320543
+    },
+    {
+     "seed": 49102,
+     "parents": 124674,
+     "lambda": 69.6,
+     "late_lower_bound": 279,
+     "p99_limit": 1246,
+     "rules_out_p99_le_1s": false,
+     "overloaded_windows": 225,
+     "selected": [
+      {
+       "window_s": [
+        38.0,
+        68.0
+       ],
+       "host": 15,
+       "excess_MB": 6914.975687877484,
+       "late": 43
+      },
+      {
+       "window_s": [
+        118.5,
+        148.5
+       ],
+       "host": 25,
+       "excess_MB": 3263.1598927352093,
+       "late": 20
+      },
+      {
+       "window_s": [
+        233.0,
+        238.0
+       ],
+       "host": 5,
+       "excess_MB": 14.014461746927948,
+       "late": 1
+      },
+      {
+       "window_s": [
+        247.5,
+        252.5
+       ],
+       "host": 5,
+       "excess_MB": 686.283683091719,
+       "late": 5
+      },
+      {
+       "window_s": [
+        302.5,
+        307.5
+       ],
+       "host": 8,
+       "excess_MB": 0.2451803935720652,
+       "late": 1
+      },
+      {
+       "window_s": [
+        316.5,
+        321.5
+       ],
+       "host": 8,
+       "excess_MB": 1528.799441234093,
+       "late": 10
+      },
+      {
+       "window_s": [
+        459.0,
+        469.0
+       ],
+       "host": 1,
+       "excess_MB": 175.1108526913464,
+       "late": 2
+      },
+      {
+       "window_s": [
+        556.0,
+        576.0
+       ],
+       "host": 16,
+       "excess_MB": 4463.337040389986,
+       "late": 28
+      },
+      {
+       "window_s": [
+        589.5,
+        599.5
+       ],
+       "host": 16,
+       "excess_MB": 1852.266387318185,
+       "late": 12
+      },
+      {
+       "window_s": [
+        921.0,
+        941.0
+       ],
+       "host": 29,
+       "excess_MB": 7444.866123571495,
+       "late": 46
+      },
+      {
+       "window_s": [
+        1094.0,
+        1124.0
+       ],
+       "host": 24,
+       "excess_MB": 1771.0151483232535,
+       "late": 11
+      },
+      {
+       "window_s": [
+        1198.5,
+        1208.5
+       ],
+       "host": 1,
+       "excess_MB": 1264.6960649597536,
+       "late": 8
+      }
+     ],
+     "selected_count": 17,
+     "mean_hottest_GB_s": 5.767784021525299
+    },
+    {
+     "seed": 49103,
+     "parents": 126084,
+     "lambda": 69.6,
+     "late_lower_bound": 590,
+     "p99_limit": 1260,
+     "rules_out_p99_le_1s": false,
+     "overloaded_windows": 666,
+     "selected": [
+      {
+       "window_s": [
+        6.5,
+        16.5
+       ],
+       "host": 1,
+       "excess_MB": 291.25395627578797,
+       "late": 2
+      },
+      {
+       "window_s": [
+        119.5,
+        139.5
+       ],
+       "host": 1,
+       "excess_MB": 1739.8846113094216,
+       "late": 11
+      },
+      {
+       "window_s": [
+        146.5,
+        156.5
+       ],
+       "host": 11,
+       "excess_MB": 1994.6390250991158,
+       "late": 13
+      },
+      {
+       "window_s": [
+        168.5,
+        178.5
+       ],
+       "host": 11,
+       "excess_MB": 2655.9971748460025,
+       "late": 17
+      },
+      {
+       "window_s": [
+        190.5,
+        220.5
+       ],
+       "host": 12,
+       "excess_MB": 8703.138518310068,
+       "late": 54
+      },
+      {
+       "window_s": [
+        306.0,
+        311.0
+       ],
+       "host": 1,
+       "excess_MB": 480.83264867696016,
+       "late": 3
+      },
+      {
+       "window_s": [
+        328.0,
+        333.0
+       ],
+       "host": 10,
+       "excess_MB": 1656.76601412579,
+       "late": 11
+      },
+      {
+       "window_s": [
+        337.0,
+        342.0
+       ],
+       "host": 13,
+       "excess_MB": 343.72702900122107,
+       "late": 3
+      },
+      {
+       "window_s": [
+        400.0,
+        410.0
+       ],
+       "host": 1,
+       "excess_MB": 772.5610414118048,
+       "late": 5
+      },
+      {
+       "window_s": [
+        418.0,
+        428.0
+       ],
+       "host": 10,
+       "excess_MB": 4110.819446344309,
+       "late": 26
+      },
+      {
+       "window_s": [
+        682.5,
+        692.5
+       ],
+       "host": 25,
+       "excess_MB": 351.85177181942777,
+       "late": 3
+      },
+      {
+       "window_s": [
+        794.0,
+        804.0
+       ],
+       "host": 1,
+       "excess_MB": 788.3230600465633,
+       "late": 5
+      }
+     ],
+     "selected_count": 32,
+     "mean_hottest_GB_s": 5.833053481184765
+    },
+    {
+     "seed": 49104,
+     "parents": 124837,
+     "lambda": 69.6,
+     "late_lower_bound": 396,
+     "p99_limit": 1248,
+     "rules_out_p99_le_1s": false,
+     "overloaded_windows": 464,
+     "selected": [
+      {
+       "window_s": [
+        36.0,
+        41.0
+       ],
+       "host": 28,
+       "excess_MB": 1498.3674747797368,
+       "late": 10
+      },
+      {
+       "window_s": [
+        69.5,
+        99.5
+       ],
+       "host": 12,
+       "excess_MB": 6776.891794827931,
+       "late": 42
+      },
+      {
+       "window_s": [
+        154.0,
+        164.0
+       ],
+       "host": 17,
+       "excess_MB": 2149.557095614259,
+       "late": 14
+      },
+      {
+       "window_s": [
+        284.5,
+        304.5
+       ],
+       "host": 1,
+       "excess_MB": 706.4318037540656,
+       "late": 5
+      },
+      {
+       "window_s": [
+        319.5,
+        339.5
+       ],
+       "host": 10,
+       "excess_MB": 7737.08995199398,
+       "late": 48
+      },
+      {
+       "window_s": [
+        392.5,
+        422.5
+       ],
+       "host": 1,
+       "excess_MB": 3407.0667493069277,
+       "late": 21
+      },
+      {
+       "window_s": [
+        431.0,
+        441.0
+       ],
+       "host": 29,
+       "excess_MB": 3463.15917624156,
+       "late": 22
+      },
+      {
+       "window_s": [
+        463.0,
+        493.0
+       ],
+       "host": 2,
+       "excess_MB": 2719.8059015282106,
+       "late": 17
+      },
+      {
+       "window_s": [
+        499.5,
+        501.5
+       ],
+       "host": 2,
+       "excess_MB": 183.18363207075328,
+       "late": 2
+      },
+      {
+       "window_s": [
+        666.0,
+        676.0
+       ],
+       "host": 31,
+       "excess_MB": 1497.5024299002353,
+       "late": 10
+      },
+      {
+       "window_s": [
+        724.0,
+        734.0
+       ],
+       "host": 24,
+       "excess_MB": 5986.769018468428,
+       "late": 37
+      },
+      {
+       "window_s": [
+        744.0,
+        754.0
+       ],
+       "host": 33,
+       "excess_MB": 2468.067893966378,
+       "late": 16
+      }
+     ],
+     "selected_count": 22,
+     "mean_hottest_GB_s": 5.775373719965978
+    },
+    {
+     "seed": 49105,
+     "parents": 124887,
+     "lambda": 69.6,
+     "late_lower_bound": 536,
+     "p99_limit": 1248,
+     "rules_out_p99_le_1s": false,
+     "overloaded_windows": 751,
+     "selected": [
+      {
+       "window_s": [
+        67.0,
+        87.0
+       ],
+       "host": 1,
+       "excess_MB": 2189.727381104995,
+       "late": 14
+      },
+      {
+       "window_s": [
+        140.5,
+        150.5
+       ],
+       "host": 12,
+       "excess_MB": 3278.0049721544665,
+       "late": 21
+      },
+      {
+       "window_s": [
+        324.0,
+        354.0
+       ],
+       "host": 10,
+       "excess_MB": 9562.352662460788,
+       "late": 59
+      },
+      {
+       "window_s": [
+        390.0,
+        420.0
+       ],
+       "host": 3,
+       "excess_MB": 1562.283783333053,
+       "late": 10
+      },
+      {
+       "window_s": [
+        554.5,
+        574.5
+       ],
+       "host": 13,
+       "excess_MB": 14629.838973417865,
+       "late": 90
+      },
+      {
+       "window_s": [
+        593.0,
+        603.0
+       ],
+       "host": 1,
+       "excess_MB": 1483.22469575195,
+       "late": 9
+      },
+      {
+       "window_s": [
+        704.5,
+        734.5
+       ],
+       "host": 11,
+       "excess_MB": 10736.537972499686,
+       "late": 66
+      },
+      {
+       "window_s": [
+        858.5,
+        868.5
+       ],
+       "host": 1,
+       "excess_MB": 461.51390020525946,
+       "late": 3
+      },
+      {
+       "window_s": [
+        876.5,
+        896.5
+       ],
+       "host": 35,
+       "excess_MB": 3279.405953967692,
+       "late": 21
+      },
+      {
+       "window_s": [
+        925.5,
+        935.5
+       ],
+       "host": 17,
+       "excess_MB": 1348.3313569310383,
+       "late": 9
+      },
+      {
+       "window_s": [
+        976.0,
+        1006.0
+       ],
+       "host": 1,
+       "excess_MB": 1223.9828880196233,
+       "late": 8
+      },
+      {
+       "window_s": [
+        1015.0,
+        1035.0
+       ],
+       "host": 23,
+       "excess_MB": 1738.1738724049349,
+       "late": 11
+      }
+     ],
+     "selected_count": 22,
+     "mean_hottest_GB_s": 5.777577858658257
+    }
+   ],
+   "seeds_ruling_out": 0,
+   "seeds_positive_bound": 5
+  },
+  "58 Q+3 | spread lost 10": {
+   "seeds": [
+    {
+     "seed": 49101,
+     "parents": 124066,
+     "lambda": 69.6,
+     "late_lower_bound": 306,
+     "p99_limit": 1240,
+     "rules_out_p99_le_1s": false,
+     "overloaded_windows": 357,
+     "selected": [
+      {
+       "window_s": [
+        119.5,
+        129.5
+       ],
+       "host": 0,
+       "excess_MB": 2834.166008218413,
+       "late": 18
+      },
+      {
+       "window_s": [
+        215.5,
+        220.5
+       ],
+       "host": 12,
+       "excess_MB": 1004.21965462547,
+       "late": 7
+      },
+      {
+       "window_s": [
+        249.0,
+        254.0
+       ],
+       "host": 17,
+       "excess_MB": 22.03579206151269,
+       "late": 1
+      },
+      {
+       "window_s": [
+        280.5,
+        285.5
+       ],
+       "host": 3,
+       "excess_MB": 172.48440282001073,
+       "late": 2
+      },
+      {
+       "window_s": [
+        311.5,
+        313.5
+       ],
+       "host": 12,
+       "excess_MB": 340.716647289163,
+       "late": 3
+      },
+      {
+       "window_s": [
+        358.0,
+        378.0
+       ],
+       "host": 11,
+       "excess_MB": 6896.59034207937,
+       "late": 43
+      },
+      {
+       "window_s": [
+        478.0,
+        483.0
+       ],
+       "host": 5,
+       "excess_MB": 6.428359867389494,
+       "late": 1
+      },
+      {
+       "window_s": [
+        494.5,
+        524.5
+       ],
+       "host": 36,
+       "excess_MB": 5916.621890850933,
+       "late": 37
+      },
+      {
+       "window_s": [
+        643.5,
+        673.5
+       ],
+       "host": 12,
+       "excess_MB": 8898.041438431463,
+       "late": 55
+      },
+      {
+       "window_s": [
+        757.5,
+        762.5
+       ],
+       "host": 0,
+       "excess_MB": 12.045745640281616,
+       "late": 1
+      },
+      {
+       "window_s": [
+        780.5,
+        790.5
+       ],
+       "host": 11,
+       "excess_MB": 1160.8519241033666,
+       "late": 8
+      },
+      {
+       "window_s": [
+        1131.5,
+        1136.5
+       ],
+       "host": 24,
+       "excess_MB": 3132.30723688677,
+       "late": 20
+      }
+     ],
+     "selected_count": 20,
+     "mean_hottest_GB_s": 5.73972664305476
+    },
+    {
+     "seed": 49102,
+     "parents": 124674,
+     "lambda": 69.6,
+     "late_lower_bound": 280,
+     "p99_limit": 1246,
+     "rules_out_p99_le_1s": false,
+     "overloaded_windows": 225,
+     "selected": [
+      {
+       "window_s": [
+        38.0,
+        68.0
+       ],
+       "host": 15,
+       "excess_MB": 6926.573408316831,
+       "late": 43
+      },
+      {
+       "window_s": [
+        118.5,
+        148.5
+       ],
+       "host": 25,
+       "excess_MB": 3221.816854681202,
+       "late": 20
+      },
+      {
+       "window_s": [
+        233.0,
+        238.0
+       ],
+       "host": 5,
+       "excess_MB": 11.350150106065646,
+       "late": 1
+      },
+      {
+       "window_s": [
+        247.5,
+        252.5
+       ],
+       "host": 5,
+       "excess_MB": 692.4356307745256,
+       "late": 5
+      },
+      {
+       "window_s": [
+        302.5,
+        307.5
+       ],
+       "host": 38,
+       "excess_MB": 174.50055110831053,
+       "late": 2
+      },
+      {
+       "window_s": [
+        316.5,
+        321.5
+       ],
+       "host": 8,
+       "excess_MB": 1526.8307251362942,
+       "late": 10
+      },
+      {
+       "window_s": [
+        459.0,
+        469.0
+       ],
+       "host": 1,
+       "excess_MB": 183.4790867619245,
+       "late": 2
+      },
+      {
+       "window_s": [
+        556.0,
+        576.0
+       ],
+       "host": 16,
+       "excess_MB": 4446.759921329921,
+       "late": 28
+      },
+      {
+       "window_s": [
+        583.5,
+        603.5
+       ],
+       "host": 35,
+       "excess_MB": 1973.3880404624736,
+       "late": 13
+      },
+      {
+       "window_s": [
+        921.0,
+        941.0
+       ],
+       "host": 29,
+       "excess_MB": 7453.725346083302,
+       "late": 46
+      },
+      {
+       "window_s": [
+        1094.0,
+        1124.0
+       ],
+       "host": 24,
+       "excess_MB": 1762.1084936477216,
+       "late": 11
+      },
+      {
+       "window_s": [
+        1198.5,
+        1208.5
+       ],
+       "host": 14,
+       "excess_MB": 1320.4010876040225,
+       "late": 9
+      }
+     ],
+     "selected_count": 17,
+     "mean_hottest_GB_s": 5.76775774562609
+    },
+    {
+     "seed": 49103,
+     "parents": 126084,
+     "lambda": 69.6,
+     "late_lower_bound": 592,
+     "p99_limit": 1260,
+     "rules_out_p99_le_1s": false,
+     "overloaded_windows": 666,
+     "selected": [
+      {
+       "window_s": [
+        6.5,
+        16.5
+       ],
+       "host": 0,
+       "excess_MB": 244.7347419575475,
+       "late": 2
+      },
+      {
+       "window_s": [
+        119.5,
+        139.5
+       ],
+       "host": 35,
+       "excess_MB": 1822.6980994236817,
+       "late": 12
+      },
+      {
+       "window_s": [
+        146.5,
+        156.5
+       ],
+       "host": 11,
+       "excess_MB": 1991.6859509526503,
+       "late": 13
+      },
+      {
+       "window_s": [
+        168.5,
+        178.5
+       ],
+       "host": 11,
+       "excess_MB": 2661.855890943426,
+       "late": 17
+      },
+      {
+       "window_s": [
+        190.5,
+        220.5
+       ],
+       "host": 12,
+       "excess_MB": 8700.185444199225,
+       "late": 54
+      },
+      {
+       "window_s": [
+        306.0,
+        311.0
+       ],
+       "host": 0,
+       "excess_MB": 476.7933895910011,
+       "late": 3
+      },
+      {
+       "window_s": [
+        328.0,
+        333.0
+       ],
+       "host": 12,
+       "excess_MB": 1657.7503721777161,
+       "late": 11
+      },
+      {
+       "window_s": [
+        337.0,
+        342.0
+       ],
+       "host": 20,
+       "excess_MB": 334.1270133665789,
+       "late": 3
+      },
+      {
+       "window_s": [
+        400.0,
+        410.0
+       ],
+       "host": 11,
+       "excess_MB": 837.0812059877655,
+       "late": 6
+      },
+      {
+       "window_s": [
+        418.0,
+        428.0
+       ],
+       "host": 12,
+       "excess_MB": 4149.114545863397,
+       "late": 26
+      },
+      {
+       "window_s": [
+        682.5,
+        692.5
+       ],
+       "host": 25,
+       "excess_MB": 339.05511718280445,
+       "late": 3
+      },
+      {
+       "window_s": [
+        794.0,
+        804.0
+       ],
+       "host": 0,
+       "excess_MB": 795.7973314717932,
+       "late": 5
+      }
+     ],
+     "selected_count": 32,
+     "mean_hottest_GB_s": 5.833049106260004
+    },
+    {
+     "seed": 49104,
+     "parents": 124837,
+     "lambda": 69.6,
+     "late_lower_bound": 393,
+     "p99_limit": 1248,
+     "rules_out_p99_le_1s": false,
+     "overloaded_windows": 465,
+     "selected": [
+      {
+       "window_s": [
+        36.0,
+        41.0
+       ],
+       "host": 28,
+       "excess_MB": 1512.1010552677442,
+       "late": 10
+      },
+      {
+       "window_s": [
+        69.5,
+        99.5
+       ],
+       "host": 12,
+       "excess_MB": 6769.016930442556,
+       "late": 42
+      },
+      {
+       "window_s": [
+        154.0,
+        164.0
+       ],
+       "host": 17,
+       "excess_MB": 2149.5096634252714,
+       "late": 14
+      },
+      {
+       "window_s": [
+        284.5,
+        304.5
+       ],
+       "host": 0,
+       "excess_MB": 700.6128975275208,
+       "late": 5
+      },
+      {
+       "window_s": [
+        319.5,
+        339.5
+       ],
+       "host": 11,
+       "excess_MB": 7732.168161748786,
+       "late": 48
+      },
+      {
+       "window_s": [
+        392.5,
+        422.5
+       ],
+       "host": 0,
+       "excess_MB": 3412.6874782843215,
+       "late": 21
+      },
+      {
+       "window_s": [
+        431.0,
+        441.0
+       ],
+       "host": 29,
+       "excess_MB": 3468.0335342576045,
+       "late": 22
+      },
+      {
+       "window_s": [
+        463.0,
+        493.0
+       ],
+       "host": 0,
+       "excess_MB": 2690.227727788073,
+       "late": 17
+      },
+      {
+       "window_s": [
+        499.5,
+        501.5
+       ],
+       "host": 2,
+       "excess_MB": 183.30541449140986,
+       "late": 2
+      },
+      {
+       "window_s": [
+        666.0,
+        676.0
+       ],
+       "host": 18,
+       "excess_MB": 1491.0644179440123,
+       "late": 10
+      },
+      {
+       "window_s": [
+        724.0,
+        734.0
+       ],
+       "host": 24,
+       "excess_MB": 5975.988512120803,
+       "late": 37
+      },
+      {
+       "window_s": [
+        744.0,
+        754.0
+       ],
+       "host": 33,
+       "excess_MB": 2460.1930295742513,
+       "late": 16
+      }
+     ],
+     "selected_count": 22,
+     "mean_hottest_GB_s": 5.775410302360448
+    },
+    {
+     "seed": 49105,
+     "parents": 124887,
+     "lambda": 69.6,
+     "late_lower_bound": 536,
+     "p99_limit": 1248,
+     "rules_out_p99_le_1s": false,
+     "overloaded_windows": 749,
+     "selected": [
+      {
+       "window_s": [
+        67.0,
+        87.0
+       ],
+       "host": 0,
+       "excess_MB": 2225.38375410126,
+       "late": 14
+      },
+      {
+       "window_s": [
+        140.5,
+        150.5
+       ],
+       "host": 11,
+       "excess_MB": 3281.0054785031907,
+       "late": 21
+      },
+      {
+       "window_s": [
+        324.0,
+        354.0
+       ],
+       "host": 12,
+       "excess_MB": 9550.587798069386,
+       "late": 59
+      },
+      {
+       "window_s": [
+        390.0,
+        420.0
+       ],
+       "host": 0,
+       "excess_MB": 1555.5355734889188,
+       "late": 10
+      },
+      {
+       "window_s": [
+        554.5,
+        574.5
+       ],
+       "host": 11,
+       "excess_MB": 14566.887490406862,
+       "late": 90
+      },
+      {
+       "window_s": [
+        593.0,
+        603.0
+       ],
+       "host": 0,
+       "excess_MB": 1481.8832663723156,
+       "late": 9
+      },
+      {
+       "window_s": [
+        704.5,
+        734.5
+       ],
+       "host": 11,
+       "excess_MB": 10729.694898359301,
+       "late": 66
+      },
+      {
+       "window_s": [
+        858.5,
+        868.5
+       ],
+       "host": 0,
+       "excess_MB": 525.0988149660843,
+       "late": 4
+      },
+      {
+       "window_s": [
+        876.5,
+        896.5
+       ],
+       "host": 13,
+       "excess_MB": 3309.87362129377,
+       "late": 21
+      },
+      {
+       "window_s": [
+        925.5,
+        935.5
+       ],
+       "host": 17,
+       "excess_MB": 1347.3469989100786,
+       "late": 9
+      },
+      {
+       "window_s": [
+        976.0,
+        1006.0
+       ],
+       "host": 1,
+       "excess_MB": 1222.7276356565885,
+       "late": 8
+      },
+      {
+       "window_s": [
+        1015.0,
+        1035.0
+       ],
+       "host": 23,
+       "excess_MB": 1739.1107982481992,
+       "late": 11
+      }
+     ],
+     "selected_count": 22,
+     "mean_hottest_GB_s": 5.777581111097667
+    }
+   ],
+   "seeds_ruling_out": 0,
+   "seeds_positive_bound": 5
+  },
+  "58 Q+3 | spread lost 23": {
+   "seeds": [
+    {
+     "seed": 49101,
+     "parents": 124066,
+     "lambda": 69.6,
+     "late_lower_bound": 307,
+     "p99_limit": 1240,
+     "rules_out_p99_le_1s": false,
+     "overloaded_windows": 356,
+     "selected": [
+      {
+       "window_s": [
+        119.5,
+        129.5
+       ],
+       "host": 0,
+       "excess_MB": 2829.196785766884,
+       "late": 18
+      },
+      {
+       "window_s": [
+        215.5,
+        220.5
+       ],
+       "host": 0,
+       "excess_MB": 1023.9068155936787,
+       "late": 7
+      },
+      {
+       "window_s": [
+        249.0,
+        254.0
+       ],
+       "host": 20,
+       "excess_MB": 25.779326131577974,
+       "late": 1
+      },
+      {
+       "window_s": [
+        280.5,
+        285.5
+       ],
+       "host": 0,
+       "excess_MB": 118.39214231382792,
+       "late": 1
+      },
+      {
+       "window_s": [
+        311.5,
+        313.5
+       ],
+       "host": 12,
+       "excess_MB": 347.729494684774,
+       "late": 3
+      },
+      {
+       "window_s": [
+        358.0,
+        378.0
+       ],
+       "host": 8,
+       "excess_MB": 6867.012168422121,
+       "late": 43
+      },
+      {
+       "window_s": [
+        478.0,
+        483.0
+       ],
+       "host": 10,
+       "excess_MB": 0.5222116023985307,
+       "late": 1
+      },
+      {
+       "window_s": [
+        494.5,
+        524.5
+       ],
+       "host": 10,
+       "excess_MB": 5897.23746708519,
+       "late": 37
+      },
+      {
+       "window_s": [
+        643.5,
+        673.5
+       ],
+       "host": 8,
+       "excess_MB": 8840.948671637208,
+       "late": 55
+      },
+      {
+       "window_s": [
+        757.5,
+        762.5
+       ],
+       "host": 0,
+       "excess_MB": 11.013955381090584,
+       "late": 1
+      },
+      {
+       "window_s": [
+        780.5,
+        790.5
+       ],
+       "host": 10,
+       "excess_MB": 1164.2552581553282,
+       "late": 8
+      },
+      {
+       "window_s": [
+        1131.5,
+        1136.5
+       ],
+       "host": 28,
+       "excess_MB": 3125.05986634733,
+       "late": 20
+      }
+     ],
+     "selected_count": 20,
+     "mean_hottest_GB_s": 5.739726069842632
+    },
+    {
+     "seed": 49102,
+     "parents": 124674,
+     "lambda": 69.6,
+     "late_lower_bound": 280,
+     "p99_limit": 1246,
+     "rules_out_p99_le_1s": false,
+     "overloaded_windows": 224,
+     "selected": [
+      {
+       "window_s": [
+        38.0,
+        68.0
+       ],
+       "host": 15,
+       "excess_MB": 6924.819268376839,
+       "late": 43
+      },
+      {
+       "window_s": [
+        118.5,
+        148.5
+       ],
+       "host": 25,
+       "excess_MB": 3236.7716630068435,
+       "late": 20
+      },
+      {
+       "window_s": [
+        233.0,
+        238.0
+       ],
+       "host": 5,
+       "excess_MB": 14.10932613235382,
+       "late": 1
+      },
+      {
+       "window_s": [
+        247.5,
+        252.5
+       ],
+       "host": 5,
+       "excess_MB": 684.3623991799975,
+       "late": 5
+      },
+      {
+       "window_s": [
+        302.5,
+        307.5
+       ],
+       "host": 41,
+       "excess_MB": 168.7888595661203,
+       "late": 2
+      },
+      {
+       "window_s": [
+        316.5,
+        321.5
+       ],
+       "host": 6,
+       "excess_MB": 1510.0966382947602,
+       "late": 10
+      },
+      {
+       "window_s": [
+        459.0,
+        469.0
+       ],
+       "host": 1,
+       "excess_MB": 173.18956880896155,
+       "late": 2
+      },
+      {
+       "window_s": [
+        556.0,
+        576.0
+       ],
+       "host": 13,
+       "excess_MB": 4442.665521450178,
+       "late": 28
+      },
+      {
+       "window_s": [
+        589.5,
+        599.5
+       ],
+       "host": 16,
+       "excess_MB": 1832.6740907877888,
+       "late": 12
+      },
+      {
+       "window_s": [
+        921.0,
+        941.0
+       ],
+       "host": 29,
+       "excess_MB": 7449.877897294172,
+       "late": 46
+      },
+      {
+       "window_s": [
+        1094.0,
+        1124.0
+       ],
+       "host": 24,
+       "excess_MB": 1767.304530257023,
+       "late": 11
+      },
+      {
+       "window_s": [
+        1198.5,
+        1208.5
+       ],
+       "host": 14,
+       "excess_MB": 1320.8519061780335,
+       "late": 9
+      }
+     ],
+     "selected_count": 17,
+     "mean_hottest_GB_s": 5.767765267202908
+    },
+    {
+     "seed": 49103,
+     "parents": 126084,
+     "lambda": 69.6,
+     "late_lower_bound": 592,
+     "p99_limit": 1260,
+     "rules_out_p99_le_1s": false,
+     "overloaded_windows": 668,
+     "selected": [
+      {
+       "window_s": [
+        6.5,
+        16.5
+       ],
+       "host": 0,
+       "excess_MB": 272.10703854300004,
+       "late": 2
+      },
+      {
+       "window_s": [
+        119.5,
+        139.5
+       ],
+       "host": 0,
+       "excess_MB": 1759.6517520877876,
+       "late": 11
+      },
+      {
+       "window_s": [
+        146.5,
+        156.5
+       ],
+       "host": 11,
+       "excess_MB": 1979.3445837832041,
+       "late": 13
+      },
+      {
+       "window_s": [
+        168.5,
+        178.5
+       ],
+       "host": 11,
+       "excess_MB": 2656.4100578320904,
+       "late": 17
+      },
+      {
+       "window_s": [
+        190.5,
+        220.5
+       ],
+       "host": 8,
+       "excess_MB": 8682.466999245695,
+       "late": 54
+      },
+      {
+       "window_s": [
+        306.0,
+        311.0
+       ],
+       "host": 0,
+       "excess_MB": 480.63595738324483,
+       "late": 3
+      },
+      {
+       "window_s": [
+        328.0,
+        333.0
+       ],
+       "host": 8,
+       "excess_MB": 1635.1101370364995,
+       "late": 11
+      },
+      {
+       "window_s": [
+        337.0,
+        342.0
+       ],
+       "host": 10,
+       "excess_MB": 333.1426553106946,
+       "late": 3
+      },
+      {
+       "window_s": [
+        400.0,
+        410.0
+       ],
+       "host": 11,
+       "excess_MB": 835.6073888098647,
+       "late": 6
+      },
+      {
+       "window_s": [
+        418.0,
+        428.0
+       ],
+       "host": 8,
+       "excess_MB": 4115.693804407851,
+       "late": 26
+      },
+      {
+       "window_s": [
+        682.5,
+        692.5
+       ],
+       "host": 25,
+       "excess_MB": 353.2333711459076,
+       "late": 3
+      },
+      {
+       "window_s": [
+        794.0,
+        804.0
+       ],
+       "host": 9,
+       "excess_MB": 826.2175665829233,
+       "late": 6
+      }
+     ],
+     "selected_count": 32,
+     "mean_hottest_GB_s": 5.832994116637721
+    },
+    {
+     "seed": 49104,
+     "parents": 124837,
+     "lambda": 69.6,
+     "late_lower_bound": 396,
+     "p99_limit": 1248,
+     "rules_out_p99_le_1s": false,
+     "overloaded_windows": 462,
+     "selected": [
+      {
+       "window_s": [
+        36.0,
+        41.0
+       ],
+       "host": 28,
+       "excess_MB": 1500.037931578637,
+       "late": 10
+      },
+      {
+       "window_s": [
+        69.5,
+        99.5
+       ],
+       "host": 12,
+       "excess_MB": 6770.403917494345,
+       "late": 42
+      },
+      {
+       "window_s": [
+        154.0,
+        164.0
+       ],
+       "host": 9,
+       "excess_MB": 2139.303983935363,
+       "late": 14
+      },
+      {
+       "window_s": [
+        284.5,
+        304.5
+       ],
+       "host": 0,
+       "excess_MB": 708.6300584669359,
+       "late": 5
+      },
+      {
+       "window_s": [
+        319.5,
+        339.5
+       ],
+       "host": 8,
+       "excess_MB": 7724.340729506647,
+       "late": 48
+      },
+      {
+       "window_s": [
+        392.5,
+        422.5
+       ],
+       "host": 0,
+       "excess_MB": 3397.080046067148,
+       "late": 21
+      },
+      {
+       "window_s": [
+        431.0,
+        441.0
+       ],
+       "host": 29,
+       "excess_MB": 3468.599981656173,
+       "late": 22
+      },
+      {
+       "window_s": [
+        463.0,
+        493.0
+       ],
+       "host": 0,
+       "excess_MB": 2679.447221409249,
+       "late": 17
+      },
+      {
+       "window_s": [
+        499.5,
+        501.5
+       ],
+       "host": 2,
+       "excess_MB": 178.43105645208232,
+       "late": 2
+      },
+      {
+       "window_s": [
+        666.0,
+        676.0
+       ],
+       "host": 11,
+       "excess_MB": 1478.2677633455733,
+       "late": 10
+      },
+      {
+       "window_s": [
+        724.0,
+        734.0
+       ],
+       "host": 30,
+       "excess_MB": 5940.95901404172,
+       "late": 37
+      },
+      {
+       "window_s": [
+        744.0,
+        754.0
+       ],
+       "host": 33,
+       "excess_MB": 2463.624390302947,
+       "late": 16
+      }
+     ],
+     "selected_count": 22,
+     "mean_hottest_GB_s": 5.775319712032576
+    },
+    {
+     "seed": 49105,
+     "parents": 124887,
+     "lambda": 69.6,
+     "late_lower_bound": 536,
+     "p99_limit": 1248,
+     "rules_out_p99_le_1s": false,
+     "overloaded_windows": 749,
+     "selected": [
+      {
+       "window_s": [
+        67.0,
+        87.0
+       ],
+       "host": 0,
+       "excess_MB": 2244.039124838974,
+       "late": 14
+      },
+      {
+       "window_s": [
+        140.5,
+        150.5
+       ],
+       "host": 6,
+       "excess_MB": 3325.3490228813585,
+       "late": 21
+      },
+      {
+       "window_s": [
+        324.0,
+        354.0
+       ],
+       "host": 8,
+       "excess_MB": 9469.775573589925,
+       "late": 59
+      },
+      {
+       "window_s": [
+        390.0,
+        420.0
+       ],
+       "host": 0,
+       "excess_MB": 1578.080944208854,
+       "late": 10
+      },
+      {
+       "window_s": [
+        554.5,
+        574.5
+       ],
+       "host": 8,
+       "excess_MB": 14567.871848502327,
+       "late": 90
+      },
+      {
+       "window_s": [
+        593.0,
+        603.0
+       ],
+       "host": 0,
+       "excess_MB": 1473.960969778745,
+       "late": 9
+      },
+      {
+       "window_s": [
+        704.5,
+        734.5
+       ],
+       "host": 8,
+       "excess_MB": 10623.431661270764,
+       "late": 66
+      },
+      {
+       "window_s": [
+        858.5,
+        868.5
+       ],
+       "host": 0,
+       "excess_MB": 522.098308607232,
+       "late": 4
+      },
+      {
+       "window_s": [
+        876.5,
+        896.5
+       ],
+       "host": 0,
+       "excess_MB": 3213.4539646606995,
+       "late": 20
+      },
+      {
+       "window_s": [
+        925.5,
+        935.5
+       ],
+       "host": 17,
+       "excess_MB": 1350.8330540529073,
+       "late": 9
+      },
+      {
+       "window_s": [
+        976.0,
+        1006.0
+       ],
+       "host": 1,
+       "excess_MB": 1219.0610976298399,
+       "late": 8
+      },
+      {
+       "window_s": [
+        1015.0,
+        1035.0
+       ],
+       "host": 24,
+       "excess_MB": 1761.5756304233385,
+       "late": 11
+      }
+     ],
+     "selected_count": 22,
+     "mean_hottest_GB_s": 5.7776025179114585
+    }
+   ],
+   "seeds_ruling_out": 0,
+   "seeds_positive_bound": 5
+  },
+  "75 Q | C0 healthy": {
+   "seeds": [
+    {
+     "seed": 49101,
+     "parents": 160436,
+     "lambda": 90.0,
+     "late_lower_bound": 309,
+     "p99_limit": 1604,
+     "rules_out_p99_le_1s": false,
+     "overloaded_windows": 344,
+     "selected": [
+      {
+       "window_s": [
+        95.5,
+        100.5
+       ],
+       "host": 0,
+       "excess_MB": 356.96094200580944,
+       "late": 3
+      },
+      {
+       "window_s": [
+        275.0,
+        295.0
+       ],
+       "host": 23,
+       "excess_MB": 4052.355731183416,
+       "late": 31
+      },
+      {
+       "window_s": [
+        379.5,
+        409.5
+       ],
+       "host": 0,
+       "excess_MB": 5466.331078151203,
+       "late": 42
+      },
+      {
+       "window_s": [
+        491.0,
+        521.0
+       ],
+       "host": 0,
+       "excess_MB": 5717.092141056931,
+       "late": 44
+      },
+      {
+       "window_s": [
+        602.5,
+        612.5
+       ],
+       "host": 23,
+       "excess_MB": 484.0796892510972,
+       "late": 4
+      },
+      {
+       "window_s": [
+        874.5,
+        879.5
+       ],
+       "host": 0,
+       "excess_MB": 326.0227721561892,
+       "late": 3
+      },
+      {
+       "window_s": [
+        1010.5,
+        1020.5
+       ],
+       "host": 1,
+       "excess_MB": 990.5336613393819,
+       "late": 8
+      },
+      {
+       "window_s": [
+        1132.5,
+        1142.5
+       ],
+       "host": 23,
+       "excess_MB": 1756.159717140475,
+       "late": 14
+      },
+      {
+       "window_s": [
+        1168.0,
+        1178.0
+       ],
+       "host": 0,
+       "excess_MB": 1219.49391131323,
+       "late": 10
+      },
+      {
+       "window_s": [
+        1270.0,
+        1290.0
+       ],
+       "host": 5,
+       "excess_MB": 1863.614229087484,
+       "late": 15
+      },
+      {
+       "window_s": [
+        1346.0,
+        1366.0
+       ],
+       "host": 3,
+       "excess_MB": 1197.7020869955893,
+       "late": 10
+      },
+      {
+       "window_s": [
+        1389.0,
+        1419.0
+       ],
+       "host": 0,
+       "excess_MB": 1404.8705126741484,
+       "late": 11
+      }
+     ],
+     "selected_count": 14,
+     "mean_hottest_GB_s": 5.784137450769431
+    },
+    {
+     "seed": 49102,
+     "parents": 161143,
+     "lambda": 90.0,
+     "late_lower_bound": 317,
+     "p99_limit": 1611,
+     "rules_out_p99_le_1s": false,
+     "overloaded_windows": 298,
+     "selected": [
+      {
+       "window_s": [
+        32.5,
+        52.5
+       ],
+       "host": 0,
+       "excess_MB": 3739.753522910748,
+       "late": 29
+      },
+      {
+       "window_s": [
+        85.0,
+        115.0
+       ],
+       "host": 5,
+       "excess_MB": 1859.3825140433642,
+       "late": 15
+      },
+      {
+       "window_s": [
+        432.5,
+        462.5
+       ],
+       "host": 23,
+       "excess_MB": 2986.7412555713236,
+       "late": 23
+      },
+      {
+       "window_s": [
+        712.0,
+        732.0
+       ],
+       "host": 0,
+       "excess_MB": 6115.37699606942,
+       "late": 47
+      },
+      {
+       "window_s": [
+        849.0,
+        869.0
+       ],
+       "host": 4,
+       "excess_MB": 828.9289341036672,
+       "late": 7
+      },
+      {
+       "window_s": [
+        924.0,
+        934.0
+       ],
+       "host": 0,
+       "excess_MB": 2122.8242492362556,
+       "late": 17
+      },
+      {
+       "window_s": [
+        1073.5,
+        1093.5
+       ],
+       "host": 0,
+       "excess_MB": 1992.157691745038,
+       "late": 16
+      },
+      {
+       "window_s": [
+        1138.5,
+        1148.5
+       ],
+       "host": 23,
+       "excess_MB": 309.8494423386027,
+       "late": 3
+      },
+      {
+       "window_s": [
+        1171.5,
+        1201.5
+       ],
+       "host": 41,
+       "excess_MB": 2122.7835698150748,
+       "late": 17
+      },
+      {
+       "window_s": [
+        1530.0,
+        1560.0
+       ],
+       "host": 8,
+       "excess_MB": 12.669773717449665,
+       "late": 1
+      },
+      {
+       "window_s": [
+        1609.0,
+        1619.0
+       ],
+       "host": 23,
+       "excess_MB": 431.3641689726958,
+       "late": 4
+      },
+      {
+       "window_s": [
+        1622.5,
+        1652.5
+       ],
+       "host": 0,
+       "excess_MB": 5287.871857772228,
+       "late": 41
+      }
+     ],
+     "selected_count": 14,
+     "mean_hottest_GB_s": 5.809582833872754
+    },
+    {
+     "seed": 49103,
+     "parents": 162664,
+     "lambda": 90.0,
+     "late_lower_bound": 504,
+     "p99_limit": 1626,
+     "rules_out_p99_le_1s": false,
+     "overloaded_windows": 525,
+     "selected": [
+      {
+       "window_s": [
+        92.0,
+        122.0
+       ],
+       "host": 42,
+       "excess_MB": 1869.2110131154275,
+       "late": 15
+      },
+      {
+       "window_s": [
+        147.5,
+        177.5
+       ],
+       "host": 2,
+       "excess_MB": 6215.088167419832,
+       "late": 48
+      },
+      {
+       "window_s": [
+        254.5,
+        264.5
+       ],
+       "host": 0,
+       "excess_MB": 938.5210150929922,
+       "late": 8
+      },
+      {
+       "window_s": [
+        310.5,
+        330.5
+       ],
+       "host": 23,
+       "excess_MB": 1362.080372207892,
+       "late": 11
+      },
+      {
+       "window_s": [
+        642.5,
+        662.5
+       ],
+       "host": 0,
+       "excess_MB": 3445.484971729477,
+       "late": 27
+      },
+      {
+       "window_s": [
+        715.0,
+        725.0
+       ],
+       "host": 23,
+       "excess_MB": 1912.8181238895438,
+       "late": 15
+      },
+      {
+       "window_s": [
+        743.0,
+        753.0
+       ],
+       "host": 0,
+       "excess_MB": 1104.316778391347,
+       "late": 9
+      },
+      {
+       "window_s": [
+        844.5,
+        874.5
+       ],
+       "host": 23,
+       "excess_MB": 12855.852467787467,
+       "late": 98
+      },
+      {
+       "window_s": [
+        912.0,
+        942.0
+       ],
+       "host": 0,
+       "excess_MB": 7543.398082941245,
+       "late": 58
+      },
+      {
+       "window_s": [
+        998.0,
+        1028.0
+       ],
+       "host": 0,
+       "excess_MB": 3620.3329426028504,
+       "late": 28
+      },
+      {
+       "window_s": [
+        1049.0,
+        1079.0
+       ],
+       "host": 0,
+       "excess_MB": 1690.060650645693,
+       "late": 13
+      },
+      {
+       "window_s": [
+        1119.0,
+        1124.0
+       ],
+       "host": 0,
+       "excess_MB": 587.3386704004039,
+       "late": 5
+      }
+     ],
+     "selected_count": 19,
+     "mean_hottest_GB_s": 5.8644213886422225
+    },
+    {
+     "seed": 49104,
+     "parents": 161989,
+     "lambda": 90.0,
+     "late_lower_bound": 361,
+     "p99_limit": 1619,
+     "rules_out_p99_le_1s": false,
+     "overloaded_windows": 322,
+     "selected": [
+      {
+       "window_s": [
+        52.0,
+        82.0
+       ],
+       "host": 23,
+       "excess_MB": 5067.3343602439745,
+       "late": 39
+      },
+      {
+       "window_s": [
+        118.5,
+        128.5
+       ],
+       "host": 0,
+       "excess_MB": 717.9717857158624,
+       "late": 6
+      },
+      {
+       "window_s": [
+        246.5,
+        266.5
+       ],
+       "host": 23,
+       "excess_MB": 4694.370170862925,
+       "late": 36
+      },
+      {
+       "window_s": [
+        294.0,
+        324.0
+       ],
+       "host": 24,
+       "excess_MB": 5349.021861424256,
+       "late": 41
+      },
+      {
+       "window_s": [
+        333.5,
+        343.5
+       ],
+       "host": 23,
+       "excess_MB": 1619.1817714354913,
+       "late": 13
+      },
+      {
+       "window_s": [
+        360.5,
+        380.5
+       ],
+       "host": 23,
+       "excess_MB": 710.2257023524429,
+       "late": 6
+      },
+      {
+       "window_s": [
+        515.0,
+        535.0
+       ],
+       "host": 0,
+       "excess_MB": 840.1749122111498,
+       "late": 7
+      },
+      {
+       "window_s": [
+        560.5,
+        580.5
+       ],
+       "host": 8,
+       "excess_MB": 2409.417392218619,
+       "late": 19
+      },
+      {
+       "window_s": [
+        646.5,
+        676.5
+       ],
+       "host": 0,
+       "excess_MB": 1023.457367054661,
+       "late": 8
+      },
+      {
+       "window_s": [
+        740.0,
+        760.0
+       ],
+       "host": 0,
+       "excess_MB": 4551.769235892324,
+       "late": 35
+      },
+      {
+       "window_s": [
+        1024.0,
+        1044.0
+       ],
+       "host": 0,
+       "excess_MB": 4364.278528326417,
+       "late": 33
+      },
+      {
+       "window_s": [
+        1076.0,
+        1081.0
+       ],
+       "host": 0,
+       "excess_MB": 598.5729166662862,
+       "late": 5
+      }
+     ],
+     "selected_count": 21,
+     "mean_hottest_GB_s": 5.840030305594537
+    },
+    {
+     "seed": 49105,
+     "parents": 161341,
+     "lambda": 90.0,
+     "late_lower_bound": 512,
+     "p99_limit": 1613,
+     "rules_out_p99_le_1s": false,
+     "overloaded_windows": 585,
+     "selected": [
+      {
+       "window_s": [
+        57.0,
+        67.0
+       ],
+       "host": 0,
+       "excess_MB": 703.223171427132,
+       "late": 6
+      },
+      {
+       "window_s": [
+        109.5,
+        114.5
+       ],
+       "host": 0,
+       "excess_MB": 186.94793695393582,
+       "late": 2
+      },
+      {
+       "window_s": [
+        254.0,
+        274.0
+       ],
+       "host": 0,
+       "excess_MB": 7544.830035811973,
+       "late": 58
+      },
+      {
+       "window_s": [
+        307.0,
+        327.0
+       ],
+       "host": 0,
+       "excess_MB": 1497.6643021984887,
+       "late": 12
+      },
+      {
+       "window_s": [
+        423.0,
+        443.0
+       ],
+       "host": 23,
+       "excess_MB": 8958.796393942004,
+       "late": 69
+      },
+      {
+       "window_s": [
+        458.0,
+        468.0
+       ],
+       "host": 0,
+       "excess_MB": 201.68931433898186,
+       "late": 2
+      },
+      {
+       "window_s": [
+        494.5,
+        504.5
+       ],
+       "host": 23,
+       "excess_MB": 701.8056929716357,
+       "late": 6
+      },
+      {
+       "window_s": [
+        548.0,
+        568.0
+       ],
+       "host": 0,
+       "excess_MB": 7704.28820577507,
+       "late": 59
+      },
+      {
+       "window_s": [
+        663.0,
+        693.0
+       ],
+       "host": 0,
+       "excess_MB": 3653.3680025675562,
+       "late": 28
+      },
+      {
+       "window_s": [
+        754.5,
+        774.5
+       ],
+       "host": 26,
+       "excess_MB": 295.77749627185443,
+       "late": 3
+      },
+      {
+       "window_s": [
+        825.5,
+        855.5
+       ],
+       "host": 23,
+       "excess_MB": 2858.1977921412376,
+       "late": 22
+      },
+      {
+       "window_s": [
+        1057.5,
+        1087.5
+       ],
+       "host": 6,
+       "excess_MB": 3178.555072773348,
+       "late": 25
+      }
+     ],
+     "selected_count": 20,
+     "mean_hottest_GB_s": 5.816695346036914
+    }
+   ],
+   "seeds_ruling_out": 0,
+   "seeds_positive_bound": 5
+  },
+  "75 Q | C0 lost 0": {
+   "seeds": [
+    {
+     "seed": 49101,
+     "parents": 160436,
+     "lambda": 90.0,
+     "late_lower_bound": 1407,
+     "p99_limit": 1604,
+     "rules_out_p99_le_1s": false,
+     "overloaded_windows": 1913,
+     "selected": [
+      {
+       "window_s": [
+        7.5,
+        37.5
+       ],
+       "host": 27,
+       "excess_MB": 3491.6938081343396,
+       "late": 27
+      },
+      {
+       "window_s": [
+        90.0,
+        110.0
+       ],
+       "host": 23,
+       "excess_MB": 3441.5940988681414,
+       "late": 27
+      },
+      {
+       "window_s": [
+        141.0,
+        171.0
+       ],
+       "host": 23,
+       "excess_MB": 7287.988817180028,
+       "late": 56
+      },
+      {
+       "window_s": [
+        175.0,
+        205.0
+       ],
+       "host": 24,
+       "excess_MB": 680.5359213068896,
+       "late": 6
+      },
+      {
+       "window_s": [
+        212.5,
+        242.5
+       ],
+       "host": 23,
+       "excess_MB": 7989.421074413969,
+       "late": 61
+      },
+      {
+       "window_s": [
+        261.5,
+        291.5
+       ],
+       "host": 23,
+       "excess_MB": 11280.579691607187,
+       "late": 86
+      },
+      {
+       "window_s": [
+        370.0,
+        390.0
+       ],
+       "host": 23,
+       "excess_MB": 8493.217960740812,
+       "late": 65
+      },
+      {
+       "window_s": [
+        392.0,
+        412.0
+       ],
+       "host": 23,
+       "excess_MB": 7679.928807480472,
+       "late": 59
+      },
+      {
+       "window_s": [
+        433.0,
+        453.0
+       ],
+       "host": 23,
+       "excess_MB": 2582.109418861662,
+       "late": 20
+      },
+      {
+       "window_s": [
+        477.5,
+        507.5
+       ],
+       "host": 25,
+       "excess_MB": 8862.96322590322,
+       "late": 68
+      },
+      {
+       "window_s": [
+        511.5,
+        531.5
+       ],
+       "host": 24,
+       "excess_MB": 7655.522362552441,
+       "late": 59
+      },
+      {
+       "window_s": [
+        532.5,
+        562.5
+       ],
+       "host": 23,
+       "excess_MB": 3677.57290582175,
+       "late": 28
+      }
+     ],
+     "selected_count": 38,
+     "mean_hottest_GB_s": 6.059503493189794
+    },
+    {
+     "seed": 49102,
+     "parents": 161143,
+     "lambda": 90.0,
+     "late_lower_bound": 1606,
+     "p99_limit": 1611,
+     "rules_out_p99_le_1s": false,
+     "overloaded_windows": 2399,
+     "selected": [
+      {
+       "window_s": [
+        15.0,
+        25.0
+       ],
+       "host": 23,
+       "excess_MB": 372.7624606171135,
+       "late": 3
+      },
+      {
+       "window_s": [
+        32.5,
+        52.5
+       ],
+       "host": 23,
+       "excess_MB": 9944.801227884345,
+       "late": 76
+      },
+      {
+       "window_s": [
+        71.0,
+        101.0
+       ],
+       "host": 25,
+       "excess_MB": 7928.7534708274725,
+       "late": 61
+      },
+      {
+       "window_s": [
+        102.0,
+        122.0
+       ],
+       "host": 23,
+       "excess_MB": 4912.543215144424,
+       "late": 38
+      },
+      {
+       "window_s": [
+        174.5,
+        194.5
+       ],
+       "host": 23,
+       "excess_MB": 4394.975572496137,
+       "late": 34
+      },
+      {
+       "window_s": [
+        241.5,
+        271.5
+       ],
+       "host": 25,
+       "excess_MB": 4516.988862979128,
+       "late": 35
+      },
+      {
+       "window_s": [
+        306.0,
+        336.0
+       ],
+       "host": 23,
+       "excess_MB": 2493.52255514838,
+       "late": 19
+      },
+      {
+       "window_s": [
+        355.0,
+        360.0
+       ],
+       "host": 23,
+       "excess_MB": 305.87845525116285,
+       "late": 3
+      },
+      {
+       "window_s": [
+        406.0,
+        436.0
+       ],
+       "host": 23,
+       "excess_MB": 2414.8007116705317,
+       "late": 19
+      },
+      {
+       "window_s": [
+        436.5,
+        466.5
+       ],
+       "host": 23,
+       "excess_MB": 11561.855467814446,
+       "late": 88
+      },
+      {
+       "window_s": [
+        474.0,
+        494.0
+       ],
+       "host": 23,
+       "excess_MB": 675.225991156745,
+       "late": 6
+      },
+      {
+       "window_s": [
+        548.0,
+        578.0
+       ],
+       "host": 23,
+       "excess_MB": 3973.2207658037364,
+       "late": 31
+      }
+     ],
+     "selected_count": 36,
+     "mean_hottest_GB_s": 6.086123248709375
+    },
+    {
+     "seed": 49103,
+     "parents": 162664,
+     "lambda": 90.0,
+     "late_lower_bound": 2139,
+     "p99_limit": 1626,
+     "rules_out_p99_le_1s": true,
+     "overloaded_windows": 3026,
+     "selected": [
+      {
+       "window_s": [
+        4.5,
+        24.5
+       ],
+       "host": 23,
+       "excess_MB": 2349.5260520048437,
+       "late": 18
+      },
+      {
+       "window_s": [
+        92.0,
+        122.0
+       ],
+       "host": 23,
+       "excess_MB": 10736.302852218947,
+       "late": 82
+      },
+      {
+       "window_s": [
+        129.5,
+        139.5
+       ],
+       "host": 23,
+       "excess_MB": 2643.9607432344096,
+       "late": 21
+      },
+      {
+       "window_s": [
+        147.5,
+        177.5
+       ],
+       "host": 24,
+       "excess_MB": 15288.75426568781,
+       "late": 117
+      },
+      {
+       "window_s": [
+        186.0,
+        206.0
+       ],
+       "host": 23,
+       "excess_MB": 2648.3736685148774,
+       "late": 21
+      },
+      {
+       "window_s": [
+        230.5,
+        240.5
+       ],
+       "host": 25,
+       "excess_MB": 927.7765351032696,
+       "late": 8
+      },
+      {
+       "window_s": [
+        254.5,
+        264.5
+       ],
+       "host": 23,
+       "excess_MB": 4126.664579628927,
+       "late": 32
+      },
+      {
+       "window_s": [
+        271.0,
+        301.0
+       ],
+       "host": 26,
+       "excess_MB": 692.799383972551,
+       "late": 6
+      },
+      {
+       "window_s": [
+        305.5,
+        335.5
+       ],
+       "host": 23,
+       "excess_MB": 8592.03642263528,
+       "late": 66
+      },
+      {
+       "window_s": [
+        363.0,
+        383.0
+       ],
+       "host": 41,
+       "excess_MB": 2391.89259886744,
+       "late": 19
+      },
+      {
+       "window_s": [
+        395.5,
+        425.5
+       ],
+       "host": 23,
+       "excess_MB": 156.44828492272978,
+       "late": 2
+      },
+      {
+       "window_s": [
+        434.5,
+        464.5
+       ],
+       "host": 23,
+       "excess_MB": 6376.271016666903,
+       "late": 49
+      }
+     ],
+     "selected_count": 41,
+     "mean_hottest_GB_s": 6.143507867585715
+    },
+    {
+     "seed": 49104,
+     "parents": 161989,
+     "lambda": 90.0,
+     "late_lower_bound": 1767,
+     "p99_limit": 1619,
+     "rules_out_p99_le_1s": true,
+     "overloaded_windows": 2566,
+     "selected": [
+      {
+       "window_s": [
+        3.5,
+        13.5
+       ],
+       "host": 23,
+       "excess_MB": 754.2608933825426,
+       "late": 6
+      },
+      {
+       "window_s": [
+        21.5,
+        41.5
+       ],
+       "host": 23,
+       "excess_MB": 4624.747445149355,
+       "late": 36
+      },
+      {
+       "window_s": [
+        52.0,
+        82.0
+       ],
+       "host": 23,
+       "excess_MB": 14150.684823329546,
+       "late": 108
+      },
+      {
+       "window_s": [
+        118.5,
+        148.5
+       ],
+       "host": 24,
+       "excess_MB": 5287.014464546892,
+       "late": 41
+      },
+      {
+       "window_s": [
+        170.0,
+        200.0
+       ],
+       "host": 23,
+       "excess_MB": 1730.2374210834914,
+       "late": 14
+      },
+      {
+       "window_s": [
+        204.0,
+        234.0
+       ],
+       "host": 23,
+       "excess_MB": 5830.588430333741,
+       "late": 45
+      },
+      {
+       "window_s": [
+        246.5,
+        266.5
+       ],
+       "host": 25,
+       "excess_MB": 10922.78327754352,
+       "late": 84
+      },
+      {
+       "window_s": [
+        293.0,
+        313.0
+       ],
+       "host": 24,
+       "excess_MB": 7685.745927558143,
+       "late": 59
+      },
+      {
+       "window_s": [
+        314.5,
+        344.5
+       ],
+       "host": 23,
+       "excess_MB": 12926.570677126918,
+       "late": 99
+      },
+      {
+       "window_s": [
+        358.0,
+        388.0
+       ],
+       "host": 23,
+       "excess_MB": 8475.13893073461,
+       "late": 65
+      },
+      {
+       "window_s": [
+        420.0,
+        430.0
+       ],
+       "host": 23,
+       "excess_MB": 2676.29292871192,
+       "late": 21
+      },
+      {
+       "window_s": [
+        515.0,
+        535.0
+       ],
+       "host": 24,
+       "excess_MB": 6770.319628090966,
+       "late": 52
+      }
+     ],
+     "selected_count": 37,
+     "mean_hottest_GB_s": 6.1180229779032445
+    },
+    {
+     "seed": 49105,
+     "parents": 161341,
+     "lambda": 90.0,
+     "late_lower_bound": 1911,
+     "p99_limit": 1613,
+     "rules_out_p99_le_1s": true,
+     "overloaded_windows": 2647,
+     "selected": [
+      {
+       "window_s": [
+        40.5,
+        70.5
+       ],
+       "host": 23,
+       "excess_MB": 7114.252701400735,
+       "late": 54
+      },
+      {
+       "window_s": [
+        72.5,
+        102.5
+       ],
+       "host": 27,
+       "excess_MB": 4638.1035961766165,
+       "late": 36
+      },
+      {
+       "window_s": [
+        108.0,
+        118.0
+       ],
+       "host": 23,
+       "excess_MB": 3080.7920593328367,
+       "late": 24
+      },
+      {
+       "window_s": [
+        133.5,
+        153.5
+       ],
+       "host": 23,
+       "excess_MB": 2371.8238761582693,
+       "late": 18
+      },
+      {
+       "window_s": [
+        193.0,
+        203.0
+       ],
+       "host": 23,
+       "excess_MB": 2141.1534461978817,
+       "late": 17
+      },
+      {
+       "window_s": [
+        254.0,
+        284.0
+       ],
+       "host": 23,
+       "excess_MB": 15312.049088056696,
+       "late": 117
+      },
+      {
+       "window_s": [
+        307.0,
+        327.0
+       ],
+       "host": 23,
+       "excess_MB": 7521.56177369876,
+       "late": 58
+      },
+      {
+       "window_s": [
+        356.0,
+        366.0
+       ],
+       "host": 23,
+       "excess_MB": 899.1528484688682,
+       "late": 7
+      },
+      {
+       "window_s": [
+        414.0,
+        444.0
+       ],
+       "host": 23,
+       "excess_MB": 16851.297423619784,
+       "late": 129
+      },
+      {
+       "window_s": [
+        458.0,
+        468.0
+       ],
+       "host": 23,
+       "excess_MB": 3237.947477063287,
+       "late": 25
+      },
+      {
+       "window_s": [
+        494.5,
+        504.5
+       ],
+       "host": 23,
+       "excess_MB": 3872.9950044811185,
+       "late": 30
+      },
+      {
+       "window_s": [
+        538.0,
+        568.0
+       ],
+       "host": 23,
+       "excess_MB": 15636.006022790445,
+       "late": 119
+      }
+     ],
+     "selected_count": 37,
+     "mean_hottest_GB_s": 6.0935769878814705
+    }
+   ],
+   "seeds_ruling_out": 3,
+   "seeds_positive_bound": 5
+  },
+  "75 Q | spread lost 0": {
+   "seeds": [
+    {
+     "seed": 49101,
+     "parents": 160436,
+     "lambda": 90.0,
+     "late_lower_bound": 441,
+     "p99_limit": 1604,
+     "rules_out_p99_le_1s": false,
+     "overloaded_windows": 494,
+     "selected": [
+      {
+       "window_s": [
+        95.5,
+        100.5
+       ],
+       "host": 1,
+       "excess_MB": 661.8680303567899,
+       "late": 6
+      },
+      {
+       "window_s": [
+        141.0,
+        171.0
+       ],
+       "host": 9,
+       "excess_MB": 192.7502002694697,
+       "late": 2
+      },
+      {
+       "window_s": [
+        212.5,
+        242.5
+       ],
+       "host": 3,
+       "excess_MB": 864.0794686075507,
+       "late": 7
+      },
+      {
+       "window_s": [
+        275.0,
+        295.0
+       ],
+       "host": 28,
+       "excess_MB": 5191.122745593508,
+       "late": 41
+      },
+      {
+       "window_s": [
+        379.5,
+        409.5
+       ],
+       "host": 21,
+       "excess_MB": 7091.802385315696,
+       "late": 56
+      },
+      {
+       "window_s": [
+        491.0,
+        521.0
+       ],
+       "host": 22,
+       "excess_MB": 7358.7317755588,
+       "late": 58
+      },
+      {
+       "window_s": [
+        602.5,
+        612.5
+       ],
+       "host": 29,
+       "excess_MB": 1058.0745178188142,
+       "late": 9
+      },
+      {
+       "window_s": [
+        738.5,
+        748.5
+       ],
+       "host": 41,
+       "excess_MB": 408.98869898113344,
+       "late": 4
+      },
+      {
+       "window_s": [
+        874.5,
+        879.5
+       ],
+       "host": 11,
+       "excess_MB": 656.3748426549619,
+       "late": 6
+      },
+      {
+       "window_s": [
+        918.5,
+        923.5
+       ],
+       "host": 30,
+       "excess_MB": 263.92158103286386,
+       "late": 3
+      },
+      {
+       "window_s": [
+        1010.5,
+        1020.5
+       ],
+       "host": 12,
+       "excess_MB": 1553.3251558612258,
+       "late": 13
+      },
+      {
+       "window_s": [
+        1132.5,
+        1142.5
+       ],
+       "host": 29,
+       "excess_MB": 2329.4943156197446,
+       "late": 19
+      }
+     ],
+     "selected_count": 19,
+     "mean_hottest_GB_s": 5.833160934835859,
+     "fifo_p99_s": 2.8248830801760505,
+     "fifo_late_fraction": 0.2256164451868658
+    },
+    {
+     "seed": 49102,
+     "parents": 161143,
+     "lambda": 90.0,
+     "late_lower_bound": 464,
+     "p99_limit": 1611,
+     "rules_out_p99_le_1s": false,
+     "overloaded_windows": 444,
+     "selected": [
+      {
+       "window_s": [
+        32.5,
+        52.5
+       ],
+       "host": 12,
+       "excess_MB": 4902.666745193677,
+       "late": 39
+      },
+      {
+       "window_s": [
+        85.0,
+        115.0
+       ],
+       "host": 5,
+       "excess_MB": 3442.0627442587875,
+       "late": 27
+      },
+      {
+       "window_s": [
+        432.5,
+        462.5
+       ],
+       "host": 36,
+       "excess_MB": 4651.4518340839595,
+       "late": 37
+      },
+      {
+       "window_s": [
+        675.0,
+        705.0
+       ],
+       "host": 2,
+       "excess_MB": 0.6996082089161051,
+       "late": 1
+      },
+      {
+       "window_s": [
+        712.0,
+        732.0
+       ],
+       "host": 10,
+       "excess_MB": 7291.48159773409,
+       "late": 57
+      },
+      {
+       "window_s": [
+        849.0,
+        869.0
+       ],
+       "host": 1,
+       "excess_MB": 1864.4278782053493,
+       "late": 15
+      },
+      {
+       "window_s": [
+        924.0,
+        934.0
+       ],
+       "host": 10,
+       "excess_MB": 2734.156665415248,
+       "late": 22
+      },
+      {
+       "window_s": [
+        1073.5,
+        1093.5
+       ],
+       "host": 28,
+       "excess_MB": 3085.898152724381,
+       "late": 25
+      },
+      {
+       "window_s": [
+        1108.5,
+        1128.5
+       ],
+       "host": 23,
+       "excess_MB": 425.37578584642955,
+       "late": 4
+      },
+      {
+       "window_s": [
+        1134.0,
+        1164.0
+       ],
+       "host": 4,
+       "excess_MB": 1739.7801422184282,
+       "late": 14
+      },
+      {
+       "window_s": [
+        1171.5,
+        1201.5
+       ],
+       "host": 28,
+       "excess_MB": 3656.014142875411,
+       "late": 29
+      },
+      {
+       "window_s": [
+        1530.0,
+        1560.0
+       ],
+       "host": 8,
+       "excess_MB": 1589.1873610427272,
+       "late": 13
+      }
+     ],
+     "selected_count": 17,
+     "mean_hottest_GB_s": 5.858775026887764,
+     "fifo_p99_s": 2.8985249577231116,
+     "fifo_late_fraction": 0.3533817789168627
+    },
+    {
+     "seed": 49103,
+     "parents": 162664,
+     "lambda": 90.0,
+     "late_lower_bound": 723,
+     "p99_limit": 1626,
+     "rules_out_p99_le_1s": false,
+     "overloaded_windows": 785,
+     "selected": [
+      {
+       "window_s": [
+        92.0,
+        122.0
+       ],
+       "host": 28,
+       "excess_MB": 3382.058251335175,
+       "late": 27
+      },
+      {
+       "window_s": [
+        129.5,
+        139.5
+       ],
+       "host": 2,
+       "excess_MB": 143.52166507883783,
+       "late": 2
+      },
+      {
+       "window_s": [
+        147.5,
+        177.5
+       ],
+       "host": 16,
+       "excess_MB": 7868.226195766993,
+       "late": 62
+      },
+      {
+       "window_s": [
+        254.5,
+        264.5
+       ],
+       "host": 10,
+       "excess_MB": 1565.2740070780123,
+       "late": 13
+      },
+      {
+       "window_s": [
+        310.5,
+        330.5
+       ],
+       "host": 12,
+       "excess_MB": 2342.515546600406,
+       "late": 19
+      },
+      {
+       "window_s": [
+        616.5,
+        621.5
+       ],
+       "host": 1,
+       "excess_MB": 132.8744318734502,
+       "late": 2
+      },
+      {
+       "window_s": [
+        642.5,
+        662.5
+       ],
+       "host": 13,
+       "excess_MB": 4512.310373107761,
+       "late": 36
+      },
+      {
+       "window_s": [
+        715.0,
+        725.0
+       ],
+       "host": 32,
+       "excess_MB": 2490.618469481241,
+       "late": 20
+      },
+      {
+       "window_s": [
+        743.0,
+        753.0
+       ],
+       "host": 16,
+       "excess_MB": 1694.3950983456984,
+       "late": 14
+      },
+      {
+       "window_s": [
+        844.5,
+        874.5
+       ],
+       "host": 28,
+       "excess_MB": 14568.742240877911,
+       "late": 114
+      },
+      {
+       "window_s": [
+        912.0,
+        942.0
+       ],
+       "host": 11,
+       "excess_MB": 9202.656246662395,
+       "late": 72
+      },
+      {
+       "window_s": [
+        998.0,
+        1028.0
+       ],
+       "host": 38,
+       "excess_MB": 5271.73156688861,
+       "late": 42
+      }
+     ],
+     "selected_count": 24,
+     "mean_hottest_GB_s": 5.914080247941009,
+     "fifo_p99_s": 3.4557496944269133,
+     "fifo_late_fraction": 0.4451630354595977
+    },
+    {
+     "seed": 49104,
+     "parents": 161989,
+     "lambda": 90.0,
+     "late_lower_bound": 548,
+     "p99_limit": 1619,
+     "rules_out_p99_le_1s": false,
+     "overloaded_windows": 570,
+     "selected": [
+      {
+       "window_s": [
+        27.0,
+        37.0
+       ],
+       "host": 31,
+       "excess_MB": 131.31257694067725,
+       "late": 2
+      },
+      {
+       "window_s": [
+        52.0,
+        82.0
+       ],
+       "host": 28,
+       "excess_MB": 6714.309880075472,
+       "late": 53
+      },
+      {
+       "window_s": [
+        118.5,
+        128.5
+       ],
+       "host": 20,
+       "excess_MB": 1303.5804477623506,
+       "late": 11
+      },
+      {
+       "window_s": [
+        246.5,
+        266.5
+       ],
+       "host": 28,
+       "excess_MB": 5798.4905164709735,
+       "late": 46
+      },
+      {
+       "window_s": [
+        294.0,
+        324.0
+       ],
+       "host": 31,
+       "excess_MB": 6958.5392182424985,
+       "late": 55
+      },
+      {
+       "window_s": [
+        333.5,
+        343.5
+       ],
+       "host": 29,
+       "excess_MB": 2204.4652210423733,
+       "late": 18
+      },
+      {
+       "window_s": [
+        360.5,
+        380.5
+       ],
+       "host": 23,
+       "excess_MB": 1770.8458171260636,
+       "late": 14
+      },
+      {
+       "window_s": [
+        420.0,
+        430.0
+       ],
+       "host": 9,
+       "excess_MB": 147.7389067443466,
+       "late": 2
+      },
+      {
+       "window_s": [
+        515.0,
+        535.0
+       ],
+       "host": 2,
+       "excess_MB": 1883.0173249246232,
+       "late": 15
+      },
+      {
+       "window_s": [
+        560.5,
+        580.5
+       ],
+       "host": 14,
+       "excess_MB": 3491.706012809122,
+       "late": 28
+      },
+      {
+       "window_s": [
+        646.5,
+        676.5
+       ],
+       "host": 10,
+       "excess_MB": 2651.575875578161,
+       "late": 21
+      },
+      {
+       "window_s": [
+        740.0,
+        760.0
+       ],
+       "host": 10,
+       "excess_MB": 5673.915789867398,
+       "late": 45
+      }
+     ],
+     "selected_count": 24,
+     "mean_hottest_GB_s": 5.889595786607894,
+     "fifo_p99_s": 2.625265433022605,
+     "fifo_late_fraction": 0.3568699109198773
+    },
+    {
+     "seed": 49105,
+     "parents": 161341,
+     "lambda": 90.0,
+     "late_lower_bound": 706,
+     "p99_limit": 1613,
+     "rules_out_p99_le_1s": false,
+     "overloaded_windows": 790,
+     "selected": [
+      {
+       "window_s": [
+        57.0,
+        67.0
+       ],
+       "host": 17,
+       "excess_MB": 1302.4354961189265,
+       "late": 11
+      },
+      {
+       "window_s": [
+        108.0,
+        118.0
+       ],
+       "host": 17,
+       "excess_MB": 661.7662841305112,
+       "late": 6
+      },
+      {
+       "window_s": [
+        254.0,
+        274.0
+       ],
+       "host": 29,
+       "excess_MB": 8748.431994223034,
+       "late": 69
+      },
+      {
+       "window_s": [
+        307.0,
+        327.0
+       ],
+       "host": 3,
+       "excess_MB": 2565.6043021114297,
+       "late": 20
+      },
+      {
+       "window_s": [
+        423.0,
+        443.0
+       ],
+       "host": 28,
+       "excess_MB": 10138.046281458148,
+       "late": 80
+      },
+      {
+       "window_s": [
+        458.0,
+        468.0
+       ],
+       "host": 1,
+       "excess_MB": 794.0737376409032,
+       "late": 6
+      },
+      {
+       "window_s": [
+        494.5,
+        504.5
+       ],
+       "host": 34,
+       "excess_MB": 1288.2037407331952,
+       "late": 11
+      },
+      {
+       "window_s": [
+        548.0,
+        568.0
+       ],
+       "host": 10,
+       "excess_MB": 8775.74992718507,
+       "late": 69
+      },
+      {
+       "window_s": [
+        663.0,
+        693.0
+       ],
+       "host": 35,
+       "excess_MB": 5273.13731390117,
+       "late": 42
+      },
+      {
+       "window_s": [
+        754.5,
+        774.5
+       ],
+       "host": 25,
+       "excess_MB": 1338.0802548166157,
+       "late": 11
+      },
+      {
+       "window_s": [
+        781.0,
+        801.0
+       ],
+       "host": 1,
+       "excess_MB": 167.76603073239258,
+       "late": 2
+      },
+      {
+       "window_s": [
+        825.5,
+        855.5
+       ],
+       "host": 20,
+       "excess_MB": 4408.707809030097,
+       "late": 35
+      }
+     ],
+     "selected_count": 23,
+     "mean_hottest_GB_s": 5.865931560327556,
+     "fifo_p99_s": 3.3360892426946975,
+     "fifo_late_fraction": 0.36983779696419383
+    }
+   ],
+   "seeds_ruling_out": 0,
+   "seeds_positive_bound": 5
+  },
+  "75 Q | spread lost 10": {
+   "seeds": [
+    {
+     "seed": 49101,
+     "parents": 160436,
+     "lambda": 90.0,
+     "late_lower_bound": 441,
+     "p99_limit": 1604,
+     "rules_out_p99_le_1s": false,
+     "overloaded_windows": 496,
+     "selected": [
+      {
+       "window_s": [
+        95.5,
+        100.5
+       ],
+       "host": 0,
+       "excess_MB": 676.1096779620813,
+       "late": 6
+      },
+      {
+       "window_s": [
+        141.0,
+        171.0
+       ],
+       "host": 0,
+       "excess_MB": 135.81743864116146,
+       "late": 2
+      },
+      {
+       "window_s": [
+        212.5,
+        242.5
+       ],
+       "host": 3,
+       "excess_MB": 856.0993534086543,
+       "late": 7
+      },
+      {
+       "window_s": [
+        275.0,
+        295.0
+       ],
+       "host": 28,
+       "excess_MB": 5190.668377560804,
+       "late": 41
+      },
+      {
+       "window_s": [
+        379.5,
+        409.5
+       ],
+       "host": 20,
+       "excess_MB": 7099.782500501786,
+       "late": 56
+      },
+      {
+       "window_s": [
+        491.0,
+        521.0
+       ],
+       "host": 22,
+       "excess_MB": 7355.011545164663,
+       "late": 58
+      },
+      {
+       "window_s": [
+        602.5,
+        612.5
+       ],
+       "host": 23,
+       "excess_MB": 1051.7486554285263,
+       "late": 9
+      },
+      {
+       "window_s": [
+        738.5,
+        748.5
+       ],
+       "host": 35,
+       "excess_MB": 387.44812299469675,
+       "late": 4
+      },
+      {
+       "window_s": [
+        874.5,
+        879.5
+       ],
+       "host": 11,
+       "excess_MB": 652.3634634478785,
+       "late": 6
+      },
+      {
+       "window_s": [
+        918.5,
+        923.5
+       ],
+       "host": 30,
+       "excess_MB": 266.73307549756873,
+       "late": 3
+      },
+      {
+       "window_s": [
+        1010.5,
+        1020.5
+       ],
+       "host": 12,
+       "excess_MB": 1556.839523925576,
+       "late": 13
+      },
+      {
+       "window_s": [
+        1132.5,
+        1142.5
+       ],
+       "host": 25,
+       "excess_MB": 2351.034891611769,
+       "late": 19
+      }
+     ],
+     "selected_count": 20,
+     "mean_hottest_GB_s": 5.833126181641778
+    },
+    {
+     "seed": 49102,
+     "parents": 161143,
+     "lambda": 90.0,
+     "late_lower_bound": 463,
+     "p99_limit": 1611,
+     "rules_out_p99_le_1s": false,
+     "overloaded_windows": 444,
+     "selected": [
+      {
+       "window_s": [
+        32.5,
+        52.5
+       ],
+       "host": 12,
+       "excess_MB": 4907.3809979931875,
+       "late": 39
+      },
+      {
+       "window_s": [
+        85.0,
+        115.0
+       ],
+       "host": 5,
+       "excess_MB": 3451.6595490847553,
+       "late": 27
+      },
+      {
+       "window_s": [
+        432.5,
+        462.5
+       ],
+       "host": 36,
+       "excess_MB": 4644.423098102408,
+       "late": 37
+      },
+      {
+       "window_s": [
+        675.0,
+        705.0
+       ],
+       "host": 0,
+       "excess_MB": 26.003057483220488,
+       "late": 1
+      },
+      {
+       "window_s": [
+        712.0,
+        732.0
+       ],
+       "host": 11,
+       "excess_MB": 7226.114352937746,
+       "late": 57
+      },
+      {
+       "window_s": [
+        849.0,
+        869.0
+       ],
+       "host": 1,
+       "excess_MB": 1859.8224957819618,
+       "late": 15
+      },
+      {
+       "window_s": [
+        924.0,
+        934.0
+       ],
+       "host": 12,
+       "excess_MB": 2727.5822974223943,
+       "late": 22
+      },
+      {
+       "window_s": [
+        1073.5,
+        1093.5
+       ],
+       "host": 0,
+       "excess_MB": 3069.689416861392,
+       "late": 24
+      },
+      {
+       "window_s": [
+        1108.5,
+        1128.5
+       ],
+       "host": 23,
+       "excess_MB": 417.89268181564483,
+       "late": 4
+      },
+      {
+       "window_s": [
+        1134.0,
+        1164.0
+       ],
+       "host": 4,
+       "excess_MB": 1730.590698199888,
+       "late": 14
+      },
+      {
+       "window_s": [
+        1171.5,
+        1201.5
+       ],
+       "host": 24,
+       "excess_MB": 3668.914373240858,
+       "late": 29
+      },
+      {
+       "window_s": [
+        1530.0,
+        1560.0
+       ],
+       "host": 11,
+       "excess_MB": 1584.4731088860617,
+       "late": 13
+      }
+     ],
+     "selected_count": 17,
+     "mean_hottest_GB_s": 5.8588026369766
+    },
+    {
+     "seed": 49103,
+     "parents": 162664,
+     "lambda": 90.0,
+     "late_lower_bound": 721,
+     "p99_limit": 1626,
+     "rules_out_p99_le_1s": false,
+     "overloaded_windows": 787,
+     "selected": [
+      {
+       "window_s": [
+        92.0,
+        122.0
+       ],
+       "host": 28,
+       "excess_MB": 3395.4128496852445,
+       "late": 27
+      },
+      {
+       "window_s": [
+        129.5,
+        139.5
+       ],
+       "host": 2,
+       "excess_MB": 136.8086448077711,
+       "late": 2
+      },
+      {
+       "window_s": [
+        147.5,
+        177.5
+       ],
+       "host": 16,
+       "excess_MB": 7862.603341583545,
+       "late": 62
+      },
+      {
+       "window_s": [
+        254.5,
+        264.5
+       ],
+       "host": 12,
+       "excess_MB": 1565.7710182789533,
+       "late": 13
+      },
+      {
+       "window_s": [
+        310.5,
+        330.5
+       ],
+       "host": 12,
+       "excess_MB": 2335.941178601266,
+       "late": 19
+      },
+      {
+       "window_s": [
+        616.5,
+        621.5
+       ],
+       "host": 1,
+       "excess_MB": 135.62662404353418,
+       "late": 2
+      },
+      {
+       "window_s": [
+        642.5,
+        662.5
+       ],
+       "host": 13,
+       "excess_MB": 4513.0132467292915,
+       "late": 36
+      },
+      {
+       "window_s": [
+        715.0,
+        725.0
+       ],
+       "host": 23,
+       "excess_MB": 2487.104101474633,
+       "late": 20
+      },
+      {
+       "window_s": [
+        743.0,
+        753.0
+       ],
+       "host": 16,
+       "excess_MB": 1694.0659753656062,
+       "late": 14
+      },
+      {
+       "window_s": [
+        844.5,
+        874.5
+       ],
+       "host": 28,
+       "excess_MB": 14548.358906779702,
+       "late": 114
+      },
+      {
+       "window_s": [
+        912.0,
+        942.0
+       ],
+       "host": 11,
+       "excess_MB": 9207.824867449439,
+       "late": 72
+      },
+      {
+       "window_s": [
+        998.0,
+        1028.0
+       ],
+       "host": 11,
+       "excess_MB": 5207.770069533234,
+       "late": 41
+      }
+     ],
+     "selected_count": 24,
+     "mean_hottest_GB_s": 5.914078043087387
+    },
+    {
+     "seed": 49104,
+     "parents": 161989,
+     "lambda": 90.0,
+     "late_lower_bound": 547,
+     "p99_limit": 1619,
+     "rules_out_p99_le_1s": false,
+     "overloaded_windows": 571,
+     "selected": [
+      {
+       "window_s": [
+        21.5,
+        31.5
+       ],
+       "host": 28,
+       "excess_MB": 132.27568747770363,
+       "late": 2
+      },
+      {
+       "window_s": [
+        52.0,
+        82.0
+       ],
+       "host": 35,
+       "excess_MB": 6692.769304077336,
+       "late": 53
+      },
+      {
+       "window_s": [
+        118.5,
+        128.5
+       ],
+       "host": 20,
+       "excess_MB": 1299.817574166448,
+       "late": 11
+      },
+      {
+       "window_s": [
+        246.5,
+        266.5
+       ],
+       "host": 28,
+       "excess_MB": 5814.202241237795,
+       "late": 46
+      },
+      {
+       "window_s": [
+        294.0,
+        324.0
+       ],
+       "host": 36,
+       "excess_MB": 6955.727723841822,
+       "late": 55
+      },
+      {
+       "window_s": [
+        333.5,
+        343.5
+       ],
+       "host": 29,
+       "excess_MB": 2206.573841826641,
+       "late": 18
+      },
+      {
+       "window_s": [
+        360.5,
+        380.5
+       ],
+       "host": 23,
+       "excess_MB": 1771.0943227281637,
+       "late": 14
+      },
+      {
+       "window_s": [
+        420.0,
+        430.0
+       ],
+       "host": 9,
+       "excess_MB": 147.49040114317768,
+       "late": 2
+      },
+      {
+       "window_s": [
+        515.0,
+        535.0
+       ],
+       "host": 0,
+       "excess_MB": 1884.8347966996678,
+       "late": 15
+      },
+      {
+       "window_s": [
+        560.5,
+        580.5
+       ],
+       "host": 34,
+       "excess_MB": 3514.1979677644736,
+       "late": 28
+      },
+      {
+       "window_s": [
+        646.5,
+        676.5
+       ],
+       "host": 11,
+       "excess_MB": 2620.6494371891135,
+       "late": 21
+      },
+      {
+       "window_s": [
+        740.0,
+        760.0
+       ],
+       "host": 14,
+       "excess_MB": 5661.058202668095,
+       "late": 45
+      }
+     ],
+     "selected_count": 24,
+     "mean_hottest_GB_s": 5.889642782910195
+    },
+    {
+     "seed": 49105,
+     "parents": 161341,
+     "lambda": 90.0,
+     "late_lower_bound": 707,
+     "p99_limit": 1613,
+     "rules_out_p99_le_1s": false,
+     "overloaded_windows": 789,
+     "selected": [
+      {
+       "window_s": [
+        57.0,
+        67.0
+       ],
+       "host": 12,
+       "excess_MB": 1294.8324833680736,
+       "late": 11
+      },
+      {
+       "window_s": [
+        108.0,
+        118.0
+       ],
+       "host": 17,
+       "excess_MB": 662.4691577359772,
+       "late": 6
+      },
+      {
+       "window_s": [
+        254.0,
+        274.0
+       ],
+       "host": 37,
+       "excess_MB": 8707.665325426846,
+       "late": 69
+      },
+      {
+       "window_s": [
+        307.0,
+        327.0
+       ],
+       "host": 35,
+       "excess_MB": 2577.553153410871,
+       "late": 21
+      },
+      {
+       "window_s": [
+        423.0,
+        443.0
+       ],
+       "host": 29,
+       "excess_MB": 10150.946512139779,
+       "late": 80
+      },
+      {
+       "window_s": [
+        458.0,
+        468.0
+       ],
+       "host": 0,
+       "excess_MB": 757.1609237785492,
+       "late": 6
+      },
+      {
+       "window_s": [
+        494.5,
+        504.5
+       ],
+       "host": 34,
+       "excess_MB": 1289.1551199274902,
+       "late": 11
+      },
+      {
+       "window_s": [
+        548.0,
+        568.0
+       ],
+       "host": 11,
+       "excess_MB": 8794.933376793753,
+       "late": 69
+      },
+      {
+       "window_s": [
+        663.0,
+        693.0
+       ],
+       "host": 13,
+       "excess_MB": 5303.360879072415,
+       "late": 42
+      },
+      {
+       "window_s": [
+        754.5,
+        774.5
+       ],
+       "host": 23,
+       "excess_MB": 1335.7657716147846,
+       "late": 11
+      },
+      {
+       "window_s": [
+        781.0,
+        801.0
+       ],
+       "host": 0,
+       "excess_MB": 230.19611202379306,
+       "late": 2
+      },
+      {
+       "window_s": [
+        825.5,
+        855.5
+       ],
+       "host": 20,
+       "excess_MB": 4409.162176863264,
+       "late": 35
+      }
+     ],
+     "selected_count": 23,
+     "mean_hottest_GB_s": 5.86599794283154
+    }
+   ],
+   "seeds_ruling_out": 0,
+   "seeds_positive_bound": 5
+  },
+  "75 Q | spread lost 23": {
+   "seeds": [
+    {
+     "seed": 49101,
+     "parents": 160436,
+     "lambda": 90.0,
+     "late_lower_bound": 440,
+     "p99_limit": 1604,
+     "rules_out_p99_le_1s": false,
+     "overloaded_windows": 496,
+     "selected": [
+      {
+       "window_s": [
+        95.5,
+        100.5
+       ],
+       "host": 0,
+       "excess_MB": 663.4153099689128,
+       "late": 6
+      },
+      {
+       "window_s": [
+        141.0,
+        171.0
+       ],
+       "host": 0,
+       "excess_MB": 141.89479547544963,
+       "late": 2
+      },
+      {
+       "window_s": [
+        212.5,
+        242.5
+       ],
+       "host": 3,
+       "excess_MB": 861.9708478700823,
+       "late": 7
+      },
+      {
+       "window_s": [
+        275.0,
+        295.0
+       ],
+       "host": 28,
+       "excess_MB": 5197.983914912654,
+       "late": 41
+      },
+      {
+       "window_s": [
+        379.5,
+        409.5
+       ],
+       "host": 9,
+       "excess_MB": 7070.019583093249,
+       "late": 56
+      },
+      {
+       "window_s": [
+        491.0,
+        521.0
+       ],
+       "host": 9,
+       "excess_MB": 7355.46995800232,
+       "late": 58
+      },
+      {
+       "window_s": [
+        602.5,
+        612.5
+       ],
+       "host": 29,
+       "excess_MB": 1062.4231495728968,
+       "late": 9
+      },
+      {
+       "window_s": [
+        738.5,
+        748.5
+       ],
+       "host": 41,
+       "excess_MB": 415.9231019296167,
+       "late": 4
+      },
+      {
+       "window_s": [
+        874.5,
+        879.5
+       ],
+       "host": 11,
+       "excess_MB": 659.9529819876584,
+       "late": 6
+      },
+      {
+       "window_s": [
+        918.5,
+        923.5
+       ],
+       "host": 30,
+       "excess_MB": 271.59277110767306,
+       "late": 3
+      },
+      {
+       "window_s": [
+        1010.5,
+        1020.5
+       ],
+       "host": 8,
+       "excess_MB": 1563.1653862357703,
+       "late": 13
+      },
+      {
+       "window_s": [
+        1132.5,
+        1142.5
+       ],
+       "host": 29,
+       "excess_MB": 2330.565912170393,
+       "late": 19
+      }
+     ],
+     "selected_count": 19,
+     "mean_hottest_GB_s": 5.833161187264437
+    },
+    {
+     "seed": 49102,
+     "parents": 161143,
+     "lambda": 90.0,
+     "late_lower_bound": 464,
+     "p99_limit": 1611,
+     "rules_out_p99_le_1s": false,
+     "overloaded_windows": 443,
+     "selected": [
+      {
+       "window_s": [
+        32.5,
+        52.5
+       ],
+       "host": 12,
+       "excess_MB": 4895.3495319250505,
+       "late": 39
+      },
+      {
+       "window_s": [
+        85.0,
+        115.0
+       ],
+       "host": 2,
+       "excess_MB": 3438.3049506339285,
+       "late": 27
+      },
+      {
+       "window_s": [
+        432.5,
+        462.5
+       ],
+       "host": 36,
+       "excess_MB": 4657.805763265374,
+       "late": 37
+      },
+      {
+       "window_s": [
+        675.0,
+        705.0
+       ],
+       "host": 0,
+       "excess_MB": 41.71478211406896,
+       "late": 1
+      },
+      {
+       "window_s": [
+        712.0,
+        732.0
+       ],
+       "host": 8,
+       "excess_MB": 7208.2940071270505,
+       "late": 57
+      },
+      {
+       "window_s": [
+        849.0,
+        869.0
+       ],
+       "host": 1,
+       "excess_MB": 1868.3966144660817,
+       "late": 15
+      },
+      {
+       "window_s": [
+        924.0,
+        934.0
+       ],
+       "host": 8,
+       "excess_MB": 2723.862066938385,
+       "late": 22
+      },
+      {
+       "window_s": [
+        1073.5,
+        1093.5
+       ],
+       "host": 0,
+       "excess_MB": 3081.9294166741274,
+       "late": 24
+      },
+      {
+       "window_s": [
+        1108.5,
+        1128.5
+       ],
+       "host": 24,
+       "excess_MB": 439.3547406212219,
+       "late": 4
+      },
+      {
+       "window_s": [
+        1134.0,
+        1164.0
+       ],
+       "host": 4,
+       "excess_MB": 1736.0599123798256,
+       "late": 14
+      },
+      {
+       "window_s": [
+        1171.5,
+        1201.5
+       ],
+       "host": 28,
+       "excess_MB": 3655.3471565571726,
+       "late": 29
+      },
+      {
+       "window_s": [
+        1530.0,
+        1560.0
+       ],
+       "host": 8,
+       "excess_MB": 1569.9612695312396,
+       "late": 13
+      }
+     ],
+     "selected_count": 17,
+     "mean_hottest_GB_s": 5.858792317245347
+    },
+    {
+     "seed": 49103,
+     "parents": 162664,
+     "lambda": 90.0,
+     "late_lower_bound": 721,
+     "p99_limit": 1626,
+     "rules_out_p99_le_1s": false,
+     "overloaded_windows": 786,
+     "selected": [
+      {
+       "window_s": [
+        92.0,
+        122.0
+       ],
+       "host": 28,
+       "excess_MB": 3400.825454719473,
+       "late": 27
+      },
+      {
+       "window_s": [
+        129.5,
+        139.5
+       ],
+       "host": 2,
+       "excess_MB": 139.16577118761944,
+       "late": 2
+      },
+      {
+       "window_s": [
+        147.5,
+        177.5
+       ],
+       "host": 8,
+       "excess_MB": 7832.585639225095,
+       "late": 62
+      },
+      {
+       "window_s": [
+        254.5,
+        264.5
+       ],
+       "host": 10,
+       "excess_MB": 1568.6620128002205,
+       "late": 13
+      },
+      {
+       "window_s": [
+        310.5,
+        330.5
+       ],
+       "host": 12,
+       "excess_MB": 2346.422524236988,
+       "late": 19
+      },
+      {
+       "window_s": [
+        616.5,
+        621.5
+       ],
+       "host": 1,
+       "excess_MB": 135.93443187459707,
+       "late": 2
+      },
+      {
+       "window_s": [
+        642.5,
+        662.5
+       ],
+       "host": 13,
+       "excess_MB": 4516.23522700409,
+       "late": 36
+      },
+      {
+       "window_s": [
+        715.0,
+        725.0
+       ],
+       "host": 32,
+       "excess_MB": 2492.3918223676137,
+       "late": 20
+      },
+      {
+       "window_s": [
+        743.0,
+        753.0
+       ],
+       "host": 8,
+       "excess_MB": 1708.826320879925,
+       "late": 14
+      },
+      {
+       "window_s": [
+        844.5,
+        874.5
+       ],
+       "host": 28,
+       "excess_MB": 14550.8650491601,
+       "late": 114
+      },
+      {
+       "window_s": [
+        912.0,
+        942.0
+       ],
+       "host": 8,
+       "excess_MB": 9119.71716156898,
+       "late": 72
+      },
+      {
+       "window_s": [
+        998.0,
+        1028.0
+       ],
+       "host": 0,
+       "excess_MB": 5232.370645239558,
+       "late": 41
+      }
+     ],
+     "selected_count": 23,
+     "mean_hottest_GB_s": 5.914045356686505
+    },
+    {
+     "seed": 49104,
+     "parents": 161989,
+     "lambda": 90.0,
+     "late_lower_bound": 544,
+     "p99_limit": 1619,
+     "rules_out_p99_le_1s": false,
+     "overloaded_windows": 570,
+     "selected": [
+      {
+       "window_s": [
+        27.0,
+        37.0
+       ],
+       "host": 31,
+       "excess_MB": 135.6690294465682,
+       "late": 2
+      },
+      {
+       "window_s": [
+        52.0,
+        82.0
+       ],
+       "host": 9,
+       "excess_MB": 6565.6976944905855,
+       "late": 52
+      },
+      {
+       "window_s": [
+        118.5,
+        128.5
+       ],
+       "host": 15,
+       "excess_MB": 1286.9173437792317,
+       "late": 11
+      },
+      {
+       "window_s": [
+        246.5,
+        266.5
+       ],
+       "host": 28,
+       "excess_MB": 5816.59207704668,
+       "late": 46
+      },
+      {
+       "window_s": [
+        294.0,
+        324.0
+       ],
+       "host": 9,
+       "excess_MB": 6816.0043894539485,
+       "late": 54
+      },
+      {
+       "window_s": [
+        333.5,
+        343.5
+       ],
+       "host": 29,
+       "excess_MB": 2213.2695444213746,
+       "late": 18
+      },
+      {
+       "window_s": [
+        360.5,
+        380.5
+       ],
+       "host": 24,
+       "excess_MB": 1790.458933321856,
+       "late": 14
+      },
+      {
+       "window_s": [
+        420.0,
+        430.0
+       ],
+       "host": 9,
+       "excess_MB": 138.10453856594404,
+       "late": 2
+      },
+      {
+       "window_s": [
+        515.0,
+        535.0
+       ],
+       "host": 0,
+       "excess_MB": 1904.1035325922085,
+       "late": 15
+      },
+      {
+       "window_s": [
+        560.5,
+        580.5
+       ],
+       "host": 8,
+       "excess_MB": 3488.6460125695567,
+       "late": 28
+      },
+      {
+       "window_s": [
+        646.5,
+        676.5
+       ],
+       "host": 5,
+       "excess_MB": 2629.0839200137243,
+       "late": 21
+      },
+      {
+       "window_s": [
+        740.0,
+        760.0
+       ],
+       "host": 8,
+       "excess_MB": 5674.618663277985,
+       "late": 45
+      }
+     ],
+     "selected_count": 24,
+     "mean_hottest_GB_s": 5.889666756056141
+    },
+    {
+     "seed": 49105,
+     "parents": 161341,
+     "lambda": 90.0,
+     "late_lower_bound": 706,
+     "p99_limit": 1613,
+     "rules_out_p99_le_1s": false,
+     "overloaded_windows": 788,
+     "selected": [
+      {
+       "window_s": [
+        57.0,
+        67.0
+       ],
+       "host": 7,
+       "excess_MB": 1312.4043233644431,
+       "late": 11
+      },
+      {
+       "window_s": [
+        108.0,
+        118.0
+       ],
+       "host": 17,
+       "excess_MB": 659.5438995675519,
+       "late": 6
+      },
+      {
+       "window_s": [
+        254.0,
+        274.0
+       ],
+       "host": 6,
+       "excess_MB": 8715.148429424335,
+       "late": 68
+      },
+      {
+       "window_s": [
+        307.0,
+        327.0
+       ],
+       "host": 0,
+       "excess_MB": 2588.096257405084,
+       "late": 20
+      },
+      {
+       "window_s": [
+        423.0,
+        443.0
+       ],
+       "host": 9,
+       "excess_MB": 10008.411683074857,
+       "late": 79
+      },
+      {
+       "window_s": [
+        458.0,
+        468.0
+       ],
+       "host": 1,
+       "excess_MB": 794.0737376450942,
+       "late": 7
+      },
+      {
+       "window_s": [
+        494.5,
+        504.5
+       ],
+       "host": 35,
+       "excess_MB": 1292.5927811423437,
+       "late": 11
+      },
+      {
+       "window_s": [
+        548.0,
+        568.0
+       ],
+       "host": 15,
+       "excess_MB": 8838.25602217098,
+       "late": 70
+      },
+      {
+       "window_s": [
+        663.0,
+        693.0
+       ],
+       "host": 13,
+       "excess_MB": 5294.450106432582,
+       "late": 42
+      },
+      {
+       "window_s": [
+        754.5,
+        774.5
+       ],
+       "host": 25,
+       "excess_MB": 1333.132086507705,
+       "late": 11
+      },
+      {
+       "window_s": [
+        781.0,
+        801.0
+       ],
+       "host": 0,
+       "excess_MB": 234.1648478523919,
+       "late": 2
+      },
+      {
+       "window_s": [
+        825.5,
+        855.5
+       ],
+       "host": 20,
+       "excess_MB": 4398.64825641187,
+       "late": 35
+      }
+     ],
+     "selected_count": 23,
+     "mean_hottest_GB_s": 5.865968518365609
+    }
+   ],
+   "seeds_ruling_out": 0,
+   "seeds_positive_bound": 5
+  }
+ },
+ "forecasts": {
+  "27C-F30": 5,
+  "27C-F31": 0,
+  "27C-F32": 0,
+  "27C-F33": 2.8985249577231116
+ }
+}

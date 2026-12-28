@@ -19,6 +19,26 @@
    "issue": "rescored I0, truncated stable I3 and the 27B shadow all cover exactly 217,847 H slots",
    "fix": "none: verified independently (222 rows differ, 32 H hits on each side)",
    "outcome_seen": true
+  },
+  {
+   "what": "E55 blind held-out routes, dev",
+   "issue": "one dev query (index 6628) has no line in the archived q.route of shards 11 and 12, so the first held-out pass refused the set",
+   "fix": "the archived e31_reqs convention is kept: an unrepresented query keeps the explicit empty route and the default budget 4 (no domain); logged in routes/dev.json as unrepresented [[11, 6628], [12, 6628]]; budgets of every other query match the archive (0 mismatches)",
+   "when": "before any dev retrieval or judgment",
+   "outcome_seen": false
+  },
+  {
+   "what": "E54 job A",
+   "issue": "I3 misses its price gate on the load cohort: paid 1.0229 and Rust 1.0238 against the registered 1.020 (measure cohort passes at 1.0141 / 1.0146; reads and p99 pass)",
+   "fix": "none: limits are not adjusted after timing; I3 is closed for E55 and every later set, its W3 stays diagnostic only",
+   "when": "after both jobs ended, before t2kval",
+   "outcome_seen": true
+  },
+  {
+   "what": "E54 runner hardware",
+   "issue": "job A ran on AMD EPYC 9V74, job B on Intel Xeon Platinum 8573C (no runner selection, as registered); absolute ms differ between jobs (R3 rust 9.8 vs 12.7 ms)",
+   "fix": "none: every gate is a within-job paired ratio; no cross-job absolute comparison is made",
+   "outcome_seen": true
   }
  ]
 }

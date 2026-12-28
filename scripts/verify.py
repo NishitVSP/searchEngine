@@ -711,6 +711,36 @@ def checks_27b():
     return ok
 
 
+def checks_27c():
+    """27C (REGISTRY-27C.md): the E56 deadline-certificate fixtures (brute force on 600 tiny cases), the E54 pair gate,
+    and the committed 27C aggregates recomputed with their negative mutations (python/test_e27c.py). Standard library."""
+    import io
+    import contextlib
+    sys.path.insert(0, str(ROOT / "python")); sys.path.insert(0, str(ROOT))
+    ok = True
+    try:
+        import e56_disk as D
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            D.test()
+        import test_e54 as T54
+        T54.test_cost27c(); T54.test_pair_gate_refuses_malformed()
+        ok &= check("27C E56 certificate fixtures and E54 pair gate", True)
+    except Exception as e:  # noqa: BLE001
+        ok &= check("27C E56 / E54 fixtures", False, error=repr(e)[:300])
+    try:
+        import test_e27c as T
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            good = T.main()
+        ok &= check("27C: aggregates recomputed (E53 gates and parity, training judgment, E54 prices, E56 certificates) and every mutation refused", bool(good))
+    except SystemExit:
+        ok &= check("27C aggregates and mutations", False, error="test_e27c failed")
+    except Exception as e:  # noqa: BLE001
+        ok &= check("27C aggregates and mutations", False, error=repr(e)[:300])
+    return ok
+
+
 def rust_25b():
     """25B engine checks: V/R/S/U agree, retries exact, swapped table rejected; native E33 features unit tests."""
     ok = True
@@ -740,6 +770,7 @@ def main():
     ok &= checks_26a()
     ok &= checks_27a()
     ok &= checks_27b()
+    ok &= checks_27c()
     timings = {}
     if not a.claims_only:
         r = local(keep=a.keep_serving)

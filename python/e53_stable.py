@@ -63,7 +63,8 @@ def side(set_, s, name):
     return HOME / f"se-runs/e27/{set_}/w/{s}/{name}"
 
 
-def read_budgets(p, qids, plus=0):
+def read_budgets(p, qids, plus=0, defaults=()):
+    """A budget per query; `defaults` = unrepresented queries (no route line), which keep e31_reqs' default 4."""
     B = {}
     for l in open(p):
         q, b = l.split()
@@ -71,19 +72,23 @@ def read_budgets(p, qids, plus=0):
             raise ValueError(f"duplicate budget row {q} in {p}")
         B[q] = int(b) + plus
     missing = [q for q in qids if q not in B]
-    if missing:
+    if any(q not in defaults for q in missing):
         raise ValueError(f"{len(missing)} queries without a budget in {p}")
+    for q in missing:
+        B[q] = 4
     return B
 
 
-def budgets(set_, s, qids, kind, work):
+def budgets(set_, s, qids, kind, work, defaults=()):
     """Q3 = budgets-q3.tsv when present, else E21-Q + 3 (the archived convention) written under --work."""
     if kind == "Q":
-        return read_budgets(side(set_, s, BUDGET_FILE["Q"]), qids)
+        return read_budgets(side(set_, s, BUDGET_FILE["Q"]), qids, defaults=defaults)
     p = side(set_, s, BUDGET_FILE["Q3"])
     if p.exists():
-        return read_budgets(p, qids)
-    B = read_budgets(side(set_, s, BUDGET_FILE["Q"]), qids, plus=3)
+        return read_budgets(p, qids, defaults=defaults)
+    B = read_budgets(side(set_, s, BUDGET_FILE["Q"]), qids, plus=3, defaults=defaults)
+    for q in defaults:
+        B[q] = 4
     out = Path(work) / f"budgets/{set_}/{s}"
     out.mkdir(parents=True, exist_ok=True)
     with open(out / "budgets-q3.tsv", "w", newline="\n") as f:
@@ -96,7 +101,7 @@ def qids_of(set_):
     return [l.rstrip("\n").split("\t", 1)[0] for l in open(HOME / f"se-runs/e27/{set_}.tsv", encoding="utf-8")]
 
 
-def per_shard(set_, s, qids):
+def per_shard(set_, s, qids, allow_missing=False):
     route, ubm = {}, {}
     for l in open(side(set_, s, "q.route")):
         q, rs = l.rstrip("\n").split("\t")
@@ -105,7 +110,7 @@ def per_shard(set_, s, qids):
         o = json.loads(l)
         ubm[o["qid"]] = (o["ub"], o["mass"])
     miss = [q for q in qids if q not in route]
-    if miss:
+    if miss and not allow_missing:
         raise ValueError(f"{len(miss)} queries without a route on shard {s}")
     return route, ubm
 
@@ -328,9 +333,122 @@ def write_routes(D, set_, qids, q, s, r, pos, score):
     print(json.dumps({"routes": str(D), "groups": len(first)}))
 
 
+COLS = ["qord", "range", "fallback", "L1", "L2", "L4", "L8", "L16", "U1", "U2", "U4", "U8", "U16", "S", "obs",
+        "triples", "multi", "second_max", "sumL4", "lc1", "lc4", "lc16", "uc1", "uc4", "uc16", "mL1", "mL4", "mL16",
+        "mU1", "mU4", "mU16"]
+
+
+def rows41(f, m11, pos, el, b, n, B):
+    """The 41 registered features (as e48_train.build) of the eligible ranges `el` of one (query, shard)."""
+    C = {c: i for i, c in enumerate(COLS)}
+    fr = f[el].astype(np.float64)
+    col = lambda c: fr[:, C[c]]
+    blk = [m11[el], (pos[el] / max(n - 1, 1))[:, None], np.full((len(el), 1), b / n)]
+    blk += [np.column_stack([col(c) / B for c in ("L1", "L2", "L4", "L8", "L16", "U1", "U2", "U4", "U8", "U16", "S")])]
+    blk += [np.column_stack([np.log1p(col("obs")), np.log1p(col("triples")), np.log1p(col("multi")), col("second_max") / B, col("sumL4") / (4 * B)])]
+    blk += [np.column_stack([v for k in (1, 4, 16) for v in (col(f"lc{k}") / k, col(f"uc{k}") / k, col(f"mL{k}") / B, col(f"mU{k}") / B)])]
+    return np.hstack(blk).astype(np.float32)
+
+
+def heldout(a):
+    """Blind held-out routes: per shard the E48 export (no heads, no labels), the stable 41 features at Q+3 and at Q,
+    the frozen full I and W refits, and route files for I3, I0, W3, W0. The export is deleted after its shard."""
+    import subprocess
+    import lightgbm as lgb
+    W = Path(a.work)
+    qids = qids_of(a.set)
+    nq = len(qids)
+    man = json.loads((ROOT / "runs/phase27c/e53-manifest.json").read_text())
+    models = {}
+    for m in ("I", "W"):
+        p = ROOT / f"runs/phase27c/models/{m}-full.txt"
+        if hashlib.sha256(p.read_bytes()).hexdigest() != man["models"][f"{m}-full"]["sha256"]:
+            raise ValueError(f"{m}-full does not match the frozen manifest")
+        models[m] = lgb.Booster(model_file=str(p))
+    se = a.se or str(HOME / "se-target/release/se")
+    arms = {"I3": ("I", "Q3"), "I0": ("I", "Q"), "W3": ("W", "Q3"), "W0": ("W", "Q")}
+    outs = {k: open_routes(W / f"routes/{a.set}-{k}") for k in arms}
+    stat = {"rows": 0, "groups": 0, "empty_groups": 0, "budget_mismatch_vs_archive": 0, "fallback_groups": 0}
+    stat["unrepresented"] = []
+    for s in range(NSH):
+        route, ubm = per_shard(a.set, s, qids, allow_missing=True)
+        for q in qids:
+            if q not in route:
+                # the archived e31_reqs convention: an unrepresented query keeps the explicit empty route (empty domain)
+                route[q] = []
+                stat["unrepresented"].append([s, qids.index(q)])
+        unrep = {qids[i] for sh, i in stat["unrepresented"] if sh == s}
+        B3, BQ = budgets(a.set, s, qids, "Q3", W, unrep), budgets(a.set, s, qids, "Q", W, unrep)
+        arch = {}
+        import gzip as gz
+        for l in gz.open(HOME / f"se-runs/e40/{a.set}-{s}.jsonl.gz", "rt"):
+            o = json.loads(l)
+            arch[o["qid"]] = o["budget"]
+        stat["budget_mismatch_vs_archive"] += sum(arch.get(q) != B3[q] for q in qids)
+        cut = json.loads((HOME / f"se-runs/e40/{a.set}-{s}.json").read_text())["cutoff"]
+        fp = W / f"feat-{a.set}-{s}.bin"
+        r = subprocess.run([se, "e48-export", "--index", str(HOME / f"se-runs/e23b-v1/p{s}/idx"), "--queries", str(HOME / f"se-runs/e27/{a.set}.tsv"),
+                            "--cutoff", str(cut), "--out", str(fp)], capture_output=True, text=True, check=True)
+        h = json.loads(fp.with_suffix(".json").read_text())
+        nr = h["ranges"]
+        f_all = np.fromfile(fp, dtype="<i4").reshape(nq, nr, len(COLS))
+        lines = {k: [] for k in arms}
+        for qi, q in enumerate(qids):
+            f = f_all[qi]
+            if not (np.all(f[:, 0] == qi) and np.array_equal(f[:, 1], np.arange(nr))):
+                raise ValueError("feature alignment")
+            if not route[q] or q not in ubm:
+                stat["groups"] += 1
+                for k in arms:
+                    lines[k].append((q, route[q]))
+                continue
+            ub, mass = ubm[q]
+            el = np.flatnonzero(np.array(ub) > 0)
+            stat["groups"] += 1
+            if f[0, C_FALLBACK]:
+                stat["fallback_groups"] += 1
+            if not len(el) or f[0, C_FALLBACK]:
+                stat["empty_groups"] += int(not len(el))
+                for k in arms:
+                    lines[k].append((q, route[q]))
+                continue
+            st = stable11(ub, mass)
+            pos = np.empty(nr, np.int64)
+            pos[np.array(route[q])] = np.arange(nr)
+            Bmax = float(max(1, max(ub)))
+            for k, (m, bud) in arms.items():
+                b = frozen_size(ub, route[q], (B3 if bud == "Q3" else BQ)[q])
+                X = rows41(f, st, pos, el, b, nr, Bmax)
+                cols = ARMS[m]
+                sc = models[m].predict(np.ascontiguousarray(X[:, :cols]), raw_score=True, num_threads=1)
+                o = np.lexsort((el, pos[el], -sc))
+                head = [int(el[i]) for i in o]
+                hs = set(head)
+                lines[k].append((q, head + [x for x in route[q] if x not in hs]))
+            stat["rows"] += len(el)
+        for k in arms:
+            with open(W / f"routes/{a.set}-{k}/route-{s}.route", "w", newline="\n") as fo:
+                for q, rr in lines[k]:
+                    fo.write(f"{q}\t{','.join(map(str, rr))}\n")
+        fp.unlink()
+        fp.with_suffix(".json").unlink()
+        print(json.dumps({"set": a.set, "shard": s, "rows": stat["rows"]}), flush=True)
+    (W / f"routes/{a.set}.json").write_text(json.dumps(stat, indent=1))
+    print(json.dumps(stat))
+
+
+C_FALLBACK = 2
+
+
+def open_routes(D):
+    D.mkdir(parents=True, exist_ok=True)
+    return D
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--phase", required=True, choices=["build", "fit", "eval", "routes"])
+    ap.add_argument("--phase", required=True, choices=["build", "fit", "eval", "routes", "heldout"])
+    ap.add_argument("--se")
     ap.add_argument("--set", required=True, choices=SETS)
     ap.add_argument("--work", required=True)
     ap.add_argument("--model", choices=["I", "W", "M"])
@@ -339,4 +457,6 @@ if __name__ == "__main__":
     a = ap.parse_args()
     if a.phase in ("build", "fit", "eval", "routes") and a.set != "t2ktrain":
         raise SystemExit("training phases run on t2ktrain only")
-    {"build": build, "fit": fit, "eval": evaluate, "routes": routes}[a.phase](a)
+    if a.phase == "heldout" and a.set == "t2ktrain":
+        raise SystemExit("held-out routes are for the held-out sets")
+    {"build": build, "fit": fit, "eval": evaluate, "routes": routes, "heldout": heldout}[a.phase](a)
