@@ -1,0 +1,273 @@
+{
+ "set": "t2kval",
+ "queries": 400,
+ "metric": "MRR@10",
+ "bootstrap": "pcg64 seed 55001, 20,000 whole-query draws, blocks of 64",
+ "index_stream_sha256": "bd2590c9c1def4b0be2aefee4205fb1c8c1f20e943a05239f193a4c3689518a6",
+ "judge": "MiniLM-L6 fbf9045 fp32, E13g 240-token assembly, batch 32, no OOM",
+ "eligible_in": [
+  "I0"
+ ],
+ "closed": {
+  "I3": "E54 job A price gate",
+  "W3": "diagnostic of a closed arm"
+ },
+ "anchors_26A": {
+  "R3": {
+   "expected_rounded": 0.3135,
+   "measured": 0.3135069444444445,
+   "reproduces": true
+  },
+  "C": {
+   "expected_rounded": 0.3274,
+   "measured": 0.3274375,
+   "reproduces": true
+  },
+  "H": {
+   "expected_rounded": 0.3358,
+   "measured": 0.3357767857142857,
+   "reproduces": true
+  }
+ },
+ "mean": {
+  "R3": 0.3135069444444445,
+  "C": 0.3274375,
+  "H": 0.3357767857142857,
+  "R0": 0.3062638888888889,
+  "I0": 0.3267311507936508,
+  "W0": 0.31968650793650794
+ },
+ "positive_bearing": {
+  "R3": 245,
+  "C": 254,
+  "H": 263,
+  "R0": 234,
+  "I0": 254,
+  "W0": 251
+ },
+ "positive_hit_rate": {
+  "R3": 0.6125,
+  "C": 0.635,
+  "H": 0.6575,
+  "R0": 0.585,
+  "I0": 0.635,
+  "W0": 0.6275
+ },
+ "macro_recall160": {
+  "R3": 0.6045833333333334,
+  "C": 0.6270833333333333,
+  "H": 0.6495833333333334,
+  "R0": 0.5745833333333333,
+  "I0": 0.6270833333333333,
+  "W0": 0.6195833333333334
+ },
+ "judged_at_10": {
+  "R3": 0.05525,
+  "C": 0.056999999999999995,
+  "H": 0.059000000000000004,
+  "R0": 0.053000000000000005,
+  "I0": 0.056999999999999995,
+  "W0": 0.05625
+ },
+ "diffs": {
+  "C-R3": {
+   "mean": 0.013930555555555552,
+   "pct": [
+    0.002513888888888889,
+    0.0041875,
+    0.025076388888888888,
+    0.02749305555555556
+   ],
+   "wins": 10,
+   "ties": 379,
+   "losses": 11
+  },
+  "H-R3": {
+   "mean": 0.02226984126984127,
+   "pct": [
+    0.004968253968253968,
+    0.007652777777777778,
+    0.037792658730158725,
+    0.04095833333333333
+   ],
+   "wins": 27,
+   "ties": 349,
+   "losses": 24
+  },
+  "R0-R3": {
+   "mean": -0.0072430555555555555,
+   "pct": [
+    -0.01827876984126984,
+    -0.01634722222222222,
+    0.0009474206349206342,
+    0.0022331349206349206
+   ],
+   "wins": 18,
+   "ties": 369,
+   "losses": 13
+  },
+  "I0-R3": {
+   "mean": 0.013224206349206352,
+   "pct": [
+    -0.0022857142857142855,
+    0.000172619047619047,
+    0.027172619047619046,
+    0.030044642857142857
+   ],
+   "wins": 19,
+   "ties": 361,
+   "losses": 20
+  },
+  "I0-C": {
+   "mean": -0.0007063492063492066,
+   "pct": [
+    -0.010896825396825398,
+    -0.009254960317460318,
+    0.007975198412698413,
+    0.00971031746031746
+   ],
+   "wins": 14,
+   "ties": 370,
+   "losses": 16
+  },
+  "I0-H": {
+   "mean": -0.009045634920634921,
+   "pct": [
+    -0.023191468253968256,
+    -0.020865079365079368,
+    0.0022073412698412702,
+    0.004219246031746031
+   ],
+   "wins": 18,
+   "ties": 365,
+   "losses": 17
+  },
+  "I0-R0": {
+   "mean": 0.020467261904761908,
+   "pct": [
+    0.0035555555555555553,
+    0.006091269841269842,
+    0.03579265873015873,
+    0.03901587301587302
+   ],
+   "wins": 27,
+   "ties": 344,
+   "losses": 29
+  },
+  "I0-W0": {
+   "mean": 0.007044642857142858,
+   "pct": [
+    -0.0015763888888888891,
+    -0.00044246031746031757,
+    0.01567063492063492,
+    0.01750992063492064
+   ],
+   "wins": 9,
+   "ties": 380,
+   "losses": 11
+  },
+  "W0-R3": {
+   "mean": 0.006179563492063491,
+   "pct": [
+    -0.006893849206349207,
+    -0.004645833333333333,
+    0.017623015873015874,
+    0.01982638888888889
+   ],
+   "wins": 19,
+   "ties": 362,
+   "losses": 19
+  }
+ },
+ "gates": {
+  "I0": {
+   "checks": {
+    "vs_R3_ge_-.010": true,
+    "vs_R0_ge_0": true,
+    "pos_hit_loss_vs_R3_le_.010": true
+   },
+   "pass": true
+  }
+ },
+ "allowed_forward": [
+  "I0"
+ ],
+ "head_stats": {
+  "R3": {
+   "identity_fail": 0,
+   "domain_mismatch": 0,
+   "short_heads": 0,
+   "duplicate_ext": 0,
+   "H_coverage": 0.811703125,
+   "visits": 80492,
+   "retried": 15
+  },
+  "C": {
+   "identity_fail": 0,
+   "domain_mismatch": 0,
+   "short_heads": 0,
+   "duplicate_ext": 0,
+   "H_coverage": 0.859671875,
+   "visits": 0,
+   "retried": 0
+  },
+  "H": {
+   "identity_fail": 0,
+   "domain_mismatch": 0,
+   "short_heads": 0,
+   "duplicate_ext": 0,
+   "H_coverage": 1.0,
+   "visits": 0,
+   "retried": 0
+  },
+  "R0": {
+   "identity_fail": 0,
+   "domain_mismatch": 0,
+   "short_heads": 0,
+   "duplicate_ext": 0,
+   "H_coverage": 0.745453125,
+   "visits": 63716,
+   "retried": 40
+  },
+  "I0": {
+   "identity_fail": 0,
+   "domain_mismatch": 0,
+   "short_heads": 0,
+   "duplicate_ext": 0,
+   "H_coverage": 0.853921875,
+   "visits": 63716,
+   "retried": 2
+  },
+  "W0": {
+   "identity_fail": 0,
+   "domain_mismatch": 0,
+   "short_heads": 0,
+   "duplicate_ext": 0,
+   "H_coverage": 0.849953125,
+   "visits": 63716,
+   "retried": 1
+  }
+ },
+ "head_sha256": {
+  "t2kval-R3.json.gz": "7028f04c44466d18005d67c73be916bdacd8bdbcd33df89cfa6d5a6eb85f902a",
+  "t2kval-R3.stat.json": "eb16f183147fb37cfde4473266928c39312fed5863687ef72ab2f2c06c2a9fcc",
+  "t2kval-C.json.gz": "daf1160960479b7aae5ae2a6678b2fba4919359ccf646cc05aa80477edb5dd85",
+  "t2kval-C.stat.json": "069631f93ba13a0fe28ef89bcc3620a3ea944bc452da8b0323adae24597fce91",
+  "t2kval-H.json.gz": "a8de291775efc244cbcce4121a9c19cdac7e690b0d0e23bc413c1eb3855ab582",
+  "t2kval-H.stat.json": "7132859f53ce770ef5b6b99ff1c21ab5214b71b8f826ac4fe8ca67e356a17566",
+  "t2kval-R0.json.gz": "9fc70a51007b45a5458e5a0e03c9ba18566605769aa3dfbdf1387b708e0082c3",
+  "t2kval-R0.stat.json": "4c5ff6d01959df670e9c48ae8a309551510d1e106191e3568b68ae312d111bf8",
+  "t2kval-I0.json.gz": "e595f44b17170ac9027796d841e96f8dfacda7680b38d8afa0caa11b7090010f",
+  "t2kval-I0.stat.json": "89a6014c4f604d858cba1e00f642cf9e4fffd9ebd56a8ee635d19ddc4211672e",
+  "t2kval-W0.json.gz": "d551383156ace1a2a6e8f2de08f9bf741d1a76191ecdb435d9119f035eea6479",
+  "t2kval-W0.stat.json": "eb749a5fef0aef47834656ccab99c787d62c81806dfda382907ab0118c8698a0"
+ },
+ "route_sha256": {
+  "t2kval-I0": "9f0c692a63bf4cde5332546ea0a11ad0d8af2a378c2b23548526d9277b7f2ad2",
+  "t2kval-W0": "97b6410dfe4efbedd244261d8e0889600d46f2e8937f39a85702ba834ddc8b86"
+ },
+ "forecasts": {
+  "27C-F18": "untriggered (I3 closed)",
+  "27C-F19": 0.013224206349206352
+ }
+}
