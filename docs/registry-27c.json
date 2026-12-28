@@ -1,0 +1,429 @@
+{
+ "registered_utc": "2026-12-28T05:25Z",
+ "kickoff_utc": "2026-12-28T05:05:21Z",
+ "dispatch_target_utc": "2026-12-28T07:35:21Z",
+ "last_experiment_utc": "2026-12-28T11:55:21Z",
+ "window_end_utc": "2026-12-28T13:05:21Z",
+ "anchors": {
+  "base": "9ec892e",
+  "registration_27b": "5e69b62",
+  "checks": 88,
+  "ledger": {
+   "evaluated": 437,
+   "held": 324,
+   "missed": 113
+  }
+ },
+ "inputs_sha": "runs/phase27c/inputs.sha",
+ "inputs_sha256": "095f4f4ecd1e5ebb186a158b9b2732126e9c0b2c075e80cfe3b27d15521f52f9",
+ "arms": [
+  "R3",
+  "I3",
+  "R0",
+  "I0",
+  "W3",
+  "W0",
+  "C",
+  "H"
+ ],
+ "e53": {
+  "stable_columns": [
+   1,
+   3
+  ],
+  "budget_column": 12,
+  "params_from": "python/e48_train.py PARAMS",
+  "rounds": 48,
+  "seed": 48011,
+  "folds_sha256": "44583e84168fc827ed5d1cb24dd3f86acc22bfb85f8c12ebbe0cd9c92e232ff3",
+  "bootstrap": {
+   "draws": 20000,
+   "seed": 48051,
+   "stream": "xorshift32"
+  },
+  "anchors": {
+   "queries": 1600,
+   "groups": 22400,
+   "rows": 1432359,
+   "H_slots": 256000,
+   "missing_R3": 47252,
+   "missing_R0": 64034,
+   "visits_Q3": 322971,
+   "visits_Q": 255792,
+   "containment_tests": 4300800
+  }
+ },
+ "e55": {
+  "seeds": {
+   "t2kval": 55001,
+   "dev": 55002,
+   "dl19": 55003,
+   "dl20": 55004
+  },
+  "draws": 20000,
+  "block": 64,
+  "rng": "numpy PCG64",
+  "query_counts": {
+   "t2ktrain": 1600,
+   "t2kval": 400,
+   "dev": 6980,
+   "dl19": 43,
+   "dl20": 54
+  }
+ },
+ "e56": {
+  "evidence_kB_per_page": 3.3273695320745866,
+  "seeds": [
+   49101,
+   49102,
+   49103,
+   49104,
+   49105
+  ],
+  "gbps": 6.0,
+  "widths_s": [
+   0.5,
+   1,
+   2,
+   5,
+   10,
+   20,
+   30
+  ]
+ },
+ "limits": {
+  "runner_jobs": 2,
+  "runner_minutes_total": 510,
+  "per_job_minutes": 255,
+  "d_free_floor_gb": 6.0,
+  "d_stop_heavy_gb": 6.451,
+  "c_scratch_cap_gb": 3.0,
+  "c_free_floor_gb": 10.0
+ },
+ "forecasts": [
+  {
+   "id": "27C-F01",
+   "endpoint": "stable five-fold training G(I3)",
+   "lo": 0.44,
+   "hi": 0.5,
+   "units": "fraction",
+   "path": "runs/phase27c/e53-gates.json",
+   "condition": null
+  },
+  {
+   "id": "27C-F02",
+   "endpoint": "stable training G(I3)-G(W3)",
+   "lo": 0.012,
+   "hi": 0.033,
+   "units": "fraction",
+   "path": "runs/phase27c/e53-gates.json",
+   "condition": null
+  },
+  {
+   "id": "27C-F03",
+   "endpoint": "stable I0 at Q, fraction of all H slots covered",
+   "lo": 0.83,
+   "hi": 0.87,
+   "units": "fraction",
+   "path": "runs/phase27c/e53-gates.json",
+   "condition": null
+  },
+  {
+   "id": "27C-F04",
+   "endpoint": "training coverage, rescored I0 minus truncating stable I3 at Q",
+   "lo": -0.004,
+   "hi": 0.004,
+   "units": "fraction",
+   "path": "runs/phase27c/e53-gates.json",
+   "condition": null
+  },
+  {
+   "id": "27C-F05",
+   "endpoint": "training out-of-fold I3-R3 MRR@10",
+   "lo": 0.007,
+   "hi": 0.017,
+   "units": "MRR@10",
+   "path": "runs/phase27c/e53-train-judge.json",
+   "condition": null
+  },
+  {
+   "id": "27C-F06",
+   "endpoint": "training out-of-fold I0-R3 MRR@10",
+   "lo": -0.004,
+   "hi": 0.01,
+   "units": "MRR@10",
+   "path": "runs/phase27c/e53-train-judge.json",
+   "condition": null
+  },
+  {
+   "id": "27C-F07",
+   "endpoint": "stable I3-W3 training MRR@10",
+   "lo": -0.002,
+   "hi": 0.004,
+   "units": "MRR@10",
+   "path": "runs/phase27c/e53-train-judge.json",
+   "condition": null
+  },
+  {
+   "id": "27C-F08",
+   "endpoint": "A optimized incremental route wall mean on 1,000",
+   "lo": 0.13,
+   "hi": 0.35,
+   "units": "ms",
+   "path": "runs/phase27c/e54-A.json",
+   "condition": "job A check runs"
+  },
+  {
+   "id": "27C-F09",
+   "endpoint": "A I3/R3 paid CPU median five pairs",
+   "lo": 0.99,
+   "hi": 1.065,
+   "units": "ratio",
+   "path": "runs/phase27c/e54-A.json",
+   "condition": "job A pairs complete"
+  },
+  {
+   "id": "27C-F10",
+   "endpoint": "A I3/R3 read ratio median five pairs",
+   "lo": 0.97,
+   "hi": 1.075,
+   "units": "ratio",
+   "path": "runs/phase27c/e54-A.json",
+   "condition": "job A pairs complete"
+  },
+  {
+   "id": "27C-F11",
+   "endpoint": "A I3/R3 service p99 ratio median five pairs",
+   "lo": 0.9,
+   "hi": 1.15,
+   "units": "ratio",
+   "path": "runs/phase27c/e54-A.json",
+   "condition": "job A pairs complete"
+  },
+  {
+   "id": "27C-F12",
+   "endpoint": "B I0/R3 paid CPU median five pairs",
+   "lo": 0.68,
+   "hi": 0.86,
+   "units": "ratio",
+   "path": "runs/phase27c/e54-B.json",
+   "condition": "job B pairs complete"
+  },
+  {
+   "id": "27C-F13",
+   "endpoint": "B I0/R3 read ratio median five pairs",
+   "lo": 0.73,
+   "hi": 0.91,
+   "units": "ratio",
+   "path": "runs/phase27c/e54-B.json",
+   "condition": "job B pairs complete"
+  },
+  {
+   "id": "27C-F14",
+   "endpoint": "B I0/R3 service p99 ratio median five pairs",
+   "lo": 0.68,
+   "hi": 1.06,
+   "units": "ratio",
+   "path": "runs/phase27c/e54-B.json",
+   "condition": "job B pairs complete"
+  },
+  {
+   "id": "27C-F15",
+   "endpoint": "B I0/R0 paid CPU two diagnostic measure pairs mean",
+   "lo": 0.99,
+   "hi": 1.11,
+   "units": "ratio",
+   "path": "runs/phase27c/e54-B.json",
+   "condition": "diagnostic pairs complete"
+  },
+  {
+   "id": "27C-F16",
+   "endpoint": "A first 256 web top-1 coverage I3-R3",
+   "lo": 0.025,
+   "hi": 0.11,
+   "units": "fraction",
+   "path": "runs/phase27c/e54-A.json",
+   "condition": "job A check runs"
+  },
+  {
+   "id": "27C-F17",
+   "endpoint": "B first 256 web top-1 coverage I0-R3",
+   "lo": -0.035,
+   "hi": 0.08,
+   "units": "fraction",
+   "path": "runs/phase27c/e54-B.json",
+   "condition": "job B check runs"
+  },
+  {
+   "id": "27C-F18",
+   "endpoint": "t2kval I3-R3 MRR@10",
+   "lo": -0.003,
+   "hi": 0.027,
+   "units": "MRR@10",
+   "path": "runs/phase27c/e55-t2kval.json",
+   "condition": "I3 eligible for t2kval"
+  },
+  {
+   "id": "27C-F19",
+   "endpoint": "t2kval I0-R3 MRR@10",
+   "lo": -0.012,
+   "hi": 0.019,
+   "units": "MRR@10",
+   "path": "runs/phase27c/e55-t2kval.json",
+   "condition": "I0 eligible for t2kval"
+  },
+  {
+   "id": "27C-F20",
+   "endpoint": "dev I3-R3 MRR@10",
+   "lo": 0.005,
+   "hi": 0.015,
+   "units": "MRR@10",
+   "path": "runs/phase27c/e55-heldout.json",
+   "condition": "I3 opened on dev"
+  },
+  {
+   "id": "27C-F21",
+   "endpoint": "DL19 I3-R3 nDCG@10",
+   "lo": -0.004,
+   "hi": 0.029,
+   "units": "nDCG@10",
+   "path": "runs/phase27c/e55-heldout.json",
+   "condition": "I3 opened on DL"
+  },
+  {
+   "id": "27C-F22",
+   "endpoint": "DL20 I3-R3 nDCG@10",
+   "lo": -0.008,
+   "hi": 0.028,
+   "units": "nDCG@10",
+   "path": "runs/phase27c/e55-heldout.json",
+   "condition": "I3 opened on DL"
+  },
+  {
+   "id": "27C-F23",
+   "endpoint": "dev I3-W3 MRR@10",
+   "lo": -0.0015,
+   "hi": 0.0035,
+   "units": "MRR@10",
+   "path": "runs/phase27c/e55-heldout.json",
+   "condition": "I3 opened on dev"
+  },
+  {
+   "id": "27C-F24",
+   "endpoint": "dev I3-C MRR@10",
+   "lo": -0.004,
+   "hi": 0.007,
+   "units": "MRR@10",
+   "path": "runs/phase27c/e55-heldout.json",
+   "condition": "I3 opened on dev"
+  },
+  {
+   "id": "27C-F25",
+   "endpoint": "dev I0-R3 MRR@10",
+   "lo": -0.004,
+   "hi": 0.008,
+   "units": "MRR@10",
+   "path": "runs/phase27c/e55-heldout.json",
+   "condition": "I0 opened on dev"
+  },
+  {
+   "id": "27C-F26",
+   "endpoint": "DL19 I0-R3 nDCG@10",
+   "lo": -0.015,
+   "hi": 0.02,
+   "units": "nDCG@10",
+   "path": "runs/phase27c/e55-heldout.json",
+   "condition": "I0 opened on DL"
+  },
+  {
+   "id": "27C-F27",
+   "endpoint": "DL20 I0-R3 nDCG@10",
+   "lo": -0.019,
+   "hi": 0.021,
+   "units": "nDCG@10",
+   "path": "runs/phase27c/e55-heldout.json",
+   "condition": "I0 opened on DL"
+  },
+  {
+   "id": "27C-F28",
+   "endpoint": "dev I0-R0 MRR@10",
+   "lo": 0.007,
+   "hi": 0.027,
+   "units": "MRR@10",
+   "path": "runs/phase27c/e55-heldout.json",
+   "condition": "I0 opened on dev"
+  },
+  {
+   "id": "27C-F29",
+   "endpoint": "dev I0-W0 MRR@10",
+   "lo": -0.002,
+   "hi": 0.004,
+   "units": "MRR@10",
+   "path": "runs/phase27c/e55-heldout.json",
+   "condition": "I0 opened on dev"
+  },
+  {
+   "id": "27C-F30",
+   "endpoint": "58 Q+3 loss 0 spread 6 GB/s seeds with positive late-parent bound",
+   "lo": 4,
+   "hi": 5,
+   "units": "seeds of 5",
+   "path": "runs/phase27c/e56-disk.json",
+   "condition": null
+  },
+  {
+   "id": "27C-F31",
+   "endpoint": "75 Q loss 0 spread 6 GB/s seeds ruling out <=1 s p99",
+   "lo": 0,
+   "hi": 3,
+   "units": "seeds of 5",
+   "path": "runs/phase27c/e56-disk.json",
+   "condition": null
+  },
+  {
+   "id": "27C-F32",
+   "endpoint": "50 Q+3 C0 healthy 6 GB/s seeds ruling out <=1 s p99",
+   "lo": 0,
+   "hi": 0,
+   "units": "seeds of 5",
+   "path": "runs/phase27c/e56-disk.json",
+   "condition": null
+  },
+  {
+   "id": "27C-F33",
+   "endpoint": "FIFO median disk-only p99, 75 Q spread loss 0",
+   "lo": 0.3,
+   "hi": 8.0,
+   "units": "s",
+   "path": "runs/phase27c/e56-disk.json",
+   "condition": "FIFO sensitivity runs"
+  },
+  {
+   "id": "27C-F34",
+   "endpoint": "I0 first-wave served MB estimate R3 x primary direct ratio (correlated with F13)",
+   "lo": 2.83,
+   "hi": 3.55,
+   "units": "MB per request",
+   "path": "runs/phase27c/e57-frontier.json",
+   "condition": "job B read ratio measured"
+  },
+  {
+   "id": "27C-F35",
+   "endpoint": "optional 50 q/s screen I0 healthy C0 46+8 center seeds passing",
+   "lo": 4,
+   "hi": 5,
+   "units": "seeds of 5",
+   "path": "runs/phase27c/e57-frontier.json",
+   "condition": "optional screen runs"
+  },
+  {
+   "id": "27C-F36",
+   "endpoint": "optional 58 q/s screen I0 C0 46+8 lost 0 center seeds passing CPU and judge",
+   "lo": 3,
+   "hi": 5,
+   "units": "seeds of 5",
+   "path": "runs/phase27c/e57-frontier.json",
+   "condition": "optional screen runs"
+  }
+ ]
+}
