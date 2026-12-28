@@ -1,5 +1,5 @@
 {
- "generated_at_commit": "628709dd9e26fd4a43fc628bf5acc6a78387ad8b",
+ "generated_at_commit": "eaebbdfd7b4a08295b4dedc1f8b1e10d57292f7b",
  "note": "expected = the value at generation time; sha256 of the source file",
  "claims": [
   {
@@ -866,6 +866,216 @@
    "units": "coverage per decade",
    "tolerance": 0,
    "description": "27B: I - R coverage slope over 1-14 shard groups (F27)"
+  },
+  {
+   "id": "e54-I3-load-paid",
+   "file": "runs/phase27c/e54-A.json",
+   "sha256": "7bdb7490a53224c0ab5671b9914fd17116c34aaaf16b13e17ef66eea69c49f9c",
+   "path": [
+    "aggregate",
+    "load",
+    "paid"
+   ],
+   "expected": 1.0229456251802844,
+   "units": "ratio",
+   "tolerance": 0,
+   "description": "27C: I3/R3 paid CPU, load cohort (limit 1.020: fails)"
+  },
+  {
+   "id": "e54-I0-measure-paid",
+   "file": "runs/phase27c/e54-B.json",
+   "sha256": "0683bcd98fce5a178a7104a2aeb9fa0d16ca37347c6a6ca89d4a75a6650b98ac",
+   "path": [
+    "aggregate",
+    "measure",
+    "paid"
+   ],
+   "expected": 0.7228070624096609,
+   "units": "ratio",
+   "tolerance": 0,
+   "description": "27C: I0/R3 paid CPU, median of five measure pairs (F12)"
+  },
+  {
+   "id": "e54-I0-measure-reads",
+   "file": "runs/phase27c/e54-B.json",
+   "sha256": "0683bcd98fce5a178a7104a2aeb9fa0d16ca37347c6a6ca89d4a75a6650b98ac",
+   "path": [
+    "aggregate",
+    "measure",
+    "io"
+   ],
+   "expected": 0.7717615242458723,
+   "units": "ratio",
+   "tolerance": 0,
+   "description": "27C: I0/R3 physical reads, median of five (F13)"
+  },
+  {
+   "id": "e55-eligible",
+   "file": "runs/phase27c/eligibility.json",
+   "sha256": "7aae032a4e25209d1197d064ad5f40ed341ce51a86c309adabdadad368a1a50a",
+   "path": [
+    "eligible"
+   ],
+   "expected": [
+    "I0"
+   ],
+   "units": "arms",
+   "tolerance": 0,
+   "description": "27C: arms eligible for E55, committed before t2kval"
+  },
+  {
+   "id": "e55-I0-qualifies",
+   "file": "runs/phase27c/e55-heldout.json",
+   "sha256": "be6ed25087fd435874744a33dcdfed62adb8d8418f71bb1df0be4e73ffa23c9c",
+   "path": [
+    "qualification_I0",
+    "pass"
+   ],
+   "expected": true,
+   "units": "bool",
+   "tolerance": 0,
+   "description": "27C: I0 economy qualification (eight inequalities)"
+  },
+  {
+   "id": "e55-dev-I0-R3",
+   "file": "runs/phase27c/e55-heldout.json",
+   "sha256": "be6ed25087fd435874744a33dcdfed62adb8d8418f71bb1df0be4e73ffa23c9c",
+   "path": [
+    "sets",
+    "dev",
+    "diffs",
+    "I0-R3",
+    "mean"
+   ],
+   "expected": 0.01138883203711284,
+   "units": "MRR@10",
+   "tolerance": 0,
+   "description": "27C: dev I0 - R3 (F25)"
+  },
+  {
+   "id": "e55-dev-I0-R3-L",
+   "file": "runs/phase27c/e55-heldout.json",
+   "sha256": "be6ed25087fd435874744a33dcdfed62adb8d8418f71bb1df0be4e73ffa23c9c",
+   "path": [
+    "sets",
+    "dev",
+    "diffs",
+    "I0-R3",
+    "pct"
+   ],
+   "expected": [
+    0.007272877154682313,
+    0.00789415336335107,
+    0.014861167962887162,
+    0.01553651021057898
+   ],
+   "units": "MRR@10 [p2.5, p5, p95, p97.5]",
+   "tolerance": 0,
+   "description": "27C: dev bootstrap, PCG64 55002"
+  },
+  {
+   "id": "e55-dl19-I0-R3",
+   "file": "runs/phase27c/e55-heldout.json",
+   "sha256": "be6ed25087fd435874744a33dcdfed62adb8d8418f71bb1df0be4e73ffa23c9c",
+   "path": [
+    "sets",
+    "dl19",
+    "diffs",
+    "I0-R3",
+    "mean"
+   ],
+   "expected": 0.020270167702757663,
+   "units": "nDCG@10",
+   "tolerance": 0,
+   "description": "27C: DL19 I0 - R3 (F26)"
+  },
+  {
+   "id": "e55-dl20-I0-R3",
+   "file": "runs/phase27c/e55-heldout.json",
+   "sha256": "be6ed25087fd435874744a33dcdfed62adb8d8418f71bb1df0be4e73ffa23c9c",
+   "path": [
+    "sets",
+    "dl20",
+    "diffs",
+    "I0-R3",
+    "mean"
+   ],
+   "expected": 0.02748755716554606,
+   "units": "nDCG@10",
+   "tolerance": 0,
+   "description": "27C: DL20 I0 - R3 (F27)"
+  },
+  {
+   "id": "e55-dev-I0-H",
+   "file": "runs/phase27c/e55-heldout.json",
+   "sha256": "be6ed25087fd435874744a33dcdfed62adb8d8418f71bb1df0be4e73ffa23c9c",
+   "path": [
+    "sets",
+    "dev",
+    "diffs",
+    "I0-H",
+    "mean"
+   ],
+   "expected": -0.01056703961431755,
+   "units": "MRR@10",
+   "tolerance": 0,
+   "description": "27C: dev I0 - whole-domain H (parity limit .010)"
+  },
+  {
+   "id": "e56-75q-c0-lost0",
+   "file": "runs/phase27c/e56-disk.json",
+   "sha256": "1c355455bf39cf5758e51616337584fc10d53f5bb95de78600b5ce9698d1b19b",
+   "path": [
+    "rows",
+    "75 Q | C0 lost 0",
+    "seeds_ruling_out"
+   ],
+   "expected": 3,
+   "units": "seeds of 5",
+   "tolerance": 0,
+   "description": "27C: certificate rules out a 1 s p99"
+  },
+  {
+   "id": "e57-58-I0-disk",
+   "file": "runs/phase27c/e57-frontier.json",
+   "sha256": "6ed547848fd57ebf4e64337a2f4906545eed4e8515c06da5ccd49471272b43e4",
+   "path": [
+    "disk_static",
+    "I0 worse estimate | 58 q/s 40%",
+    "repair x1",
+    "C0 | worst",
+    "need_GB_s_upper"
+   ],
+   "expected": 4.797570962502657,
+   "units": "GB/s",
+   "tolerance": 0,
+   "description": "27C: hottest owner, C0 worst loss, lambda + 1, I0 worse read estimate (analytical)"
+  },
+  {
+   "id": "e57-screen-F36",
+   "file": "runs/phase27c/e57-screen.json",
+   "sha256": "a3b9f3c88201b14830214bebda0a26a5df2477b19bd0b964e1ea8f91a5c96edc",
+   "path": [
+    "forecast_27C-F36"
+   ],
+   "expected": 5,
+   "units": "center seeds of 5",
+   "tolerance": 0,
+   "description": "27C: I0 58 q/s 46+8 lost 0, simulated"
+  },
+  {
+   "id": "e57-band-lost0",
+   "file": "runs/phase27c/e57-band.json",
+   "sha256": "6429f1e19eb7f62f6e30801027e840666a8cddba686e2e3c2810a61e79ad5d66",
+   "path": [
+    "summary",
+    "band historical I0 58 46+8 lost 0 C0",
+    "pass"
+   ],
+   "expected": 205,
+   "units": "cells of 205",
+   "tolerance": 0,
+   "description": "27C: I0 58 q/s 46+8, C0 during the loss of host 0, full band, simulated"
   }
  ]
 }

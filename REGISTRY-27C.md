@@ -165,3 +165,15 @@ C:\Users\LENOVO\AppData\Local\Temp\se-27c-9ec892e (≤ 3.0 GB, ≥ 10 GB free on
 D: must keep ≥ 6.0 GB free, heavy local writes stop at 6.451 GB free (kickoff 6.701 − 0.25); D:, C: and the virtual-disk
 size are sampled every 30 s (disk.log). Missing data blocks the affected test and is reported, never filled.
 Amendments are dated, precede the run they affect and are kept in runs/phase27c/attempts.json.
+
+## Results (28 Dec 2026, after the run; the sections above are unchanged)
+
+- E53: every screen, mechanism, parity and training-judgment gate passes at both budgets (`runs/phase27c/e53-*.json`).
+- E54 (run 52233019733): I3 **fails** prices (load paid 1.0229, Rust 1.0238 > 1.020); I0 passes (measure paid .7228, reads
+  .7718; load .7280, .7838). Correctness clean on both jobs (`e54-A.json`, `e54-B.json`).
+- Eligibility committed before t2kval (c6b2706): I0 only (`eligibility.json`).
+- E55: t2kval anchors reproduce and I0 goes forward (5cae5cc); dev/DL lists frozen (14daa4b) and evaluated once
+  (eaebbdf). **I0 qualifies**: dev +.0114 vs R3 (p2.5 +.0073), DL19 +.0203, DL20 +.0275, dev +.0230 vs R0
+  (`e55-heldout.json`).
+- E56: see `e56-disk.json`. E57: see `e57-frontier.json`, `e57-screen.json`, `e57-band.json`.
+- Forecasts: 26 held, 4 missed (F08, F25, F26, F27), 6 untriggered (F18, F20-F24). LEDGER.md rows 438-467.

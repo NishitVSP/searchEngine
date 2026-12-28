@@ -46,6 +46,25 @@
    "fix": "the merge follows e40_judge.logits exactly (judge.tsv wins on a shared pair) and refuses only beyond e40_judge's validation limit 1e-4; t2ktrain and t2kval have no second file, so their results are unchanged",
    "when": "after retrieval, before any dev/DL judgment was read",
    "outcome_seen": false
+  },
+  {
+   "what": "E57 optional screen, first launch",
+   "issue": "e57_screen.py passed the gzip trace file to e31_replay._traces, which reads text (the 27B E47 finding)",
+   "fix": "the screen gunzips the frozen 25B trace into its own output directory first, as reproduce_27b does, and records its sha256 beside the config hash",
+   "when": "before any cell ran",
+   "outcome_seen": false
+  },
+  {
+   "what": "temporal overlap",
+   "issue": "e55_report.py (anonymized per-query rows, about two minutes, one process) and the reproduce_27c bootstrap replay ran while the E57 band simulation used two worker processes",
+   "fix": "none needed: the band is a deterministic trace simulation (no timing is measured), and both short jobs read only finished artifacts",
+   "outcome_seen": true
+  },
+  {
+   "what": "E55 per-query reporting",
+   "issue": "macro recall@160 here is the per-query mean (dev R3 .6476); 26A's .641 is pooled over all positives",
+   "fix": "labeled as macro in the report; no gate uses recall",
+   "outcome_seen": true
   }
  ]
 }

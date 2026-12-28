@@ -149,6 +149,22 @@ def claim_list():
         ("e51-kb-per-page", "runs/phase27b/e51-reads.json", ["shapes", "B1", "median_kB_per_page"], "kB per fetched page", 0,
          "27B: evidence-only physical reads, singletons, 2,906 MiB (F25)"),
         ("e52-slope", "runs/phase27b/e52-scale.json", ["slope_delta_per_decade"], "coverage per decade", 0, "27B: I - R coverage slope over 1-14 shard groups (F27)"),
+        ("e54-I3-load-paid", "runs/phase27c/e54-A.json", ["aggregate", "load", "paid"], "ratio", 0, "27C: I3/R3 paid CPU, load cohort (limit 1.020: fails)"),
+        ("e54-I0-measure-paid", "runs/phase27c/e54-B.json", ["aggregate", "measure", "paid"], "ratio", 0, "27C: I0/R3 paid CPU, median of five measure pairs (F12)"),
+        ("e54-I0-measure-reads", "runs/phase27c/e54-B.json", ["aggregate", "measure", "io"], "ratio", 0, "27C: I0/R3 physical reads, median of five (F13)"),
+        ("e55-eligible", "runs/phase27c/eligibility.json", ["eligible"], "arms", 0, "27C: arms eligible for E55, committed before t2kval"),
+        ("e55-I0-qualifies", "runs/phase27c/e55-heldout.json", ["qualification_I0", "pass"], "bool", 0, "27C: I0 economy qualification (eight inequalities)"),
+        ("e55-dev-I0-R3", "runs/phase27c/e55-heldout.json", ["sets", "dev", "diffs", "I0-R3", "mean"], "MRR@10", 0, "27C: dev I0 - R3 (F25)"),
+        ("e55-dev-I0-R3-L", "runs/phase27c/e55-heldout.json", ["sets", "dev", "diffs", "I0-R3", "pct"], "MRR@10 [p2.5, p5, p95, p97.5]", 0, "27C: dev bootstrap, PCG64 55002"),
+        ("e55-dl19-I0-R3", "runs/phase27c/e55-heldout.json", ["sets", "dl19", "diffs", "I0-R3", "mean"], "nDCG@10", 0, "27C: DL19 I0 - R3 (F26)"),
+        ("e55-dl20-I0-R3", "runs/phase27c/e55-heldout.json", ["sets", "dl20", "diffs", "I0-R3", "mean"], "nDCG@10", 0, "27C: DL20 I0 - R3 (F27)"),
+        ("e55-dev-I0-H", "runs/phase27c/e55-heldout.json", ["sets", "dev", "diffs", "I0-H", "mean"], "MRR@10", 0, "27C: dev I0 - whole-domain H (parity limit .010)"),
+        ("e56-75q-c0-lost0", "runs/phase27c/e56-disk.json", ["rows", "75 Q | C0 lost 0", "seeds_ruling_out"], "seeds of 5", 0, "27C: certificate rules out a 1 s p99"),
+        ("e57-58-I0-disk", "runs/phase27c/e57-frontier.json", ["disk_static", "I0 worse estimate | 58 q/s 40%", "repair x1", "C0 | worst", "need_GB_s_upper"], "GB/s", 0,
+         "27C: hottest owner, C0 worst loss, lambda + 1, I0 worse read estimate (analytical)"),
+        ("e57-screen-F36", "runs/phase27c/e57-screen.json", ["forecast_27C-F36"], "center seeds of 5", 0, "27C: I0 58 q/s 46+8 lost 0, simulated"),
+        ("e57-band-lost0", "runs/phase27c/e57-band.json", ["summary", "band historical I0 58 46+8 lost 0 C0", "pass"], "cells of 205", 0,
+         "27C: I0 58 q/s 46+8, C0 during the loss of host 0, full band, simulated"),
     ]
 
 

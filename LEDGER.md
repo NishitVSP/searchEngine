@@ -1,4 +1,4 @@
-# Prediction ledger: E10-E52 and their tests (as of 28 Dec 2026)
+# Prediction ledger: E10-E57 and their tests (as of 28 Dec 2026)
 
 Every numeric prediction made before a run in the E10 series and after, with its outcome.
 - **Predictions are not gates.** A method can beat its prediction interval and miss its gate, and the other way round. Gates are listed separately below.
@@ -427,10 +427,40 @@ Key to the "Category" column: **E10** = the original matched-substitution method
 | 435 | E51 | 27B-F25 Evidence-only singleton physical decimal kB per fetched page, 2,906 MiB | 4-180 | 3.327 | below | missed | Review | 5e69b62 / 27B |
 | 436 | E52 | 27B-F26 R coverage of the pooled top-160 windows at m = 1 | 0.38-0.77 | 0.7093 |  | held | Review | 5e69b62 / 27B |
 | 437 | E52 | 27B-F27 I - R coverage slope per decade of pages | -0.030 to 0.080 | 0.0163 |  | held | Review | 5e69b62 / 27B |
+| 438 | E53 | 27C-F01 Stable five-fold training G(I3) | .440-.500 | .4744 |  | held | Review | 00e7740 / 27C |
+| 439 | E53 | 27C-F02 Stable training G(I3) - G(W3) | +.012 to +.033 | +.0229 |  | held | Review | 00e7740 / 27C |
+| 440 | E53 | 27C-F03 Stable I0 at Q, fraction of all H slots covered | .830-.870 | .8510 |  | held | Review | 00e7740 / 27C |
+| 441 | E53 | 27C-F04 Training coverage, rescored I0 minus truncating stable I3 at Q | -.004 to +.004 | 0.0000 |  | held | Review | 00e7740 / 27C |
+| 442 | E53 | 27C-F05 Training out-of-fold I3 - R3 MRR@10 | +.007 to +.017 | +.0124 |  | held | Review | 00e7740 / 27C |
+| 443 | E53 | 27C-F06 Training out-of-fold I0 - R3 MRR@10 | -.004 to +.010 | +.0058 |  | held | Review | 00e7740 / 27C |
+| 444 | E53 | 27C-F07 Stable I3 - W3 training MRR@10 | -.002 to +.004 | +.0019 |  | held | Review | 00e7740 / 27C |
+| 445 | E54 | 27C-F08 A, optimized incremental route wall mean on 1,000, ms | .130-.350 | .1119 | below | missed | Review | 00e7740 / 27C |
+| 446 | E54 | 27C-F09 A, I3/R3 paid CPU, median five pairs | .990-1.065 | 1.0141 |  | held | Review | 00e7740 / 27C |
+| 447 | E54 | 27C-F10 A, I3/R3 read ratio, median five pairs | .970-1.075 | 1.0033 |  | held | Review | 00e7740 / 27C |
+| 448 | E54 | 27C-F11 A, I3/R3 service p99 ratio, median five pairs | .90-1.15 | 1.0185 |  | held | Review | 00e7740 / 27C |
+| 449 | E54 | 27C-F12 B, I0/R3 paid CPU, median five pairs | .68-.86 | .7228 |  | held | Review | 00e7740 / 27C |
+| 450 | E54 | 27C-F13 B, I0/R3 read ratio, median five pairs | .73-.91 | .7718 |  | held | Review | 00e7740 / 27C |
+| 451 | E54 | 27C-F14 B, I0/R3 service p99 ratio, median five pairs | .68-1.06 | .8153 |  | held | Review | 00e7740 / 27C |
+| 452 | E54 | 27C-F15 B, I0/R0 paid CPU, two diagnostic measure pairs, mean | .99-1.11 | 1.0327 |  | held | Review | 00e7740 / 27C |
+| 453 | E54 | 27C-F16 A, first 256 web top-1 coverage I3 - R3 | +.025 to +.110 | +.0742 |  | held | Review | 00e7740 / 27C |
+| 454 | E54 | 27C-F17 B, first 256 web top-1 coverage I0 - R3 | -.035 to +.080 | +.0195 |  | held | Review | 00e7740 / 27C |
+| 455 | E55 | 27C-F19 t2kval I0 - R3 MRR@10 | -.012 to +.019 | +.0132 |  | held | Review | 00e7740 / 27C |
+| 456 | E55 | 27C-F25 dev I0 - R3 MRR@10 | -.004 to +.008 | +.0114 | above | missed | Review | 00e7740 / 27C |
+| 457 | E55 | 27C-F26 DL19 I0 - R3 nDCG@10 | -.015 to +.020 | +.0203 | above | missed | Review | 00e7740 / 27C |
+| 458 | E55 | 27C-F27 DL20 I0 - R3 nDCG@10 | -.019 to +.021 | +.0275 | above | missed | Review | 00e7740 / 27C |
+| 459 | E55 | 27C-F28 dev I0 - R0 MRR@10 | +.007 to +.027 | +.0230 |  | held | Review | 00e7740 / 27C |
+| 460 | E55 | 27C-F29 dev I0 - W0 MRR@10 | -.002 to +.004 | +.0020 |  | held | Review | 00e7740 / 27C |
+| 461 | E56 | 27C-F30 58 Q+3 loss 0 spread at 6 GB/s, seeds with a positive late-parent bound | 4-5 of 5 | 5 |  | held | Review | 00e7740 / 27C |
+| 462 | E56 | 27C-F31 75 Q loss 0 spread at 6 GB/s, seeds whose certificate rules out <= 1 s p99 | 0-3 of 5 | 0 |  | held | Review | 00e7740 / 27C |
+| 463 | E56 | 27C-F32 50 Q+3 C0 healthy at 6 GB/s, seeds whose certificate rules out <= 1 s p99 | 0 of 5 | 0 |  | held | Review | 00e7740 / 27C |
+| 464 | E56 | 27C-F33 FIFO sensitivity, median disk-only p99 at 75 Q spread loss 0, s | .30-8.00 | 2.90 |  | held | Review | 00e7740 / 27C |
+| 465 | E57 | 27C-F34 I0 first-wave served MB estimate, R3 x primary direct ratio | 2.83-3.55 | 3.002 |  | held | Review | 00e7740 / 27C |
+| 466 | E57 | 27C-F35 Optional 50 q/s screen for I0, historical healthy C0 46+8, center seeds passing | 4-5 of 5 | 5 |  | held | Review | 00e7740 / 27C |
+| 467 | E57 | 27C-F36 Optional 58 q/s screen for I0, historical C0 46+8 lost 0, center seeds passing | 3-5 of 5 | 5 |  | held | Review | 00e7740 / 27C |
 
 \* The review set the size intervals before the sizes were measured; the sizes were measured before E13.md was committed, in the same commit.
 
-**Totals of evaluated predictions: 437, of which 324 held and 113 missed.** Rows 419-437 are 27B (F01-F27 quoted from the 27B directive, registered at 5e69b62 before any 27B endpoint, category Review): 13 held, 6 missed (F02, F03, F05, F06 above: the router recovered more than forecast; F16 and F25 below). F10, F11 and F19-F22 were not evaluated (runner A timed out before its timing steps) and F23-F24 were not run (the mixed evidence job was not attempted); they are not counted. Rows 397-418 are 27A (F01-F24 quoted from the 27A protocol, registered at 0bb4d12 before any 27A endpoint, category Review): 16 held, 6 missed (F05 above, F06 and F09 below by under .003, F13, F21 and F22 above). F15 and F16 were not triggered (the E43 lexical screen failed before any judging) and are not counted. 27A gate outcomes are in the gate table, not here. Rows 379-396 are 26A (A01-A18 quoted from Astra's 26A directive, registered at 8a361e7 before any endpoint, category Review): 14 held, 4 missed (A01 below; A11, A15, A16 above, all three E40 results better than forecast). Gates that failed in 26A are not predictions: production rule 5 (E40 cost), the N − C attribution, the E39 pilot's viability and 46+7 with one host lost. Rows 371-378 are 25C (G01-G04 and T01-T04 quoted from Astra's 25C cover, registered at e1dad2c before any production geometry or trace, category Review): 4 held, 4 missed. Rows 350-370 are 25B (B01-B21 quoted from Astra's 25B directive, registered at 003ed16 before measurement, category Review): 20 held, 1 missed. Rows 311-349 are 25A (E27 quoted from 24F, the 25A and overnight forecasts quoted from Astra, category Review). Descriptive (not counted): N04, N06 (a cell seen before registration), D1-D3 (a laptop preview of the runner measurement). Not evaluated: N07 (no host-row trace), N13 (gated off: E30 gate failed), N14 (optional, not run). Rows 308-310 are the AUDIT-24F boundary forecasts (quoted from the 24F follow-up, category Review): 3 held. The original 24F directive's 23 forecasts are not registered here: that file was never received. Rows 239-290 are the 24 Dec round (24D): 37 held, 15 missed. Rows 291-307 are 24E (forecasts quoted from the directive, category Review): 17 held, 0 missed. Code facts (A1-A3, X1) and the regression invariant R1 are not counted.
+**Totals of evaluated predictions: 467, of which 350 held and 117 missed.** Rows 438-467 are 27C (F01-F36 quoted from the 27C directive, registered at 00e7740 before any 27C endpoint, category Review): 26 held, 4 missed (F08 below: the fast route is quicker than forecast; F25, F26 and F27 above: I0 gained more over R3 on dev and both DL sets than forecast). Excluding F34 (correlated with F13), 25 of 29 held. F18 and F20-F24 were not triggered (I3 failed its price gate, so it was never judged on held-out data) and are not counted. Rows 419-437 are 27B (F01-F27 quoted from the 27B directive, registered at 5e69b62 before any 27B endpoint, category Review): 13 held, 6 missed (F02, F03, F05, F06 above: the router recovered more than forecast; F16 and F25 below). F10, F11 and F19-F22 were not evaluated (runner A timed out before its timing steps) and F23-F24 were not run (the mixed evidence job was not attempted); they are not counted. Rows 397-418 are 27A (F01-F24 quoted from the 27A protocol, registered at 0bb4d12 before any 27A endpoint, category Review): 16 held, 6 missed (F05 above, F06 and F09 below by under .003, F13, F21 and F22 above). F15 and F16 were not triggered (the E43 lexical screen failed before any judging) and are not counted. 27A gate outcomes are in the gate table, not here. Rows 379-396 are 26A (A01-A18 quoted from Astra's 26A directive, registered at 8a361e7 before any endpoint, category Review): 14 held, 4 missed (A01 below; A11, A15, A16 above, all three E40 results better than forecast). Gates that failed in 26A are not predictions: production rule 5 (E40 cost), the N − C attribution, the E39 pilot's viability and 46+7 with one host lost. Rows 371-378 are 25C (G01-G04 and T01-T04 quoted from Astra's 25C cover, registered at e1dad2c before any production geometry or trace, category Review): 4 held, 4 missed. Rows 350-370 are 25B (B01-B21 quoted from Astra's 25B directive, registered at 003ed16 before measurement, category Review): 20 held, 1 missed. Rows 311-349 are 25A (E27 quoted from 24F, the 25A and overnight forecasts quoted from Astra, category Review). Descriptive (not counted): N04, N06 (a cell seen before registration), D1-D3 (a laptop preview of the runner measurement). Not evaluated: N07 (no host-row trace), N13 (gated off: E30 gate failed), N14 (optional, not run). Rows 308-310 are the AUDIT-24F boundary forecasts (quoted from the 24F follow-up, category Review): 3 held. The original 24F directive's 23 forecasts are not registered here: that file was never received. Rows 239-290 are the 24 Dec round (24D): 37 held, 15 missed. Rows 291-307 are 24E (forecasts quoted from the directive, category Review): 17 held, 0 missed. Code facts (A1-A3, X1) and the regression invariant R1 are not counted.
 - Rows 1-115: 89 held.
 - This round's rows 116-238: 81 of 123 held. They cover E13h, E15, E16, E17 (with its capped run), E18 and E19, with Astra's predictions marked Review.
 - Most of this round's misses are results better than predicted: E17's CPU savings, E13h's timings and E15's dev gain.
@@ -473,6 +503,7 @@ By category (rows 1-115):
 | E13d (learned selector) | none registered | skipped: E13b's rule-based selection already passed, and no free GPU time to train one |
 | 27B E48 production timing and E50 served path | F10, F11 (I/U CPU and reads), F19-F22 (served C CPU, p99, reads, completion RPC) | runner A 52177547766 timed out in the untimed E48 check; every later step was skipped; not rerun (third run not authorized) |
 | 27B E51 mixed evidence job | F23, F24 (incremental kB per page next to the index) | not attempted: peak storage on one runner not established; evidence-only proxy measured instead |
+| 27C E55 I3 held-out panels | F18 (t2kval I3 - R3), F20-F24 (dev/DL I3 - R3, I3 - W3, I3 - C) | untriggered: I3 failed the E54 price gate on the load cohort (paid 1.0229 > 1.020) and was closed before t2kval |
 
 ## Pending (pre-registered, not yet measured)
 
@@ -544,5 +575,21 @@ Not evaluated in the 24 Dec round: J-P1 and J-P2 (E20b's J2 was not built, since
 | 27B E49 same-quality Q+3 frontier on 46 hosts | 58 q/s on 46+8 guarded (205/205 x4; served-byte mean disk fits; 1 s bursts exceed 6 GB/s); 60 q/s on 46+9 guarded on CPU but fails served-byte disk |
 | 27B E50 nomination-only engineering screen | not run on the production shard; laptop milestone (v1) pass |
 | 27B E52 stability screen (14-shard gain > 0, slope >= -.005) | holds (+.087; +.0163 per decade) |
+| 27C E53 screens, both budgets (G(I) >= .300, p5 > 0, >= 4 folds positive, coverage losses <= .002) | pass at Q+3 (G .4744) and Q (G .4042) |
+| 27C E53 mechanism (I - M >= .030, I - W >= .015, lower > 0) | pass at both budgets (I - W +.0229 at Q+3, +.0227 at Q) |
+| 27C E53 I0 vs R3 coverage (>= +.010, p5 > 0) | pass (+.0355, p5 +.0311) |
+| 27C E53 parity (Rust stable = Python bitwise; fast = reference; LightGBM raw scores <= 1e-10) | pass (0 mismatching cells; 0 fast mismatches; all fold and full models exact) |
+| 27C E53 training judgment (I3: +.006 vs R3, +.001 vs C, +10 net; I0: >= R3 positives, >= -.003) | pass (I3 +.0124, +.0063, +55; I0 +.0058, 1090 vs 1060) |
+| 27C E54 correctness on the 104.9M shard (1,000 requests, every returned hit re-scored) | pass on both jobs (A 87,178 and B 83,574 returned hits re-scored, in and outside the top 160; 0 mismatches) |
+| 27C E54 I3 price (paid, Rust <= 1.020; reads <= 1.020; p99 <= 1.10; both cohorts) | **fail**: load paid 1.0229, Rust 1.0238 (measure 1.0141 / 1.0146 pass) |
+| 27C E54 I0 price (paid, Rust <= .900; reads <= .950; p99 <= 1.10; both cohorts) | pass (measure .7228 / .7129 / .7718 / .8153; load .7280 / .7184 / .7838 / .8618) |
+| 27C E55 t2kval I0 (>= -.010 vs R3, >= 0 vs R0, positive-hit loss <= .010) | pass (+.0132, +.0205, +.0225 gain) |
+| 27C E55 I0 qualification (dev >= -.002 vs R3 with p2.5 >= -.005; DL >= -.005; positive-hit loss <= .005; dev vs R0 >= +.005, p2.5 > 0) | **pass** (dev +.0114, p2.5 +.0073; DL19 +.0203, DL20 +.0275; positive-hit +.0288; vs R0 +.0230, p2.5 +.0183) |
+| 27C E55 descriptive: added value over C (dev >= +.001, p5 > 0; DL >= -.003) | holds (dev +.0030, p5 +.0002; DL19 +.0032, DL20 +.0154) |
+| 27C E55 descriptive: interval attribution I0 - W0 (dev >= +.001, p2.5 > 0; DL not below by > .003) | holds (dev +.0020, p2.5 +.0001; DL19 -.0005, DL20 +.0044) |
+| 27C E55 descriptive: own-ranker parity abs(I0 - H) <= .010 | fails on dev (-.0106) and DL19 (-.0103); DL20 holds (-.0033) |
+| 27C E56 certificate (rules out p99 <= 1 s when the necessary late-parent bound exceeds 1% of parents) | rules out 75 Q C0 lost 0 (3/5 seeds) and 58 Q+3 C0 lost 0 (2/5); spread rows positive but inconclusive |
+| 27C E57 optional I0 center screen 46+8 (50 and 58 q/s, C0, losses 0/10/23) | pass (40/40, historical) |
+| 27C E57 optional I0 band, 58 q/s 46+8 (205 cells x 7 states x 2 views; simulated, read input estimated) | pass (2,870/2,870); spread contacts +21-22% unchanged |
 
 No prediction made after its result was seen is counted above. The post hoc items are the D4 gates applied to stages 0-4, the extrapolation bootstrap and the error decomposition; they are reported where they appear and labelled as post hoc.
