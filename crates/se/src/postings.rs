@@ -1,6 +1,6 @@
 //! Reading posting lists: block decoding, skipping and block-max lookups.
 
-use crate::codec::{ef_decode, get_varint, unpack_scalar, Simd, BLOCK, EF_FLAG};
+use crate::codec::{ef_decode, get_varint, packed_len, unpack_scalar, Simd, BLOCK, EF_FLAG};
 use crate::format::{DocCodec, TABLE_ENTRY};
 
 /// Doc id of an exhausted cursor.
@@ -27,18 +27,17 @@ pub fn lookahead_bytes() -> usize {
     })
 }
 
-/// Asks the kernel to start reading `b` (page-aligned outward; advisory, errors ignored).
-fn will_need(b: &[u8]) {
+/// Asks the kernel to start reading `b` (page-aligned outward; advisory). Returns false when madvise reports an error
+/// (the result is never used for correctness).
+fn will_need(b: &[u8]) -> bool {
     if b.is_empty() {
-        return;
+        return true;
     }
     let page = 4096usize;
     let start = b.as_ptr() as usize & !(page - 1);
     let end = b.as_ptr() as usize + b.len();
     // SAFETY: the range lies inside a live read-only mapping (the slice's own pages); MADV_WILLNEED only schedules reads.
-    unsafe {
-        libc::madvise(start as *mut libc::c_void, end - start, libc::MADV_WILLNEED);
-    }
+    unsafe { libc::madvise(start as *mut libc::c_void, end - start, libc::MADV_WILLNEED) == 0 }
 }
 
 #[derive(Clone, Copy)]
@@ -182,12 +181,101 @@ impl<'a> PostingList<'a> {
     }
 
     /// Option C2: asks the kernel to start reading `bytes` of this list's data from the first block that can hold
-    /// `doc` (the block table is resident metadata; a binary search on the blocks' last doc ids).
+    /// `doc` (the block table is resident metadata; a binary search on the blocks' last doc ids). E65: in every mode
+    /// but B the request stops at the list's own logical end.
     pub fn prefetch_from(&self, doc: u32, bytes: usize) {
+        let lim = self.hint_lim();
         if self.single() {
-            will_need(self.data);
+            self.hint(0, lim);
             return;
         }
+        let lo = self.first_block_geq(doc);
+        if lo >= self.blocks() {
+            return;
+        }
+        let off = self.block_off(lo);
+        let end = (off + bytes).min(lim);
+        self.hint(off, end);
+    }
+
+    /// E65 D/F: the head hint of one routed range [lo, hi): `bytes` from the first block whose last doc is >= lo, never
+    /// past the end of the last block that can hold a doc < hi. A single-block list asks for its whole payload.
+    pub fn prefetch_range(&self, lo: u32, hi: u32, bytes: usize) {
+        if self.df == 0 || lo >= hi {
+            return;
+        }
+        if self.single() {
+            self.hint(0, self.payload());
+            return;
+        }
+        let a = self.first_block_geq(lo);
+        if a >= self.blocks() {
+            return;
+        }
+        let off = self.block_off(a);
+        let end = (off + bytes).min(self.range_end(hi));
+        if end > off {
+            self.hint(off, end);
+        }
+    }
+
+    /// E65: bytes of this list's data actually written (block metadata only; no payload is read). None on
+    /// inconsistent metadata.
+    pub fn payload_len(&self) -> Option<usize> {
+        let ok = |b: u8| b <= 32;
+        if self.single() {
+            let n = self.df as usize;
+            let (bd, bi) = self.single_bits;
+            if !ok(bd) || !ok(bi) {
+                return None;
+            }
+            let l = packed_len(n, bd).checked_add(packed_len(n, bi))?;
+            return (l <= self.data.len()).then_some(l);
+        }
+        let b = self.blocks().checked_sub(1)?;
+        let n = (self.df as usize).checked_sub(b as usize * BLOCK)?;
+        let e = self.entry(b);
+        let (bd, bi) = (e[10], e[11]);
+        let docs_len = if bd & EF_FLAG != 0 {
+            let l = bd & !EF_FLAG;
+            if !ok(l) {
+                return None;
+            }
+            let prev = if b == 0 { 0 } else { self.block_last(b - 1) };
+            let u = self.block_last(b).checked_sub(prev)? as u64;
+            packed_len(n, l).checked_add((((u >> l) as usize).checked_add(n)?).div_ceil(8))?
+        } else {
+            if !ok(bd) {
+                return None;
+            }
+            packed_len(n, bd)
+        };
+        if !ok(bi) {
+            return None;
+        }
+        let total = self
+            .block_off(b)
+            .checked_add(docs_len)?
+            .checked_add(packed_len(n, bi))?;
+        (total <= self.data.len()).then_some(total)
+    }
+
+    /// [`payload_len`](Self::payload_len), refusing corrupt metadata.
+    pub fn payload(&self) -> usize {
+        self.payload_len().expect("corrupt posting-list metadata")
+    }
+
+    /// Hint limit of this mode: B keeps the c757aea limit (the end of the mapped suffix), every other mode the list end.
+    fn hint_lim(&self) -> usize {
+        if crate::e65::mode().list_end() {
+            self.payload()
+        } else {
+            self.data.len()
+        }
+    }
+
+    /// First block whose last doc id is >= `doc` (`blocks()` if none). Multi-block lists only.
+    pub fn first_block_geq(&self, doc: u32) -> u32 {
         let (mut lo, mut hi) = (0u32, self.blocks());
         while lo < hi {
             let mid = (lo + hi) / 2;
@@ -197,13 +285,46 @@ impl<'a> PostingList<'a> {
                 hi = mid;
             }
         }
-        if lo >= self.blocks() {
-            return;
+        lo
+    }
+
+    /// Payload offset of block `b`.
+    pub fn block_off(&self, b: u32) -> usize {
+        let e = self.entry(b);
+        u32::from_le_bytes([e[4], e[5], e[6], e[7]]) as usize
+    }
+
+    /// End offset of the last block that can hold a doc < `hi` (the first block whose last doc is >= hi - 1, clamped
+    /// to the last block): a conservative bound for a range ending at `hi` (hi >= 1).
+    pub fn range_end(&self, hi: u32) -> usize {
+        let nb = self.blocks();
+        let z = self.first_block_geq(hi.saturating_sub(1)).min(nb - 1);
+        if z + 1 < nb {
+            self.block_off(z + 1)
+        } else {
+            self.payload()
         }
-        let e = self.entry(lo);
-        let off = u32::from_le_bytes([e[4], e[5], e[6], e[7]]) as usize;
-        let end = (off + bytes).min(self.data.len());
-        will_need(&self.data[off..end]);
+    }
+
+    /// One advisory read of data[from..to] (offsets into this list's data), traced on untimed passes.
+    fn hint(&self, from: usize, to: usize) {
+        let b = &self.data[from..to];
+        let ok = will_need(b);
+        if crate::e65::tracing() {
+            let page = 4096usize;
+            let s = b.as_ptr() as usize;
+            let rounded = if b.is_empty() {
+                0
+            } else {
+                ((s + b.len() + page - 1) & !(page - 1)) - (s & !(page - 1))
+            };
+            let over = to.saturating_sub(self.payload_len().unwrap_or(self.data.len()));
+            crate::e65::note_hint(b.len(), rounded, over, self.single(), ok);
+        }
+    }
+
+    pub fn is_single(&self) -> bool {
+        self.single()
     }
 
     pub fn blocks(&self) -> u32 {
@@ -250,6 +371,10 @@ pub struct Cursor<'a> {
     imps: [u32; BLOCK],
     /// Option C: offset in the list's data up to which reads were requested.
     ahead: usize,
+    /// E65: refill hints stop here (B: the mapped suffix's end; C, R: the list end; D, F: the routed range's end).
+    lim: usize,
+    /// E65: refill window in bytes (SE_LOOKAHEAD_KB; F: 8 KiB).
+    win: usize,
 }
 
 impl<'a> Cursor<'a> {
@@ -267,9 +392,65 @@ impl<'a> Cursor<'a> {
             docs: [0; BLOCK],
             imps: [0; BLOCK],
             ahead: 0,
+            lim: list.hint_lim(),
+            win: crate::e65::mode().window(lookahead_bytes()),
         };
         c.decode(0);
         c.doc = c.docs[0];
+        if crate::e65::tracing() {
+            crate::e65::note_start(false, 0);
+        }
+        c
+    }
+
+    /// E65 D/F: the cursor of a routed range [lo, hi), built at the first block whose last doc is >= lo (one decode)
+    /// instead of block 0 followed by `next_geq(lo)`. The state equals the original constructor's after
+    /// `next_geq(lo)`; a single-block list, or a range past the list's last doc, takes the original path. The head hint
+    /// already requested for this range (`prefetch_range`) counts as requested, so the first decode asks for nothing.
+    pub fn new_at(list: PostingList<'a>, weight: u32, lo: u32, hi: u32, heads: bool) -> Self {
+        let nblocks = list.blocks();
+        let a = if list.single() || list.df == 0 {
+            nblocks
+        } else {
+            list.first_block_geq(lo)
+        };
+        if a >= nblocks {
+            let mut c = Self::new(list, weight);
+            c.next_geq(lo);
+            return c;
+        }
+        let win = crate::e65::mode().window(lookahead_bytes());
+        let lim = list.range_end(hi.max(lo + 1));
+        let off = list.block_off(a);
+        let ahead = if heads && win > 0 {
+            (off + win).min(lim).max(off)
+        } else {
+            0
+        };
+        let mut c = Self {
+            list,
+            simd: Simd::default(),
+            nblocks,
+            block: 0,
+            shallow: 0,
+            len: 0,
+            pos: 0,
+            doc: END,
+            weight,
+            docs: [0; BLOCK],
+            imps: [0; BLOCK],
+            ahead,
+            lim,
+            win,
+        };
+        c.decode(a);
+        while c.docs[c.pos] < lo {
+            c.pos += 1;
+        }
+        c.doc = c.docs[c.pos];
+        if crate::e65::tracing() {
+            crate::e65::note_start(true, a);
+        }
         c
     }
 
@@ -309,11 +490,20 @@ impl<'a> Cursor<'a> {
                 self.list.block_last(b - 1)
             };
             data = &self.list.data[off..];
-            let la = lookahead_bytes();
+            let la = self.win;
             if la > 0 && off + 256 > self.ahead {
-                let end = (off + la).min(self.list.data.len());
-                will_need(&self.list.data[off..end]);
-                self.ahead = end;
+                let end = (off + la).min(self.lim);
+                if crate::e65::mode().ranged() {
+                    // D/F: never re-request covered bytes, nothing past the routed range's last block
+                    let from = off.max(self.ahead);
+                    if end > from {
+                        self.list.hint(from, end);
+                    }
+                    self.ahead = self.ahead.max(end);
+                } else {
+                    self.list.hint(off, end);
+                    self.ahead = end;
+                }
             }
             bd = e[10];
             bi = e[11];

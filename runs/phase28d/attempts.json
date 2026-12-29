@@ -1,0 +1,8 @@
+{
+ "round": "28D",
+ "attempts": [
+  {"what": "E65 implementation note", "issue": "all arms run one binary; B is the c757aea logic selected by an unset SE_E65_MODE, with two process-level OnceLock reads added per cursor and per hint (mode, trace flag)", "fix": "none; disclosed as an implementation confound of a few nanoseconds per cursor, identical in every arm", "outcome_seen": false},
+  {"what": "E65 pre-release checks (local, before dispatch)", "issue": "none", "fix": "fixtures: payload_len equals the next serialized list in Bp128, Elias-Fano and hybrid concatenations with an 8 KiB sentinel; range_end covers every doc below hi; >= 2,000 direct-start cursors equal the original constructor over 60-step operation traces (seed 65017); every list of all 14 v1 shards ends exactly at the next list (about 305,000 lists per shard, 97% single-block); 200 training queries x 14 shards x modes C, R, D, F: 0 reply digest mismatches against B and no internal check flags; rustfmt, Clippy -D warnings and all Rust tests pass", "outcome_seen": false},
+  {"what": "Clippy", "issue": "manual repeat().take() in a test", "fix": "repeat_n", "outcome_seen": false}
+ ]
+}

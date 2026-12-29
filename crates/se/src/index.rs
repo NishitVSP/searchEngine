@@ -141,6 +141,11 @@ impl Index {
         ) {
             postings.advise(memmap2::Advice::Random)?;
         }
+        // 28D E65 arm R: the explicit-hint plan of C with MADV_RANDOM on the postings map (success logged)
+        if crate::e65::mode().random() {
+            postings.advise(memmap2::Advice::Random)?;
+            crate::e65::set_random_applied();
+        }
         Ok(Self {
             terms: fst::Map::new(map(&dir.join(format::TERMS))?)?,
             postings,
@@ -194,6 +199,43 @@ impl Index {
     /// The term dictionary (term -> offset of its list).
     pub(crate) fn terms(&self) -> &fst::Map<Mmap> {
         &self.terms
+    }
+
+    /// 28D E65: every dictionary list's payload length from block metadata must end exactly where the next list (or
+    /// the file) begins; also counts single- and multi-block lists.
+    pub fn e65_check_lists(&self) -> serde_json::Value {
+        use fst::Streamer;
+        let mut offs = Vec::new();
+        let mut st = self.terms.stream();
+        while let Some((_, v)) = st.next() {
+            offs.push(v);
+        }
+        offs.sort_unstable();
+        offs.dedup();
+        let (mut bad, mut single, mut multi) = (0u64, 0u64, 0u64);
+        let mut first_bad = None;
+        for (i, &o) in offs.iter().enumerate() {
+            let l = self.list_at(o);
+            let (d, _) = l.abs_offsets(&self.postings);
+            let next = offs
+                .get(i + 1)
+                .map(|&x| x as usize)
+                .unwrap_or(self.postings.len());
+            match l.payload_len() {
+                Some(p) if d + p == next => {}
+                p => {
+                    bad += 1;
+                    first_bad.get_or_insert((o, p, next - d));
+                }
+            }
+            if l.is_single() {
+                single += 1;
+            } else {
+                multi += 1;
+            }
+        }
+        serde_json::json!({"lists": offs.len(), "bad": bad, "first_bad": first_bad, "single": single, "multi": multi,
+            "postings_bytes": self.postings.len()})
     }
 
     /// The posting list at a dictionary offset.
@@ -408,13 +450,36 @@ impl Index {
         {
             return;
         }
-        let bytes = crate::postings::lookahead_bytes();
-        let rl = self.meta.docs.div_ceil(nranges.max(1));
+        let mode = crate::e65::mode();
+        let bytes = mode.window(crate::postings::lookahead_bytes());
+        let ndocs = self.meta.docs;
+        let rl = ndocs.div_ceil(nranges.max(1));
+        if mode.ranged() {
+            // E65 D/F: each range's head stops at its last possible block; a single-block list is asked for once
+            for (l, _) in lists {
+                if l.is_single() {
+                    if !domain.is_empty() {
+                        l.prefetch_range(0, ndocs.max(1), bytes);
+                    }
+                    continue;
+                }
+                for &r in domain {
+                    let lo = r as u32 * rl;
+                    l.prefetch_range(lo, (lo + rl).min(ndocs), bytes);
+                }
+            }
+            return;
+        }
         for (l, _) in lists {
             for &r in domain {
                 l.prefetch_from(r as u32 * rl, bytes);
             }
         }
+    }
+
+    /// Whether the C2 head hints run in this process (SE_POSTINGS_ADVICE=lookahead-heads).
+    pub fn heads_on() -> bool {
+        std::env::var("SE_POSTINGS_ADVICE").as_deref() == Ok("lookahead-heads")
     }
 
     /// 27C: the query's lists and (offset, weight) pairs, for the long-list classification check.

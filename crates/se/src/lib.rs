@@ -25,6 +25,7 @@ pub mod e44;
 pub mod e48;
 pub mod e50;
 pub mod e58;
+pub mod e65;
 pub mod evidence;
 pub mod format;
 pub mod frame;

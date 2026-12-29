@@ -433,7 +433,16 @@ pub fn frozen_domain(ub: &[u32], route: &[u32], budget: u32) -> Vec<usize> {
         .collect()
 }
 
-fn range_cursors<'a>(lists: &[(PostingList<'a>, u32)], lo: u32) -> Vec<Cursor<'a>> {
+fn range_cursors<'a>(lists: &[(PostingList<'a>, u32)], lo: u32, hi: u32) -> Vec<Cursor<'a>> {
+    if crate::e65::mode().ranged() {
+        // 28D E65 D/F: start at the first possible block (identical cursor state)
+        static HEADS: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+        let heads = *HEADS.get_or_init(crate::index::Index::heads_on);
+        return lists
+            .iter()
+            .map(|(l, w)| Cursor::new_at(*l, *w, lo, hi, heads))
+            .collect();
+    }
     lists
         .iter()
         .map(|(l, w)| {
@@ -468,7 +477,7 @@ pub fn exact_ranges(
         }
         st.ranges += 1;
         let lo = r as u32 * rl;
-        let mut cursors = range_cursors(lists, lo);
+        let mut cursors = range_cursors(lists, lo, (lo + rl).min(ndocs));
         maxscore_into_ties(&mut cursors, &mut top, (lo + rl).min(ndocs), true, true, st);
     }
     top
@@ -529,7 +538,7 @@ pub fn certified_shallow_with_bounds(
         }
         st.ranges += 1;
         let lo = r as u32 * rl;
-        let mut cursors = range_cursors(lists, lo);
+        let mut cursors = range_cursors(lists, lo, (lo + rl).min(ndocs));
         maxscore_cert_into(
             &mut cursors,
             &mut shallow,

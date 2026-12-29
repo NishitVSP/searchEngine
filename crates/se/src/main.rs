@@ -698,6 +698,11 @@ enum Cmd {
         route_model: Option<PathBuf>,
     },
     /// E58: check private, captured E38 wire replies with the reference route and exact search.
+    /// 28D E65: check every list's payload length against the next list's start (metadata only).
+    E65Lists {
+        #[arg(long)]
+        index: PathBuf,
+    },
     E58Audit {
         #[arg(long)]
         index: PathBuf,
@@ -2755,6 +2760,10 @@ fn main() -> Result<()> {
                 writeln!(out, "{reply}")?;
                 out.flush()?;
             }
+        }
+        Cmd::E65Lists { index } => {
+            let ix = Index::open(&index)?;
+            println!("{}", ix.e65_check_lists());
         }
         Cmd::E58Audit {
             index,

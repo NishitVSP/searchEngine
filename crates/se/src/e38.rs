@@ -584,7 +584,8 @@ pub fn serve(server: &Server, workers: usize, queue: usize, summary: Option<&Pat
             p,
             serde_json::to_vec(
                 &json!({"workers": workers, "queue": queue, "engine": format!("{:?}", server.engine),
-            "generation": server.generation, "rows": rows, "before": c0, "marks": marks, "after": c1}),
+            "generation": server.generation, "rows": rows, "before": c0, "marks": marks, "after": c1,
+            "e65": crate::e65::plan_json()}),
             )?,
         )?;
     }
