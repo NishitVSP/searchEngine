@@ -1,0 +1,3188 @@
+{
+ "dl21": {
+  "R3": [
+   {
+    "saved": 27,
+    "sizes": {
+     "1": 113,
+     "2": 17,
+     "3": 1,
+     "5": 2
+    },
+    "spread": 0.0,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 0,
+    "identical_input_swaps": 0
+   },
+   {
+    "saved": 2,
+    "sizes": {
+     "1": 156,
+     "2": 2
+    },
+    "spread": 0.0,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 0,
+    "identical_input_swaps": 0
+   },
+   {
+    "saved": 25,
+    "sizes": {
+     "1": 120,
+     "2": 10,
+     "4": 5
+    },
+    "spread": 2.9999999999752447e-06,
+    "order_changes": 1,
+    "membership_changes": 0,
+    "changed_slots": 4,
+    "identical_input_swaps": 4
+   },
+   {
+    "saved": 17,
+    "sizes": {
+     "1": 132,
+     "2": 7,
+     "3": 3,
+     "5": 1
+    },
+    "spread": 1.000000000139778e-06,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 0,
+    "identical_input_swaps": 0
+   },
+   {
+    "saved": 23,
+    "sizes": {
+     "1": 124,
+     "2": 7,
+     "3": 4,
+     "5": 2
+    },
+    "spread": 1.000000000139778e-06,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 0,
+    "identical_input_swaps": 0
+   },
+   {
+    "saved": 39,
+    "sizes": {
+     "1": 89,
+     "2": 27,
+     "3": 3,
+     "4": 2
+    },
+    "spread": 2.9999999999752447e-06,
+    "order_changes": 1,
+    "membership_changes": 0,
+    "changed_slots": 2,
+    "identical_input_swaps": 2
+   },
+   {
+    "saved": 23,
+    "sizes": {
+     "1": 118,
+     "2": 17,
+     "4": 2
+    },
+    "spread": 2.9999999995311555e-06,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 0,
+    "identical_input_swaps": 0
+   },
+   {
+    "saved": 33,
+    "sizes": {
+     "1": 103,
+     "2": 16,
+     "3": 7,
+     "4": 1
+    },
+    "spread": 1.000000000139778e-06,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 2,
+    "identical_input_swaps": 2
+   },
+   {
+    "saved": 29,
+    "sizes": {
+     "1": 118,
+     "2": 10,
+     "3": 1,
+     "5": 1,
+     "14": 1
+    },
+    "spread": 1.9999999998354667e-06,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 6,
+    "identical_input_swaps": 6
+   },
+   {
+    "saved": 27,
+    "sizes": {
+     "1": 110,
+     "2": 21,
+     "3": 1,
+     "5": 1
+    },
+    "spread": 2.0000000000575113e-06,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 0,
+    "identical_input_swaps": 0
+   },
+   {
+    "saved": 17,
+    "sizes": {
+     "1": 132,
+     "2": 9,
+     "5": 2
+    },
+    "spread": 1.000000000139778e-06,
+    "order_changes": 1,
+    "membership_changes": 0,
+    "changed_slots": 2,
+    "identical_input_swaps": 2
+   },
+   {
+    "saved": 19,
+    "sizes": {
+     "1": 125,
+     "2": 13,
+     "3": 3
+    },
+    "spread": 1.9999999998354667e-06,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 2,
+    "identical_input_swaps": 2
+   },
+   {
+    "saved": 28,
+    "sizes": {
+     "1": 117,
+     "2": 10,
+     "3": 2,
+     "4": 1,
+     "5": 1,
+     "8": 1
+    },
+    "spread": 0.0,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 0,
+    "identical_input_swaps": 0
+   },
+   {
+    "saved": 22,
+    "sizes": {
+     "1": 121,
+     "2": 16,
+     "7": 1
+    },
+    "spread": 1.9999999998354667e-06,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 2,
+    "identical_input_swaps": 2
+   },
+   {
+    "saved": 16,
+    "sizes": {
+     "1": 133,
+     "2": 9,
+     "3": 1,
+     "6": 1
+    },
+    "spread": 1.9999999998354667e-06,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 0,
+    "identical_input_swaps": 0
+   },
+   {
+    "saved": 11,
+    "sizes": {
+     "1": 138,
+     "2": 11
+    },
+    "spread": 0.0,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 0,
+    "identical_input_swaps": 0
+   },
+   {
+    "saved": 7,
+    "sizes": {
+     "1": 147,
+     "2": 5,
+     "3": 1
+    },
+    "spread": 2.000000000279556e-06,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 0,
+    "identical_input_swaps": 0
+   },
+   {
+    "saved": 7,
+    "sizes": {
+     "1": 146,
+     "2": 7
+    },
+    "spread": 1.9999999993913775e-06,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 0,
+    "identical_input_swaps": 0
+   },
+   {
+    "saved": 7,
+    "sizes": {
+     "1": 146,
+     "2": 7
+    },
+    "spread": 0.0,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 0,
+    "identical_input_swaps": 0
+   },
+   {
+    "saved": 13,
+    "sizes": {
+     "1": 137,
+     "2": 8,
+     "3": 1,
+     "4": 1
+    },
+    "spread": 2.0000000000575113e-06,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 0,
+    "identical_input_swaps": 0
+   },
+   {
+    "saved": 29,
+    "sizes": {
+     "1": 114,
+     "2": 11,
+     "3": 3,
+     "4": 1,
+     "5": 1,
+     "6": 1
+    },
+    "spread": 2.000000000279556e-06,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 0,
+    "identical_input_swaps": 0
+   },
+   {
+    "saved": 12,
+    "sizes": {
+     "1": 141,
+     "2": 5,
+     "3": 1,
+     "6": 1
+    },
+    "spread": 0.0,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 0,
+    "identical_input_swaps": 0
+   },
+   {
+    "saved": 15,
+    "sizes": {
+     "1": 135,
+     "2": 7,
+     "3": 2,
+     "5": 1
+    },
+    "spread": 2.000000000279556e-06,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 0,
+    "identical_input_swaps": 0
+   },
+   {
+    "saved": 19,
+    "sizes": {
+     "1": 123,
+     "2": 17,
+     "3": 1
+    },
+    "spread": 0.0,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 2,
+    "identical_input_swaps": 2
+   },
+   {
+    "saved": 24,
+    "sizes": {
+     "1": 118,
+     "2": 14,
+     "3": 2,
+     "4": 2
+    },
+    "spread": 2.000000000279556e-06,
+    "order_changes": 1,
+    "membership_changes": 0,
+    "changed_slots": 4,
+    "identical_input_swaps": 4
+   },
+   {
+    "saved": 18,
+    "sizes": {
+     "1": 126,
+     "2": 15,
+     "4": 1
+    },
+    "spread": 2.9999999999752447e-06,
+    "order_changes": 1,
+    "membership_changes": 1,
+    "changed_slots": 2,
+    "identical_input_swaps": 2
+   },
+   {
+    "saved": 35,
+    "sizes": {
+     "1": 99,
+     "2": 20,
+     "3": 3,
+     "4": 3
+    },
+    "spread": 1.0000000000287557e-06,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 0,
+    "identical_input_swaps": 0
+   },
+   {
+    "saved": 20,
+    "sizes": {
+     "1": 121,
+     "2": 18,
+     "3": 1
+    },
+    "spread": 9.999999999177334e-07,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 0,
+    "identical_input_swaps": 0
+   },
+   {
+    "saved": 25,
+    "sizes": {
+     "1": 117,
+     "2": 13,
+     "3": 3,
+     "4": 2
+    },
+    "spread": 3.0000000000030003e-06,
+    "order_changes": 1,
+    "membership_changes": 1,
+    "changed_slots": 1,
+    "identical_input_swaps": 1
+   },
+   {
+    "saved": 9,
+    "sizes": {
+     "1": 142,
+     "2": 9
+    },
+    "spread": 2.000000000279556e-06,
+    "order_changes": 1,
+    "membership_changes": 0,
+    "changed_slots": 2,
+    "identical_input_swaps": 2
+   },
+   {
+    "saved": 4,
+    "sizes": {
+     "1": 152,
+     "2": 4
+    },
+    "spread": 0.0,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 0,
+    "identical_input_swaps": 0
+   },
+   {
+    "saved": 14,
+    "sizes": {
+     "1": 135,
+     "2": 8,
+     "3": 3
+    },
+    "spread": 1.000000000139778e-06,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 0,
+    "identical_input_swaps": 0
+   },
+   {
+    "saved": 16,
+    "sizes": {
+     "1": 130,
+     "2": 12,
+     "3": 2
+    },
+    "spread": 4.999999999810711e-06,
+    "order_changes": 1,
+    "membership_changes": 1,
+    "changed_slots": 0,
+    "identical_input_swaps": 0
+   },
+   {
+    "saved": 19,
+    "sizes": {
+     "1": 122,
+     "2": 19
+    },
+    "spread": 0.0,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 0,
+    "identical_input_swaps": 0
+   },
+   {
+    "saved": 16,
+    "sizes": {
+     "1": 129,
+     "2": 14,
+     "3": 1
+    },
+    "spread": 0.0,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 0,
+    "identical_input_swaps": 0
+   },
+   {
+    "saved": 23,
+    "sizes": {
+     "1": 116,
+     "2": 20,
+     "4": 1
+    },
+    "spread": 2.000000000002e-06,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 0,
+    "identical_input_swaps": 0
+   },
+   {
+    "saved": 12,
+    "sizes": {
+     "1": 137,
+     "2": 10,
+     "3": 1
+    },
+    "spread": 2.9999999999752447e-06,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 0,
+    "identical_input_swaps": 0
+   },
+   {
+    "saved": 53,
+    "sizes": {
+     "1": 79,
+     "2": 18,
+     "3": 4,
+     "4": 1,
+     "5": 1,
+     "6": 4
+    },
+    "spread": 2.000000000279556e-06,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 2,
+    "identical_input_swaps": 2
+   },
+   {
+    "saved": 13,
+    "sizes": {
+     "1": 135,
+     "2": 11,
+     "3": 1
+    },
+    "spread": 0.0,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 2,
+    "identical_input_swaps": 2
+   },
+   {
+    "saved": 7,
+    "sizes": {
+     "1": 146,
+     "2": 7
+    },
+    "spread": 1.0000000010279564e-06,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 0,
+    "identical_input_swaps": 0
+   },
+   {
+    "saved": 10,
+    "sizes": {
+     "1": 142,
+     "2": 7,
+     "4": 1
+    },
+    "spread": 2.9999999999752447e-06,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 0,
+    "identical_input_swaps": 0
+   },
+   {
+    "saved": 13,
+    "sizes": {
+     "1": 137,
+     "2": 9,
+     "5": 1
+    },
+    "spread": 1.000000000139778e-06,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 0,
+    "identical_input_swaps": 0
+   },
+   {
+    "saved": 11,
+    "sizes": {
+     "1": 142,
+     "2": 5,
+     "3": 1,
+     "5": 1
+    },
+    "spread": 1.000000000139778e-06,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 0,
+    "identical_input_swaps": 0
+   },
+   {
+    "saved": 8,
+    "sizes": {
+     "1": 146,
+     "2": 4,
+     "3": 2
+    },
+    "spread": 2.9999999995311555e-06,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 0,
+    "identical_input_swaps": 0
+   },
+   {
+    "saved": 43,
+    "sizes": {
+     "1": 87,
+     "2": 24,
+     "3": 2,
+     "4": 2,
+     "5": 1,
+     "6": 1
+    },
+    "spread": 2.0000000000575113e-06,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 0,
+    "identical_input_swaps": 0
+   },
+   {
+    "saved": 12,
+    "sizes": {
+     "1": 137,
+     "2": 10,
+     "3": 1
+    },
+    "spread": 4.999999999810711e-06,
+    "order_changes": 1,
+    "membership_changes": 0,
+    "changed_slots": 0,
+    "identical_input_swaps": 0
+   },
+   {
+    "saved": 18,
+    "sizes": {
+     "1": 124,
+     "2": 18
+    },
+    "spread": 1.000000000139778e-06,
+    "order_changes": 1,
+    "membership_changes": 0,
+    "changed_slots": 2,
+    "identical_input_swaps": 2
+   },
+   {
+    "saved": 18,
+    "sizes": {
+     "1": 126,
+     "2": 14,
+     "3": 2
+    },
+    "spread": 1.0000000010279564e-06,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 2,
+    "identical_input_swaps": 2
+   },
+   {
+    "saved": 30,
+    "sizes": {
+     "1": 105,
+     "2": 20,
+     "3": 5
+    },
+    "spread": 1.000000000139778e-06,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 2,
+    "identical_input_swaps": 2
+   },
+   {
+    "saved": 28,
+    "sizes": {
+     "1": 110,
+     "2": 17,
+     "3": 4,
+     "4": 1
+    },
+    "spread": 2.0000000000575113e-06,
+    "order_changes": 1,
+    "membership_changes": 0,
+    "changed_slots": 2,
+    "identical_input_swaps": 2
+   },
+   {
+    "saved": 37,
+    "sizes": {
+     "1": 95,
+     "2": 21,
+     "3": 5,
+     "4": 2
+    },
+    "spread": 9.999999992515995e-07,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 0,
+    "identical_input_swaps": 0
+   },
+   {
+    "saved": 29,
+    "sizes": {
+     "1": 115,
+     "2": 10,
+     "3": 3,
+     "4": 2,
+     "8": 1
+    },
+    "spread": 1.9999999993913775e-06,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 5,
+    "identical_input_swaps": 5
+   },
+   {
+    "saved": 20,
+    "sizes": {
+     "1": 123,
+     "2": 15,
+     "3": 1,
+     "4": 1
+    },
+    "spread": 1.9999999993913775e-06,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 0,
+    "identical_input_swaps": 0
+   }
+  ],
+  "I0": [
+   {
+    "saved": 22,
+    "sizes": {
+     "1": 121,
+     "2": 14,
+     "3": 2,
+     "5": 1
+    },
+    "spread": 0.0,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 3,
+    "sizes": {
+     "1": 154,
+     "2": 3
+    },
+    "spread": 0.0,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 25,
+    "sizes": {
+     "1": 120,
+     "2": 10,
+     "4": 5
+    },
+    "spread": 2.9999999999752447e-06,
+    "order_changes": 1,
+    "membership_changes": 0
+   },
+   {
+    "saved": 17,
+    "sizes": {
+     "1": 132,
+     "2": 7,
+     "3": 3,
+     "5": 1
+    },
+    "spread": 1.000000000139778e-06,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 19,
+    "sizes": {
+     "1": 126,
+     "2": 11,
+     "3": 4
+    },
+    "spread": 1.9999999999985307e-06,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 42,
+    "sizes": {
+     "1": 87,
+     "2": 25,
+     "3": 3,
+     "4": 2,
+     "6": 1
+    },
+    "spread": 2.9999999999752447e-06,
+    "order_changes": 1,
+    "membership_changes": 0
+   },
+   {
+    "saved": 19,
+    "sizes": {
+     "1": 126,
+     "2": 12,
+     "3": 2,
+     "4": 1
+    },
+    "spread": 2.0000000000575113e-06,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 33,
+    "sizes": {
+     "1": 103,
+     "2": 16,
+     "3": 7,
+     "4": 1
+    },
+    "spread": 1.000000000139778e-06,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 15,
+    "sizes": {
+     "1": 133,
+     "2": 11,
+     "5": 1
+    },
+    "spread": 0.0,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 21,
+    "sizes": {
+     "1": 123,
+     "2": 13,
+     "3": 2,
+     "5": 1
+    },
+    "spread": 1.000000000139778e-06,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 29,
+    "sizes": {
+     "1": 108,
+     "2": 21,
+     "5": 2
+    },
+    "spread": 1.000000000139778e-06,
+    "order_changes": 1,
+    "membership_changes": 0
+   },
+   {
+    "saved": 15,
+    "sizes": {
+     "1": 134,
+     "2": 7,
+     "3": 4
+    },
+    "spread": 1.9999999998354667e-06,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 31,
+    "sizes": {
+     "1": 114,
+     "2": 9,
+     "3": 2,
+     "4": 1,
+     "5": 2,
+     "8": 1
+    },
+    "spread": 9.999999999177334e-07,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 23,
+    "sizes": {
+     "1": 119,
+     "2": 17,
+     "7": 1
+    },
+    "spread": 2.000000000279556e-06,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 18,
+    "sizes": {
+     "1": 129,
+     "2": 11,
+     "3": 1,
+     "6": 1
+    },
+    "spread": 1.9999999998354667e-06,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 10,
+    "sizes": {
+     "1": 140,
+     "2": 10
+    },
+    "spread": 0.0,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 5,
+    "sizes": {
+     "1": 151,
+     "2": 3,
+     "3": 1
+    },
+    "spread": 2.0000000000575113e-06,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 6,
+    "sizes": {
+     "1": 148,
+     "2": 6
+    },
+    "spread": 1.9999999993913775e-06,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 12,
+    "sizes": {
+     "1": 136,
+     "2": 12
+    },
+    "spread": 1.000000000139778e-06,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 12,
+    "sizes": {
+     "1": 139,
+     "2": 7,
+     "3": 1,
+     "4": 1
+    },
+    "spread": 2.0000000000575113e-06,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 28,
+    "sizes": {
+     "1": 114,
+     "2": 14,
+     "3": 1,
+     "4": 1,
+     "5": 1,
+     "6": 1
+    },
+    "spread": 2.000000000279556e-06,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 9,
+    "sizes": {
+     "1": 146,
+     "2": 4,
+     "6": 1
+    },
+    "spread": 0.0,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 15,
+    "sizes": {
+     "1": 135,
+     "2": 7,
+     "3": 2,
+     "5": 1
+    },
+    "spread": 2.000000000279556e-06,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 26,
+    "sizes": {
+     "1": 108,
+     "2": 26
+    },
+    "spread": 0.0,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 19,
+    "sizes": {
+     "1": 129,
+     "2": 8,
+     "3": 1,
+     "4": 3
+    },
+    "spread": 2.000000000279556e-06,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 13,
+    "sizes": {
+     "1": 135,
+     "2": 11,
+     "3": 1
+    },
+    "spread": 2.9999999999752447e-06,
+    "order_changes": 1,
+    "membership_changes": 0
+   },
+   {
+    "saved": 36,
+    "sizes": {
+     "1": 97,
+     "2": 21,
+     "3": 3,
+     "4": 3
+    },
+    "spread": 1.0000000000287557e-06,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 19,
+    "sizes": {
+     "1": 122,
+     "2": 19
+    },
+    "spread": 0.0,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 27,
+    "sizes": {
+     "1": 114,
+     "2": 14,
+     "3": 2,
+     "4": 3
+    },
+    "spread": 3.0000000000030003e-06,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 10,
+    "sizes": {
+     "1": 140,
+     "2": 10
+    },
+    "spread": 2.000000000279556e-06,
+    "order_changes": 1,
+    "membership_changes": 0
+   },
+   {
+    "saved": 10,
+    "sizes": {
+     "1": 140,
+     "2": 10
+    },
+    "spread": 0.0,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 15,
+    "sizes": {
+     "1": 133,
+     "2": 9,
+     "3": 3
+    },
+    "spread": 1.000000000139778e-06,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 20,
+    "sizes": {
+     "1": 125,
+     "2": 13,
+     "3": 1,
+     "6": 1
+    },
+    "spread": 4.999999999810711e-06,
+    "order_changes": 1,
+    "membership_changes": 0
+   },
+   {
+    "saved": 19,
+    "sizes": {
+     "1": 122,
+     "2": 19
+    },
+    "spread": 0.0,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 16,
+    "sizes": {
+     "1": 129,
+     "2": 14,
+     "3": 1
+    },
+    "spread": 0.0,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 31,
+    "sizes": {
+     "1": 106,
+     "2": 17,
+     "3": 4,
+     "4": 2
+    },
+    "spread": 2.000000000279556e-06,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 14,
+    "sizes": {
+     "1": 135,
+     "2": 8,
+     "3": 3
+    },
+    "spread": 2.9999999999752447e-06,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 52,
+    "sizes": {
+     "1": 81,
+     "2": 17,
+     "3": 4,
+     "4": 1,
+     "5": 1,
+     "6": 4
+    },
+    "spread": 2.000000000279556e-06,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 9,
+    "sizes": {
+     "1": 142,
+     "2": 9
+    },
+    "spread": 0.0,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 8,
+    "sizes": {
+     "1": 144,
+     "2": 8
+    },
+    "spread": 1.0000000010279564e-06,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 14,
+    "sizes": {
+     "1": 137,
+     "2": 7,
+     "4": 1,
+     "5": 1
+    },
+    "spread": 2.9999999999752447e-06,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 13,
+    "sizes": {
+     "1": 137,
+     "2": 9,
+     "5": 1
+    },
+    "spread": 1.000000000139778e-06,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 14,
+    "sizes": {
+     "1": 136,
+     "2": 8,
+     "3": 1,
+     "5": 1
+    },
+    "spread": 1.000000000139778e-06,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 9,
+    "sizes": {
+     "1": 144,
+     "2": 5,
+     "3": 2
+    },
+    "spread": 2.9999999995311555e-06,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 42,
+    "sizes": {
+     "1": 87,
+     "2": 26,
+     "3": 2,
+     "4": 1,
+     "5": 1,
+     "6": 1
+    },
+    "spread": 2.0000000000575113e-06,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 12,
+    "sizes": {
+     "1": 138,
+     "2": 8,
+     "3": 2
+    },
+    "spread": 4.999999999810711e-06,
+    "order_changes": 1,
+    "membership_changes": 0
+   },
+   {
+    "saved": 18,
+    "sizes": {
+     "1": 124,
+     "2": 18
+    },
+    "spread": 1.000000000139778e-06,
+    "order_changes": 1,
+    "membership_changes": 0
+   },
+   {
+    "saved": 14,
+    "sizes": {
+     "1": 134,
+     "2": 10,
+     "3": 2
+    },
+    "spread": 1.0000000010279564e-06,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 31,
+    "sizes": {
+     "1": 105,
+     "2": 17,
+     "3": 7
+    },
+    "spread": 1.000000000139778e-06,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 33,
+    "sizes": {
+     "1": 100,
+     "2": 22,
+     "3": 4,
+     "4": 1
+    },
+    "spread": 2.0000000000575113e-06,
+    "order_changes": 1,
+    "membership_changes": 0
+   },
+   {
+    "saved": 37,
+    "sizes": {
+     "1": 95,
+     "2": 21,
+     "3": 5,
+     "4": 2
+    },
+    "spread": 9.999999992515995e-07,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 29,
+    "sizes": {
+     "1": 115,
+     "2": 10,
+     "3": 3,
+     "4": 2,
+     "8": 1
+    },
+    "spread": 1.9999999993913775e-06,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 18,
+    "sizes": {
+     "1": 126,
+     "2": 14,
+     "3": 2
+    },
+    "spread": 1.9999999993913775e-06,
+    "order_changes": 0,
+    "membership_changes": 0
+   }
+  ]
+ },
+ "dl22": {
+  "R3": [
+   {
+    "saved": 7,
+    "sizes": {
+     "1": 146,
+     "2": 7
+    },
+    "spread": 9.999999999177334e-07,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 0,
+    "identical_input_swaps": 0
+   },
+   {
+    "saved": 22,
+    "sizes": {
+     "1": 117,
+     "2": 20,
+     "3": 1
+    },
+    "spread": 0.0,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 0,
+    "identical_input_swaps": 0
+   },
+   {
+    "saved": 10,
+    "sizes": {
+     "1": 141,
+     "2": 8,
+     "3": 1
+    },
+    "spread": 0.0,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 0,
+    "identical_input_swaps": 0
+   },
+   {
+    "saved": 29,
+    "sizes": {
+     "1": 119,
+     "2": 7,
+     "4": 2,
+     "5": 2,
+     "9": 1
+    },
+    "spread": 0.0,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 0,
+    "identical_input_swaps": 0
+   },
+   {
+    "saved": 14,
+    "sizes": {
+     "1": 134,
+     "2": 10,
+     "3": 2
+    },
+    "spread": 0.0,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 2,
+    "identical_input_swaps": 2
+   },
+   {
+    "saved": 16,
+    "sizes": {
+     "1": 130,
+     "2": 12,
+     "3": 2
+    },
+    "spread": 1.000000000139778e-06,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 0,
+    "identical_input_swaps": 0
+   },
+   {
+    "saved": 10,
+    "sizes": {
+     "1": 140,
+     "2": 10
+    },
+    "spread": 0.0,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 0,
+    "identical_input_swaps": 0
+   },
+   {
+    "saved": 19,
+    "sizes": {
+     "1": 127,
+     "2": 11,
+     "3": 2,
+     "5": 1
+    },
+    "spread": 2.000000000279556e-06,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 0,
+    "identical_input_swaps": 0
+   },
+   {
+    "saved": 15,
+    "sizes": {
+     "1": 133,
+     "2": 9,
+     "3": 3
+    },
+    "spread": 3.000000000030756e-06,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 0,
+    "identical_input_swaps": 0
+   },
+   {
+    "saved": 14,
+    "sizes": {
+     "1": 133,
+     "2": 12,
+     "3": 1
+    },
+    "spread": 1.000000000139778e-06,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 0,
+    "identical_input_swaps": 0
+   },
+   {
+    "saved": 15,
+    "sizes": {
+     "1": 135,
+     "2": 7,
+     "3": 1,
+     "4": 2
+    },
+    "spread": 1.000000000139778e-06,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 2,
+    "identical_input_swaps": 2
+   },
+   {
+    "saved": 14,
+    "sizes": {
+     "1": 133,
+     "2": 12,
+     "3": 1
+    },
+    "spread": 0.0,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 0,
+    "identical_input_swaps": 0
+   },
+   {
+    "saved": 14,
+    "sizes": {
+     "1": 133,
+     "2": 12,
+     "3": 1
+    },
+    "spread": 1.9999999998354667e-06,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 2,
+    "identical_input_swaps": 2
+   },
+   {
+    "saved": 9,
+    "sizes": {
+     "1": 142,
+     "2": 9
+    },
+    "spread": 1.0000000000287557e-06,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 0,
+    "identical_input_swaps": 0
+   },
+   {
+    "saved": 8,
+    "sizes": {
+     "1": 144,
+     "2": 8
+    },
+    "spread": 0.0,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 0,
+    "identical_input_swaps": 0
+   },
+   {
+    "saved": 17,
+    "sizes": {
+     "1": 135,
+     "2": 7,
+     "11": 1
+    },
+    "spread": 2.000000000279556e-06,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 0,
+    "identical_input_swaps": 0
+   },
+   {
+    "saved": 15,
+    "sizes": {
+     "1": 133,
+     "2": 10,
+     "3": 1,
+     "4": 1
+    },
+    "spread": 1.000000000139778e-06,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 3,
+    "identical_input_swaps": 3
+   },
+   {
+    "saved": 22,
+    "sizes": {
+     "1": 123,
+     "2": 12,
+     "3": 2,
+     "7": 1
+    },
+    "spread": 1.9999999993913775e-06,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 0,
+    "identical_input_swaps": 0
+   },
+   {
+    "saved": 16,
+    "sizes": {
+     "1": 130,
+     "2": 12,
+     "3": 2
+    },
+    "spread": 1.000000000139778e-06,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 0,
+    "identical_input_swaps": 0
+   },
+   {
+    "saved": 9,
+    "sizes": {
+     "1": 142,
+     "2": 9
+    },
+    "spread": 2.000000000279556e-06,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 0,
+    "identical_input_swaps": 0
+   },
+   {
+    "saved": 35,
+    "sizes": {
+     "1": 99,
+     "2": 21,
+     "3": 3,
+     "4": 1,
+     "6": 1
+    },
+    "spread": 2.000000000279556e-06,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 2,
+    "identical_input_swaps": 2
+   },
+   {
+    "saved": 16,
+    "sizes": {
+     "1": 133,
+     "2": 7,
+     "3": 3,
+     "4": 1
+    },
+    "spread": 2.000000000279556e-06,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 0,
+    "identical_input_swaps": 0
+   },
+   {
+    "saved": 36,
+    "sizes": {
+     "1": 104,
+     "2": 15,
+     "3": 2,
+     "5": 1,
+     "6": 1,
+     "9": 1
+    },
+    "spread": 2.000000000279556e-06,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 0,
+    "identical_input_swaps": 0
+   },
+   {
+    "saved": 5,
+    "sizes": {
+     "1": 152,
+     "2": 1,
+     "3": 2
+    },
+    "spread": 0.0,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 0,
+    "identical_input_swaps": 0
+   },
+   {
+    "saved": 31,
+    "sizes": {
+     "1": 103,
+     "2": 21,
+     "3": 5
+    },
+    "spread": 3.0000000000030003e-06,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 0,
+    "identical_input_swaps": 0
+   },
+   {
+    "saved": 14,
+    "sizes": {
+     "1": 135,
+     "2": 9,
+     "3": 1,
+     "4": 1
+    },
+    "spread": 2.9999999999752447e-06,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 1,
+    "identical_input_swaps": 1
+   },
+   {
+    "saved": 19,
+    "sizes": {
+     "1": 127,
+     "2": 11,
+     "3": 1,
+     "4": 2
+    },
+    "spread": 2.0000000000575113e-06,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 0,
+    "identical_input_swaps": 0
+   },
+   {
+    "saved": 22,
+    "sizes": {
+     "1": 125,
+     "2": 10,
+     "3": 1,
+     "6": 2
+    },
+    "spread": 0.0,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 4,
+    "identical_input_swaps": 4
+   },
+   {
+    "saved": 11,
+    "sizes": {
+     "1": 139,
+     "2": 9,
+     "3": 1
+    },
+    "spread": 1.9999999999881224e-06,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 0,
+    "identical_input_swaps": 0
+   },
+   {
+    "saved": 12,
+    "sizes": {
+     "1": 136,
+     "2": 12
+    },
+    "spread": 0.0,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 0,
+    "identical_input_swaps": 0
+   },
+   {
+    "saved": 22,
+    "sizes": {
+     "1": 124,
+     "2": 9,
+     "3": 3,
+     "4": 1,
+     "5": 1
+    },
+    "spread": 1.9999999993913775e-06,
+    "order_changes": 1,
+    "membership_changes": 0,
+    "changed_slots": 6,
+    "identical_input_swaps": 6
+   },
+   {
+    "saved": 26,
+    "sizes": {
+     "1": 112,
+     "2": 20,
+     "3": 1,
+     "5": 1
+    },
+    "spread": 0.0,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 0,
+    "identical_input_swaps": 0
+   },
+   {
+    "saved": 10,
+    "sizes": {
+     "1": 141,
+     "2": 8,
+     "3": 1
+    },
+    "spread": 0.0,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 0,
+    "identical_input_swaps": 0
+   },
+   {
+    "saved": 18,
+    "sizes": {
+     "1": 129,
+     "2": 9,
+     "3": 3,
+     "4": 1
+    },
+    "spread": 2.0000000000575113e-06,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 0,
+    "identical_input_swaps": 0
+   },
+   {
+    "saved": 12,
+    "sizes": {
+     "1": 141,
+     "2": 6,
+     "7": 1
+    },
+    "spread": 2.0000000000575113e-06,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 0,
+    "identical_input_swaps": 0
+   },
+   {
+    "saved": 12,
+    "sizes": {
+     "1": 136,
+     "2": 12
+    },
+    "spread": 2.0000000000575113e-06,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 0,
+    "identical_input_swaps": 0
+   },
+   {
+    "saved": 73,
+    "sizes": {
+     "1": 70,
+     "2": 10,
+     "3": 1,
+     "4": 1,
+     "5": 1,
+     "6": 1,
+     "10": 2,
+     "32": 1
+    },
+    "spread": 0.0,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 0,
+    "identical_input_swaps": 0
+   },
+   {
+    "saved": 12,
+    "sizes": {
+     "1": 138,
+     "2": 9,
+     "4": 1
+    },
+    "spread": 0.0,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 0,
+    "identical_input_swaps": 0
+   },
+   {
+    "saved": 10,
+    "sizes": {
+     "1": 144,
+     "2": 4,
+     "4": 2
+    },
+    "spread": 0.0,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 0,
+    "identical_input_swaps": 0
+   },
+   {
+    "saved": 19,
+    "sizes": {
+     "1": 126,
+     "2": 13,
+     "3": 1,
+     "5": 1
+    },
+    "spread": 2.000000000279556e-06,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 2,
+    "identical_input_swaps": 2
+   },
+   {
+    "saved": 8,
+    "sizes": {
+     "1": 144,
+     "2": 8
+    },
+    "spread": 2.0000000000575113e-06,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 0,
+    "identical_input_swaps": 0
+   },
+   {
+    "saved": 14,
+    "sizes": {
+     "1": 133,
+     "2": 12,
+     "3": 1
+    },
+    "spread": 9.999999996956888e-07,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 0,
+    "identical_input_swaps": 0
+   },
+   {
+    "saved": 7,
+    "sizes": {
+     "1": 146,
+     "2": 7
+    },
+    "spread": 0.0,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 0,
+    "identical_input_swaps": 0
+   },
+   {
+    "saved": 12,
+    "sizes": {
+     "1": 136,
+     "2": 12
+    },
+    "spread": 2.9999999995311555e-06,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 2,
+    "identical_input_swaps": 2
+   },
+   {
+    "saved": 16,
+    "sizes": {
+     "1": 130,
+     "2": 12,
+     "3": 2
+    },
+    "spread": 0.0,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 0,
+    "identical_input_swaps": 0
+   },
+   {
+    "saved": 7,
+    "sizes": {
+     "1": 146,
+     "2": 7
+    },
+    "spread": 9.999999992515995e-07,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 0,
+    "identical_input_swaps": 0
+   },
+   {
+    "saved": 6,
+    "sizes": {
+     "1": 148,
+     "2": 6
+    },
+    "spread": 0.0,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 0,
+    "identical_input_swaps": 0
+   },
+   {
+    "saved": 7,
+    "sizes": {
+     "1": 146,
+     "2": 7
+    },
+    "spread": 2.9999999999752447e-06,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 0,
+    "identical_input_swaps": 0
+   },
+   {
+    "saved": 10,
+    "sizes": {
+     "1": 142,
+     "2": 7,
+     "4": 1
+    },
+    "spread": 0.0,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 2,
+    "identical_input_swaps": 2
+   },
+   {
+    "saved": 14,
+    "sizes": {
+     "1": 132,
+     "2": 14
+    },
+    "spread": 4.000000000559112e-06,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 0,
+    "identical_input_swaps": 0
+   },
+   {
+    "saved": 38,
+    "sizes": {
+     "1": 105,
+     "2": 7,
+     "3": 5,
+     "4": 3,
+     "7": 2
+    },
+    "spread": 0.0,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 0,
+    "identical_input_swaps": 0
+   },
+   {
+    "saved": 2,
+    "sizes": {
+     "1": 156,
+     "2": 2
+    },
+    "spread": 0.0,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 0,
+    "identical_input_swaps": 0
+   },
+   {
+    "saved": 26,
+    "sizes": {
+     "1": 114,
+     "2": 17,
+     "4": 3
+    },
+    "spread": 1.9999999998354667e-06,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 2,
+    "identical_input_swaps": 2
+   },
+   {
+    "saved": 8,
+    "sizes": {
+     "1": 147,
+     "2": 4,
+     "5": 1
+    },
+    "spread": 0.0,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 0,
+    "identical_input_swaps": 0
+   },
+   {
+    "saved": 15,
+    "sizes": {
+     "1": 135,
+     "2": 7,
+     "3": 1,
+     "4": 2
+    },
+    "spread": 9.999999992515995e-07,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 0,
+    "identical_input_swaps": 0
+   },
+   {
+    "saved": 6,
+    "sizes": {
+     "1": 150,
+     "2": 2,
+     "3": 2
+    },
+    "spread": 0.0,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 0,
+    "identical_input_swaps": 0
+   },
+   {
+    "saved": 17,
+    "sizes": {
+     "1": 127,
+     "2": 15,
+     "3": 1
+    },
+    "spread": 2.0000000000575113e-06,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 2,
+    "identical_input_swaps": 2
+   },
+   {
+    "saved": 8,
+    "sizes": {
+     "1": 144,
+     "2": 8
+    },
+    "spread": 1.000000000139778e-06,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 0,
+    "identical_input_swaps": 0
+   },
+   {
+    "saved": 18,
+    "sizes": {
+     "1": 132,
+     "2": 7,
+     "3": 1,
+     "4": 1,
+     "7": 1
+    },
+    "spread": 2.000000000279556e-06,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 0,
+    "identical_input_swaps": 0
+   },
+   {
+    "saved": 8,
+    "sizes": {
+     "1": 146,
+     "2": 5,
+     "4": 1
+    },
+    "spread": 0.0,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 0,
+    "identical_input_swaps": 0
+   },
+   {
+    "saved": 7,
+    "sizes": {
+     "1": 146,
+     "2": 7
+    },
+    "spread": 1.9999999998354667e-06,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 0,
+    "identical_input_swaps": 0
+   },
+   {
+    "saved": 39,
+    "sizes": {
+     "1": 103,
+     "2": 8,
+     "3": 5,
+     "4": 3,
+     "7": 2
+    },
+    "spread": 2.000000000279556e-06,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 0,
+    "identical_input_swaps": 0
+   },
+   {
+    "saved": 13,
+    "sizes": {
+     "1": 134,
+     "2": 13
+    },
+    "spread": 2.000000000279556e-06,
+    "order_changes": 1,
+    "membership_changes": 0,
+    "changed_slots": 0,
+    "identical_input_swaps": 0
+   },
+   {
+    "saved": 18,
+    "sizes": {
+     "1": 127,
+     "2": 12,
+     "3": 3
+    },
+    "spread": 1.9999999998354667e-06,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 0,
+    "identical_input_swaps": 0
+   },
+   {
+    "saved": 8,
+    "sizes": {
+     "1": 144,
+     "2": 8
+    },
+    "spread": 0.0,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 0,
+    "identical_input_swaps": 0
+   },
+   {
+    "saved": 17,
+    "sizes": {
+     "1": 131,
+     "2": 9,
+     "3": 2,
+     "5": 1
+    },
+    "spread": 3.000000000419334e-06,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 0,
+    "identical_input_swaps": 0
+   },
+   {
+    "saved": 43,
+    "sizes": {
+     "1": 105,
+     "2": 8,
+     "3": 1,
+     "5": 1,
+     "6": 1,
+     "25": 1
+    },
+    "spread": 0.0,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 0,
+    "identical_input_swaps": 0
+   },
+   {
+    "saved": 10,
+    "sizes": {
+     "1": 142,
+     "2": 6,
+     "3": 2
+    },
+    "spread": 2.000000000002e-06,
+    "order_changes": 1,
+    "membership_changes": 0,
+    "changed_slots": 0,
+    "identical_input_swaps": 0
+   },
+   {
+    "saved": 12,
+    "sizes": {
+     "1": 136,
+     "2": 12
+    },
+    "spread": 0.0,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 2,
+    "identical_input_swaps": 2
+   },
+   {
+    "saved": 11,
+    "sizes": {
+     "1": 139,
+     "2": 9,
+     "3": 1
+    },
+    "spread": 9.999999999177334e-07,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 2,
+    "identical_input_swaps": 2
+   },
+   {
+    "saved": 9,
+    "sizes": {
+     "1": 142,
+     "2": 9
+    },
+    "spread": 1.000000000139778e-06,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 0,
+    "identical_input_swaps": 0
+   },
+   {
+    "saved": 8,
+    "sizes": {
+     "1": 144,
+     "2": 8
+    },
+    "spread": 0.0,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 0,
+    "identical_input_swaps": 0
+   },
+   {
+    "saved": 21,
+    "sizes": {
+     "1": 123,
+     "2": 12,
+     "3": 3,
+     "4": 1
+    },
+    "spread": 2.9999999999752447e-06,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 0,
+    "identical_input_swaps": 0
+   },
+   {
+    "saved": 12,
+    "sizes": {
+     "1": 138,
+     "2": 9,
+     "4": 1
+    },
+    "spread": 9.999999992515995e-07,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 0,
+    "identical_input_swaps": 0
+   },
+   {
+    "saved": 16,
+    "sizes": {
+     "1": 129,
+     "2": 14,
+     "3": 1
+    },
+    "spread": 0.0,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 0,
+    "identical_input_swaps": 0
+   },
+   {
+    "saved": 9,
+    "sizes": {
+     "1": 143,
+     "2": 7,
+     "3": 1
+    },
+    "spread": 4.000000000559112e-06,
+    "order_changes": 0,
+    "membership_changes": 0,
+    "changed_slots": 0,
+    "identical_input_swaps": 0
+   }
+  ],
+  "I0": [
+   {
+    "saved": 8,
+    "sizes": {
+     "1": 144,
+     "2": 8
+    },
+    "spread": 9.999999999177334e-07,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 21,
+    "sizes": {
+     "1": 119,
+     "2": 19,
+     "3": 1
+    },
+    "spread": 0.0,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 10,
+    "sizes": {
+     "1": 141,
+     "2": 8,
+     "3": 1
+    },
+    "spread": 0.0,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 42,
+    "sizes": {
+     "1": 111,
+     "2": 2,
+     "4": 2,
+     "5": 1,
+     "9": 1,
+     "23": 1
+    },
+    "spread": 0.0,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 14,
+    "sizes": {
+     "1": 134,
+     "2": 10,
+     "3": 2
+    },
+    "spread": 0.0,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 14,
+    "sizes": {
+     "1": 134,
+     "2": 10,
+     "3": 2
+    },
+    "spread": 1.000000000139778e-06,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 10,
+    "sizes": {
+     "1": 140,
+     "2": 10
+    },
+    "spread": 0.0,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 19,
+    "sizes": {
+     "1": 127,
+     "2": 11,
+     "3": 2,
+     "5": 1
+    },
+    "spread": 2.000000000279556e-06,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 13,
+    "sizes": {
+     "1": 136,
+     "2": 9,
+     "3": 2
+    },
+    "spread": 3.000000000030756e-06,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 14,
+    "sizes": {
+     "1": 133,
+     "2": 12,
+     "3": 1
+    },
+    "spread": 1.000000000139778e-06,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 20,
+    "sizes": {
+     "1": 127,
+     "2": 10,
+     "3": 1,
+     "4": 1,
+     "6": 1
+    },
+    "spread": 2.0000000000575113e-06,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 16,
+    "sizes": {
+     "1": 130,
+     "2": 12,
+     "3": 2
+    },
+    "spread": 0.0,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 14,
+    "sizes": {
+     "1": 133,
+     "2": 12,
+     "3": 1
+    },
+    "spread": 1.9999999998354667e-06,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 9,
+    "sizes": {
+     "1": 142,
+     "2": 9
+    },
+    "spread": 1.0000000000287557e-06,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 13,
+    "sizes": {
+     "1": 135,
+     "2": 11,
+     "3": 1
+    },
+    "spread": 0.0,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 7,
+    "sizes": {
+     "1": 146,
+     "2": 7
+    },
+    "spread": 2.000000000279556e-06,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 10,
+    "sizes": {
+     "1": 141,
+     "2": 8,
+     "3": 1
+    },
+    "spread": 1.000000000139778e-06,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 21,
+    "sizes": {
+     "1": 123,
+     "2": 13,
+     "3": 2,
+     "5": 1
+    },
+    "spread": 1.9999999993913775e-06,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 12,
+    "sizes": {
+     "1": 138,
+     "2": 8,
+     "3": 2
+    },
+    "spread": 1.000000000139778e-06,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 13,
+    "sizes": {
+     "1": 137,
+     "2": 8,
+     "3": 1,
+     "4": 1
+    },
+    "spread": 1.000000000139778e-06,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 35,
+    "sizes": {
+     "1": 97,
+     "2": 24,
+     "3": 3,
+     "6": 1
+    },
+    "spread": 2.000000000279556e-06,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 15,
+    "sizes": {
+     "1": 135,
+     "2": 6,
+     "3": 3,
+     "4": 1
+    },
+    "spread": 2.000000000279556e-06,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 25,
+    "sizes": {
+     "1": 116,
+     "2": 16,
+     "3": 2,
+     "6": 1
+    },
+    "spread": 2.000000000279556e-06,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 11,
+    "sizes": {
+     "1": 140,
+     "2": 7,
+     "3": 2
+    },
+    "spread": 0.0,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 30,
+    "sizes": {
+     "1": 105,
+     "2": 20,
+     "3": 5
+    },
+    "spread": 3.0000000000030003e-06,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 16,
+    "sizes": {
+     "1": 134,
+     "2": 6,
+     "3": 2,
+     "4": 2
+    },
+    "spread": 2.9999999999752447e-06,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 19,
+    "sizes": {
+     "1": 127,
+     "2": 11,
+     "3": 1,
+     "4": 2
+    },
+    "spread": 2.0000000000575113e-06,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 24,
+    "sizes": {
+     "1": 121,
+     "2": 12,
+     "3": 1,
+     "6": 2
+    },
+    "spread": 0.0,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 10,
+    "sizes": {
+     "1": 141,
+     "2": 8,
+     "3": 1
+    },
+    "spread": 9.999999999177334e-07,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 14,
+    "sizes": {
+     "1": 134,
+     "2": 11,
+     "4": 1
+    },
+    "spread": 0.0,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 21,
+    "sizes": {
+     "1": 126,
+     "2": 8,
+     "3": 3,
+     "4": 1,
+     "5": 1
+    },
+    "spread": 1.9999999993913775e-06,
+    "order_changes": 1,
+    "membership_changes": 0
+   },
+   {
+    "saved": 26,
+    "sizes": {
+     "1": 112,
+     "2": 20,
+     "3": 1,
+     "5": 1
+    },
+    "spread": 0.0,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 9,
+    "sizes": {
+     "1": 143,
+     "2": 7,
+     "3": 1
+    },
+    "spread": 0.0,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 16,
+    "sizes": {
+     "1": 133,
+     "2": 7,
+     "3": 3,
+     "4": 1
+    },
+    "spread": 2.0000000000575113e-06,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 11,
+    "sizes": {
+     "1": 143,
+     "2": 5,
+     "7": 1
+    },
+    "spread": 2.0000000000575113e-06,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 14,
+    "sizes": {
+     "1": 132,
+     "2": 14
+    },
+    "spread": 2.0000000000575113e-06,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 73,
+    "sizes": {
+     "1": 70,
+     "2": 10,
+     "3": 1,
+     "4": 1,
+     "5": 1,
+     "6": 1,
+     "10": 2,
+     "32": 1
+    },
+    "spread": 0.0,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 14,
+    "sizes": {
+     "1": 136,
+     "2": 8,
+     "4": 2
+    },
+    "spread": 0.0,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 8,
+    "sizes": {
+     "1": 144,
+     "2": 8
+    },
+    "spread": 2.0000000000575113e-06,
+    "order_changes": 1,
+    "membership_changes": 0
+   },
+   {
+    "saved": 15,
+    "sizes": {
+     "1": 132,
+     "2": 12,
+     "4": 1
+    },
+    "spread": 1.000000000139778e-06,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 9,
+    "sizes": {
+     "1": 142,
+     "2": 9
+    },
+    "spread": 4.000000000115023e-06,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 8,
+    "sizes": {
+     "1": 144,
+     "2": 8
+    },
+    "spread": 0.0,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 17,
+    "sizes": {
+     "1": 127,
+     "2": 15,
+     "3": 1
+    },
+    "spread": 0.0,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 10,
+    "sizes": {
+     "1": 140,
+     "2": 10
+    },
+    "spread": 2.9999999995311555e-06,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 22,
+    "sizes": {
+     "1": 123,
+     "2": 12,
+     "3": 1,
+     "5": 2
+    },
+    "spread": 2.000000000279556e-06,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 7,
+    "sizes": {
+     "1": 146,
+     "2": 7
+    },
+    "spread": 9.999999992515995e-07,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 11,
+    "sizes": {
+     "1": 138,
+     "2": 11
+    },
+    "spread": 0.0,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 8,
+    "sizes": {
+     "1": 144,
+     "2": 8
+    },
+    "spread": 2.9999999999752447e-06,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 10,
+    "sizes": {
+     "1": 142,
+     "2": 7,
+     "4": 1
+    },
+    "spread": 0.0,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 11,
+    "sizes": {
+     "1": 138,
+     "2": 11
+    },
+    "spread": 1.0000000010279564e-06,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 36,
+    "sizes": {
+     "1": 109,
+     "2": 5,
+     "3": 5,
+     "4": 3,
+     "7": 2
+    },
+    "spread": 0.0,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 4,
+    "sizes": {
+     "1": 153,
+     "2": 2,
+     "3": 1
+    },
+    "spread": 2.0000000000575113e-06,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 26,
+    "sizes": {
+     "1": 114,
+     "2": 17,
+     "4": 3
+    },
+    "spread": 1.9999999998354667e-06,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 9,
+    "sizes": {
+     "1": 145,
+     "2": 5,
+     "5": 1
+    },
+    "spread": 0.0,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 14,
+    "sizes": {
+     "1": 137,
+     "2": 6,
+     "3": 1,
+     "4": 2
+    },
+    "spread": 9.999999992515995e-07,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 5,
+    "sizes": {
+     "1": 152,
+     "2": 1,
+     "3": 2
+    },
+    "spread": 0.0,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 19,
+    "sizes": {
+     "1": 123,
+     "2": 17,
+     "3": 1
+    },
+    "spread": 2.0000000000575113e-06,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 7,
+    "sizes": {
+     "1": 146,
+     "2": 7
+    },
+    "spread": 0.0,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 9,
+    "sizes": {
+     "1": 143,
+     "2": 7,
+     "3": 1
+    },
+    "spread": 0.0,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 5,
+    "sizes": {
+     "1": 150,
+     "2": 5
+    },
+    "spread": 0.0,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 11,
+    "sizes": {
+     "1": 138,
+     "2": 11
+    },
+    "spread": 1.9999999998354667e-06,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 41,
+    "sizes": {
+     "1": 100,
+     "2": 8,
+     "3": 6,
+     "4": 3,
+     "7": 2
+    },
+    "spread": 2.000000000279556e-06,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 13,
+    "sizes": {
+     "1": 134,
+     "2": 13
+    },
+    "spread": 2.000000000279556e-06,
+    "order_changes": 1,
+    "membership_changes": 0
+   },
+   {
+    "saved": 20,
+    "sizes": {
+     "1": 124,
+     "2": 12,
+     "3": 4
+    },
+    "spread": 2.000000000002e-06,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 8,
+    "sizes": {
+     "1": 144,
+     "2": 8
+    },
+    "spread": 0.0,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 20,
+    "sizes": {
+     "1": 127,
+     "2": 9,
+     "3": 2,
+     "4": 1,
+     "5": 1
+    },
+    "spread": 3.000000000419334e-06,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 43,
+    "sizes": {
+     "1": 105,
+     "2": 8,
+     "3": 1,
+     "5": 1,
+     "6": 1,
+     "25": 1
+    },
+    "spread": 0.0,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 17,
+    "sizes": {
+     "1": 132,
+     "2": 9,
+     "3": 1,
+     "7": 1
+    },
+    "spread": 2.000000000002e-06,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 10,
+    "sizes": {
+     "1": 140,
+     "2": 10
+    },
+    "spread": 0.0,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 11,
+    "sizes": {
+     "1": 139,
+     "2": 9,
+     "3": 1
+    },
+    "spread": 9.999999999177334e-07,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 8,
+    "sizes": {
+     "1": 144,
+     "2": 8
+    },
+    "spread": 1.000000000139778e-06,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 38,
+    "sizes": {
+     "1": 95,
+     "2": 19,
+     "3": 6,
+     "4": 1,
+     "5": 1
+    },
+    "spread": 1.000000000139778e-06,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 20,
+    "sizes": {
+     "1": 125,
+     "2": 11,
+     "3": 3,
+     "4": 1
+    },
+    "spread": 2.9999999999752447e-06,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 12,
+    "sizes": {
+     "1": 138,
+     "2": 9,
+     "4": 1
+    },
+    "spread": 9.999999992515995e-07,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 16,
+    "sizes": {
+     "1": 130,
+     "2": 12,
+     "3": 2
+    },
+    "spread": 0.0,
+    "order_changes": 0,
+    "membership_changes": 0
+   },
+   {
+    "saved": 10,
+    "sizes": {
+     "1": 141,
+     "2": 8,
+     "3": 1
+    },
+    "spread": 4.000000000559112e-06,
+    "order_changes": 0,
+    "membership_changes": 0
+   }
+  ]
+ }
+}

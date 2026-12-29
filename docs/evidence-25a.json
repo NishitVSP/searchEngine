@@ -1,5 +1,5 @@
 {
- "generated_at_commit": "3b91c8faebb0f3edb46431f3474d4085c88bb58e",
+ "generated_at_commit": "44d5bf6b4f3de3e70e12a4cdab95dd1fc1df2a76",
  "note": "expected = the value at generation time; sha256 of the source file",
  "claims": [
   {
@@ -1234,6 +1234,191 @@
    "units": "status",
    "tolerance": 0,
    "description": "Transfer input inventory"
+  },
+  {
+   "id": "28b-pages",
+   "file": "runs/phase28b/summary.json",
+   "sha256": "689835bc2d92729eab02180ddaa9dd6892759753bb094daca27307cf2cec210e",
+   "path": [
+    "pages"
+   ],
+   "expected": 138364198,
+   "units": "passages",
+   "tolerance": 0,
+   "description": "E61 rebuilt corpus across 14 v2 shards"
+  },
+  {
+   "id": "28b-pairs",
+   "file": "runs/phase28b/summary.json",
+   "sha256": "689835bc2d92729eab02180ddaa9dd6892759753bb094daca27307cf2cec210e",
+   "path": [
+    "pairs"
+   ],
+   "expected": 25304,
+   "units": "pairs",
+   "tolerance": 0,
+   "description": "Unique set/query/document combinations scored jointly"
+  },
+  {
+   "id": "28b-dl21",
+   "file": "runs/phase28b/summary.json",
+   "sha256": "689835bc2d92729eab02180ddaa9dd6892759753bb094daca27307cf2cec210e",
+   "path": [
+    "e61",
+    "dl21",
+    "I0_R3"
+   ],
+   "expected": -0.0141458587885557,
+   "units": "nDCG@10",
+   "tolerance": 0,
+   "description": "I0 minus R3 on 53 DL21 queries"
+  },
+  {
+   "id": "28b-dl22",
+   "file": "runs/phase28b/summary.json",
+   "sha256": "689835bc2d92729eab02180ddaa9dd6892759753bb094daca27307cf2cec210e",
+   "path": [
+    "e61",
+    "dl22",
+    "I0_R3"
+   ],
+   "expected": 0.01372596709409217,
+   "units": "nDCG@10",
+   "tolerance": 0,
+   "description": "I0 minus R3 on 76 DL22 queries"
+  },
+  {
+   "id": "28b-mean",
+   "file": "runs/phase28b/summary.json",
+   "sha256": "689835bc2d92729eab02180ddaa9dd6892759753bb094daca27307cf2cec210e",
+   "path": [
+    "e61",
+    "gate",
+    "mean"
+   ],
+   "expected": -0.00020994584723176522,
+   "units": "nDCG@10",
+   "tolerance": 0,
+   "description": "Unweighted mean of the two transfer differences"
+  },
+  {
+   "id": "28b-transfer",
+   "file": "runs/phase28b/summary.json",
+   "sha256": "689835bc2d92729eab02180ddaa9dd6892759753bb094daca27307cf2cec210e",
+   "path": [
+    "e61",
+    "gate",
+    "pass"
+   ],
+   "expected": false,
+   "units": "bool",
+   "tolerance": 0,
+   "description": "Frozen E61 transfer decision"
+  },
+  {
+   "id": "28b-contacts",
+   "file": "runs/phase28b/summary.json",
+   "sha256": "689835bc2d92729eab02180ddaa9dd6892759753bb094daca27307cf2cec210e",
+   "path": [
+    "repair",
+    "I0",
+    "contacts_mean"
+   ],
+   "expected": 12.883720930232558,
+   "units": "shards",
+   "tolerance": 0,
+   "description": "I0 keyed contacts per parent at 14 shards"
+  },
+  {
+   "id": "28b-repair",
+   "file": "runs/phase28b/summary.json",
+   "sha256": "689835bc2d92729eab02180ddaa9dd6892759753bb094daca27307cf2cec210e",
+   "path": [
+    "repair",
+    "reconstruction_mismatches"
+   ],
+   "expected": 0,
+   "units": "heads",
+   "tolerance": 0,
+   "description": "Keyed repair replay vs exact top 160"
+  },
+  {
+   "id": "e62-saved",
+   "file": "runs/phase28b/reuse.json",
+   "sha256": "9948f3dbf09d397c5a4b02c05d990f0032ac60579048cdefe72614a5140aa7fb",
+   "path": [
+    "R3",
+    "saved"
+   ],
+   "expected": 2262,
+   "units": "rows",
+   "tolerance": 0,
+   "description": "R3 repeated judge inputs in the saved logits"
+  },
+  {
+   "id": "e62-order",
+   "file": "runs/phase28b/reuse.json",
+   "sha256": "9948f3dbf09d397c5a4b02c05d990f0032ac60579048cdefe72614a5140aa7fb",
+   "path": [
+    "R3",
+    "order_changes"
+   ],
+   "expected": 14,
+   "units": "queries",
+   "tolerance": 0,
+   "description": "R3 order changes under first-slot score reuse"
+  },
+  {
+   "id": "e62-membership",
+   "file": "runs/phase28b/reuse.json",
+   "sha256": "9948f3dbf09d397c5a4b02c05d990f0032ac60579048cdefe72614a5140aa7fb",
+   "path": [
+    "R3",
+    "membership_changes"
+   ],
+   "expected": 3,
+   "units": "queries",
+   "tolerance": 0,
+   "description": "R3 membership changes at ten"
+  },
+  {
+   "id": "e62-swaps",
+   "file": "runs/phase28b/reuse.json",
+   "sha256": "9948f3dbf09d397c5a4b02c05d990f0032ac60579048cdefe72614a5140aa7fb",
+   "path": [
+    "R3",
+    "identical_input_swaps"
+   ],
+   "expected": 84,
+   "units": "positions",
+   "tolerance": 0,
+   "description": "R3 cross-run slot changes with identical judge input"
+  },
+  {
+   "id": "e62-gate",
+   "file": "runs/phase28b/reuse.json",
+   "sha256": "9948f3dbf09d397c5a4b02c05d990f0032ac60579048cdefe72614a5140aa7fb",
+   "path": [
+    "R3",
+    "pass"
+   ],
+   "expected": false,
+   "units": "bool",
+   "tolerance": 0,
+   "description": "R3 score reuse engineering gate"
+  },
+  {
+   "id": "e62-i0",
+   "file": "runs/phase28b/reuse.json",
+   "sha256": "9948f3dbf09d397c5a4b02c05d990f0032ac60579048cdefe72614a5140aa7fb",
+   "path": [
+    "I0",
+    "order_changes"
+   ],
+   "expected": 12,
+   "units": "queries",
+   "tolerance": 0,
+   "description": "I0 order changes under first-slot score reuse"
   }
  ]
 }

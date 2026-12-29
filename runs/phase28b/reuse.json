@@ -1,0 +1,208 @@
+{
+ "type": "offline saved-logit counterfactual",
+ "registration": "44d5bf6",
+ "sets": {
+  "dl21": {
+   "R3": {
+    "saved": 1052,
+    "order_changes": 11,
+    "membership_changes": 3,
+    "changed_slots": 48,
+    "identical_input_swaps": 48,
+    "queries": 53,
+    "pairs": 8480,
+    "saved_fraction": 0.1240566037735849,
+    "max_spread": 4.999999999810711e-06,
+    "group_counts": {
+     "1": 6631,
+     "2": 655,
+     "3": 82,
+     "4": 32,
+     "5": 16,
+     "6": 8,
+     "7": 1,
+     "8": 2,
+     "14": 1
+    }
+   },
+   "I0": {
+    "saved": 1057,
+    "order_changes": 9,
+    "membership_changes": 0,
+    "queries": 53,
+    "pairs": 8480,
+    "saved_fraction": 0.12464622641509433,
+    "max_spread": 4.999999999810711e-06,
+    "group_counts": {
+     "1": 6618,
+     "2": 658,
+     "3": 88,
+     "4": 31,
+     "5": 15,
+     "6": 10,
+     "7": 1,
+     "8": 2
+    }
+   }
+  },
+  "dl22": {
+   "R3": {
+    "saved": 1210,
+    "order_changes": 3,
+    "membership_changes": 0,
+    "changed_slots": 36,
+    "identical_input_swaps": 36,
+    "queries": 76,
+    "pairs": 12160,
+    "saved_fraction": 0.09950657894736842,
+    "max_spread": 4.000000000559112e-06,
+    "group_counts": {
+     "1": 10069,
+     "2": 737,
+     "3": 81,
+     "4": 32,
+     "5": 11,
+     "6": 6,
+     "7": 7,
+     "9": 2,
+     "10": 2,
+     "11": 1,
+     "25": 1,
+     "32": 1
+    }
+   },
+   "I0": {
+    "saved": 1251,
+    "order_changes": 3,
+    "membership_changes": 0,
+    "queries": 76,
+    "pairs": 12160,
+    "saved_fraction": 0.10287828947368421,
+    "max_spread": 4.000000000559112e-06,
+    "group_counts": {
+     "1": 10004,
+     "2": 751,
+     "3": 91,
+     "4": 32,
+     "5": 12,
+     "6": 7,
+     "7": 6,
+     "9": 1,
+     "10": 2,
+     "23": 1,
+     "25": 1,
+     "32": 1
+    }
+   }
+  }
+ },
+ "R3": {
+  "saved": 2262,
+  "order_changes": 14,
+  "membership_changes": 3,
+  "changed_slots": 84,
+  "identical_input_swaps": 84,
+  "queries": 129,
+  "pairs": 20640,
+  "saved_fraction": 0.10959302325581395,
+  "max_spread": 4.999999999810711e-06,
+  "group_counts": {
+   "1": 16700,
+   "2": 1392,
+   "3": 163,
+   "4": 64,
+   "5": 27,
+   "6": 14,
+   "7": 8,
+   "8": 2,
+   "9": 2,
+   "10": 2,
+   "11": 1,
+   "14": 1,
+   "25": 1,
+   "32": 1
+  },
+  "pass": false
+ },
+ "I0": {
+  "saved": 2308,
+  "order_changes": 12,
+  "membership_changes": 0,
+  "queries": 129,
+  "pairs": 20640,
+  "saved_fraction": 0.11182170542635658,
+  "max_spread": 4.999999999810711e-06,
+  "group_counts": {
+   "1": 16622,
+   "2": 1409,
+   "3": 179,
+   "4": 63,
+   "5": 27,
+   "6": 17,
+   "7": 7,
+   "8": 2,
+   "9": 1,
+   "10": 2,
+   "23": 1,
+   "25": 1,
+   "32": 1
+  },
+  "pass": false
+ },
+ "forecasts": [
+  {
+   "id": "E62-F01",
+   "path": "R3.saved_fraction",
+   "min": 0.02,
+   "max": 0.3,
+   "unit": "fraction of 20640 document rows",
+   "value": 0.10959302325581395,
+   "status": "held"
+  },
+  {
+   "id": "E62-F02",
+   "path": "I0.saved_fraction",
+   "min": 0.02,
+   "max": 0.3,
+   "unit": "fraction of 20640 document rows",
+   "value": 0.11182170542635658,
+   "status": "held"
+  },
+  {
+   "id": "E62-F03",
+   "path": "R3.order_changes",
+   "min": 1,
+   "max": 45,
+   "unit": "queries of 129",
+   "value": 14,
+   "status": "held"
+  },
+  {
+   "id": "E62-F04",
+   "path": "I0.order_changes",
+   "min": 1,
+   "max": 45,
+   "unit": "queries of 129",
+   "value": 12,
+   "status": "held"
+  },
+  {
+   "id": "E62-F05",
+   "path": "R3.max_spread",
+   "min": 0,
+   "max": 5e-05,
+   "unit": "absolute logit",
+   "value": 4.999999999810711e-06,
+   "status": "held"
+  }
+ ],
+ "outcomes": {
+  "held": 5,
+  "missed": 0
+ },
+ "ledger": {
+  "evaluated": 498,
+  "held": 380,
+  "missed": 118
+ }
+}

@@ -1,0 +1,154 @@
+{
+  "round": "28B",
+  "date_utc": "2026-12-29",
+  "base": "738deaf",
+  "registration": "2f9290f",
+  "workflow_url": "https://github.com/NishitVSP/searchEngine/actions/runs/52465205392",
+  "runner": "ubuntu-latest",
+  "attempt": 1,
+  "jobs": [
+    {
+      "shard": 0,
+      "id": 162303418539,
+      "started": "2026-12-29T06:32:47Z",
+      "completed": "2026-12-29T06:48:08Z",
+      "cipher_sha256": "803643a8d32743e6d93ad15f9b3e5a8a95df91ceda95cbb80e70982b80d7cc20",
+      "attempt": 1
+    },
+    {
+      "shard": 1,
+      "id": 162303418455,
+      "started": "2026-12-29T06:32:48Z",
+      "completed": "2026-12-29T06:54:28Z",
+      "cipher_sha256": "f434c019175f6804ed44be3cac494b615fe99a625c11478be5162d3c04c08741",
+      "attempt": 1
+    },
+    {
+      "shard": 2,
+      "id": 162303418174,
+      "started": "2026-12-29T06:32:47Z",
+      "completed": "2026-12-29T06:50:13Z",
+      "cipher_sha256": "991de9d637d75bf12cb5760072a5db3db492429203f8de91f374b4bb3fd866a4",
+      "attempt": 1
+    },
+    {
+      "shard": 3,
+      "id": 162303418367,
+      "started": "2026-12-29T06:32:48Z",
+      "completed": "2026-12-29T06:49:25Z",
+      "cipher_sha256": "7233b2c4d05bb0aea5618ca096cfc9c91d314d08d29c1f99ed052025dbf97fe5",
+      "attempt": 1
+    },
+    {
+      "shard": 4,
+      "id": 162303418373,
+      "started": "2026-12-29T06:32:47Z",
+      "completed": "2026-12-29T06:47:45Z",
+      "cipher_sha256": "e6c9d5f265f0db2868f33a4c86e4d93ff2d0fbe675474c0813f5708b6d1557c2",
+      "attempt": 1
+    },
+    {
+      "shard": 5,
+      "id": 162303418358,
+      "started": "2026-12-29T06:32:46Z",
+      "completed": "2026-12-29T06:43:28Z",
+      "cipher_sha256": "75148d855d2a9c28086512bb8d32ce49a0e55fa6422ea1ef2fb98b547738f8a0",
+      "attempt": 1
+    },
+    {
+      "shard": 6,
+      "id": 162303418573,
+      "started": "2026-12-29T06:32:47Z",
+      "completed": "2026-12-29T06:47:11Z",
+      "cipher_sha256": "36a3b998b4174f705aa4c668e3480eac99ff7988581a3ee4c17e39d035927c5b",
+      "attempt": 1
+    },
+    {
+      "shard": 7,
+      "id": 162303418536,
+      "started": "2026-12-29T06:32:47Z",
+      "completed": "2026-12-29T06:47:16Z",
+      "cipher_sha256": "6814aaa32ae8df748e45237c51b467164cccea666873de61474f9bab9e9b077b",
+      "attempt": 1
+    },
+    {
+      "shard": 8,
+      "id": 162303418354,
+      "started": "2026-12-29T06:32:48Z",
+      "completed": "2026-12-29T06:49:33Z",
+      "cipher_sha256": "5c4b2a3d1209a485c5ea5086caf64f3cd9f76cc4ad2682ba133e8d08be1686a1",
+      "attempt": 1
+    },
+    {
+      "shard": 9,
+      "id": 162303418397,
+      "started": "2026-12-29T06:32:49Z",
+      "completed": "2026-12-29T06:49:13Z",
+      "cipher_sha256": "762d2d18dda09938b2b90515a071853ab01c9b3fe7a035062c3c3c74517cadc5",
+      "attempt": 1
+    },
+    {
+      "shard": 10,
+      "id": 162303418385,
+      "started": "2026-12-29T06:32:48Z",
+      "completed": "2026-12-29T06:49:15Z",
+      "cipher_sha256": "4b8ced2e0ae4acc2b01a097a02093286b75549fe97718d90db488bae5c16bd8d",
+      "attempt": 1
+    },
+    {
+      "shard": 11,
+      "id": 162303418444,
+      "started": "2026-12-29T06:32:46Z",
+      "completed": "2026-12-29T06:44:38Z",
+      "cipher_sha256": "05e7370b438f8ee00fd0938c7bc7ef3f49777ec59e3b02a7d4165656667164cb",
+      "attempt": 1
+    },
+    {
+      "shard": 12,
+      "id": 162303418310,
+      "started": "2026-12-29T06:32:47Z",
+      "completed": "2026-12-29T06:49:20Z",
+      "cipher_sha256": "ff422936aa0032dd1c9357ae0c122d0a349701d703a47fcb3ec8be2ee51a514e",
+      "attempt": 1
+    },
+    {
+      "shard": 13,
+      "id": 162303418531,
+      "started": "2026-12-29T06:32:47Z",
+      "completed": "2026-12-29T06:43:50Z",
+      "cipher_sha256": "b4bc741a314873f5e5a7984c9c0faa4d4e398d4f649795944d61f652e4bbcd01",
+      "attempt": 1
+    }
+  ],
+  "observations": [
+    {
+      "stage": "fixture",
+      "issue": "A synthetic input omitted the sets field. Corrected the fixture before using the packets. No outcome inspected."
+    },
+    {
+      "stage": "transfer",
+      "outcome": "All 14 jobs completed on attempt one. All encrypted artifact hashes matched. No replacement machines or retries."
+    },
+    {
+      "stage": "local",
+      "issue": "An interruption separated the unjudged merge from the commit of the list hashes. Resumed with the same packets, model, budgets and gates."
+    },
+    {
+      "stage": "seal",
+      "commit": "b6516e4",
+      "outcome": "All local and global control lists matched. Committed ordered list hashes before GPU judging and extraction of labels."
+    },
+    {
+      "stage": "score",
+      "commit": "44d5bf6",
+      "outcome": "One complete GPU pass and one evaluation of both sets. Transfer failed. Preserved both results."
+    },
+    {
+      "stage": "E62",
+      "registered": "44d5bf6",
+      "outcome": "One offline saved-score comparison. No new inference or labels. Failed the order requirement on both arms."
+    }
+  ],
+  "reruns": 0,
+  "spend_usd": 0
+}

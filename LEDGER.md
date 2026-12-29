@@ -1,4 +1,4 @@
-# Prediction ledger: E10-E61 and their tests (as of 29 Dec 2026)
+# Prediction ledger: E10-E62 and their tests (as of 29 Dec 2026)
 
 Every numeric prediction made before a run in the E10 series and after, with its outcome.
 - **Predictions are not gates.** A method can beat its prediction interval and miss its gate, and the other way round. Gates are listed separately below.
@@ -478,10 +478,22 @@ Key to the "Category" column: **E10** = the original matched-substitution method
 | 486 | E60 | 28A-F19 band.58.historical.down.lost0.passed, cells | 185 to 205 | 205 |  | held | Ours | 3b91c8f / 28A |
 | 487 | E60 | 28A-F20 band.58.matched.down.lost23.max_judge_ms, ms | 180 to 253 | 211.56255 |  | held | Ours | 3b91c8f / 28A |
 | 488 | E60 | 28A-F21 band.58.historical.all.healthy.max_p99_ms, ms | 230 to 520 | 317.701951 |  | held | Ours | 3b91c8f / 28A |
+| 489 | E61 | 28A-F22 e61.dl21.I0_R3, nDCG@10 | -0.008 to 0.03 | -0.014146 | below | missed | Ours | 3b91c8f + 2f9290f / 44d5bf6 |
+| 490 | E61 | 28A-F23 e61.dl22.I0_R3, nDCG@10 | -0.012 to 0.04 | 0.013726 |  | held | Ours | 3b91c8f + 2f9290f / 44d5bf6 |
+| 491 | E61 | 28B-F01 repair.I0.contacts_mean, nonempty contacts per query of 14 (diagnostic) | 5 to 13.5 | 12.883721 |  | held | Ours | 2f9290f / 44d5bf6 |
+| 492 | E61 | 28B-F02 repair.R3.contacts_mean, nonempty contacts per query of 14 (diagnostic) | 5 to 13.5 | 12.821705 |  | held | Ours | 2f9290f / 44d5bf6 |
+| 493 | E61 | 28B-F03 repair.reconstruction_mismatches, ordered heads across 258 arm-query cases | 0 to 0 | 0 |  | held | Ours | 2f9290f / 44d5bf6 |
+| 494 | E62 | E62-F01 R3.saved_fraction, fraction of 20640 document rows | 0.02 to 0.3 | 0.109593 |  | held | Ours | 44d5bf6 / 28B |
+| 495 | E62 | E62-F02 I0.saved_fraction, fraction of 20640 document rows | 0.02 to 0.3 | 0.111822 |  | held | Ours | 44d5bf6 / 28B |
+| 496 | E62 | E62-F03 R3.order_changes, queries of 129 | 1 to 45 | 14 |  | held | Ours | 44d5bf6 / 28B |
+| 497 | E62 | E62-F04 I0.order_changes, queries of 129 | 1 to 45 | 12 |  | held | Ours | 44d5bf6 / 28B |
+| 498 | E62 | E62-F05 R3.max_spread, absolute logit | 0 to 0.00005 | 0.000005 |  | held | Ours | 44d5bf6 / 28B |
 
 \* The review set the size intervals before the sizes were measured; the sizes were measured before E13.md was committed, in the same commit.
 
-**Totals of evaluated predictions: 488, of which 371 held and 117 missed.** Rows 468–488 cover 28A at 3b91c8f. 21 held and 0 missed. F22 and F23 are blocked and excluded. The owner extended the local replay and reporting window after an interruption. The original gates and intervals stand.
+**Totals of evaluated predictions: 498, of which 380 held and 118 missed.** Rows 489–493 resolve the two blocked 28A transfer predictions once and add three 28B repair predictions. Four held. DL21 missed below its interval. Rows 494–498 cover the separate E62 score reuse test. All five forecasts held, including the predicted changes to top-ten order that disqualify reuse. [28B decisions](DECISION-REPORT-28B.md).
+
+Rows 468–488 cover 28A at 3b91c8f. 21 held and 0 missed. F22 and F23 were blocked at the 28A close and excluded from that subtotal. The owner extended the local replay and reporting window after an interruption. The original gates and intervals stand.
 
 Rows 438-467 are 27C (F01-F36 quoted from the 27C directive, registered at 00e7740 before any 27C endpoint, category Review): 26 held, 4 missed (F08 below: the fast route is quicker than forecast; F25, F26 and F27 above: I0 gained more over R3 on dev and both DL sets than forecast). Excluding F34 (correlated with F13), 25 of 29 held. F18 and F20-F24 were not triggered (I3 failed its price gate, so it was never judged on held-out data) and are not counted. Rows 419-437 are 27B (F01-F27 quoted from the 27B directive, registered at 5e69b62 before any 27B endpoint, category Review): 13 held, 6 missed (F02, F03, F05, F06 above: the router recovered more than forecast; F16 and F25 below). F10, F11 and F19-F22 were not evaluated (runner A timed out before its timing steps) and F23-F24 were not run (the mixed evidence job was not attempted); they are not counted. Rows 397-418 are 27A (F01-F24 quoted from the 27A protocol, registered at 0bb4d12 before any 27A endpoint, category Review): 16 held, 6 missed (F05 above, F06 and F09 below by under .003, F13, F21 and F22 above). F15 and F16 were not triggered (the E43 lexical screen failed before any judging) and are not counted. 27A gate outcomes are in the gate table, not here. Rows 379-396 are 26A (A01-A18 quoted from Astra's 26A directive, registered at 8a361e7 before any endpoint, category Review): 14 held, 4 missed (A01 below; A11, A15, A16 above, all three E40 results better than forecast). Gates that failed in 26A are not predictions: production rule 5 (E40 cost), the N − C attribution, the E39 pilot's viability and 46+7 with one host lost. Rows 371-378 are 25C (G01-G04 and T01-T04 quoted from Astra's 25C cover, registered at e1dad2c before any production geometry or trace, category Review): 4 held, 4 missed. Rows 350-370 are 25B (B01-B21 quoted from Astra's 25B directive, registered at 003ed16 before measurement, category Review): 20 held, 1 missed. Rows 311-349 are 25A (E27 quoted from 24F, the 25A and overnight forecasts quoted from Astra, category Review). Descriptive (not counted): N04, N06 (a cell seen before registration), D1-D3 (a laptop preview of the runner measurement). Not evaluated: N07 (no host-row trace), N13 (gated off: E30 gate failed), N14 (optional, not run). Rows 308-310 are the AUDIT-24F boundary forecasts (quoted from the 24F follow-up, category Review): 3 held. The original 24F directive's 23 forecasts are not registered here: that file was never received. Rows 239-290 are the 24 Dec round (24D): 37 held, 15 missed. Rows 291-307 are 24E (forecasts quoted from the directive, category Review): 17 held, 0 missed. Code facts (A1-A3, X1) and the regression invariant R1 are not counted.
 - Rows 1-115: 89 held.
@@ -527,7 +539,6 @@ By category (rows 1-115):
 | 27B E48 production timing and E50 served path | F10, F11 (I/U CPU and reads), F19-F22 (served C CPU, p99, reads, completion RPC) | runner A 52177547766 timed out in the untimed E48 check; every later step was skipped; not rerun (third run not authorized) |
 | 27B E51 mixed evidence job | F23, F24 (incremental kB per page next to the index) | not attempted: peak storage on one runner not established; evidence-only proxy measured instead |
 | 27C E55 I3 held-out panels | F18 (t2kval I3 - R3), F20-F24 (dev/DL I3 - R3, I3 - W3, I3 - C) | untriggered: I3 failed the E54 price gate on the load cohort (paid 1.0229 > 1.020) and was closed before t2kval |
-| 28A E61 v2 transfer | F22 and F23, I0 minus R3 at depth 160 | Blocked. The 14 rewritten indexes and matching interval inputs are missing. No judgments opened. |
 
 ## Pending (pre-registered, not yet measured)
 
@@ -617,6 +628,8 @@ Not evaluated in the 24 Dec round: J-P1 and J-P2 (E20b's J2 was not built, since
 | 27C E57 optional I0 band, 58 q/s 46+8 (205 cells x 7 states x 2 views; simulated, read input estimated) | pass (2,870/2,870); spread contacts +21-22% unchanged |
 | 28A E58 shard contract and price | Pass on both cohorts. Zero mismatches in 18,000 replies. Paid CPU 0.7253 / 0.7314, reads 0.7870 / 0.7690, client p99 0.8297 / 0.8485. |
 | 28A E60 46+8 C0, 8 and 7 active judges, both views | Pass in all 6,560 simulated cells. Analytical disk peaks of 4.1785 / 4.8361 GB/s for I0 at 50 / 58 q/s use measured shard reads. |
-| 28A E61 v2 quality | Blocked. R3 remains the default. |
+| 28A E61 v2 quality | Blocked at the 28A close. Resolved in 28B. |
+| 28B E61 transfer | Failed on DL21 and on the two-set mean. Retain R3. |
+| 28B E62 identical input score reuse | Retired. Top-ten order changed on 14 R3 queries and 12 I0 queries. |
 
 No prediction made after its result was seen is counted above. The post hoc items are the D4 gates applied to stages 0-4, the extrapolation bootstrap and the error decomposition; they are reported where they appear and labelled as post hoc.

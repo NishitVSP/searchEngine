@@ -178,6 +178,24 @@ def claim_list():
             ("band58", "e60.qualification.58.all_band_states", "bool", "Simulated 58 q/s grid"),
             ("v2", "e61.status", "status", "Transfer input inventory"),
         )],
+        *[("28b-"+cid, "runs/phase28b/summary.json", key.split("."), units, 0, desc) for cid,key,units,desc in (
+            ("pages", "pages", "passages", "E61 rebuilt corpus across 14 v2 shards"),
+            ("pairs", "pairs", "pairs", "Unique set/query/document combinations scored jointly"),
+            ("dl21", "e61.dl21.I0_R3", "nDCG@10", "I0 minus R3 on 53 DL21 queries"),
+            ("dl22", "e61.dl22.I0_R3", "nDCG@10", "I0 minus R3 on 76 DL22 queries"),
+            ("mean", "e61.gate.mean", "nDCG@10", "Unweighted mean of the two transfer differences"),
+            ("transfer", "e61.gate.pass", "bool", "Frozen E61 transfer decision"),
+            ("contacts", "repair.I0.contacts_mean", "shards", "I0 keyed contacts per parent at 14 shards"),
+            ("repair", "repair.reconstruction_mismatches", "heads", "Keyed repair replay vs exact top 160"),
+        )],
+        *[("e62-"+cid, "runs/phase28b/reuse.json", key.split("."), units, 0, desc) for cid,key,units,desc in (
+            ("saved", "R3.saved", "rows", "R3 repeated judge inputs in the saved logits"),
+            ("order", "R3.order_changes", "queries", "R3 order changes under first-slot score reuse"),
+            ("membership", "R3.membership_changes", "queries", "R3 membership changes at ten"),
+            ("swaps", "R3.identical_input_swaps", "positions", "R3 cross-run slot changes with identical judge input"),
+            ("gate", "R3.pass", "bool", "R3 score reuse engineering gate"),
+            ("i0", "I0.order_changes", "queries", "I0 order changes under first-slot score reuse"),
+        )],
     ]
 
 
@@ -783,6 +801,21 @@ def checks_28a():
     return ok
 
 
+def checks_28b():
+    sys.path.insert(0, str(ROOT / "python"))
+    import test_e61 as t
+    import e62_reuse
+    ok = True
+    for label, fn in (("Sealed controls, transfer deltas, probes, gates and negative mutations", t.evidence),
+                      ("Synthetic shard merge, scaled ties, strict gates and 250 repair cases", t.fixtures),
+                      ("E62 input groups, score reuse, boundaries, ties and altered counts", e62_reuse.verify)):
+        try:
+            ok &= check("28B: " + label, fn())
+        except Exception as exc:
+            ok &= check("28B: " + label, False, error=repr(exc)[:300])
+    return ok
+
+
 def rust_25b():
     """25B engine checks: V/R/S/U agree, retries exact, swapped table rejected; native E33 features unit tests."""
     ok = True
@@ -814,6 +847,7 @@ def main():
     ok &= checks_27b()
     ok &= checks_27c()
     ok &= checks_28a()
+    ok &= checks_28b()
     timings = {}
     if not a.claims_only:
         r = local(keep=a.keep_serving)

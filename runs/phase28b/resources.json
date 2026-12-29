@@ -1,0 +1,46 @@
+{
+  "round": "28B",
+  "start_utc": "2026-12-29T06:25:57Z",
+  "rebuild": {
+    "job_count": 14,
+    "first_job_start_utc": "2026-12-29T06:32:46Z",
+    "last_job_end_utc": "2026-12-29T06:54:28Z",
+    "wall_s": 1302,
+    "total_job_s": 12881,
+    "min_job_s": 642,
+    "max_job_s": 1300,
+    "timeout_minutes": 255,
+    "encrypted_packet_bytes": 49206784
+  },
+  "local": {
+    "observations": {
+      "samples": 117,
+      "windows": [
+        [
+          "2026-12-29T06:27:08Z",
+          "2026-12-29T07:15:18Z"
+        ],
+        [
+          "2026-12-29T14:55:23Z",
+          "2026-12-29T15:04:55Z"
+        ]
+      ],
+      "min_C_free_B": 56756322304,
+      "min_D_free_B": 7188729856,
+      "virtual_disk_sizes_B": [
+        143493431296
+      ],
+      "max_scratch_B": 1240715702
+    },
+    "note": "Sampled roughly every 30 seconds during active windows through report preparation. No interpolation across the pause. Decimal GB for free space and scratch. WSL file length in bytes.",
+    "limits": {
+      "min_D_free_B": 6000000000,
+      "max_scratch_B": 3000000000,
+      "heavy_scope_GiB": 5,
+      "local_heavy_threads": 2
+    },
+    "judge": "metrics.json#judge"
+  },
+  "ci": "Separate serial CI on the results push, excluded from rebuild totals.",
+  "spend_usd": 0
+}
