@@ -161,4 +161,8 @@ def main(out, a_path=None, b_path=None):
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:])
+    if "--e58" in sys.argv:
+        from e60_account import frontier
+        frontier(Path(sys.argv[1]), Path(sys.argv[sys.argv.index("--e58") + 1]))
+    else:
+        main(*sys.argv[1:])

@@ -1,0 +1,16 @@
+{
+ "config_sha256": "45dafe2b6e2f868ca137b3907bf6bad149e142dd127b7c7a4f790f6506fb2398",
+ "traces_sha256": "43b7fa680059cf7e9290b0691cf30d2801b4fc68849e28aae8b27479eb8a59c8",
+ "process_ratio": 0.7169826386387039,
+ "active": {
+  "down": 7,
+  "all": 8
+ },
+ "rows": 6560,
+ "views": [
+  "historical",
+  "matched"
+ ],
+ "cpu_repair": "E57 fixed Q3, 40",
+ "engine": "C0, E31 waves and E29 join"
+}

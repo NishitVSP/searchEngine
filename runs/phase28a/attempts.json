@@ -1,0 +1,37 @@
+{
+  "round": "28A",
+  "registration": "3b91c8f",
+  "attempts": [
+    {
+      "id": "E58",
+      "type": "measurement",
+      "run": 52351306096,
+      "attempt": 1,
+      "result": "completed",
+      "replaced_cells": 0
+    },
+    {
+      "id": "retrieve",
+      "type": "interruption",
+      "result": "Automatic approval review refused artifact retrieval when the usage limit was reached. The completed job was unchanged. Retrieval succeeded once access resumed. No runner retry."
+    },
+    {
+      "id": "window",
+      "type": "deviation",
+      "stop_utc": "2026-12-29T01:40:15Z",
+      "recorded_utc": "2026-12-29T06:13:00Z",
+      "result": "Owner authorized a time-only extension before the measured-input replay. The runner measurement finished within the original window. Retrieval, local replay, reporting and final CI extend past it. All registered endpoints, rules and resource limits remain fixed."
+    },
+    {
+      "id": "preflight",
+      "type": "validation only",
+      "result": "Synthetic evidence and four original-kernel comparisons at a prior ratio were used to check implementation. None is a reported observation or confirmation seed result."
+    },
+    {
+      "id": "E61",
+      "type": "condition",
+      "result": "blocked: missing inputs",
+      "detail": "e61.json"
+    }
+  ]
+}

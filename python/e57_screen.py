@@ -71,6 +71,12 @@ def main(outdir, views=("historical",), band=False):
 
 
 if __name__ == "__main__":
+    if "--e58" in sys.argv:
+        if "--band" not in sys.argv:
+            raise SystemExit("E60 requires --band")
+        from e60_replay import run
+        run(Path(sys.argv[1]), Path(sys.argv[sys.argv.index("--e58") + 1]))
+        sys.exit(0)
     v = ("historical",)
     if "--views" in sys.argv:
         v = tuple(sys.argv[sys.argv.index("--views") + 1].split(","))

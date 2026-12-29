@@ -1,0 +1,37 @@
+{
+  "samples": 976,
+  "windows": [
+    [
+      "2026-12-28T17:40:32Z",
+      "2026-12-29T01:44:41Z"
+    ],
+    [
+      "2026-12-29T06:13:16Z",
+      "2026-12-29T06:19:49Z"
+    ]
+  ],
+  "min_C_free_B": 54853648384,
+  "min_D_free_B": 7189184512,
+  "virtual_disk_sizes_B": [
+    143494479872
+  ],
+  "max_scratch_B": 2147669321,
+  "scope": "Sampled every 30 seconds plus scan time, through the pre-publication evidence cutoff. No samples during the interruption between these windows. All byte counts from the laptop.",
+  "start_utc": "2026-12-28T17:40:15Z",
+  "runner": {
+    "job": 161919395135,
+    "url": "https://github.com/NishitVSP/searchEngine/actions/runs/52351306096",
+    "started": "2026-12-28T17:49:08Z",
+    "completed": "2026-12-28T18:34:28Z",
+    "seconds": 2720,
+    "attempts": 1,
+    "runner": "ubuntu-latest",
+    "cpu": "AMD EPYC 9V45",
+    "vcpus": 4
+  },
+  "final_ci": "Single serial job on the results push. See the check attached to this commit.",
+  "spend_usd": 0,
+  "local_gpu_hours": 0,
+  "local_heavy_limit": "5G scope, at most two threads, offline",
+  "new_corpora": 0
+}

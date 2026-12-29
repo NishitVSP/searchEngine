@@ -1,0 +1,697 @@
+{
+ "e59": {
+  "MB_per_nonempty": {
+   "I0": 0.7028736,
+   "R3": 0.9843580490620497
+  },
+  "stress_contacts": 40,
+  "shards": 953,
+  "stress_MB_per_parent": {
+   "I0": 28.114944,
+   "R3": 39.374321962481986
+  },
+  "interpretation": "One served shard per parent. Local probe contacts measured, MB modeled from E44. Global contact count is unobserved. Charge forty for the 953-shard scenario.",
+  "measure": {
+   "I0": {
+    "local_retries": 0,
+    "probe_strata_1_4_16_open": [
+     [
+      250,
+      1,
+      1
+     ],
+     [
+      250,
+      187,
+      412
+     ],
+     [
+      250,
+      250,
+      2291
+     ],
+     [
+      250,
+      250,
+      2644
+     ]
+    ],
+    "probe_contacts": 0.688,
+    "probe_ranges": 5.348,
+    "probe_MB": 0.48357703679999997,
+    "local160_contacts": 1.0,
+    "local160_ranges": 10.55,
+    "local160_MB": 1.218668544
+   },
+   "R3": {
+    "local_retries": 5,
+    "probe_strata_1_4_16_open": [
+     [
+      250,
+      1,
+      1
+     ],
+     [
+      250,
+      192,
+      491
+     ],
+     [
+      250,
+      250,
+      2916
+     ],
+     [
+      250,
+      250,
+      3394
+     ]
+    ],
+    "probe_contacts": 0.693,
+    "probe_ranges": 6.802,
+    "probe_MB": 0.6821601280000004,
+    "local160_contacts": 1.0,
+    "local160_ranges": 13.55,
+    "local160_MB": 1.4684917760000002
+   },
+   "probe_delta": -0.0050000000000000044
+  },
+  "load": {
+   "I0": {
+    "local_retries": 0,
+    "probe_strata_1_4_16_open": [
+     [
+      500,
+      1,
+      1
+     ],
+     [
+      500,
+      377,
+      819
+     ],
+     [
+      500,
+      500,
+      4503
+     ],
+     [
+      500,
+      500,
+      4942
+     ]
+    ],
+    "probe_contacts": 0.689,
+    "probe_ranges": 5.1325,
+    "probe_MB": 0.48427991039999996,
+    "local160_contacts": 1.0,
+    "local160_ranges": 10.084,
+    "local160_MB": 1.218668544
+   },
+   "R3": {
+    "local_retries": 5,
+    "probe_strata_1_4_16_open": [
+     [
+      500,
+      0,
+      0
+     ],
+     [
+      500,
+      386,
+      980
+     ],
+     [
+      500,
+      500,
+      5853
+     ],
+     [
+      500,
+      500,
+      6442
+     ]
+    ],
+    "probe_contacts": 0.693,
+    "probe_ranges": 6.6375,
+    "probe_MB": 0.6821601280000004,
+    "local160_contacts": 1.0,
+    "local160_ranges": 13.0835,
+    "local160_MB": 1.4684917760000002
+   },
+   "probe_delta": -0.0040000000000000036
+  }
+ },
+ "prices": {
+  "anchors": {
+   "50 Q+3 46+8": 26998.11,
+   "46+9": 27299.19,
+   "stress 50+10": 29068.59,
+   "100 Q 60+12": 33341.55
+  },
+  "per_million": {
+   "46+8 at 50": 208.32,
+   "46+8 at 58 (conditional on spread)": 179.59
+  },
+  "reproduce": true,
+  "marginal": {
+   "AX102": 367.08,
+   "GEX45": 301.08
+  }
+ },
+ "storage": {
+  "sidecar_bytes_per_page": 0.7143992574439452,
+  "sidecar_2_copies_100B_GB": 142.88839808,
+  "model_bytes": 90998,
+  "rows": {
+   "46 | without sidecar": {
+    "feasible": true,
+    "max_used_TB": 2.773633265727,
+    "max_fill_of_usable": 0.9664227406714285,
+    "min_free_TB": 0.096366734273
+   },
+   "46 | sidecar on each lexical copy": {
+    "feasible": true,
+    "max_used_TB": 2.776781908287,
+    "max_fill_of_usable": 0.9675198286714286,
+    "min_free_TB": 0.093218091713
+   },
+   "48 | without sidecar": {
+    "feasible": true,
+    "max_used_TB": 2.66737465404,
+    "max_fill_of_usable": 0.9293988341602788,
+    "min_free_TB": 0.20262534596
+   },
+   "48 | sidecar on each lexical copy": {
+    "feasible": true,
+    "max_used_TB": 2.67037336124,
+    "max_fill_of_usable": 0.9304436798745644,
+    "min_free_TB": 0.19962663876
+   },
+   "50 | without sidecar": {
+    "feasible": true,
+    "max_used_TB": 2.561116042353,
+    "max_fill_of_usable": 0.892374927649129,
+    "min_free_TB": 0.308883957647
+   },
+   "50 | sidecar on each lexical copy": {
+    "feasible": true,
+    "max_used_TB": 2.563964814193,
+    "max_fill_of_usable": 0.8933675310777004,
+    "min_free_TB": 0.306035185807
+   },
+   "60 | without sidecar": {
+    "feasible": true,
+    "max_used_TB": 2.133899723232,
+    "max_fill_of_usable": 0.743519067328223,
+    "min_free_TB": 0.736100276768
+   },
+   "60 | sidecar on each lexical copy": {
+    "feasible": true,
+    "max_used_TB": 2.136298688992,
+    "max_fill_of_usable": 0.7443549438996516,
+    "min_free_TB": 0.733701311008
+   },
+   "62 | without sidecar": {
+    "feasible": true,
+    "max_used_TB": 2.067215356881,
+    "max_fill_of_usable": 0.720284096474216,
+    "min_free_TB": 0.802784643119
+   },
+   "62 | sidecar on each lexical copy": {
+    "feasible": true,
+    "max_used_TB": 2.069539354961,
+    "max_fill_of_usable": 0.7210938519027874,
+    "min_free_TB": 0.800460645039
+   }
+  }
+ },
+ "cpu_static": {
+  "50 Q3 40% | C0 healthy": {
+   "a_first": 21.0,
+   "lambda": 60.0,
+   "historical_R": 0.5080577290076336,
+   "historical_R_upper": 0.5165253578244274,
+   "historical_I0": 0.36876012146262066,
+   "historical_I0_upper": 0.37490612348699764,
+   "historical_I0_adverse10": 0.4040491107081194,
+   "historical_I0_adverse10_upper": 0.4107832625532547,
+   "matched_R": 0.45685744005368745,
+   "matched_R_upper": 0.4644717307212489,
+   "matched_I0": 0.33159776038515587,
+   "matched_I0_upper": 0.3371243897249085,
+   "matched_I0_adverse10": 0.36333044816508814,
+   "matched_I0_adverse10_upper": 0.36938595563450627,
+   "conservative_R": 0.4633765574678538,
+   "conservative_R_upper": 0.471099500092318,
+   "conservative_I0": 0.3381168777993222,
+   "conservative_I0_upper": 0.34375215909597756,
+   "conservative_I0_adverse10": 0.3698495655792544,
+   "conservative_I0_adverse10_upper": 0.37601372500557534
+  },
+  "50 Q3 40% | C0 lost 0": {
+   "a_first": 22.0,
+   "lambda": 60.0,
+   "historical_R": 0.5322509541984732,
+   "historical_R_upper": 0.5411218034351144,
+   "historical_I0": 0.386320127246555,
+   "historical_I0_upper": 0.39275879603399755,
+   "historical_I0_adverse10": 0.4232895445513632,
+   "historical_I0_adverse10_upper": 0.43034437029388595,
+   "matched_R": 0.4786125562467202,
+   "matched_R_upper": 0.48658943218416556,
+   "matched_I0": 0.34738812992730617,
+   "matched_I0_upper": 0.3531779320927612,
+   "matched_I0_adverse10": 0.38063189807771136,
+   "matched_I0_adverse10_upper": 0.3869757630456732,
+   "conservative_R": 0.48544210782346586,
+   "conservative_R_upper": 0.4935328096205236,
+   "conservative_I0": 0.35421768150405175,
+   "conservative_I0_upper": 0.36012130952911936,
+   "conservative_I0_adverse10": 0.387461449654457,
+   "conservative_I0_adverse10_upper": 0.39391914048203125
+  },
+  "50 Q3 40% | C0 worst loss": {
+   "a_first": 22.0,
+   "lambda": 60.0,
+   "historical_R": 0.5322509541984732,
+   "historical_R_upper": 0.5411218034351144,
+   "historical_I0": 0.386320127246555,
+   "historical_I0_upper": 0.39275879603399755,
+   "historical_I0_adverse10": 0.4232895445513632,
+   "historical_I0_adverse10_upper": 0.43034437029388595,
+   "matched_R": 0.4786125562467202,
+   "matched_R_upper": 0.48658943218416556,
+   "matched_I0": 0.34738812992730617,
+   "matched_I0_upper": 0.3531779320927612,
+   "matched_I0_adverse10": 0.38063189807771136,
+   "matched_I0_adverse10_upper": 0.3869757630456732,
+   "conservative_R": 0.48544210782346586,
+   "conservative_R_upper": 0.4935328096205236,
+   "conservative_I0": 0.35421768150405175,
+   "conservative_I0_upper": 0.36012130952911936,
+   "conservative_I0_adverse10": 0.387461449654457,
+   "conservative_I0_adverse10_upper": 0.39391914048203125
+  },
+  "58 Q3 40% | C0 healthy": {
+   "a_first": 21.0,
+   "lambda": 69.6,
+   "historical_R": 0.5893469656488549,
+   "historical_R_upper": 0.5978145944656488,
+   "historical_I0": 0.42776174089663993,
+   "historical_I0_upper": 0.43390774292101697,
+   "historical_I0_adverse10": 0.4686969684214185,
+   "historical_I0_adverse10_upper": 0.4754311202665538,
+   "matched_R": 0.5299546304622774,
+   "matched_R_upper": 0.5375689211298389,
+   "matched_I0": 0.3846534020467808,
+   "matched_I0_upper": 0.3901800313865334,
+   "matched_I0_adverse10": 0.42146331987150215,
+   "matched_I0_adverse10_upper": 0.42751882734092034,
+   "conservative_R": 0.5375168066627103,
+   "conservative_R_upper": 0.5452397492871747,
+   "conservative_I0": 0.39221557824721365,
+   "conservative_I0_upper": 0.39785085954386906,
+   "conservative_I0_adverse10": 0.4290254960719351,
+   "conservative_I0_adverse10_upper": 0.435189655498256
+  },
+  "58 Q3 40% | C0 lost 0": {
+   "a_first": 22.0,
+   "lambda": 69.6,
+   "historical_R": 0.6174111068702289,
+   "historical_R_upper": 0.6262819561068701,
+   "historical_I0": 0.44813134760600376,
+   "historical_I0_upper": 0.45457001639344635,
+   "historical_I0_adverse10": 0.4910158716795813,
+   "historical_I0_adverse10_upper": 0.4980706974221039,
+   "matched_R": 0.5551905652461955,
+   "matched_R_upper": 0.5631674411836407,
+   "matched_I0": 0.40297023071567506,
+   "matched_I0_upper": 0.4087600328811302,
+   "matched_I0_adverse10": 0.4415330017701451,
+   "matched_I0_adverse10_upper": 0.44787686673810695,
+   "conservative_R": 0.5631128450752203,
+   "conservative_R_upper": 0.5712035468722781,
+   "conservative_I0": 0.41089251054470005,
+   "conservative_I0_upper": 0.41679613856976755,
+   "conservative_I0_adverse10": 0.4494552815991701,
+   "conservative_I0_adverse10_upper": 0.45591297242674433
+  },
+  "58 Q3 40% | C0 worst loss": {
+   "a_first": 22.0,
+   "lambda": 69.6,
+   "historical_R": 0.6174111068702289,
+   "historical_R_upper": 0.6262819561068701,
+   "historical_I0": 0.44813134760600376,
+   "historical_I0_upper": 0.45457001639344635,
+   "historical_I0_adverse10": 0.4910158716795813,
+   "historical_I0_adverse10_upper": 0.4980706974221039,
+   "matched_R": 0.5551905652461955,
+   "matched_R_upper": 0.5631674411836407,
+   "matched_I0": 0.40297023071567506,
+   "matched_I0_upper": 0.4087600328811302,
+   "matched_I0_adverse10": 0.4415330017701451,
+   "matched_I0_adverse10_upper": 0.44787686673810695,
+   "conservative_R": 0.5631128450752203,
+   "conservative_R_upper": 0.5712035468722781,
+   "conservative_I0": 0.41089251054470005,
+   "conservative_I0_upper": 0.41679613856976755,
+   "conservative_I0_adverse10": 0.4494552815991701,
+   "conservative_I0_adverse10_upper": 0.45591297242674433
+  }
+ },
+ "disk": {
+  "limit_GB_s": 6.0,
+  "cache": 0.4,
+  "owners": 46,
+  "evidence_MB": 0.003327369532074587,
+  "50": {
+   "R3": {
+    "first_MB": 3.8125608960000004,
+    "repair_MB": 0.9843580490620497,
+    "upper_rate": 61.0,
+    "healthy": 4.937532149007095,
+    "worst": 5.172652727531243,
+    "worst_loss": 13,
+    "worst_owner": 23,
+    "worst_center": 5.08785514183401,
+    "fits": true,
+    "nominal_states": [
+     {
+      "loss": 0,
+      "host": 23,
+      "MB": 84.79702706226482,
+      "upper": 5.172618650798154
+     },
+     {
+      "loss": 10,
+      "host": 23,
+      "MB": 84.79702706226482,
+      "upper": 5.172618650798154
+     },
+     {
+      "loss": 23,
+      "host": 0,
+      "MB": 84.79702706226482,
+      "upper": 5.172618650798154
+     }
+    ],
+    "all_states": 47
+   },
+   "I0": {
+    "first_MB": 3.0835671039999997,
+    "repair_MB": 0.7028736,
+    "upper_rate": 61.0,
+    "healthy": 3.9885565126094074,
+    "worst": 4.178487775114617,
+    "worst_loss": 13,
+    "worst_owner": 23,
+    "worst_center": 4.109987975522575,
+    "fits": true,
+    "nominal_states": [
+     {
+      "loss": 0,
+      "host": 23,
+      "MB": 68.49924095707425,
+      "upper": 4.17845369838153
+     },
+     {
+      "loss": 10,
+      "host": 23,
+      "MB": 68.49924095707425,
+      "upper": 4.17845369838153
+     },
+     {
+      "loss": 23,
+      "host": 0,
+      "MB": 68.49924095707425,
+      "upper": 4.17845369838153
+     }
+    ],
+    "all_states": 47
+   },
+   "I0_Q3_repair": {
+    "first_MB": 3.0835671039999997,
+    "repair_MB": 0.9843580490620497,
+    "upper_rate": 61.0,
+    "healthy": 4.003691101455094,
+    "worst": 4.194343058667242,
+    "worst_loss": 13,
+    "worst_owner": 23,
+    "worst_center": 4.125583336394009,
+    "fits": true,
+    "nominal_states": [
+     {
+      "loss": 0,
+      "host": 23,
+      "MB": 68.75916363826481,
+      "upper": 4.194308981934153
+     },
+     {
+      "loss": 10,
+      "host": 23,
+      "MB": 68.75916363826481,
+      "upper": 4.194308981934153
+     },
+     {
+      "loss": 23,
+      "host": 0,
+      "MB": 68.75916363826481,
+      "upper": 4.194308981934153
+     }
+    ],
+    "all_states": 47
+   },
+   "I0_load": {
+    "first_MB": 3.064615936,
+    "repair_MB": 0.7028736,
+    "upper_rate": 61.0,
+    "healthy": 3.964280066401408,
+    "worst": 4.153055307658619,
+    "worst_loss": 13,
+    "worst_owner": 23,
+    "worst_center": 4.084972433762576,
+    "fits": true,
+    "nominal_states": [
+     {
+      "loss": 0,
+      "host": 23,
+      "MB": 68.08231526107426,
+      "upper": 4.153021230925529
+     },
+     {
+      "loss": 10,
+      "host": 23,
+      "MB": 68.08231526107426,
+      "upper": 4.153021230925529
+     },
+     {
+      "loss": 23,
+      "host": 0,
+      "MB": 68.08231526107426,
+      "upper": 4.153021230925529
+     }
+    ],
+    "all_states": 47
+   },
+   "R3_load": {
+    "first_MB": 3.9850096639999997,
+    "repair_MB": 0.9843580490620497,
+    "upper_rate": 61.0,
+    "healthy": 5.158439020815094,
+    "worst": 5.404078974187242,
+    "worst_loss": 13,
+    "worst_owner": 23,
+    "worst_center": 5.315487515594009,
+    "fits": true,
+    "nominal_states": [
+     {
+      "loss": 0,
+      "host": 23,
+      "MB": 88.59089995826481,
+      "upper": 5.4040448974541535
+     },
+     {
+      "loss": 10,
+      "host": 23,
+      "MB": 88.59089995826481,
+      "upper": 5.4040448974541535
+     },
+     {
+      "loss": 23,
+      "host": 0,
+      "MB": 88.59089995826481,
+      "upper": 5.4040448974541535
+     }
+    ],
+    "all_states": 47
+   }
+  },
+  "58": {
+   "R3": {
+    "first_MB": 3.8125608960000004,
+    "repair_MB": 0.9843580490620497,
+    "upper_rate": 70.6,
+    "healthy": 5.714586388850834,
+    "worst": 5.986709550224684,
+    "worst_loss": 13,
+    "worst_owner": 23,
+    "worst_center": 5.90191196452745,
+    "fits": true,
+    "nominal_states": [
+     {
+      "loss": 0,
+      "host": 23,
+      "MB": 84.79702706226482,
+      "upper": 5.986670110595895
+     },
+     {
+      "loss": 10,
+      "host": 23,
+      "MB": 84.79702706226482,
+      "upper": 5.986670110595895
+     },
+     {
+      "loss": 23,
+      "host": 0,
+      "MB": 84.79702706226482,
+      "upper": 5.986670110595895
+     }
+    ],
+    "all_states": 47
+   },
+   "I0": {
+    "first_MB": 3.0835671039999997,
+    "repair_MB": 0.7028736,
+    "upper_rate": 70.6,
+    "healthy": 4.616263767052855,
+    "worst": 4.83608585119823,
+    "worst_loss": 13,
+    "worst_owner": 23,
+    "worst_center": 4.7675860516061865,
+    "fits": true,
+    "nominal_states": [
+     {
+      "loss": 0,
+      "host": 23,
+      "MB": 68.49924095707425,
+      "upper": 4.836046411569441
+     },
+     {
+      "loss": 10,
+      "host": 23,
+      "MB": 68.49924095707425,
+      "upper": 4.836046411569441
+     },
+     {
+      "loss": 23,
+      "host": 0,
+      "MB": 68.49924095707425,
+      "upper": 4.836046411569441
+     }
+    ],
+    "all_states": 47
+   },
+   "I0_Q3_repair": {
+    "first_MB": 3.0835671039999997,
+    "repair_MB": 0.9843580490620497,
+    "upper_rate": 70.6,
+    "healthy": 4.633780192831633,
+    "worst": 4.854436392490283,
+    "worst_loss": 13,
+    "worst_owner": 23,
+    "worst_center": 4.7856766702170495,
+    "fits": true,
+    "nominal_states": [
+     {
+      "loss": 0,
+      "host": 23,
+      "MB": 68.75916363826481,
+      "upper": 4.854396952861495
+     },
+     {
+      "loss": 10,
+      "host": 23,
+      "MB": 68.75916363826481,
+      "upper": 4.854396952861495
+     },
+     {
+      "loss": 23,
+      "host": 0,
+      "MB": 68.75916363826481,
+      "upper": 4.854396952861495
+     }
+    ],
+    "all_states": 47
+   },
+   "I0_load": {
+    "first_MB": 3.064615936,
+    "repair_MB": 0.7028736,
+    "upper_rate": 70.6,
+    "healthy": 4.588166765376055,
+    "worst": 4.80665089706063,
+    "worst_loss": 13,
+    "worst_owner": 23,
+    "worst_center": 4.7385680231645875,
+    "fits": true,
+    "nominal_states": [
+     {
+      "loss": 0,
+      "host": 23,
+      "MB": 68.08231526107426,
+      "upper": 4.806611457431842
+     },
+     {
+      "loss": 10,
+      "host": 23,
+      "MB": 68.08231526107426,
+      "upper": 4.806611457431842
+     },
+     {
+      "loss": 23,
+      "host": 0,
+      "MB": 68.08231526107426,
+      "upper": 4.806611457431842
+     }
+    ],
+    "all_states": 47
+   },
+   "R3_load": {
+    "first_MB": 3.9850096639999997,
+    "repair_MB": 0.9843580490620497,
+    "upper_rate": 70.6,
+    "healthy": 5.970258932287634,
+    "worst": 6.2545569766822835,
+    "worst_loss": 13,
+    "worst_owner": 23,
+    "worst_center": 6.16596551808905,
+    "fits": false,
+    "nominal_states": [
+     {
+      "loss": 0,
+      "host": 23,
+      "MB": 88.59089995826481,
+      "upper": 6.254517537053495
+     },
+     {
+      "loss": 10,
+      "host": 23,
+      "MB": 88.59089995826481,
+      "upper": 6.254517537053495
+     },
+     {
+      "loss": 23,
+      "host": 0,
+      "MB": 88.59089995826481,
+      "upper": 6.254517537053495
+     }
+    ],
+    "all_states": 47
+   }
+  }
+ },
+ "e58_pass": true,
+ "fleet_change": false,
+ "dollars_saved": 0,
+ "status": "Analytical placement using observed served bytes. E44 coefficients and disk capacity assumed. Run e57_screen.py --band separately for the queue gates."
+}

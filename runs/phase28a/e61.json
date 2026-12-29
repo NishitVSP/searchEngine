@@ -1,0 +1,20 @@
+{
+ "status": "blocked: missing inputs",
+ "evaluated": false,
+ "corpus": "MS MARCO v2 passages, 24E, 138364198 pages, 14 partitions",
+ "source": "https://github.com/NishitVSP/searchEngine/actions/runs/51500186535",
+ "workflow": ".github/workflows/e26v2.yml",
+ "inventory": {
+  "remote": "All 14 e26v2-shard-* outputs exist with route and budget files and earlier result material. The workflow removes the rewritten index before uploading the result directory. Its rt feature JSONL remains outside that directory.",
+  "local": "530 meta.json records with doc counts under se-data and se-runs. None contains more than 8,841,823 documents or belongs to a v2 index. The e19v2t fixture has DL19 only.",
+  "cache": "runs/phase24e/v2/judge-all.tsv.gz exists. It covers the old union only. Coverage of unseen I0 pairs is unverified."
+ },
+ "missing": [
+  "For each shard 0 through 13, the 24E graph-bisected idx generation with postings, term dictionary, document IDs, and scoring metadata (the archived meta.json alone is insufficient).",
+  "For those same shards and both DL21 and DL22, the matching 64-range ub/mass feature streams dl21.feat.jsonl and dl22.feat.jsonl, regenerable only with the indexes.",
+  "No saved E48 interval inputs or equivalent per-range posting observations and residual caps for the I0 reroute. These can be derived from the missing postings."
+ ],
+ "sealed": true,
+ "new_downloads": 0,
+ "reason": "Old top lists cannot score unseen selected ranges. No substitute candidate pool or fresh corpus acquisition."
+}

@@ -1,5 +1,5 @@
 {
- "generated_at_commit": "eaebbdfd7b4a08295b4dedc1f8b1e10d57292f7b",
+ "generated_at_commit": "3b91c8faebb0f3edb46431f3474d4085c88bb58e",
  "note": "expected = the value at generation time; sha256 of the source file",
  "claims": [
   {
@@ -1076,6 +1076,164 @@
    "units": "cells of 205",
    "tolerance": 0,
    "description": "27C: I0 58 q/s 46+8, C0 during the loss of host 0, full band, simulated"
+  },
+  {
+   "id": "28a-served",
+   "file": "runs/phase28a/summary.json",
+   "sha256": "adb443d75d9510b6fdb27c440213b86b9129c72a46ae93c040aa7e645f39dd4f",
+   "path": [
+    "e58",
+    "pass"
+   ],
+   "expected": true,
+   "units": "bool",
+   "tolerance": 0,
+   "description": "Paired served I0 gate"
+  },
+  {
+   "id": "28a-correct",
+   "file": "runs/phase28a/summary.json",
+   "sha256": "adb443d75d9510b6fdb27c440213b86b9129c72a46ae93c040aa7e645f39dd4f",
+   "path": [
+    "e58",
+    "correctness",
+    "mismatches"
+   ],
+   "expected": 0,
+   "units": "replies",
+   "tolerance": 0,
+   "description": "Live E38 vs exact and reference checks"
+  },
+  {
+   "id": "28a-paid",
+   "file": "runs/phase28a/summary.json",
+   "sha256": "adb443d75d9510b6fdb27c440213b86b9129c72a46ae93c040aa7e645f39dd4f",
+   "path": [
+    "e58",
+    "measure",
+    "paid"
+   ],
+   "expected": 0.7253053184640049,
+   "units": "ratio",
+   "tolerance": 0,
+   "description": "Served I0/R3 paid CPU"
+  },
+  {
+   "id": "28a-load",
+   "file": "runs/phase28a/summary.json",
+   "sha256": "adb443d75d9510b6fdb27c440213b86b9129c72a46ae93c040aa7e645f39dd4f",
+   "path": [
+    "e58",
+    "load",
+    "p99"
+   ],
+   "expected": 0.8484573074123134,
+   "units": "ratio",
+   "tolerance": 0,
+   "description": "Client p99 on 2,000 load requests"
+  },
+  {
+   "id": "28a-bytes",
+   "file": "runs/phase28a/summary.json",
+   "sha256": "adb443d75d9510b6fdb27c440213b86b9129c72a46ae93c040aa7e645f39dd4f",
+   "path": [
+    "e58",
+    "measure",
+    "I0_MB"
+   ],
+   "expected": 3.0835671039999997,
+   "units": "MB",
+   "tolerance": 0,
+   "description": "Physical read per served I0 shard request"
+  },
+  {
+   "id": "28a-repair",
+   "file": "runs/phase28a/summary.json",
+   "sha256": "adb443d75d9510b6fdb27c440213b86b9129c72a46ae93c040aa7e645f39dd4f",
+   "path": [
+    "e59",
+    "measure",
+    "probe_delta"
+   ],
+   "expected": -0.0050000000000000044,
+   "units": "fraction",
+   "tolerance": 0,
+   "description": "Counterfactual E44 contacts I0 minus R3"
+  },
+  {
+   "id": "28a-disk50",
+   "file": "runs/phase28a/summary.json",
+   "sha256": "adb443d75d9510b6fdb27c440213b86b9129c72a46ae93c040aa7e645f39dd4f",
+   "path": [
+    "e60",
+    "disk",
+    "50",
+    "I0",
+    "worst"
+   ],
+   "expected": 4.178487775114617,
+   "units": "GB/s",
+   "tolerance": 0,
+   "description": "C0 upper tick, worst single loss, analytical"
+  },
+  {
+   "id": "28a-disk58",
+   "file": "runs/phase28a/summary.json",
+   "sha256": "adb443d75d9510b6fdb27c440213b86b9129c72a46ae93c040aa7e645f39dd4f",
+   "path": [
+    "e60",
+    "disk",
+    "58",
+    "I0",
+    "worst"
+   ],
+   "expected": 4.83608585119823,
+   "units": "GB/s",
+   "tolerance": 0,
+   "description": "C0 upper tick, worst single loss, analytical"
+  },
+  {
+   "id": "28a-band50",
+   "file": "runs/phase28a/summary.json",
+   "sha256": "adb443d75d9510b6fdb27c440213b86b9129c72a46ae93c040aa7e645f39dd4f",
+   "path": [
+    "e60",
+    "qualification",
+    "50",
+    "all_band_states"
+   ],
+   "expected": true,
+   "units": "bool",
+   "tolerance": 0,
+   "description": "Simulated 50 q/s grid"
+  },
+  {
+   "id": "28a-band58",
+   "file": "runs/phase28a/summary.json",
+   "sha256": "adb443d75d9510b6fdb27c440213b86b9129c72a46ae93c040aa7e645f39dd4f",
+   "path": [
+    "e60",
+    "qualification",
+    "58",
+    "all_band_states"
+   ],
+   "expected": true,
+   "units": "bool",
+   "tolerance": 0,
+   "description": "Simulated 58 q/s grid"
+  },
+  {
+   "id": "28a-v2",
+   "file": "runs/phase28a/summary.json",
+   "sha256": "adb443d75d9510b6fdb27c440213b86b9129c72a46ae93c040aa7e645f39dd4f",
+   "path": [
+    "e61",
+    "status"
+   ],
+   "expected": "blocked: missing inputs",
+   "units": "status",
+   "tolerance": 0,
+   "description": "Transfer input inventory"
   }
  ]
 }

@@ -1,0 +1,242 @@
+[
+ {
+  "q": 50,
+  "view": "historical",
+  "state": "healthy",
+  "mode": "down",
+  "tick": 0,
+  "seed": 49201,
+  "error": {
+   "p99": 0.0,
+   "judge_p99": 0.0,
+   "max_host_util": 0.0,
+   "rho_coord": 0.0,
+   "rho_gpu": 2.2648549702353193e-14
+  }
+ },
+ {
+  "q": 50,
+  "view": "historical",
+  "state": "lost0",
+  "mode": "all",
+  "tick": 0,
+  "seed": 49201,
+  "error": {
+   "p99": 0.0,
+   "judge_p99": 0.0,
+   "max_host_util": 0.0,
+   "rho_coord": 0.0,
+   "rho_gpu": 1.9872992140790302e-14
+  }
+ },
+ {
+  "q": 50,
+  "view": "historical",
+  "state": "lost10",
+  "mode": "down",
+  "tick": 0,
+  "seed": 49201,
+  "error": {
+   "p99": 0.0,
+   "judge_p99": 0.0,
+   "max_host_util": 0.0,
+   "rho_coord": 0.0,
+   "rho_gpu": 2.2648549702353193e-14
+  }
+ },
+ {
+  "q": 50,
+  "view": "historical",
+  "state": "lost23",
+  "mode": "all",
+  "tick": 0,
+  "seed": 49201,
+  "error": {
+   "p99": 0.0,
+   "judge_p99": 0.0,
+   "max_host_util": 0.0,
+   "rho_coord": 0.0,
+   "rho_gpu": 1.9872992140790302e-14
+  }
+ },
+ {
+  "q": 50,
+  "view": "matched",
+  "state": "healthy",
+  "mode": "all",
+  "tick": 0,
+  "seed": 49201,
+  "error": {
+   "p99": 0.0,
+   "judge_p99": 0.0,
+   "max_host_util": 0.0,
+   "rho_coord": 0.0,
+   "rho_gpu": 1.9872992140790302e-14
+  }
+ },
+ {
+  "q": 50,
+  "view": "matched",
+  "state": "lost0",
+  "mode": "down",
+  "tick": 0,
+  "seed": 49201,
+  "error": {
+   "p99": 0.0,
+   "judge_p99": 0.0,
+   "max_host_util": 0.0,
+   "rho_coord": 0.0,
+   "rho_gpu": 2.2648549702353193e-14
+  }
+ },
+ {
+  "q": 50,
+  "view": "matched",
+  "state": "lost10",
+  "mode": "all",
+  "tick": 0,
+  "seed": 49201,
+  "error": {
+   "p99": 0.0,
+   "judge_p99": 0.0,
+   "max_host_util": 0.0,
+   "rho_coord": 0.0,
+   "rho_gpu": 1.9872992140790302e-14
+  }
+ },
+ {
+  "q": 50,
+  "view": "matched",
+  "state": "lost23",
+  "mode": "down",
+  "tick": 0,
+  "seed": 49201,
+  "error": {
+   "p99": 0.0,
+   "judge_p99": 0.0,
+   "max_host_util": 0.0,
+   "rho_coord": 0.0,
+   "rho_gpu": 2.2648549702353193e-14
+  }
+ },
+ {
+  "q": 58,
+  "view": "historical",
+  "state": "healthy",
+  "mode": "down",
+  "tick": 0,
+  "seed": 49201,
+  "error": {
+   "p99": 0.0,
+   "judge_p99": 0.0,
+   "max_host_util": 0.0,
+   "rho_coord": 0.0,
+   "rho_gpu": 2.7644553313166398e-14
+  }
+ },
+ {
+  "q": 58,
+  "view": "historical",
+  "state": "lost0",
+  "mode": "all",
+  "tick": 0,
+  "seed": 49201,
+  "error": {
+   "p99": 0.0,
+   "judge_p99": 0.0,
+   "max_host_util": 0.0,
+   "rho_coord": 0.0,
+   "rho_gpu": 2.4202861936828413e-14
+  }
+ },
+ {
+  "q": 58,
+  "view": "historical",
+  "state": "lost10",
+  "mode": "down",
+  "tick": 0,
+  "seed": 49201,
+  "error": {
+   "p99": 0.0,
+   "judge_p99": 0.0,
+   "max_host_util": 0.0,
+   "rho_coord": 0.0,
+   "rho_gpu": 2.7644553313166398e-14
+  }
+ },
+ {
+  "q": 58,
+  "view": "historical",
+  "state": "lost23",
+  "mode": "all",
+  "tick": 0,
+  "seed": 49201,
+  "error": {
+   "p99": 0.0,
+   "judge_p99": 0.0,
+   "max_host_util": 0.0,
+   "rho_coord": 0.0,
+   "rho_gpu": 2.4202861936828413e-14
+  }
+ },
+ {
+  "q": 58,
+  "view": "matched",
+  "state": "healthy",
+  "mode": "all",
+  "tick": 0,
+  "seed": 49201,
+  "error": {
+   "p99": 0.0,
+   "judge_p99": 0.0,
+   "max_host_util": 0.0,
+   "rho_coord": 0.0,
+   "rho_gpu": 2.4202861936828413e-14
+  }
+ },
+ {
+  "q": 58,
+  "view": "matched",
+  "state": "lost0",
+  "mode": "down",
+  "tick": 0,
+  "seed": 49201,
+  "error": {
+   "p99": 0.0,
+   "judge_p99": 0.0,
+   "max_host_util": 0.0,
+   "rho_coord": 0.0,
+   "rho_gpu": 2.7644553313166398e-14
+  }
+ },
+ {
+  "q": 58,
+  "view": "matched",
+  "state": "lost10",
+  "mode": "all",
+  "tick": 0,
+  "seed": 49201,
+  "error": {
+   "p99": 0.0,
+   "judge_p99": 0.0,
+   "max_host_util": 0.0,
+   "rho_coord": 0.0,
+   "rho_gpu": 2.4202861936828413e-14
+  }
+ },
+ {
+  "q": 58,
+  "view": "matched",
+  "state": "lost23",
+  "mode": "down",
+  "tick": 0,
+  "seed": 49201,
+  "error": {
+   "p99": 0.0,
+   "judge_p99": 0.0,
+   "max_host_util": 0.0,
+   "rho_coord": 0.0,
+   "rho_gpu": 2.7644553313166398e-14
+  }
+ }
+]

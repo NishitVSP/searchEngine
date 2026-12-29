@@ -165,6 +165,19 @@ def claim_list():
         ("e57-screen-F36", "runs/phase27c/e57-screen.json", ["forecast_27C-F36"], "center seeds of 5", 0, "27C: I0 58 q/s 46+8 lost 0, simulated"),
         ("e57-band-lost0", "runs/phase27c/e57-band.json", ["summary", "band historical I0 58 46+8 lost 0 C0", "pass"], "cells of 205", 0,
          "27C: I0 58 q/s 46+8, C0 during the loss of host 0, full band, simulated"),
+        *[("28a-"+cid, "runs/phase28a/summary.json", key.split("."), units, 0, desc) for cid,key,units,desc in (
+            ("served", "e58.pass", "bool", "Paired served I0 gate"),
+            ("correct", "e58.correctness.mismatches", "replies", "Live E38 vs exact and reference checks"),
+            ("paid", "e58.measure.paid", "ratio", "Served I0/R3 paid CPU"),
+            ("load", "e58.load.p99", "ratio", "Client p99 on 2,000 load requests"),
+            ("bytes", "e58.measure.I0_MB", "MB", "Physical read per served I0 shard request"),
+            ("repair", "e59.measure.probe_delta", "fraction", "Counterfactual E44 contacts I0 minus R3"),
+            ("disk50", "e60.disk.50.I0.worst", "GB/s", "C0 upper tick, worst single loss, analytical"),
+            ("disk58", "e60.disk.58.I0.worst", "GB/s", "C0 upper tick, worst single loss, analytical"),
+            ("band50", "e60.qualification.50.all_band_states", "bool", "Simulated 50 q/s grid"),
+            ("band58", "e60.qualification.58.all_band_states", "bool", "Simulated 58 q/s grid"),
+            ("v2", "e61.status", "status", "Transfer input inventory"),
+        )],
     ]
 
 
@@ -757,6 +770,19 @@ def checks_27c():
     return ok
 
 
+def checks_28a():
+    sys.path.insert(0, str(ROOT / "python"))
+    import test_e28a as t
+    ok = True
+    for label, fn in (("Recompute served gates, repairs, placement, bands and forecasts", t.evidence),
+                      ("Reject missing pairs, corrupt replies, invalid counters and broken bands", t.negative)):
+        try:
+            ok &= check("28A: " + label, fn())
+        except Exception as exc:
+            ok &= check("28A: " + label, False, error=repr(exc)[:300])
+    return ok
+
+
 def rust_25b():
     """25B engine checks: V/R/S/U agree, retries exact, swapped table rejected; native E33 features unit tests."""
     ok = True
@@ -787,6 +813,7 @@ def main():
     ok &= checks_27a()
     ok &= checks_27b()
     ok &= checks_27c()
+    ok &= checks_28a()
     timings = {}
     if not a.claims_only:
         r = local(keep=a.keep_serving)

@@ -67,7 +67,10 @@ def cell(spec):
     cache = spec.get("cache", 0.40)
     workers = spec.get("workers_fixed") or QA.workers_at(rate, cache)   # 27A: fixed purchased coordinator capacity when given
     billed = spec.get("billed", 12)
-    final = F.e2e_join(done, coord, oneway, parts, workers, billed - 1)
+    active = spec.get("active", billed - 1)
+    if not 1 <= active <= billed:
+        raise ValueError("active judges out of range")
+    final = F.e2e_join(done, coord, oneway, parts, workers, active)
     tt = np.array(times); cut = len(tt) // 10
     lat = (final - tt)[cut:] * 1e3; s = np.sort(lat)
     judge = np.sort((final - np.array(done))[cut:] * 1e3)
@@ -81,7 +84,7 @@ def cell(spec):
     rep_contacts = [len({rows[j % L][x] for x in rids[j]}) for j in range(len(ids))]
     fc = sorted(first_contacts)
     util = max(b for b in busy) / 1800.0
-    rho_c = float(rate * coord.mean() / workers); rho_g = float(rate * sum(sum(p) for p in parts) / len(parts) / (billed - 1))
+    rho_c = float(rate * coord.mean() / workers); rho_g = float(rate * sum(sum(p) for p in parts) / len(parts) / active)
     p99, jp99 = nr(s, .99), nr(judge, .99)
     ok = bool(np.all(np.isfinite(final))) and util < 1 and rho_c < 1 and rho_g < 1 and not growing and jp99 < 250 and p99 <= 1000
     return {k: spec.get(k) for k in ("hosts", "seed", "rate", "schedule", "lost", "mult", "smt", "outside_ms", "billed", "scenario", "arm",

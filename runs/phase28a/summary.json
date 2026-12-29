@@ -1,0 +1,1413 @@
+{
+ "round": "28A",
+ "registration": "3b91c8f",
+ "deployed": "R3",
+ "promotion": false,
+ "run": "https://github.com/NishitVSP/searchEngine/actions/runs/52351306096",
+ "e58": {
+  "correctness": {
+   "mismatches": 0,
+   "distinct": 6000,
+   "responses": 18000,
+   "pass": true
+  },
+  "invalid": [],
+  "failed": [],
+  "measure": {
+   "process": 0.7169826386387039,
+   "paid": 0.7253053184640049,
+   "read": 0.7870037194285321,
+   "p99": 0.8296604639318171,
+   "server_p99": 0.81665426916059,
+   "rate": 1.2655180205902468,
+   "pairs": [
+    {
+     "pair": 1,
+     "order": "RI",
+     "R3": {
+      "process": 8.922712783,
+      "paid": 9.193753924,
+      "read": 3.8135029759999997,
+      "p99": 122.27141,
+      "server_p99": 121.015793,
+      "rate": 108.43429973483323
+     },
+     "I0": {
+      "process": 6.438794887,
+      "paid": 6.709836028,
+      "read": 2.925228032,
+      "p99": 92.004402,
+      "server_p99": 89.324921,
+      "rate": 141.51593143929668
+     },
+     "ratios": {
+      "process": 0.7216185305513269,
+      "paid": 0.7298254971219306,
+      "read": 0.7670711286734815,
+      "p99": 0.7524604647971262,
+      "server_p99": 0.7381261468905963,
+      "rate": 1.3050845699687437
+     }
+    },
+    {
+     "pair": 2,
+     "order": "IR",
+     "R3": {
+      "process": 9.049259566,
+      "paid": 9.320300707,
+      "read": 3.800317952,
+      "p99": 116.182405,
+      "server_p99": 114.444454,
+      "rate": 108.97484500426336
+     },
+     "I0": {
+      "process": 6.417444281000001,
+      "paid": 6.688485422000001,
+      "read": 2.9230981120000004,
+      "p99": 87.855742,
+      "server_p99": 86.637411,
+      "rate": 141.53444008688257
+     },
+     "ratios": {
+      "process": 0.7091678865209822,
+      "paid": 0.7176254964581371,
+      "read": 0.7691719874284878,
+      "p99": 0.7561880131505283,
+      "server_p99": 0.7570258581512391,
+      "rate": 1.2987808340662967
+     }
+    },
+    {
+     "pair": 3,
+     "order": "RI",
+     "R3": {
+      "process": 8.945863768999999,
+      "paid": 9.216904909999998,
+      "read": 3.8125608960000004,
+      "p99": 122.171056,
+      "server_p99": 120.591458,
+      "rate": 108.61007076728319
+     },
+     "I0": {
+      "process": 6.41402901,
+      "paid": 6.685070151,
+      "read": 3.0835671039999997,
+      "p99": 101.360495,
+      "server_p99": 98.481529,
+      "rate": 133.69467906934415
+     },
+     "ratios": {
+      "process": 0.7169826386387039,
+      "paid": 0.7253053184640049,
+      "read": 0.8087915676927719,
+      "p99": 0.8296604639318171,
+      "server_p99": 0.81665426916059,
+      "rate": 1.2309602426814479
+     }
+    },
+    {
+     "pair": 4,
+     "order": "IR",
+     "R3": {
+      "process": 9.250119825999999,
+      "paid": 9.521160966999998,
+      "read": 3.7911183360000003,
+      "p99": 117.896526,
+      "server_p99": 114.580289,
+      "rate": 108.92222514222739
+     },
+     "I0": {
+      "process": 6.35086617,
+      "paid": 6.621907310999999,
+      "read": 3.084406784,
+      "p99": 99.829815,
+      "server_p99": 98.428188,
+      "rate": 134.1839340220001
+     },
+     "ratios": {
+      "process": 0.6865712325314045,
+      "paid": 0.6954936833807654,
+      "read": 0.8135875777632281,
+      "p99": 0.8467579019249473,
+      "server_p99": 0.8590324641265307,
+      "rate": 1.231924282181958
+     }
+    },
+    {
+     "pair": 5,
+     "order": "RI",
+     "R3": {
+      "process": 9.126873994999999,
+      "paid": 9.397915135999998,
+      "read": 3.9226327039999997,
+      "p99": 116.551978,
+      "server_p99": 114.948508,
+      "rate": 105.74947922315364
+     },
+     "I0": {
+      "process": 6.624500636,
+      "paid": 6.895541777,
+      "read": 3.0871265279999998,
+      "p99": 100.764991,
+      "server_p99": 98.143821,
+      "rate": 133.82787162493483
+     },
+     "ratios": {
+      "process": 0.725823610540599,
+      "paid": 0.7337310113160828,
+      "read": 0.7870037194285321,
+      "p99": 0.864549814847415,
+      "server_p99": 0.8538068280103296,
+      "rate": 1.2655180205902468
+     }
+    }
+   ],
+   "common_ms": 0.271041141,
+   "R3_MB": 3.8125608960000004,
+   "R3_retries": 5,
+   "R3_fallback": 0,
+   "I0_MB": 3.0835671039999997,
+   "I0_retries": 0,
+   "I0_fallback": 0
+  },
+  "load": {
+   "process": 0.7236880863454354,
+   "paid": 0.7314184708567655,
+   "read": 0.7690414343521759,
+   "p99": 0.8484573074123134,
+   "server_p99": 0.8444046616000579,
+   "rate": 1.299905535892586,
+   "pairs": [
+    {
+     "pair": 1,
+     "order": "RI",
+     "R3": {
+      "process": 9.096487491,
+      "paid": 9.3619024565,
+      "read": 3.975563264,
+      "p99": 119.646566,
+      "server_p99": 118.035851,
+      "rate": 103.87536422722025
+     },
+     "I0": {
+      "process": 6.690224415,
+      "paid": 6.9556393805,
+      "read": 3.066468352,
+      "p99": 101.165419,
+      "server_p99": 99.626042,
+      "rate": 134.53550427485277
+     },
+     "ratios": {
+      "process": 0.7354733815243808,
+      "paid": 0.7429728533083227,
+      "read": 0.7713292804991569,
+      "p99": 0.845535499949075,
+      "server_p99": 0.8440320559894977,
+      "rate": 1.2951627681474653
+     }
+    },
+    {
+     "pair": 2,
+     "order": "IR",
+     "R3": {
+      "process": 9.339214587999999,
+      "paid": 9.604629553499999,
+      "read": 3.994456064,
+      "p99": 117.914289,
+      "server_p99": 114.609147,
+      "rate": 103.43258644409597
+     },
+     "I0": {
+      "process": 6.6486129325,
+      "paid": 6.914027898,
+      "read": 3.06276352,
+      "p99": 100.389763,
+      "server_p99": 96.819202,
+      "rate": 134.94314844515026
+     },
+     "ratios": {
+      "process": 0.7119027911664899,
+      "paid": 0.7198640884052083,
+      "read": 0.7667535882051949,
+      "p99": 0.8513791148755517,
+      "server_p99": 0.8447772672106181,
+      "rate": 1.3046483036377066
+     }
+    }
+   ],
+   "common_ms": 0.2654149655,
+   "R3_MB": 3.9850096639999997,
+   "R3_retries": 5,
+   "R3_fallback": 0,
+   "I0_MB": 3.064615936,
+   "I0_retries": 0,
+   "I0_fallback": 0
+  },
+  "pass": true
+ },
+ "e59": {
+  "MB_per_nonempty": {
+   "I0": 0.7028736,
+   "R3": 0.9843580490620497
+  },
+  "stress_contacts": 40,
+  "shards": 953,
+  "stress_MB_per_parent": {
+   "I0": 28.114944,
+   "R3": 39.374321962481986
+  },
+  "interpretation": "One served shard per parent. Local probe contacts measured, MB modeled from E44. Global contact count is unobserved. Charge forty for the 953-shard scenario.",
+  "measure": {
+   "I0": {
+    "local_retries": 0,
+    "probe_strata_1_4_16_open": [
+     [
+      250,
+      1,
+      1
+     ],
+     [
+      250,
+      187,
+      412
+     ],
+     [
+      250,
+      250,
+      2291
+     ],
+     [
+      250,
+      250,
+      2644
+     ]
+    ],
+    "probe_contacts": 0.688,
+    "probe_ranges": 5.348,
+    "probe_MB": 0.48357703679999997,
+    "local160_contacts": 1.0,
+    "local160_ranges": 10.55,
+    "local160_MB": 1.218668544
+   },
+   "R3": {
+    "local_retries": 5,
+    "probe_strata_1_4_16_open": [
+     [
+      250,
+      1,
+      1
+     ],
+     [
+      250,
+      192,
+      491
+     ],
+     [
+      250,
+      250,
+      2916
+     ],
+     [
+      250,
+      250,
+      3394
+     ]
+    ],
+    "probe_contacts": 0.693,
+    "probe_ranges": 6.802,
+    "probe_MB": 0.6821601280000004,
+    "local160_contacts": 1.0,
+    "local160_ranges": 13.55,
+    "local160_MB": 1.4684917760000002
+   },
+   "probe_delta": -0.0050000000000000044
+  },
+  "load": {
+   "I0": {
+    "local_retries": 0,
+    "probe_strata_1_4_16_open": [
+     [
+      500,
+      1,
+      1
+     ],
+     [
+      500,
+      377,
+      819
+     ],
+     [
+      500,
+      500,
+      4503
+     ],
+     [
+      500,
+      500,
+      4942
+     ]
+    ],
+    "probe_contacts": 0.689,
+    "probe_ranges": 5.1325,
+    "probe_MB": 0.48427991039999996,
+    "local160_contacts": 1.0,
+    "local160_ranges": 10.084,
+    "local160_MB": 1.218668544
+   },
+   "R3": {
+    "local_retries": 5,
+    "probe_strata_1_4_16_open": [
+     [
+      500,
+      0,
+      0
+     ],
+     [
+      500,
+      386,
+      980
+     ],
+     [
+      500,
+      500,
+      5853
+     ],
+     [
+      500,
+      500,
+      6442
+     ]
+    ],
+    "probe_contacts": 0.693,
+    "probe_ranges": 6.6375,
+    "probe_MB": 0.6821601280000004,
+    "local160_contacts": 1.0,
+    "local160_ranges": 13.0835,
+    "local160_MB": 1.4684917760000002
+   },
+   "probe_delta": -0.0040000000000000036
+  }
+ },
+ "e61": {
+  "status": "blocked: missing inputs",
+  "evaluated": false,
+  "corpus": "MS MARCO v2 passages, 24E, 138364198 pages, 14 partitions",
+  "source": "https://github.com/NishitVSP/searchEngine/actions/runs/51500186535",
+  "workflow": ".github/workflows/e26v2.yml",
+  "inventory": {
+   "remote": "All 14 e26v2-shard-* outputs exist with route and budget files and earlier result material. The workflow removes the rewritten index before uploading the result directory. Its rt feature JSONL remains outside that directory.",
+   "local": "530 meta.json records with doc counts under se-data and se-runs. None contains more than 8,841,823 documents or belongs to a v2 index. The e19v2t fixture has DL19 only.",
+   "cache": "runs/phase24e/v2/judge-all.tsv.gz exists. It covers the old union only. Coverage of unseen I0 pairs is unverified."
+  },
+  "missing": [
+   "For each shard 0 through 13, the 24E graph-bisected idx generation with postings, term dictionary, document IDs, and scoring metadata (the archived meta.json alone is insufficient).",
+   "For those same shards and both DL21 and DL22, the matching 64-range ub/mass feature streams dl21.feat.jsonl and dl22.feat.jsonl, regenerable only with the indexes.",
+   "No saved E48 interval inputs or equivalent per-range posting observations and residual caps for the I0 reroute. These can be derived from the missing postings."
+  ],
+  "sealed": true,
+  "new_downloads": 0,
+  "reason": "Old top lists cannot score unseen selected ranges. No substitute candidate pool or fresh corpus acquisition."
+ },
+ "e60": {
+  "prices": {
+   "anchors": {
+    "50 Q+3 46+8": 26998.11,
+    "46+9": 27299.19,
+    "stress 50+10": 29068.59,
+    "100 Q 60+12": 33341.55
+   },
+   "per_million": {
+    "46+8 at 50": 208.32,
+    "46+8 at 58 (conditional on spread)": 179.59
+   },
+   "reproduce": true,
+   "marginal": {
+    "AX102": 367.08,
+    "GEX45": 301.08
+   }
+  },
+  "disk": {
+   "limit_GB_s": 6.0,
+   "cache": 0.4,
+   "owners": 46,
+   "evidence_MB": 0.003327369532074587,
+   "50": {
+    "R3": {
+     "first_MB": 3.8125608960000004,
+     "repair_MB": 0.9843580490620497,
+     "upper_rate": 61.0,
+     "healthy": 4.937532149007095,
+     "worst": 5.172652727531243,
+     "worst_loss": 13,
+     "worst_owner": 23,
+     "worst_center": 5.08785514183401,
+     "fits": true,
+     "nominal_states": [
+      {
+       "loss": 0,
+       "host": 23,
+       "MB": 84.79702706226482,
+       "upper": 5.172618650798154
+      },
+      {
+       "loss": 10,
+       "host": 23,
+       "MB": 84.79702706226482,
+       "upper": 5.172618650798154
+      },
+      {
+       "loss": 23,
+       "host": 0,
+       "MB": 84.79702706226482,
+       "upper": 5.172618650798154
+      }
+     ],
+     "all_states": 47
+    },
+    "I0": {
+     "first_MB": 3.0835671039999997,
+     "repair_MB": 0.7028736,
+     "upper_rate": 61.0,
+     "healthy": 3.9885565126094074,
+     "worst": 4.178487775114617,
+     "worst_loss": 13,
+     "worst_owner": 23,
+     "worst_center": 4.109987975522575,
+     "fits": true,
+     "nominal_states": [
+      {
+       "loss": 0,
+       "host": 23,
+       "MB": 68.49924095707425,
+       "upper": 4.17845369838153
+      },
+      {
+       "loss": 10,
+       "host": 23,
+       "MB": 68.49924095707425,
+       "upper": 4.17845369838153
+      },
+      {
+       "loss": 23,
+       "host": 0,
+       "MB": 68.49924095707425,
+       "upper": 4.17845369838153
+      }
+     ],
+     "all_states": 47
+    },
+    "I0_Q3_repair": {
+     "first_MB": 3.0835671039999997,
+     "repair_MB": 0.9843580490620497,
+     "upper_rate": 61.0,
+     "healthy": 4.003691101455094,
+     "worst": 4.194343058667242,
+     "worst_loss": 13,
+     "worst_owner": 23,
+     "worst_center": 4.125583336394009,
+     "fits": true,
+     "nominal_states": [
+      {
+       "loss": 0,
+       "host": 23,
+       "MB": 68.75916363826481,
+       "upper": 4.194308981934153
+      },
+      {
+       "loss": 10,
+       "host": 23,
+       "MB": 68.75916363826481,
+       "upper": 4.194308981934153
+      },
+      {
+       "loss": 23,
+       "host": 0,
+       "MB": 68.75916363826481,
+       "upper": 4.194308981934153
+      }
+     ],
+     "all_states": 47
+    },
+    "I0_load": {
+     "first_MB": 3.064615936,
+     "repair_MB": 0.7028736,
+     "upper_rate": 61.0,
+     "healthy": 3.964280066401408,
+     "worst": 4.153055307658619,
+     "worst_loss": 13,
+     "worst_owner": 23,
+     "worst_center": 4.084972433762576,
+     "fits": true,
+     "nominal_states": [
+      {
+       "loss": 0,
+       "host": 23,
+       "MB": 68.08231526107426,
+       "upper": 4.153021230925529
+      },
+      {
+       "loss": 10,
+       "host": 23,
+       "MB": 68.08231526107426,
+       "upper": 4.153021230925529
+      },
+      {
+       "loss": 23,
+       "host": 0,
+       "MB": 68.08231526107426,
+       "upper": 4.153021230925529
+      }
+     ],
+     "all_states": 47
+    },
+    "R3_load": {
+     "first_MB": 3.9850096639999997,
+     "repair_MB": 0.9843580490620497,
+     "upper_rate": 61.0,
+     "healthy": 5.158439020815094,
+     "worst": 5.404078974187242,
+     "worst_loss": 13,
+     "worst_owner": 23,
+     "worst_center": 5.315487515594009,
+     "fits": true,
+     "nominal_states": [
+      {
+       "loss": 0,
+       "host": 23,
+       "MB": 88.59089995826481,
+       "upper": 5.4040448974541535
+      },
+      {
+       "loss": 10,
+       "host": 23,
+       "MB": 88.59089995826481,
+       "upper": 5.4040448974541535
+      },
+      {
+       "loss": 23,
+       "host": 0,
+       "MB": 88.59089995826481,
+       "upper": 5.4040448974541535
+      }
+     ],
+     "all_states": 47
+    }
+   },
+   "58": {
+    "R3": {
+     "first_MB": 3.8125608960000004,
+     "repair_MB": 0.9843580490620497,
+     "upper_rate": 70.6,
+     "healthy": 5.714586388850834,
+     "worst": 5.986709550224684,
+     "worst_loss": 13,
+     "worst_owner": 23,
+     "worst_center": 5.90191196452745,
+     "fits": true,
+     "nominal_states": [
+      {
+       "loss": 0,
+       "host": 23,
+       "MB": 84.79702706226482,
+       "upper": 5.986670110595895
+      },
+      {
+       "loss": 10,
+       "host": 23,
+       "MB": 84.79702706226482,
+       "upper": 5.986670110595895
+      },
+      {
+       "loss": 23,
+       "host": 0,
+       "MB": 84.79702706226482,
+       "upper": 5.986670110595895
+      }
+     ],
+     "all_states": 47
+    },
+    "I0": {
+     "first_MB": 3.0835671039999997,
+     "repair_MB": 0.7028736,
+     "upper_rate": 70.6,
+     "healthy": 4.616263767052855,
+     "worst": 4.83608585119823,
+     "worst_loss": 13,
+     "worst_owner": 23,
+     "worst_center": 4.7675860516061865,
+     "fits": true,
+     "nominal_states": [
+      {
+       "loss": 0,
+       "host": 23,
+       "MB": 68.49924095707425,
+       "upper": 4.836046411569441
+      },
+      {
+       "loss": 10,
+       "host": 23,
+       "MB": 68.49924095707425,
+       "upper": 4.836046411569441
+      },
+      {
+       "loss": 23,
+       "host": 0,
+       "MB": 68.49924095707425,
+       "upper": 4.836046411569441
+      }
+     ],
+     "all_states": 47
+    },
+    "I0_Q3_repair": {
+     "first_MB": 3.0835671039999997,
+     "repair_MB": 0.9843580490620497,
+     "upper_rate": 70.6,
+     "healthy": 4.633780192831633,
+     "worst": 4.854436392490283,
+     "worst_loss": 13,
+     "worst_owner": 23,
+     "worst_center": 4.7856766702170495,
+     "fits": true,
+     "nominal_states": [
+      {
+       "loss": 0,
+       "host": 23,
+       "MB": 68.75916363826481,
+       "upper": 4.854396952861495
+      },
+      {
+       "loss": 10,
+       "host": 23,
+       "MB": 68.75916363826481,
+       "upper": 4.854396952861495
+      },
+      {
+       "loss": 23,
+       "host": 0,
+       "MB": 68.75916363826481,
+       "upper": 4.854396952861495
+      }
+     ],
+     "all_states": 47
+    },
+    "I0_load": {
+     "first_MB": 3.064615936,
+     "repair_MB": 0.7028736,
+     "upper_rate": 70.6,
+     "healthy": 4.588166765376055,
+     "worst": 4.80665089706063,
+     "worst_loss": 13,
+     "worst_owner": 23,
+     "worst_center": 4.7385680231645875,
+     "fits": true,
+     "nominal_states": [
+      {
+       "loss": 0,
+       "host": 23,
+       "MB": 68.08231526107426,
+       "upper": 4.806611457431842
+      },
+      {
+       "loss": 10,
+       "host": 23,
+       "MB": 68.08231526107426,
+       "upper": 4.806611457431842
+      },
+      {
+       "loss": 23,
+       "host": 0,
+       "MB": 68.08231526107426,
+       "upper": 4.806611457431842
+      }
+     ],
+     "all_states": 47
+    },
+    "R3_load": {
+     "first_MB": 3.9850096639999997,
+     "repair_MB": 0.9843580490620497,
+     "upper_rate": 70.6,
+     "healthy": 5.970258932287634,
+     "worst": 6.2545569766822835,
+     "worst_loss": 13,
+     "worst_owner": 23,
+     "worst_center": 6.16596551808905,
+     "fits": false,
+     "nominal_states": [
+      {
+       "loss": 0,
+       "host": 23,
+       "MB": 88.59089995826481,
+       "upper": 6.254517537053495
+      },
+      {
+       "loss": 10,
+       "host": 23,
+       "MB": 88.59089995826481,
+       "upper": 6.254517537053495
+      },
+      {
+       "loss": 23,
+       "host": 0,
+       "MB": 88.59089995826481,
+       "upper": 6.254517537053495
+      }
+     ],
+     "all_states": 47
+    }
+   }
+  },
+  "band": {
+   "50": {
+    "historical": {
+     "down": {
+      "healthy": {
+       "passed": 205,
+       "cells": 205,
+       "mean_p99_ms": 271.01538317339856,
+       "max_p99_ms": 278.9672692492786,
+       "max_judge_ms": 144.9073474674094,
+       "max_host_util": 0.4548376464740436,
+       "max_gpu_util": 0.5532046300031201,
+       "max_coord_util": 0.008802123321616779,
+       "growing": 0
+      },
+      "lost0": {
+       "passed": 205,
+       "cells": 205,
+       "mean_p99_ms": 291.77203617844015,
+       "max_p99_ms": 300.171793794334,
+       "max_judge_ms": 161.3709263989449,
+       "max_host_util": 0.4745492977065013,
+       "max_gpu_util": 0.5532046300031201,
+       "max_coord_util": 0.008802123321616779,
+       "growing": 0
+      },
+      "lost10": {
+       "passed": 205,
+       "cells": 205,
+       "mean_p99_ms": 292.5878610951415,
+       "max_p99_ms": 301.55659531453693,
+       "max_judge_ms": 160.58595900005912,
+       "max_host_util": 0.474532043732442,
+       "max_gpu_util": 0.5532046300031201,
+       "max_coord_util": 0.008802123321616779,
+       "growing": 0
+      },
+      "lost23": {
+       "passed": 205,
+       "cells": 205,
+       "mean_p99_ms": 292.8850272038812,
+       "max_p99_ms": 306.92147405000014,
+       "max_judge_ms": 163.67643653575215,
+       "max_host_util": 0.47622433533787695,
+       "max_gpu_util": 0.5532046300031201,
+       "max_coord_util": 0.008802123321616779,
+       "growing": 0
+      }
+     },
+     "all": {
+      "healthy": {
+       "passed": 205,
+       "cells": 205,
+       "mean_p99_ms": 261.5088208518054,
+       "max_p99_ms": 267.62862104556007,
+       "max_judge_ms": 116.21718810579296,
+       "max_host_util": 0.4548376464740436,
+       "max_gpu_util": 0.4840540512527301,
+       "max_coord_util": 0.008802123321616779,
+       "growing": 0
+      },
+      "lost0": {
+       "passed": 205,
+       "cells": 205,
+       "mean_p99_ms": 281.01360702745967,
+       "max_p99_ms": 289.33285113021157,
+       "max_judge_ms": 128.70310789071482,
+       "max_host_util": 0.4745492977065013,
+       "max_gpu_util": 0.4840540512527301,
+       "max_coord_util": 0.008802123321616779,
+       "growing": 0
+      },
+      "lost10": {
+       "passed": 205,
+       "cells": 205,
+       "mean_p99_ms": 281.71528946637693,
+       "max_p99_ms": 289.37307893102115,
+       "max_judge_ms": 128.2493731721388,
+       "max_host_util": 0.474532043732442,
+       "max_gpu_util": 0.4840540512527301,
+       "max_coord_util": 0.008802123321616779,
+       "growing": 0
+      },
+      "lost23": {
+       "passed": 205,
+       "cells": 205,
+       "mean_p99_ms": 281.2968806530619,
+       "max_p99_ms": 292.42857413260026,
+       "max_judge_ms": 129.5584021150944,
+       "max_host_util": 0.47622433533787695,
+       "max_gpu_util": 0.4840540512527301,
+       "max_coord_util": 0.008802123321616779,
+       "growing": 0
+      }
+     }
+    },
+    "matched": {
+     "down": {
+      "healthy": {
+       "passed": 205,
+       "cells": 205,
+       "mean_p99_ms": 230.3665802363366,
+       "max_p99_ms": 236.5891333952277,
+       "max_judge_ms": 145.9731128667272,
+       "max_host_util": 0.4014204722788514,
+       "max_gpu_util": 0.5532046300031201,
+       "max_coord_util": 0.008802123321616779,
+       "growing": 0
+      },
+      "lost0": {
+       "passed": 205,
+       "cells": 205,
+       "mean_p99_ms": 247.73857466440649,
+       "max_p99_ms": 254.96641124664166,
+       "max_judge_ms": 159.93023534065287,
+       "max_host_util": 0.4188493844737376,
+       "max_gpu_util": 0.5532046300031201,
+       "max_coord_util": 0.008802123321616779,
+       "growing": 0
+      },
+      "lost10": {
+       "passed": 205,
+       "cells": 205,
+       "mean_p99_ms": 248.23621790651237,
+       "max_p99_ms": 255.30437424026786,
+       "max_judge_ms": 159.56566667205152,
+       "max_host_util": 0.4188355767171988,
+       "max_gpu_util": 0.5532046300031201,
+       "max_coord_util": 0.008802123321616779,
+       "growing": 0
+      },
+      "lost23": {
+       "passed": 205,
+       "cells": 205,
+       "mean_p99_ms": 248.06177845907533,
+       "max_p99_ms": 257.5820496083452,
+       "max_judge_ms": 163.25674113176092,
+       "max_host_util": 0.42030072063228247,
+       "max_gpu_util": 0.5532046300031201,
+       "max_coord_util": 0.008802123321616779,
+       "growing": 0
+      }
+     },
+     "all": {
+      "healthy": {
+       "passed": 205,
+       "cells": 205,
+       "mean_p99_ms": 219.08444563076313,
+       "max_p99_ms": 223.9876667417775,
+       "max_judge_ms": 116.98735077357014,
+       "max_host_util": 0.4014204722788514,
+       "max_gpu_util": 0.4840540512527301,
+       "max_coord_util": 0.008802123321616779,
+       "growing": 0
+      },
+      "lost0": {
+       "passed": 205,
+       "cells": 205,
+       "mean_p99_ms": 234.75748410175595,
+       "max_p99_ms": 239.86020045850864,
+       "max_judge_ms": 127.27665490047002,
+       "max_host_util": 0.4188493844737376,
+       "max_gpu_util": 0.4840540512527301,
+       "max_coord_util": 0.008802123321616779,
+       "growing": 0
+      },
+      "lost10": {
+       "passed": 205,
+       "cells": 205,
+       "mean_p99_ms": 235.1218638978957,
+       "max_p99_ms": 240.5312943235458,
+       "max_judge_ms": 126.83449892483623,
+       "max_host_util": 0.4188355767171988,
+       "max_gpu_util": 0.4840540512527301,
+       "max_coord_util": 0.008802123321616779,
+       "growing": 0
+      },
+      "lost23": {
+       "passed": 205,
+       "cells": 205,
+       "mean_p99_ms": 234.7527167997243,
+       "max_p99_ms": 240.81315516946233,
+       "max_judge_ms": 129.5422982313994,
+       "max_host_util": 0.42030072063228247,
+       "max_gpu_util": 0.4840540512527301,
+       "max_coord_util": 0.008802123321616779,
+       "growing": 0
+      }
+     }
+    }
+   },
+   "58": {
+    "historical": {
+     "down": {
+      "healthy": {
+       "passed": 205,
+       "cells": 205,
+       "mean_p99_ms": 325.8546925586241,
+       "max_p99_ms": 341.08596440364636,
+       "max_judge_ms": 190.05222470696026,
+       "max_host_util": 0.5256191671115198,
+       "max_gpu_util": 0.6402507210537658,
+       "max_coord_util": 0.010184487103039964,
+       "growing": 0
+      },
+      "lost0": {
+       "passed": 205,
+       "cells": 205,
+       "mean_p99_ms": 353.36014915330423,
+       "max_p99_ms": 374.3764658258897,
+       "max_judge_ms": 207.949266804917,
+       "max_host_util": 0.5487715278394871,
+       "max_gpu_util": 0.6402507210537658,
+       "max_coord_util": 0.010184487103039964,
+       "growing": 0
+      },
+      "lost10": {
+       "passed": 205,
+       "cells": 205,
+       "mean_p99_ms": 354.590762894482,
+       "max_p99_ms": 374.73651383129436,
+       "max_judge_ms": 208.13301590715128,
+       "max_host_util": 0.5486717634418671,
+       "max_gpu_util": 0.6402507210537658,
+       "max_coord_util": 0.010184487103039964,
+       "growing": 0
+      },
+      "lost23": {
+       "passed": 205,
+       "cells": 205,
+       "mean_p99_ms": 355.6735131792169,
+       "max_p99_ms": 378.24645739760854,
+       "max_judge_ms": 208.39920053708738,
+       "max_host_util": 0.5502956689375941,
+       "max_gpu_util": 0.6402507210537658,
+       "max_coord_util": 0.010184487103039964,
+       "growing": 0
+      }
+     },
+     "all": {
+      "healthy": {
+       "passed": 205,
+       "cells": 205,
+       "mean_p99_ms": 306.90421974048695,
+       "max_p99_ms": 317.7019506817942,
+       "max_judge_ms": 136.64100117193811,
+       "max_host_util": 0.5256191671115198,
+       "max_gpu_util": 0.560219380922045,
+       "max_coord_util": 0.010184487103039964,
+       "growing": 0
+      },
+      "lost0": {
+       "passed": 205,
+       "cells": 205,
+       "mean_p99_ms": 331.95830780384506,
+       "max_p99_ms": 346.02772653033753,
+       "max_judge_ms": 154.23614569431265,
+       "max_host_util": 0.5487715278394871,
+       "max_gpu_util": 0.560219380922045,
+       "max_coord_util": 0.010184487103039964,
+       "growing": 0
+      },
+      "lost10": {
+       "passed": 205,
+       "cells": 205,
+       "mean_p99_ms": 332.9268249961314,
+       "max_p99_ms": 346.7993831295644,
+       "max_judge_ms": 153.58513631622372,
+       "max_host_util": 0.5486717634418671,
+       "max_gpu_util": 0.560219380922045,
+       "max_coord_util": 0.010184487103039964,
+       "growing": 0
+      },
+      "lost23": {
+       "passed": 205,
+       "cells": 205,
+       "mean_p99_ms": 332.57052361857006,
+       "max_p99_ms": 351.49339511872313,
+       "max_judge_ms": 151.13329778728257,
+       "max_host_util": 0.5502956689375941,
+       "max_gpu_util": 0.560219380922045,
+       "max_coord_util": 0.010184487103039964,
+       "growing": 0
+      }
+     }
+    },
+    "matched": {
+     "down": {
+      "healthy": {
+       "passed": 205,
+       "cells": 205,
+       "mean_p99_ms": 273.55611479032683,
+       "max_p99_ms": 284.13535757908903,
+       "max_judge_ms": 194.44711301787265,
+       "max_host_util": 0.4638796212922001,
+       "max_gpu_util": 0.6402507210537658,
+       "max_coord_util": 0.010184487103039964,
+       "growing": 0
+      },
+      "lost0": {
+       "passed": 205,
+       "cells": 205,
+       "mean_p99_ms": 295.9820660704191,
+       "max_p99_ms": 313.8314457371507,
+       "max_judge_ms": 206.10588297336108,
+       "max_host_util": 0.48437564359579266,
+       "max_gpu_util": 0.6402507210537658,
+       "max_coord_util": 0.010184487103039964,
+       "growing": 0
+      },
+      "lost10": {
+       "passed": 205,
+       "cells": 205,
+       "mean_p99_ms": 296.2328427978498,
+       "max_p99_ms": 312.87651184197784,
+       "max_judge_ms": 206.6680991766816,
+       "max_host_util": 0.48429580561128127,
+       "max_gpu_util": 0.6402507210537658,
+       "max_coord_util": 0.010184487103039964,
+       "growing": 0
+      },
+      "lost23": {
+       "passed": 205,
+       "cells": 205,
+       "mean_p99_ms": 297.4184360494621,
+       "max_p99_ms": 314.02610090412963,
+       "max_judge_ms": 211.56255001710633,
+       "max_host_util": 0.48566736342653194,
+       "max_gpu_util": 0.6402507210537658,
+       "max_coord_util": 0.010184487103039964,
+       "growing": 0
+      }
+     },
+     "all": {
+      "healthy": {
+       "passed": 205,
+       "cells": 205,
+       "mean_p99_ms": 250.92653790114284,
+       "max_p99_ms": 259.13999053943826,
+       "max_judge_ms": 138.39368647700212,
+       "max_host_util": 0.4638796212922001,
+       "max_gpu_util": 0.560219380922045,
+       "max_coord_util": 0.010184487103039964,
+       "growing": 0
+      },
+      "lost0": {
+       "passed": 205,
+       "cells": 205,
+       "mean_p99_ms": 270.5554047014508,
+       "max_p99_ms": 281.29516358671935,
+       "max_judge_ms": 152.60488924820947,
+       "max_host_util": 0.48437564359579266,
+       "max_gpu_util": 0.560219380922045,
+       "max_coord_util": 0.010184487103039964,
+       "growing": 0
+      },
+      "lost10": {
+       "passed": 205,
+       "cells": 205,
+       "mean_p99_ms": 271.22383588664684,
+       "max_p99_ms": 281.1907218348324,
+       "max_judge_ms": 152.01525902921276,
+       "max_host_util": 0.48429580561128127,
+       "max_gpu_util": 0.560219380922045,
+       "max_coord_util": 0.010184487103039964,
+       "growing": 0
+      },
+      "lost23": {
+       "passed": 205,
+       "cells": 205,
+       "mean_p99_ms": 271.49463079906485,
+       "max_p99_ms": 282.5753521494221,
+       "max_judge_ms": 154.6561699740323,
+       "max_host_util": 0.48566736342653194,
+       "max_gpu_util": 0.560219380922045,
+       "max_coord_util": 0.010184487103039964,
+       "growing": 0
+      }
+     }
+    }
+   }
+  },
+  "qualification": {
+   "50": {
+    "all_band_states": true,
+    "disk": true,
+    "conditional_headroom": true
+   },
+   "58": {
+    "all_band_states": true,
+    "disk": true,
+    "conditional_headroom": true
+   }
+  },
+  "monthly_savings": 0,
+  "band_cells": 6560,
+  "bill": 26998.11
+ },
+ "types": {
+  "e58": "measured served shard",
+  "e59": "single-shard probes measured, E44 byte proxy assumed",
+  "e60": "analytical placement and prices, simulated band. Physical production bandwidth and CPU transfer unverified",
+  "e61": "unverified"
+ },
+ "spend_usd": 0,
+ "forecasts": [
+  {
+   "id": "28A-F01",
+   "path": "e58.measure.paid",
+   "unit": "ratio",
+   "min": 0.68,
+   "max": 0.84,
+   "value": 0.7253053184640049,
+   "status": "held"
+  },
+  {
+   "id": "28A-F02",
+   "path": "e58.measure.read",
+   "unit": "ratio",
+   "min": 0.7,
+   "max": 0.87,
+   "value": 0.7870037194285321,
+   "status": "held"
+  },
+  {
+   "id": "28A-F03",
+   "path": "e58.measure.p99",
+   "unit": "ratio",
+   "min": 0.62,
+   "max": 1.08,
+   "value": 0.8296604639318171,
+   "status": "held"
+  },
+  {
+   "id": "28A-F04",
+   "path": "e58.load.paid",
+   "unit": "ratio",
+   "min": 0.68,
+   "max": 0.85,
+   "value": 0.7314184708567655,
+   "status": "held"
+  },
+  {
+   "id": "28A-F05",
+   "path": "e58.load.read",
+   "unit": "ratio",
+   "min": 0.7,
+   "max": 0.89,
+   "value": 0.7690414343521759,
+   "status": "held"
+  },
+  {
+   "id": "28A-F06",
+   "path": "e58.load.p99",
+   "unit": "ratio",
+   "min": 0.6,
+   "max": 1.12,
+   "value": 0.8484573074123134,
+   "status": "held"
+  },
+  {
+   "id": "28A-F07",
+   "path": "e58.measure.I0_MB",
+   "unit": "MB/request",
+   "min": 2.7,
+   "max": 3.38,
+   "value": 3.0835671039999997,
+   "status": "held"
+  },
+  {
+   "id": "28A-F08",
+   "path": "e58.measure.R3_MB",
+   "unit": "MB/request",
+   "min": 3.45,
+   "max": 4.28,
+   "value": 3.8125608960000004,
+   "status": "held"
+  },
+  {
+   "id": "28A-F09",
+   "path": "e58.measure.I0_retries",
+   "unit": "requests per 1000",
+   "min": 0,
+   "max": 2,
+   "value": 0,
+   "status": "held"
+  },
+  {
+   "id": "28A-F10",
+   "path": "e58.measure.I0_fallback",
+   "unit": "requests per 1000",
+   "min": 0,
+   "max": 4,
+   "value": 0,
+   "status": "held"
+  },
+  {
+   "id": "28A-F11",
+   "path": "e58.correctness.mismatches",
+   "unit": "replies",
+   "min": 0,
+   "max": 0,
+   "value": 0,
+   "status": "held"
+  },
+  {
+   "id": "28A-F12",
+   "path": "e59.measure.probe_delta",
+   "unit": "I0 minus R3 contact fraction",
+   "min": -0.12,
+   "max": 0.1,
+   "value": -0.0050000000000000044,
+   "status": "held"
+  },
+  {
+   "id": "28A-F13",
+   "path": "e59.load.probe_delta",
+   "unit": "I0 minus R3 contact fraction",
+   "min": -0.12,
+   "max": 0.1,
+   "value": -0.0040000000000000036,
+   "status": "held"
+  },
+  {
+   "id": "28A-F14",
+   "path": "e59.measure.I0.probe_MB",
+   "unit": "modeled MB per probe parent",
+   "min": 0.1,
+   "max": 0.6,
+   "value": 0.48357703679999997,
+   "status": "held"
+  },
+  {
+   "id": "28A-F15",
+   "path": "e60.disk.50.I0.worst",
+   "unit": "GB/s upper tick",
+   "min": 3.7,
+   "max": 4.85,
+   "value": 4.178487775114617,
+   "status": "held"
+  },
+  {
+   "id": "28A-F16",
+   "path": "e60.disk.58.I0.worst",
+   "unit": "GB/s upper tick",
+   "min": 4.25,
+   "max": 5.55,
+   "value": 4.83608585119823,
+   "status": "held"
+  },
+  {
+   "id": "28A-F17",
+   "path": "e60.disk.58.R3.worst",
+   "unit": "GB/s upper tick",
+   "min": 5.45,
+   "max": 6.85,
+   "value": 5.986709550224684,
+   "status": "held"
+  },
+  {
+   "id": "28A-F18",
+   "path": "e60.band.50.historical.down.healthy.passed",
+   "unit": "cells",
+   "min": 205,
+   "max": 205,
+   "value": 205,
+   "status": "held"
+  },
+  {
+   "id": "28A-F19",
+   "path": "e60.band.58.historical.down.lost0.passed",
+   "unit": "cells",
+   "min": 185,
+   "max": 205,
+   "value": 205,
+   "status": "held"
+  },
+  {
+   "id": "28A-F20",
+   "path": "e60.band.58.matched.down.lost23.max_judge_ms",
+   "unit": "ms",
+   "min": 180,
+   "max": 253,
+   "value": 211.56255001710633,
+   "status": "held"
+  },
+  {
+   "id": "28A-F21",
+   "path": "e60.band.58.historical.all.healthy.max_p99_ms",
+   "unit": "ms",
+   "min": 230,
+   "max": 520,
+   "value": 317.7019506817942,
+   "status": "held"
+  },
+  {
+   "id": "28A-F22",
+   "path": "e61.dl21.I0_R3",
+   "unit": "nDCG@10",
+   "min": -0.008,
+   "max": 0.03,
+   "value": null,
+   "status": "blocked"
+  },
+  {
+   "id": "28A-F23",
+   "path": "e61.dl22.I0_R3",
+   "unit": "nDCG@10",
+   "min": -0.012,
+   "max": 0.04,
+   "value": null,
+   "status": "blocked"
+  }
+ ],
+ "outcomes": {
+  "held": 21,
+  "missed": 0,
+  "blocked": 2,
+  "untriggered": 0
+ },
+ "ledger": {
+  "evaluated": 488,
+  "held": 371,
+  "missed": 117
+ },
+ "sha256": {
+  "band.json": "6125d1e156e0f4ef3376802dace79ca89f176edc1685f023c654e9a1d8a7f37b",
+  "cells.json.gz": "42cd96ee4191ced35409a7e9cb98a41030a5bbc47d64f4efd1ecfee93a4d876a",
+  "config.json": "f793c21627bf78dffa8c3daa3778991102a75e2cfadb2f7a6faf690d7fa55f64",
+  "e61.json": "d1d1412d0d3aba0234a7cfb0c4da57d2914f1aaf0e7643c9d51690c44cbb0165",
+  "frontier.json": "b100c76429e30658c25b5c584cc0b523a0cab84189971fb6ec76b70724a9d30d",
+  "reference.json": "27826ad3aff6bdccd5b57bd72ea07598555ea0a13aba2cd3afa77447d0bca7a6",
+  "served/audit-load-I0.json": "6c90bf3f488d448cc1d3576135a298d8263e3b12eda4f0762f6b19983aa23cb7",
+  "served/audit-load-R3.json": "a6fda8ddc3afbb6edc4843a52de5b341caf3e54d94f5133ae3f4dca03b4eabf4",
+  "served/audit-measure-I0.json": "626f527ec6e97e3ed7864af2c19c0997c0d7a11c4fe12aef62b7fa39df728c54",
+  "served/audit-measure-R3.json": "21cafed4cbcdd64e886de96c366766757006bef4073b30f42041c83398c65cf3",
+  "served/e58.json": "87e2d7a06ad4bb96a24d0860c8c3b5454f131f73a078f84a4c84ed5721da7b2e",
+  "served/load-1-I0.json": "42a9d913075a37097d4b1edfdf8b3b95ff328626a4e74f0ea7ae51d1501132e1",
+  "served/load-1-R3.json": "4d88588e5c95855b1197a9299001fe09e593dfc3365b1fe0e048e8f63a95c971",
+  "served/load-2-I0.json": "b0a075d8d8bd624c7de930aa813eae85226461d7113ed6b32ef23a649b2add91",
+  "served/load-2-R3.json": "69b6b3138a599037bb146484b188a2c6b5e84282d74ac46e86043cb80cac94b0",
+  "served/measure-1-I0.json": "46de800c46c62c08a7005dbbb840a80ef96a97c89f00591b2196e5f138356187",
+  "served/measure-1-R3.json": "dda15830c1ad13a787b20c505d688a27641a40d9bb8b20215c8d769110da716c",
+  "served/measure-2-I0.json": "a50239021960280ce9af4b51d9d8a95d62703c8824ff14ab78eb9efb973decdb",
+  "served/measure-2-R3.json": "498a044b336a221c39c0cebedd97d9b4783b9721eee74c9688fe2c641ac21965",
+  "served/measure-3-I0.json": "07f234a269415cf202419cb0acbe3aa26a8872eff99d47318dfb740b02980d66",
+  "served/measure-3-R3.json": "de3caa40e01ed370906bf31a096c9776a6d6c4366b022acc16609c32041fb51b",
+  "served/measure-4-I0.json": "29822f5e5f08743b3c6ffdba6c6b4057c0bf524f69af9b18d95047930d307157",
+  "served/measure-4-R3.json": "ef80241328f6472f5f0f4bafc2762f20afea687af1d073cbe66ec4637e1cff72",
+  "served/measure-5-I0.json": "e3205455b25d8c54eabf4924153e83bb69de0141c520652ff357abb95b43fd19",
+  "served/measure-5-R3.json": "90ef8cdb1d0920cfa1363cbb3c1190e50293999e632c453c5476f22c0ab52439",
+  "served/meta.json": "ce6a7b2fb52b612ff1cf45907ef9cc5a3c760f6d06eac86786a727109dba767a",
+  "served/run.txt": "a59ec4a5be98d016ba56d50bfedcb976030ed2efc0ec4012d4c7d28b22fde6c0"
+ }
+}
