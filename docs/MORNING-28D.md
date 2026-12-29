@@ -18,7 +18,9 @@
 - **E67 (training oracle).**
   - The best of 16,384 legal routes beats B by +.0059 MRR@10, while a random route loses .0028.
   - **Half the oracle gain comes from queries that already had a positive:** distractor removal, not recall.
-- **Forecasts.** 15 held, 0 missed. Ledger 523 / 405 / 118.
+- **E67 conserved budget (T1).** One donor/receiver move matches X's oracle (+.0061 with 183 candidates): 13 new
+  positive-bearing queries.
+- **Forecasts.** 16 held, 0 missed. Ledger 524 / 406 / 118.
 
 **Next (day 2):** replicate D on a fresh runner (registered as 28D-A1) and run the E67 conserved-
 budget family. Deadline 2027-01-03 17:47:58 UTC.

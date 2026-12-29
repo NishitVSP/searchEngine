@@ -384,6 +384,54 @@
    }
   ]
  },
+ "e67_t1": {
+  "queries": 1600,
+  "vectors": 292761,
+  "B_mrr": 0.3414176587301587,
+  "T1_best_mrr": 0.34750942460317463,
+  "T1_uniform_mrr": 0.34114799364645676,
+  "T1_best_minus_B": {
+   "mean": 0.006091765873015872,
+   "pct": [
+    0.003446676587301587,
+    0.003817460317460317,
+    0.00865029761904762,
+    0.009198412698412699
+   ]
+  },
+  "T1_uniform_minus_B": {
+   "mean": -0.0002696650837019687,
+   "pct": [
+    -0.0006498598642553556,
+    -0.0005843836737791651,
+    3.536733454766257e-05,
+    9.185396608552366e-05
+   ]
+  },
+  "T1_additional_positive_bearing": 13,
+  "queries_T1_oracle_beats_B": 40,
+  "share_of_oracle_gain_from_B_positive": 0.43473658496865086,
+  "vector_shares": {
+   "beat": 0.002151925973746503,
+   "lose": 0.00225098288364912
+  },
+  "forecasts": {
+   "E67-F04": 13
+  }
+ },
+ "e66_band_D58": {
+  "pass_all": true,
+  "cells_total": 2870,
+  "arm_ratio": 0.8099095776932721,
+  "config_sha256": "8e0c802dda7be05bbdf21fac178120bdbd4d1db4a45616106292217a872450a6"
+ },
+ "e66_e56_D58": {
+  "58 Q+3 | C0 healthy": 0,
+  "58 Q+3 | C0 lost 0": 0,
+  "58 Q+3 | spread lost 0": 0,
+  "58 Q+3 | spread lost 10": 0,
+  "58 Q+3 | spread lost 23": 0
+ },
  "forecasts": {
   "D01": {
    "value": 0,
@@ -470,16 +518,16 @@
    "status": "held"
   },
   "E67-F04": {
-   "status": "not_triggered",
-   "reason": "T family (and the both-family pair count) not run yet; scheduled for a later campaign day"
+   "value": 13,
+   "status": "held"
   },
   "E67-F05": {
    "status": "not_triggered",
-   "reason": "T family (and the both-family pair count) not run yet; scheduled for a later campaign day"
+   "reason": "Tall (and the both-family pair count) not run yet: needs the compiled DP"
   },
   "E67-F06": {
    "status": "not_triggered",
-   "reason": "T family (and the both-family pair count) not run yet; scheduled for a later campaign day"
+   "reason": "Tall (and the both-family pair count) not run yet: needs the compiled DP"
   },
   "E67-F07": {
    "value": 0.5032613299449386,
@@ -487,21 +535,21 @@
   },
   "E67-F08": {
    "status": "not_triggered",
-   "reason": "T family (and the both-family pair count) not run yet; scheduled for a later campaign day"
+   "reason": "Tall (and the both-family pair count) not run yet: needs the compiled DP"
   },
   "E67-F09": {
    "status": "not_triggered",
-   "reason": "T family (and the both-family pair count) not run yet; scheduled for a later campaign day"
+   "reason": "Tall (and the both-family pair count) not run yet: needs the compiled DP"
   },
   "E67-F10": {
    "status": "not_triggered",
-   "reason": "T family (and the both-family pair count) not run yet; scheduled for a later campaign day"
+   "reason": "Tall (and the both-family pair count) not run yet: needs the compiled DP"
   }
  },
  "forecast_tally": {
-  "held": 15,
+  "held": 16,
   "missed": 0,
   "blocked": 7,
-  "not_triggered": 6
+  "not_triggered": 5
  }
 }

@@ -110,12 +110,29 @@ Its physical reads are .918 / .904 and its client p99 .95 / .80. That is a repli
 - **The finding.** **50% of the oracle gain comes from queries that already had a positive.** There the route
   removes a distractor on another shard rather than admitting a relevant page. This is exactly what a positive-count
   bound misses.
-- **Not yet run:** the T family (conserved budget), which needs two extra exact replays.
+- **T1 (conserved budget; amendment E67-A1).**
+  - Two extra exact replays (b − 1 and b + 1 on the I-ordered routes) realize every registered domain, with no key
+    conflicts.
+  - Every T1 vector is enumerated directly: 292,761 vectors, 183 per query (no move, or one donor/receiver pair). The
+    union was sealed before scoring; 1,068 new pairs were scored.
+  - Results:
+
+    | Quantity | Value |
+    |---|---|
+    | Oracle minus B | **+.00609** [p2.5 +.00345, p97.5 +.00920] |
+    | Uniform minus B | −.00027 |
+    | Queries newly reaching a positive | 13 (F04 held) |
+    | Queries where some route beats B | 40 |
+    | Vectors that beat / lose against B | .22% / .23% |
+    | Share of the oracle gain from already-positive queries | 43% |
+
+  - Moving one range between shards matches the whole X family's oracle with 183 candidates instead of 16,384.
+  - Tall (616,227 vectors per query) still needs a compiled DP.
 
 ## Accounting
 
-- **Forecasts.** 15 evaluated, **15 held**, 0 missed. D09-D15 blocked (P); six E67 T-family endpoints not triggered.
-- **Ledger** 508 / 390 / 118 → **523 / 405 / 118**.
+- **Forecasts.** 16 evaluated, **16 held**, 0 missed. D09-D15 blocked (P); five E67 Tall endpoints not triggered.
+- **Ledger** 508 / 390 / 118 → **524 / 406 / 118**.
 - **Resources.** Runner jobs used 1 of 4. Minimum D: free 7.188 GB, WSL virtual disk unchanged. Scratch peaked at
   about 1.5 GB (the Cargo target), cap 3.
 - **Mistakes:** one Clippy finding, fixed before release. B shares the binary with the other modes, adding two
@@ -127,4 +144,4 @@ Its physical reads are .918 / .904 and its client p99 .95 / .80. That is a repli
    ≥ 3/5 and 2/2 blocks with lower CPU.
 2. Day 3's one new mechanism must attack disk bytes at R3. The gap is ×.66 for 100 q/s and ×.86 for 75. Smaller
    windows alone hurt the tail.
-3. E67 T family (conserved budget).
+3. E67 Tall with a compiled DP (T1 and X are done).

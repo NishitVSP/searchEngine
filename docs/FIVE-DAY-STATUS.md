@@ -8,7 +8,7 @@
 - **Production measurement jobs:** cap 4. Used 1 (52583073108, E65, day 1). Remaining 3.
 - **State after day 1:** E65 done: D is the only survivor (CPU-only: paid .805 / .816, reads .918 / .904, replies
   identical). E66 static: disk binds; 100 q/s needs <= 2.377 MB/request (D 3.597), 75 q/s needs <= 3.098; D passes 58
-  statically. E67 X family done; T family pending. Ledger 523 / 405 / 118.
+  statically. E67 X and T1 done; Tall pending (compiled DP). Ledger 524 / 406 / 118.
 - **Day 1 also:** D band at 58 q/s on 46+8 passes 2,870/2,870 and the E56 certificate passes (amendment A2): 58 q/s is the
   highest verified grid point (simulated, analytical disk), pending the D replication. Nothing is running.
   Day-1 CI: 6baeb33 failed (a debug-only overflow in a test helper), corrective d1108ad green.
