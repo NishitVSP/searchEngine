@@ -1,0 +1,215 @@
+{
+ "reproduction_28A": {
+  "R3_measure": 5.9867095502271575,
+  "R3_load": 6.254556976684757
+ },
+ "bills": {
+  "reference": 26998.11,
+  "bridge": 26998.11,
+  "milestone": 28334.43,
+  "primary": 29670.75
+ },
+ "per_million": {
+  "reference": 208.31875000000002,
+  "bridge": 179.58512931034483,
+  "milestone": 145.75324074074075,
+  "primary": 114.47048611111111
+ },
+ "qps_per_1000": {
+  "reference": 1.8519814905561907,
+  "bridge": 2.1482985290451815,
+  "milestone": 2.646956370747532,
+  "primary": 3.370322624133195
+ },
+ "rows": {
+  "reference": {
+   "q": 50,
+   "hosts": 46,
+   "billed_judges": 8,
+   "bill": 26998.11,
+   "placement_ok": true,
+   "break_even": {
+    "break_even_MB": 4.4290640796562,
+    "binding": {
+     "loss": 13,
+     "owner": 23
+    },
+    "recheck_worst_GB_s": 6.000000000000001,
+    "recheck_fits": false
+   },
+   "inputs": {
+    "B": {
+     "MB": 3.9850096639999997,
+     "disk": {
+      "upper_rate": 61.0,
+      "healthy_GB_s": 5.158439020817134,
+      "worst_GB_s": 5.404078974189381,
+      "worst_loss": 13,
+      "worst_owner": 23,
+      "fits": true,
+      "states": 47
+     },
+     "cpu": {
+      "healthy historical center": 0.5080577290076336,
+      "healthy historical upper": 0.5165253578244274,
+      "healthy matched center": 0.45685744005368745,
+      "healthy matched upper": 0.4644717307212489,
+      "healthy conservative center": 0.4633765574678538,
+      "healthy conservative upper": 0.471099500092318,
+      "worst_loss historical center": 0.5322509541984732,
+      "worst_loss historical upper": 0.5411218034351144,
+      "worst_loss matched center": 0.4786125562467202,
+      "worst_loss matched upper": 0.48658943218416556,
+      "worst_loss conservative center": 0.48544210782346586,
+      "worst_loss conservative upper": 0.4935328096205236
+     },
+     "cpu_max": 0.5411218034351144,
+     "static_pass": true
+    }
+   }
+  },
+  "bridge": {
+   "q": 58,
+   "hosts": 46,
+   "billed_judges": 8,
+   "bill": 26998.11,
+   "placement_ok": true,
+   "break_even": {
+    "break_even_MB": 3.8211177140355677,
+    "binding": {
+     "loss": 13,
+     "owner": 23
+    },
+    "recheck_worst_GB_s": 6.000000000000002,
+    "recheck_fits": false
+   },
+   "inputs": {
+    "B": {
+     "MB": 3.9850096639999997,
+     "disk": {
+      "upper_rate": 70.6,
+      "healthy_GB_s": 5.970258932289994,
+      "worst_GB_s": 6.254556976684757,
+      "worst_loss": 13,
+      "worst_owner": 23,
+      "fits": false,
+      "states": 47
+     },
+     "cpu": {
+      "healthy historical center": 0.5893469656488549,
+      "healthy historical upper": 0.5978145944656488,
+      "healthy matched center": 0.5299546304622774,
+      "healthy matched upper": 0.5375689211298389,
+      "healthy conservative center": 0.5375168066627103,
+      "healthy conservative upper": 0.5452397492871747,
+      "worst_loss historical center": 0.6174111068702289,
+      "worst_loss historical upper": 0.6262819561068701,
+      "worst_loss matched center": 0.5551905652461955,
+      "worst_loss matched upper": 0.5631674411836407,
+      "worst_loss conservative center": 0.5631128450752203,
+      "worst_loss conservative upper": 0.5712035468722781
+     },
+     "cpu_max": 0.6262819561068701,
+     "static_pass": false
+    }
+   }
+  },
+  "milestone": {
+   "q": 75,
+   "hosts": 48,
+   "billed_judges": 10,
+   "bill": 28334.43,
+   "placement_ok": true,
+   "break_even": {
+    "break_even_MB": 3.097842607919506,
+    "binding": {
+     "loss": 0,
+     "owner": 24
+    },
+    "recheck_worst_GB_s": 5.999999999999999,
+    "recheck_fits": true
+   },
+   "inputs": {
+    "B": {
+     "MB": 3.9850096639999997,
+     "disk": {
+      "upper_rate": 91.0,
+      "healthy_GB_s": 7.328929756352213,
+      "worst_GB_s": 7.6953762441698235,
+      "worst_loss": 0,
+      "worst_owner": 24,
+      "fits": false,
+      "states": 49
+     },
+     "cpu": {
+      "healthy historical center": 0.7257967557251908,
+      "healthy historical upper": 0.7338611641221374,
+      "healthy matched center": 0.6526534857909821,
+      "healthy matched upper": 0.6599051911886598,
+      "healthy conservative center": 0.6619665106683625,
+      "healthy conservative upper": 0.6693216941202332,
+      "worst_loss historical center": 0.7620865935114504,
+      "worst_loss historical upper": 0.7705542223282442,
+      "worst_loss matched center": 0.6852861600805312,
+      "worst_loss matched upper": 0.6929004507480927,
+      "worst_loss conservative center": 0.6950648362017806,
+      "worst_loss conservative upper": 0.7027877788262449
+     },
+     "cpu_max": 0.7705542223282442,
+     "static_pass": false
+    }
+   }
+  },
+  "primary": {
+   "q": 100,
+   "hosts": 50,
+   "billed_judges": 12,
+   "bill": 29670.75,
+   "placement_ok": true,
+   "break_even": {
+    "break_even_MB": 2.3769787211229074,
+    "binding": {
+     "loss": 26,
+     "owner": 1
+    },
+    "recheck_worst_GB_s": 6.000000000000002,
+    "recheck_fits": false
+   },
+   "inputs": {
+    "B": {
+     "MB": 3.9850096639999997,
+     "disk": {
+      "upper_rate": 121.0,
+      "healthy_GB_s": 9.50146773154365,
+      "worst_GB_s": 9.988720753806628,
+      "worst_loss": 26,
+      "worst_owner": 1,
+      "fits": false,
+      "states": 51
+     },
+     "cpu": {
+      "healthy historical center": 0.943535782442748,
+      "healthy historical upper": 0.951398580629771,
+      "healthy matched center": 0.8484495315282768,
+      "healthy matched upper": 0.8555199442910124,
+      "healthy conservative center": 0.8605564638688713,
+      "healthy conservative upper": 0.8677277677344453,
+      "worst_loss historical center": 0.9919222328244274,
+      "worst_loss historical upper": 1.0001882514312976,
+      "worst_loss matched center": 0.8919597639143423,
+      "worst_loss matched upper": 0.8993927619469617,
+      "worst_loss conservative center": 0.9046875645800955,
+      "worst_loss conservative upper": 0.9122266276182629
+     },
+     "cpu_max": 1.0001882514312976,
+     "static_pass": false
+    }
+   }
+  }
+ },
+ "forecasts": {
+  "D16": 2.3769787211229074,
+  "D17": 3.097842607919506,
+  "D18": 9.988720753806628
+ }
+}
