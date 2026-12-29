@@ -86,3 +86,18 @@ heavy group under `systemd-run --user --scope -p MemoryMax=5G`, ≤ 2 threads; s
 `C:\Users\LENOVO\AppData\Local\Temp\se-28d-c757aea` < 3 GB (warn 2.5); D: ≥ 6 GB free (7.188 at kickoff); WSL virtual
 disk unchanged (143,493,431,296 bytes); logged every 30 s. No dev/DL grades, no new corpus, no new model. Amendments are
 dated, precede the measurement they affect and go to `runs/phase28d/attempts.json`.
+
+## Amendment 28D-A1 (2026-12-29, after E65, before any replication is dispatched)
+
+Independent replication of the only E65 survivor, D (CPU-only), against an exact B on a fresh standard runner, design and
+gates in `docs/registry-28d-a1.json`: BD DB BD DB BD on measure 1,000, BD DB on load 2,000 (14 cells), same cells,
+audits and accounting (`E65_REG=docs/registry-28d-a1.json`). Gates: paid CPU ≤ .85, reads ≤ 1.00, client p99 ≤ 1.10,
+0 correctness violations on both cohorts, and lower paid CPU in ≥ 3/5 measure and 2/2 load blocks; the same median-ratio
+gates must hold on both jobs. The worse cohort and the more conservative job enter E66. Job 2 of 4.
+
+## Day 1 results (2026-12-29/30; sections above unchanged)
+
+E65 (run 52583073108): 0 correctness violations over 150,000 replies; D is a CPU-only survivor (paid .805 / .816, reads
+.918 / .904, p99 .952 / .796); no systems survivor (C reads .98 / .99, R p99 2.04 / 1.55, F load p99 1.37). E66: 100 q/s
+on 50 hosts needs ≤ 2.377 MB/request (D 3.597), 75 q/s on 48 needs ≤ 3.098; D passes 58 q/s on 46+8 statically.
+Forecasts D01-D08 and D16-D18 held; D09-D15 blocked. Details: `DECISION-REPORT-28D.md`, `runs/phase28d/summary.json`.

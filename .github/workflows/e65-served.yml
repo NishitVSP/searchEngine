@@ -1,9 +1,15 @@
 name: e65-served
 on:
   workflow_dispatch:
+    inputs:
+      registry:
+        description: "design registry (docs/registry-28d.json = E65; docs/registry-28d-a1.json = the D replication)"
+        default: docs/registry-28d.json
 permissions:
   contents: read
   actions: read
+env:
+  E65_REG: ${{ inputs.registry }}
 jobs:
   measured:
     runs-on: ubuntu-latest

@@ -1,5 +1,5 @@
 {
- "generated_at_commit": "4c65cb85f1a56a051daf7b242ec660262e591bc3",
+ "generated_at_commit": "8c09b84192f5413a6016e89969919b2f626f1747",
  "note": "expected = the value at generation time; sha256 of the source file",
  "claims": [
   {
@@ -1472,6 +1472,93 @@
    "units": "bool",
    "tolerance": 0,
    "description": "28C: Decision B (opens the 400); false = closed"
+  },
+  {
+   "id": "e65-D-measure-cpu",
+   "file": "runs/phase28d/e65/e65.json",
+   "sha256": "245cde409208b1bc1176f0e936ba804d5e1284ad46dfa97550b77d21512fe92c",
+   "path": [
+    "cohorts",
+    "measure",
+    "D",
+    "ratio",
+    "paid"
+   ],
+   "expected": 0.8047640008525717,
+   "units": "ratio",
+   "tolerance": 0,
+   "description": "28D: D/B paid CPU, measure, median of 10 blocks"
+  },
+  {
+   "id": "e65-D-load-cpu",
+   "file": "runs/phase28d/e65/e65.json",
+   "sha256": "245cde409208b1bc1176f0e936ba804d5e1284ad46dfa97550b77d21512fe92c",
+   "path": [
+    "cohorts",
+    "load",
+    "D",
+    "ratio",
+    "paid"
+   ],
+   "expected": 0.8159177980851513,
+   "units": "ratio",
+   "tolerance": 0,
+   "description": "28D: D/B paid CPU, load"
+  },
+  {
+   "id": "e65-F-load-p99",
+   "file": "runs/phase28d/e65/e65.json",
+   "sha256": "245cde409208b1bc1176f0e936ba804d5e1284ad46dfa97550b77d21512fe92c",
+   "path": [
+    "cohorts",
+    "load",
+    "F",
+    "ratio",
+    "p99"
+   ],
+   "expected": 1.3671882599608662,
+   "units": "ratio",
+   "tolerance": 0,
+   "description": "28D: F/B client p99, load (fails 1.10)"
+  },
+  {
+   "id": "e65-violations",
+   "file": "runs/phase28d/e65/e65.json",
+   "sha256": "245cde409208b1bc1176f0e936ba804d5e1284ad46dfa97550b77d21512fe92c",
+   "path": [
+    "correctness",
+    "violations"
+   ],
+   "expected": 0,
+   "units": "replies",
+   "tolerance": 0,
+   "description": "28D: reply differences against B and the original R3 audit"
+  },
+  {
+   "id": "e66-primary-break-even",
+   "file": "runs/phase28d/e66.json",
+   "sha256": "aae44e7826ac59008e9b370b4f914b073371766979321d37169511f9da61a037",
+   "path": [
+    "forecasts",
+    "D16"
+   ],
+   "expected": 2.3769787211229074,
+   "units": "MB per shard-query",
+   "tolerance": 0,
+   "description": "28D: 100 q/s on 50 hosts, 121 misses/s"
+  },
+  {
+   "id": "e67-x-best",
+   "file": "runs/phase28d/e67-x.json",
+   "sha256": "51313aeae085aaf930a04bf98f3ad012a921c9fe4d2002a157be9b0417e51aef",
+   "path": [
+    "X_best_minus_B",
+    "mean"
+   ],
+   "expected": 0.0058556547619047624,
+   "units": "MRR@10",
+   "tolerance": 0,
+   "description": "28D E67: oracle over all 2^14 X masks minus B (training)"
   }
  ]
 }

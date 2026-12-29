@@ -1,0 +1,69 @@
+{
+ "amendment": "28D-A1",
+ "registered": "2026-12-29 (day 1), before the replication is dispatched",
+ "purpose": "independent replication of the only E65 survivor, D (CPU-only survivor), against an exact B, on a fresh standard runner",
+ "E65": {
+  "arms": [
+   "B",
+   "D"
+  ],
+  "design": {
+   "pattern": null,
+   "measure": [
+    [
+     "B",
+     "D"
+    ],
+    [
+     "D",
+     "B"
+    ],
+    [
+     "B",
+     "D"
+    ],
+    [
+     "D",
+     "B"
+    ],
+    [
+     "B",
+     "D"
+    ]
+   ],
+   "load": [
+    [
+     "B",
+     "D"
+    ],
+    [
+     "D",
+     "B"
+    ]
+   ],
+   "cells": 14,
+   "blocks_per_cohort": {
+    "measure": 5,
+    "load": 2
+   }
+  }
+ },
+ "gates": {
+  "cpu_survivor": {
+   "paid_cpu_max": 0.85,
+   "read_max": 1.0,
+   "p99_max": 1.1,
+   "correctness_violations": 0
+  },
+  "blocks_lower_cpu_min": {
+   "measure": 3,
+   "load": 2
+  },
+  "both_jobs": "the same median-ratio gates on run 52583073108 and the replication"
+ },
+ "frontier_input": "the worse cohort and the more conservative of the two jobs enter E66; no mixing of implementations",
+ "jobs": {
+  "campaign_used_before": 1,
+  "this": 1
+ }
+}

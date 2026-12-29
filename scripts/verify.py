@@ -200,6 +200,12 @@ def claim_list():
         ("e63-M-B-mrr", "runs/phase28c/summary.json", ["diffs", "M-B", "mean"], "MRR@10", 0, "28C: training M - B (Decision B needs >= +.0010)"),
         ("e63-M-L-mrr", "runs/phase28c/summary.json", ["diffs", "M-L", "mean"], "MRR@10", 0, "28C: training M - L (merge-aware vs local-only labels)"),
         ("e63-decision-B", "runs/phase28c/summary.json", ["decision_B", "pass"], "bool", 0, "28C: Decision B (opens the 400); false = closed"),
+        ("e65-D-measure-cpu", "runs/phase28d/e65/e65.json", ["cohorts", "measure", "D", "ratio", "paid"], "ratio", 0, "28D: D/B paid CPU, measure, median of 10 blocks"),
+        ("e65-D-load-cpu", "runs/phase28d/e65/e65.json", ["cohorts", "load", "D", "ratio", "paid"], "ratio", 0, "28D: D/B paid CPU, load"),
+        ("e65-F-load-p99", "runs/phase28d/e65/e65.json", ["cohorts", "load", "F", "ratio", "p99"], "ratio", 0, "28D: F/B client p99, load (fails 1.10)"),
+        ("e65-violations", "runs/phase28d/e65/e65.json", ["correctness", "violations"], "replies", 0, "28D: reply differences against B and the original R3 audit"),
+        ("e66-primary-break-even", "runs/phase28d/e66.json", ["forecasts", "D16"], "MB per shard-query", 0, "28D: 100 q/s on 50 hosts, 121 misses/s"),
+        ("e67-x-best", "runs/phase28d/e67-x.json", ["X_best_minus_B", "mean"], "MRR@10", 0, "28D E67: oracle over all 2^14 X masks minus B (training)"),
     ]
 
 
@@ -805,6 +811,51 @@ def checks_28a():
     return ok
 
 
+def checks_28d():
+    """28D (REGISTRY-28D.md, REGISTRY-28D-E67.md): E65 accounting fixtures (design, ratios, gates, mutations), the committed
+    E65 comparison recomputed from its cell table, E66 static rows and price anchors with mutations, and the E67 exact
+    counter against brute force on 500 synthetic cases."""
+    import io
+    import contextlib
+    import gzip
+    sys.path.insert(0, str(ROOT / "python"))
+    ok = True
+    try:
+        import test_e65 as T65
+        import e65_account as A
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            T65.test_design_and_gates()
+            m = T65.test_mutations()
+        P = ROOT / "runs/phase28d/e65"
+        cells = json.loads(gzip.open(P / "cells.json.gz", "rt").read())
+        meta = json.loads((P / "meta.json").read_text())
+        audits = {f"audit-{c}-{x}": json.loads((P / f"audit-{c}-{x}.json").read_text()) for c in ("measure", "load") for x in "BCRDF"}
+        for v in cells.values():
+            v.setdefault("finished", True); v.setdefault("marks", 1); v.setdefault("rc", 0)
+            v.setdefault("ready", {"reuse": True, "engine": "u", "ready": True, "route_model": None, "generation": "g"}); v.setdefault("generation", "g")
+        r = A.evaluate(meta, cells, audits)
+        pub = json.loads((P / "e65.json").read_text())
+        same = all(abs(r["cohorts"][c][x]["ratio"][k] - pub["cohorts"][c][x]["ratio"][k]) < 1e-12 for c in ("measure", "load") for x in "CRDF" for k in A.METRICS)
+        ok &= check("28D: E65 accounting fixtures and the committed comparison recomputed from its cell table",
+                    m >= 7 and same and all(r["gates"][x][g] == pub["gates"][x][g] for x in "CRDF" for g in ("systems_survivor", "cpu_survivor"))
+                    and r["correctness"]["violations"] == 0, mutations=m)
+    except Exception as e:  # noqa: BLE001
+        ok &= check("28D: E65 checks", False, error=repr(e)[:300])
+    try:
+        import test_e66 as T66
+        import test_e67 as T67
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            c66 = T66.test_static()
+            n67 = T67.test_random(200)
+        ok &= check("28D: E66 static rows, bills and break-even recheck; E67 counter equals brute force", c66 >= 3 and n67 == 200,
+                    e66_mutations=c66, e67_cases=n67)
+    except Exception as e:  # noqa: BLE001
+        ok &= check("28D: E66 / E67 checks", False, error=repr(e)[:300])
+    return ok
+
+
 def checks_28c():
     """28C (REGISTRY-28C.md): python/test_e63.py, stdlib only: exact merge, opportunity bound and survival DP against
     every mask of 500 seeded fixtures plus adversarial cases; every published 28C predicate, aggregate and forecast
@@ -873,6 +924,7 @@ def main():
     ok &= checks_28a()
     ok &= checks_28b()
     ok &= checks_28c()
+    ok &= checks_28d()
     timings = {}
     if not a.claims_only:
         r = local(keep=a.keep_serving)

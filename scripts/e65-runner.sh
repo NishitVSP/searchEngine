@@ -7,7 +7,9 @@ export MODEL=${MODEL:-"$PWD/runs/phase27c/models/I-full.txt"} ARM=I0
 export SE_POSTINGS_ADVICE=lookahead-heads SE_LOOKAHEAD_KB=32
 OUT="$R/e65"
 mkdir -p "$OUT" "$W/private"
-rows() { python3 -c "import json,sys; d=json.load(open('docs/registry-28d.json'))['E65']['design'][sys.argv[1]]; print('\n'.join(''.join(r) for r in d))" "$1"; }
+REG=${E65_REG:-docs/registry-28d.json}
+rows() { python3 -c "import json,sys; d=json.load(open(sys.argv[2]))['E65']['design'][sys.argv[1]]; print('\n'.join(''.join(r) for r in d))" "$1" "$REG"; }
+arms() { python3 -c "import json,sys; print(' '.join(json.load(open(sys.argv[1]))['E65']['arms']))" "$REG"; }
 serve() { echo "$SE e38-serve --index $I --floor --engine u --manifest $I/e31-manifest.json --stamp $W/stamp.json --workers 4 --summary $1"; }
 case "${1:-}" in
 prep)
@@ -27,7 +29,7 @@ cell)
 trace)
   # untimed: the first 128 measure requests per mode with hint tracing (not a timed cell)
   head -128 "$W/req-measure-Q3.jsonl" > "$W/req-trace-Q3.jsonl"
-  for mode in B C R D F; do
+  for mode in $(arms); do
     if [ "$mode" = B ]; then unset SE_E65_MODE; else export SE_E65_MODE=$mode; fi
     SE_E65_TRACE=1 python3 python/e38_load.py run --server "$(serve "$W/private/trace-$mode.srv")" --mode closed:4 \
       --requests "$W/req-trace-Q3.jsonl" --warm "$W/req-warm-Q3.jsonl" --out "$W/private/trace-$mode.tsv" \
@@ -60,7 +62,7 @@ audit)
   # the original unoptimized R3 (no SE_E65_MODE) verifies one full capture per mode and cohort
   coh=$2
   unset SE_E65_MODE
-  for mode in B C R D F; do
+  for mode in $(arms); do
     "$SE" e58-audit --index "$I" --manifest "$I/e31-manifest.json" --stamp "$W/stamp.json" \
       --requests "$W/req-$coh-Q3.jsonl" --replies "$W/private/$coh-1-$mode.wire" > "$OUT/audit-$coh-$mode.json"
     cat "$OUT/audit-$coh-$mode.json"

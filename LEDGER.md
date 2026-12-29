@@ -498,10 +498,25 @@ Key to the "Category" column: **E10** = the original matched-substitution method
 | 506 | E63 | 28C-F08 train.M_minus_B_mrr, MRR@10 | -0.003 to 0.006 | +0.00053 |  | held | Review | 4c65cb8 / 28C |
 | 507 | E63 | 28C-F09 train.M_minus_L_mrr, MRR@10 | -0.0025 to 0.003 | +0.00117 |  | held | Review | 4c65cb8 / 28C |
 | 508 | E63 | 28C-F10 train.M_minus_A_mrr, MRR@10 | -0.003 to 0.014 | +0.00572 |  | held | Review | 4c65cb8 / 28C |
+| 509 | E65 | D01 audit.semantic_mismatches | 0 to 0 | 0 |  | held | Review | 1271586 / 28D |
+| 510 | E65 | D02 measure.B.absolute_MB | 2.9 to 5.3 | 3.86117 |  | held | Review | 1271586 / 28D |
+| 511 | E65 | D03 measure.C.read | 0.68 to 1.02 | 0.98038 |  | held | Review | 1271586 / 28D |
+| 512 | E65 | D04 measure.R.read | 0.45 to 0.99 | 0.87193 |  | held | Review | 1271586 / 28D |
+| 513 | E65 | D05 measure.R.p99 | 0.9 to 2.2 | 2.03804 |  | held | Review | 1271586 / 28D |
+| 514 | E65 | D06 measure.D.cpu | 0.67 to 0.98 | 0.80476 |  | held | Review | 1271586 / 28D |
+| 515 | E65 | D07 measure.D.read | 0.62 to 0.98 | 0.91810 |  | held | Review | 1271586 / 28D |
+| 516 | E65 | D08 measure.F.read | 0.5 to 0.9 | 0.76387 |  | held | Review | 1271586 / 28D |
+| 517 | E66 | D16 capacity.primary.break_even_MB | 1.85 to 2.7 | 2.37698 |  | held | Review | 1271586 / 28D |
+| 518 | E66 | D17 capacity.milestone.break_even_MB | 2.45 to 3.35 | 3.09784 |  | held | Review | 1271586 / 28D |
+| 519 | E66 | D18 capacity.primary.B58_worst | 8.0 to 11.5 | 9.98872 |  | held | Review | 1271586 / 28D |
+| 520 | E67 | E67-F01 synthetic.mismatches | 0 to 0 | 0 |  | held | Review | 34cff13 / 28D |
+| 521 | E67 | E67-F02 X.best_minus_B_mrr | 0.001 to 0.04 | 0.00586 |  | held | Review | 34cff13 / 28D |
+| 522 | E67 | E67-F03 X.uniform_minus_B_mrr | -0.012 to 0.002 | -0.00277 |  | held | Review | 34cff13 / 28D |
+| 523 | E67 | E67-F07 X.share_of_oracle_gain_from_B_positive | 0.2 to 1.0 | 0.50326 |  | held | Review | 34cff13 / 28D |
 
 \* The review set the size intervals before the sizes were measured; the sizes were measured before E13.md was committed, in the same commit.
 
-**Totals of evaluated predictions: 508, of which 390 held and 118 missed.** Rows 499–508 are 28C (F01–F10 quoted from the 28C directive, registered at 4c65cb8 before any 28C measurement, category Review): all 10 held. F11–F17 were not triggered (Decision B failed on M − B +.00053 < +.0010, so the 400 and E64 stayed closed) and are not counted. Rows 489–493 resolve the two blocked 28A transfer predictions once and add three 28B repair predictions. Four held. DL21 missed below its interval. Rows 494–498 cover the separate E62 score reuse test. All five forecasts held, including the predicted changes to top-ten order that disqualify reuse. [28B decisions](DECISION-REPORT-28B.md).
+**Totals of evaluated predictions: 523, of which 405 held and 118 missed.** Rows 509–523 are 28D day 1 (D01–D08, D16–D18 registered at 1271586 and E67-F01–F03, F07 at 34cff13, all before their measurements, category Review): all 15 held. D09–D15 (the P arm) were blocked at registration; E67-F04–F06 and F08–F10 (the T family) were not triggered on day 1. Rows 499–508 are 28C (F01–F10 quoted from the 28C directive, registered at 4c65cb8 before any 28C measurement, category Review): all 10 held. F11–F17 were not triggered (Decision B failed on M − B +.00053 < +.0010, so the 400 and E64 stayed closed) and are not counted. Rows 489–493 resolve the two blocked 28A transfer predictions once and add three 28B repair predictions. Four held. DL21 missed below its interval. Rows 494–498 cover the separate E62 score reuse test. All five forecasts held, including the predicted changes to top-ten order that disqualify reuse. [28B decisions](DECISION-REPORT-28B.md).
 
 Rows 468–488 cover 28A at 3b91c8f. 21 held and 0 missed. F22 and F23 were blocked at the 28A close and excluded from that subtotal. The owner extended the local replay and reporting window after an interruption. The original gates and intervals stand.
 
@@ -646,5 +661,9 @@ Not evaluated in the 24 Dec round: J-P1 and J-P2 (E20b's J2 was not built, since
 | 28C E63 Decision B (training screen, opens the 400) | **Fail** on M − B +.00053 < +.0010. The other eight checks pass (M − L +.00117, M − A +.00572, swap 5.0%). |
 | 28C Decision C (locked validation screen) | Not opened. |
 | 28C E64 native cost | Not triggered. |
+| 28D E65 systems survivor (reads <= .90, paid CPU <= 1.03, p99 <= 1.10, >= 7/10 blocks, both cohorts) | None. C reads .98/.99; R p99 2.04/1.55; D reads .918/.904; F load p99 1.37. |
+| 28D E65 CPU-only survivor (paid CPU <= .85, reads <= 1.00, p99 <= 1.10) | **D passes** (paid .805 / .816, reads .918 / .904, p99 .95 / .80); replication registered (28D-A1). |
+| 28D E66 static, 100 q/s on 50+12 | Fails on disk for every arm (D 9.03 GB/s; break-even 2.377 MB/request vs D's 3.597). |
+| 28D E66 static, 75 q/s on 48+10 | Fails for D (6.96 GB/s); passes only for F, which failed its own load p99 gate. |
 
 No prediction made after its result was seen is counted above. The post hoc items are the D4 gates applied to stages 0-4, the extrapolation bootstrap and the error decomposition; they are reported where they appear and labelled as post hoc.

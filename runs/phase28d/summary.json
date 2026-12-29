@@ -1,0 +1,507 @@
+{
+ "round": "28D day 1",
+ "T0_utc": "2026-12-29T17:47:58Z",
+ "hard_stop_utc": "2027-01-03T17:47:58Z",
+ "registration": "1271586",
+ "code": "210dee1",
+ "runner": {
+  "run": 52583073108,
+  "cpu": "AMD EPYC 9V74",
+  "jobs_used": 1,
+  "jobs_cap": 4
+ },
+ "e65": {
+  "correctness": {
+   "capture_mismatches": 0,
+   "audit_mismatches": 0,
+   "retry_mismatches": 0,
+   "responses": 150000,
+   "violations": 0
+  },
+  "invalid": [],
+  "gates": {
+   "C": {
+    "systems_survivor": false,
+    "cpu_survivor": false
+   },
+   "R": {
+    "systems_survivor": false,
+    "cpu_survivor": false
+   },
+   "D": {
+    "systems_survivor": false,
+    "cpu_survivor": true
+   },
+   "F": {
+    "systems_survivor": false,
+    "cpu_survivor": false
+   }
+  },
+  "ratios": {
+   "measure": {
+    "C": {
+     "paid": 1.0046148115183382,
+     "process": 1.0047930303405916,
+     "read": 0.9803801218608865,
+     "p99": 0.9157440890874653,
+     "server_p99": 0.9116908959116852,
+     "rate": 1.0020819491444524
+    },
+    "R": {
+     "paid": 0.9949801655615722,
+     "process": 0.994787436475953,
+     "read": 0.8719279299886624,
+     "p99": 2.0380402308049903,
+     "server_p99": 2.056577323876092,
+     "rate": 0.6279946929029983
+    },
+    "D": {
+     "paid": 0.8047640008525717,
+     "process": 0.7972363380890661,
+     "read": 0.9180988634102889,
+     "p99": 0.951876896972087,
+     "server_p99": 0.9490260711126202,
+     "rate": 1.0753324405384599
+    },
+    "F": {
+     "paid": 0.8205726263602002,
+     "process": 0.8134451770799509,
+     "read": 0.7638675768060508,
+     "p99": 0.9229048330737541,
+     "server_p99": 0.92241495917686,
+     "rate": 0.944705842577851
+    }
+   },
+   "load": {
+    "C": {
+     "paid": 1.0039277858585722,
+     "process": 1.0040543284395684,
+     "read": 0.9938060712099763,
+     "p99": 1.4075703756694709,
+     "server_p99": 1.404440362861367,
+     "rate": 0.9632880484317157
+    },
+    "R": {
+     "paid": 1.0292833041819425,
+     "process": 1.0302322913702582,
+     "read": 0.8996614542503679,
+     "p99": 1.5529897411978237,
+     "server_p99": 1.5666429253965206,
+     "rate": 0.6096183977417526
+    },
+    "D": {
+     "paid": 0.8159177980851513,
+     "process": 0.8099095776932721,
+     "read": 0.9043608594401118,
+     "p99": 0.7956981256129166,
+     "server_p99": 0.796398023903653,
+     "rate": 1.1393537932711704
+    },
+    "F": {
+     "paid": 0.8364150025785269,
+     "process": 0.8310753544390627,
+     "read": 0.7490779227636899,
+     "p99": 1.3671882599608662,
+     "server_p99": 1.3662550614153086,
+     "rate": 0.862167786036294
+    }
+   }
+  },
+  "absolute_MB": {
+   "measure": {
+    "B": 3.8611660800000003,
+    "C": 3.7841305599999995,
+    "R": 3.366156288,
+    "D": 3.590090752,
+    "F": 2.9929984000000003
+   },
+   "load": {
+    "B": 3.970354176,
+    "C": 3.93398272,
+    "R": 3.57263872,
+    "D": 3.5974440960000003,
+    "F": 2.967143424
+   }
+  }
+ },
+ "e66": {
+  "rows": {
+   "reference": {
+    "q": 50,
+    "hosts": 46,
+    "judges": 8,
+    "bill": 26998.11,
+    "static": {
+     "B": {
+      "MB": 3.9850096639999997,
+      "worst_disk_GB_s": 5.404078974189381,
+      "cpu_max": 0.5411218034351144,
+      "static_pass": true
+     },
+     "E65-B": {
+      "MB": 3.970354176,
+      "worst_disk_GB_s": 5.38441130929338,
+      "cpu_max": 0.5411218034351144,
+      "static_pass": true
+     },
+     "E65-C": {
+      "MB": 3.93398272,
+      "worst_disk_GB_s": 5.33560081534138,
+      "cpu_max": 0.5436343998089715,
+      "static_pass": true
+     },
+     "E65-R": {
+      "MB": 3.57263872,
+      "worst_disk_GB_s": 4.85067716734138,
+      "cpu_max": 0.556970137426867,
+      "static_pass": true
+     },
+     "E65-D": {
+      "MB": 3.5974440960000003,
+      "worst_disk_GB_s": 4.883965981933381,
+      "cpu_max": 0.44147283986650954,
+      "static_pass": true
+     },
+     "E65-F": {
+      "MB": 2.9929984000000003,
+      "worst_disk_GB_s": 4.072799857901381,
+      "cpu_max": 0.4525683368949669,
+      "static_pass": true
+     }
+    },
+    "break_even_MB": 4.4290640796562
+   },
+   "bridge": {
+    "q": 58,
+    "hosts": 46,
+    "judges": 8,
+    "bill": 26998.11,
+    "static": {
+     "B": {
+      "MB": 3.9850096639999997,
+      "worst_disk_GB_s": 6.254556976684757,
+      "cpu_max": 0.6262819561068701,
+      "static_pass": false
+     },
+     "E65-B": {
+      "MB": 3.970354176,
+      "worst_disk_GB_s": 6.231794072723158,
+      "cpu_max": 0.6262819561068701,
+      "static_pass": false
+     },
+     "E65-C": {
+      "MB": 3.93398272,
+      "worst_disk_GB_s": 6.175301927263957,
+      "cpu_max": 0.6291899774838259,
+      "static_pass": false
+     },
+     "E65-R": {
+      "MB": 3.57263872,
+      "worst_disk_GB_s": 5.614062426463957,
+      "cpu_max": 0.6446244541366689,
+      "static_pass": true
+     },
+     "E65-D": {
+      "MB": 3.5974440960000003,
+      "worst_disk_GB_s": 5.6525901364671585,
+      "cpu_max": 0.5109505326979601,
+      "static_pass": true
+     },
+     "E65-F": {
+      "MB": 2.9929984000000003,
+      "worst_disk_GB_s": 4.713765081439957,
+      "cpu_max": 0.5237922063079452,
+      "static_pass": true
+     }
+    },
+    "break_even_MB": 3.8211177140355677
+   },
+   "milestone": {
+    "q": 75,
+    "hosts": 48,
+    "judges": 10,
+    "bill": 28334.43,
+    "static": {
+     "B": {
+      "MB": 3.9850096639999997,
+      "worst_disk_GB_s": 7.6953762441698235,
+      "cpu_max": 0.7705542223282442,
+      "static_pass": false
+     },
+     "E65-B": {
+      "MB": 3.970354176,
+      "worst_disk_GB_s": 7.667369606601824,
+      "cpu_max": 0.7705542223282442,
+      "static_pass": false
+     },
+     "E65-C": {
+      "MB": 3.93398272,
+      "worst_disk_GB_s": 7.597863754185824,
+      "cpu_max": 0.7741321445863968,
+      "static_pass": false
+     },
+     "E65-R": {
+      "MB": 3.57263872,
+      "worst_disk_GB_s": 6.907335370185825,
+      "cpu_max": 0.7931221554565893,
+      "static_pass": false
+     },
+     "E65-D": {
+      "MB": 3.5974440960000003,
+      "worst_disk_GB_s": 6.9547384437218245,
+      "cpu_max": 0.6286546922391204,
+      "static_pass": false
+     },
+     "E65-F": {
+      "MB": 2.9929984000000003,
+      "worst_disk_GB_s": 5.799642718665826,
+      "cpu_max": 0.6444546138645915,
+      "static_pass": true
+     }
+    },
+    "break_even_MB": 3.097842607919506
+   },
+   "primary": {
+    "q": 100,
+    "hosts": 50,
+    "judges": 12,
+    "bill": 29670.75,
+    "static": {
+     "B": {
+      "MB": 3.9850096639999997,
+      "worst_disk_GB_s": 9.988720753806628,
+      "cpu_max": 1.0001882514312976,
+      "static_pass": false
+     },
+     "E65-B": {
+      "MB": 3.970354176,
+      "worst_disk_GB_s": 9.952367815822628,
+      "cpu_max": 1.0001882514312976,
+      "static_pass": false
+     },
+     "E65-C": {
+      "MB": 3.93398272,
+      "worst_disk_GB_s": 9.862148419214629,
+      "cpu_max": 1.004832435712484,
+      "static_pass": false
+     },
+     "E65-R": {
+      "MB": 3.57263872,
+      "worst_disk_GB_s": 8.965834627214628,
+      "cpu_max": 1.0294816884406435,
+      "static_pass": false
+     },
+     "E65-D": {
+      "MB": 3.5974440960000003,
+      "worst_disk_GB_s": 9.027364362382631,
+      "cpu_max": 0.8160010277860482,
+      "static_pass": false
+     },
+     "E65-F": {
+      "MB": 2.9929984000000003,
+      "worst_disk_GB_s": 7.528036813454631,
+      "cpu_max": 0.8365095079493037,
+      "static_pass": false
+     }
+    },
+    "break_even_MB": 2.3769787211229074
+   }
+  },
+  "per_million": {
+   "reference": 208.31875000000002,
+   "bridge": 179.58512931034483,
+   "milestone": 145.75324074074075,
+   "primary": 114.47048611111111
+  },
+  "judge": {
+   "primary_12": "25A J1 guard passes (11 fails)",
+   "milestone_10": {
+    "milestone_75": {
+     "center": 90.0,
+     "billed": 10,
+     "passes": true,
+     "first_fail": null,
+     "cells": 235,
+     "max_p99": 171.491663864021
+    },
+    "milestone_75_minus1": {
+     "center": 90.0,
+     "billed": 9,
+     "passes": false,
+     "first_fail": [
+      160,
+      "full",
+      90.0,
+      9,
+      44,
+      9
+     ],
+     "cells": 8,
+     "max_p99": 251.05569673800912
+    }
+   }
+  }
+ },
+ "e67_x": {
+  "mrr": {
+   "B": 0.3414176587301587,
+   "X_best": 0.34727331349206353,
+   "X_uniform": 0.33865264164455355,
+   "X1_best": 0.3455190972222222,
+   "X1_uniform": 0.3410663855820106
+  },
+  "X_new_positive_bearing": 9,
+  "queries_X_oracle_beats_B": 40,
+  "vector_shares": {
+   "beat": 0.010728073120117188,
+   "tie": 0.9770315933227539,
+   "lose": 0.012240333557128906
+  },
+  "dp_checks": [
+   {
+    "query_ordinal": 0,
+    "kind": "roster",
+    "equal": true,
+    "vectors": 16384
+   },
+   {
+    "query_ordinal": 1,
+    "kind": "roster",
+    "equal": true,
+    "vectors": 16384
+   },
+   {
+    "query_ordinal": 2,
+    "kind": "Bpos",
+    "equal": true,
+    "vectors": 16384
+   },
+   {
+    "query_ordinal": 3,
+    "kind": "Bpos",
+    "equal": true,
+    "vectors": 16384
+   }
+  ]
+ },
+ "forecasts": {
+  "D01": {
+   "value": 0,
+   "status": "held"
+  },
+  "D02": {
+   "value": 3.8611660800000003,
+   "status": "held"
+  },
+  "D03": {
+   "value": 0.9803801218608865,
+   "status": "held"
+  },
+  "D04": {
+   "value": 0.8719279299886624,
+   "status": "held"
+  },
+  "D05": {
+   "value": 2.0380402308049903,
+   "status": "held"
+  },
+  "D06": {
+   "value": 0.8047640008525717,
+   "status": "held"
+  },
+  "D07": {
+   "value": 0.9180988634102889,
+   "status": "held"
+  },
+  "D08": {
+   "value": 0.7638675768060508,
+   "status": "held"
+  },
+  "D09": {
+   "status": "blocked",
+   "reason": "P was not built (registered as blocked before dispatch)"
+  },
+  "D10": {
+   "status": "blocked",
+   "reason": "P was not built (registered as blocked before dispatch)"
+  },
+  "D11": {
+   "status": "blocked",
+   "reason": "P was not built (registered as blocked before dispatch)"
+  },
+  "D12": {
+   "status": "blocked",
+   "reason": "P was not built (registered as blocked before dispatch)"
+  },
+  "D13": {
+   "status": "blocked",
+   "reason": "P was not built (registered as blocked before dispatch)"
+  },
+  "D14": {
+   "status": "blocked",
+   "reason": "P was not built (registered as blocked before dispatch)"
+  },
+  "D15": {
+   "status": "blocked",
+   "reason": "P was not built (registered as blocked before dispatch)"
+  },
+  "D16": {
+   "value": 2.3769787211229074,
+   "status": "held"
+  },
+  "D17": {
+   "value": 3.097842607919506,
+   "status": "held"
+  },
+  "D18": {
+   "value": 9.988720753806628,
+   "status": "held"
+  },
+  "E67-F01": {
+   "value": 0,
+   "status": "held"
+  },
+  "E67-F02": {
+   "value": 0.0058556547619047624,
+   "status": "held"
+  },
+  "E67-F03": {
+   "value": -0.0027650170856051977,
+   "status": "held"
+  },
+  "E67-F04": {
+   "status": "not_triggered",
+   "reason": "T family (and the both-family pair count) not run yet; scheduled for a later campaign day"
+  },
+  "E67-F05": {
+   "status": "not_triggered",
+   "reason": "T family (and the both-family pair count) not run yet; scheduled for a later campaign day"
+  },
+  "E67-F06": {
+   "status": "not_triggered",
+   "reason": "T family (and the both-family pair count) not run yet; scheduled for a later campaign day"
+  },
+  "E67-F07": {
+   "value": 0.5032613299449386,
+   "status": "held"
+  },
+  "E67-F08": {
+   "status": "not_triggered",
+   "reason": "T family (and the both-family pair count) not run yet; scheduled for a later campaign day"
+  },
+  "E67-F09": {
+   "status": "not_triggered",
+   "reason": "T family (and the both-family pair count) not run yet; scheduled for a later campaign day"
+  },
+  "E67-F10": {
+   "status": "not_triggered",
+   "reason": "T family (and the both-family pair count) not run yet; scheduled for a later campaign day"
+  }
+ },
+ "forecast_tally": {
+  "held": 15,
+  "missed": 0,
+  "blocked": 7,
+  "not_triggered": 6
+ }
+}

@@ -31,20 +31,26 @@ def dump(path, obj):
     Path(path).write_text(json.dumps(obj, indent=1, allow_nan=False) + "\n", encoding="utf-8", newline="\n")
 
 
+def registry():
+    import os
+    return read(ROOT / os.environ.get("E65_REG", "docs/registry-28d.json"))
+
+
 def design():
-    return read(ROOT / "docs/registry-28d.json")["E65"]["design"]
+    return registry()["E65"]["design"]
 
 
 def prep(root):
     m = read(root / "e58/meta.json")
     require(m["docs"] == 104938071, "generation")
     m["design"] = design()
+    m["arms"] = registry()["E65"]["arms"]
     dump(root / "e65/meta.json", m)
 
 
 def cell(root, private, tag, mode):
     co, j, arm = tag.split("-")
-    require(arm == mode and mode in MODES, "tag and mode")
+    require(arm == mode and mode in MODES, "tag and mode")   # MODES: every mode the binary knows
     n = SIZE[co]
     s = read(private / (tag + ".json"))
     srv = read(private / (tag + ".srv"))
@@ -107,7 +113,7 @@ def evaluate(meta, cells, audits):
             blk["ratios"] = {m: {k: blk[m][k] / blk["B"][k] for k in METRICS} for m in row if m != "B"}
             blocks.append(blk)
         g = {"blocks": blocks, "common_ms": common}
-        for m in MODES:
+        for m in meta.get("arms", MODES):
             g[m] = {"absolute": {k: st.median(b[m][k] for b in blocks) for k in METRICS}}
             if m != "B":
                 g[m]["ratio"] = {k: st.median(b["ratios"][m][k] for b in blocks) for k in METRICS}
@@ -121,13 +127,14 @@ def evaluate(meta, cells, audits):
     c["violations"] = c["capture_mismatches"] + c["audit_mismatches"] + c["retry_mismatches"]
     need_blocks = math.ceil(2 * len(des["measure"]) / 3)
     gates = {}
-    for m in MODES[1:]:
+    for m in [x for x in meta.get("arms", MODES) if x != "B"]:
         sys_ok = cpu_ok = c["violations"] == 0 and not res["invalid"]
         for co in ("measure", "load"):
             r = res["cohorts"][co][m]
             sys_ok = sys_ok and r["ratio"]["read"] <= .90 and r["ratio"]["paid"] <= 1.03 and r["ratio"]["p99"] <= 1.10 and r["blocks_reducing_reads"] >= need_blocks
             cpu_ok = cpu_ok and r["ratio"]["paid"] <= .85 and r["ratio"]["read"] <= 1.00 and r["ratio"]["p99"] <= 1.10
-        gates[m] = {"systems_survivor": sys_ok, "cpu_survivor": cpu_ok}
+        lower = {co: sum(b["ratios"][m]["paid"] < 1 for b in res["cohorts"][co]["blocks"]) for co in ("measure", "load")}
+        gates[m] = {"systems_survivor": sys_ok, "cpu_survivor": cpu_ok, "blocks_lower_cpu": lower}
     res["gates"] = gates
     res["blocks_needed"] = need_blocks
     return res
