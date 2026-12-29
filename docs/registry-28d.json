@@ -1,0 +1,443 @@
+{
+ "round": "28D",
+ "start_commit": "c757aeadf5a85b0d9e8a30d0948d9062cf7338b1",
+ "T0_utc": "2026-12-29T17:47:58Z",
+ "T0_ist": "2026-12-29T23:17:58+05:30",
+ "hard_stop_utc": "2027-01-03T17:47:58Z",
+ "production_index": {
+  "run": 51557419962,
+  "partitions": 20,
+  "expires": "2027-03-24T09:38:43Z"
+ },
+ "jobs": {
+  "campaign_cap": 4,
+  "tonight_cap": 1,
+  "used": 0,
+  "timeout_minutes": 255
+ },
+ "E65": {
+  "arms": [
+   "B",
+   "C",
+   "R",
+   "D",
+   "F"
+  ],
+  "blocked": {
+   "P": "threshold-dependent schedule not built and verified safely within tonight's window"
+  },
+  "env": {
+   "SE_POSTINGS_ADVICE": "lookahead-heads",
+   "SE_LOOKAHEAD_KB": "32",
+   "SE_E65_MODE": "unset for B; C, R, D or F"
+  },
+  "design": {
+   "pattern": [
+    0,
+    1,
+    4,
+    2,
+    3
+   ],
+   "measure": [
+    [
+     "B",
+     "C",
+     "F",
+     "R",
+     "D"
+    ],
+    [
+     "C",
+     "R",
+     "B",
+     "D",
+     "F"
+    ],
+    [
+     "R",
+     "D",
+     "C",
+     "F",
+     "B"
+    ],
+    [
+     "D",
+     "F",
+     "R",
+     "B",
+     "C"
+    ],
+    [
+     "F",
+     "B",
+     "D",
+     "C",
+     "R"
+    ],
+    [
+     "D",
+     "R",
+     "F",
+     "C",
+     "B"
+    ],
+    [
+     "F",
+     "D",
+     "B",
+     "R",
+     "C"
+    ],
+    [
+     "B",
+     "F",
+     "C",
+     "D",
+     "R"
+    ],
+    [
+     "C",
+     "B",
+     "R",
+     "F",
+     "D"
+    ],
+    [
+     "R",
+     "C",
+     "D",
+     "B",
+     "F"
+    ]
+   ],
+   "load": [
+    [
+     "F",
+     "B",
+     "D",
+     "C",
+     "R"
+    ],
+    [
+     "D",
+     "F",
+     "R",
+     "B",
+     "C"
+    ],
+    [
+     "R",
+     "D",
+     "C",
+     "F",
+     "B"
+    ],
+    [
+     "C",
+     "R",
+     "B",
+     "D",
+     "F"
+    ],
+    [
+     "B",
+     "C",
+     "F",
+     "R",
+     "D"
+    ],
+    [
+     "R",
+     "C",
+     "D",
+     "B",
+     "F"
+    ],
+    [
+     "C",
+     "B",
+     "R",
+     "F",
+     "D"
+    ],
+    [
+     "B",
+     "F",
+     "C",
+     "D",
+     "R"
+    ],
+    [
+     "F",
+     "D",
+     "B",
+     "R",
+     "C"
+    ],
+    [
+     "D",
+     "R",
+     "F",
+     "C",
+     "B"
+    ]
+   ],
+   "cells": 100,
+   "blocks_per_cohort": 10,
+   "requests": {
+    "measure": 1000,
+    "load": 2000
+   }
+  },
+  "cell": {
+   "memory_max_mib": 2906,
+   "swap": 0,
+   "workers": 4,
+   "outstanding": 4,
+   "m": 4,
+   "K": 160,
+   "engine": "u",
+   "budget": "Q3"
+  },
+  "fixtures": {
+   "seed": 65017,
+   "min": 2000
+  },
+  "smoke": {
+   "queries": 200,
+   "set": "t2ktrain",
+   "shards": "v1 (local)"
+  },
+  "systems_survivor": {
+   "read_max": 0.9,
+   "paid_cpu_max": 1.03,
+   "p99_max": 1.1,
+   "blocks_reducing_reads_min": 7,
+   "correctness_violations": 0
+  },
+  "cpu_survivor": {
+   "paid_cpu_max": 0.85,
+   "read_max": 1.0,
+   "p99_max": 1.1
+  }
+ },
+ "E66": {
+  "rows": [
+   {
+    "q": 50,
+    "hosts": 46,
+    "billed": 8,
+    "bill": 26998.11
+   },
+   {
+    "q": 58,
+    "hosts": 46,
+    "billed": 8,
+    "bill": 26998.11
+   },
+   {
+    "q": 75,
+    "hosts": 48,
+    "billed": 10,
+    "bill": 28334.43
+   },
+   {
+    "q": 100,
+    "hosts": 50,
+    "billed": 12,
+    "bill": 29670.75
+   },
+   {
+    "q": 100,
+    "hosts": 50,
+    "billed": 13,
+    "bill": 29971.83,
+    "condition": "only if the primary fails on the judge alone"
+   },
+   {
+    "q": 100,
+    "hosts": 60,
+    "billed": 12,
+    "bill": 33341.55,
+    "note": "historical narrower Q price check"
+   }
+  ],
+  "cache": 0.4,
+  "gbps": 6.0,
+  "repairs": 40,
+  "evidence_kB_per_doc": 3.3273695320745866,
+  "band_ticks": 41,
+  "band_step": 0.05,
+  "seeds": [
+   49201,
+   49202,
+   49203,
+   49204,
+   49205
+  ],
+  "stress": [
+   "30% cache",
+   "no judge transfer",
+   "4.5 GB/s",
+   "double repair cost",
+   "combined"
+  ]
+ },
+ "forecasts": [
+  {
+   "id": "D01",
+   "path": "audit.semantic_mismatches",
+   "unit": "replies",
+   "lo": 0,
+   "hi": 0,
+   "blocked": false
+  },
+  {
+   "id": "D02",
+   "path": "measure.B.absolute_MB",
+   "unit": "MB/request",
+   "lo": 2.9,
+   "hi": 5.3,
+   "blocked": false
+  },
+  {
+   "id": "D03",
+   "path": "measure.C.read",
+   "unit": "C/B",
+   "lo": 0.68,
+   "hi": 1.02,
+   "blocked": false
+  },
+  {
+   "id": "D04",
+   "path": "measure.R.read",
+   "unit": "R/B",
+   "lo": 0.45,
+   "hi": 0.99,
+   "blocked": false
+  },
+  {
+   "id": "D05",
+   "path": "measure.R.p99",
+   "unit": "R/B",
+   "lo": 0.9,
+   "hi": 2.2,
+   "blocked": false
+  },
+  {
+   "id": "D06",
+   "path": "measure.D.cpu",
+   "unit": "paid D/B",
+   "lo": 0.67,
+   "hi": 0.98,
+   "blocked": false
+  },
+  {
+   "id": "D07",
+   "path": "measure.D.read",
+   "unit": "D/B",
+   "lo": 0.62,
+   "hi": 0.98,
+   "blocked": false
+  },
+  {
+   "id": "D08",
+   "path": "measure.F.read",
+   "unit": "F/B",
+   "lo": 0.5,
+   "hi": 0.9,
+   "blocked": false
+  },
+  {
+   "id": "D09",
+   "path": "measure.P.read",
+   "unit": "P/B",
+   "lo": 0.48,
+   "hi": 0.87,
+   "blocked": true
+  },
+  {
+   "id": "D10",
+   "path": "measure.P.cpu",
+   "unit": "paid P/B",
+   "lo": 0.68,
+   "hi": 1.03,
+   "blocked": true
+  },
+  {
+   "id": "D11",
+   "path": "measure.P.p99",
+   "unit": "P/B",
+   "lo": 0.83,
+   "hi": 1.35,
+   "blocked": true
+  },
+  {
+   "id": "D12",
+   "path": "load.P.read",
+   "unit": "P/B",
+   "lo": 0.49,
+   "hi": 0.9,
+   "blocked": true
+  },
+  {
+   "id": "D13",
+   "path": "load.P.cpu",
+   "unit": "paid P/B",
+   "lo": 0.68,
+   "hi": 1.04,
+   "blocked": true
+  },
+  {
+   "id": "D14",
+   "path": "load.P.p99",
+   "unit": "P/B",
+   "lo": 0.8,
+   "hi": 1.4,
+   "blocked": true
+  },
+  {
+   "id": "D15",
+   "path": "measure.P_over_F.read",
+   "unit": "P/F",
+   "lo": 0.85,
+   "hi": 1.25,
+   "blocked": true
+  },
+  {
+   "id": "D16",
+   "path": "capacity.primary.break_even_MB",
+   "unit": "MB per shard-query, 50 hosts, 121 misses/s",
+   "lo": 1.85,
+   "hi": 2.7,
+   "blocked": false
+  },
+  {
+   "id": "D17",
+   "path": "capacity.milestone.break_even_MB",
+   "unit": "MB per shard-query, 48 hosts, 91 misses/s",
+   "lo": 2.45,
+   "hi": 3.35,
+   "blocked": false
+  },
+  {
+   "id": "D18",
+   "path": "capacity.primary.B58_worst",
+   "unit": "GB/s, 50 hosts, 121 misses/s",
+   "lo": 8.0,
+   "hi": 11.5,
+   "blocked": false
+  }
+ ],
+ "limits": {
+  "scratch": "C:\\Users\\LENOVO\\AppData\\Local\\Temp\\se-28d-c757aea",
+  "scratch_cap_GB": 3.0,
+  "warn_GB": 2.5,
+  "D_min_free_GB": 6.0,
+  "vhdx_bytes_at_kickoff": 143493431296,
+  "memory_max": "5G",
+  "threads": 2,
+  "spend_usd": 0
+ }
+}
