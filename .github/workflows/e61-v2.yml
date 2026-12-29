@@ -1,0 +1,45 @@
+name: e61-v2
+on:
+  workflow_dispatch:
+    inputs:
+      recipient:
+        description: Base64 public certificate for encrypted shard artifacts
+        type: string
+        required: true
+permissions:
+  contents: read
+  actions: read
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 255
+    strategy:
+      fail-fast: false
+      max-parallel: 14
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: Swatinem/rust-cache@v2
+      - name: Prepare standard runner
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h /
+          pip install numpy
+      - name: Restore the workload and rebuild, check and seal one shard
+        env:
+          RECIPIENT: ${{ inputs.recipient }}
+          GH_TOKEN: ${{ github.token }}
+          URL: https://msmarco.z22.web.core.windows.net/msmarcoranking/msmarco_v2_passage.tar
+        run: bash scripts/e61-runner.sh "${{ matrix.shard }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: e61-v2-${{ matrix.shard }}
+          path: packet/*.der
+          if-no-files-found: error
+          retention-days: 2

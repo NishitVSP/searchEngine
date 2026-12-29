@@ -48,7 +48,8 @@ def shard(url, members_json, first, count, topics, out, sizes):
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     ms = json.loads(Path(members_json).read_text())[first:first + count]
-    j = e7_v2.judged(topics)
+    # A full-corpus rebuild requires no judgments. Only sampled subsets need them.
+    j = e7_v2.judged(topics) if sizes else set()
     probs = {n: (n - len(j)) / (e7_v2.TOTAL - len(j)) for n in sizes}
     rng = np.random.default_rng(17 + first)
     full, ff = e7_v2.zwriter(out / "part.jsonl.zst")

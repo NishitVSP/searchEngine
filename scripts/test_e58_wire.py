@@ -52,6 +52,19 @@ def run(binary):
         (w/"wrong").write_bytes(model.read_bytes()[:-1])
         invoke("e38-serve","--floor",*common,"--champion-manifest",idx/"rc40-64.manifest.json",
                "--route-model",w/"wrong",expect=False)
+        # A private E61 export uses exact scores over the served I0 domain.
+        (w/"qs").write_text("a\tfish alpha cat\nb\talpha beta\n")
+        (w/"rt").write_text("".join(q+"\t"+",".join(map(str,range(64)))+"\n" for q in "ab"))
+        for b in (4,7):
+            (w/str(b)).write_text(f"a\t{b}\nb\t{b}\n")
+        result = json.loads(invoke("e48-check","--index",idx,"--manifest",idx/"e31-manifest.json",
+                                   "--queries",w/"qs","--route",w/"rt","--budgets",w/"4",
+                                   "--ref-budgets",w/"7","--model",model,"--exact-out",w/"hits","--web",0))
+        rows = [json.loads(line) for line in (w/"hits").read_text().splitlines()]
+        if not result["clean"] or [r["ord"] for r in rows] != [0,1] or not all(
+                len(r["domain"]) == 4 and len(r["native"]) == 7 and len(r["b0"]) == 160
+                and r["I0"][0] and r["R3"][0] for r in rows):
+            raise ValueError("E61 export")
     print("E58 U and I0 wire checks passed, altered replies and wrong model refused")
 
 

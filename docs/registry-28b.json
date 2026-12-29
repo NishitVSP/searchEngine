@@ -1,0 +1,76 @@
+{
+  "round": "28B",
+  "purpose": "Reopen E61 after explicit rebuild authorization",
+  "base": "738deaf",
+  "previous": "3b91c8f",
+  "forecast_origin": "docs/registry-28a.json",
+  "previous_status": "blocked",
+  "source_run": 51500186535,
+  "tar_members_sha256": "7d82c86321232a8e9beb9b6287cf6dc56ec4fc593b5595d62f9b43329bf49d50",
+  "shards": 14,
+  "files_per_shard": 5,
+  "passages": 138364198,
+  "queries": {
+    "dl21": 53,
+    "dl22": 76
+  },
+  "arms": [
+    "R0",
+    "R3",
+    "I0"
+  ],
+  "K": 160,
+  "m": 4,
+  "ranges": 64,
+  "cutoff": "ceil(4096*n/104938071)",
+  "model_sha256": "b041816971bcb607579b687b261f9fb37cc9eab05763d6071ff900b313ca3bf5",
+  "judge": "cross-encoder/ms-marco-MiniLM-L6-v2",
+  "revision": "fbf9045f293a58fa68636213c5e0cb8a2de5d45e",
+  "metric": "nDCG@10",
+  "gate": {
+    "min_each": -0.003,
+    "mean_min": 0.005
+  },
+  "bootstrap": {
+    "seed": 2406,
+    "draws": 10000
+  },
+  "endpoints": "runs/phase28b/summary.json",
+  "forecasts": [
+    {
+      "id": "28A-F22",
+      "path": "e61.dl21.I0_R3",
+      "unit": "nDCG@10",
+      "min": -0.008,
+      "max": 0.03
+    },
+    {
+      "id": "28A-F23",
+      "path": "e61.dl22.I0_R3",
+      "unit": "nDCG@10",
+      "min": -0.012,
+      "max": 0.04
+    },
+    {
+      "id": "28B-F01",
+      "path": "repair.I0.contacts_mean",
+      "unit": "nonempty contacts per query of 14 (diagnostic)",
+      "min": 5,
+      "max": 13.5
+    },
+    {
+      "id": "28B-F02",
+      "path": "repair.R3.contacts_mean",
+      "unit": "nonempty contacts per query of 14 (diagnostic)",
+      "min": 5,
+      "max": 13.5
+    },
+    {
+      "id": "28B-F03",
+      "path": "repair.reconstruction_mismatches",
+      "unit": "ordered heads across 258 arm-query cases",
+      "min": 0,
+      "max": 0
+    }
+  ]
+}

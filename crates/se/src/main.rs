@@ -876,6 +876,9 @@ enum Cmd {
         /// partial counters every 100 requests (JSON, overwritten)
         #[arg(long)]
         progress: Option<PathBuf>,
+        /// Private E61 replay only. Capture exact routed hits and both certified first waves.
+        #[arg(long)]
+        exact_out: Option<PathBuf>,
     },
     /// E53 (27C): the 41 E48 features of every eligible range from the decode-all extraction at --cutoff, the router
     /// statistics (stable ties) and the realized size of --budgets: little-endian rows (u32 query ordinal, u32 range,
@@ -924,6 +927,9 @@ enum Cmd {
         index: PathBuf,
         #[arg(long, default_value_t = 64)]
         ranges: u32,
+        /// Match the range-stats minimum df, scaled with shard size for E61.
+        #[arg(long, default_value_t = 4096)]
+        cutoff: u32,
     },
     /// E40: production nomination (sidecar + kept short lists) against the oracle (cutoff = table min-df) per query.
     E40Check {
@@ -3511,6 +3517,7 @@ fn main() -> Result<()> {
             web,
             ranges,
             progress,
+            exact_out,
         } => {
             use se::e31::{Arm, Opts, Phases};
             use se::e48::RouteImpl;
@@ -3524,6 +3531,7 @@ fn main() -> Result<()> {
                 .collect();
             let cutoff = table.iter().map(|&o| ix.e40_list(o).df).min().unwrap_or(1);
             let reqs = e31_reqs(&ix, &queries, &route, 4, Some(&budgets), ranges, false)?;
+            let mut export = exact_out.map(File::create).transpose()?.map(BufWriter::new);
             let rreqs = match &ref_budgets {
                 Some(b) => Some(e31_reqs(&ix, &queries, &route, 4, Some(b), ranges, false)?),
                 None => None,
@@ -3737,6 +3745,39 @@ fn main() -> Result<()> {
                         }
                     }
                 }
+                if let Some(w) = &mut export {
+                    let base = &rreqs.as_ref().context("need reference budgets")?[i];
+                    anyhow::ensure!(reuse.is_none() && base.q == r.q, "invalid E61 inputs");
+                    let router = ix.e48.take();
+                    let native = ix.e31_request(
+                        &r.q,
+                        Arm::U,
+                        &base.route,
+                        base.budget,
+                        Opts {
+                            m: 4,
+                            k: 160,
+                            nranges: ranges,
+                        },
+                        true,
+                        None,
+                        false,
+                        &mut Phases::default(),
+                    )?;
+                    ix.e48 = router;
+                    anyhow::ensure!(native.proof_ok && !native.bypass, "R3 proof failed");
+                    let b0: Vec<_> = exact
+                        .iter()
+                        .map(|h| (ix.ext_id(h.doc), h.score, h.doc))
+                        .collect();
+                    writeln!(
+                        w,
+                        "{}",
+                        serde_json::json!({"ord":i,"b0":b0,"domain":d_i,"native":native.domain,
+                            "I0":[rep.hits,rep.certs,rep.retried],
+                            "R3":[native.hits,native.certs,native.retried]})
+                    )?;
+                }
                 if i < web {
                     q_web += 1;
                     let full = ix.e17_domain(&r.q, ranges, 0, &(0..ranges).collect::<Vec<u32>>());
@@ -3762,6 +3803,9 @@ fn main() -> Result<()> {
                         serde_json::json!({"requests_done": i + 1, "counters": c})
                     );
                 }
+            }
+            if let Some(w) = &mut export {
+                w.flush()?;
             }
             flush(&c, reqs.len())?;
             let frac = |a: usize, b: usize| if b == 0 { 0.0 } else { a as f64 / b as f64 };
@@ -3977,11 +4021,15 @@ fn main() -> Result<()> {
                 serde_json::json!({"requests": reqs.len(), "cutoff": cutoff})
             );
         }
-        Cmd::E40Sidecar { index, ranges } => {
+        Cmd::E40Sidecar {
+            index,
+            ranges,
+            cutoff,
+        } => {
             let ix = Index::open(&index)?;
             let t = Instant::now();
             let c0 = se::e31::process_ns();
-            let (lists, bytes) = se::e40::write_sidecar(&ix, &index, ranges, 4096)?;
+            let (lists, bytes) = se::e40::write_sidecar(&ix, &index, ranges, cutoff)?;
             println!(
                 "{}",
                 serde_json::json!({"lists": lists, "bytes": bytes, "bytes_per_page": bytes as f64 / ix.meta.docs as f64,
