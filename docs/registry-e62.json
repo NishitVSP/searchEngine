@@ -1,0 +1,54 @@
+{
+  "id": "E62",
+  "origin": "28B follow-up after E61 scoring and control drift audit",
+  "arms": [
+    "R3",
+    "I0"
+  ],
+  "sets": [
+    "dl21",
+    "dl22"
+  ],
+  "primary": "R3",
+  "min_saved": 0.05,
+  "order_changes_max": 0,
+  "spread_max": 0.0001,
+  "endpoint": "runs/phase28b/reuse.json",
+  "forecasts": [
+    {
+      "id": "E62-F01",
+      "path": "R3.saved_fraction",
+      "min": 0.02,
+      "max": 0.3,
+      "unit": "fraction of 20640 document rows"
+    },
+    {
+      "id": "E62-F02",
+      "path": "I0.saved_fraction",
+      "min": 0.02,
+      "max": 0.3,
+      "unit": "fraction of 20640 document rows"
+    },
+    {
+      "id": "E62-F03",
+      "path": "R3.order_changes",
+      "min": 1,
+      "max": 45,
+      "unit": "queries of 129"
+    },
+    {
+      "id": "E62-F04",
+      "path": "I0.order_changes",
+      "min": 1,
+      "max": 45,
+      "unit": "queries of 129"
+    },
+    {
+      "id": "E62-F05",
+      "path": "R3.max_spread",
+      "min": 0,
+      "max": 0.00005,
+      "unit": "absolute logit"
+    }
+  ]
+}

@@ -1,0 +1,258 @@
+{
+ "round": "28B",
+ "e61": {
+  "dl21": {
+   "queries": 53,
+   "arms": {
+    "R0": {
+     "ndcg": 0.6052365010613063,
+     "oracle": 0.7955950568386697,
+     "recall": 0.3056323950599629,
+     "unjudged": 0.06792452830188679,
+     "recall_queries": 53,
+     "ordering_gap": 0.19035855577736338,
+     "mean_ranges": 8.660377358490566,
+     "overlap_H": 0.6700471698113207,
+     "overlap_R3": 0.8637971698113207,
+     "previous": 0.6061993471150159,
+     "drift": -0.000962846053709554
+    },
+    "R3": {
+     "ndcg": 0.6311985259310228,
+     "oracle": 0.822970668556405,
+     "recall": 0.3297689656452095,
+     "unjudged": 0.041509433962264156,
+     "recall_queries": 53,
+     "ordering_gap": 0.19177214262538222,
+     "mean_ranges": 11.660377358490566,
+     "overlap_H": 0.7597877358490566,
+     "overlap_R3": 1.0,
+     "previous": 0.6318438446048271,
+     "drift": -0.0006453186738043515
+    },
+    "I0": {
+     "ndcg": 0.617052667142467,
+     "oracle": 0.8055326198705148,
+     "recall": 0.33427341619861695,
+     "unjudged": 0.06981132075471698,
+     "recall_queries": 53,
+     "ordering_gap": 0.18847995272804785,
+     "mean_ranges": 8.660377358490566,
+     "overlap_H": 0.7688679245283019,
+     "overlap_R3": 0.8554245283018868
+    }
+   },
+   "paired": {
+    "I0_R3": {
+     "ci95": [
+      -0.03037174615039629,
+      0.000923719995991888
+     ],
+     "wins": 9,
+     "losses": 19,
+     "ties": 25
+    },
+    "I0_R0": {
+     "ci95": [
+      -0.00483448419185011,
+      0.029010470960267782
+     ],
+     "wins": 21,
+     "losses": 12,
+     "ties": 20
+    },
+    "R3_R0": {
+     "ci95": [
+      0.0056954693648423715,
+      0.049591050627366955
+     ],
+     "wins": 22,
+     "losses": 9,
+     "ties": 22
+    }
+   },
+   "I0_R3": -0.0141458587885557,
+   "I0_R0": 0.011816166081160612,
+   "R3_R0": 0.025962024869716313
+  },
+  "dl22": {
+   "queries": 76,
+   "arms": {
+    "R0": {
+     "ndcg": 0.46413659263388424,
+     "oracle": 0.6567584808642645,
+     "recall": 0.13434859477339411,
+     "unjudged": 0.09605263157894736,
+     "recall_queries": 76,
+     "ordering_gap": 0.19262188823038023,
+     "mean_ranges": 10.210526315789474,
+     "overlap_H": 0.6666940789473684,
+     "overlap_R3": 0.8921052631578947,
+     "previous": 0.4643174994595412,
+     "drift": -0.00018090682565696792
+    },
+    "R3": {
+     "ndcg": 0.4666931877642514,
+     "oracle": 0.6645087335263683,
+     "recall": 0.13839070965907024,
+     "unjudged": 0.0868421052631579,
+     "recall_queries": 76,
+     "ordering_gap": 0.1978155457621169,
+     "mean_ranges": 13.210526315789474,
+     "overlap_H": 0.7349506578947368,
+     "overlap_R3": 1.0,
+     "previous": 0.4668740945899084,
+     "drift": -0.00018090682565702343
+    },
+    "I0": {
+     "ndcg": 0.4804191548583436,
+     "oracle": 0.6771674385071752,
+     "recall": 0.15189622600772876,
+     "unjudged": 0.0736842105263158,
+     "recall_queries": 76,
+     "ordering_gap": 0.19674828364883162,
+     "mean_ranges": 10.210526315789474,
+     "overlap_H": 0.7835526315789474,
+     "overlap_R3": 0.8470394736842105
+    }
+   },
+   "paired": {
+    "I0_R3": {
+     "ci95": [
+      -0.003569359275035893,
+      0.032071268644973346
+     ],
+     "wins": 25,
+     "losses": 14,
+     "ties": 37
+    },
+    "I0_R0": {
+     "ci95": [
+      -0.0020467125465895215,
+      0.034884597721538714
+     ],
+     "wins": 27,
+     "losses": 10,
+     "ties": 39
+    },
+    "R3_R0": {
+     "ci95": [
+      -0.012372291844988902,
+      0.016021016719921174
+     ],
+     "wins": 15,
+     "losses": 8,
+     "ties": 53
+    }
+   },
+   "I0_R3": 0.01372596709409217,
+   "I0_R0": 0.016282562224459368,
+   "R3_R0": 0.002556595130367196
+  },
+  "gate": {
+   "each": false,
+   "mean": -0.00020994584723176522,
+   "mean_pass": false,
+   "pass": false
+  }
+ },
+ "repair": {
+  "reconstruction_mismatches": 0,
+  "I0": {
+   "queries": 129,
+   "contacts_mean": 12.883720930232558,
+   "contacts_median": 13,
+   "contacts_p99": 14,
+   "contacts_total": 1662,
+   "ranges_mean": 108.94573643410853,
+   "retries": 0,
+   "initial_exact": 5,
+   "mismatches": 0
+  },
+  "R3": {
+   "queries": 129,
+   "contacts_mean": 12.821705426356589,
+   "contacts_median": 13,
+   "contacts_p99": 14,
+   "contacts_total": 1654,
+   "ranges_mean": 135.34883720930233,
+   "retries": 17,
+   "initial_exact": 2,
+   "mismatches": 0
+  }
+ },
+ "pairs": 25304,
+ "deployed": "R3",
+ "bill_change_usd": 0,
+ "spend_usd": 0,
+ "pages": 138364198,
+ "registration": "2f9290f",
+ "types": {
+  "quality": "measured on v2",
+  "repair": "14-shard plan replay using actual certificates",
+  "953_shards": "unverified",
+  "deployment": "unchanged"
+ },
+ "sha256": {
+  "heads.json": "7a7ff7492de9caed9f6f1d41bf70643889e3444a13b8d25e1c5af161199437fd",
+  "metrics.json": "451b5fedf958c1e7a415ab4ceb3bda9edb98d90e0b9a48241afad5fb4ab08869",
+  "bootstrap.json": "0dd69cc60f5aedee277f0364ad4724b34f4a8440b88e20709ba74615f18ffd30"
+ },
+ "forecasts": [
+  {
+   "id": "28A-F22",
+   "path": "e61.dl21.I0_R3",
+   "unit": "nDCG@10",
+   "min": -0.008,
+   "max": 0.03,
+   "value": -0.0141458587885557,
+   "status": "missed"
+  },
+  {
+   "id": "28A-F23",
+   "path": "e61.dl22.I0_R3",
+   "unit": "nDCG@10",
+   "min": -0.012,
+   "max": 0.04,
+   "value": 0.01372596709409217,
+   "status": "held"
+  },
+  {
+   "id": "28B-F01",
+   "path": "repair.I0.contacts_mean",
+   "unit": "nonempty contacts per query of 14 (diagnostic)",
+   "min": 5,
+   "max": 13.5,
+   "value": 12.883720930232558,
+   "status": "held"
+  },
+  {
+   "id": "28B-F02",
+   "path": "repair.R3.contacts_mean",
+   "unit": "nonempty contacts per query of 14 (diagnostic)",
+   "min": 5,
+   "max": 13.5,
+   "value": 12.821705426356589,
+   "status": "held"
+  },
+  {
+   "id": "28B-F03",
+   "path": "repair.reconstruction_mismatches",
+   "unit": "ordered heads across 258 arm-query cases",
+   "min": 0,
+   "max": 0,
+   "value": 0,
+   "status": "held"
+  }
+ ],
+ "outcomes": {
+  "held": 4,
+  "missed": 1,
+  "unscored": 0
+ },
+ "ledger": {
+  "evaluated": 493,
+  "held": 375,
+  "missed": 118
+ }
+}

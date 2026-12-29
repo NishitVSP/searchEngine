@@ -1,0 +1,56 @@
+{
+ "type": "post hoc control logit audit only",
+ "old_pairs": 58112,
+ "new_pairs": 25304,
+ "common_pairs": 25284,
+ "controls": {
+  "dl21": {
+   "R0": {
+    "queries": 53,
+    "pairs": 8480,
+    "median_abs": 2.000000000279556e-06,
+    "p99_abs": 9.000000000369823e-06,
+    "max_abs": 2.1000000000270802e-05,
+    "count_gt_0.0001": 0,
+    "changed_order_at_10": 18,
+    "changed_set_at_10": 3,
+    "max_old_gap_changed_slot": 2.9999999995311555e-06
+   },
+   "R3": {
+    "queries": 53,
+    "pairs": 8480,
+    "median_abs": 2.000000000279556e-06,
+    "p99_abs": 8.999999999481645e-06,
+    "max_abs": 2.1000000000270802e-05,
+    "count_gt_0.0001": 0,
+    "changed_order_at_10": 19,
+    "changed_set_at_10": 2,
+    "max_old_gap_changed_slot": 2.9999999995311555e-06
+   }
+  },
+  "dl22": {
+   "R0": {
+    "queries": 76,
+    "pairs": 12160,
+    "median_abs": 2.000000000279556e-06,
+    "p99_abs": 8.999999999925734e-06,
+    "max_abs": 1.4999999999876223e-05,
+    "count_gt_0.0001": 0,
+    "changed_order_at_10": 17,
+    "changed_set_at_10": 3,
+    "max_old_gap_changed_slot": 4.000000000115023e-06
+   },
+   "R3": {
+    "queries": 76,
+    "pairs": 12160,
+    "median_abs": 2.000000000279556e-06,
+    "p99_abs": 8.999999999481645e-06,
+    "max_abs": 1.4999999999876223e-05,
+    "count_gt_0.0001": 0,
+    "changed_order_at_10": 15,
+    "changed_set_at_10": 1,
+    "max_old_gap_changed_slot": 3.9999999996709334e-06
+   }
+  }
+ }
+}
