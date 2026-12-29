@@ -1,0 +1,20 @@
+{
+ "amendment": "28D-E67-A1",
+ "registered": "2026-12-29 22:55 UTC, before any T replay, score or label",
+ "T_replays": {
+  "routes": "the I-ordered training routes of 28C (t2ktrain-B, I0 at Q, out of fold)",
+  "Tm": "per (query, shard) budget b - 1 when b >= 2 (donate the last range); otherwise the filler budget b, never used",
+  "Tp": "per (query, shard) budget b + 1 when 1 <= b < n eligible ranges (receive the next eligible range); otherwise the filler b, never used",
+  "stay_only": "b = 0 (unbounded), empty domain or fallback",
+  "binary_sha256": "93f457564509422d8af79b9c0230addfd30979d5879dee2af4f6128555333515",
+  "checks": "realized domain sizes b-1 / b+1, unique ownership, same unit, identical keys on common hits",
+  "binary_note": "the binary that produced 28C's B lists (~/se-target/release/se), so keys on common hits match exactly"
+ },
+ "T1": {
+  "vectors": "no move, or one donor/receiver pair (ordered, donor != receiver), <= 183 per query",
+  "enumerator": "direct merge of every T1 vector on the whole panel (independent of the DP)",
+  "scoring": "union of all T1 global heads, sealed in Git before scoring; only missing pairs scored",
+  "endpoint": "E67-F04 T1.additional_positive_bearing; T1 best and uniform RR@10 vs B (descriptive)"
+ },
+ "Tall": "not run tonight (needs a compiled DP); stays not triggered until registered inputs are run"
+}
