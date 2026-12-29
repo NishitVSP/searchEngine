@@ -1,0 +1,39 @@
+{
+ "amendment": "28D-A2",
+ "registered": "2026-12-29, before the run",
+ "experiment": "E66 queue band for D at 58 q/s on 46+8 (the only row D passes statically)",
+ "inputs": {
+  "process_ratio": 0.8099095776932721,
+  "first_wave_MB": 3.5974440960000003,
+  "source": "E65 run 52583073108: higher cohort median process ratio, larger cohort median MB"
+ },
+ "band": {
+  "q": 58,
+  "hosts": 46,
+  "billed": 8,
+  "cache": 0.4,
+  "ticks": 41,
+  "step": 0.05,
+  "seeds": [
+   49201,
+   49202,
+   49203,
+   49204,
+   49205
+  ],
+  "states": [
+   "C0 healthy",
+   "C0 lost 0",
+   "C0 lost 10",
+   "C0 lost 23",
+   "spread lost 0/10/23 (conditional rows)"
+  ],
+  "views": [
+   "historical",
+   "matched"
+  ],
+  "pass": "205/205 in every state; utilization < 1, integrated p99 <= 1,000 ms, judge p99 < 250 ms, no growth"
+ },
+ "also": "E56 one-second certificate at 58 q/s with D's MB (necessary only)",
+ "status_rule": "a full pass verifies 58 q/s on 46+8 under the simulated replay and the static disk model; no live claim"
+}
