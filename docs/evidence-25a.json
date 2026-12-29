@@ -1,5 +1,5 @@
 {
- "generated_at_commit": "44d5bf6b4f3de3e70e12a4cdab95dd1fc1df2a76",
+ "generated_at_commit": "4c65cb85f1a56a051daf7b242ec660262e591bc3",
  "note": "expected = the value at generation time; sha256 of the source file",
  "claims": [
   {
@@ -1419,6 +1419,59 @@
    "units": "queries",
    "tolerance": 0,
    "description": "I0 order changes under first-slot score reuse"
+  },
+  {
+   "id": "e63-new-reachable",
+   "file": "runs/phase28c/e63a.json",
+   "sha256": "69470e87ddd0c62a573003ef6858f0449dbe286b8ca711cc5af3e82a3da2331b",
+   "path": [
+    "new_reachable"
+   ],
+   "expected": 9,
+   "units": "queries",
+   "tolerance": 0,
+   "description": "28C: extra training queries with a reachable positive under the one-swap family (Gate A >= 8)"
+  },
+  {
+   "id": "e63-M-B-mrr",
+   "file": "runs/phase28c/summary.json",
+   "sha256": "430832e44c2b0aa2c2de0c9f8fd98ade08f2806abb1144d8dee086be2c0c1931",
+   "path": [
+    "diffs",
+    "M-B",
+    "mean"
+   ],
+   "expected": 0.0005285218253968254,
+   "units": "MRR@10",
+   "tolerance": 0,
+   "description": "28C: training M - B (Decision B needs >= +.0010)"
+  },
+  {
+   "id": "e63-M-L-mrr",
+   "file": "runs/phase28c/summary.json",
+   "sha256": "430832e44c2b0aa2c2de0c9f8fd98ade08f2806abb1144d8dee086be2c0c1931",
+   "path": [
+    "diffs",
+    "M-L",
+    "mean"
+   ],
+   "expected": 0.0011684027777777778,
+   "units": "MRR@10",
+   "tolerance": 0,
+   "description": "28C: training M - L (merge-aware vs local-only labels)"
+  },
+  {
+   "id": "e63-decision-B",
+   "file": "runs/phase28c/summary.json",
+   "sha256": "430832e44c2b0aa2c2de0c9f8fd98ade08f2806abb1144d8dee086be2c0c1931",
+   "path": [
+    "decision_B",
+    "pass"
+   ],
+   "expected": false,
+   "units": "bool",
+   "tolerance": 0,
+   "description": "28C: Decision B (opens the 400); false = closed"
   }
  ]
 }

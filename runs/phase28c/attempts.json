@@ -1,0 +1,8 @@
+{
+ "round": "28C",
+ "attempts": [
+  {"what": "E63 synthetic fixtures (before registration)", "issue": "head_ext built its per-shard generators lazily inside a comprehension, so every stream read the last shard (IndexError on the first run)", "fix": "streams are materialized per shard before the merge; 500 fixtures then pass with every mask enumerated", "when": "before registration, synthetic data only", "outcome_seen": false},
+  {"what": "E63b training screen bootstrap order", "issue": "e63_fit.py screen bootstrapped the paired differences in roster (tsv) order; the registration follows E55, which resamples in sorted canonical query-ID order", "fix": "e63_review.py recomputes every paired interval in sorted order from the same per-query arrays (published in summary.json 'diffs'); the first roster-order output is kept as 'diffs_roster_order_first_attempt'. Point estimates and the Decision B verdict are order-independent and unchanged (M - B p5 -.00016 both ways)", "when": "after the screen, before any report", "outcome_seen": true},
+  {"what": "E63 scoring", "issue": "none: 2,568 new pairs for the A heads (increment 1) and 117 for the L/M mixed heads (increment 2); no OOM, peak 201 MB GPU; no conflicts with the cache or the 27C pairs at 1e-4", "fix": "none", "outcome_seen": true}
+ ]
+}

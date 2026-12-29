@@ -196,6 +196,10 @@ def claim_list():
             ("gate", "R3.pass", "bool", "R3 score reuse engineering gate"),
             ("i0", "I0.order_changes", "queries", "I0 order changes under first-slot score reuse"),
         )],
+        ("e63-new-reachable", "runs/phase28c/e63a.json", ["new_reachable"], "queries", 0, "28C: extra training queries with a reachable positive under the one-swap family (Gate A >= 8)"),
+        ("e63-M-B-mrr", "runs/phase28c/summary.json", ["diffs", "M-B", "mean"], "MRR@10", 0, "28C: training M - B (Decision B needs >= +.0010)"),
+        ("e63-M-L-mrr", "runs/phase28c/summary.json", ["diffs", "M-L", "mean"], "MRR@10", 0, "28C: training M - L (merge-aware vs local-only labels)"),
+        ("e63-decision-B", "runs/phase28c/summary.json", ["decision_B", "pass"], "bool", 0, "28C: Decision B (opens the 400); false = closed"),
     ]
 
 
@@ -801,6 +805,26 @@ def checks_28a():
     return ok
 
 
+def checks_28c():
+    """28C (REGISTRY-28C.md): python/test_e63.py, stdlib only: exact merge, opportunity bound and survival DP against
+    every mask of 500 seeded fixtures plus adversarial cases; every published 28C predicate, aggregate and forecast
+    recomputed from the anonymized per-query arrays; mutations of a saved count, a predicate and a forecast refused."""
+    import io
+    import contextlib
+    sys.path.insert(0, str(ROOT / "python"))
+    try:
+        import test_e63 as T
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            n, t = T.test_random()
+            T.test_adversarial()
+            c = T.test_published()
+        return check("28C: E63 exact merge and DP (every mask), published predicates and forecasts recomputed, mutations refused",
+                     c >= 6 and n == 500, fixtures=n, targets=t, mutations=c)
+    except Exception as e:  # noqa: BLE001
+        return check("28C: E63 checks", False, error=repr(e)[:300])
+
+
 def checks_28b():
     sys.path.insert(0, str(ROOT / "python"))
     import test_e61 as t
@@ -848,6 +872,7 @@ def main():
     ok &= checks_27c()
     ok &= checks_28a()
     ok &= checks_28b()
+    ok &= checks_28c()
     timings = {}
     if not a.claims_only:
         r = local(keep=a.keep_serving)

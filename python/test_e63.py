@@ -125,7 +125,95 @@ def test_adversarial():
         pass
 
 
+# ---------------------------------------------------------------- published-result validators (stdlib, run under -O)
+
+ROOT = Path(__file__).resolve().parents[1]
+P28 = ROOT / "runs/phase28c"
+
+
+def validate(S, A, rows, reg):
+    """Recompute every published predicate and aggregate of 28C from the committed files; raise on any disagreement."""
+    import json as _j  # noqa: F401
+    arms = ["B", "A", "L", "M", "R3", "H"]
+    n = len(rows["mrr_B"])
+    need(n == 1600 and all(len(rows[f"mrr_{x}"]) == n and len(rows[f"hit_{x}"]) == n for x in arms), "per-query arrays")
+    mean = lambda v: sum(v) / len(v)
+    for x in arms:
+        need(abs(mean(rows[f"mrr_{x}"]) - S["arms"][x]["mrr10"]) < 1e-9, f"MRR {x}")
+        need(sum(rows[f"hit_{x}"]) == S["arms"][x]["positive_bearing"], f"positive-bearing {x}")
+        need(abs(mean(rows[f"U_{x}"]) - S["arms"][x]["proxy_U"]) < 1e-9, f"proxy {x}")
+    for k, v in S["diffs"].items():
+        x, y = k.split("-")
+        d = [a - b for a, b in zip(rows[f"mrr_{x}"], rows[f"mrr_{y}"])]
+        need(abs(mean(d) - v["mean"]) < 1e-9, f"difference {k}")
+        need((sum(t > 0 for t in d), sum(t == 0 for t in d), sum(t < 0 for t in d)) == (v["wins"], v["ties"], v["losses"]), f"w/t/l {k}")
+        need(sum(rows[f"hit_{x}"]) - sum(rows[f"hit_{y}"]) == v["net_hits"], f"net hits {k}")
+        for f in range(5):
+            df = [t for t, g in zip(d, rows["fold"]) if g == f]
+            need(abs(mean(df) - v["folds"][f]) < 1e-9, f"fold {k} {f}")
+    gA = {"identity_and_exactness": A["controls_ok"], "new_reachable_ge_8": A["new_reachable"] >= 8,
+          "lexical_top10_changes_ge_40": A["lexical_top10_changes"] >= 40}
+    need(all(A["gate_A"][k] == v for k, v in gA.items()) and A["gate_A"]["pass"] == all(gA.values()), "gate A")
+    need(A["controls_ok"] == (A["visits_B"] == 255792 and A["domain_mismatch"] == 0 and A["B_head_vs_27C"] == 0 and A["R3_head_vs_27C"] == 0
+                              and A["ext_conflicts"] == 0 and A["witness_fail"] == 0 and A["pos_bearing_B"] == 1090 and A["pos_bearing_R3"] == 1060),
+         "gate A controls")
+    D, U = S["diffs"], {x: S["arms"][x]["proxy_U"] for x in arms}
+    tr = S["train"]
+    gB = {"M-B_mrr_ge_.0010": D["M-B"]["mean"] >= .0010, "M-B_net_hits_ge_0": D["M-B"]["net_hits"] >= 0,
+          "folds_nonneg_ge_3": sum(f >= 0 for f in D["M-B"]["folds"]) >= 3, "M-B_p5_ge_-.0015": D["M-B"]["pct"][1] >= -.0015,
+          "M-A_mrr_ge_.0005": D["M-A"]["mean"] >= .0005, "M-L_mrr_ge_.0005": D["M-L"]["mean"] >= .0005, "M-L_proxy_gt_0": U["M"] - U["L"] > 0,
+          "swap_fraction_in_[.02,.60]": .02 <= tr["M_swap_fraction"] <= .60, "controls_ok": S["controls"]["ok"]}
+    need(S["decision_B"]["checks"] == gB and S["decision_B"]["pass"] == all(gB.values()), "decision B")
+    need(tr["new_reachable"] == A["new_reachable"] and tr["lexical_top10_changes"] == A["lexical_top10_changes"], "train vs audit")
+    need(tr["M_minus_B_mrr"] == D["M-B"]["mean"] and tr["A_minus_B_hits"] == D["A-B"]["net_hits"], "train endpoints")
+    for f in reg["forecasts"]:
+        got = S["forecasts"][f["id"]]
+        grp, k = f["path"].split(".")
+        if grp == "train":
+            v = tr[k]
+            need(got.get("value") == v and got["status"] == ("held" if f["lo"] <= v <= f["hi"] else "missed"), f"forecast {f['id']}")
+        else:
+            need(got["status"] == "not_triggered" and not S["decision_B"]["pass"], f"forecast {f['id']}")
+    t = S["forecast_tally"]
+    need(t["held"] == sum(v["status"] == "held" for v in S["forecasts"].values()) and t["held"] + t["missed"] + t["not_triggered"] == 17, "tally")
+    return True
+
+
+def load_published():
+    import gzip
+    import json as j
+    S = j.loads((P28 / "summary.json").read_text())
+    A = j.loads((P28 / "e63a.json").read_text())
+    rows = j.load(gzip.open(P28 / "e63-per-query-train.json.gz", "rt"))
+    reg = j.loads((ROOT / "docs/registry-28c.json").read_text())
+    return S, A, rows, reg
+
+
+def test_published():
+    import copy
+    S, A, rows, reg = load_published()
+    validate(S, A, rows, reg)
+    muts = {"saved count": lambda S, A, r: A.__setitem__("new_reachable", 7),
+            "predicate": lambda S, A, r: S["decision_B"].__setitem__("pass", True),
+            "forecast": lambda S, A, r: S["forecasts"]["28C-F08"].__setitem__("status", "missed"),
+            "per-query score": lambda S, A, r: r["mrr_M"].__setitem__(0, r["mrr_M"][0] + .5),
+            "fold swap": lambda S, A, r: r.__setitem__("fold", r["fold"][1:] + r["fold"][:1]),
+            "boundary": lambda S, A, r: S["train"].__setitem__("new_reachable", 66)}
+    caught = 0
+    for name, m in muts.items():
+        s2, a2, r2 = copy.deepcopy(S), copy.deepcopy(A), copy.deepcopy(rows)
+        m(s2, a2, r2)
+        try:
+            validate(s2, a2, r2, reg)
+        except AssertionError:
+            caught += 1
+            continue
+        raise AssertionError(f"mutation not caught: {name}")
+    return caught
+
+
 if __name__ == "__main__":
     n, t = test_random()
     test_adversarial()
-    print(f"ok ({n} random fixtures, {t} targets, every mask enumerated)")
+    c = test_published() if (P28 / "summary.json").exists() else 0
+    print(f"ok ({n} random fixtures, {t} targets, every mask enumerated; published 28C results recomputed, {c} mutations refused)")

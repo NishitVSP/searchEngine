@@ -126,3 +126,12 @@ Colab, downloads. One heavy group under `systemd-run --user --scope -p MemoryMax
 no growth of the WSL virtual disk (143,493,431,296 bytes at kickoff); C/D/VHDX/scratch logged every 30 s. GPU RTX 3050,
 ≤ 3.5 GiB. Validation labels never enter a training process; split by qid allowlist before parsing qrels. Amendments
 are dated, precede the run they affect and go to `runs/phase28c/attempts.json`.
+
+## Results (29 Dec 2026, after the run; the sections above are unchanged)
+
+- E63a: controls exact; Gate A passes (9 new reachable training queries, 354 top-ten changes) — `runs/phase28c/e63a.json`.
+- E63b/c: DP exact on fixtures and on all masks of two real queries; **Decision B fails** on M − B +.00053 < +.0010
+  (M − L +.00117, M − A +.00572, swap 5.0%) — `runs/phase28c/e63b.json`, `runs/phase28c/summary.json`.
+- Decision C not opened; E64 not triggered. Forecasts: F01-F10 held, F11-F17 not triggered. LEDGER rows 499-508.
+- Deviation: the first screen bootstrapped in roster order; the registered sorted-order intervals are published
+  (`runs/phase28c/attempts.json`).

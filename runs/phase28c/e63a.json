@@ -1,0 +1,31 @@
+{
+ "queries": 1600,
+ "visits_B": 255792,
+ "visits_A": 255792,
+ "domain_mismatch": 0,
+ "B_head_vs_27C": 0,
+ "R3_head_vs_27C": 0,
+ "ext_conflicts": 0,
+ "short_heads_B": 0,
+ "pos_bearing_B": 1090,
+ "pos_bearing_A": 1074,
+ "pos_bearing_R3": 1060,
+ "reachable": 1099,
+ "new_reachable": 9,
+ "avoidable_losses": 24,
+ "rescue_owner_only": 1,
+ "rescue_competition_only": 1,
+ "rescue_both": 7,
+ "lexical_top10_changes": 354,
+ "witness_checks": 1099,
+ "witness_fail": 0,
+ "eligible": 22397,
+ "eligible_fraction": 0.9998660714285714,
+ "controls_ok": true,
+ "gate_A": {
+  "identity_and_exactness": true,
+  "new_reachable_ge_8": true,
+  "lexical_top10_changes_ge_40": true,
+  "pass": true
+ }
+}

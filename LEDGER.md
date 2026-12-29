@@ -488,10 +488,20 @@ Key to the "Category" column: **E10** = the original matched-substitution method
 | 496 | E62 | E62-F03 R3.order_changes, queries of 129 | 1 to 45 | 14 |  | held | Ours | 44d5bf6 / 28B |
 | 497 | E62 | E62-F04 I0.order_changes, queries of 129 | 1 to 45 | 12 |  | held | Ours | 44d5bf6 / 28B |
 | 498 | E62 | E62-F05 R3.max_spread, absolute logit | 0 to 0.00005 | 0.000005 |  | held | Ours | 44d5bf6 / 28B |
+| 499 | E63 | 28C-F01 train.eligible_fraction, eligible proposals / 22,400 | 0.55 to 1 | 0.99987 |  | held | Review | 4c65cb8 / 28C |
+| 500 | E63 | 28C-F02 train.new_reachable, queries | 4 to 65 | 9 |  | held | Review | 4c65cb8 / 28C |
+| 501 | E63 | 28C-F03 train.A_minus_B_hits, net positive-bearing queries | -40 to 16 | -16 |  | held | Review | 4c65cb8 / 28C |
+| 502 | E63 | 28C-F04 train.lexical_top10_changes, queries | 40 to 1050 | 354 |  | held | Review | 4c65cb8 / 28C |
+| 503 | E63 | 28C-F05 train.A_minus_B_mrr, MRR@10 | -0.016 to 0.006 | -0.00519 |  | held | Review | 4c65cb8 / 28C |
+| 504 | E63 | 28C-F06 train.M_swap_fraction, accepted / eligible | 0.02 to 0.55 | 0.05014 |  | held | Review | 4c65cb8 / 28C |
+| 505 | E63 | 28C-F07 train.M_minus_B_hits, net positive-bearing queries | -7 to 20 | 0 |  | held | Review | 4c65cb8 / 28C |
+| 506 | E63 | 28C-F08 train.M_minus_B_mrr, MRR@10 | -0.003 to 0.006 | +0.00053 |  | held | Review | 4c65cb8 / 28C |
+| 507 | E63 | 28C-F09 train.M_minus_L_mrr, MRR@10 | -0.0025 to 0.003 | +0.00117 |  | held | Review | 4c65cb8 / 28C |
+| 508 | E63 | 28C-F10 train.M_minus_A_mrr, MRR@10 | -0.003 to 0.014 | +0.00572 |  | held | Review | 4c65cb8 / 28C |
 
 \* The review set the size intervals before the sizes were measured; the sizes were measured before E13.md was committed, in the same commit.
 
-**Totals of evaluated predictions: 498, of which 380 held and 118 missed.** Rows 489–493 resolve the two blocked 28A transfer predictions once and add three 28B repair predictions. Four held. DL21 missed below its interval. Rows 494–498 cover the separate E62 score reuse test. All five forecasts held, including the predicted changes to top-ten order that disqualify reuse. [28B decisions](DECISION-REPORT-28B.md).
+**Totals of evaluated predictions: 508, of which 390 held and 118 missed.** Rows 499–508 are 28C (F01–F10 quoted from the 28C directive, registered at 4c65cb8 before any 28C measurement, category Review): all 10 held. F11–F17 were not triggered (Decision B failed on M − B +.00053 < +.0010, so the 400 and E64 stayed closed) and are not counted. Rows 489–493 resolve the two blocked 28A transfer predictions once and add three 28B repair predictions. Four held. DL21 missed below its interval. Rows 494–498 cover the separate E62 score reuse test. All five forecasts held, including the predicted changes to top-ten order that disqualify reuse. [28B decisions](DECISION-REPORT-28B.md).
 
 Rows 468–488 cover 28A at 3b91c8f. 21 held and 0 missed. F22 and F23 were blocked at the 28A close and excluded from that subtotal. The owner extended the local replay and reporting window after an interruption. The original gates and intervals stand.
 
@@ -530,6 +540,7 @@ By category (rows 1-115):
 
 | Experiment | Predictions | Why |
 |---|---|---|
+| 28C E63 validation and E64 | F11–F17 (validation M − B, M − R3, mixed-head mismatches; native CPU, p99, action mismatches) | not triggered: Decision B failed on the training screen |
 | E10 stages 1-5 (the exchange itself: D2 slopes, pool sizes, exchange gains, costs) | all of E10.md's later predictions | stopped at stage 0a by its own gate |
 | E11 C and D | ΔnDCG@10 vs W (DL21, DL22), relative first-stage CPU, recall slope, persistent bytes | retired at gate B |
 | V5 | anonymous memory as share of the cap at 5% (5-35%) | not measurable from dumps taken between processes; estimated ~5% |
@@ -631,5 +642,9 @@ Not evaluated in the 24 Dec round: J-P1 and J-P2 (E20b's J2 was not built, since
 | 28A E61 v2 quality | Blocked at the 28A close. Resolved in 28B. |
 | 28B E61 transfer | Failed on DL21 and on the two-set mean. Retain R3. |
 | 28B E62 identical input score reuse | Retired. Top-ten order changed on 14 R3 queries and 12 I0 queries. |
+| 28C E63 Gate A (exact controls; ≥ 8 new reachable; ≥ 40 top-ten changes) | Pass (9 new reachable; 354 changes; all controls exact). |
+| 28C E63 Decision B (training screen, opens the 400) | **Fail** on M − B +.00053 < +.0010. The other eight checks pass (M − L +.00117, M − A +.00572, swap 5.0%). |
+| 28C Decision C (locked validation screen) | Not opened. |
+| 28C E64 native cost | Not triggered. |
 
 No prediction made after its result was seen is counted above. The post hoc items are the D4 gates applied to stages 0-4, the extrapolation bootstrap and the error decomposition; they are reported where they appear and labelled as post hoc.
