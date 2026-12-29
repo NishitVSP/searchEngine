@@ -1,0 +1,88 @@
+{
+ "round": "28D-E67",
+ "registered_before_statistics": true,
+ "set": "t2ktrain 1,600 only",
+ "K": 160,
+ "J": 10,
+ "families": {
+  "X": "E63 B/A, dummy no-ops kept (2^14)",
+  "X1": "stay + exactly one real proposal",
+  "T1": "no move or one donor/receiver pair",
+  "Tall": "balanced, at most one +-1 per shard"
+ },
+ "synthetic": {
+  "seed": 67019,
+  "min_cases": 500,
+  "shards": [
+   1,
+   7
+  ]
+ },
+ "score_cap": {
+  "pairs": 100000,
+  "gpu_minutes": 45
+ },
+ "bootstrap": "xorshift32 48051, 20,000 draws, sorted IDs (descriptive)",
+ "forecasts": [
+  {
+   "id": "E67-F01",
+   "path": "synthetic.mismatches",
+   "lo": 0,
+   "hi": 0
+  },
+  {
+   "id": "E67-F02",
+   "path": "X.best_minus_B_mrr",
+   "lo": 0.001,
+   "hi": 0.04
+  },
+  {
+   "id": "E67-F03",
+   "path": "X.uniform_minus_B_mrr",
+   "lo": -0.012,
+   "hi": 0.002
+  },
+  {
+   "id": "E67-F04",
+   "path": "T1.additional_positive_bearing",
+   "lo": 3,
+   "hi": 60
+  },
+  {
+   "id": "E67-F05",
+   "path": "Tall.best_minus_B_mrr",
+   "lo": 0.002,
+   "hi": 0.065
+  },
+  {
+   "id": "E67-F06",
+   "path": "Tall.uniform_minus_B_mrr",
+   "lo": -0.012,
+   "hi": 0.004
+  },
+  {
+   "id": "E67-F07",
+   "path": "X.share_of_oracle_gain_from_B_positive",
+   "lo": 0.2,
+   "hi": 1.0
+  },
+  {
+   "id": "E67-F08",
+   "path": "Tall.queries_oracle_beats_B",
+   "lo": 10,
+   "hi": 350
+  },
+  {
+   "id": "E67-F09",
+   "path": "new_judged_pairs",
+   "lo": 0,
+   "hi": 60000
+  },
+  {
+   "id": "E67-F10",
+   "path": "Tall.reference_histogram_differences",
+   "lo": 0,
+   "hi": 0
+  }
+ ]
+}
