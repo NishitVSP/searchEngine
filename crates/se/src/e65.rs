@@ -218,7 +218,7 @@ mod tests {
             let (buf, offs) = concat(codec, &ls);
             for i in 0..ls.len() {
                 let l = PostingList::parse(&buf, offs[i], codec);
-                let (data_at, _) = l.abs_offsets(&buf);
+                let data_at = l.data_offset(&buf);
                 let pl = l.payload_len().expect("payload");
                 assert_eq!(data_at + pl, offs[i + 1], "list {i} codec {codec:?}");
                 // the c757aea single-list hint covered the whole suffix (sentinel included); the E65 limit stops here

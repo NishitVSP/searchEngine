@@ -171,6 +171,12 @@ impl<'a> PostingList<'a> {
         )
     }
 
+    /// E65: the byte offset of this list's data inside the mapped postings file (valid for single-block lists too,
+    /// whose block table is empty).
+    pub fn data_offset(&self, base: &[u8]) -> usize {
+        self.data.as_ptr() as usize - base.as_ptr() as usize
+    }
+
     /// The size of a block-table entry, for page accounting.
     pub fn table_bytes(&self, blocks: u32) -> usize {
         if self.single() {

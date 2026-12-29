@@ -1,8 +1,35 @@
 {
  "round": "28D",
  "attempts": [
-  {"what": "E65 implementation note", "issue": "all arms run one binary; B is the c757aea logic selected by an unset SE_E65_MODE, with two process-level OnceLock reads added per cursor and per hint (mode, trace flag)", "fix": "none; disclosed as an implementation confound of a few nanoseconds per cursor, identical in every arm", "outcome_seen": false},
-  {"what": "E65 pre-release checks (local, before dispatch)", "issue": "none", "fix": "fixtures: payload_len equals the next serialized list in Bp128, Elias-Fano and hybrid concatenations with an 8 KiB sentinel; range_end covers every doc below hi; >= 2,000 direct-start cursors equal the original constructor over 60-step operation traces (seed 65017); every list of all 14 v1 shards ends exactly at the next list (about 305,000 lists per shard, 97% single-block); 200 training queries x 14 shards x modes C, R, D, F: 0 reply digest mismatches against B and no internal check flags; rustfmt, Clippy -D warnings and all Rust tests pass", "outcome_seen": false},
-  {"what": "Clippy", "issue": "manual repeat().take() in a test", "fix": "repeat_n", "outcome_seen": false}
+  {
+   "what": "E65 implementation note",
+   "issue": "all arms run one binary; B is the c757aea logic selected by an unset SE_E65_MODE, with two process-level OnceLock reads added per cursor and per hint (mode, trace flag)",
+   "fix": "none; disclosed as an implementation confound of a few nanoseconds per cursor, identical in every arm",
+   "outcome_seen": false
+  },
+  {
+   "what": "E65 pre-release checks (local, before dispatch)",
+   "issue": "none",
+   "fix": "fixtures: payload_len equals the next serialized list in Bp128, Elias-Fano and hybrid concatenations with an 8 KiB sentinel; range_end covers every doc below hi; >= 2,000 direct-start cursors equal the original constructor over 60-step operation traces (seed 65017); every list of all 14 v1 shards ends exactly at the next list (about 305,000 lists per shard, 97% single-block); 200 training queries x 14 shards x modes C, R, D, F: 0 reply digest mismatches against B and no internal check flags; rustfmt, Clippy -D warnings and all Rust tests pass",
+   "outcome_seen": false
+  },
+  {
+   "what": "Clippy",
+   "issue": "manual repeat().take() in a test",
+   "fix": "repeat_n",
+   "outcome_seen": false
+  },
+  {
+   "what": "CI on 6baeb33",
+   "issue": "the debug-mode test build (overflow checks on) panicked in PostingList::abs_offsets, which subtracts the empty block table's dangling pointer for single-block lists; the new payload test and e65-lists called it on every list. Local tests had run in release mode only",
+   "fix": "a data-only offset helper (data_offset) used by the test and e65-lists; debug-mode e65 tests pass. The timed E65 path never called abs_offsets, so the measurements stand",
+   "outcome_seen": true
+  },
+  {
+   "what": "temporal overlap",
+   "issue": "the corrective debug test build ran while the D band simulation (amendment A2) used two worker processes",
+   "fix": "none needed: the band is a deterministic trace replay with no timing measurement",
+   "outcome_seen": true
+  }
  ]
 }

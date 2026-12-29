@@ -216,7 +216,7 @@ impl Index {
         let mut first_bad = None;
         for (i, &o) in offs.iter().enumerate() {
             let l = self.list_at(o);
-            let (d, _) = l.abs_offsets(&self.postings);
+            let d = l.data_offset(&self.postings);
             let next = offs
                 .get(i + 1)
                 .map(|&x| x as usize)
