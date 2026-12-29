@@ -1,0 +1,152 @@
+{
+ "stage": "e66band",
+ "summary": {
+  "band historical I0 58 46+8 healthy C0": {
+   "pass": 205,
+   "cells": 205,
+   "mean_p99": 386.43048600194976,
+   "worst_p99": 408.7482567765619,
+   "worst_judge_p99": 189.03232518891855,
+   "max_util": 0.579830602653384,
+   "mean_first_contacts": 23.0,
+   "any_growing": false
+  },
+  "band historical I0 58 46+8 lost 0 C0": {
+   "pass": 205,
+   "cells": 205,
+   "mean_p99": 424.6875243877481,
+   "worst_p99": 446.7461622699602,
+   "worst_judge_p99": 211.4532380169294,
+   "max_util": 0.6054374880147824,
+   "mean_first_contacts": 34.00004673628181,
+   "any_growing": false
+  },
+  "band historical I0 58 46+8 lost 10 C0": {
+   "pass": 205,
+   "cells": 205,
+   "mean_p99": 426.7902175074725,
+   "worst_p99": 447.1678516777047,
+   "worst_judge_p99": 210.04482928947255,
+   "max_util": 0.6053377236171618,
+   "mean_first_contacts": 34.00004673628181,
+   "any_growing": false
+  },
+  "band historical I0 58 46+8 lost 23 C0": {
+   "pass": 205,
+   "cells": 205,
+   "mean_p99": 429.1840591999924,
+   "worst_p99": 463.11689990261584,
+   "worst_judge_p99": 216.82010741346858,
+   "max_util": 0.6070633437952104,
+   "mean_first_contacts": 33.99995326371819,
+   "any_growing": false
+  },
+  "band historical I0 58 46+8 lost 0 spread": {
+   "pass": 205,
+   "cells": 205,
+   "mean_p99": 426.96220833646134,
+   "worst_p99": 450.9178423231788,
+   "worst_judge_p99": 218.93948266506413,
+   "max_util": 0.5846985873071623,
+   "mean_first_contacts": 41.19999782011636,
+   "any_growing": false
+  },
+  "band historical I0 58 46+8 lost 10 spread": {
+   "pass": 205,
+   "cells": 205,
+   "mean_p99": 427.88952470668397,
+   "worst_p99": 450.2344199097479,
+   "worst_judge_p99": 220.9218321197568,
+   "max_util": 0.5846420059539561,
+   "mean_first_contacts": 41.30002749104621,
+   "any_growing": false
+  },
+  "band historical I0 58 46+8 lost 23 spread": {
+   "pass": 205,
+   "cells": 205,
+   "mean_p99": 428.1635806488087,
+   "worst_p99": 454.3503054647431,
+   "worst_judge_p99": 222.75073278439095,
+   "max_util": 0.5845800085379232,
+   "mean_first_contacts": 41.488857441175796,
+   "any_growing": false
+  },
+  "band matched I0 58 46+8 healthy C0": {
+   "pass": 205,
+   "cells": 205,
+   "mean_p99": 312.7640917439829,
+   "worst_p99": 326.836460227355,
+   "worst_judge_p99": 193.62669848840142,
+   "max_util": 0.5126278171156418,
+   "mean_first_contacts": 23.0,
+   "any_growing": false
+  },
+  "band matched I0 58 46+8 lost 0 C0": {
+   "pass": 205,
+   "cells": 205,
+   "mean_p99": 340.49989962618014,
+   "worst_p99": 361.7836792734579,
+   "worst_judge_p99": 211.3900071858552,
+   "max_util": 0.5353310056063691,
+   "mean_first_contacts": 34.00004673628181,
+   "any_growing": false
+  },
+  "band matched I0 58 46+8 lost 10 C0": {
+   "pass": 205,
+   "cells": 205,
+   "mean_p99": 341.4443539160132,
+   "worst_p99": 362.17064795994247,
+   "worst_judge_p99": 211.7515460223558,
+   "max_util": 0.535251167621858,
+   "mean_first_contacts": 34.00004673628181,
+   "any_growing": false
+  },
+  "band matched I0 58 46+8 lost 23 C0": {
+   "pass": 205,
+   "cells": 205,
+   "mean_p99": 343.3308127193485,
+   "worst_p99": 366.54482225117135,
+   "worst_judge_p99": 210.72789165060613,
+   "max_util": 0.5367141896678825,
+   "mean_first_contacts": 33.99995326371819,
+   "any_growing": false
+  },
+  "band matched I0 58 46+8 lost 0 spread": {
+   "pass": 205,
+   "cells": 205,
+   "mean_p99": 345.1881490449839,
+   "worst_p99": 364.88551408251624,
+   "worst_judge_p99": 217.5760382547196,
+   "max_util": 0.5169319201860199,
+   "mean_first_contacts": 41.19999782011636,
+   "any_growing": false
+  },
+  "band matched I0 58 46+8 lost 10 spread": {
+   "pass": 205,
+   "cells": 205,
+   "mean_p99": 345.5617822477306,
+   "worst_p99": 364.9964442959117,
+   "worst_judge_p99": 219.34969469771204,
+   "max_util": 0.5168845917672195,
+   "mean_first_contacts": 41.30002749104621,
+   "any_growing": false
+  },
+  "band matched I0 58 46+8 lost 23 spread": {
+   "pass": 205,
+   "cells": 205,
+   "mean_p99": 345.62010445149923,
+   "worst_p99": 362.7899234843426,
+   "worst_judge_p99": 219.74942436500555,
+   "max_util": 0.5168212992903355,
+   "mean_first_contacts": 41.488857441175796,
+   "any_growing": false
+  }
+ },
+ "arm": "D",
+ "arm_ratio": 0.8099095776932721,
+ "config_sha256": "8e0c802dda7be05bbdf21fac178120bdbd4d1db4a45616106292217a872450a6",
+ "traces_sha256": "43b7fa680059cf7e9290b0691cf30d2801b4fc68849e28aae8b27479eb8a59c8",
+ "label_note": "state labels read 'I0' because they come from e57_screen.band_cells' template; the arm simulated here is E65 arm D (arm_ratio above)",
+ "pass_all": true,
+ "cells_total": 2870
+}

@@ -9,7 +9,8 @@
 - **State after day 1:** E65 done: D is the only survivor (CPU-only: paid .805 / .816, reads .918 / .904, replies
   identical). E66 static: disk binds; 100 q/s needs <= 2.377 MB/request (D 3.597), 75 q/s needs <= 3.098; D passes 58
   statically. E67 X family done; T family pending. Ledger 523 / 405 / 118.
-- **Running at checkpoint:** the D band at 58 q/s on 46+8 (amendment A2, local, `python3 python/e66_band.py <scratch>/band`).
+- **Day 1 also:** D band at 58 q/s on 46+8 passes 2,870/2,870 and the E56 certificate passes (amendment A2): 58 q/s is the
+  highest verified grid point (simulated, analytical disk), pending the D replication. Nothing is running.
   Day-1 CI: 6baeb33 failed (a debug-only overflow in a test helper), corrective d1108ad green.
 - **Next exact step (day 2):** `gh workflow run e65-served.yml --ref main -f registry=docs/registry-28d-a1.json` (the
   registered D replication, job 2 of 4), then the E67 T family: register its replay inputs, run two extra exact v1 replays per shard (budgets b-1 and b+1 on the

@@ -1,0 +1,205 @@
+{
+ "first_wave_MB": 3.5974440960000003,
+ "rows": {
+  "58 Q+3 | C0 healthy": {
+   "seeds": [
+    {
+     "seed": 49101,
+     "parents": 124066,
+     "late_lower_bound": 0,
+     "p99_limit": 1240,
+     "rules_out_p99_le_1s": false
+    },
+    {
+     "seed": 49102,
+     "parents": 124674,
+     "late_lower_bound": 0,
+     "p99_limit": 1246,
+     "rules_out_p99_le_1s": false
+    },
+    {
+     "seed": 49103,
+     "parents": 126084,
+     "late_lower_bound": 5,
+     "p99_limit": 1260,
+     "rules_out_p99_le_1s": false
+    },
+    {
+     "seed": 49104,
+     "parents": 124837,
+     "late_lower_bound": 12,
+     "p99_limit": 1248,
+     "rules_out_p99_le_1s": false
+    },
+    {
+     "seed": 49105,
+     "parents": 124887,
+     "late_lower_bound": 45,
+     "p99_limit": 1248,
+     "rules_out_p99_le_1s": false
+    }
+   ],
+   "seeds_ruling_out": 0
+  },
+  "58 Q+3 | C0 lost 0": {
+   "seeds": [
+    {
+     "seed": 49101,
+     "parents": 124066,
+     "late_lower_bound": 52,
+     "p99_limit": 1240,
+     "rules_out_p99_le_1s": false
+    },
+    {
+     "seed": 49102,
+     "parents": 124674,
+     "late_lower_bound": 27,
+     "p99_limit": 1246,
+     "rules_out_p99_le_1s": false
+    },
+    {
+     "seed": 49103,
+     "parents": 126084,
+     "late_lower_bound": 108,
+     "p99_limit": 1260,
+     "rules_out_p99_le_1s": false
+    },
+    {
+     "seed": 49104,
+     "parents": 124837,
+     "late_lower_bound": 79,
+     "p99_limit": 1248,
+     "rules_out_p99_le_1s": false
+    },
+    {
+     "seed": 49105,
+     "parents": 124887,
+     "late_lower_bound": 196,
+     "p99_limit": 1248,
+     "rules_out_p99_le_1s": false
+    }
+   ],
+   "seeds_ruling_out": 0
+  },
+  "58 Q+3 | spread lost 0": {
+   "seeds": [
+    {
+     "seed": 49101,
+     "parents": 124066,
+     "late_lower_bound": 4,
+     "p99_limit": 1240,
+     "rules_out_p99_le_1s": false
+    },
+    {
+     "seed": 49102,
+     "parents": 124674,
+     "late_lower_bound": 0,
+     "p99_limit": 1246,
+     "rules_out_p99_le_1s": false
+    },
+    {
+     "seed": 49103,
+     "parents": 126084,
+     "late_lower_bound": 7,
+     "p99_limit": 1260,
+     "rules_out_p99_le_1s": false
+    },
+    {
+     "seed": 49104,
+     "parents": 124837,
+     "late_lower_bound": 20,
+     "p99_limit": 1248,
+     "rules_out_p99_le_1s": false
+    },
+    {
+     "seed": 49105,
+     "parents": 124887,
+     "late_lower_bound": 68,
+     "p99_limit": 1248,
+     "rules_out_p99_le_1s": false
+    }
+   ],
+   "seeds_ruling_out": 0
+  },
+  "58 Q+3 | spread lost 10": {
+   "seeds": [
+    {
+     "seed": 49101,
+     "parents": 124066,
+     "late_lower_bound": 4,
+     "p99_limit": 1240,
+     "rules_out_p99_le_1s": false
+    },
+    {
+     "seed": 49102,
+     "parents": 124674,
+     "late_lower_bound": 0,
+     "p99_limit": 1246,
+     "rules_out_p99_le_1s": false
+    },
+    {
+     "seed": 49103,
+     "parents": 126084,
+     "late_lower_bound": 7,
+     "p99_limit": 1260,
+     "rules_out_p99_le_1s": false
+    },
+    {
+     "seed": 49104,
+     "parents": 124837,
+     "late_lower_bound": 20,
+     "p99_limit": 1248,
+     "rules_out_p99_le_1s": false
+    },
+    {
+     "seed": 49105,
+     "parents": 124887,
+     "late_lower_bound": 68,
+     "p99_limit": 1248,
+     "rules_out_p99_le_1s": false
+    }
+   ],
+   "seeds_ruling_out": 0
+  },
+  "58 Q+3 | spread lost 23": {
+   "seeds": [
+    {
+     "seed": 49101,
+     "parents": 124066,
+     "late_lower_bound": 4,
+     "p99_limit": 1240,
+     "rules_out_p99_le_1s": false
+    },
+    {
+     "seed": 49102,
+     "parents": 124674,
+     "late_lower_bound": 0,
+     "p99_limit": 1246,
+     "rules_out_p99_le_1s": false
+    },
+    {
+     "seed": 49103,
+     "parents": 126084,
+     "late_lower_bound": 7,
+     "p99_limit": 1260,
+     "rules_out_p99_le_1s": false
+    },
+    {
+     "seed": 49104,
+     "parents": 124837,
+     "late_lower_bound": 20,
+     "p99_limit": 1248,
+     "rules_out_p99_le_1s": false
+    },
+    {
+     "seed": 49105,
+     "parents": 124887,
+     "late_lower_bound": 68,
+     "p99_limit": 1248,
+     "rules_out_p99_le_1s": false
+    }
+   ],
+   "seeds_ruling_out": 0
+  }
+ }
+}

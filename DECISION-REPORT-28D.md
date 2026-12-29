@@ -19,9 +19,16 @@ Its physical reads are .918 / .904 and its client p99 .95 / .80. That is a repli
   | 100 q/s on 50+12 | 9.03 GB/s | 6 | 2.377 MB (D ×.661) |
   | 75 q/s on 48+10 | 6.96 GB/s | 6 | 3.098 MB (D ×.861) |
 
-- D's static checks pass at 58 q/s on 46+8 with the default C0 schedule: 5.65 GB/s and CPU .51. The 205-cell band for D
-  has not been run, so 58 is not yet a verified point.
-- **Highest verified grid point so far:** the existing 50 q/s on 46+8 ($26,998.11; $208.32 per million). The 100 q/s
+- **58 q/s on 46+8 with R3 and D is now a verified grid point** (simulated queue, analytical disk; amendment A2,
+  registered before the run):
+  - static disk 5.65 GB/s and CPU .51 at the worst single loss;
+  - the 205-cell band passes 2,870/2,870 across 14 states (historical and matched, healthy and lost 0/10/23, C0 and
+    spread): worst p99 463 ms, judge p99 ≤ 223 ms, utilization ≤ .607;
+  - the E56 one-second certificate cannot rule out p99 ≤ 1 s (lower bounds 0-196 against 1,240; with R3's bytes in 27C
+    it ruled it out for C0 lost 0 in 2/5 seeds).
+  - It is not yet replicated: the registered replication of D's CPU ratio runs on day 2.
+- **Highest verified grid point so far: 58 q/s on 46+8** ($26,998.11; $179.59 per million; 2.15 q/s per $1,000), pending
+  the D replication. The 100 q/s
   target ($29,670.75 on 50+12; $114.47 per million) and the 75 q/s milestone ($28,334.43 on 48+10) are both **not met**.
 
 ## E65 · R3 posting reads, identical replies (measured)
@@ -80,8 +87,8 @@ Its physical reads are .918 / .904 and its client p99 .95 / .80. That is a repli
 
 - **Standalone judge guard.** 12 billed pass at 100 q/s with one unavailable (25A J1; 11 fail). 10 billed pass at 75
   q/s (235 cells; 9 fail). The judges are not the binding resource.
-- **Not run on day 1:** the E56 deadline certificate at the new rows, the 205-cell bands and stress. Every row except
-  58 already fails its static disk check for the surviving arm, which is a valid failure without a band.
+- **Run for 58 only:** the band and the E56 certificate (above). Every other row fails its static disk check for the
+  surviving arm, which is a valid failure without a band. Stress rows are not yet run.
 
 ## E67 · first relevant result under the X family (training 1,600; offline oracle, no speed credit)
 
@@ -118,7 +125,6 @@ Its physical reads are .918 / .904 and its client p99 .95 / .80. That is a repli
 
 1. Replicate D against an exact B on a fresh standard runner: BD DB BD DB BD on measure, BD DB on load. Same gates;
    ≥ 3/5 and 2/2 blocks with lower CPU.
-2. Run the 205-cell band at 58 q/s on 46+8 with D's measured inputs.
-3. Day 3's one new mechanism must attack disk bytes at R3. The gap is ×.66 for 100 q/s and ×.86 for 75. Smaller
+2. Day 3's one new mechanism must attack disk bytes at R3. The gap is ×.66 for 100 q/s and ×.86 for 75. Smaller
    windows alone hurt the tail.
-4. E67 T family (conserved budget).
+3. E67 T family (conserved budget).
