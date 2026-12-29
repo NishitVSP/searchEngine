@@ -1,0 +1,8 @@
+{
+ "queries": 1600,
+ "union_docs": 274602,
+ "missing_pairs": 2839,
+ "queries_without_min_cutoff": 0,
+ "max_union": 370,
+ "mean_union": 171.62625
+}

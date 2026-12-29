@@ -1,0 +1,8 @@
+{
+ "queries": 1600,
+ "union_docs": 274602,
+ "ordered_union_sha256": "6fd8d47aa43cb3fc5522e9f2fc60e2d88e122076c1e00595ff63e909bc351a62",
+ "order": "roster; union sorted by lexical key",
+ "script_sha256": "4b8a73e5374400ec53034b5219818f6daa3d14d3a8ca64ddcd9f5eafeab918c9",
+ "e63_merge_sha256": "755da1f441c5a1b879c972e920d494f09bbe44bd653fda84c6ac5fa5aae1d8e0"
+}
