@@ -1,0 +1,85 @@
+name: e69-storage
+on:
+  workflow_dispatch:
+    inputs:
+      registry:
+        description: "design registry (docs/registry-28f.json = E69, job 4)"
+        default: docs/registry-28f.json
+permissions:
+  contents: read
+  actions: read
+env:
+  E69_REG: ${{ inputs.registry }}
+jobs:
+  measured:
+    runs-on: ubuntu-latest
+    timeout-minutes: 255
+    steps:
+      - run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL; df -h /
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install ir_datasets numpy lightgbm
+      - run: command -v /usr/bin/time || (sudo apt-get update && sudo apt-get install -y time)
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo build --release -q -p se
+      - uses: actions/download-artifact@v4
+        timeout-minutes: 75
+        with:
+          pattern: s5idx-*
+          path: /home/runner/big
+          run-id: "51557419962"
+          github-token: ${{ github.token }}
+      - name: Prepare generation and matched policy costs
+        timeout-minutes: 95
+        run: |
+          mkdir -p results/e69
+          echo "$GITHUB_SHA $GITHUB_RUN_ID $GITHUB_RUN_ATTEMPT $(sha256sum "$E69_REG" | cut -c1-64)" > results/e69/run.txt
+          lscpu | grep -E 'Model name|^CPU\(s\)' >> results/e69/run.txt
+          bash scripts/e69-runner.sh prep
+          python3 python/e69_account.py prep results
+      - name: Storage topology of the mapped index files
+        timeout-minutes: 5
+        run: bash scripts/e69-runner.sh topology
+      - name: Counter calibration (direct, mmap, idle)
+        timeout-minutes: 15
+        run: bash scripts/e69-runner.sh calibrate
+      - name: Readahead control preflight and branch
+        timeout-minutes: 5
+        run: bash scripts/e69-runner.sh preflight
+      - name: Williams cells, measure 1000
+        timeout-minutes: 60
+        run: bash scripts/e69-runner.sh measure
+      - name: Rescore one capture per arm, measure (original R3)
+        timeout-minutes: 40
+        run: bash scripts/e69-runner.sh audit measure
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: e69-measure
+          path: results/e69
+          retention-days: 14
+      - name: Williams cells, load 2000
+        timeout-minutes: 80
+        run: bash scripts/e69-runner.sh load
+      - name: Rescore one capture per arm, load (original R3)
+        timeout-minutes: 60
+        run: bash scripts/e69-runner.sh audit load
+      - name: Evaluate frozen gates
+        run: bash scripts/e69-runner.sh summary
+      - name: Restore and verify native readahead
+        if: always()
+        run: |
+          if sudo test -f /run/e69-ra.json; then
+            sudo --preserve-env=GITHUB_ACTIONS,RUNNER_ENVIRONMENT,RUNNER_OS E69_RA_STATE=/run/e69-ra.json "$(command -v python3)" python/e69_ra.py restore | tee results/e69/ra-final.json
+            grep -q '"error"' results/e69/ra-final.json && exit 1 || true
+          else
+            echo '{"state": "no readahead change was ever made"}' | tee results/e69/ra-final.json
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: e69-final
+          path: results/e69
+          retention-days: 14

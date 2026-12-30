@@ -1,0 +1,682 @@
+{
+ "round": "28F",
+ "study": "E69 storage accounting and readahead (job 4); E70 exact admission study (training only)",
+ "registered_before": "any E69 measurement and any E70 real-data output",
+ "clock": {
+  "T0": "2026-12-29T17:47:58Z",
+  "experiments_end": "2027-01-02T17:47:58Z",
+  "hard_stop": "2027-01-03T17:47:58Z"
+ },
+ "jobs": {
+  "cap": 4,
+  "used": [
+   52583073108,
+   52684038337,
+   52690020082
+  ],
+  "this": "job 4, one workflow_dispatch, no rerun",
+  "workflow": ".github/workflows/e69-storage.yml",
+  "index_artifacts": {
+   "run": 51557419962,
+   "pattern": "s5idx-*",
+   "count": 20
+  }
+ },
+ "engine": {
+  "R3": "frozen E21-Q+3, E31 U, m = 4, depth 160 (served shard path; no live MiniLM)",
+  "advice": "lookahead-heads",
+  "lookahead_kb": 32,
+  "workload": "closed:4",
+  "cohorts": {
+   "measure": 1000,
+   "load": 2000
+  }
+ },
+ "E69": {
+  "arms": {
+   "A": {
+    "code": "B",
+    "ra_sectors": 256,
+    "ra_kib": 128,
+    "cap_mib": 2906,
+    "role": "reference for the CPU ratio",
+    "cap_bytes": 3047161856
+   },
+   "B1": {
+    "code": "D",
+    "ra_sectors": 256,
+    "ra_kib": 128,
+    "cap_mib": 2906,
+    "role": "same-run comparator",
+    "cap_bytes": 3047161856
+   },
+   "C": {
+    "code": "D",
+    "ra_sectors": 128,
+    "ra_kib": 64,
+    "cap_mib": 2906,
+    "role": "dose diagnostic only",
+    "cap_bytes": 3047161856
+   },
+   "D1": {
+    "code": "D",
+    "ra_sectors": 64,
+    "ra_kib": 32,
+    "cap_mib": 2906,
+    "role": "primary treatment",
+    "cap_bytes": 3047161856
+   },
+   "E": {
+    "code": "D",
+    "ra_sectors": 256,
+    "ra_kib": 128,
+    "cap_mib": 2615,
+    "role": "reserved RAM comparator",
+    "cap_bytes": 2742026240
+   },
+   "F1": {
+    "code": "D",
+    "ra_sectors": 64,
+    "ra_kib": 32,
+    "cap_mib": 2615,
+    "role": "reserved RAM treatment (E65 mode D, never mode F)",
+    "cap_bytes": 2742026240
+   },
+   "BH": {
+    "code": "B",
+    "ra_sectors": "native",
+    "cap_mib": 2906,
+    "role": "native fallback",
+    "cap_bytes": 3047161856
+   },
+   "DH": {
+    "code": "D",
+    "ra_sectors": "native",
+    "cap_mib": 2906,
+    "role": "native fallback",
+    "cap_bytes": 3047161856
+   },
+   "DL": {
+    "code": "D",
+    "ra_sectors": "native",
+    "cap_mib": 2615,
+    "role": "native fallback",
+    "cap_bytes": 2742026240
+   },
+   "BL": {
+    "code": "B",
+    "ra_sectors": "native",
+    "cap_mib": 2615,
+    "role": "native fallback",
+    "cap_bytes": 2742026240
+   }
+  },
+  "branches": {
+   "controlled": {
+    "arms": [
+     "A",
+     "B1",
+     "C",
+     "D1",
+     "E",
+     "F1"
+    ],
+    "design": {
+     "measure": [
+      [
+       "A",
+       "B1",
+       "F1",
+       "C",
+       "E",
+       "D1"
+      ],
+      [
+       "B1",
+       "C",
+       "A",
+       "D1",
+       "F1",
+       "E"
+      ],
+      [
+       "C",
+       "D1",
+       "B1",
+       "E",
+       "A",
+       "F1"
+      ],
+      [
+       "D1",
+       "E",
+       "C",
+       "F1",
+       "B1",
+       "A"
+      ],
+      [
+       "E",
+       "F1",
+       "D1",
+       "A",
+       "C",
+       "B1"
+      ],
+      [
+       "F1",
+       "A",
+       "E",
+       "B1",
+       "D1",
+       "C"
+      ]
+     ],
+     "load": [
+      [
+       "C",
+       "D1",
+       "B1",
+       "E",
+       "A",
+       "F1"
+      ],
+      [
+       "B1",
+       "C",
+       "A",
+       "D1",
+       "F1",
+       "E"
+      ],
+      [
+       "A",
+       "B1",
+       "F1",
+       "C",
+       "E",
+       "D1"
+      ],
+      [
+       "F1",
+       "A",
+       "E",
+       "B1",
+       "D1",
+       "C"
+      ],
+      [
+       "E",
+       "F1",
+       "D1",
+       "A",
+       "C",
+       "B1"
+      ],
+      [
+       "D1",
+       "E",
+       "C",
+       "F1",
+       "B1",
+       "A"
+      ]
+     ]
+    },
+    "cells": 72,
+    "responses": 108000,
+    "condition": "topology resolves one filesystem; e69_ra init/set/readback/restore of 64, 128, 256 sectors succeeds on that one gendisk; calibration valid"
+   },
+   "native": {
+    "arms": [
+     "BH",
+     "DH",
+     "DL",
+     "BL"
+    ],
+    "design": {
+     "measure": [
+      [
+       "BH",
+       "DH",
+       "BL",
+       "DL"
+      ],
+      [
+       "DH",
+       "DL",
+       "BH",
+       "BL"
+      ],
+      [
+       "DL",
+       "BL",
+       "DH",
+       "BH"
+      ],
+      [
+       "BL",
+       "BH",
+       "DL",
+       "DH"
+      ],
+      [
+       "DL",
+       "BL",
+       "DH",
+       "BH"
+      ],
+      [
+       "BL",
+       "BH",
+       "DL",
+       "DH"
+      ],
+      [
+       "BH",
+       "DH",
+       "BL",
+       "DL"
+      ],
+      [
+       "DH",
+       "DL",
+       "BH",
+       "BL"
+      ]
+     ],
+     "load": [
+      [
+       "BL",
+       "BH",
+       "DL",
+       "DH"
+      ],
+      [
+       "DL",
+       "BL",
+       "DH",
+       "BH"
+      ],
+      [
+       "DH",
+       "DL",
+       "BH",
+       "BL"
+      ],
+      [
+       "BH",
+       "DH",
+       "BL",
+       "DL"
+      ],
+      [
+       "DH",
+       "DL",
+       "BH",
+       "BL"
+      ],
+      [
+       "BH",
+       "DH",
+       "BL",
+       "DL"
+      ],
+      [
+       "BL",
+       "BH",
+       "DL",
+       "DH"
+      ],
+      [
+       "DL",
+       "BL",
+       "DH",
+       "BH"
+      ]
+     ]
+    },
+    "cells": 64,
+    "responses": 96000,
+    "condition": "readahead control cannot be established safely (no settings changed); measurement sound"
+   },
+   "native_incomplete": {
+    "arms": [
+     "BH",
+     "DH"
+    ],
+    "condition": "calibration fails: native B/D integrity and accounting diagnostics only, marked incomplete; no performance point",
+    "design": {
+     "measure": [
+      [
+       "BH",
+       "DH"
+      ],
+      [
+       "DH",
+       "BH"
+      ]
+     ],
+     "load": [
+      [
+       "BH",
+       "DH"
+      ],
+      [
+       "DH",
+       "BH"
+      ]
+     ]
+    },
+    "cells": 8,
+    "responses": 12000
+   }
+  },
+  "branch_rule": "decided automatically by the preflight before any timed cell; never switched after a timed result",
+  "settle": {
+   "interval_s": 0.25,
+   "max_s": 5.0,
+   "equal": "io.stat rbytes/rios of every device and diskstats reads/sectors of the leaf disks"
+  },
+  "calibration": {
+   "probe_bytes": 268435456,
+   "direct_reads": 3,
+   "direct_tolerance": 0.05,
+   "guest_tolerance": 0.1,
+   "mmap_leaf_guest_tolerance": 0.1,
+   "idle_controls": 2
+  },
+  "accounting_valid": {
+   "topology": "status ok (no loop, cycle, cross-filesystem or mixed layers)",
+   "direct_leaf_within": 0.05,
+   "direct_guest_within": 0.1,
+   "mmap_leaf_guest_within": 0.1,
+   "cells_leaf_guest_within_10pct_share_per_arm_cohort": 0.9,
+   "cells_leaf_guest_max": 0.2,
+   "all_cells_planned": true,
+   "no_resets_or_unsettled_marks": true
+  },
+  "duplicated_accounting": {
+   "needs": [
+    "verified ancestor/descendant (stacked)",
+    "positive reads on top and leaf",
+    "direct probes legacy/leaf in [1.8, 2.2] with calibrated leaf",
+    "B1 (D, 128 KiB, 2906 MiB) cohort medians legacy/leaf in [1.8, 2.2] and top/leaf in [.90, 1.10]"
+   ],
+   "plain": "ratios in [.95, 1.05] support single-layer reporting",
+   "else": "unresolved"
+  },
+  "gates": {
+   "primary": {
+    "pairs": [
+     [
+      "D1",
+      "B1"
+     ],
+     [
+      "F1",
+      "E"
+     ]
+    ],
+    "per_cohort": true,
+    "leaf_read_max": 0.86,
+    "lower_blocks_min": 4,
+    "paid_max": 1.03,
+    "p99_max": 1.1,
+    "rate_min": 0.95,
+    "requires": "zero integrity failures, primary accounting valid, verified settings in every row"
+   },
+   "memory": {
+    "pairs": [
+     [
+      "E",
+      "B1"
+     ],
+     [
+      "F1",
+      "D1"
+     ]
+    ],
+    "material_if": "both cohorts > 1.05 in leaf bytes or > 1.10 in p99 (same metric)"
+   },
+   "cpu_diagnostic": {
+    "pair": [
+     "B1",
+     "A"
+    ],
+    "note": "A1 medians and win counts reported; does not erase the A1 replication"
+   },
+   "dose": {
+    "pair": [
+     "C",
+     "B1"
+    ],
+    "note": "diagnostic only, even if it beats D1"
+   },
+   "bootstrap": {
+    "unit": "whole blocks within cohort",
+    "seed": 69029,
+    "draws": 20000,
+    "percentiles": [
+     2.5,
+     97.5
+    ],
+    "descriptive": true
+   }
+  },
+  "integrity": [
+   "exact generation and lists",
+   "cap equals the arm's cap",
+   "swap 0, no OOM",
+   "complete ordinals",
+   "plan mode equals the arm's code",
+   "no unproven, bypass, fallback or reply errors",
+   "identical retry decisions",
+   "wire equality by ordinal per cohort across all cells",
+   "one full capture per arm and cohort rescored by e58-audit"
+  ],
+  "fleet": {
+   "scenario": "worst of the four absolute median leaf MB (cap x cohort) per setting; process ratio max(matched worst vs A, .8371938116641807)",
+   "reproduce_first": {
+    "75": 3.0978426,
+    "100": 2.3769787,
+    "tolerance": 1e-05
+   },
+   "bands": "only after integrity, accounting and the joint primary pass; 75 first, then 100; at most two; else the 50 q/s check"
+  },
+  "time_budget_minutes": {
+   "setup_and_prep": 31,
+   "calibration": 6,
+   "cells_worst": 49,
+   "audits": 6,
+   "total_worst": 92,
+   "limit": 235
+  }
+ },
+ "E70": {
+  "control": "E67 I-order / Q all-stay head (training 1,600, K = 160)",
+  "inputs": "sealed T1/Tall unions and cached MiniLM logits; roster hash, 292,761 T1 vectors, 985,518,750 Tall vectors, 278,599 union entries reproduced first",
+  "counts": {
+   "Z": "balanced Tall vectors",
+   "M": "vectors whose owner action contains d",
+   "A": "vectors with d in the global lexical top 160"
+  },
+  "earlier": "bisect_left on the exact lexical key L (strictly smaller keys)",
+  "arms": {
+   "J": "z",
+   "Rank": "z - 0.25 * (r - 1) / 159",
+   "Local": "z + 0.75 * log(M / Z)",
+   "Global": "z + 0.75 * log(A / Z)"
+  },
+  "rr_units": "2520 / r for r <= 10 else 0",
+  "bootstrap": {
+   "seed": 48051,
+   "draws": 20000,
+   "unit": "whole query, sorted ids"
+  },
+  "continue_if": {
+   "global_minus_J_min": 0.001,
+   "p5_gt": 0.0,
+   "global_minus_local_min": 0.0005,
+   "global_minus_rank_min": 0.0005,
+   "top10_changed_vs_local_min": 20
+  },
+  "validation": {
+   "synthetic_cases": 500,
+   "seed": 70029,
+   "exhaustive_queries": 2,
+   "mass_identity": "sum over the full union of A = 160 Z"
+  },
+  "two_phase": "labels-disabled scoring, sealed digest recorded, then a separate labels process"
+ },
+ "forecasts": [
+  {
+   "id": "S01",
+   "path": "calibration.max_direct_leaf_rel_error",
+   "lo": 0,
+   "hi": 0.05
+  },
+  {
+   "id": "S02",
+   "path": "calibration.max_mmap_leaf_guest_rel_error",
+   "lo": 0,
+   "hi": 0.1
+  },
+  {
+   "id": "S03",
+   "path": "accounting.max_integrity_faults",
+   "lo": 0,
+   "hi": 0
+  },
+  {
+   "id": "S04",
+   "path": "accounting.plain_legacy_over_leaf",
+   "lo": 0.95,
+   "hi": 1.05,
+   "condition": "plain stack only"
+  },
+  {
+   "id": "S05",
+   "path": "accounting.layered_legacy_over_leaf",
+   "lo": 1.75,
+   "hi": 2.25,
+   "condition": "confirmed stacked topology only"
+  },
+  {
+   "id": "S06",
+   "path": "reference.d128_worst_leaf_MB",
+   "lo": 3.0,
+   "hi": 4.6
+  },
+  {
+   "id": "S07",
+   "path": "reference.d128_worst_paid_over_B",
+   "lo": 0.7,
+   "hi": 0.9
+  },
+  {
+   "id": "S08",
+   "path": "treatment.d32_read_over_d128",
+   "lo": 0.68,
+   "hi": 0.98
+  },
+  {
+   "id": "S09",
+   "path": "treatment.d32_p99_over_d128",
+   "lo": 0.95,
+   "hi": 1.7
+  },
+  {
+   "id": "S10",
+   "path": "treatment.d32_paid_over_d128",
+   "lo": 0.94,
+   "hi": 1.15
+  },
+  {
+   "id": "S11",
+   "path": "treatment.d64_read_over_d128",
+   "lo": 0.78,
+   "hi": 1.02
+  },
+  {
+   "id": "S12",
+   "path": "memory.d128_low_over_high",
+   "lo": 1.0,
+   "hi": 1.2
+  },
+  {
+   "id": "S13",
+   "path": "memory.d32_low_over_high",
+   "lo": 1.0,
+   "hi": 1.25
+  },
+  {
+   "id": "S14",
+   "path": "treatment.d32_worst_leaf_MB",
+   "lo": 2.55,
+   "hi": 3.95
+  },
+  {
+   "id": "S15",
+   "path": "native.d_low_over_high",
+   "lo": 0.98,
+   "hi": 1.25,
+   "condition": "native fallback only"
+  },
+  {
+   "id": "S16",
+   "path": "treatment.d32_static75",
+   "lo": 0,
+   "hi": 0
+  },
+  {
+   "id": "S17",
+   "path": "treatment.d32_static100",
+   "lo": 0,
+   "hi": 0
+  },
+  {
+   "id": "Q01",
+   "path": "quality.reference_differences",
+   "lo": 0,
+   "hi": 0
+  },
+  {
+   "id": "Q02",
+   "path": "quality.share_displaced",
+   "lo": 0.005,
+   "hi": 0.25
+  },
+  {
+   "id": "Q03",
+   "path": "quality.changed_global_local",
+   "lo": 5,
+   "hi": 220
+  },
+  {
+   "id": "Q04",
+   "path": "quality.global_minus_J",
+   "lo": -0.003,
+   "hi": 0.0025
+  },
+  {
+   "id": "Q05",
+   "path": "quality.global_minus_Local",
+   "lo": -0.0015,
+   "hi": 0.0015
+  },
+  {
+   "id": "Q06",
+   "path": "quality.global_minus_Rank",
+   "lo": -0.003,
+   "hi": 0.0025
+  },
+  {
+   "id": "Q07",
+   "path": "quality.wins_global_J",
+   "lo": 1,
+   "hi": 45
+  }
+ ],
+ "worst": "maximum, never maximum absolute error except S01/S02"
+}

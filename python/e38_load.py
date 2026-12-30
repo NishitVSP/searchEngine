@@ -13,6 +13,7 @@ and counted but never released as closed-loop permits).
 import argparse
 import json
 import math
+import os
 import shlex
 import subprocess
 import sys
@@ -26,6 +27,14 @@ def pct(xs, p):
 
 
 def run(a):
+    diag, diag_disks = None, []
+    if os.environ.get("SE_E69_DIAG"):          # 28F E69: diagnostic snapshots outside the timed window (opt-in)
+        global E69
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import e69_io as E69
+        topo = json.load(open(os.environ["SE_E69_TOPOLOGY"]))
+        diag_disks = topo["layers"]["leaf"]
+        diag = {"version": 1}
     reqs = [json.loads(l) for l in open(a.requests, encoding="utf-8")]
     n = len(reqs)
     mode, arg = a.mode.split(":", 1)
@@ -110,6 +119,10 @@ def run(a):
             write(req(1_000_000 + j, r))
         assert wdone.wait(timeout=a.timeout), "warm-up did not finish"
         wt.join()
+        if diag is not None:                   # 28F E69 (opt-in): immediate and settled snapshots before the mark
+            diag["pre_immediate"] = E69.snap()
+            diag["pre_settled"], diag["pre_ok"], diag["pre_wait_s"] = E69.settle(diag_disks)
+            diag["mark_sent_ns"] = time.monotonic_ns()
         write({"op": "mark"})
     th = threading.Thread(target=reader, daemon=True)
     th.start()
@@ -135,8 +148,16 @@ def run(a):
         send[i] = time.monotonic_ns()
         write(line)
     finished = done.wait(timeout=a.timeout)
+    if diag is not None:                       # after the last reply and release: immediate snapshot (server still up)
+        diag["post_immediate"] = E69.snap()
     proc.stdin.close()
     rc = proc.wait(timeout=300)
+    if diag is not None:                       # after the server wrote its own counters and exited: settle in the scope
+        diag["post_exit"] = E69.snap()
+        diag["post_settled"], diag["post_ok"], diag["post_wait_s"] = E69.settle(diag_disks)
+        diag["first_send_ns"] = min(send) if n else None
+        diag["last_recv_ns"] = max(x for x in recv if x is not None) if any(x is not None for x in recv) else None
+        json.dump(diag, open(os.environ["SE_E69_DIAG"], "w"))
     err = proc.stderr.read().decode()[-500:]
     S = json.load(open(a.summary_in))
     if a.capture:
