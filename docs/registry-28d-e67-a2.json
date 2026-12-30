@@ -1,0 +1,16 @@
+{
+ "amendment": "28D-E67-A2",
+ "registered_utc": "2026-12-30T05:15Z",
+ "note": "Tall was sealed at 03fb4cb (unions, dp code hash) before this addendum; its labels are being joined by e67_tall.py count started 05:00 UTC under amendment A1's Tall family. This addendum adds T11 before any Tall statistic is read.",
+ "T11": {
+  "path": "tall.share_one",
+  "definition": "per query R_m = max RR@10 over vectors with at most m receivers; share = sum(R1-R0)/sum(R7-R0)",
+  "forecast": [
+   0.25,
+   1.0
+  ],
+  "claim_rule": "say one moved range captures most of the opportunity only if share >= .80 and bootstrap p5 >= .75 with no undefined resample",
+  "bootstrap": "sorted IDs, xorshift32 48051, 20,000 whole-query resamples"
+ },
+ "controls": "E67's B = I0 order at Q (train OOF); E65's B = served R3; named distinctly in reports"
+}

@@ -5,10 +5,13 @@
 - **Target:** 100 average / 200 peak searches/s at 100B pages, strictly < $30,000 per 30-day month, R3 ranking unchanged,
   integrated p99 <= 1,000 ms, judge p99 < 250 ms, two replicas, adverse states. Milestone: 75 / 150 under $28,500 with R3.
 - **Production index:** run 51557419962, 20 s5idx partitions, expiring 2027-03-24.
-- **Production measurement jobs:** cap 4. Used 1 (52583073108, E65, day 1). Remaining 3.
+- **Production measurement jobs:** cap 4. Used 2: 52583073108 (E65); 52684038337 (A1 D replication, dispatched
+  2026-12-30 05:06:18 UTC at 03fb4cb, registry docs/registry-28d-a1.json sha256 231ea968...). Remaining 2.
+- **28E directive (2026-12-30):** phases are dependency order, not calendar locks; all experiments end by
+  2027-01-02 17:47:58 UTC; the final 24 hours are for reproduction, writing and closeout.
 - **State after day 1:** E65 done: D is the only survivor (CPU-only: paid .805 / .816, reads .918 / .904, replies
   identical). E66 static: disk binds; 100 q/s needs <= 2.377 MB/request (D 3.597), 75 q/s needs <= 3.098; D passes 58
-  statically. E67 X and T1 done; Tall pending (compiled DP). Ledger 524 / 406 / 118.
+  statically. E67 X and T1 done (T1 is final: no rerun or rescoring); Tall sealed (03fb4cb), counting. Ledger 524 / 406 / 118.
 - **Day 1 also:** D band at 58 q/s on 46+8 passes 2,870/2,870 and the E56 certificate passes (amendment A2): 58 q/s is the
   highest verified grid point (simulated, analytical disk), pending the D replication. Nothing is running.
   Day-1 CI: 6baeb33 failed (a debug-only overflow in a test helper), corrective d1108ad green.

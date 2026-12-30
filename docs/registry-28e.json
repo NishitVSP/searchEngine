@@ -1,0 +1,250 @@
+{
+ "round": "28E",
+ "registered_utc": "2026-12-30T05:15Z",
+ "experiments_end_utc": "2027-01-02T17:47:58Z",
+ "hard_stop_utc": "2027-01-03T17:47:58Z",
+ "a1_run": 52684038337,
+ "coverage_audit": {
+  "a2_cells": 2870,
+  "billed": [
+   8
+  ],
+  "active_explicit": null,
+  "active_effective": [
+   7
+  ],
+  "excluded_from_ledger": true
+ },
+ "coverage_extension": {
+  "rows": [
+   {
+    "q": 58,
+    "hosts": 46,
+    "billed": 8
+   },
+   {
+    "q": 75,
+    "hosts": 48,
+    "billed": 10,
+    "only_if_static": true
+   },
+   {
+    "q": 100,
+    "hosts": 50,
+    "billed": 12,
+    "only_if_static": true
+   }
+  ],
+  "active": "billed and billed-1",
+  "views": [
+   "historical",
+   "matched"
+  ],
+  "placements": "C0 healthy, lost 0/10/23, static worst loss if distinct",
+  "ticks": 41,
+  "step": 0.05,
+  "seeds": [
+   49201,
+   49202,
+   49203,
+   49204,
+   49205
+  ],
+  "pass": "205/205 per state",
+  "inputs": "max absolute cohort median D MB over both jobs; max within-job cohort median D/B process ratio"
+ },
+ "burst_budget": {
+  "reproduce": {
+   "mb": 3.597444096,
+   "bounds": [
+    0,
+    196
+   ],
+   "limit": 1240
+  },
+  "ticks": {
+   "58": [
+    69.6,
+    70.6
+   ],
+   "75": [
+    90,
+    91
+   ],
+   "100": [
+    120,
+    121
+   ]
+  },
+  "seeds": [
+   49101,
+   49102,
+   49103,
+   49104,
+   49105
+  ],
+  "resolution_MB": 0.005,
+  "monotonicity_grid": 21
+ },
+ "E68": {
+  "pilot_gates": {
+   "lazy_avoidable_min": 0.15,
+   "near_fraction_min": 0.3,
+   "requests_with_near_min": 0.1
+  },
+  "arms_by_branch": {
+   "both": [
+    "B",
+    "D",
+    "F",
+    "W",
+    "L"
+   ],
+   "early": [
+    "B",
+    "D",
+    "F",
+    "W"
+   ],
+   "lazy": [
+    "B",
+    "D",
+    "Ld"
+   ],
+   "neither": []
+  },
+  "W": {
+   "low_water_bytes": 4096,
+   "target_ahead_bytes": 8192
+  },
+  "systems_gate": {
+   "read_max": 0.9,
+   "paid_max": 1.03,
+   "p99_max": 1.1,
+   "blocks": "ceil(2n/3)"
+  },
+  "W_gate": {
+   "load_p99_over_F_max": 0.9,
+   "read_over_F_max": 1.05
+  },
+  "lazy_gate": {
+   "read_over_parent_max": 0.95,
+   "paid_over_parent_max": 1.05,
+   "p99_over_parent_max": 1.1
+  },
+  "jobs": {
+   "screen": 3,
+   "confirmation": 4,
+   "cap": 4
+  }
+ },
+ "ladder": {
+  "q": [
+   60,
+   65,
+   70,
+   75,
+   80,
+   85,
+   90,
+   95
+  ],
+  "fleets": [
+   "48+10",
+   "50+12"
+  ],
+  "only_if": "100 fails on final inputs"
+ },
+ "forecasts": [
+  {
+   "id": "N02",
+   "path": "pilot.avoidable_fraction",
+   "lo": 0.05,
+   "hi": 0.4
+  },
+  {
+   "id": "N03",
+   "path": "pilot.near_fraction",
+   "lo": 0.3,
+   "hi": 0.98
+  },
+  {
+   "id": "N04",
+   "path": "pilot.requests_with_near",
+   "lo": 0.1,
+   "hi": 0.85
+  },
+  {
+   "id": "N05",
+   "path": "pilot.semantic_mismatches",
+   "lo": 0,
+   "hi": 0
+  },
+  {
+   "id": "N06",
+   "path": "screen.W.measure.read_over_B",
+   "lo": 0.69,
+   "hi": 0.95
+  },
+  {
+   "id": "N07",
+   "path": "screen.W.load.p99_over_F",
+   "lo": 0.68,
+   "hi": 1.15
+  },
+  {
+   "id": "N08",
+   "path": "screen.W.load.paid_over_B",
+   "lo": 0.72,
+   "hi": 1.03
+  },
+  {
+   "id": "N09",
+   "path": "screen.lazy.measure.read_over_parent",
+   "lo": 0.8,
+   "hi": 1.01
+  },
+  {
+   "id": "N10",
+   "path": "screen.lazy.load.p99_over_parent",
+   "lo": 0.85,
+   "hi": 1.35
+  },
+  {
+   "id": "N11",
+   "path": "screen.lazy.load.paid_over_parent",
+   "lo": 0.85,
+   "hi": 1.15
+  },
+  {
+   "id": "N12",
+   "path": "screen.max_reply_mismatches",
+   "lo": 0,
+   "hi": 0
+  },
+  {
+   "id": "N13",
+   "path": "confirmation.winner_worst_MB",
+   "lo": 2.55,
+   "hi": 3.3
+  },
+  {
+   "id": "N14",
+   "path": "confirmation.winner_read_ratio_drift",
+   "lo": 0,
+   "hi": 0.12
+  },
+  {
+   "id": "N15",
+   "path": "confirmed_D.band58.worst_total_s",
+   "lo": 0.32,
+   "hi": 0.98
+  },
+  {
+   "id": "N16",
+   "path": "confirmed_D.band58.worst_judge_s",
+   "lo": 0.16,
+   "hi": 0.2499
+  }
+ ]
+}
