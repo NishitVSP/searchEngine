@@ -102,21 +102,59 @@ def score(a):
     shutil.rmtree(inc)
 
 
-def enumerate_all(qq, cap=2):
-    """Reference: every balanced vector by direct merge (edits capped like the DP)."""
-    out = {}
+def enumerate_all(qq, cap=2, chunk=60000):
+    """Reference: every balanced vector by vectorized prefix selection (independent of the DP; edits capped like it)."""
+    import numpy as np
     sh = qq["shards"]
-    for ch in itertools.product(*[range(len(x)) for x in sh]):
-        acts = [sh[s][i] for s, i in enumerate(ch)]
-        if sum(x["delta"] for x in acts) != 0:
-            continue
-        m = min(cap, sum(x["edit"] for x in acts))
-        head = sorted(r for x in acts for r in x["rows"])[:K]
-        RT.need(len(head) == K, "short head")
-        order = sorted((e for _, e in head), key=lambda e: qq["V"][e])
-        r = next((i + 1 for i, e in enumerate(order) if e in qq["P"]), None)
-        b = "none" if r is None else (r if r <= J else "below")
-        out[(m, b)] = out.get((m, b), 0) + 1
+    rows = sorted({r for x in sh for a in x for r in a["rows"]})
+    idx = {r: i for i, r in enumerate(rows)}
+    n, S = len(rows), len(sh)
+    A = max(len(x) for x in sh)
+    hold = np.zeros((S, A, n), bool)
+    dl = np.zeros((S, A), np.int64)
+    ed = np.zeros((S, A), np.int64)
+    valid = np.zeros((S, A), bool)
+    for s, x in enumerate(sh):
+        for i, a in enumerate(x):
+            valid[s, i] = True
+            dl[s, i], ed[s, i] = a["delta"], a["edit"]
+            for r in a["rows"]:
+                hold[s, i, idx[r]] = True
+    cnt = hold.cumsum(2).astype(np.int32)
+    # all choice vectors (product over each shard's valid actions), balance 0
+    ch = np.zeros((1, 0), np.int8)
+    for s in range(S):
+        k = int(valid[s].sum())
+        ch = np.concatenate([np.repeat(ch, k, 0), np.tile(np.arange(k, dtype=np.int8), len(ch))[:, None]], 1)
+    bal = dl[np.arange(S)[None, :], ch].sum(1)
+    ch = ch[bal == 0]
+    owner = np.array([r[0][1] for r in rows])
+    V = [qq["V"][r[1]] for r in rows]
+    order = sorted(range(n), key=lambda i: V[i])
+    vpos = np.empty(n, np.int64)
+    vpos[order] = np.arange(n)
+    posrows = [i for i in order if rows[i][1] in qq["P"]]
+    out = {}
+    for c0 in range(0, len(ch), chunk):
+        c = ch[c0:c0 + chunk].astype(np.int64)
+        tot = np.zeros((len(c), n), np.int32)
+        for s in range(S):
+            tot += cnt[s][c[:, s]]
+        RT.need(bool((tot[:, -1] >= K).all()), "short head")
+        p = (tot >= K).argmax(1)
+        inh = hold[owner, c[:, owner], np.arange(n)[None, :]] & (np.arange(n)[None, :] <= p[:, None])
+        RT.need(bool((inh.sum(1) == K).all()), "head size")
+        rank = np.zeros(len(c), np.int64)
+        done = np.zeros(len(c), bool)
+        for i in posrows:
+            hit = inh[:, i] & ~done
+            if hit.any():
+                rank[hit] = 1 + inh[hit][:, vpos < vpos[i]].sum(1)
+                done |= hit
+        m = np.minimum(cap, ed[np.arange(S)[None, :], c].sum(1))
+        for mm, rk in zip(m.tolist(), rank.tolist()):
+            b = "none" if rk == 0 else (rk if rk <= J else "below")
+            out[(mm, b)] = out.get((mm, b), 0) + 1
     return out
 
 
@@ -183,12 +221,60 @@ def count(a):
     print(json.dumps(out, indent=1))
 
 
+def t11(a):
+    """E67-A2 T11: per query R_m = max RR@10 over vectors with at most m receivers (m = 0..7, edits capped at 8);
+    share = sum(R1 - R0) / sum(R7 - R0) with a whole-query bootstrap (undefined resamples counted)."""
+    import numpy as np
+    import e48_eval as E
+    t = TT.T(a)
+    z = scores(a)
+    P = RT.positives("t2ktrain", t.qids)
+    union = json.loads((Path(a.work) / "tall-union.json").read_text())
+    Rm, minm, agree = [], [], 0
+    for qi, q in enumerate(t.qids):
+        keep = {int(e) for e in union[q]}
+        V0, _ = query(t, qi)
+        V = {e: ((-z[(q, str(e))], L) if e in keep else (float("inf"), L)) for acts in V0["shards"] for x in acts for L, e in x["rows"]}
+        qq, _ = query(t, qi, V, P[q])
+        h8 = DP.histogram(qq, edit_cap=8)
+        h2 = {}
+        for (m, b), w in h8.items():
+            h2[(min(m, 2), b)] = h2.get((min(m, 2), b), 0) + w
+        agree += int(h2 == DP.histogram(qq, edit_cap=2))
+        best = [0] * 9
+        for (m, b), w in h8.items():
+            if w and isinstance(b, int):
+                best[m] = max(best[m], 2520 // b)
+        r = np.maximum.accumulate(np.array(best[:8], float)) / 2520
+        Rm.append(r)
+        top = r[-1]
+        minm.append(int(np.argmax(r >= top - 1e-12)))
+    qs = sorted(range(len(Rm)), key=lambda i: t.qids[i])
+    R = np.array([Rm[i] for i in qs])
+    RT.need(bool((np.diff(R, axis=1) >= -1e-15).all()), "cumulative maxima not monotone")
+    num, den = (R[:, 1] - R[:, 0]), (R[:, 7] - R[:, 0])
+    idx = E.xs_indices(48051, 20000, len(qs)).reshape(20000, len(qs))
+    bn, bd = num[idx].sum(1), den[idx].sum(1)
+    undefined = int((bd == 0).sum())
+    ratios = bn[bd > 0] / bd[bd > 0]
+    share = float(num.sum() / den.sum()) if den.sum() > 0 else None
+    pct = E.pct(ratios) if len(ratios) else None
+    out = {"queries": len(qs), "mean_R_m": [float(x) for x in R.mean(0)], "gain_vs_R0": [float(x) for x in (R - R[:, :1]).mean(0)],
+           "share_one": share, "share_one_pct": pct, "undefined_resamples": undefined,
+           "min_m_attaining_best": {str(k): int(v) for k, v in zip(*np.unique(np.array(minm), return_counts=True))},
+           "cap2_consistency_queries": agree,
+           "claim_one_range_captures_most": bool(share is not None and share >= .80 and pct is not None and pct[1] >= .75 and undefined == 0),
+           "forecast": {"T11": share}}
+    Path(a.out).write_text(json.dumps(out, indent=1) + "\n", newline="\n")
+    print(json.dumps(out, indent=1))
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("phase", choices=["seal", "score", "count"])
+    ap.add_argument("phase", choices=["seal", "score", "count", "t11"])
     ap.add_argument("--w28c", required=True)
     ap.add_argument("--work", required=True)
     ap.add_argument("--x-work", dest="x_work")
     ap.add_argument("--out")
     a = ap.parse_args()
-    {"seal": seal, "score": score, "count": count}[a.phase](a)
+    {"seal": seal, "score": score, "count": count, "t11": t11}[a.phase](a)

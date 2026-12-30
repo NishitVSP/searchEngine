@@ -1,0 +1,53 @@
+{
+ "queries": 1600,
+ "vectors": 985518750,
+ "max_vectors_per_query": 616227,
+ "B_mrr": 0.3414176587301587,
+ "Tall_best_mrr": 0.34935739087301587,
+ "Tall_uniform_mrr": 0.3400474779882316,
+ "Tall_best_minus_B": {
+  "mean": 0.007939732142857142,
+  "pct": [
+   0.004822916666666666,
+   0.005255456349206349,
+   0.01095907738095238,
+   0.011616815476190477
+  ]
+ },
+ "Tall_uniform_minus_B": {
+  "mean": -0.0013701807419271722,
+  "pct": [
+   -0.00312623237036169,
+   -0.0028309887599301496,
+   5.418542569771947e-05,
+   0.0003111442574108375
+  ]
+ },
+ "queries_Tall_oracle_beats_B": 49,
+ "Tall_additional_positive_bearing": 18,
+ "share_of_oracle_gain_from_B_positive": 0.3843750976165933,
+ "vector_shares": {
+  "beat": 0.008283897186126595,
+  "lose": 0.009741503142380599
+ },
+ "T1_subset_vs_direct_mismatch_queries": 0,
+ "full_enumeration_checks": [
+  {
+   "query_ordinal": 0,
+   "vectors": 616227,
+   "equal": true
+  },
+  {
+   "query_ordinal": 1,
+   "vectors": 616227,
+   "equal": true
+  }
+ ],
+ "reference_histogram_differences": 0,
+ "forecasts": {
+  "E67-F05": 0.007939732142857142,
+  "E67-F06": -0.0013701807419271722,
+  "E67-F08": 49,
+  "E67-F10": 0
+ }
+}
