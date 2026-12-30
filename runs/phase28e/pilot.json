@@ -1,0 +1,53 @@
+{
+ "binary_sha256": "ff0fe518ccd9d3e1ae5fc859df48f122d8fe883da8f975b6be0f5927db45f1f4",
+ "shards": 14,
+ "queries": 1600,
+ "requests": 22400,
+ "path": "R3 U Q+3 (q.route, budgets-q3), e31_request arm U, no manifest; untimed trace",
+ "lazy": {
+  "inits_multi": [
+   1051105,
+   2063
+  ],
+  "initially_nonessential": [
+   554411,
+   726
+  ],
+  "avoidable": [
+   188144,
+   272
+  ],
+  "later_demanded": [
+   366267,
+   454
+  ],
+  "avoidable_fraction": 0.1789040305060541,
+  "avoidable_fraction_first": 0.17899638951389252,
+  "avoidable_fraction_retry": 0.13184682501211828
+ },
+ "refill_F": {
+  "non_initial_positive_refills": 0,
+  "near": 0,
+  "requests": 22400,
+  "requests_with_near": 0,
+  "near_fraction": null,
+  "requests_with_near_fraction": 0.0,
+  "note": "zero denominator: on the 631K-page v1 shards F's 8 KiB range-clamped head covers every visited range's span, so no refill fires"
+ },
+ "semantic_mismatches": {
+  "D-plain": 0,
+  "D-trace": 0,
+  "F-trace": 0
+ },
+ "unproven": 0,
+ "branch": {
+  "lazy_eligible": true,
+  "early_eligible": false,
+  "early_reason": "zero denominator fails eligibility (registered rule)",
+  "arms": [
+   "B",
+   "D",
+   "Ld"
+  ]
+ }
+}

@@ -698,6 +698,26 @@ enum Cmd {
         route_model: Option<PathBuf>,
     },
     /// E58: check private, captured E38 wire replies with the reference route and exact search.
+    /// 28E E68 pilot: serve every request of a query file through the U request path (arm U, original routes and
+    /// budgets, no manifest), write one reply digest per ordinal, and print the resolved plan with trace counters.
+    E68Pilot {
+        #[arg(long)]
+        index: PathBuf,
+        #[arg(long)]
+        queries: PathBuf,
+        #[arg(long)]
+        route: PathBuf,
+        #[arg(long)]
+        budgets: PathBuf,
+        #[arg(long, default_value_t = 64)]
+        ranges: u32,
+        #[arg(long, default_value_t = 4)]
+        m: usize,
+        #[arg(long, default_value_t = 160)]
+        k: usize,
+        #[arg(long)]
+        out: PathBuf,
+    },
     /// 28D E65: check every list's payload length against the next list's start (metadata only).
     E65Lists {
         #[arg(long)]
@@ -2760,6 +2780,32 @@ fn main() -> Result<()> {
                 writeln!(out, "{reply}")?;
                 out.flush()?;
             }
+        }
+        Cmd::E68Pilot {
+            index,
+            queries,
+            route,
+            budgets,
+            ranges,
+            m,
+            k,
+            out,
+        } => {
+            use se::e31::{Arm, Opts, Phases};
+            let mut ix = Index::open(&index)?;
+            ix.opts.floor = true;
+            let reqs = e31_reqs(&ix, &queries, &route, 4, Some(&budgets), ranges, false)?;
+            let o = Opts { m, k, nranges: ranges };
+            let mut w = BufWriter::new(File::create(&out)?);
+            let mut retried = 0u64;
+            for (i, r) in reqs.iter().enumerate() {
+                let mut ph = Phases::default();
+                let rep = ix.e31_request(&r.q, Arm::U, &r.route, r.budget, o, false, None, false, &mut ph)?;
+                retried += rep.retried as u64;
+                writeln!(w, "{}\t{:016x}\t{}\t{}", i, rep.digest, rep.retried as u8, rep.proof_ok as u8)?;
+            }
+            w.flush()?;
+            println!("{}", serde_json::json!({"requests": reqs.len(), "retried": retried, "plan": se::e65::plan_json()}));
         }
         Cmd::E65Lists { index } => {
             let ix = Index::open(&index)?;

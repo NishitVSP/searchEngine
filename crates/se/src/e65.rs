@@ -20,6 +20,8 @@ pub enum Mode {
     D,
     /// D with 8 KiB windows.
     F,
+    /// 28E E68: F with an early low-water refill (refill when <= 4 KiB of requested bytes remain; target off + 8 KiB).
+    W,
 }
 
 impl Mode {
@@ -31,6 +33,7 @@ impl Mode {
             Some("R") => Ok(Mode::R),
             Some("D") => Ok(Mode::D),
             Some("F") => Ok(Mode::F),
+            Some("W") => Ok(Mode::W),
             Some(x) => Err(format!("unknown SE_E65_MODE {x:?}")),
         }
     }
@@ -40,14 +43,18 @@ impl Mode {
     }
     /// Hints stop at the routed range's last possible block; ranged cursors start at their first block.
     pub fn ranged(self) -> bool {
-        matches!(self, Mode::D | Mode::F)
+        matches!(self, Mode::D | Mode::F | Mode::W)
+    }
+    /// E68 W: refill early, when at most this many requested bytes remain ahead of the decode offset.
+    pub fn low_water(self) -> Option<usize> {
+        (self == Mode::W).then_some(4096)
     }
     pub fn random(self) -> bool {
         self == Mode::R
     }
     /// Hint window in bytes given the configured lookahead (`SE_LOOKAHEAD_KB`).
     pub fn window(self, configured: usize) -> usize {
-        if self == Mode::F && configured > 0 {
+        if matches!(self, Mode::F | Mode::W) && configured > 0 {
             8192
         } else {
             configured
@@ -128,6 +135,90 @@ pub fn note_start(direct: bool, block: u32) {
     TRACE.start_block_sum.fetch_add(block as u64, Relaxed);
 }
 
+/// 28E E68 pilot counters (untimed trace only): per pass (0 = first, 1 = retry) the multi-block range-cursor
+/// initializations, those initially nonessential, and of those the ones never probed by a completion `next_geq`
+/// (avoidable) or probed later (demanded); F's non-initial refills and the near-boundary ones; requests with one.
+pub struct E68 {
+    pub inits_multi: [AtomicU64; 2],
+    pub noness_multi: [AtomicU64; 2],
+    pub avoidable: [AtomicU64; 2],
+    pub demanded: [AtomicU64; 2],
+    pub refills: AtomicU64,
+    pub near: AtomicU64,
+    pub requests: AtomicU64,
+    pub requests_near: AtomicU64,
+}
+
+#[allow(clippy::declare_interior_mutable_const)]
+const Z: AtomicU64 = AtomicU64::new(0);
+pub static E68T: E68 = E68 {
+    inits_multi: [Z, Z],
+    noness_multi: [Z, Z],
+    avoidable: [Z, Z],
+    demanded: [Z, Z],
+    refills: Z,
+    near: Z,
+    requests: Z,
+    requests_near: Z,
+};
+static PASS: AtomicU64 = AtomicU64::new(0);
+thread_local! {
+    static NEAR: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+}
+
+pub fn e68_pass(p: u64) {
+    PASS.store(p.min(1), Relaxed);
+}
+
+pub fn e68_request_begin() {
+    NEAR.with(|n| n.set(false));
+}
+
+pub fn e68_request_end() {
+    E68T.requests.fetch_add(1, Relaxed);
+    if NEAR.with(|n| n.get()) {
+        E68T.requests_near.fetch_add(1, Relaxed);
+    }
+}
+
+/// One visited range: per sorted cursor whether it is multi-block and whether a completion probe reached it;
+/// `ne0` = the initial nonessential prefix at range entry.
+pub fn e68_range(multi: &[bool], ne0: usize, probed: &[bool]) {
+    let p = PASS.load(Relaxed) as usize;
+    for (i, &m) in multi.iter().enumerate() {
+        if !m {
+            continue;
+        }
+        E68T.inits_multi[p].fetch_add(1, Relaxed);
+        if i < ne0 {
+            E68T.noness_multi[p].fetch_add(1, Relaxed);
+            if probed[i] {
+                E68T.demanded[p].fetch_add(1, Relaxed);
+            } else {
+                E68T.avoidable[p].fetch_add(1, Relaxed);
+            }
+        }
+    }
+}
+
+/// A non-initial positive-length refill hint: near-boundary when the decode offset lies in [old_ahead - 255, old_ahead]
+/// after a nonempty earlier span.
+pub fn e68_refill(off: usize, old_ahead: usize) {
+    E68T.refills.fetch_add(1, Relaxed);
+    if old_ahead > 0 && off <= old_ahead && off + 255 >= old_ahead {
+        E68T.near.fetch_add(1, Relaxed);
+        NEAR.with(|n| n.set(true));
+    }
+}
+
+fn e68_json() -> serde_json::Value {
+    let t = &E68T;
+    let a = |x: &[AtomicU64; 2]| [x[0].load(Relaxed), x[1].load(Relaxed)];
+    serde_json::json!({"inits_multi": a(&t.inits_multi), "noness_multi": a(&t.noness_multi), "avoidable": a(&t.avoidable),
+        "demanded": a(&t.demanded), "refills": t.refills.load(Relaxed), "near": t.near.load(Relaxed),
+        "requests": t.requests.load(Relaxed), "requests_near": t.requests_near.load(Relaxed)})
+}
+
 /// The resolved plan, logged in the server summary (checked against the requested mode by the accounting).
 pub fn plan_json() -> serde_json::Value {
     let la = crate::postings::lookahead_bytes();
@@ -143,7 +234,7 @@ pub fn plan_json() -> serde_json::Value {
             "overrun_hints": t.overrun_hints.load(Relaxed), "overrun_bytes": t.overrun_bytes.load(Relaxed),
             "errors": t.errors.load(Relaxed), "single_hints": t.single_hints.load(Relaxed),
             "direct_starts": t.direct_starts.load(Relaxed), "block0_starts": t.block0_starts.load(Relaxed),
-            "start_block_sum": t.start_block_sum.load(Relaxed)}) } else { serde_json::Value::Null },
+            "start_block_sum": t.start_block_sum.load(Relaxed), "e68": e68_json()}) } else { serde_json::Value::Null },
     })
 }
 
@@ -325,6 +416,10 @@ mod tests {
         assert_eq!(super::Mode::parse(None).unwrap(), super::Mode::B);
         assert_eq!(super::Mode::parse(Some("D")).unwrap(), super::Mode::D);
         assert!(super::Mode::parse(Some("P")).is_err());
+        assert_eq!(super::Mode::parse(Some("W")).unwrap(), super::Mode::W);
+        assert_eq!(super::Mode::W.window(32768), 8192);
+        assert_eq!(super::Mode::W.low_water(), Some(4096));
+        assert_eq!(super::Mode::F.low_water(), None);
         assert!(super::Mode::parse(Some("lookahead")).is_err());
         assert_eq!(super::Mode::F.window(32768), 8192);
         assert_eq!(super::Mode::D.window(32768), 32768);

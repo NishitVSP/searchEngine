@@ -577,6 +577,10 @@ fn maxscore_cert_into(
     while ne < n && ub[ne] <= theta {
         ne += 1;
     }
+    // 28E E68 pilot (untimed trace only): which initially nonessential multi-block cursors a completion probe reaches
+    let trace = crate::e65::tracing();
+    let ne0 = ne;
+    let mut probed = if trace { vec![false; n] } else { Vec::new() };
     let mut cur = cursors[ne.min(n - 1)..]
         .iter()
         .map(|c| c.doc)
@@ -612,6 +616,9 @@ fn maxscore_cert_into(
                     break;
                 }
                 i -= 1;
+                if trace {
+                    probed[i] = true;
+                }
                 let c = &mut cursors[i];
                 c.next_geq(cur);
                 bound -= bm[i];
@@ -632,5 +639,9 @@ fn maxscore_cert_into(
             }
         }
         cur = next;
+    }
+    if trace {
+        let multi: Vec<bool> = cursors.iter().map(|c| c.is_multi()).collect();
+        crate::e65::e68_range(&multi, ne0, &probed);
     }
 }

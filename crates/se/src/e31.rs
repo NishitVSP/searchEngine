@@ -444,6 +444,11 @@ impl Index {
                 (l, f, d, Some(ub))
             }
         };
+        let tr = crate::e65::tracing();
+        if tr {
+            crate::e65::e68_request_begin();
+            crate::e65::e68_pass(0);
+        }
         self.prefetch_heads(&lists, nr, &domain);
         let floor = self.floor_of(m, offs.into_iter());
         let pass = |fl: u32, st: &mut QueryStats| match &ub {
@@ -461,6 +466,9 @@ impl Index {
         rep.proof_ok = rep.proof_first;
         if !rep.proof_first && arm != Arm::V {
             // E23 hybrid: rerun the same domain with no starting floor; the full reply is replaced, both passes charged
+            if tr {
+                crate::e65::e68_pass(1);
+            }
             let (top, c) = pass(0, &mut st);
             hits = top.into_sorted();
             certs = c;
@@ -476,6 +484,9 @@ impl Index {
         rep.certs = certs;
         rep.domain = domain;
         rep.digest = reply_digest(&rep.domain, &rep.hits, &rep.certs);
+        if tr {
+            crate::e65::e68_request_end();
+        }
         if arm == Arm::E {
             use crate::e42::Nomination as Nm;
             ck.lap(&mut ph.reply);

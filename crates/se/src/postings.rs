@@ -381,6 +381,8 @@ pub struct Cursor<'a> {
     lim: usize,
     /// E65: refill window in bytes (SE_LOOKAHEAD_KB; F: 8 KiB).
     win: usize,
+    /// E68 trace: a block was already decoded (later hints are refills).
+    decoded: bool,
 }
 
 impl<'a> Cursor<'a> {
@@ -400,6 +402,7 @@ impl<'a> Cursor<'a> {
             ahead: 0,
             lim: list.hint_lim(),
             win: crate::e65::mode().window(lookahead_bytes()),
+            decoded: false,
         };
         c.decode(0);
         c.doc = c.docs[0];
@@ -448,6 +451,7 @@ impl<'a> Cursor<'a> {
             ahead,
             lim,
             win,
+            decoded: false,
         };
         c.decode(a);
         while c.docs[c.pos] < lo {
@@ -462,6 +466,11 @@ impl<'a> Cursor<'a> {
 
     pub fn df(&self) -> u32 {
         self.list.df
+    }
+
+    /// E68 trace: a multi-block list (single-block lists keep their eager decoder).
+    pub fn is_multi(&self) -> bool {
+        !self.list.single()
     }
 
     #[inline]
@@ -497,12 +506,30 @@ impl<'a> Cursor<'a> {
             };
             data = &self.list.data[off..];
             let la = self.win;
-            if la > 0 && off + 256 > self.ahead {
+            if let Some(low) = crate::e65::mode().low_water() {
+                // 28E E68 W: refill when the requested span ahead of this decode has <= `low` bytes left (or none);
+                // target `off + la`, never re-requesting covered bytes and never past the routed range's last block
+                let remaining = self.ahead.saturating_sub(off);
+                if la > 0 && off < self.lim && (off >= self.ahead || remaining <= low) {
+                    let from = off.max(self.ahead);
+                    let end = off.saturating_add(la).min(self.lim);
+                    if from < end {
+                        if self.decoded && crate::e65::tracing() {
+                            crate::e65::e68_refill(off, self.ahead);
+                        }
+                        self.list.hint(from, end);
+                        self.ahead = end;
+                    }
+                }
+            } else if la > 0 && off + 256 > self.ahead {
                 let end = (off + la).min(self.lim);
                 if crate::e65::mode().ranged() {
                     // D/F: never re-request covered bytes, nothing past the routed range's last block
                     let from = off.max(self.ahead);
                     if end > from {
+                        if self.decoded && crate::e65::tracing() {
+                            crate::e65::e68_refill(off, self.ahead);
+                        }
                         self.list.hint(from, end);
                     }
                     self.ahead = self.ahead.max(end);
@@ -545,6 +572,7 @@ impl<'a> Cursor<'a> {
         self.len = n;
         self.block = b;
         self.pos = 0;
+        self.decoded = true;
         if self.shallow < b {
             self.shallow = b;
         }
