@@ -24,6 +24,18 @@
    "issue": "after the Tall seal (03fb4cb) only the reference enumerator in e67_tall.py was vectorized (the counted path and e67_dp.py are unchanged)",
    "fix": "disclosed",
    "outcome_seen": false
+  },
+  {
+   "what": "A1 (job 2, run 52684038337, source 03fb4cb)",
+   "issue": "runner CPU AMD EPYC 9V45 (job 1 ran on 9V74)",
+   "fix": "disclosed; ratios are within-job",
+   "outcome_seen": true
+  },
+  {
+   "what": "job-3 runner, after registration 2759f1c and before dispatch",
+   "issue": "the cell loop read its rows from stdin, which the cell commands inherit",
+   "fix": "rows moved to fd 3; checked locally with a stdin-reading child (6 blocks x 3 cells per cohort)",
+   "outcome_seen": false
   }
  ]
 }

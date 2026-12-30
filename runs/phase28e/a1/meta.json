@@ -1,0 +1,77 @@
+{
+ "docs": 104938071,
+ "range_len": 1639658,
+ "ranges": 64,
+ "last_range_docs": 1639617,
+ "model_sha256": "b041816971bcb607579b687b261f9fb37cc9eab05763d6071ff900b313ca3bf5",
+ "model_fnv64": "7f75aef7eec26979",
+ "model_bytes": 90998,
+ "common": {
+  "measure": {
+   "policy_thread_ms": 0.211843062,
+   "policy_process_ms": 0.212114474,
+   "stem_ms": 0.04999999999999999,
+   "common_ms": 0.26184306199999996,
+   "stem_diffs_s": [
+    0.02999999999999997,
+    0.04999999999999999,
+    0.07
+   ]
+  },
+  "load": {
+   "policy_thread_ms": 0.211418264,
+   "policy_process_ms": 0.2117236205,
+   "stem_ms": 0.024999999999999994,
+   "common_ms": 0.236418264,
+   "stem_diffs_s": [
+    0.03999999999999998,
+    0.11000000000000004,
+    0.04999999999999999
+   ]
+  }
+ },
+ "design": {
+  "pattern": null,
+  "measure": [
+   [
+    "B",
+    "D"
+   ],
+   [
+    "D",
+    "B"
+   ],
+   [
+    "B",
+    "D"
+   ],
+   [
+    "D",
+    "B"
+   ],
+   [
+    "B",
+    "D"
+   ]
+  ],
+  "load": [
+   [
+    "B",
+    "D"
+   ],
+   [
+    "D",
+    "B"
+   ]
+  ],
+  "cells": 14,
+  "blocks_per_cohort": {
+   "measure": 5,
+   "load": 2
+  }
+ },
+ "arms": [
+  "B",
+  "D"
+ ]
+}

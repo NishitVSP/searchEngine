@@ -34,3 +34,6 @@
   `E65_REG=docs/registry-28d-a1.json python3 python/e65_account.py summarize <root>`, apply the A1 predicate; then
   dispatch job 3: `gh workflow run e68-served.yml --ref main -f registry=docs/registry-28e-job3.json`; then the coverage
   extension at 58 on the conservative replicated inputs.
+- 05:50 A1 complete: D replicated. Job 2 paid .842/.812, reads .908/.902, p99 .943/.921 (measure/load); lower paid CPU
+  in 5/5 and 2/2 blocks; 0 violations over 18,000 responses. Conservative inputs over both jobs: 3.5974 MB (job 1 load),
+  process ratio .8372 (job 2 measure). runs/phase28e/a1-replication.json.

@@ -43,7 +43,7 @@ trace)
   ;;
 measure|load)
   coh=$1; j=0
-  while read -r row; do
+  while read -r row <&3; do   # rows on fd 3: the cell commands cannot consume them
     j=$((j+1))
     for mode in $row; do
       tag=$coh-$j-$mode
@@ -56,7 +56,7 @@ measure|load)
         --setenv=SE_E65_MODE="$envm" bash "$PWD/scripts/e68-runner.sh" cell "$tag" "$mode" "$coh"
       python3 python/e68_account.py cell "$R" "$W/private" "$tag" "$mode"
     done
-  done < <(rows "$coh")
+  done 3< <(rows "$coh")
   ;;
 audit)
   # the original unoptimized R3 (no SE_E65_MODE) verifies one full capture per mode and cohort
