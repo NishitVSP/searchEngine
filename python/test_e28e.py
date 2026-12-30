@@ -174,10 +174,48 @@ def mutations_reporting():
     return caught
 
 
+def job3_recomputed():
+    """Job 3 recomputed from its 36 cell files with the job-3 design; the published ratios, gates and lazy gate match;
+    an injected reply mismatch in one audit makes the job invalid."""
+    old = os.environ.get("E65_REG")
+    os.environ["E65_REG"] = "docs/registry-28e-job3.json"
+    try:
+        import e65_account as A
+        import e68_account as L
+        meta = json.loads((P / "job3/meta.json").read_text())
+        cells = {f.stem: json.loads(f.read_text()) for f in (P / "job3").glob("*-*-*.json") if f.stem.split("-")[0] in ("measure", "load")}
+        audits = {f"audit-{c}-{m}": json.loads((P / f"job3/audit-{c}-{m}.json").read_text()) for c in ("measure", "load") for m in ("B", "D", "Ld")}
+        need(len(cells) == 36, f"job-3 cells {len(cells)}")
+        r = A.evaluate(meta, cells, audits)
+        r["lazy_gate"] = L.lazy_gate(r)
+        pub = json.loads((P / "job3/e65.json").read_text())
+        same = all(abs(r["cohorts"][c][m]["ratio"][k] - pub["cohorts"][c][m]["ratio"][k]) < 1e-12 for c in ("measure", "load") for m in ("D", "Ld") for k in A.METRICS)
+        need(same and r["correctness"]["violations"] == 0 and not r["invalid"], "job-3 comparison recomputed")
+        need(r["gates"]["Ld"]["systems_survivor"] == pub["gates"]["Ld"]["systems_survivor"] and r["lazy_gate"]["pass"] == pub["lazy_gate"]["pass"] is False, "job-3 gates")
+        bad = copy.deepcopy(audits); bad["audit-load-Ld"]["mismatches"] = 1
+        rb = A.evaluate(meta, cells, bad)
+        need(rb["correctness"]["violations"] > 0 or rb["invalid"], "injected reply mismatch accepted")
+    finally:
+        os.environ.pop("E65_REG") if old is None else os.environ.__setitem__("E65_REG", old)
+    return 1
+
+
+def static_recheck():
+    """The fleet table's static rows recomputed; a zeroed repair charge changes the break-even and is refused."""
+    import e66_capacity as C
+    fl = json.loads((P / "fleet.json").read_text())
+    row = fl["rows"]["milestone"]["stress"]["nominal"]
+    be = C.break_even(48, 75, C.REPAIR_Q3)["break_even_MB"]
+    need(abs(be - row["break_even_MB"]) < 1e-9, "75 break-even recomputed")
+    zero = C.break_even(48, 75, 0.0)["break_even_MB"]
+    need(abs(zero - row["break_even_MB"]) > 1e-3, "zeroed repair charge not detected")
+    return 1
+
+
 def test():
     a1_recomputed()
     need(t1_sum() == 200, "T1 sum cases")
-    return predicate() + pilot() + 1 + mutations_reporting()
+    return predicate() + pilot() + 1 + mutations_reporting() + job3_recomputed() + static_recheck()
 
 
 if __name__ == "__main__":

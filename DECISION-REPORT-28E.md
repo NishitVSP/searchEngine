@@ -36,7 +36,21 @@ All 2,870 archived A2 cells have billed = 8 and no explicit active count, so `e3
 judges**: C0 and spread, healthy and lost 0/10/23, both CPU views. No cell had 8 active judges; none tested the static
 worst loss (host 13 of 46). A2 stands as recorded with that literal coverage; spread earns no deployment credit.
 
-*(Coverage extension, burst budget, job 3, the fleet table and the ladder are added below as they complete.)*
+## Burst budget (analytical E56 extension; the original e56_disk stays the oracle)
+
+The parameterized extension (`python/e28e_burst.py`) reproduces the A2 certificate exactly (D at 3.597444096 MB, 58 q/s,
+lower bounds 0–196 against 1,240) and the 27C control (3.89 MB: 2 of 5 seeds excluding C0 lost 0). The original
+`e56_disk` hard-codes 46 hosts, so it validates the extension only at 46 hosts.
+
+| Row | E56 at D's 3.597 MB (upper tick, all states) | Largest MB the test permits (healthy / worst loss) | Static break-even | Engineering target | Cut needed |
+|---|---|---:|---:|---:|---:|
+| 58 q/s, 46+8 | 0/5 seeds exclude (late-parent lower bounds ≤ 254 vs limits ≥ 1,240) | 3.992 / **3.801** (loss 13) | 3.821 | 3.801 (E56) | none |
+| 75 q/s, 48+10 | 5/5 exclude in every state | 3.289 / 3.125 (loss 0) | **3.098** | 3.098 (static) | **13.9%** |
+| 100 q/s, 50+12 | 5/5 exclude in every state | 2.555 / 2.422 (loss 26) | **2.377** | 2.377 (static) | **33.9%** |
+
+The exclusion predicate is monotone on every 21-point grid, so the bisection (to < .005 MB) is valid. Passing E56 is
+necessary only; it is not a latency guarantee.
+
 
 ## E67 Tall · the attainable gain of moving ranges (training 1,600, offline oracle, no speed credit)
 
@@ -81,7 +95,33 @@ dispatch: Ld equals B on all 22,400 requests (traced and untraced); a skipped-se
 off-by-one mutant 14,262; 555,119 cursors were deferred, 188,402 never materialized, 29,271 head hints skipped; a seeded
 op-trace test (≥ 600 cases, three codecs) checks deferred = eager cursor under every probe sequence.
 
-*(Job-3 results follow when the run is ingested.)*
+**Job 3** ([52690020082](https://github.com/NishitVSP/searchEngine/actions/runs/52690020082), source 1aa6d31, Intel Xeon
+6975P-C; B, D, Ld in the registered Williams order, 6 blocks per cohort, 36 cells, 54,000 timed responses): 0 capture,
+audit or retry mismatches, no invalid cell.
+
+| Within-block median | Reads / B | Paid CPU / B | p99 / B | Blocks with lower reads | Reads / D | Paid / D | p99 / D |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| D measure | .92099 | .76024 | .93432 | 6/6 | | | |
+| D load | .91620 | .74407 | .94563 | 6/6 | | | |
+| **Ld measure** | **.87598** | .75334 | .90755 | 6/6 | .95852 | .99403 | .98443 |
+| **Ld load** | **.88225** | .74015 | .91169 | 6/6 | .96342 | .99424 | .96096 |
+
+- **Ld is a systems survivor against B** (reads ≤ .90, paid ≤ 1.03, p99 ≤ 1.10, lower reads in ≥ 4 of 6 blocks, both
+  cohorts). It is the first systems survivor of 28D–28E, on one job only.
+- **Ld fails its registered mechanism gate against D** (reads ≤ .95 in each cohort): .959 and .963. Lazy opening lowers
+  reads in all 12 blocks, by about 4%, with unchanged CPU (.994) and a slightly lower tail; that is below the bar we set.
+- **Job 4 is conserved.** Eligibility needs the systems and mechanism gates and the 75 (or 100) static and E56 checks on
+  actual inputs; Ld fails the mechanism gate, and its bytes (6.93 MB on this runner; 3.47 MB if scaled to jobs 1–2's
+  storage) exceed 75's 3.098 MB. Ld stays a provisional, unreplicated systems survivor. No replacement candidate.
+- **D replicates a third time** (reads .92, paid CPU .74–.76, p99 .93–.95).
+
+**Absolute bytes depend on the runner's storage stack.** Job 3's root filesystem was `/dev/mapper/cow-root`
+(device-mapper copy-on-write) on an Intel Xeon; jobs 1–2 ran on `/dev/root` on AMD EPYC. The same 1,000 B requests read
+7.83 GB instead of 3.79 GB (2.07×); D read 7.22 MB per request against 3.60. The block-device readahead was not
+recorded, so the mechanism is not proven; within-job ratios are unaffected. The registered frontier input stays the
+maximum over jobs 1–2 (3.597 MB). On job 3's bytes the fleet fails static disk at every row, including 50 q/s on 46+8
+(9.75 GB/s; `runs/phase28e/fleet-storage-sensitivity.json`). **Every disk-bound claim below assumes storage that reads
+like jobs 1–2's; that is the largest unverified assumption in the projection.**
 
 ## Related work and what is new here
 
