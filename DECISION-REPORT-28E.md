@@ -52,6 +52,30 @@ The exclusion predicate is monotone on every 21-point grid, so the bisection (to
 necessary only; it is not a latency guarantee.
 
 
+## Fleet, price and limits (analytical static stage; conservative replicated D inputs)
+
+Inputs: 3.597444096 MB first-wave reads per shard request and process ratio .83719 (A1); 40% cache; 6 GB/s per host;
+two replicas; R3 unchanged (frozen E21-Q+3, E31 U, m = 4, depth 160, E13g judge). Bills are the 27A marginal quotes per
+30 days; dollars per million searches = bill / (2.592 × q).
+
+| q/s | Fleet | Bill / 30 days | $ per million | q/s per $1,000 | Peak misses/s | Hottest-host disk (worst loss) | Break-even MB | Static CPU max | Static |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|---|
+| 50 | 46+8 | $26,998.11 | 208.32 | 1.852 | 61.0 | 4.88 GB/s (loss 13, owner 23) | 4.429 | .456 | pass |
+| 58 | 46+8 | $26,998.11 | 179.59 | 2.148 | 70.6 | 5.65 GB/s (loss 13, owner 23) | 3.821 | .528 | pass |
+| 75 | 48+10 | $28,334.43 | 145.75 | 2.647 | 91.0 | **6.95 GB/s** (loss 0, owner 24) | 3.098 | .649 | **fail** |
+| 100 | 50+12 | $29,670.75 | 114.47 | 3.370 | 121.0 | **9.03 GB/s** (loss 26, owner 1) | 2.377 | .842 | **fail** |
+
+Stress rows (static only; hottest-host GB/s and break-even MB): at **58** a 30% cache (6.58 GB/s, 3.28 MB), 4.5 GB/s
+disks (2.86 MB) and the joint stress (6.66 GB/s, 2.41 MB) all fail; doubled repair bytes pass (5.72 GB/s, 3.78 MB). At
+**50** a 30% cache passes (5.68 GB/s) but 4.5 GB/s disks fail (3.31 MB). The no-GPU-transfer row changes judge
+latency only (no disk term); it is covered by the judge guard, not here. Explicit disk-queue sensitivity is not added
+to the completion-time replay (no double charge).
+
+**Why 75 and 100 fail.** Physical reads at the hottest index host, not CPU (.65 / .84) and not judges (10 billed pass
+the 25A J1 guard at 75; 12 at 100). At 75 the binding state is index host 0 lost with owner 24 at the upper tick: D
+must read 13.9% fewer bytes per shard request (3.597 → 3.098 MB). At 100 it is host 26 lost, owner 1: 33.9% fewer
+(→ 2.377 MB). Ld's job-3 ratio (−4.1% vs D) covers neither. On job 3's storage stack every row fails, 50 included.
+
 ## E67 Tall · the attainable gain of moving ranges (training 1,600, offline oracle, no speed credit)
 
 Tall = every balanced action vector that moves at most one range in or out of each shard (up to 616,227 vectors per
