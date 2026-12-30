@@ -122,6 +122,20 @@ not rare bursts. Adding hosts helps slowly: at D's bytes the static disk check f
 q/s ($32,005.23 with 10 judges)** and **74 for 100 q/s ($38,480.67 with 12)**, both over $30,000 and neither verified
 beyond static disk and CPU (`runs/phase28e/fleet-static-larger.json`). Within budget, the bytes per request must fall.
 
+## Rate ladder (registered at baf95da; 100 failed on the final inputs)
+
+Final inputs = the conservative replicated D inputs (no job-3 candidate qualified). Static screen of 60, 65, …, 95 q/s:
+
+| Fleet | Static pass | First static failure | Highest eligible | E56 (centre and upper) | Judge guard | Full band |
+|---|---|---|---|---|---|---|
+| 50+12 ($29,670.75) | 60, 65 | 70 (6.34 GB/s) | **65** | 0/5 seeds in every state (lower bounds ≤ 838 vs ≥ 1,389) | passes (max p99 99 ms) | **4,100/4,100; worst p99 .439 s, judge .111 s** |
+| 48+10 ($28,334.43) | 60 | 65 (6.04 GB/s) | 60 | 0/5 seeds in every state (≤ 171 vs ≥ 1,284) | passes (max p99 121 ms) | BAND60 |
+
+The 65 band covers 12 and 11 active judges, both CPU views, C0 healthy and lost 0/10/23 plus the static worst loss
+(host 26): 20 states, every one 205/205, max host utilization .650. **65 q/s on 50+12 is the highest verified grid
+point**: $29,670.75 per 30 days, $176.11 per million searches, 2.19 q/s per $1,000 (simulated queue, analytical disk,
+projected; same storage caveat). No maximum is interpolated between 65 and 70.
+
 ## E67 Tall · the attainable gain of moving ranges (training 1,600, offline oracle, no speed credit)
 
 Tall = every balanced action vector that moves at most one range in or out of each shard (up to 616,227 vectors per
