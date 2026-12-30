@@ -1,0 +1,25 @@
+{
+ "kind": "mmap",
+ "pages": 65536,
+ "settled": true,
+ "settle_s": 0.2517638479998823,
+ "expected_bytes": 268435456,
+ "n": 1,
+ "legacy_MB": 268.47232,
+ "top_MB": 268.47232,
+ "leaf_MB": 268.47232,
+ "guest_MB": 268.537856,
+ "legacy_bytes": 268472320,
+ "top_bytes": 268472320,
+ "leaf_bytes": 268472320,
+ "guest_bytes": 268537856,
+ "leaf_rios": 2050,
+ "guest_reads": 2059,
+ "devices_with_reads": [
+  "d1"
+ ],
+ "other_device_bytes": 0,
+ "amplification": 1.0,
+ "crosscheck": 0.00024410710199099855,
+ "top_over_leaf": 1.0
+}

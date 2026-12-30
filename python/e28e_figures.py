@@ -119,6 +119,77 @@ def fig2():
     print("fig2 done")
 
 
+def fig3():
+    """28F: hottest index host's disk demand (GB/s, upper tick, worst single loss) against first-wave reads per shard
+    request, per fleet row, with the 6 GB/s limit and the named input scenarios."""
+    d = json.loads((ROOT / "runs/phase28f/fig3-data.json").read_text())
+    sc = json.loads((ROOT / "runs/phase28f/fig3-scenarios.json").read_text()) if (ROOT / "runs/phase28f/fig3-scenarios.json").exists() else {}
+    fig, ax = plt.subplots(figsize=(7.2, 4.6), dpi=150)
+    fig.patch.set_facecolor(SURF)
+    style(ax)
+    cols = {"58 q/s on 46+8": S1, "75 q/s on 48+10": S2, "100 q/s on 50+12": S3}   # 65 on 50+12 runs just above 58
+    for name, xy in d.items():
+        if name not in cols:
+            continue
+        ax.plot([p[0] for p in xy], [p[1] for p in xy], color=cols[name], linewidth=2, label=name)
+    ax.axhline(6.0, color=TEXT2, linewidth=1, linestyle="--")
+    ax.text(.05, 6.1, "6 GB/s per host (assumed, not measured)", color=TEXT2, fontsize=7.5)
+    for i, (lab, x) in enumerate(sc.items()):
+        ax.axvline(x, color=NEUTRAL, linewidth=1, linestyle=":")
+        ax.text(x + .05, 1.0 + .7 * i, lab, color=TEXT, fontsize=7.5, rotation=0)
+    ax.set_xlim(0, 8)
+    ax.set_ylim(0, 20)
+    ax.set_xlabel("first-wave reads per shard request (decimal MB)", color=TEXT, fontsize=9)
+    ax.set_ylabel("hottest index host, GB/s (upper tick, worst single loss)", color=TEXT, fontsize=9)
+    ax.set_title("Disk demand at the binding host: where each fleet row crosses its limit", color=TEXT, fontsize=10, loc="left")
+    leg = ax.legend(loc="upper left", fontsize=8, frameon=False)
+    for t in leg.get_texts():
+        t.set_color(TEXT)
+    fig.text(.01, .01, "analytical static stage (40% cache, 40 keyed repairs, E51 evidence); scenarios are measured inputs, not fleet observations",
+             color=TEXT2, fontsize=7)
+    fig.tight_layout(rect=(0, .03, 1, 1))
+    for ext in ("png", "svg"):
+        fig.savefig(ROOT / "runs/phase28f" / f"fig3-owner-load.{ext}", facecolor=SURF)
+    print("fig3 done")
+
+
+def fig4():
+    """28F job 4: within-block median ratios per comparison (leaf reads, paid CPU, client p99), measure and load."""
+    import os
+    sys.path.insert(0, str(ROOT / "python"))
+    os.environ.setdefault("E69_REG", "docs/registry-28f.json")
+    import e28f_summary as FS
+    e, cal, br = FS.e69_local()
+    comps = [("D1/B1", "32 vs 128 KiB, 2,906 MiB"), ("F1/E", "32 vs 128 KiB, 2,615 MiB"), ("C/B1", "64 vs 128 KiB (dose)"),
+             ("E/B1", "2,615 vs 2,906 MiB, 128 KiB"), ("F1/D1", "2,615 vs 2,906 MiB, 32 KiB"), ("B1/A", "D vs B, 128 KiB")]
+    panels = [("leaf", "bottom-layer reads", .86), ("paid", "paid CPU", 1.03), ("p99", "client p99", 1.10)]
+    fig, axes = plt.subplots(1, 3, figsize=(9.0, 4.2), dpi=150, sharey=True)
+    fig.patch.set_facecolor(SURF)
+    ys = list(range(len(comps)))[::-1]
+    for ax, (k, title, gate) in zip(axes, panels):
+        style(ax)
+        ax.axvline(1.0, color=NEUTRAL, linewidth=1)
+        ax.axvline(gate, color=S2, linewidth=1, linestyle="--")
+        for y, (c, _) in zip(ys, comps):
+            for co, mk in (("measure", "o"), ("load", "^")):
+                v = e["cohorts"][co]["pairs"][c][k]
+                ax.scatter([v], [y], marker=mk, s=40, color=S1, edgecolor=SURF, linewidth=1.2, zorder=3)
+        ax.set_title(title, color=TEXT, fontsize=9, loc="left")
+        ax.set_xlim(.6, 1.15)
+    axes[0].set_yticks(ys)
+    axes[0].set_yticklabels([f"{c}  {d}" for c, d in comps], fontsize=7.5, color=TEXT)
+    axes[1].scatter([], [], marker="o", color=S1, s=30, label="measure"); axes[1].scatter([], [], marker="^", color=S1, s=30, label="load")
+    leg = axes[1].legend(loc="lower right", fontsize=7.5, frameon=False)
+    for t in leg.get_texts():
+        t.set_color(TEXT)
+    fig.suptitle("Job 4 (one VM, plain stack): paired ratios, median of six blocks; dashed = primary gate (applies to the first two rows)", color=TEXT, fontsize=10, x=.01, ha="left")
+    fig.text(.01, .01, "identical replies in all 108,000 timed responses; ratios < 1 favour the first arm", color=TEXT2, fontsize=7.5)
+    fig.tight_layout(rect=(0, .04, 1, .95))
+    for ext in ("png", "svg"):
+        fig.savefig(ROOT / "runs/phase28f" / f"fig4-job4-ratios.{ext}", facecolor=SURF)
+    print("fig4 done")
+
+
 if __name__ == "__main__":
     which = sys.argv[1:] or ["fig1", "fig2"]
     for w in which:

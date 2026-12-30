@@ -1,0 +1,56 @@
+{
+ "topology_status": "ok",
+ "stacked": false,
+ "direct": [
+  {
+   "leaf_rel_error": 0.002105712890625,
+   "guest_rel_error": 0.002105712890625,
+   "legacy_over_leaf": 1.0,
+   "top_over_leaf": 1.0,
+   "settled": true,
+   "dd_bytes": 268435456,
+   "leaf_rios": 550
+  },
+  {
+   "leaf_rel_error": 0.002105712890625,
+   "guest_rel_error": 0.002471923828125,
+   "legacy_over_leaf": 1.0,
+   "top_over_leaf": 1.0,
+   "settled": true,
+   "dd_bytes": 268435456,
+   "leaf_rios": 550
+  },
+  {
+   "leaf_rel_error": 0.002471923828125,
+   "guest_rel_error": 0.0024871826171875,
+   "legacy_over_leaf": 1.0,
+   "top_over_leaf": 1.0,
+   "settled": true,
+   "dd_bytes": 268435456,
+   "leaf_rios": 551
+  }
+ ],
+ "problems": [],
+ "mmap": {
+  "leaf_guest_rel": 0.00024410710199099855,
+  "leaf_over_probe": 1.0001373291015625,
+  "legacy_over_leaf": 1.0,
+  "settled": true
+ },
+ "idle": [
+  {
+   "leaf_bytes": 0,
+   "guest_bytes": 8192,
+   "legacy_bytes": 0
+  },
+  {
+   "leaf_bytes": 0,
+   "guest_bytes": 0,
+   "legacy_bytes": 0
+  }
+ ],
+ "max_direct_leaf_rel_error": 0.002471923828125,
+ "max_direct_guest_rel_error": 0.0024871826171875,
+ "max_mmap_leaf_guest_rel_error": 0.00024410710199099855,
+ "probe_valid": true
+}

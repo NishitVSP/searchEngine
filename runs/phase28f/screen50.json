@@ -1,0 +1,150 @@
+{
+ "q": 50,
+ "fleet": "46+8",
+ "inputs": {
+  "first_wave_MB": 3.5974440960000003,
+  "MB_source": "job1 load",
+  "process_ratio": 0.8371938116641807,
+  "ratio_source": "job2 measure",
+  "all_MB": {
+   "job1 measure": 3.590090752,
+   "job1 load": 3.5974440960000003,
+   "job2 measure": 3.441487872,
+   "job2 load": 3.5887769599999997
+  },
+  "all_process_ratios": {
+   "job1 measure": 0.7972363380890661,
+   "job1 load": 0.8099095776932721,
+   "job2 measure": 0.8371938116641807,
+   "job2 load": 0.8072230864962673
+  },
+  "note": "process ratio applies to the U first-wave arm term only (not policy, analysis, judge or repairs)"
+ },
+ "static_worst_loss": 13,
+ "e56_pass": true,
+ "e56": {
+  "center": {
+   "C0 healthy": {
+    "excluding": 0,
+    "late_lower_bounds": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "p99_limit": 1069
+   },
+   "C0 lost 0": {
+    "excluding": 0,
+    "late_lower_bounds": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "p99_limit": 1069
+   },
+   "C0 lost 10": {
+    "excluding": 0,
+    "late_lower_bounds": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "p99_limit": 1069
+   },
+   "C0 lost 13": {
+    "excluding": 0,
+    "late_lower_bounds": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "p99_limit": 1069
+   },
+   "C0 lost 23": {
+    "excluding": 0,
+    "late_lower_bounds": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "p99_limit": 1069
+   }
+  },
+  "upper": {
+   "C0 healthy": {
+    "excluding": 0,
+    "late_lower_bounds": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "p99_limit": 1086
+   },
+   "C0 lost 0": {
+    "excluding": 0,
+    "late_lower_bounds": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "p99_limit": 1086
+   },
+   "C0 lost 10": {
+    "excluding": 0,
+    "late_lower_bounds": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "p99_limit": 1086
+   },
+   "C0 lost 13": {
+    "excluding": 0,
+    "late_lower_bounds": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "p99_limit": 1086
+   },
+   "C0 lost 23": {
+    "excluding": 0,
+    "late_lower_bounds": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "p99_limit": 1086
+   }
+  }
+ },
+ "judge_guard": {
+  "center": 60.0,
+  "billed": 8,
+  "passes": true,
+  "first_fail": null,
+  "cells": 235,
+  "max_p99_ms": 153.73431064517706
+ },
+ "screen_pass": true
+}

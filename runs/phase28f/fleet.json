@@ -1,0 +1,1696 @@
+{
+ "reproduction": {
+  "75": 3.097842607919506,
+  "100": 2.3769787211229074
+ },
+ "scenarios": {
+  "historical_jobs12": {
+   "MB": 3.5974440960000003,
+   "ratio": 0.8371938116641807,
+   "label": "sum of reported cgroup device reads, jobs 1-2"
+  },
+  "adverse_job3": {
+   "MB": 7.2196055040000005,
+   "ratio": 0.8371938116641807,
+   "label": "sum of reported cgroup device reads, job 3 (layers unknown)"
+  },
+  "calibrated_d128": {
+   "MB": 3.834343424,
+   "ratio": 0.8371938116641807,
+   "MB_2906_only": 3.599558656,
+   "label": "calibrated leaf reads, D at 128 KiB (job 4)"
+  },
+  "treatment_d32": {
+   "MB": 2.937204736,
+   "ratio": 0.8371938116641807,
+   "MB_2906_only": 2.730660864,
+   "label": "calibrated leaf reads, D at 32 KiB (job 4, unreplicated)"
+  }
+ },
+ "rows": {
+  "historical_jobs12": {
+   "50 46+8": {
+    "q": 50,
+    "fleet": "46+8",
+    "bill": 26998.11,
+    "per_million": 208.31875000000002,
+    "average_misses_s": 60.0,
+    "peak_misses_s": 120.0,
+    "stress": {
+     "nominal": {
+      "worst_GB_s": 4.883965981933381,
+      "worst_loss": 13,
+      "worst_owner": 23,
+      "upper_rate": 61.0,
+      "break_even_MB": 4.4290640796562,
+      "margin_GB_s": 1.1160340180666193,
+      "cpu_max": 0.45577574689344674,
+      "fits": true
+     },
+     "cache_30": {
+      "worst_GB_s": 5.684616142906067,
+      "worst_loss": 13,
+      "worst_owner": 23,
+      "upper_rate": 71.0,
+      "break_even_MB": 3.799354375829664,
+      "margin_GB_s": 0.31538385709393335,
+      "cpu_max": 0.5304930824497495,
+      "fits": true
+     },
+     "disk_4.5": {
+      "worst_GB_s": 4.883965981933381,
+      "worst_loss": 13,
+      "worst_owner": 23,
+      "upper_rate": 61.0,
+      "break_even_MB": 3.311329355364099,
+      "margin_GB_s": -0.3839659819333807,
+      "cpu_max": 0.45577574689344674,
+      "fits": false
+     },
+     "repair_x2": {
+      "worst_GB_s": 4.93941229890682,
+      "worst_loss": 13,
+      "worst_owner": 23,
+      "upper_rate": 61.0,
+      "break_even_MB": 4.387747897112653,
+      "margin_GB_s": 1.06058770109318,
+      "cpu_max": 0.45577574689344674,
+      "fits": true
+     },
+     "joint": {
+      "worst_GB_s": 5.749152020039085,
+      "worst_loss": 13,
+      "worst_owner": 23,
+      "upper_rate": 71.0,
+      "break_even_MB": 2.7977308949506496,
+      "margin_GB_s": -1.2491520200390847,
+      "cpu_max": 0.5304930824497495,
+      "fits": false
+     }
+    },
+    "fail_threshold_MB": 4.4290640796562,
+    "reduction_needed": 0.0,
+    "binding_host_reads_s": 148530.45724830125,
+    "iops_note": "first-wave request size from job 4; repair and evidence IOPS not measured",
+    "throughput_sensitivity": {
+     "3.0 GB/s": false,
+     "4.5 GB/s": false,
+     "6.0 GB/s": true
+    }
+   },
+   "58 46+8": {
+    "q": 58,
+    "fleet": "46+8",
+    "bill": 26998.11,
+    "per_million": 179.58512931034483,
+    "average_misses_s": 69.6,
+    "peak_misses_s": 139.2,
+    "stress": {
+     "nominal": {
+      "worst_GB_s": 5.6525901364671585,
+      "worst_loss": 13,
+      "worst_owner": 23,
+      "upper_rate": 70.6,
+      "break_even_MB": 3.8211177140355677,
+      "margin_GB_s": 0.34740986353284153,
+      "cpu_max": 0.5275043890274973,
+      "fits": true
+     },
+     "cache_30": {
+      "worst_GB_s": 6.5813443231954745,
+      "worst_loss": 13,
+      "worst_owner": 23,
+      "upper_rate": 82.2,
+      "break_even_MB": 3.2759752156662953,
+      "margin_GB_s": -0.5813443231954745,
+      "cpu_max": 0.6141764982728084,
+      "fits": false
+     },
+     "disk_4.5": {
+      "worst_GB_s": 5.6525901364671585,
+      "worst_loss": 13,
+      "worst_owner": 23,
+      "upper_rate": 70.6,
+      "break_even_MB": 2.8553695811486244,
+      "margin_GB_s": -1.1525901364671585,
+      "cpu_max": 0.5275043890274973,
+      "fits": false
+     },
+     "repair_x2": {
+      "worst_GB_s": 5.716762431193795,
+      "worst_loss": 13,
+      "worst_owner": 23,
+      "upper_rate": 70.6,
+      "break_even_MB": 3.7798015314920206,
+      "margin_GB_s": 0.28323756880620543,
+      "cpu_max": 0.5275043890274973,
+      "fits": true
+     },
+     "joint": {
+      "worst_GB_s": 6.656060507707222,
+      "worst_loss": 13,
+      "worst_owner": 23,
+      "upper_rate": 82.2,
+      "break_even_MB": 2.405196524828123,
+      "margin_GB_s": -2.156060507707222,
+      "cpu_max": 0.6141764982728084,
+      "fits": false
+     }
+    },
+    "fail_threshold_MB": 3.8211177140355677,
+    "reduction_needed": 0.0,
+    "binding_host_reads_s": 171905.7423234437,
+    "iops_note": "first-wave request size from job 4; repair and evidence IOPS not measured",
+    "throughput_sensitivity": {
+     "3.0 GB/s": false,
+     "4.5 GB/s": false,
+     "6.0 GB/s": true
+    }
+   },
+   "60 48+10": {
+    "q": 60,
+    "fleet": "48+10",
+    "bill": 28334.43,
+    "per_million": 182.19155092592592,
+    "average_misses_s": 72.0,
+    "peak_misses_s": 144.0,
+    "stress": {
+     "nominal": {
+      "worst_GB_s": 5.579075894414211,
+      "worst_loss": 0,
+      "worst_owner": 24,
+      "upper_rate": 73.0,
+      "break_even_MB": 3.8720195073410237,
+      "margin_GB_s": 0.4209241055857893,
+      "cpu_max": 0.5206439791264186,
+      "fits": true
+     },
+     "cache_30": {
+      "worst_GB_s": 6.4961842606192866,
+      "worst_loss": 0,
+      "worst_owner": 24,
+      "upper_rate": 85.0,
+      "break_even_MB": 3.319469720302921,
+      "margin_GB_s": -0.49618426061928655,
+      "cpu_max": 0.6062292907636382,
+      "fits": false
+     },
+     "disk_4.5": {
+      "worst_GB_s": 5.579075894414211,
+      "worst_loss": 0,
+      "worst_owner": 24,
+      "upper_rate": 73.0,
+      "break_even_MB": 2.8935459261277168,
+      "margin_GB_s": -1.0790758944142107,
+      "cpu_max": 0.5206439791264186,
+      "fits": false
+     },
+     "repair_x2": {
+      "worst_GB_s": 5.642413602253469,
+      "worst_loss": 0,
+      "worst_owner": 24,
+      "upper_rate": 73.0,
+      "break_even_MB": 3.830703324797476,
+      "margin_GB_s": 0.3575863977465312,
+      "cpu_max": 0.5206439791264186,
+      "fits": true
+     },
+     "joint": {
+      "worst_GB_s": 6.569933646459518,
+      "worst_loss": 0,
+      "worst_owner": 24,
+      "upper_rate": 85.0,
+      "break_even_MB": 2.437817403305592,
+      "margin_GB_s": -2.0699336464595177,
+      "cpu_max": 0.6062292907636382,
+      "fits": false
+     }
+    },
+    "fail_threshold_MB": 3.8720195073410237,
+    "reduction_needed": 0.0,
+    "binding_host_reads_s": 169670.03797440068,
+    "iops_note": "first-wave request size from job 4; repair and evidence IOPS not measured",
+    "throughput_sensitivity": {
+     "3.0 GB/s": false,
+     "4.5 GB/s": false,
+     "6.0 GB/s": true
+    }
+   },
+   "75 48+10": {
+    "q": 75,
+    "fleet": "48+10",
+    "bill": 28334.43,
+    "per_million": 145.75324074074075,
+    "average_misses_s": 90.0,
+    "peak_misses_s": 180.0,
+    "stress": {
+     "nominal": {
+      "worst_GB_s": 6.9547384437218245,
+      "worst_loss": 0,
+      "worst_owner": 24,
+      "upper_rate": 91.0,
+      "break_even_MB": 3.097842607919506,
+      "margin_GB_s": -0.9547384437218245,
+      "cpu_max": 0.6490219465822479,
+      "fits": false
+     },
+     "cache_30": {
+      "worst_GB_s": 8.10112390147817,
+      "worst_loss": 0,
+      "worst_owner": 24,
+      "upper_rate": 106.0,
+      "break_even_MB": 2.6535429722452073,
+      "margin_GB_s": -2.1011239014781697,
+      "cpu_max": 0.7560035861287724,
+      "fits": false
+     },
+     "disk_4.5": {
+      "worst_GB_s": 6.9547384437218245,
+      "worst_loss": 0,
+      "worst_owner": 24,
+      "upper_rate": 91.0,
+      "break_even_MB": 2.3129132515615782,
+      "margin_GB_s": -2.4547384437218245,
+      "cpu_max": 0.6490219465822479,
+      "fits": false
+     },
+     "repair_x2": {
+      "worst_GB_s": 7.033693668562543,
+      "worst_loss": 0,
+      "worst_owner": 24,
+      "upper_rate": 91.0,
+      "break_even_MB": 3.0565264253759583,
+      "margin_GB_s": -1.0336936685625426,
+      "cpu_max": 0.6490219465822479,
+      "fits": false
+     },
+     "joint": {
+      "worst_GB_s": 8.193093723820104,
+      "worst_loss": 0,
+      "worst_owner": 24,
+      "upper_rate": 106.0,
+      "break_even_MB": 1.938372342262307,
+      "margin_GB_s": -3.6930937238201036,
+      "cpu_max": 0.7560035861287724,
+      "fits": false
+     }
+    },
+    "fail_threshold_MB": 3.097842607919506,
+    "reduction_needed": 0.13887678995095476,
+    "binding_host_reads_s": 211506.48569411595,
+    "iops_note": "first-wave request size from job 4; repair and evidence IOPS not measured",
+    "throughput_sensitivity": {
+     "3.0 GB/s": false,
+     "4.5 GB/s": false,
+     "6.0 GB/s": false
+    }
+   },
+   "65 50+12": {
+    "q": 65,
+    "fleet": "50+12",
+    "bill": 29670.75,
+    "per_million": 176.10844017094016,
+    "average_misses_s": 78.0,
+    "peak_misses_s": 156.0,
+    "stress": {
+     "nominal": {
+      "worst_GB_s": 5.893899046514279,
+      "worst_loss": 26,
+      "worst_owner": 1,
+      "upper_rate": 79.0,
+      "break_even_MB": 3.6629587322986863,
+      "margin_GB_s": 0.10610095348572113,
+      "cpu_max": 0.5500214769701468,
+      "fits": true
+     },
+     "cache_30": {
+      "worst_GB_s": 6.8637811680925775,
+      "worst_loss": 26,
+      "worst_owner": 1,
+      "upper_rate": 92.0,
+      "break_even_MB": 3.1394477184323555,
+      "margin_GB_s": -0.8637811680925775,
+      "cpu_max": 0.6405313402690317,
+      "fits": false
+     },
+     "disk_4.5": {
+      "worst_GB_s": 5.893899046514279,
+      "worst_loss": 26,
+      "worst_owner": 1,
+      "upper_rate": 79.0,
+      "break_even_MB": 2.7367469385351786,
+      "margin_GB_s": -1.3938990465142789,
+      "cpu_max": 0.5500214769701468,
+      "fits": false
+     },
+     "repair_x2": {
+      "worst_GB_s": 5.9608106041435525,
+      "worst_loss": 26,
+      "worst_owner": 1,
+      "upper_rate": 79.0,
+      "break_even_MB": 3.621642549755139,
+      "margin_GB_s": 0.03918939585644754,
+      "cpu_max": 0.5500214769701468,
+      "fits": true
+     },
+     "joint": {
+      "worst_GB_s": 6.941703488369706,
+      "worst_loss": 26,
+      "worst_owner": 1,
+      "upper_rate": 92.0,
+      "break_even_MB": 2.302797495591884,
+      "margin_GB_s": -2.441703488369706,
+      "cpu_max": 0.6405313402690317,
+      "fits": false
+     }
+    },
+    "fail_threshold_MB": 3.6629587322986863,
+    "reduction_needed": 0.0,
+    "binding_host_reads_s": 179244.39350978952,
+    "iops_note": "first-wave request size from job 4; repair and evidence IOPS not measured",
+    "throughput_sensitivity": {
+     "3.0 GB/s": false,
+     "4.5 GB/s": false,
+     "6.0 GB/s": true
+    }
+   },
+   "100 50+12": {
+    "q": 100,
+    "fleet": "50+12",
+    "bill": 29670.75,
+    "per_million": 114.47048611111111,
+    "average_misses_s": 120.0,
+    "peak_misses_s": 240.0,
+    "stress": {
+     "nominal": {
+      "worst_GB_s": 9.027364362382631,
+      "worst_loss": 26,
+      "worst_owner": 1,
+      "upper_rate": 121.0,
+      "break_even_MB": 2.3769787211229074,
+      "margin_GB_s": -3.027364362382631,
+      "cpu_max": 0.8424379583973134,
+      "fits": false
+     },
+     "cache_30": {
+      "worst_GB_s": 10.51949070327232,
+      "worst_loss": 26,
+      "worst_owner": 1,
+      "upper_rate": 141.0,
+      "break_even_MB": 2.0338769957501057,
+      "margin_GB_s": -4.51949070327232,
+      "cpu_max": 0.9816839019340594,
+      "fits": false
+     },
+     "disk_4.5": {
+      "worst_GB_s": 9.027364362382631,
+      "worst_loss": 26,
+      "worst_owner": 1,
+      "upper_rate": 121.0,
+      "break_even_MB": 1.7722619301533447,
+      "margin_GB_s": -4.527364362382631,
+      "cpu_max": 0.8424379583973134,
+      "fits": false
+     },
+     "repair_x2": {
+      "worst_GB_s": 9.129849153181896,
+      "worst_loss": 26,
+      "worst_owner": 1,
+      "upper_rate": 121.0,
+      "break_even_MB": 2.3356625385793603,
+      "margin_GB_s": -3.1298491531818957,
+      "cpu_max": 0.8424379583973134,
+      "fits": false
+     },
+     "joint": {
+      "worst_GB_s": 10.63891512891444,
+      "worst_loss": 26,
+      "worst_owner": 1,
+      "upper_rate": 141.0,
+      "break_even_MB": 1.4736194535801965,
+      "margin_GB_s": -6.138915128914441,
+      "cpu_max": 0.9816839019340594,
+      "fits": false
+     }
+    },
+    "fail_threshold_MB": 2.3769787211229074,
+    "reduction_needed": 0.33925902454860346,
+    "binding_host_reads_s": 274538.8811985384,
+    "iops_note": "first-wave request size from job 4; repair and evidence IOPS not measured",
+    "throughput_sensitivity": {
+     "3.0 GB/s": false,
+     "4.5 GB/s": false,
+     "6.0 GB/s": false
+    }
+   }
+  },
+  "adverse_job3": {
+   "50 46+8": {
+    "q": 50,
+    "fleet": "46+8",
+    "bill": 26998.11,
+    "per_million": 208.31875000000002,
+    "average_misses_s": 60.0,
+    "peak_misses_s": 120.0,
+    "stress": {
+     "nominal": {
+      "worst_GB_s": 9.74490659146938,
+      "worst_loss": 13,
+      "worst_owner": 23,
+      "upper_rate": 61.0,
+      "break_even_MB": 4.4290640796562,
+      "margin_GB_s": -3.7449065914693804,
+      "cpu_max": 0.45577574689344674,
+      "fits": false
+     },
+     "cache_30": {
+      "worst_GB_s": 11.342432262202065,
+      "worst_loss": 13,
+      "worst_owner": 23,
+      "upper_rate": 71.0,
+      "break_even_MB": 3.799354375829664,
+      "margin_GB_s": -5.342432262202065,
+      "cpu_max": 0.5304930824497495,
+      "fits": false
+     },
+     "disk_4.5": {
+      "worst_GB_s": 9.74490659146938,
+      "worst_loss": 13,
+      "worst_owner": 23,
+      "upper_rate": 61.0,
+      "break_even_MB": 3.311329355364099,
+      "margin_GB_s": -5.24490659146938,
+      "cpu_max": 0.45577574689344674,
+      "fits": false
+     },
+     "repair_x2": {
+      "worst_GB_s": 9.800352908442822,
+      "worst_loss": 13,
+      "worst_owner": 23,
+      "upper_rate": 61.0,
+      "break_even_MB": 4.387747897112653,
+      "margin_GB_s": -3.8003529084428216,
+      "cpu_max": 0.45577574689344674,
+      "fits": false
+     },
+     "joint": {
+      "worst_GB_s": 11.406968139335085,
+      "worst_loss": 13,
+      "worst_owner": 23,
+      "upper_rate": 71.0,
+      "break_even_MB": 2.7977308949506496,
+      "margin_GB_s": -6.906968139335085,
+      "cpu_max": 0.5304930824497495,
+      "fits": false
+     }
+    },
+    "fail_threshold_MB": 4.4290640796562,
+    "reduction_needed": 0.38652270166253677,
+    "binding_host_reads_s": 296360.67024773866,
+    "iops_note": "first-wave request size from job 4; repair and evidence IOPS not measured",
+    "throughput_sensitivity": {
+     "3.0 GB/s": false,
+     "4.5 GB/s": false,
+     "6.0 GB/s": false
+    }
+   },
+   "58 46+8": {
+    "q": 58,
+    "fleet": "46+8",
+    "bill": 26998.11,
+    "per_million": 179.58512931034483,
+    "average_misses_s": 69.6,
+    "peak_misses_s": 139.2,
+    "stress": {
+     "nominal": {
+      "worst_GB_s": 11.278531235372757,
+      "worst_loss": 13,
+      "worst_owner": 23,
+      "upper_rate": 70.6,
+      "break_even_MB": 3.8211177140355677,
+      "margin_GB_s": -5.278531235372757,
+      "cpu_max": 0.5275043890274973,
+      "fits": false
+     },
+     "cache_30": {
+      "worst_GB_s": 13.131661013422674,
+      "worst_loss": 13,
+      "worst_owner": 23,
+      "upper_rate": 82.2,
+      "break_even_MB": 3.2759752156662953,
+      "margin_GB_s": -7.131661013422674,
+      "cpu_max": 0.6141764982728084,
+      "fits": false
+     },
+     "disk_4.5": {
+      "worst_GB_s": 11.278531235372757,
+      "worst_loss": 13,
+      "worst_owner": 23,
+      "upper_rate": 70.6,
+      "break_even_MB": 2.8553695811486244,
+      "margin_GB_s": -6.778531235372757,
+      "cpu_max": 0.5275043890274973,
+      "fits": false
+     },
+     "repair_x2": {
+      "worst_GB_s": 11.342703530099394,
+      "worst_loss": 13,
+      "worst_owner": 23,
+      "upper_rate": 70.6,
+      "break_even_MB": 3.7798015314920206,
+      "margin_GB_s": -5.342703530099394,
+      "cpu_max": 0.5275043890274973,
+      "fits": false
+     },
+     "joint": {
+      "worst_GB_s": 13.206377197934424,
+      "worst_loss": 13,
+      "worst_owner": 23,
+      "upper_rate": 82.2,
+      "break_even_MB": 2.405196524828123,
+      "margin_GB_s": -8.706377197934424,
+      "cpu_max": 0.6141764982728084,
+      "fits": false
+     }
+    },
+    "fail_threshold_MB": 3.8211177140355677,
+    "reduction_needed": 0.47073040044660486,
+    "binding_host_reads_s": 343001.0380244319,
+    "iops_note": "first-wave request size from job 4; repair and evidence IOPS not measured",
+    "throughput_sensitivity": {
+     "3.0 GB/s": false,
+     "4.5 GB/s": false,
+     "6.0 GB/s": false
+    }
+   },
+   "60 48+10": {
+    "q": 60,
+    "fleet": "48+10",
+    "bill": 28334.43,
+    "per_million": 182.19155092592592,
+    "average_misses_s": 72.0,
+    "peak_misses_s": 144.0,
+    "stress": {
+     "nominal": {
+      "worst_GB_s": 11.131849332878213,
+      "worst_loss": 0,
+      "worst_owner": 24,
+      "upper_rate": 73.0,
+      "break_even_MB": 3.8720195073410237,
+      "margin_GB_s": -5.131849332878213,
+      "cpu_max": 0.5206439791264186,
+      "fits": false
+     },
+     "cache_30": {
+      "worst_GB_s": 12.96174237389929,
+      "worst_loss": 0,
+      "worst_owner": 24,
+      "upper_rate": 85.0,
+      "break_even_MB": 3.319469720302921,
+      "margin_GB_s": -6.961742373899289,
+      "cpu_max": 0.6062292907636382,
+      "fits": false
+     },
+     "disk_4.5": {
+      "worst_GB_s": 11.131849332878213,
+      "worst_loss": 0,
+      "worst_owner": 24,
+      "upper_rate": 73.0,
+      "break_even_MB": 2.8935459261277168,
+      "margin_GB_s": -6.631849332878213,
+      "cpu_max": 0.5206439791264186,
+      "fits": false
+     },
+     "repair_x2": {
+      "worst_GB_s": 11.195187040717471,
+      "worst_loss": 0,
+      "worst_owner": 24,
+      "upper_rate": 73.0,
+      "break_even_MB": 3.830703324797476,
+      "margin_GB_s": -5.195187040717471,
+      "cpu_max": 0.5206439791264186,
+      "fits": false
+     },
+     "joint": {
+      "worst_GB_s": 13.03549175973952,
+      "worst_loss": 0,
+      "worst_owner": 24,
+      "upper_rate": 85.0,
+      "break_even_MB": 2.437817403305592,
+      "margin_GB_s": -8.53549175973952,
+      "cpu_max": 0.6062292907636382,
+      "fits": false
+     }
+    },
+    "fail_threshold_MB": 3.8720195073410237,
+    "reduction_needed": 0.46367990533613734,
+    "binding_host_reads_s": 338540.16951548686,
+    "iops_note": "first-wave request size from job 4; repair and evidence IOPS not measured",
+    "throughput_sensitivity": {
+     "3.0 GB/s": false,
+     "4.5 GB/s": false,
+     "6.0 GB/s": false
+    }
+   },
+   "75 48+10": {
+    "q": 75,
+    "fleet": "48+10",
+    "bill": 28334.43,
+    "per_million": 145.75324074074075,
+    "average_misses_s": 90.0,
+    "peak_misses_s": 180.0,
+    "stress": {
+     "nominal": {
+      "worst_GB_s": 13.876688894409826,
+      "worst_loss": 0,
+      "worst_owner": 24,
+      "upper_rate": 91.0,
+      "break_even_MB": 3.097842607919506,
+      "margin_GB_s": -7.876688894409826,
+      "cpu_max": 0.6490219465822479,
+      "fits": false
+     },
+     "cache_30": {
+      "worst_GB_s": 16.164055195686174,
+      "worst_loss": 0,
+      "worst_owner": 24,
+      "upper_rate": 106.0,
+      "break_even_MB": 2.6535429722452073,
+      "margin_GB_s": -10.164055195686174,
+      "cpu_max": 0.7560035861287724,
+      "fits": false
+     },
+     "disk_4.5": {
+      "worst_GB_s": 13.876688894409826,
+      "worst_loss": 0,
+      "worst_owner": 24,
+      "upper_rate": 91.0,
+      "break_even_MB": 2.3129132515615782,
+      "margin_GB_s": -9.376688894409826,
+      "cpu_max": 0.6490219465822479,
+      "fits": false
+     },
+     "repair_x2": {
+      "worst_GB_s": 13.955644119250545,
+      "worst_loss": 0,
+      "worst_owner": 24,
+      "upper_rate": 91.0,
+      "break_even_MB": 3.0565264253759583,
+      "margin_GB_s": -7.955644119250545,
+      "cpu_max": 0.6490219465822479,
+      "fits": false
+     },
+     "joint": {
+      "worst_GB_s": 16.256025018028105,
+      "worst_loss": 0,
+      "worst_owner": 24,
+      "upper_rate": 106.0,
+      "break_even_MB": 1.938372342262307,
+      "margin_GB_s": -11.756025018028105,
+      "cpu_max": 0.7560035861287724,
+      "fits": false
+     }
+    },
+    "fail_threshold_MB": 3.097842607919506,
+    "reduction_needed": 0.5709124818242277,
+    "binding_host_reads_s": 422015.82775218226,
+    "iops_note": "first-wave request size from job 4; repair and evidence IOPS not measured",
+    "throughput_sensitivity": {
+     "3.0 GB/s": false,
+     "4.5 GB/s": false,
+     "6.0 GB/s": false
+    }
+   },
+   "65 50+12": {
+    "q": 65,
+    "fleet": "50+12",
+    "bill": 29670.75,
+    "per_million": 176.10844017094016,
+    "average_misses_s": 78.0,
+    "peak_misses_s": 156.0,
+    "stress": {
+     "nominal": {
+      "worst_GB_s": 11.75998944677028,
+      "worst_loss": 26,
+      "worst_owner": 1,
+      "upper_rate": 79.0,
+      "break_even_MB": 3.6629587322986863,
+      "margin_GB_s": -5.75998944677028,
+      "cpu_max": 0.5500214769701468,
+      "fits": false
+     },
+     "cache_30": {
+      "worst_GB_s": 13.69517758358058,
+      "worst_loss": 26,
+      "worst_owner": 1,
+      "upper_rate": 92.0,
+      "break_even_MB": 3.1394477184323555,
+      "margin_GB_s": -7.6951775835805805,
+      "cpu_max": 0.6405313402690317,
+      "fits": false
+     },
+     "disk_4.5": {
+      "worst_GB_s": 11.75998944677028,
+      "worst_loss": 26,
+      "worst_owner": 1,
+      "upper_rate": 79.0,
+      "break_even_MB": 2.7367469385351786,
+      "margin_GB_s": -7.25998944677028,
+      "cpu_max": 0.5500214769701468,
+      "fits": false
+     },
+     "repair_x2": {
+      "worst_GB_s": 11.826901004399556,
+      "worst_loss": 26,
+      "worst_owner": 1,
+      "upper_rate": 79.0,
+      "break_even_MB": 3.621642549755139,
+      "margin_GB_s": -5.826901004399556,
+      "cpu_max": 0.5500214769701468,
+      "fits": false
+     },
+     "joint": {
+      "worst_GB_s": 13.773099903857709,
+      "worst_loss": 26,
+      "worst_owner": 1,
+      "upper_rate": 92.0,
+      "break_even_MB": 2.302797495591884,
+      "margin_GB_s": -9.273099903857709,
+      "cpu_max": 0.6405313402690317,
+      "fits": false
+     }
+    },
+    "fail_threshold_MB": 3.6629587322986863,
+    "reduction_needed": 0.4926372735644302,
+    "binding_host_reads_s": 357643.0745474862,
+    "iops_note": "first-wave request size from job 4; repair and evidence IOPS not measured",
+    "throughput_sensitivity": {
+     "3.0 GB/s": false,
+     "4.5 GB/s": false,
+     "6.0 GB/s": false
+    }
+   },
+   "100 50+12": {
+    "q": 100,
+    "fleet": "50+12",
+    "bill": 29670.75,
+    "per_million": 114.47048611111111,
+    "average_misses_s": 120.0,
+    "peak_misses_s": 240.0,
+    "stress": {
+     "nominal": {
+      "worst_GB_s": 18.012135734926634,
+      "worst_loss": 26,
+      "worst_owner": 1,
+      "upper_rate": 121.0,
+      "break_even_MB": 2.3769787211229074,
+      "margin_GB_s": -12.012135734926634,
+      "cpu_max": 0.8424379583973134,
+      "fits": false
+     },
+     "cache_30": {
+      "worst_GB_s": 20.989348253096324,
+      "worst_loss": 26,
+      "worst_owner": 1,
+      "upper_rate": 141.0,
+      "break_even_MB": 2.0338769957501057,
+      "margin_GB_s": -14.989348253096324,
+      "cpu_max": 0.9816839019340594,
+      "fits": false
+     },
+     "disk_4.5": {
+      "worst_GB_s": 18.012135734926634,
+      "worst_loss": 26,
+      "worst_owner": 1,
+      "upper_rate": 121.0,
+      "break_even_MB": 1.7722619301533447,
+      "margin_GB_s": -13.512135734926634,
+      "cpu_max": 0.8424379583973134,
+      "fits": false
+     },
+     "repair_x2": {
+      "worst_GB_s": 18.1146205257259,
+      "worst_loss": 26,
+      "worst_owner": 1,
+      "upper_rate": 121.0,
+      "break_even_MB": 2.3356625385793603,
+      "margin_GB_s": -12.1146205257259,
+      "cpu_max": 0.8424379583973134,
+      "fits": false
+     },
+     "joint": {
+      "worst_GB_s": 21.108772678738447,
+      "worst_loss": 26,
+      "worst_owner": 1,
+      "upper_rate": 141.0,
+      "break_even_MB": 1.4736194535801965,
+      "margin_GB_s": -16.608772678738447,
+      "cpu_max": 0.9816839019340594,
+      "fits": false
+     }
+    },
+    "fail_threshold_MB": 2.3769787211229074,
+    "reduction_needed": 0.6707605810586258,
+    "binding_host_reads_s": 547782.4306360233,
+    "iops_note": "first-wave request size from job 4; repair and evidence IOPS not measured",
+    "throughput_sensitivity": {
+     "3.0 GB/s": false,
+     "4.5 GB/s": false,
+     "6.0 GB/s": false
+    }
+   }
+  },
+  "calibrated_d128": {
+   "50 46+8": {
+    "q": 50,
+    "fleet": "46+8",
+    "bill": 26998.11,
+    "per_million": 208.31875000000002,
+    "average_misses_s": 60.0,
+    "peak_misses_s": 120.0,
+    "stress": {
+     "nominal": {
+      "worst_GB_s": 5.20188488010938,
+      "worst_loss": 13,
+      "worst_owner": 23,
+      "upper_rate": 61.0,
+      "break_even_MB": 4.4290640796562,
+      "margin_GB_s": 0.7981151198906202,
+      "cpu_max": 0.45577574689344674,
+      "fits": true
+     },
+     "cache_30": {
+      "worst_GB_s": 6.054652893242065,
+      "worst_loss": 13,
+      "worst_owner": 23,
+      "upper_rate": 71.0,
+      "break_even_MB": 3.799354375829664,
+      "margin_GB_s": -0.054652893242065126,
+      "cpu_max": 0.5304930824497495,
+      "fits": false
+     },
+     "disk_4.5": {
+      "worst_GB_s": 5.20188488010938,
+      "worst_loss": 13,
+      "worst_owner": 23,
+      "upper_rate": 61.0,
+      "break_even_MB": 3.311329355364099,
+      "margin_GB_s": -0.7018848801093798,
+      "cpu_max": 0.45577574689344674,
+      "fits": false
+     },
+     "repair_x2": {
+      "worst_GB_s": 5.25733119708282,
+      "worst_loss": 13,
+      "worst_owner": 23,
+      "upper_rate": 61.0,
+      "break_even_MB": 4.387747897112653,
+      "margin_GB_s": 0.74266880291718,
+      "cpu_max": 0.45577574689344674,
+      "fits": true
+     },
+     "joint": {
+      "worst_GB_s": 6.119188770375087,
+      "worst_loss": 13,
+      "worst_owner": 23,
+      "upper_rate": 71.0,
+      "break_even_MB": 2.7977308949506496,
+      "margin_GB_s": -1.6191887703750867,
+      "cpu_max": 0.5304930824497495,
+      "fits": false
+     }
+    },
+    "fail_threshold_MB": 4.4290640796562,
+    "reduction_needed": 0.0,
+    "binding_host_reads_s": 158198.96015938505,
+    "iops_note": "first-wave request size from job 4; repair and evidence IOPS not measured",
+    "throughput_sensitivity": {
+     "3.0 GB/s": false,
+     "4.5 GB/s": false,
+     "6.0 GB/s": true
+    }
+   },
+   "58 46+8": {
+    "q": 58,
+    "fleet": "46+8",
+    "bill": 26998.11,
+    "per_million": 179.58512931034483,
+    "average_misses_s": 69.6,
+    "peak_misses_s": 139.2,
+    "stress": {
+     "nominal": {
+      "worst_GB_s": 6.020542172716757,
+      "worst_loss": 13,
+      "worst_owner": 23,
+      "upper_rate": 70.6,
+      "break_even_MB": 3.8211177140355677,
+      "margin_GB_s": -0.02054217271675718,
+      "cpu_max": 0.5275043890274973,
+      "fits": false
+     },
+     "cache_30": {
+      "worst_GB_s": 7.0097530679506725,
+      "worst_loss": 13,
+      "worst_owner": 23,
+      "upper_rate": 82.2,
+      "break_even_MB": 3.2759752156662953,
+      "margin_GB_s": -1.0097530679506725,
+      "cpu_max": 0.6141764982728084,
+      "fits": false
+     },
+     "disk_4.5": {
+      "worst_GB_s": 6.020542172716757,
+      "worst_loss": 13,
+      "worst_owner": 23,
+      "upper_rate": 70.6,
+      "break_even_MB": 2.8553695811486244,
+      "margin_GB_s": -1.5205421727167572,
+      "cpu_max": 0.5275043890274973,
+      "fits": false
+     },
+     "repair_x2": {
+      "worst_GB_s": 6.084714467443395,
+      "worst_loss": 13,
+      "worst_owner": 23,
+      "upper_rate": 70.6,
+      "break_even_MB": 3.7798015314920206,
+      "margin_GB_s": -0.08471446744339506,
+      "cpu_max": 0.5275043890274973,
+      "fits": false
+     },
+     "joint": {
+      "worst_GB_s": 7.084469252462424,
+      "worst_loss": 13,
+      "worst_owner": 23,
+      "upper_rate": 82.2,
+      "break_even_MB": 2.405196524828123,
+      "margin_GB_s": -2.5844692524624238,
+      "cpu_max": 0.6141764982728084,
+      "fits": false
+     }
+    },
+    "fail_threshold_MB": 3.8211177140355677,
+    "reduction_needed": 0.003449276317204597,
+    "binding_host_reads_s": 183095.84569266532,
+    "iops_note": "first-wave request size from job 4; repair and evidence IOPS not measured",
+    "throughput_sensitivity": {
+     "3.0 GB/s": false,
+     "4.5 GB/s": false,
+     "6.0 GB/s": false
+    }
+   },
+   "60 48+10": {
+    "q": 60,
+    "fleet": "48+10",
+    "bill": 28334.43,
+    "per_million": 182.19155092592592,
+    "average_misses_s": 72.0,
+    "peak_misses_s": 144.0,
+    "stress": {
+     "nominal": {
+      "worst_GB_s": 5.942242564238211,
+      "worst_loss": 0,
+      "worst_owner": 24,
+      "upper_rate": 73.0,
+      "break_even_MB": 3.8720195073410237,
+      "margin_GB_s": 0.05775743576178893,
+      "cpu_max": 0.5206439791264186,
+      "fits": true
+     },
+     "cache_30": {
+      "worst_GB_s": 6.919049561099286,
+      "worst_loss": 0,
+      "worst_owner": 24,
+      "upper_rate": 85.0,
+      "break_even_MB": 3.319469720302921,
+      "margin_GB_s": -0.9190495610992864,
+      "cpu_max": 0.6062292907636382,
+      "fits": false
+     },
+     "disk_4.5": {
+      "worst_GB_s": 5.942242564238211,
+      "worst_loss": 0,
+      "worst_owner": 24,
+      "upper_rate": 73.0,
+      "break_even_MB": 2.8935459261277168,
+      "margin_GB_s": -1.442242564238211,
+      "cpu_max": 0.5206439791264186,
+      "fits": false
+     },
+     "repair_x2": {
+      "worst_GB_s": 6.005580272077467,
+      "worst_loss": 0,
+      "worst_owner": 24,
+      "upper_rate": 73.0,
+      "break_even_MB": 3.830703324797476,
+      "margin_GB_s": -0.005580272077467363,
+      "cpu_max": 0.5206439791264186,
+      "fits": false
+     },
+     "joint": {
+      "worst_GB_s": 6.992798946939517,
+      "worst_loss": 0,
+      "worst_owner": 24,
+      "upper_rate": 85.0,
+      "break_even_MB": 2.437817403305592,
+      "margin_GB_s": -2.4927989469395166,
+      "cpu_max": 0.6062292907636382,
+      "fits": false
+     }
+    },
+    "fail_threshold_MB": 3.8720195073410237,
+    "reduction_needed": 0.0,
+    "binding_host_reads_s": 180714.6094816224,
+    "iops_note": "first-wave request size from job 4; repair and evidence IOPS not measured",
+    "throughput_sensitivity": {
+     "3.0 GB/s": false,
+     "4.5 GB/s": false,
+     "6.0 GB/s": true
+    }
+   },
+   "75 48+10": {
+    "q": 75,
+    "fleet": "48+10",
+    "bill": 28334.43,
+    "per_million": 145.75324074074075,
+    "average_misses_s": 90.0,
+    "peak_misses_s": 180.0,
+    "stress": {
+     "nominal": {
+      "worst_GB_s": 7.407453059529825,
+      "worst_loss": 0,
+      "worst_owner": 24,
+      "upper_rate": 91.0,
+      "break_even_MB": 3.097842607919506,
+      "margin_GB_s": -1.407453059529825,
+      "cpu_max": 0.6490219465822479,
+      "fits": false
+     },
+     "cache_30": {
+      "worst_GB_s": 8.62846180560617,
+      "worst_loss": 0,
+      "worst_owner": 24,
+      "upper_rate": 106.0,
+      "break_even_MB": 2.6535429722452073,
+      "margin_GB_s": -2.62846180560617,
+      "cpu_max": 0.7560035861287724,
+      "fits": false
+     },
+     "disk_4.5": {
+      "worst_GB_s": 7.407453059529825,
+      "worst_loss": 0,
+      "worst_owner": 24,
+      "upper_rate": 91.0,
+      "break_even_MB": 2.3129132515615782,
+      "margin_GB_s": -2.907453059529825,
+      "cpu_max": 0.6490219465822479,
+      "fits": false
+     },
+     "repair_x2": {
+      "worst_GB_s": 7.486408284370542,
+      "worst_loss": 0,
+      "worst_owner": 24,
+      "upper_rate": 91.0,
+      "break_even_MB": 3.0565264253759583,
+      "margin_GB_s": -1.4864082843705422,
+      "cpu_max": 0.6490219465822479,
+      "fits": false
+     },
+     "joint": {
+      "worst_GB_s": 8.720431627948102,
+      "worst_loss": 0,
+      "worst_owner": 24,
+      "upper_rate": 106.0,
+      "break_even_MB": 1.938372342262307,
+      "margin_GB_s": -4.220431627948102,
+      "cpu_max": 0.7560035861287724,
+      "fits": false
+     }
+    },
+    "fail_threshold_MB": 3.097842607919506,
+    "reduction_needed": 0.19208003421669884,
+    "binding_host_reads_s": 225274.3762031184,
+    "iops_note": "first-wave request size from job 4; repair and evidence IOPS not measured",
+    "throughput_sensitivity": {
+     "3.0 GB/s": false,
+     "4.5 GB/s": false,
+     "6.0 GB/s": false
+    }
+   },
+   "65 50+12": {
+    "q": 65,
+    "fleet": "50+12",
+    "bill": 29670.75,
+    "per_million": 176.10844017094016,
+    "average_misses_s": 78.0,
+    "peak_misses_s": 156.0,
+    "stress": {
+     "nominal": {
+      "worst_GB_s": 6.277557508210278,
+      "worst_loss": 26,
+      "worst_owner": 1,
+      "upper_rate": 79.0,
+      "break_even_MB": 3.6629587322986863,
+      "margin_GB_s": -0.27755750821027814,
+      "cpu_max": 0.5500214769701468,
+      "fits": false
+     },
+     "cache_30": {
+      "worst_GB_s": 7.310573300700577,
+      "worst_loss": 26,
+      "worst_owner": 1,
+      "upper_rate": 92.0,
+      "break_even_MB": 3.1394477184323555,
+      "margin_GB_s": -1.310573300700577,
+      "cpu_max": 0.6405313402690317,
+      "fits": false
+     },
+     "disk_4.5": {
+      "worst_GB_s": 6.277557508210278,
+      "worst_loss": 26,
+      "worst_owner": 1,
+      "upper_rate": 79.0,
+      "break_even_MB": 2.7367469385351786,
+      "margin_GB_s": -1.7775575082102781,
+      "cpu_max": 0.5500214769701468,
+      "fits": false
+     },
+     "repair_x2": {
+      "worst_GB_s": 6.344469065839553,
+      "worst_loss": 26,
+      "worst_owner": 1,
+      "upper_rate": 79.0,
+      "break_even_MB": 3.621642549755139,
+      "margin_GB_s": -0.3444690658395526,
+      "cpu_max": 0.5500214769701468,
+      "fits": false
+     },
+     "joint": {
+      "worst_GB_s": 7.388495620977707,
+      "worst_loss": 26,
+      "worst_owner": 1,
+      "upper_rate": 92.0,
+      "break_even_MB": 2.302797495591884,
+      "margin_GB_s": -2.8884956209777073,
+      "cpu_max": 0.6405313402690317,
+      "fits": false
+     }
+    },
+    "fail_threshold_MB": 3.6629587322986863,
+    "reduction_needed": 0.0446972721923079,
+    "binding_host_reads_s": 190912.15838646633,
+    "iops_note": "first-wave request size from job 4; repair and evidence IOPS not measured",
+    "throughput_sensitivity": {
+     "3.0 GB/s": false,
+     "4.5 GB/s": false,
+     "6.0 GB/s": false
+    }
+   },
+   "100 50+12": {
+    "q": 100,
+    "fleet": "50+12",
+    "bill": 29670.75,
+    "per_million": 114.47048611111111,
+    "average_misses_s": 120.0,
+    "peak_misses_s": 240.0,
+    "stress": {
+     "nominal": {
+      "worst_GB_s": 9.614993145486629,
+      "worst_loss": 26,
+      "worst_owner": 1,
+      "upper_rate": 121.0,
+      "break_even_MB": 2.3769787211229074,
+      "margin_GB_s": -3.614993145486629,
+      "cpu_max": 0.8424379583973134,
+      "fits": false
+     },
+     "cache_30": {
+      "worst_GB_s": 11.20424821085632,
+      "worst_loss": 26,
+      "worst_owner": 1,
+      "upper_rate": 141.0,
+      "break_even_MB": 2.0338769957501057,
+      "margin_GB_s": -5.204248210856321,
+      "cpu_max": 0.9816839019340594,
+      "fits": false
+     },
+     "disk_4.5": {
+      "worst_GB_s": 9.614993145486629,
+      "worst_loss": 26,
+      "worst_owner": 1,
+      "upper_rate": 121.0,
+      "break_even_MB": 1.7722619301533447,
+      "margin_GB_s": -5.114993145486629,
+      "cpu_max": 0.8424379583973134,
+      "fits": false
+     },
+     "repair_x2": {
+      "worst_GB_s": 9.717477936285897,
+      "worst_loss": 26,
+      "worst_owner": 1,
+      "upper_rate": 121.0,
+      "break_even_MB": 2.3356625385793603,
+      "margin_GB_s": -3.7174779362858974,
+      "cpu_max": 0.8424379583973134,
+      "fits": false
+     },
+     "joint": {
+      "worst_GB_s": 11.323672636498442,
+      "worst_loss": 26,
+      "worst_owner": 1,
+      "upper_rate": 141.0,
+      "break_even_MB": 1.4736194535801965,
+      "margin_GB_s": -6.823672636498442,
+      "cpu_max": 0.9816839019340594,
+      "fits": false
+     }
+    },
+    "fail_threshold_MB": 2.3769787211229074,
+    "reduction_needed": 0.3800819440833406,
+    "binding_host_reads_s": 292409.76157927123,
+    "iops_note": "first-wave request size from job 4; repair and evidence IOPS not measured",
+    "throughput_sensitivity": {
+     "3.0 GB/s": false,
+     "4.5 GB/s": false,
+     "6.0 GB/s": false
+    }
+   }
+  },
+  "treatment_d32": {
+   "50 46+8": {
+    "q": 50,
+    "fleet": "46+8",
+    "bill": 26998.11,
+    "per_million": 208.31875000000002,
+    "average_misses_s": 60.0,
+    "peak_misses_s": 120.0,
+    "stress": {
+     "nominal": {
+      "worst_GB_s": 3.9979247608133806,
+      "worst_loss": 13,
+      "worst_owner": 23,
+      "upper_rate": 61.0,
+      "break_even_MB": 4.4290640796562,
+      "margin_GB_s": 2.0020752391866194,
+      "cpu_max": 0.45577574689344674,
+      "fits": true
+     },
+     "cache_30": {
+      "worst_GB_s": 4.653322262586065,
+      "worst_loss": 13,
+      "worst_owner": 23,
+      "upper_rate": 71.0,
+      "break_even_MB": 3.799354375829664,
+      "margin_GB_s": 1.346677737413935,
+      "cpu_max": 0.5304930824497495,
+      "fits": true
+     },
+     "disk_4.5": {
+      "worst_GB_s": 3.9979247608133806,
+      "worst_loss": 13,
+      "worst_owner": 23,
+      "upper_rate": 61.0,
+      "break_even_MB": 3.311329355364099,
+      "margin_GB_s": 0.5020752391866194,
+      "cpu_max": 0.45577574689344674,
+      "fits": true
+     },
+     "repair_x2": {
+      "worst_GB_s": 4.05337107778682,
+      "worst_loss": 13,
+      "worst_owner": 23,
+      "upper_rate": 61.0,
+      "break_even_MB": 4.387747897112653,
+      "margin_GB_s": 1.94662892221318,
+      "cpu_max": 0.45577574689344674,
+      "fits": true
+     },
+     "joint": {
+      "worst_GB_s": 4.717858139719086,
+      "worst_loss": 13,
+      "worst_owner": 23,
+      "upper_rate": 71.0,
+      "break_even_MB": 2.7977308949506496,
+      "margin_GB_s": -0.21785813971908574,
+      "cpu_max": 0.5304930824497495,
+      "fits": false
+     }
+    },
+    "fail_threshold_MB": 4.4290640796562,
+    "reduction_needed": 0.0,
+    "binding_host_reads_s": 121584.30156240524,
+    "iops_note": "first-wave request size from job 4; repair and evidence IOPS not measured",
+    "throughput_sensitivity": {
+     "3.0 GB/s": false,
+     "4.5 GB/s": true,
+     "6.0 GB/s": true
+    }
+   },
+   "58 46+8": {
+    "q": 58,
+    "fleet": "46+8",
+    "bill": 26998.11,
+    "per_million": 179.58512931034483,
+    "average_misses_s": 69.6,
+    "peak_misses_s": 139.2,
+    "stress": {
+     "nominal": {
+      "worst_GB_s": 4.627106362515158,
+      "worst_loss": 13,
+      "worst_owner": 23,
+      "upper_rate": 70.6,
+      "break_even_MB": 3.8211177140355677,
+      "margin_GB_s": 1.3728936374848422,
+      "cpu_max": 0.5275043890274973,
+      "fits": true
+     },
+     "cache_30": {
+      "worst_GB_s": 5.387367464571474,
+      "worst_loss": 13,
+      "worst_owner": 23,
+      "upper_rate": 82.2,
+      "break_even_MB": 3.2759752156662953,
+      "margin_GB_s": 0.612632535428526,
+      "cpu_max": 0.6141764982728084,
+      "fits": true
+     },
+     "disk_4.5": {
+      "worst_GB_s": 4.627106362515158,
+      "worst_loss": 13,
+      "worst_owner": 23,
+      "upper_rate": 70.6,
+      "break_even_MB": 2.8553695811486244,
+      "margin_GB_s": -0.12710636251515783,
+      "cpu_max": 0.5275043890274973,
+      "fits": false
+     },
+     "repair_x2": {
+      "worst_GB_s": 4.691278657241795,
+      "worst_loss": 13,
+      "worst_owner": 23,
+      "upper_rate": 70.6,
+      "break_even_MB": 3.7798015314920206,
+      "margin_GB_s": 1.3087213427582052,
+      "cpu_max": 0.5275043890274973,
+      "fits": true
+     },
+     "joint": {
+      "worst_GB_s": 5.462083649083223,
+      "worst_loss": 13,
+      "worst_owner": 23,
+      "upper_rate": 82.2,
+      "break_even_MB": 2.405196524828123,
+      "margin_GB_s": -0.9620836490832234,
+      "cpu_max": 0.6141764982728084,
+      "fits": false
+     }
+    },
+    "fail_threshold_MB": 3.8211177140355677,
+    "reduction_needed": 0.0,
+    "binding_host_reads_s": 140718.88016894768,
+    "iops_note": "first-wave request size from job 4; repair and evidence IOPS not measured",
+    "throughput_sensitivity": {
+     "3.0 GB/s": false,
+     "4.5 GB/s": false,
+     "6.0 GB/s": true
+    }
+   },
+   "60 48+10": {
+    "q": 60,
+    "fleet": "48+10",
+    "bill": 28334.43,
+    "per_million": 182.19155092592592,
+    "average_misses_s": 72.0,
+    "peak_misses_s": 144.0,
+    "stress": {
+     "nominal": {
+      "worst_GB_s": 4.566928955534211,
+      "worst_loss": 0,
+      "worst_owner": 24,
+      "upper_rate": 73.0,
+      "break_even_MB": 3.8720195073410237,
+      "margin_GB_s": 1.4330710444657893,
+      "cpu_max": 0.5206439791264186,
+      "fits": true
+     },
+     "cache_30": {
+      "worst_GB_s": 5.317657003019287,
+      "worst_loss": 0,
+      "worst_owner": 24,
+      "upper_rate": 85.0,
+      "break_even_MB": 3.319469720302921,
+      "margin_GB_s": 0.6823429969807133,
+      "cpu_max": 0.6062292907636382,
+      "fits": true
+     },
+     "disk_4.5": {
+      "worst_GB_s": 4.566928955534211,
+      "worst_loss": 0,
+      "worst_owner": 24,
+      "upper_rate": 73.0,
+      "break_even_MB": 2.8935459261277168,
+      "margin_GB_s": -0.06692895553421074,
+      "cpu_max": 0.5206439791264186,
+      "fits": false
+     },
+     "repair_x2": {
+      "worst_GB_s": 4.630266663373468,
+      "worst_loss": 0,
+      "worst_owner": 24,
+      "upper_rate": 73.0,
+      "break_even_MB": 3.830703324797476,
+      "margin_GB_s": 1.369733336626532,
+      "cpu_max": 0.5206439791264186,
+      "fits": true
+     },
+     "joint": {
+      "worst_GB_s": 5.391406388859517,
+      "worst_loss": 0,
+      "worst_owner": 24,
+      "upper_rate": 85.0,
+      "break_even_MB": 2.437817403305592,
+      "margin_GB_s": -0.891406388859517,
+      "cpu_max": 0.6062292907636382,
+      "fits": false
+     }
+    },
+    "fail_threshold_MB": 3.8720195073410237,
+    "reduction_needed": 0.0,
+    "binding_host_reads_s": 138888.77369237496,
+    "iops_note": "first-wave request size from job 4; repair and evidence IOPS not measured",
+    "throughput_sensitivity": {
+     "3.0 GB/s": false,
+     "4.5 GB/s": false,
+     "6.0 GB/s": true
+    }
+   },
+   "75 48+10": {
+    "q": 75,
+    "fleet": "48+10",
+    "bill": 28334.43,
+    "per_million": 145.75324074074075,
+    "average_misses_s": 90.0,
+    "peak_misses_s": 180.0,
+    "stress": {
+     "nominal": {
+      "worst_GB_s": 5.693021026761825,
+      "worst_loss": 0,
+      "worst_owner": 24,
+      "upper_rate": 91.0,
+      "break_even_MB": 3.097842607919506,
+      "margin_GB_s": 0.30697897323817536,
+      "cpu_max": 0.6490219465822479,
+      "fits": true
+     },
+     "cache_30": {
+      "worst_GB_s": 6.63143108611817,
+      "worst_loss": 0,
+      "worst_owner": 24,
+      "upper_rate": 106.0,
+      "break_even_MB": 2.6535429722452073,
+      "margin_GB_s": -0.6314310861181696,
+      "cpu_max": 0.7560035861287724,
+      "fits": false
+     },
+     "disk_4.5": {
+      "worst_GB_s": 5.693021026761825,
+      "worst_loss": 0,
+      "worst_owner": 24,
+      "upper_rate": 91.0,
+      "break_even_MB": 2.3129132515615782,
+      "margin_GB_s": -1.1930210267618246,
+      "cpu_max": 0.6490219465822479,
+      "fits": false
+     },
+     "repair_x2": {
+      "worst_GB_s": 5.771976251602542,
+      "worst_loss": 0,
+      "worst_owner": 24,
+      "upper_rate": 91.0,
+      "break_even_MB": 3.0565264253759583,
+      "margin_GB_s": 0.2280237483974581,
+      "cpu_max": 0.6490219465822479,
+      "fits": true
+     },
+     "joint": {
+      "worst_GB_s": 6.723400908460104,
+      "worst_loss": 0,
+      "worst_owner": 24,
+      "upper_rate": 106.0,
+      "break_even_MB": 1.938372342262307,
+      "margin_GB_s": -2.2234009084601043,
+      "cpu_max": 0.7560035861287724,
+      "fits": false
+     }
+    },
+    "fail_threshold_MB": 3.097842607919506,
+    "reduction_needed": 0.0,
+    "binding_host_reads_s": 173135.3206302208,
+    "iops_note": "first-wave request size from job 4; repair and evidence IOPS not measured",
+    "throughput_sensitivity": {
+     "3.0 GB/s": false,
+     "4.5 GB/s": false,
+     "6.0 GB/s": true
+    }
+   },
+   "65 50+12": {
+    "q": 65,
+    "fleet": "50+12",
+    "bill": 29670.75,
+    "per_million": 176.10844017094016,
+    "average_misses_s": 78.0,
+    "peak_misses_s": 156.0,
+    "stress": {
+     "nominal": {
+      "worst_GB_s": 4.824641402994279,
+      "worst_loss": 26,
+      "worst_owner": 1,
+      "upper_rate": 79.0,
+      "break_even_MB": 3.6629587322986863,
+      "margin_GB_s": 1.1753585970057214,
+      "cpu_max": 0.5500214769701468,
+      "fits": true
+     },
+     "cache_30": {
+      "worst_GB_s": 5.618569735132578,
+      "worst_loss": 26,
+      "worst_owner": 1,
+      "upper_rate": 92.0,
+      "break_even_MB": 3.1394477184323555,
+      "margin_GB_s": 0.38143026486742215,
+      "cpu_max": 0.6405313402690317,
+      "fits": true
+     },
+     "disk_4.5": {
+      "worst_GB_s": 4.824641402994279,
+      "worst_loss": 26,
+      "worst_owner": 1,
+      "upper_rate": 79.0,
+      "break_even_MB": 2.7367469385351786,
+      "margin_GB_s": -0.32464140299427857,
+      "cpu_max": 0.5500214769701468,
+      "fits": false
+     },
+     "repair_x2": {
+      "worst_GB_s": 4.891552960623552,
+      "worst_loss": 26,
+      "worst_owner": 1,
+      "upper_rate": 79.0,
+      "break_even_MB": 3.621642549755139,
+      "margin_GB_s": 1.1084470393764478,
+      "cpu_max": 0.5500214769701468,
+      "fits": true
+     },
+     "joint": {
+      "worst_GB_s": 5.696492055409707,
+      "worst_loss": 26,
+      "worst_owner": 1,
+      "upper_rate": 92.0,
+      "break_even_MB": 2.302797495591884,
+      "margin_GB_s": -1.1964920554097072,
+      "cpu_max": 0.6405313402690317,
+      "fits": false
+     }
+    },
+    "fail_threshold_MB": 3.6629587322986863,
+    "reduction_needed": 0.0,
+    "binding_host_reads_s": 146726.28685307674,
+    "iops_note": "first-wave request size from job 4; repair and evidence IOPS not measured",
+    "throughput_sensitivity": {
+     "3.0 GB/s": false,
+     "4.5 GB/s": false,
+     "6.0 GB/s": true
+    }
+   },
+   "100 50+12": {
+    "q": 100,
+    "fleet": "50+12",
+    "bill": 29670.75,
+    "per_million": 114.47048611111111,
+    "average_misses_s": 120.0,
+    "peak_misses_s": 240.0,
+    "stress": {
+     "nominal": {
+      "worst_GB_s": 7.3896406299026305,
+      "worst_loss": 26,
+      "worst_owner": 1,
+      "upper_rate": 121.0,
+      "break_even_MB": 2.3769787211229074,
+      "margin_GB_s": -1.3896406299026305,
+      "cpu_max": 0.8424379583973134,
+      "fits": false
+     },
+     "cache_30": {
+      "worst_GB_s": 8.611068833192322,
+      "worst_loss": 26,
+      "worst_owner": 1,
+      "upper_rate": 141.0,
+      "break_even_MB": 2.0338769957501057,
+      "margin_GB_s": -2.6110688331923217,
+      "cpu_max": 0.9816839019340594,
+      "fits": false
+     },
+     "disk_4.5": {
+      "worst_GB_s": 7.3896406299026305,
+      "worst_loss": 26,
+      "worst_owner": 1,
+      "upper_rate": 121.0,
+      "break_even_MB": 1.7722619301533447,
+      "margin_GB_s": -2.8896406299026305,
+      "cpu_max": 0.8424379583973134,
+      "fits": false
+     },
+     "repair_x2": {
+      "worst_GB_s": 7.492125420701897,
+      "worst_loss": 26,
+      "worst_owner": 1,
+      "upper_rate": 121.0,
+      "break_even_MB": 2.3356625385793603,
+      "margin_GB_s": -1.492125420701897,
+      "cpu_max": 0.8424379583973134,
+      "fits": false
+     },
+     "joint": {
+      "worst_GB_s": 8.730493258834441,
+      "worst_loss": 26,
+      "worst_owner": 1,
+      "upper_rate": 141.0,
+      "break_even_MB": 1.4736194535801965,
+      "margin_GB_s": -4.230493258834441,
+      "cpu_max": 0.9816839019340594,
+      "fits": false
+     }
+    },
+    "fail_threshold_MB": 2.3769787211229074,
+    "reduction_needed": 0.19073441085350773,
+    "binding_host_reads_s": 224732.6672053454,
+    "iops_note": "first-wave request size from job 4; repair and evidence IOPS not measured",
+    "throughput_sensitivity": {
+     "3.0 GB/s": false,
+     "4.5 GB/s": false,
+     "6.0 GB/s": false
+    }
+   }
+  }
+ }
+}

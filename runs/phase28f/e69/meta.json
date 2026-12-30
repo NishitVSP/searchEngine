@@ -1,0 +1,364 @@
+{
+ "docs": 104938071,
+ "range_len": 1639658,
+ "ranges": 64,
+ "last_range_docs": 1639617,
+ "model_sha256": "b041816971bcb607579b687b261f9fb37cc9eab05763d6071ff900b313ca3bf5",
+ "model_fnv64": "7f75aef7eec26979",
+ "model_bytes": 90998,
+ "common": {
+  "measure": {
+   "policy_thread_ms": 0.566821407,
+   "policy_process_ms": 0.567823537,
+   "stem_ms": 0.020000000000000018,
+   "common_ms": 0.5868214070000001,
+   "stem_diffs_s": [
+    0.010000000000000009,
+    0.020000000000000018,
+    0.06000000000000005
+   ]
+  },
+  "load": {
+   "policy_thread_ms": 0.5714260919999999,
+   "policy_process_ms": 0.5723162835,
+   "stem_ms": 0.025000000000000022,
+   "common_ms": 0.596426092,
+   "stem_diffs_s": [
+    0.06000000000000005,
+    0.040000000000000036,
+    0.050000000000000044
+   ]
+  }
+ },
+ "registry_sha256": "51d6514a589845c64f87803e47326be380f9cbde3240f15a1dcaa33e6001851d",
+ "branches": {
+  "controlled": {
+   "arms": [
+    "A",
+    "B1",
+    "C",
+    "D1",
+    "E",
+    "F1"
+   ],
+   "design": {
+    "measure": [
+     [
+      "A",
+      "B1",
+      "F1",
+      "C",
+      "E",
+      "D1"
+     ],
+     [
+      "B1",
+      "C",
+      "A",
+      "D1",
+      "F1",
+      "E"
+     ],
+     [
+      "C",
+      "D1",
+      "B1",
+      "E",
+      "A",
+      "F1"
+     ],
+     [
+      "D1",
+      "E",
+      "C",
+      "F1",
+      "B1",
+      "A"
+     ],
+     [
+      "E",
+      "F1",
+      "D1",
+      "A",
+      "C",
+      "B1"
+     ],
+     [
+      "F1",
+      "A",
+      "E",
+      "B1",
+      "D1",
+      "C"
+     ]
+    ],
+    "load": [
+     [
+      "C",
+      "D1",
+      "B1",
+      "E",
+      "A",
+      "F1"
+     ],
+     [
+      "B1",
+      "C",
+      "A",
+      "D1",
+      "F1",
+      "E"
+     ],
+     [
+      "A",
+      "B1",
+      "F1",
+      "C",
+      "E",
+      "D1"
+     ],
+     [
+      "F1",
+      "A",
+      "E",
+      "B1",
+      "D1",
+      "C"
+     ],
+     [
+      "E",
+      "F1",
+      "D1",
+      "A",
+      "C",
+      "B1"
+     ],
+     [
+      "D1",
+      "E",
+      "C",
+      "F1",
+      "B1",
+      "A"
+     ]
+    ]
+   }
+  },
+  "native": {
+   "arms": [
+    "BH",
+    "DH",
+    "DL",
+    "BL"
+   ],
+   "design": {
+    "measure": [
+     [
+      "BH",
+      "DH",
+      "BL",
+      "DL"
+     ],
+     [
+      "DH",
+      "DL",
+      "BH",
+      "BL"
+     ],
+     [
+      "DL",
+      "BL",
+      "DH",
+      "BH"
+     ],
+     [
+      "BL",
+      "BH",
+      "DL",
+      "DH"
+     ],
+     [
+      "DL",
+      "BL",
+      "DH",
+      "BH"
+     ],
+     [
+      "BL",
+      "BH",
+      "DL",
+      "DH"
+     ],
+     [
+      "BH",
+      "DH",
+      "BL",
+      "DL"
+     ],
+     [
+      "DH",
+      "DL",
+      "BH",
+      "BL"
+     ]
+    ],
+    "load": [
+     [
+      "BL",
+      "BH",
+      "DL",
+      "DH"
+     ],
+     [
+      "DL",
+      "BL",
+      "DH",
+      "BH"
+     ],
+     [
+      "DH",
+      "DL",
+      "BH",
+      "BL"
+     ],
+     [
+      "BH",
+      "DH",
+      "BL",
+      "DL"
+     ],
+     [
+      "DH",
+      "DL",
+      "BH",
+      "BL"
+     ],
+     [
+      "BH",
+      "DH",
+      "BL",
+      "DL"
+     ],
+     [
+      "BL",
+      "BH",
+      "DL",
+      "DH"
+     ],
+     [
+      "DL",
+      "BL",
+      "DH",
+      "BH"
+     ]
+    ]
+   }
+  },
+  "native_incomplete": {
+   "arms": [
+    "BH",
+    "DH"
+   ],
+   "design": {
+    "measure": [
+     [
+      "BH",
+      "DH"
+     ],
+     [
+      "DH",
+      "BH"
+     ]
+    ],
+    "load": [
+     [
+      "BH",
+      "DH"
+     ],
+     [
+      "DH",
+      "BH"
+     ]
+    ]
+   }
+  }
+ },
+ "arms": {
+  "A": {
+   "code": "B",
+   "ra_sectors": 256,
+   "ra_kib": 128,
+   "cap_mib": 2906,
+   "role": "reference for the CPU ratio",
+   "cap_bytes": 3047161856
+  },
+  "B1": {
+   "code": "D",
+   "ra_sectors": 256,
+   "ra_kib": 128,
+   "cap_mib": 2906,
+   "role": "same-run comparator",
+   "cap_bytes": 3047161856
+  },
+  "C": {
+   "code": "D",
+   "ra_sectors": 128,
+   "ra_kib": 64,
+   "cap_mib": 2906,
+   "role": "dose diagnostic only",
+   "cap_bytes": 3047161856
+  },
+  "D1": {
+   "code": "D",
+   "ra_sectors": 64,
+   "ra_kib": 32,
+   "cap_mib": 2906,
+   "role": "primary treatment",
+   "cap_bytes": 3047161856
+  },
+  "E": {
+   "code": "D",
+   "ra_sectors": 256,
+   "ra_kib": 128,
+   "cap_mib": 2615,
+   "role": "reserved RAM comparator",
+   "cap_bytes": 2742026240
+  },
+  "F1": {
+   "code": "D",
+   "ra_sectors": 64,
+   "ra_kib": 32,
+   "cap_mib": 2615,
+   "role": "reserved RAM treatment (E65 mode D, never mode F)",
+   "cap_bytes": 2742026240
+  },
+  "BH": {
+   "code": "B",
+   "ra_sectors": "native",
+   "cap_mib": 2906,
+   "role": "native fallback",
+   "cap_bytes": 3047161856
+  },
+  "DH": {
+   "code": "D",
+   "ra_sectors": "native",
+   "cap_mib": 2906,
+   "role": "native fallback",
+   "cap_bytes": 3047161856
+  },
+  "DL": {
+   "code": "D",
+   "ra_sectors": "native",
+   "cap_mib": 2615,
+   "role": "native fallback",
+   "cap_bytes": 2742026240
+  },
+  "BL": {
+   "code": "B",
+   "ra_sectors": "native",
+   "cap_mib": 2615,
+   "role": "native fallback",
+   "cap_bytes": 2742026240
+  }
+ }
+}

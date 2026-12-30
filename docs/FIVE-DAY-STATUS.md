@@ -51,3 +51,22 @@
 - 12:30 Close-out while the 60 on 48+10 band was still running (the laptop had to sleep). Restart:
   `E31_POOL=2 python3 python/e28e_ladder.py band 60 48 10 <scratch>/lad60` (about 2 h), then add its row.
 
+## 28F/28G (2026-12-30, UTC)
+
+- 16:58 28F registration cb99cb9 (REGISTRY-28F.md, docs/registry-28f.json sha256 51d6514a...) pushed with [skip ci];
+  job 4 dispatched once: run 52797239322 (elapsed from T0: 23 h 10 min). Jobs used 4 of 4.
+- 17:02 28E 60 q/s band on 48+10 finished (3,280/3,280) after resuming from a laptop sleep.
+- 17:06-17:09 E70 phase 1 (labels blocked) sealed; 17:09 phase 2 evaluated once: continue rule fails (retired).
+- 17:13 50 q/s screen passes (E56, judge guard); 4,100-cell band started (original-goal check).
+- 18:21 Job 4 complete: plain stack, calibration valid, controlled branch, 108,000 responses, 0 differences; 32 KiB
+  readahead passes the joint primary gate (reads .76); memory penalty material (+7% at 2,615 MiB); native restored.
+- Queued after the 50 band: 75 q/s on 48+10 screen and band on the 32 KiB scenario (runs/phase28f/scenario-d32.json).
+  Restart if interrupted: `E31_POOL=2 python3 python/e28e_ladder.py band 75 48 10 <scratch>/lad75 runs/phase28f/scenario-d32.json`
+  (screen first: `python3 python/e28e_ladder.py screen-point 75 48 10 runs/phase28f/screen75-d32.json runs/phase28f/scenario-d32.json`).
+- Disk minima: D: 6.69 GB free; scratch on C: 2.0-2.1 GB; no VHDX growth.
+- 18:58 50 q/s band on 46+8 complete: 4,100/4,100 (worst p99 .386 s): the original goal is met in projection.
+- 19:01-21:06 75 q/s on 48+10 on the 32 KiB scenario: screens pass, full band 3,280/3,280 (worst p99 .746 s):
+  the 75 / $28,500 milestone is met in projection, conditional on one unreplicated VM. 100 q/s not eligible.
+- 21:10 Close-out (T0 + 27 h 22 min): verifier 181 checks, manifest 137 claims (28E manifest kept as
+  docs/evidence-28e.json); ledger 562 / 440 / 122. Nothing running. No production jobs remain; no fifth job.
+

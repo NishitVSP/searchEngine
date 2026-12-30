@@ -52,15 +52,44 @@ def screen(out):
     Path(out).write_text(json.dumps(res, indent=1) + "\n", newline="\n")
 
 
-def band(q, H, G, outdir):
+def screen_point(q, H, G, out, inputs=None):
+    """28F: the same necessary screens for one named point (the original-goal check at 50 q/s on 46+8)."""
+    import e28e_burst as B
+    import e66_capacity as C
+    from multiprocessing import Pool
+    import queue25a as QA
+    q, H, G = int(q), int(H), int(G)
+    a1 = json.loads(Path(inputs or ROOT / "runs/phase28e/a1-replication.json").read_text())["frontier_inputs"]
+    mb = a1["first_wave_MB"]
+    lam = 2 * q * .6
+    worst = C.disk(H, q, mb, C.REPAIR_Q3)["worst_loss"]
+    states = [("C0", None)] + [("C0", x) for x in sorted({0, 10, 23, worst})]
+    e56 = {"center": B.state_rows(mb, round(lam, 4), H, states), "upper": B.state_rows(mb, round(lam + 1, 4), H, states)}
+    with Pool(2) as pool:
+        memo = QA.Memo(pool)
+        ok, fail, cells = QA.guard(memo, 160, "full", lam, G, 0.40)
+    pt = {"q": q, "fleet": f"{H}+{G}", "inputs": a1, "static_worst_loss": worst,
+          "e56_pass": all(v["excluding"] == 0 for t in e56.values() for v in t.values()),
+          "e56": {t: {s: {"excluding": v["excluding"], "late_lower_bounds": [r["late_lower_bound"] for r in v["seeds"]],
+                          "p99_limit": v["seeds"][0]["p99_limit"]} for s, v in e56[t].items()} for t in e56},
+          "judge_guard": {"center": lam, "billed": G, "passes": ok, "first_fail": fail, "cells": len(cells), "max_p99_ms": max(c[2] for c in cells)}}
+    pt["screen_pass"] = pt["e56_pass"] and ok
+    Path(out).write_text(json.dumps(pt, indent=1) + "\n", newline="\n")
+    print(q, H, G, "E56", pt["e56_pass"], "judge", ok, round(pt["judge_guard"]["max_p99_ms"], 1), flush=True)
+    return pt["screen_pass"]
+
+
+def band(q, H, G, outdir, inputs=None):
     import e28e_coverage as V
-    V.main(str(ROOT / "runs/phase28e/a1-replication.json"), outdir, q, H, G)
+    V.main(str(inputs or ROOT / "runs/phase28e/a1-replication.json"), outdir, q, H, G)
 
 
 if __name__ == "__main__":
     if sys.argv[1] == "screen":
         screen(sys.argv[2])
+    elif sys.argv[1] == "screen-point":
+        sys.exit(0 if screen_point(*sys.argv[2:7]) else 3)
     elif sys.argv[1] == "band":
-        band(*sys.argv[2:6])
+        band(*sys.argv[2:7])
     else:
         raise SystemExit(__doc__)

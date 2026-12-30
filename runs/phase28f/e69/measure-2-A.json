@@ -1,0 +1,112 @@
+{
+ "requests": 1000,
+ "finished": true,
+ "rc": 0,
+ "marks": 1,
+ "unproven": 0,
+ "bypass": 0,
+ "fallback": 0,
+ "retried": 5,
+ "errors": 0,
+ "missing": 0,
+ "req_per_s": 110.09660437119825,
+ "generation": "74ede966e9f82644",
+ "ready": {
+  "champion_verify_s": null,
+  "engine": "u",
+  "generation": "74ede966e9f82644",
+  "ready": true,
+  "reuse": true,
+  "route_model": null,
+  "startup_s": 0.776482407
+ },
+ "wire_sha256": "b9800a29164743d28dc23e2b24eaf451c5711e2496cf9d57c5f90cd5ef9caf59",
+ "arm": "A",
+ "code": "B",
+ "cohort": "measure",
+ "block": 2,
+ "cap": 3047161856,
+ "cap_expected": 3047161856,
+ "swap": 0,
+ "peak": 3047161856,
+ "oom": 0,
+ "cpu_ns": 12939134829,
+ "legacy_server_bytes": 3862388736,
+ "p99_ms": 117.030659,
+ "server_p99_ms": 114.099038,
+ "p50_ms": 31.460106,
+ "plan_ok": true,
+ "settled": {
+  "n": 1000,
+  "legacy_MB": 3.863035904,
+  "top_MB": 3.863035904,
+  "leaf_MB": 3.863035904,
+  "guest_MB": 3.8631464959999997,
+  "legacy_bytes": 3863035904,
+  "top_bytes": 3863035904,
+  "leaf_bytes": 3863035904,
+  "guest_bytes": 3863146496,
+  "leaf_rios": 111315,
+  "guest_reads": 111302,
+  "devices_with_reads": [
+   "d1"
+  ],
+  "other_device_bytes": 0,
+  "amplification": 1.0,
+  "crosscheck": 2.862826097098579e-05,
+  "top_over_leaf": 1.0
+ },
+ "immediate": {
+  "n": 1000,
+  "legacy_MB": 3.8614958080000004,
+  "top_MB": 3.8614958080000004,
+  "leaf_MB": 3.8614958080000004,
+  "guest_MB": 3.8616064,
+  "legacy_bytes": 3861495808,
+  "top_bytes": 3861495808,
+  "leaf_bytes": 3861495808,
+  "guest_bytes": 3861606400,
+  "leaf_rios": 111259,
+  "guest_reads": 111246,
+  "devices_with_reads": [
+   "d1"
+  ],
+  "other_device_bytes": 0,
+  "amplification": 1.0,
+  "crosscheck": 2.863967889616313e-05,
+  "top_over_leaf": 1.0
+ },
+ "pre_ok": true,
+ "post_ok": true,
+ "pre_wait_s": 0.2513816549999319,
+ "post_wait_s": 0.25269215500020437,
+ "window_ok": true,
+ "memory": {
+  "file": 2782244864,
+  "anon": 28860416,
+  "kernel": 26673152,
+  "slab": 26434248,
+  "file_mapped": 1884160,
+  "workingset_refault_file_delta": 420723,
+  "pgmajfault_delta": 13143
+ },
+ "vmstat_delta": {
+  "workingset_refault_file": 420723,
+  "pgpgin": 3772604,
+  "pgfault": 120563,
+  "pgmajfault": 13145
+ },
+ "memory_pressure_some_us": 432317,
+ "io_pressure_some_us": 4931639,
+ "ra": {
+  "set": [
+   256,
+   128
+  ],
+  "restore": [
+   256,
+   128
+  ]
+ },
+ "ra_ok": true
+}

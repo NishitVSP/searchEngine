@@ -1,0 +1,116 @@
+{
+ "q": 75,
+ "fleet": "48+10",
+ "inputs": {
+  "first_wave_MB": 2.937204736,
+  "process_ratio": 0.8371938116641807,
+  "MB_2906_only": 2.730660864,
+  "source": "job 4 (run 52797239322): worst of the four absolute median leaf MB for D at 32 KiB (D1, F1 x measure, load); process ratio = max(matched worst vs A, .8371938116641807)",
+  "status": "single VM, unreplicated, readahead 32 KiB is a deployment parameter not yet measured on target hardware"
+ },
+ "static_worst_loss": 0,
+ "e56_pass": true,
+ "e56": {
+  "center": {
+   "C0 healthy": {
+    "excluding": 0,
+    "late_lower_bounds": [
+     15,
+     0,
+     0,
+     1,
+     1
+    ],
+    "p99_limit": 1604
+   },
+   "C0 lost 0": {
+    "excluding": 0,
+    "late_lower_bounds": [
+     73,
+     43,
+     69,
+     22,
+     153
+    ],
+    "p99_limit": 1604
+   },
+   "C0 lost 10": {
+    "excluding": 0,
+    "late_lower_bounds": [
+     74,
+     43,
+     68,
+     22,
+     154
+    ],
+    "p99_limit": 1604
+   },
+   "C0 lost 23": {
+    "excluding": 0,
+    "late_lower_bounds": [
+     73,
+     42,
+     69,
+     22,
+     152
+    ],
+    "p99_limit": 1604
+   }
+  },
+  "upper": {
+   "C0 healthy": {
+    "excluding": 0,
+    "late_lower_bounds": [
+     28,
+     0,
+     2,
+     0,
+     5
+    ],
+    "p99_limit": 1623
+   },
+   "C0 lost 0": {
+    "excluding": 0,
+    "late_lower_bounds": [
+     115,
+     90,
+     137,
+     55,
+     219
+    ],
+    "p99_limit": 1623
+   },
+   "C0 lost 10": {
+    "excluding": 0,
+    "late_lower_bounds": [
+     116,
+     91,
+     137,
+     54,
+     220
+    ],
+    "p99_limit": 1623
+   },
+   "C0 lost 23": {
+    "excluding": 0,
+    "late_lower_bounds": [
+     115,
+     89,
+     138,
+     55,
+     219
+    ],
+    "p99_limit": 1623
+   }
+  }
+ },
+ "judge_guard": {
+  "center": 90.0,
+  "billed": 10,
+  "passes": true,
+  "first_fail": null,
+  "cells": 235,
+  "max_p99_ms": 171.491663864021
+ },
+ "screen_pass": true
+}

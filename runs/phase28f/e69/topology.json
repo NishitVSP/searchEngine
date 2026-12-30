@@ -1,0 +1,35 @@
+{
+ "fstype": "ext4",
+ "options": [
+  "rw",
+  "relatime",
+  "discard",
+  "commit=30",
+  "data=writeback"
+ ],
+ "mount_is_root": true,
+ "edges": [],
+ "read_ahead_kb": 128,
+ "page_size": 4096,
+ "nodes": {
+  "d0": {
+   "major": 8,
+   "kind": "partition",
+   "gendisk": "d1",
+   "slaves": []
+  }
+ },
+ "layers": {
+  "top": "d1",
+  "leaf": [
+   "d1"
+  ],
+  "stacked": false,
+  "status": "ok",
+  "problems": []
+ },
+ "readahead_gendisk": "d1",
+ "majors": [
+  8
+ ]
+}

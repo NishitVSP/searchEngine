@@ -236,7 +236,11 @@ def ra_cases():
         need(raises(lambda: RA.set_value(64, f, st), RA.Fail) and f.v == 256, "native restored after an injected fault")
         d = Mock(drift=True)
         need(raises(lambda: RA.set_value(128, d, st), RA.Fail) and d.calls[-1] == 256, "readback drift restores native")
-        need(RA.main(["set", "64;rm"]) == 3, "non-numeric value refused by the CLI")
+        import contextlib
+        import io
+        with contextlib.redirect_stdout(io.StringIO()):
+            rc = RA.main(["set", "64;rm"])
+        need(rc == 3, "non-numeric value refused by the CLI")
         return 6
     finally:
         shutil.rmtree(t, ignore_errors=True)
@@ -322,9 +326,6 @@ def test():
     return n, client_timing()
 
 
-if __name__ == "__main__":
-    n, c = test()
-    print(f"ok (topology fixtures, layer metrics, settlement, readahead helper, designs, validity; {n} cases; client timing {c})")
 
 
 def synth_evaluate():
@@ -384,4 +385,4 @@ def _test_all():
 
 if __name__ == "__main__":
     n, c = _test_all()
-    print(f"ok (with synthetic evaluate) {n} cases; client timing {c}")
+    print(f"ok (topology fixtures, layer metrics, settlement, readahead helper, designs, validity, synthetic evaluate; {n} cases; client timing {c})")

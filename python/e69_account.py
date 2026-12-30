@@ -326,10 +326,11 @@ def gates(res, reg, cal):
     lay_stacked = cal.get("stacked")
     dl = [x["legacy_over_leaf"] for x in cal.get("direct", []) if x["legacy_over_leaf"]]
     ref = "B1" if res["branch"] == "controlled" else "DH"
-    cell_ratios = [res["cohorts"][co]["absolute"].get(ref, {}).get("legacy", 0) / res["cohorts"][co]["absolute"][ref]["leaf"]
-                   for co in ("measure", "load") if res["cohorts"].get(co, {}).get("absolute", {}).get(ref, {}).get("leaf")]
-    top_ratios = [res["cohorts"][co]["absolute"][ref]["top"] / res["cohorts"][co]["absolute"][ref]["leaf"]
-                  for co in ("measure", "load") if res["cohorts"].get(co, {}).get("absolute", {}).get(ref, {}).get("leaf")]
+    def med_ratio(co, k):      # median over the reference arm's cells of the same cell's k / leaf (never a ratio of medians)
+        v = [b[ref][k] / b[ref]["leaf"] for b in res["cohorts"].get(co, {}).get("blocks", []) if ref in b and b[ref]["leaf"] > 0]
+        return st.median(v) if v else None
+    cell_ratios = [x for x in (med_ratio(co, "legacy") for co in ("measure", "load")) if x is not None]
+    top_ratios = [x for x in (med_ratio(co, "top") for co in ("measure", "load")) if x is not None]
     if acc and lay_stacked and dl and all(1.8 <= x <= 2.2 for x in dl) and len(cell_ratios) == 2 and all(1.8 <= x <= 2.2 for x in cell_ratios) \
             and all(.90 <= x <= 1.10 for x in top_ratios):
         dup = "duplicated accounting on this VM"

@@ -1,0 +1,25 @@
+{
+ "kind": "direct",
+ "dd_bytes": 268435456,
+ "settled": true,
+ "settle_s": 0.25166238100018745,
+ "expected_bytes": 268435456,
+ "n": 1,
+ "legacy_MB": 269.099008,
+ "top_MB": 269.099008,
+ "leaf_MB": 269.099008,
+ "guest_MB": 269.103104,
+ "legacy_bytes": 269099008,
+ "top_bytes": 269099008,
+ "leaf_bytes": 269099008,
+ "guest_bytes": 269103104,
+ "leaf_rios": 551,
+ "guest_reads": 524,
+ "devices_with_reads": [
+  "d1"
+ ],
+ "other_device_bytes": 0,
+ "amplification": 1.0,
+ "crosscheck": 1.5221163505738378e-05,
+ "top_over_leaf": 1.0
+}

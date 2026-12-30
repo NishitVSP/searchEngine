@@ -1,5 +1,5 @@
 {
- "generated_at_commit": "abc3f8d15ad63f92633d47ceb48944c3c3ee9c96",
+ "generated_at_commit": "cb99cb919e13e4e18842aadafb46c233683c2d26",
  "note": "expected = the value at generation time; sha256 of the source file",
  "claims": [
   {
@@ -1752,6 +1752,187 @@
    "units": "share",
    "tolerance": 0,
    "description": "28E T11: share of the Tall gain from one moved range"
+  },
+  {
+   "id": "ladder60-pass",
+   "file": "runs/phase28e/ladder60.json",
+   "sha256": "528949f4e7bc0d1684ff55f9b1c8e41a2c7ab59435be929a9d20b953ebe11c69",
+   "path": [
+    "pass_all"
+   ],
+   "expected": true,
+   "units": "bool",
+   "tolerance": 0,
+   "description": "28E ladder: 60 q/s on 48+10, 3,280-cell band"
+  },
+  {
+   "id": "job4-branch",
+   "file": "runs/phase28f/e69/branch.json",
+   "sha256": "211ab0aaa279a5893f0c92007e6bb22f65da1023f641eff9ec09d279ec772e29",
+   "path": [
+    "branch"
+   ],
+   "expected": "controlled",
+   "units": "label",
+   "tolerance": 0,
+   "description": "28F job 4: the automatic branch (controlled = readahead control verified)"
+  },
+  {
+   "id": "job4-direct-error",
+   "file": "runs/phase28f/e69/calibration.json",
+   "sha256": "7a27146e72fe5ca375df817876696dd986543a5c5e5893444c54446f3cc782c1",
+   "path": [
+    "max_direct_leaf_rel_error"
+   ],
+   "expected": 0.002471923828125,
+   "units": "fraction",
+   "tolerance": 0,
+   "description": "28F: worst direct-read calibration error at the leaf"
+  },
+  {
+   "id": "job4-d32-read",
+   "file": "runs/phase28f/summary.json",
+   "sha256": "dad9e789f43a731237b0e9b57c8fc93da0f07f96e59c1f7f5cdcb3783dba9ce3",
+   "path": [
+    "forecasts",
+    "S08",
+    "value"
+   ],
+   "expected": 0.7662924476132349,
+   "units": "ratio",
+   "tolerance": 0,
+   "description": "28F: worst 32 KiB / 128 KiB leaf-read ratio (both caps, both cohorts)"
+  },
+  {
+   "id": "job4-d32-worst-MB",
+   "file": "runs/phase28f/summary.json",
+   "sha256": "dad9e789f43a731237b0e9b57c8fc93da0f07f96e59c1f7f5cdcb3783dba9ce3",
+   "path": [
+    "forecasts",
+    "S14",
+    "value"
+   ],
+   "expected": 2.937204736,
+   "units": "MB per shard request",
+   "tolerance": 0,
+   "description": "28F: worst 32 KiB absolute leaf reads"
+  },
+  {
+   "id": "job4-d128-worst-MB",
+   "file": "runs/phase28f/summary.json",
+   "sha256": "dad9e789f43a731237b0e9b57c8fc93da0f07f96e59c1f7f5cdcb3783dba9ce3",
+   "path": [
+    "forecasts",
+    "S06",
+    "value"
+   ],
+   "expected": 3.599558656,
+   "units": "MB per shard request",
+   "tolerance": 0,
+   "description": "28F: worst 128 KiB leaf reads at 2,906 MiB"
+  },
+  {
+   "id": "job4-primary",
+   "file": "runs/phase28f/summary.json",
+   "sha256": "dad9e789f43a731237b0e9b57c8fc93da0f07f96e59c1f7f5cdcb3783dba9ce3",
+   "path": [
+    "e69",
+    "gates",
+    "primary",
+    "pass"
+   ],
+   "expected": true,
+   "units": "bool",
+   "tolerance": 0,
+   "description": "28F: joint primary gate (D1/B1, F1/E)"
+  },
+  {
+   "id": "job4-violations",
+   "file": "runs/phase28f/summary.json",
+   "sha256": "dad9e789f43a731237b0e9b57c8fc93da0f07f96e59c1f7f5cdcb3783dba9ce3",
+   "path": [
+    "e69",
+    "correctness",
+    "violations"
+   ],
+   "expected": 0,
+   "units": "replies",
+   "tolerance": 0,
+   "description": "28F: reply differences in 108,000 timed responses"
+  },
+  {
+   "id": "e70-global-minus-j",
+   "file": "runs/phase28f/e70.json",
+   "sha256": "54669416a8e09db80061089a5d1a5dd7657cd1596e29a7b4a7f6cecb29581d1d",
+   "path": [
+    "diffs",
+    "Global-J",
+    "mean"
+   ],
+   "expected": 0.00017708333333333332,
+   "units": "MRR@10",
+   "tolerance": 0,
+   "description": "28F E70: Global minus J (training; continue rule fails)"
+  },
+  {
+   "id": "e70-continue",
+   "file": "runs/phase28f/e70.json",
+   "sha256": "54669416a8e09db80061089a5d1a5dd7657cd1596e29a7b4a7f6cecb29581d1d",
+   "path": [
+    "continue"
+   ],
+   "expected": false,
+   "units": "bool",
+   "tolerance": 0,
+   "description": "28F E70: registered continue rule"
+  },
+  {
+   "id": "band50-pass",
+   "file": "runs/phase28f/band50.json",
+   "sha256": "e0a3300954a797299ef7c76547efc13c09798b4210a27a394f157465209c65da",
+   "path": [
+    "pass_all"
+   ],
+   "expected": true,
+   "units": "bool",
+   "tolerance": 0,
+   "description": "28F: 50 q/s on 46+8 full band (original-goal check)"
+  },
+  {
+   "id": "band50-worst",
+   "file": "runs/phase28f/band50.json",
+   "sha256": "e0a3300954a797299ef7c76547efc13c09798b4210a27a394f157465209c65da",
+   "path": [
+    "worst_total_s"
+   ],
+   "expected": 0.3859510376964863,
+   "units": "s",
+   "tolerance": 0,
+   "description": "28F: worst integrated p99 at 50 q/s on 46+8"
+  },
+  {
+   "id": "band75-d32-pass",
+   "file": "runs/phase28f/band75-d32.json",
+   "sha256": "49a73639eeb4c0394c14882623ee0b9dec22bb0821d0ff7997610bed4486dcdc",
+   "path": [
+    "pass_all"
+   ],
+   "expected": true,
+   "units": "bool",
+   "tolerance": 0,
+   "description": "28F: 75 q/s on 48+10 full band on the 32 KiB scenario (conditional)"
+  },
+  {
+   "id": "band75-d32-worst",
+   "file": "runs/phase28f/band75-d32.json",
+   "sha256": "49a73639eeb4c0394c14882623ee0b9dec22bb0821d0ff7997610bed4486dcdc",
+   "path": [
+    "worst_total_s"
+   ],
+   "expected": 0.746000304660356,
+   "units": "s",
+   "tolerance": 0,
+   "description": "28F: worst integrated p99 at 75 q/s on the 32 KiB scenario"
   }
  ]
 }

@@ -1,0 +1,22 @@
+{
+ "kind": "idle",
+ "settled": true,
+ "settle_s": 0.25167302699992433,
+ "expected_bytes": 0,
+ "n": 1,
+ "legacy_MB": 0.0,
+ "top_MB": 0.0,
+ "leaf_MB": 0.0,
+ "guest_MB": 0.0,
+ "legacy_bytes": 0,
+ "top_bytes": 0,
+ "leaf_bytes": 0,
+ "guest_bytes": 0,
+ "leaf_rios": 0,
+ "guest_reads": 0,
+ "devices_with_reads": [],
+ "other_device_bytes": 0,
+ "amplification": null,
+ "crosscheck": null,
+ "top_over_leaf": null
+}

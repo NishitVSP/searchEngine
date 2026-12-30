@@ -220,6 +220,20 @@ def claim_list():
         ("fleet-75-break-even", "runs/phase28e/fleet.json", ["rows", "milestone", "stress", "nominal", "break_even_MB"], "MB per shard request", 0, "28E: static break-even at 75 q/s on 48+10"),
         ("fleet-100-break-even", "runs/phase28e/fleet.json", ["rows", "primary", "stress", "nominal", "break_even_MB"], "MB per shard request", 0, "28E: static break-even at 100 q/s on 50+12"),
         ("t11-share-one", "runs/phase28e/e67-t11-bands.json", ["share_one"], "share", 0, "28E T11: share of the Tall gain from one moved range"),
+        ("ladder60-pass", "runs/phase28e/ladder60.json", ["pass_all"], "bool", 0, "28E ladder: 60 q/s on 48+10, 3,280-cell band"),
+        ("job4-branch", "runs/phase28f/e69/branch.json", ["branch"], "label", 0, "28F job 4: the automatic branch (controlled = readahead control verified)"),
+        ("job4-direct-error", "runs/phase28f/e69/calibration.json", ["max_direct_leaf_rel_error"], "fraction", 0, "28F: worst direct-read calibration error at the leaf"),
+        ("job4-d32-read", "runs/phase28f/summary.json", ["forecasts", "S08", "value"], "ratio", 0, "28F: worst 32 KiB / 128 KiB leaf-read ratio (both caps, both cohorts)"),
+        ("job4-d32-worst-MB", "runs/phase28f/summary.json", ["forecasts", "S14", "value"], "MB per shard request", 0, "28F: worst 32 KiB absolute leaf reads"),
+        ("job4-d128-worst-MB", "runs/phase28f/summary.json", ["forecasts", "S06", "value"], "MB per shard request", 0, "28F: worst 128 KiB leaf reads at 2,906 MiB"),
+        ("job4-primary", "runs/phase28f/summary.json", ["e69", "gates", "primary", "pass"], "bool", 0, "28F: joint primary gate (D1/B1, F1/E)"),
+        ("job4-violations", "runs/phase28f/summary.json", ["e69", "correctness", "violations"], "replies", 0, "28F: reply differences in 108,000 timed responses"),
+        ("e70-global-minus-j", "runs/phase28f/e70.json", ["diffs", "Global-J", "mean"], "MRR@10", 0, "28F E70: Global minus J (training; continue rule fails)"),
+        ("e70-continue", "runs/phase28f/e70.json", ["continue"], "bool", 0, "28F E70: registered continue rule"),
+        ("band50-pass", "runs/phase28f/band50.json", ["pass_all"], "bool", 0, "28F: 50 q/s on 46+8 full band (original-goal check)"),
+        ("band50-worst", "runs/phase28f/band50.json", ["worst_total_s"], "s", 0, "28F: worst integrated p99 at 50 q/s on 46+8"),
+        ("band75-d32-pass", "runs/phase28f/band75-d32.json", ["pass_all"], "bool", 0, "28F: 75 q/s on 48+10 full band on the 32 KiB scenario (conditional)"),
+        ("band75-d32-worst", "runs/phase28f/band75-d32.json", ["worst_total_s"], "s", 0, "28F: worst integrated p99 at 75 q/s on the 32 KiB scenario"),
     ]
 
 
@@ -882,6 +896,29 @@ def checks_28e():
     return ok
 
 
+def checks_28f():
+    """28F/28G (REGISTRY-28F.md): E69 fixtures (topology, layer metrics, settlement, readahead helper with a mock
+    adapter, designs, validity, synthetic evaluate; the client timing test on Linux), the band results and forecast
+    reader with negative mutations (test_e28f.py), the summary recomputed from committed aggregates, and E70's exact
+    counter against exhaustive enumeration (needs numpy; skipped and reported where numpy is absent)."""
+    ok = True
+    for t, label in (("python/test_e69.py", "28F: E69 storage accounting fixtures, readahead helper, designs, validity, synthetic evaluate"),
+                     ("python/test_e28f.py", "28F: bands (states, activations, worst owner, rates), forecast reader, mutations refused")):
+        r = subprocess.run([sys.executable, "-B", "-O", str(ROOT / t)], capture_output=True, text=True)
+        ok &= check(label, r.returncode == 0 and r.stdout.startswith("ok"), output=(r.stdout + r.stderr).strip()[-220:])
+    r = subprocess.run([sys.executable, "-B", str(ROOT / "python/e28f_summary.py"), "--check"], capture_output=True, text=True)
+    ok &= check("28F: summary.json recomputed from the committed job-4 cells and E70 outputs (substitution refused)",
+                r.returncode == 0 and r.stdout.startswith("ok"), output=(r.stdout + r.stderr).strip()[-220:])
+    try:
+        import numpy  # noqa: F401
+        r = subprocess.run([sys.executable, "-B", str(ROOT / "python/e70_admit.py"), "test"], capture_output=True, text=True)
+        ok &= check("28F: E70 exact admission counts equal exhaustive enumeration on 500 cases; four mutants caught",
+                    r.returncode == 0 and '"cases": 500' in r.stdout, output=r.stdout.strip()[-200:])
+    except ImportError:
+        check("28F: E70 synthetic counter test skipped here (numpy absent; CI runs it)", True)
+    return ok
+
+
 def checks_28c():
     """28C (REGISTRY-28C.md): python/test_e63.py, stdlib only: exact merge, opportunity bound and survival DP against
     every mask of 500 seeded fixtures plus adversarial cases; every published 28C predicate, aggregate and forecast
@@ -952,6 +989,7 @@ def main():
     ok &= checks_28c()
     ok &= checks_28d()
     ok &= checks_28e()
+    ok &= checks_28f()
     timings = {}
     if not a.claims_only:
         r = local(keep=a.keep_serving)

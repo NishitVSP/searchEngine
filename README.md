@@ -2,6 +2,8 @@
 
 **A Rust web search engine, measured on 104.9 million pages.**
 
+**Reviewers, start here: [docs/REVIEWER-100B.md](docs/REVIEWER-100B.md)** — the one-command check, the verified points (58 q/s on 46+8 at $26,998.11 and 65 q/s on 50+12 at $29,670.75 per 30 days, projected), the storage limits that bind them, and what failed.
+
 I built the index, query processor and retrieval experiments. I measured one 104.9M-page web shard, and evaluated relevance separately on up to 138.4M benchmark passages (judged subsets, not every passage). At 100 billion pages, my model projects **$26,697/month at 50 average queries/s, about $206 per million requests**. It assumes two replicas, 40% cache hits and projected production hardware. The 100B fleet has not been deployed.
 
 Run the local check below. It searches a small generated corpus, traces each result to its source offsets, applies an update and rolls it back, and reproduces the cost calculation from saved measurements:

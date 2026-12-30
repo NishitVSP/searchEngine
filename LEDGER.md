@@ -1,4 +1,4 @@
-# Prediction ledger: E10-E68 and their tests (as of 30 Dec 2026, 28E)
+# Prediction ledger: E10-E70 and their tests (as of 30 Dec 2026, 28G)
 
 Every numeric prediction made before a run in the E10 series and after, with its outcome.
 - **Predictions are not gates.** A method can beat its prediction interval and miss its gate, and the other way round. Gates are listed separately below.
@@ -530,10 +530,32 @@ Key to the "Category" column: **E10** = the original matched-substitution method
 | 538 | E68 job 3 | N12 screen.max_reply_mismatches | 0 to 0 | 0 |  | held | Review | baf95da / eeb199c |
 | 539 | 28E coverage | N15 confirmed_D.band58.worst_total_s | 0.32 to 0.98 | 0.494 |  | held | Review | baf95da / 28E |
 | 540 | 28E coverage | N16 confirmed_D.band58.worst_judge_s | 0.16 to 0.2499 | 0.218 |  | held | Review | baf95da / 28E |
+| 541 | E69 job 4 | S01 calibration.max_direct_leaf_rel_error | 0 to 0.05 | 0.002472 |  | held | Review | cb99cb9 / 28G |
+| 542 | E69 job 4 | S02 calibration.max_mmap_leaf_guest_rel_error | 0 to 0.1 | 0.0002441 |  | held | Review | cb99cb9 / 28G |
+| 543 | E69 job 4 | S03 accounting.max_integrity_faults | 0 to 0 | 0 |  | held | Review | cb99cb9 / 28G |
+| 544 | E69 job 4 | S04 accounting.plain_legacy_over_leaf | 0.95 to 1.05 | 1 |  | held | Review | cb99cb9 / 28G |
+| 545 | E69 job 4 | S06 reference.d128_worst_leaf_MB | 3 to 4.6 | 3.6 |  | held | Review | cb99cb9 / 28G |
+| 546 | E69 job 4 | S07 reference.d128_worst_paid_over_B | 0.7 to 0.9 | 0.7519 |  | held | Review | cb99cb9 / 28G |
+| 547 | E69 job 4 | S08 treatment.d32_read_over_d128 | 0.68 to 0.98 | 0.7663 |  | held | Review | cb99cb9 / 28G |
+| 548 | E69 job 4 | S09 treatment.d32_p99_over_d128 | 0.95 to 1.7 | 0.7922 | below | missed | Review | cb99cb9 / 28G |
+| 549 | E69 job 4 | S10 treatment.d32_paid_over_d128 | 0.94 to 1.15 | 0.9535 |  | held | Review | cb99cb9 / 28G |
+| 550 | E69 job 4 | S11 treatment.d64_read_over_d128 | 0.78 to 1.02 | 0.8691 |  | held | Review | cb99cb9 / 28G |
+| 551 | E69 job 4 | S12 memory.d128_low_over_high | 1 to 1.2 | 1.071 |  | held | Review | cb99cb9 / 28G |
+| 552 | E69 job 4 | S13 memory.d32_low_over_high | 1 to 1.25 | 1.076 |  | held | Review | cb99cb9 / 28G |
+| 553 | E69 job 4 | S14 treatment.d32_worst_leaf_MB | 2.55 to 3.95 | 2.937 |  | held | Review | cb99cb9 / 28G |
+| 554 | E69 job 4 | S16 treatment.d32_static75 | 0 to 0 | 1 | above | missed | Review | cb99cb9 / 28G |
+| 555 | E69 job 4 | S17 treatment.d32_static100 | 0 to 0 | 0 |  | held | Review | cb99cb9 / 28G |
+| 556 | E70 | Q01 quality.reference_differences | 0 to 0 | 0 |  | held | Review | cb99cb9 / 28G |
+| 557 | E70 | Q02 quality.share_displaced | 0.005 to 0.25 | 0.0263 |  | held | Review | cb99cb9 / 28G |
+| 558 | E70 | Q03 quality.changed_global_local | 5 to 220 | 25 |  | held | Review | cb99cb9 / 28G |
+| 559 | E70 | Q04 quality.global_minus_J | -0.003 to 0.0025 | 0.0001771 |  | held | Review | cb99cb9 / 28G |
+| 560 | E70 | Q05 quality.global_minus_Local | -0.0015 to 0.0015 | 1.116e-05 |  | held | Review | cb99cb9 / 28G |
+| 561 | E70 | Q06 quality.global_minus_Rank | -0.003 to 0.0025 | -0.001573 |  | held | Review | cb99cb9 / 28G |
+| 562 | E70 | Q07 quality.wins_global_J | 1 to 45 | 12 |  | held | Review | cb99cb9 / 28G |
 
 \* The review set the size intervals before the sizes were measured; the sizes were measured before E13.md was committed, in the same commit.
 
-**Totals of evaluated predictions: 540, of which 420 held and 120 missed.** Rows 535–540 are the 28E job-3 screen (N09–N12: Ld against D and reply equality) and the coverage extension (N15, N16: worst integrated and judge p99 over the 20 mandatory states at 58 q/s on 46+8), all held. N13 and N14 (job-4 confirmation) were not triggered. Rows 525–534 are 28E day 1: the five remaining E67 Tall forecasts (registered at 34cff13) and T11 (registered at baf95da before any Tall statistic), all held (T11's separate claim rule failed: share .767, bootstrap p5 .601 < .75); and the E68 pilot (N02–N05, registered at baf95da before the pilot): N02 and N05 held, N03 and N04 missed below (F made no non-initial refill on the v1 shards, so the near fraction is undefined and is counted as a miss). N06–N08 (the W screen) were not triggered (early refill ineligible). Rows 509–524 are 28D day 1 (D01–D08, D16–D18 registered at 1271586 and E67-F01–F03, F07 at 34cff13, all before their measurements, category Review): all 16 held (row 524, E67-F04, is the T1 panel run under amendment E67-A1). D09–D15 (the P arm) were blocked at registration; E67-F05, F06 and F08–F10 (Tall) were not triggered on day 1. Rows 499–508 are 28C (F01–F10 quoted from the 28C directive, registered at 4c65cb8 before any 28C measurement, category Review): all 10 held. F11–F17 were not triggered (Decision B failed on M − B +.00053 < +.0010, so the 400 and E64 stayed closed) and are not counted. Rows 489–493 resolve the two blocked 28A transfer predictions once and add three 28B repair predictions. Four held. DL21 missed below its interval. Rows 494–498 cover the separate E62 score reuse test. All five forecasts held, including the predicted changes to top-ten order that disqualify reuse. [28B decisions](DECISION-REPORT-28B.md).
+**Totals of evaluated predictions: 562, of which 440 held and 122 missed.** Rows 541–562 are 28F/28G (S01–S17 and Q01–Q07, registered at cb99cb9 before job 4 and before any E70 output, category Review): 20 held, 2 missed, both favourably (S09 below: the 32 KiB readahead lowered client p99 more than forecast; S16 above: 75 q/s fits the static disk check on the 32 KiB input, forecast not to). S05 (stacked topology) and S15 (native fallback) were not triggered. Rows 535–540 are the 28E job-3 screen (N09–N12: Ld against D and reply equality) and the coverage extension (N15, N16: worst integrated and judge p99 over the 20 mandatory states at 58 q/s on 46+8), all held. N13 and N14 (job-4 confirmation) were not triggered. Rows 525–534 are 28E day 1: the five remaining E67 Tall forecasts (registered at 34cff13) and T11 (registered at baf95da before any Tall statistic), all held (T11's separate claim rule failed: share .767, bootstrap p5 .601 < .75); and the E68 pilot (N02–N05, registered at baf95da before the pilot): N02 and N05 held, N03 and N04 missed below (F made no non-initial refill on the v1 shards, so the near fraction is undefined and is counted as a miss). N06–N08 (the W screen) were not triggered (early refill ineligible). Rows 509–524 are 28D day 1 (D01–D08, D16–D18 registered at 1271586 and E67-F01–F03, F07 at 34cff13, all before their measurements, category Review): all 16 held (row 524, E67-F04, is the T1 panel run under amendment E67-A1). D09–D15 (the P arm) were blocked at registration; E67-F05, F06 and F08–F10 (Tall) were not triggered on day 1. Rows 499–508 are 28C (F01–F10 quoted from the 28C directive, registered at 4c65cb8 before any 28C measurement, category Review): all 10 held. F11–F17 were not triggered (Decision B failed on M − B +.00053 < +.0010, so the 400 and E64 stayed closed) and are not counted. Rows 489–493 resolve the two blocked 28A transfer predictions once and add three 28B repair predictions. Four held. DL21 missed below its interval. Rows 494–498 cover the separate E62 score reuse test. All five forecasts held, including the predicted changes to top-ten order that disqualify reuse. [28B decisions](DECISION-REPORT-28B.md).
 
 Rows 468–488 cover 28A at 3b91c8f. 21 held and 0 missed. F22 and F23 were blocked at the 28A close and excluded from that subtotal. The owner extended the local replay and reporting window after an interruption. The original gates and intervals stand.
 
@@ -572,6 +594,7 @@ By category (rows 1-115):
 
 | Experiment | Predictions | Why |
 |---|---|---|
+| 28F E69 | S05 (stacked legacy/leaf), S15 (native fallback) | not triggered: job 4 ran on a plain stack and the controlled branch |
 | 28E job 4 confirmation | N13, N14 (winner worst MB, read-ratio drift) | not triggered: no job-3 candidate qualified (Ld failed its mechanism gate vs D, .959/.963 > .95, and the 75 static check) |
 | 28E E68 W screen | N06–N08 (W read, load p99 and paid ratios) | not triggered: the pilot found no non-initial F refill (early refill ineligible); job 3 ran B, D, Ld |
 | 28C E63 validation and E64 | F11–F17 (validation M − B, M − R3, mixed-head mismatches; native CPU, p99, action mismatches) | not triggered: Decision B failed on the training screen |

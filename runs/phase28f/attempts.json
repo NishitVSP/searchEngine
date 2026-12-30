@@ -1,0 +1,36 @@
+{
+ "attempts": [
+  {
+   "utc": "2026-12-30T16:58:46Z",
+   "what": "job 4 dispatched once (run 52797239322, source cb99cb9, registry sha256 51d6514a...)",
+   "outcome_seen": false
+  },
+  {
+   "utc": "2026-12-30T17:02:09Z",
+   "what": "28E 60 q/s band on 48+10 completed after a laptop sleep (same process resumed)",
+   "issue": "none: 3,280/3,280, 205 unique cells per state, inputs equal A1",
+   "outcome_seen": true
+  },
+  {
+   "utc": "2026-12-30T17:09:17Z",
+   "what": "E70 phase 1 sealed write-once before the labels process",
+   "issue": "phase 2 writes Q01 as a constant 0 in e70.json",
+   "fix": "the 28F summary derives Q01 from the phase-1 exhaustive-check log (numerator differences) and the J reproduction; e70.json's field is not used",
+   "outcome_seen": true
+  },
+  {
+   "utc": "2026-12-30T17:10:00Z",
+   "what": "50 q/s band started before its necessary screens",
+   "issue": "order: the directive runs E56 and the judge guard first",
+   "fix": "stopped within seconds (no cell result read), partial output deleted, restarted as screen then band",
+   "outcome_seen": false
+  },
+  {
+   "utc": "2026-12-30T17:10:54Z",
+   "what": "e69_account.gates layer verdict",
+   "issue": "divided two separate cohort medians (legacy, leaf)",
+   "fix": "median over the reference arm's cells of the same cell's legacy/leaf and top/leaf; changed before any job-4 result was visible; the runner's own summary (committed code) is recomputed locally on ingestion",
+   "outcome_seen": false
+  }
+ ]
+}

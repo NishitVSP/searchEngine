@@ -1,0 +1,333 @@
+{
+ "round": "28F/28G",
+ "registration": "cb99cb9",
+ "forecasts": {
+  "S01": {
+   "path": "calibration.max_direct_leaf_rel_error",
+   "value": 0.002471923828125,
+   "lo": 0,
+   "hi": 0.05,
+   "status": "held"
+  },
+  "S02": {
+   "path": "calibration.max_mmap_leaf_guest_rel_error",
+   "value": 0.00024410710199099855,
+   "lo": 0,
+   "hi": 0.1,
+   "status": "held"
+  },
+  "S03": {
+   "path": "accounting.max_integrity_faults",
+   "value": 0,
+   "lo": 0,
+   "hi": 0,
+   "status": "held"
+  },
+  "S04": {
+   "path": "accounting.plain_legacy_over_leaf",
+   "value": 1.0,
+   "lo": 0.95,
+   "hi": 1.05,
+   "status": "held"
+  },
+  "S05": {
+   "path": "accounting.layered_legacy_over_leaf",
+   "status": "not_triggered",
+   "reason": "plain topology (S05 is stacked-only)"
+  },
+  "S06": {
+   "path": "reference.d128_worst_leaf_MB",
+   "value": 3.599558656,
+   "lo": 3.0,
+   "hi": 4.6,
+   "status": "held"
+  },
+  "S07": {
+   "path": "reference.d128_worst_paid_over_B",
+   "value": 0.7518766923805235,
+   "lo": 0.7,
+   "hi": 0.9,
+   "status": "held"
+  },
+  "S08": {
+   "path": "treatment.d32_read_over_d128",
+   "value": 0.7662924476132349,
+   "lo": 0.68,
+   "hi": 0.98,
+   "status": "held"
+  },
+  "S09": {
+   "path": "treatment.d32_p99_over_d128",
+   "value": 0.7922149522443753,
+   "lo": 0.95,
+   "hi": 1.7,
+   "status": "missed",
+   "direction": "below"
+  },
+  "S10": {
+   "path": "treatment.d32_paid_over_d128",
+   "value": 0.9535201755941343,
+   "lo": 0.94,
+   "hi": 1.15,
+   "status": "held"
+  },
+  "S11": {
+   "path": "treatment.d64_read_over_d128",
+   "value": 0.8691196503394997,
+   "lo": 0.78,
+   "hi": 1.02,
+   "status": "held"
+  },
+  "S12": {
+   "path": "memory.d128_low_over_high",
+   "value": 1.0712371754304593,
+   "lo": 1.0,
+   "hi": 1.2,
+   "status": "held"
+  },
+  "S13": {
+   "path": "memory.d32_low_over_high",
+   "value": 1.0757033407625254,
+   "lo": 1.0,
+   "hi": 1.25,
+   "status": "held"
+  },
+  "S14": {
+   "path": "treatment.d32_worst_leaf_MB",
+   "value": 2.937204736,
+   "lo": 2.55,
+   "hi": 3.95,
+   "status": "held"
+  },
+  "S15": {
+   "path": "native.d_low_over_high",
+   "status": "not_triggered",
+   "reason": "controlled branch ran (S15 is native-only)"
+  },
+  "S16": {
+   "path": "treatment.d32_static75",
+   "value": 1,
+   "lo": 0,
+   "hi": 0,
+   "status": "missed",
+   "direction": "above"
+  },
+  "S17": {
+   "path": "treatment.d32_static100",
+   "value": 0,
+   "lo": 0,
+   "hi": 0,
+   "status": "held"
+  },
+  "Q01": {
+   "path": "quality.reference_differences",
+   "value": 0,
+   "lo": 0,
+   "hi": 0,
+   "status": "held"
+  },
+  "Q02": {
+   "path": "quality.share_displaced",
+   "value": 0.02630078125,
+   "lo": 0.005,
+   "hi": 0.25,
+   "status": "held"
+  },
+  "Q03": {
+   "path": "quality.changed_global_local",
+   "value": 25,
+   "lo": 5,
+   "hi": 220,
+   "status": "held"
+  },
+  "Q04": {
+   "path": "quality.global_minus_J",
+   "value": 0.00017708333333333332,
+   "lo": -0.003,
+   "hi": 0.0025,
+   "status": "held"
+  },
+  "Q05": {
+   "path": "quality.global_minus_Local",
+   "value": 1.1160714285714286e-05,
+   "lo": -0.0015,
+   "hi": 0.0015,
+   "status": "held"
+  },
+  "Q06": {
+   "path": "quality.global_minus_Rank",
+   "value": -0.0015734126984126983,
+   "lo": -0.003,
+   "hi": 0.0025,
+   "status": "held"
+  },
+  "Q07": {
+   "path": "quality.wins_global_J",
+   "value": 12,
+   "lo": 1,
+   "hi": 45,
+   "status": "held"
+  }
+ },
+ "forecast_tally": {
+  "held": 20,
+  "missed": 2,
+  "blocked": 0,
+  "not_triggered": 2,
+  "pending": 0
+ },
+ "sources_sha256": {
+  "e70.json": "54669416a8e09db80061089a5d1a5dd7657cd1596e29a7b4a7f6cecb29581d1d",
+  "e70-phase1.json": "5aa618e74a51241e382305995025311335c496147c7a933fb89df96e2d9e4136"
+ },
+ "e69": {
+  "branch": "controlled",
+  "complete": true,
+  "invalid": [],
+  "correctness": {
+   "capture_mismatches": 0,
+   "audit_mismatches": 0,
+   "retry_mismatches": 0,
+   "responses": 108000,
+   "rescored_responses": 18000,
+   "digest_checked_responses": 90000,
+   "violations": 0
+  },
+  "accounting": {
+   "probe_valid": true,
+   "cells_within_10pct_share": {
+    "measure A": 1.0,
+    "measure B1": 1.0,
+    "measure F1": 1.0,
+    "measure C": 1.0,
+    "measure E": 1.0,
+    "measure D1": 1.0,
+    "load C": 1.0,
+    "load D1": 1.0,
+    "load B1": 1.0,
+    "load E": 1.0,
+    "load A": 1.0,
+    "load F1": 1.0
+   },
+   "max_cell_leaf_guest": 0.007450065420670385,
+   "unsettled_cells": 0,
+   "primary_valid": true
+  },
+  "gates": {
+   "integrity": true,
+   "primary": {
+    "pass": true,
+    "checks": {
+     "D1/B1 measure": {
+      "leaf_read": true,
+      "lower_blocks": true,
+      "paid": true,
+      "p99": true,
+      "rate": true
+     },
+     "D1/B1 load": {
+      "leaf_read": true,
+      "lower_blocks": true,
+      "paid": true,
+      "p99": true,
+      "rate": true
+     },
+     "F1/E measure": {
+      "leaf_read": true,
+      "lower_blocks": true,
+      "paid": true,
+      "p99": true,
+      "rate": true
+     },
+     "F1/E load": {
+      "leaf_read": true,
+      "lower_blocks": true,
+      "paid": true,
+      "p99": true,
+      "rate": true
+     }
+    }
+   },
+   "memory": {
+    "E/B1": {
+     "material": true
+    },
+    "F1/D1": {
+     "material": true
+    }
+   },
+   "accounting_layers": {
+    "verdict": "single-layer reporting on this VM",
+    "direct_legacy_over_leaf": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "cell_legacy_over_leaf": [
+     1.0,
+     1.0
+    ],
+    "top_over_leaf": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "calibration": {
+   "topology_status": "ok",
+   "stacked": false,
+   "direct": [
+    {
+     "leaf_rel_error": 0.002105712890625,
+     "guest_rel_error": 0.002105712890625,
+     "legacy_over_leaf": 1.0,
+     "top_over_leaf": 1.0,
+     "settled": true,
+     "dd_bytes": 268435456,
+     "leaf_rios": 550
+    },
+    {
+     "leaf_rel_error": 0.002105712890625,
+     "guest_rel_error": 0.002471923828125,
+     "legacy_over_leaf": 1.0,
+     "top_over_leaf": 1.0,
+     "settled": true,
+     "dd_bytes": 268435456,
+     "leaf_rios": 550
+    },
+    {
+     "leaf_rel_error": 0.002471923828125,
+     "guest_rel_error": 0.0024871826171875,
+     "legacy_over_leaf": 1.0,
+     "top_over_leaf": 1.0,
+     "settled": true,
+     "dd_bytes": 268435456,
+     "leaf_rios": 551
+    }
+   ],
+   "problems": [],
+   "mmap": {
+    "leaf_guest_rel": 0.00024410710199099855,
+    "leaf_over_probe": 1.0001373291015625,
+    "legacy_over_leaf": 1.0,
+    "settled": true
+   },
+   "idle": [
+    {
+     "leaf_bytes": 0,
+     "guest_bytes": 8192,
+     "legacy_bytes": 0
+    },
+    {
+     "leaf_bytes": 0,
+     "guest_bytes": 0,
+     "legacy_bytes": 0
+    }
+   ],
+   "max_direct_leaf_rel_error": 0.002471923828125,
+   "max_direct_guest_rel_error": 0.0024871826171875,
+   "max_mmap_leaf_guest_rel_error": 0.00024410710199099855,
+   "probe_valid": true
+  }
+ }
+}

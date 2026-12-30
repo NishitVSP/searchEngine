@@ -1,0 +1,203 @@
+{
+ "stage": "cov75",
+ "summary": {
+  "cov D historical 75 48+10 active 10 healthy C0": {
+   "pass": 205,
+   "cells": 205,
+   "mean_p99": 569.5415387055924,
+   "worst_p99": 608.5965925892651,
+   "worst_judge_p99": 136.39333627020278,
+   "max_util": 0.72972899795358,
+   "mean_first_contacts": 24.0,
+   "any_growing": false
+  },
+  "cov D historical 75 48+10 active 10 lost 0 C0": {
+   "pass": 205,
+   "cells": 205,
+   "mean_p99": 658.5680373303777,
+   "worst_p99": 734.1658205168073,
+   "worst_judge_p99": 150.69966617784303,
+   "max_util": 0.7660937383908736,
+   "mean_first_contacts": 35.500036375849504,
+   "any_growing": false
+  },
+  "cov D historical 75 48+10 active 10 lost 10 C0": {
+   "pass": 205,
+   "cells": 205,
+   "mean_p99": 658.8583444506337,
+   "worst_p99": 735.136619456739,
+   "worst_judge_p99": 150.31677752733685,
+   "max_util": 0.7662527204435778,
+   "mean_first_contacts": 35.500036375849504,
+   "any_growing": false
+  },
+  "cov D historical 75 48+10 active 10 lost 23 C0": {
+   "pass": 205,
+   "cells": 205,
+   "mean_p99": 656.084925816866,
+   "worst_p99": 728.3898932971624,
+   "worst_judge_p99": 149.93978293841792,
+   "max_util": 0.7656738495548036,
+   "mean_first_contacts": 35.500036375849504,
+   "any_growing": false
+  },
+  "cov D matched 75 48+10 active 10 healthy C0": {
+   "pass": 205,
+   "cells": 205,
+   "mean_p99": 396.7782766864193,
+   "worst_p99": 414.1794721543306,
+   "worst_judge_p99": 129.74248308523784,
+   "max_util": 0.6455279758261223,
+   "mean_first_contacts": 24.0,
+   "any_growing": false
+  },
+  "cov D matched 75 48+10 active 10 lost 0 C0": {
+   "pass": 205,
+   "cells": 205,
+   "mean_p99": 444.9968746276439,
+   "worst_p99": 467.7593921189782,
+   "worst_judge_p99": 148.93349659041633,
+   "max_util": 0.6777083585886599,
+   "mean_first_contacts": 35.500036375849504,
+   "any_growing": false
+  },
+  "cov D matched 75 48+10 active 10 lost 10 C0": {
+   "pass": 205,
+   "cells": 205,
+   "mean_p99": 445.85215630166874,
+   "worst_p99": 470.09489448691966,
+   "worst_judge_p99": 149.73616770180342,
+   "max_util": 0.6778355864070406,
+   "mean_first_contacts": 35.500036375849504,
+   "any_growing": false
+  },
+  "cov D matched 75 48+10 active 10 lost 23 C0": {
+   "pass": 205,
+   "cells": 205,
+   "mean_p99": 445.18567472810145,
+   "worst_p99": 469.47785344355,
+   "worst_judge_p99": 149.11744777592162,
+   "max_util": 0.6773723361278405,
+   "mean_first_contacts": 35.500036375849504,
+   "any_growing": false
+  },
+  "cov D historical 75 48+10 active 9 healthy C0": {
+   "pass": 205,
+   "cells": 205,
+   "mean_p99": 579.5968927731717,
+   "worst_p99": 620.5273520893115,
+   "worst_judge_p99": 166.04771760989934,
+   "max_util": 0.72972899795358,
+   "mean_first_contacts": 24.0,
+   "any_growing": false
+  },
+  "cov D historical 75 48+10 active 9 lost 0 C0": {
+   "pass": 205,
+   "cells": 205,
+   "mean_p99": 669.1174264885078,
+   "worst_p99": 746.000304660356,
+   "worst_judge_p99": 182.69382863775263,
+   "max_util": 0.7660937383908736,
+   "mean_first_contacts": 35.500036375849504,
+   "any_growing": false
+  },
+  "cov D historical 75 48+10 active 9 lost 10 C0": {
+   "pass": 205,
+   "cells": 205,
+   "mean_p99": 668.9577054781955,
+   "worst_p99": 745.5710715148598,
+   "worst_judge_p99": 183.57633346249713,
+   "max_util": 0.7662527204435778,
+   "mean_first_contacts": 35.500036375849504,
+   "any_growing": false
+  },
+  "cov D historical 75 48+10 active 9 lost 23 C0": {
+   "pass": 205,
+   "cells": 205,
+   "mean_p99": 666.4437584883627,
+   "worst_p99": 738.1103174787995,
+   "worst_judge_p99": 183.95178091986963,
+   "max_util": 0.7656738495548036,
+   "mean_first_contacts": 35.500036375849504,
+   "any_growing": false
+  },
+  "cov D matched 75 48+10 active 9 healthy C0": {
+   "pass": 205,
+   "cells": 205,
+   "mean_p99": 406.49017699430783,
+   "worst_p99": 423.9426579431438,
+   "worst_judge_p99": 161.9643454484958,
+   "max_util": 0.6455279758261223,
+   "mean_first_contacts": 24.0,
+   "any_growing": false
+  },
+  "cov D matched 75 48+10 active 9 lost 0 C0": {
+   "pass": 205,
+   "cells": 205,
+   "mean_p99": 457.0937341886657,
+   "worst_p99": 480.9833382873876,
+   "worst_judge_p99": 187.96642965457977,
+   "max_util": 0.6777083585886599,
+   "mean_first_contacts": 35.500036375849504,
+   "any_growing": false
+  },
+  "cov D matched 75 48+10 active 9 lost 10 C0": {
+   "pass": 205,
+   "cells": 205,
+   "mean_p99": 457.7856119828087,
+   "worst_p99": 482.4018283118221,
+   "worst_judge_p99": 186.63290230711027,
+   "max_util": 0.6778355864070406,
+   "mean_first_contacts": 35.500036375849504,
+   "any_growing": false
+  },
+  "cov D matched 75 48+10 active 9 lost 23 C0": {
+   "pass": 205,
+   "cells": 205,
+   "mean_p99": 457.069073647073,
+   "worst_p99": 481.65957852779684,
+   "worst_judge_p99": 187.57272035804817,
+   "max_util": 0.6773723361278405,
+   "mean_first_contacts": 35.500036375849504,
+   "any_growing": false
+  }
+ },
+ "arm": "D",
+ "inputs": {
+  "first_wave_MB": 2.937204736,
+  "process_ratio": 0.8371938116641807,
+  "MB_2906_only": 2.730660864,
+  "source": "job 4 (run 52797239322): worst of the four absolute median leaf MB for D at 32 KiB (D1, F1 x measure, load); process ratio = max(matched worst vs A, .8371938116641807)",
+  "status": "single VM, unreplicated, readahead 32 KiB is a deployment parameter not yet measured on target hardware"
+ },
+ "q": 75,
+ "hosts": 48,
+ "billed": 10,
+ "losses": [
+  0,
+  10,
+  23
+ ],
+ "static_worst_loss": 0,
+ "config_sha256": "335d7e2f4757a0303f3d632f66182e66ffefb671a2bcbffeab5f8600ed97f318",
+ "traces_sha256": "43b7fa680059cf7e9290b0691cf30d2801b4fc68849e28aae8b27479eb8a59c8",
+ "pass_all": true,
+ "cells_total": 3280,
+ "worst_total_s": 0.746000304660356,
+ "worst_judge_s": 0.18796642965457977,
+ "max_util": 0.7662527204435778,
+ "checks": {
+  "states": 16,
+  "unique_per_state": [
+   205
+  ],
+  "inputs_match_scenario": true,
+  "static_worst_loss": 0,
+  "screen": {
+   "e56_pass": true,
+   "judge_guard": true,
+   "judge_max_p99_ms": 171.491663864021
+  }
+ },
+ "note": "28F triggered band (registered at cb99cb9): 75 q/s on 48+10 on the job-4 32 KiB scenario (one VM, unreplicated); screens first (runs/phase28f/screen75-d32.json)"
+}
