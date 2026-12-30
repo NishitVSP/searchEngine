@@ -36,6 +36,25 @@ All 2,870 archived A2 cells have billed = 8 and no explicit active count, so `e3
 judges**: C0 and spread, healthy and lost 0/10/23, both CPU views. No cell had 8 active judges; none tested the static
 worst loss (host 13 of 46). A2 stands as recorded with that literal coverage; spread earns no deployment credit.
 
+## Coverage extension at 58 q/s on 46+8 (simulated queue, frozen traces)
+
+Registered at baf95da before any cell. Conservative replicated inputs (3.5974 MB, process ratio .83719 on the U
+first-wave term only); every cell carries an explicit active-judge count; Python `e34_replay.cell` path; config sha256
+ce489cde…, traces 43b7fa68… (the frozen 25B traces). 20 states × 205 cells (41 ticks ±1 miss/s in .05 steps × seeds
+49201–49205) = **4,100 cells: 4,100 pass, every state 205/205.**
+
+| Judges active | CPU view | Placements (C0) | Worst p99 | Worst judge p99 | Max host utilization |
+|---|---|---|---:|---:|---:|
+| 8 of 8 | historical | healthy, lost 0/10/13/23 | 470.6 ms | 158.2 ms | .624 |
+| 8 of 8 | matched | healthy, lost 0/10/13/23 | 355.2 ms | 158.5 ms | .552 |
+| 7 of 8 | historical | healthy, lost 0/10/13/23 | **493.6 ms** (lost 23) | **218.2 ms** | .624 |
+| 7 of 8 | matched | healthy, lost 0/10/13/23 | 384.0 ms | 213.6 ms | .552 |
+
+One judge down and one index host lost at the same time is included (7-of-8 rows with a loss). The static worst loss
+(host 13) is now covered. Spread placement is not part of the deployment claim. N15 (.494 s in [.32, .98]) and N16
+(.218 s in [.16, .2499]) held. **58 q/s on 46+8 is the highest verified grid point, now on replicated inputs and the
+full mandatory grid** (simulated queue; static disk and E56 analytical; the storage-stack caveat below applies).
+
 ## Burst budget (analytical E56 extension; the original e56_disk stays the oracle)
 
 The parameterized extension (`python/e28e_burst.py`) reproduces the A2 certificate exactly (D at 3.597444096 MB, 58 q/s,

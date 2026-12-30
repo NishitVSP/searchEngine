@@ -136,13 +136,19 @@
   },
   "N15": {
    "path": "confirmed_D.band58.worst_total_s",
-   "status": "pending",
-   "reason": "coverage extension not yet run"
+   "value": 0.4936112584819057,
+   "lo": 0.32,
+   "hi": 0.98,
+   "status": "held",
+   "source": "coverage58.json"
   },
   "N16": {
    "path": "confirmed_D.band58.worst_judge_s",
-   "status": "pending",
-   "reason": "coverage extension not yet run"
+   "value": 0.21817174070793044,
+   "lo": 0.16,
+   "hi": 0.2499,
+   "status": "held",
+   "source": "coverage58.json"
   },
   "T11": {
    "path": "tall.share_one",
@@ -157,11 +163,16 @@
   "pilot.json": "721107294212f9a3283923a40c0cb174de329c6b42c1a47906519ee68b4141f0",
   "job3/e65.json": "a8fd0ac5c56bd935939363e0a1ccf11e7e33501751722195239fd800707920aa",
   "job4-decision.json": "aead0df5bea7e67df4905936145e135d8539a9ac5bf9d9f8a2892ac08b87c018",
+  "coverage58.json": "30581970f9703bcfabfc28db4dc16fb25f54d280500afb7b8fe7c22f7f7b7d1e",
   "../phase28d/e67-t11.json": "2f7736001fff20795370d27c088619ad8a318ba89b48cafc6035af873a70e2b6"
  },
  "job3": {
   "source": "job3/e65.json",
   "sha256": "a8fd0ac5c56bd935939363e0a1ccf11e7e33501751722195239fd800707920aa"
+ },
+ "coverage58": {
+  "source": "coverage58.json",
+  "sha256": "30581970f9703bcfabfc28db4dc16fb25f54d280500afb7b8fe7c22f7f7b7d1e"
  },
  "burst": {
   "source": "burst.json",
@@ -176,9 +187,9 @@
   "sha256": "aead0df5bea7e67df4905936145e135d8539a9ac5bf9d9f8a2892ac08b87c018"
  },
  "forecast_tally": {
-  "held": 7,
+  "held": 9,
   "missed": 2,
   "not_triggered": 5,
-  "pending": 2
+  "pending": 0
  }
 }

@@ -1,4 +1,4 @@
-# Prediction ledger: E10-E68 and their tests (as of 30 Dec 2026)
+# Prediction ledger: E10-E68 and their tests (as of 30 Dec 2026, 28E)
 
 Every numeric prediction made before a run in the E10 series and after, with its outcome.
 - **Predictions are not gates.** A method can beat its prediction interval and miss its gate, and the other way round. Gates are listed separately below.
@@ -524,10 +524,16 @@ Key to the "Category" column: **E10** = the original matched-substitution method
 | 532 | E68 pilot | N03 near_fraction (F non-initial refills) | 0.30 to 0.98 | undefined (0 refills) | below | missed | Review | baf95da / a959297 |
 | 533 | E68 pilot | N04 requests_with_near | 0.10 to 0.85 | 0 | below | missed | Review | baf95da / a959297 |
 | 534 | E68 pilot | N05 semantic_mismatches | 0 to 0 | 0 |  | held | Review | baf95da / a959297 |
+| 535 | E68 job 3 | N09 screen.lazy.measure.read_over_parent (Ld/D) | 0.80 to 1.01 | 0.9585 |  | held | Review | baf95da / eeb199c |
+| 536 | E68 job 3 | N10 screen.lazy.load.p99_over_parent | 0.85 to 1.35 | 0.9610 |  | held | Review | baf95da / eeb199c |
+| 537 | E68 job 3 | N11 screen.lazy.load.paid_over_parent | 0.85 to 1.15 | 0.9942 |  | held | Review | baf95da / eeb199c |
+| 538 | E68 job 3 | N12 screen.max_reply_mismatches | 0 to 0 | 0 |  | held | Review | baf95da / eeb199c |
+| 539 | 28E coverage | N15 confirmed_D.band58.worst_total_s | 0.32 to 0.98 | 0.494 |  | held | Review | baf95da / 28E |
+| 540 | 28E coverage | N16 confirmed_D.band58.worst_judge_s | 0.16 to 0.2499 | 0.218 |  | held | Review | baf95da / 28E |
 
 \* The review set the size intervals before the sizes were measured; the sizes were measured before E13.md was committed, in the same commit.
 
-**Totals of evaluated predictions: 534, of which 414 held and 120 missed.** Rows 525–534 are 28E day 1: the five remaining E67 Tall forecasts (registered at 34cff13) and T11 (registered at baf95da before any Tall statistic), all held (T11's separate claim rule failed: share .767, bootstrap p5 .601 < .75); and the E68 pilot (N02–N05, registered at baf95da before the pilot): N02 and N05 held, N03 and N04 missed below (F made no non-initial refill on the v1 shards, so the near fraction is undefined and is counted as a miss). N06–N08 (the W screen) were not triggered (early refill ineligible). Rows 509–524 are 28D day 1 (D01–D08, D16–D18 registered at 1271586 and E67-F01–F03, F07 at 34cff13, all before their measurements, category Review): all 16 held (row 524, E67-F04, is the T1 panel run under amendment E67-A1). D09–D15 (the P arm) were blocked at registration; E67-F05, F06 and F08–F10 (Tall) were not triggered on day 1. Rows 499–508 are 28C (F01–F10 quoted from the 28C directive, registered at 4c65cb8 before any 28C measurement, category Review): all 10 held. F11–F17 were not triggered (Decision B failed on M − B +.00053 < +.0010, so the 400 and E64 stayed closed) and are not counted. Rows 489–493 resolve the two blocked 28A transfer predictions once and add three 28B repair predictions. Four held. DL21 missed below its interval. Rows 494–498 cover the separate E62 score reuse test. All five forecasts held, including the predicted changes to top-ten order that disqualify reuse. [28B decisions](DECISION-REPORT-28B.md).
+**Totals of evaluated predictions: 540, of which 420 held and 120 missed.** Rows 535–540 are the 28E job-3 screen (N09–N12: Ld against D and reply equality) and the coverage extension (N15, N16: worst integrated and judge p99 over the 20 mandatory states at 58 q/s on 46+8), all held. N13 and N14 (job-4 confirmation) were not triggered. Rows 525–534 are 28E day 1: the five remaining E67 Tall forecasts (registered at 34cff13) and T11 (registered at baf95da before any Tall statistic), all held (T11's separate claim rule failed: share .767, bootstrap p5 .601 < .75); and the E68 pilot (N02–N05, registered at baf95da before the pilot): N02 and N05 held, N03 and N04 missed below (F made no non-initial refill on the v1 shards, so the near fraction is undefined and is counted as a miss). N06–N08 (the W screen) were not triggered (early refill ineligible). Rows 509–524 are 28D day 1 (D01–D08, D16–D18 registered at 1271586 and E67-F01–F03, F07 at 34cff13, all before their measurements, category Review): all 16 held (row 524, E67-F04, is the T1 panel run under amendment E67-A1). D09–D15 (the P arm) were blocked at registration; E67-F05, F06 and F08–F10 (Tall) were not triggered on day 1. Rows 499–508 are 28C (F01–F10 quoted from the 28C directive, registered at 4c65cb8 before any 28C measurement, category Review): all 10 held. F11–F17 were not triggered (Decision B failed on M − B +.00053 < +.0010, so the 400 and E64 stayed closed) and are not counted. Rows 489–493 resolve the two blocked 28A transfer predictions once and add three 28B repair predictions. Four held. DL21 missed below its interval. Rows 494–498 cover the separate E62 score reuse test. All five forecasts held, including the predicted changes to top-ten order that disqualify reuse. [28B decisions](DECISION-REPORT-28B.md).
 
 Rows 468–488 cover 28A at 3b91c8f. 21 held and 0 missed. F22 and F23 were blocked at the 28A close and excluded from that subtotal. The owner extended the local replay and reporting window after an interruption. The original gates and intervals stand.
 
@@ -566,6 +572,7 @@ By category (rows 1-115):
 
 | Experiment | Predictions | Why |
 |---|---|---|
+| 28E job 4 confirmation | N13, N14 (winner worst MB, read-ratio drift) | not triggered: no job-3 candidate qualified (Ld failed its mechanism gate vs D, .959/.963 > .95, and the 75 static check) |
 | 28E E68 W screen | N06–N08 (W read, load p99 and paid ratios) | not triggered: the pilot found no non-initial F refill (early refill ineligible); job 3 ran B, D, Ld |
 | 28C E63 validation and E64 | F11–F17 (validation M − B, M − R3, mixed-head mismatches; native CPU, p99, action mismatches) | not triggered: Decision B failed on the training screen |
 | E10 stages 1-5 (the exchange itself: D2 slopes, pool sizes, exchange gains, costs) | all of E10.md's later predictions | stopped at stage 0a by its own gate |

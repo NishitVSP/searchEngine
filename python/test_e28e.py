@@ -212,10 +212,38 @@ def static_recheck():
     return 1
 
 
+def coverage_states(cov):
+    """Every (view, placement) state appears with all judges active and with one down; 205/205 each."""
+    import re
+    keys = list(cov["summary"])
+    pl = {(re.search(r"(historical|matched)", k).group(1), k.split("C0")[0].split("active")[1].split(None, 1)[1].strip() + " C0") for k in keys}
+    need(len(keys) == 20 and len(pl) == 10, f"coverage states {len(keys)} / placements {len(pl)}")
+    for view, place in pl:
+        for act in (cov["billed"], cov["billed"] - 1):
+            k = f"cov D {view} {cov['q']} {cov['hosts']}+{cov['billed']} active {act} {place}"
+            need(k in cov["summary"], f"absent state: {k}")
+            need(cov["summary"][k]["pass"] == cov["summary"][k]["cells"] == 205, f"state not 205/205: {k}")
+    return True
+
+
+def coverage_check():
+    cov = json.loads((P / "coverage58.json").read_text())
+    coverage_states(cov)
+    need(cov["pass_all"] and cov["cells_total"] == 4100 and 13 in cov["losses"], "coverage totals")
+    bad = copy.deepcopy(cov)
+    bad["summary"].pop(next(k for k in bad["summary"] if "active 8" in k))
+    try:
+        coverage_states(bad); ok = False
+    except AssertionError:
+        ok = True
+    need(ok, "absent active-GPU state accepted")
+    return 1
+
+
 def test():
     a1_recomputed()
     need(t1_sum() == 200, "T1 sum cases")
-    return predicate() + pilot() + 1 + mutations_reporting() + job3_recomputed() + static_recheck()
+    return predicate() + pilot() + 1 + mutations_reporting() + job3_recomputed() + static_recheck() + coverage_check()
 
 
 if __name__ == "__main__":
