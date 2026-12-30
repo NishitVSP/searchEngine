@@ -26,7 +26,8 @@ reads like jobs 1–2's; on job 3's storage stack the same engine reads 2.07× t
 resource at both is the hottest index host's disk, in sustained windows. Lazy opening (Ld) cut D's reads by ~4%; it
 passes the systems gates against B on one job but not its own registered mechanism gate, and was not confirmed.
 
-LADDER_SUMMARY
+**Ladder:** 65 q/s on 50+12 is the highest verified grid point ($29,670.75; $176.11 per million searches): static,
+E56, judge guard and the full 4,100-cell band all pass. 60 q/s on 48+10 passed its screens; its band is unfinished.
 
 ## A1 · D replicated (measured, job 2)
 
@@ -129,7 +130,7 @@ Final inputs = the conservative replicated D inputs (no job-3 candidate qualifie
 | Fleet | Static pass | First static failure | Highest eligible | E56 (centre and upper) | Judge guard | Full band |
 |---|---|---|---|---|---|---|
 | 50+12 ($29,670.75) | 60, 65 | 70 (6.34 GB/s) | **65** | 0/5 seeds in every state (lower bounds ≤ 838 vs ≥ 1,389) | passes (max p99 99 ms) | **4,100/4,100; worst p99 .439 s, judge .111 s** |
-| 48+10 ($28,334.43) | 60 | 65 (6.04 GB/s) | 60 | 0/5 seeds in every state (≤ 171 vs ≥ 1,284) | passes (max p99 121 ms) | BAND60 |
+| 48+10 ($28,334.43) | 60 | 65 (6.04 GB/s) | 60 | 0/5 seeds in every state (≤ 171 vs ≥ 1,284) | passes (max p99 121 ms) | **not finished**: the 3,280-cell band was running when the laptop had to sleep (restart: `python3 python/e28e_ladder.py band 60 48 10 OUT`) |
 
 The 65 band covers 12 and 11 active judges, both CPU views, C0 healthy and lost 0/10/23 plus the static worst loss
 (host 26): 20 states, every one 205/205, max host utilization .650. **65 q/s on 50+12 is the highest verified grid

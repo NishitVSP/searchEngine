@@ -1,5 +1,5 @@
 {
- "generated_at_commit": "8c09b84192f5413a6016e89969919b2f626f1747",
+ "generated_at_commit": "abc3f8d15ad63f92633d47ceb48944c3c3ee9c96",
  "note": "expected = the value at generation time; sha256 of the source file",
  "claims": [
   {
@@ -1559,6 +1559,199 @@
    "units": "MRR@10",
    "tolerance": 0,
    "description": "28D E67: oracle over all 2^14 X masks minus B (training)"
+  },
+  {
+   "id": "a1-replicated",
+   "file": "runs/phase28e/a1-replication.json",
+   "sha256": "c24c8e38365ecc10de9d01d0dcb7daecd97edead1f472dbc1a8996ed0dc827ef",
+   "path": [
+    "replicated"
+   ],
+   "expected": true,
+   "units": "bool",
+   "tolerance": 0,
+   "description": "28E A1: the registered replication predicate for D"
+  },
+  {
+   "id": "a1-D-measure-paid",
+   "file": "runs/phase28e/a1/e65.json",
+   "sha256": "83a4dc7d3806daebccb508b7d161e818fb363f1caa2ed848a46e738e52d93fd5",
+   "path": [
+    "cohorts",
+    "measure",
+    "D",
+    "ratio",
+    "paid"
+   ],
+   "expected": 0.842080285924743,
+   "units": "ratio",
+   "tolerance": 0,
+   "description": "28E A1: D/B paid CPU, measure, job 2 (gate .85)"
+  },
+  {
+   "id": "a1-first-wave-MB",
+   "file": "runs/phase28e/a1-replication.json",
+   "sha256": "c24c8e38365ecc10de9d01d0dcb7daecd97edead1f472dbc1a8996ed0dc827ef",
+   "path": [
+    "frontier_inputs",
+    "first_wave_MB"
+   ],
+   "expected": 3.5974440960000003,
+   "units": "MB per shard request",
+   "tolerance": 0,
+   "description": "28E: conservative first-wave reads over jobs 1-2"
+  },
+  {
+   "id": "a1-process-ratio",
+   "file": "runs/phase28e/a1-replication.json",
+   "sha256": "c24c8e38365ecc10de9d01d0dcb7daecd97edead1f472dbc1a8996ed0dc827ef",
+   "path": [
+    "frontier_inputs",
+    "process_ratio"
+   ],
+   "expected": 0.8371938116641807,
+   "units": "ratio",
+   "tolerance": 0,
+   "description": "28E: conservative D/B process CPU over jobs 1-2"
+  },
+  {
+   "id": "job3-Ld-measure-read",
+   "file": "runs/phase28e/job3/e65.json",
+   "sha256": "a8fd0ac5c56bd935939363e0a1ccf11e7e33501751722195239fd800707920aa",
+   "path": [
+    "cohorts",
+    "measure",
+    "Ld",
+    "ratio",
+    "read"
+   ],
+   "expected": 0.8759801248046124,
+   "units": "ratio",
+   "tolerance": 0,
+   "description": "28E job 3: Ld/B physical reads, measure"
+  },
+  {
+   "id": "job3-Ld-systems",
+   "file": "runs/phase28e/job3/e65.json",
+   "sha256": "a8fd0ac5c56bd935939363e0a1ccf11e7e33501751722195239fd800707920aa",
+   "path": [
+    "gates",
+    "Ld",
+    "systems_survivor"
+   ],
+   "expected": true,
+   "units": "bool",
+   "tolerance": 0,
+   "description": "28E job 3: Ld systems survivor vs B"
+  },
+  {
+   "id": "job3-lazy-gate",
+   "file": "runs/phase28e/job3/e65.json",
+   "sha256": "a8fd0ac5c56bd935939363e0a1ccf11e7e33501751722195239fd800707920aa",
+   "path": [
+    "lazy_gate",
+    "pass"
+   ],
+   "expected": false,
+   "units": "bool",
+   "tolerance": 0,
+   "description": "28E job 3: Ld mechanism gate vs D (false = failed)"
+  },
+  {
+   "id": "job3-violations",
+   "file": "runs/phase28e/job3/e65.json",
+   "sha256": "a8fd0ac5c56bd935939363e0a1ccf11e7e33501751722195239fd800707920aa",
+   "path": [
+    "correctness",
+    "violations"
+   ],
+   "expected": 0,
+   "units": "replies",
+   "tolerance": 0,
+   "description": "28E job 3: reply differences vs B and the original R3 audit"
+  },
+  {
+   "id": "cov58-pass",
+   "file": "runs/phase28e/coverage58.json",
+   "sha256": "30581970f9703bcfabfc28db4dc16fb25f54d280500afb7b8fe7c22f7f7b7d1e",
+   "path": [
+    "pass_all"
+   ],
+   "expected": true,
+   "units": "bool",
+   "tolerance": 0,
+   "description": "28E: 4,100-cell coverage band at 58 q/s on 46+8"
+  },
+  {
+   "id": "cov58-worst",
+   "file": "runs/phase28e/coverage58.json",
+   "sha256": "30581970f9703bcfabfc28db4dc16fb25f54d280500afb7b8fe7c22f7f7b7d1e",
+   "path": [
+    "worst_total_s"
+   ],
+   "expected": 0.4936112584819057,
+   "units": "s",
+   "tolerance": 0,
+   "description": "28E: worst integrated p99 over the 20 states"
+  },
+  {
+   "id": "burst-75-largest",
+   "file": "runs/phase28e/burst.json",
+   "sha256": "e43dbf705405ea2c25d94e8abf1801be2728d8492463eb294932970a986886d4",
+   "path": [
+    "largest_f",
+    "75",
+    "lost 0",
+    "largest_f_MB"
+   ],
+   "expected": 3.125,
+   "units": "MB per shard request",
+   "tolerance": 0,
+   "description": "28E: largest MB the E56 test permits at 75 q/s, host 0 lost"
+  },
+  {
+   "id": "fleet-75-break-even",
+   "file": "runs/phase28e/fleet.json",
+   "sha256": "09344b540c04e8a47a4bf66bedac2a56d8326182d74853f2ee9d4d38c42849d4",
+   "path": [
+    "rows",
+    "milestone",
+    "stress",
+    "nominal",
+    "break_even_MB"
+   ],
+   "expected": 3.097842607919506,
+   "units": "MB per shard request",
+   "tolerance": 0,
+   "description": "28E: static break-even at 75 q/s on 48+10"
+  },
+  {
+   "id": "fleet-100-break-even",
+   "file": "runs/phase28e/fleet.json",
+   "sha256": "09344b540c04e8a47a4bf66bedac2a56d8326182d74853f2ee9d4d38c42849d4",
+   "path": [
+    "rows",
+    "primary",
+    "stress",
+    "nominal",
+    "break_even_MB"
+   ],
+   "expected": 2.3769787211229074,
+   "units": "MB per shard request",
+   "tolerance": 0,
+   "description": "28E: static break-even at 100 q/s on 50+12"
+  },
+  {
+   "id": "t11-share-one",
+   "file": "runs/phase28e/e67-t11-bands.json",
+   "sha256": "f8b4c74c36586fb8a75ae26647593b34f2b577c97ea12f8cf7703d3c4ad266c5",
+   "path": [
+    "share_one"
+   ],
+   "expected": 0.7672508043607283,
+   "units": "share",
+   "tolerance": 0,
+   "description": "28E T11: share of the Tall gain from one moved range"
   }
  ]
 }

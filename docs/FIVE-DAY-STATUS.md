@@ -46,4 +46,8 @@
 - Next: ingest coverage (N15/N16); ladder screen then bands for 60 on 48+10 and 65 on 50+12
   (`python3 python/e28e_ladder.py screen runs/phase28e/ladder-screen.json`); window fractions
   (`python3 python/e28e_windows.py runs/phase28e/windows.json`); T11 per-m bands for figure 2; morning note.
+- 08:31 Coverage extension 4,100/4,100 (58 on 46+8). 08:56 ladder screen: 65 on 50+12 and 60 on 48+10 pass E56 and the
+  judge guard. 11:20 65 on 50+12 band 4,100/4,100 (worst p99 .439 s): highest verified grid point.
+- 12:30 Close-out while the 60 on 48+10 band was still running (the laptop had to sleep). Restart:
+  `E31_POOL=2 python3 python/e28e_ladder.py band 60 48 10 <scratch>/lad60` (about 2 h), then add its row.
 

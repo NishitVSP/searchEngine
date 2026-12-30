@@ -21,7 +21,7 @@
    ratios on three runners, simulated queue on the full mandatory grid, analytical disk and burst checks, all
    projected to 100B pages and conditional on jobs-1–2-like storage. Original goal 50 q/s under $30k: met at
    $26,998.11 (same caveat). New goal 100 q/s under $30k: **not met** (50+12 $29,670.75 fails disk by 33.9%);
-   75/$28,500 milestone: **not met**. Ladder: LADDER_RESULT.
+   75/$28,500 milestone: **not met**. Ladder: **65 q/s on 50+12 verified** ($29,670.75, $176.11 per million; 4,100/4,100 band cells, worst p99 .439 s); 60 on 48+10 passed its screens, band unfinished.
 7. **Failed or missed:** N03, N04 (no F refills), Ld's mechanism gate, the T11 "most" claim rule, 75 and 100.
    **Never triggered:** W (N06–N08), job 4 (N13, N14). **Spent:** $0; jobs 3 of 4 (52583073108, 52684038337,
-   52690020082). Ledger 540 / 420 held / 120 missed. **Next action:** NEXT_ACTION
+   52690020082). Ledger 540 / 420 held / 120 missed. **Next action:** finish the 60 q/s band on 48+10 (`python3 python/e28e_ladder.py band 60 48 10 OUT`), then stop; no new hypothesis. The only route to 75/100 within budget is fewer bytes per request (−14% / −34%), and the storage-stack readahead must be measured on the target servers.
