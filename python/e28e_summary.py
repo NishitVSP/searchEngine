@@ -97,6 +97,11 @@ def evaluate():
             raise Refused(f"absent: no declared source for {path}")
         src, fn = ep[path]
         s = j(src)
+        dec = j("job4-decision.json")
+        if s is None and src.startswith("job4/") and dec is not None and dec.get("conserved"):
+            out[f["id"]] = {"path": path, "status": "not_triggered", "reason": "job 4 conserved: " + "; ".join(dec["reasons"])}
+            sources["job4-decision.json"] = digest("job4-decision.json")
+            continue
         if s is None:
             out[f["id"]] = {"path": path, "status": "pending", "reason": PENDING_NOTE.get(src, "source absent")}
             continue
@@ -123,7 +128,7 @@ def build():
     S = {"round": "28E", "registration": "baf95da", "a1": {"run": 52684038337, "replicated": a1["replicated"], "frontier_inputs": a1["frontier_inputs"]},
          "pilot": {k: j("pilot.json")[k] for k in ("requests", "branch", "semantic_mismatches", "unproven")},
          "forecasts": fc, "sources_sha256": sources}
-    for k in ("job3/e65.json", "coverage58.json", "burst.json", "job4/confirmation.json"):
+    for k in ("job3/e65.json", "coverage58.json", "burst.json", "fleet.json", "job4-decision.json", "job4/confirmation.json"):
         if j(k) is not None:
             S[k.split("/")[0].replace(".json", "")] = {"source": k, "sha256": digest(k)}
     S["forecast_tally"] = {s: sum(v["status"] == s for v in fc.values()) for s in ("held", "missed", "not_triggered", "pending")}

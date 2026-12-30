@@ -1,0 +1,33 @@
+{
+ "job": 4,
+ "eligible_winner": null,
+ "conserved": true,
+ "candidates": {
+  "Ld": {
+   "systems_gate_vs_B": true,
+   "mechanism_gate_vs_D": false,
+   "mechanism_ratios": {
+    "measure": {
+     "read": 0.9585172114816061,
+     "paid": 0.9940281149474148,
+     "p99": 0.9844297346628299
+    },
+    "load": {
+     "read": 0.9634227686034671,
+     "paid": 0.9942444281814915,
+     "p99": 0.9609563011430147
+    }
+   },
+   "improves_D_same_job_read": true,
+   "actual_worst_MB_job3": 6.92514816,
+   "scaled_to_jobs12_MB": 3.4658595508645167,
+   "static_75_break_even_MB": 3.097842607919506,
+   "static_100_break_even_MB": 2.3769787211229074
+  }
+ },
+ "rule": "job 4 needs the systems and mechanism gates, a lower read ratio than D in both cohorts of the same job, and the 75 (or 100) static and E56 checks on actual inputs (REGISTRY-28E, directive 4C)",
+ "reasons": [
+  "Ld fails the mechanism gate: Ld/D reads .9585 (measure) and .9634 (load) > .95",
+  "Ld's inputs fail 75 static: 6.925 MB on job 3's runner; 3.466 MB even if scaled to jobs 1-2 storage (> 3.098)"
+ ]
+}

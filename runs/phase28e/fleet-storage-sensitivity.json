@@ -1,0 +1,38 @@
+{
+ "source": "runs/phase28e/job3/e65.json (D, larger cohort median)",
+ "first_wave_MB": 7.2196055040000005,
+ "rows": {
+  "reference": {
+   "q": 50,
+   "hosts": 46,
+   "worst_GB_s": 9.74490659146938,
+   "fits": false,
+   "break_even_MB": 4.4290640796562,
+   "reduction_needed": 0.38652270166253677
+  },
+  "bridge": {
+   "q": 58,
+   "hosts": 46,
+   "worst_GB_s": 11.278531235372757,
+   "fits": false,
+   "break_even_MB": 3.8211177140355677,
+   "reduction_needed": 0.47073040044660486
+  },
+  "milestone": {
+   "q": 75,
+   "hosts": 48,
+   "worst_GB_s": 13.876688894409826,
+   "fits": false,
+   "break_even_MB": 3.097842607919506,
+   "reduction_needed": 0.5709124818242277
+  },
+  "primary": {
+   "q": 100,
+   "hosts": 50,
+   "worst_GB_s": 18.012135734926634,
+   "fits": false,
+   "break_even_MB": 2.3769787211229074,
+   "reduction_needed": 0.6707605810586258
+  }
+ }
+}

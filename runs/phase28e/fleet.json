@@ -1,0 +1,554 @@
+{
+ "inputs": {
+  "first_wave_MB": 3.5974440960000003,
+  "process_ratio": 0.8371938116641807,
+  "source": "runs/phase28e/a1-replication.json"
+ },
+ "rows": {
+  "reference": {
+   "q": 50,
+   "fleet": "46+8",
+   "bill": 26998.11,
+   "per_million": 208.31875000000002,
+   "qps_per_1000": 1.8519814905561907,
+   "peak_misses_s": 61.0,
+   "stress": {
+    "nominal": {
+     "worst_GB_s": 4.883965981933381,
+     "healthy_GB_s": 4.661967528209135,
+     "worst_loss": 13,
+     "worst_owner": 23,
+     "disk_fits": true,
+     "break_even_MB": 4.4290640796562,
+     "binding": {
+      "loss": 13,
+      "owner": 23
+     },
+     "cpu_max": 0.45577574689344674,
+     "cpu_fits": true,
+     "upper_rate": 61.0
+    },
+    "cache_30": {
+     "worst_GB_s": 5.684616142906067,
+     "healthy_GB_s": 5.426224500046699,
+     "worst_loss": 13,
+     "worst_owner": 23,
+     "disk_fits": true,
+     "break_even_MB": 3.799354375829664,
+     "binding": {
+      "loss": 13,
+      "owner": 23
+     },
+     "cpu_max": 0.5304930824497495,
+     "cpu_fits": true,
+     "upper_rate": 71.0
+    },
+    "disk_4.5": {
+     "worst_GB_s": 4.883965981933381,
+     "healthy_GB_s": 4.661967528209135,
+     "worst_loss": 13,
+     "worst_owner": 23,
+     "disk_fits": false,
+     "break_even_MB": 3.311329355364099,
+     "binding": {
+      "loss": 13,
+      "owner": 23
+     },
+     "cpu_max": 0.45577574689344674,
+     "cpu_fits": true,
+     "upper_rate": 61.0
+    },
+    "repair_x2": {
+     "worst_GB_s": 4.93941229890682,
+     "healthy_GB_s": 4.714893558047419,
+     "worst_loss": 13,
+     "worst_owner": 23,
+     "disk_fits": true,
+     "break_even_MB": 4.387747897112653,
+     "binding": {
+      "loss": 13,
+      "owner": 23
+     },
+     "cpu_max": 0.45577574689344674,
+     "cpu_fits": true,
+     "upper_rate": 61.0
+    },
+    "joint": {
+     "worst_GB_s": 5.749152020039085,
+     "healthy_GB_s": 5.4878269282191265,
+     "worst_loss": 13,
+     "worst_owner": 23,
+     "disk_fits": false,
+     "break_even_MB": 2.7977308949506496,
+     "binding": {
+      "loss": 13,
+      "owner": 23
+     },
+     "cpu_max": 0.5304930824497495,
+     "cpu_fits": true,
+     "upper_rate": 71.0
+    }
+   },
+   "static_pass": true
+  },
+  "bridge": {
+   "q": 58,
+   "fleet": "46+8",
+   "bill": 26998.11,
+   "per_million": 179.58512931034483,
+   "qps_per_1000": 2.1482985290451815,
+   "peak_misses_s": 70.6,
+   "stress": {
+    "nominal": {
+     "worst_GB_s": 5.6525901364671585,
+     "healthy_GB_s": 5.395654221173195,
+     "worst_loss": 13,
+     "worst_owner": 23,
+     "disk_fits": true,
+     "break_even_MB": 3.8211177140355677,
+     "binding": {
+      "loss": 13,
+      "owner": 23
+     },
+     "cpu_max": 0.5275043890274973,
+     "cpu_fits": true,
+     "upper_rate": 70.6
+    },
+    "cache_30": {
+     "worst_GB_s": 6.5813443231954745,
+     "healthy_GB_s": 6.2821923085047695,
+     "worst_loss": 13,
+     "worst_owner": 23,
+     "disk_fits": false,
+     "break_even_MB": 3.2759752156662953,
+     "binding": {
+      "loss": 13,
+      "owner": 23
+     },
+     "cpu_max": 0.6141764982728084,
+     "cpu_fits": true,
+     "upper_rate": 82.2
+    },
+    "disk_4.5": {
+     "worst_GB_s": 5.6525901364671585,
+     "healthy_GB_s": 5.395654221173195,
+     "worst_loss": 13,
+     "worst_owner": 23,
+     "disk_fits": false,
+     "break_even_MB": 2.8553695811486244,
+     "binding": {
+      "loss": 13,
+      "owner": 23
+     },
+     "cpu_max": 0.5275043890274973,
+     "cpu_fits": true,
+     "upper_rate": 70.6
+    },
+    "repair_x2": {
+     "worst_GB_s": 5.716762431193795,
+     "healthy_GB_s": 5.456909593412258,
+     "worst_loss": 13,
+     "worst_owner": 23,
+     "disk_fits": true,
+     "break_even_MB": 3.7798015314920206,
+     "binding": {
+      "loss": 13,
+      "owner": 23
+     },
+     "cpu_max": 0.5275043890274973,
+     "cpu_fits": true,
+     "upper_rate": 70.6
+    },
+    "joint": {
+     "worst_GB_s": 6.656060507707222,
+     "healthy_GB_s": 6.35351230281144,
+     "worst_loss": 13,
+     "worst_owner": 23,
+     "disk_fits": false,
+     "break_even_MB": 2.405196524828123,
+     "binding": {
+      "loss": 13,
+      "owner": 23
+     },
+     "cpu_max": 0.6141764982728084,
+     "cpu_fits": true,
+     "upper_rate": 82.2
+    }
+   },
+   "e56_largest_MB": {
+    "healthy": 3.9921875,
+    "lost 13": 3.80078125
+   },
+   "e56_at_inputs_excluding_seeds": {
+    "center": {
+     "C0 healthy": 0,
+     "C0 lost 0": 0,
+     "C0 lost 10": 0,
+     "C0 lost 13": 0,
+     "C0 lost 23": 0
+    },
+    "upper": {
+     "C0 healthy": 0,
+     "C0 lost 0": 0,
+     "C0 lost 10": 0,
+     "C0 lost 13": 0,
+     "C0 lost 23": 0
+    }
+   },
+   "target_MB": 3.80078125,
+   "target_binding": "E56",
+   "reduction_needed": 0.0,
+   "static_pass": true
+  },
+  "milestone": {
+   "q": 75,
+   "fleet": "48+10",
+   "bill": 28334.43,
+   "per_million": 145.75324074074075,
+   "qps_per_1000": 2.646956370747532,
+   "peak_misses_s": 91.0,
+   "stress": {
+    "nominal": {
+     "worst_GB_s": 6.9547384437218245,
+     "healthy_GB_s": 6.623560422592214,
+     "worst_loss": 0,
+     "worst_owner": 24,
+     "disk_fits": false,
+     "break_even_MB": 3.097842607919506,
+     "binding": {
+      "loss": 0,
+      "owner": 24
+     },
+     "cpu_max": 0.6490219465822479,
+     "cpu_fits": true,
+     "upper_rate": 91.0
+    },
+    "cache_30": {
+     "worst_GB_s": 8.10112390147817,
+     "healthy_GB_s": 7.715356096645876,
+     "worst_loss": 0,
+     "worst_owner": 24,
+     "disk_fits": false,
+     "break_even_MB": 2.6535429722452073,
+     "binding": {
+      "loss": 0,
+      "owner": 24
+     },
+     "cpu_max": 0.7560035861287724,
+     "cpu_fits": true,
+     "upper_rate": 106.0
+    },
+    "disk_4.5": {
+     "worst_GB_s": 6.9547384437218245,
+     "healthy_GB_s": 6.623560422592214,
+     "worst_loss": 0,
+     "worst_owner": 24,
+     "disk_fits": false,
+     "break_even_MB": 2.3129132515615782,
+     "binding": {
+      "loss": 0,
+      "owner": 24
+     },
+     "cpu_max": 0.6490219465822479,
+     "cpu_fits": true,
+     "upper_rate": 91.0
+    },
+    "repair_x2": {
+     "worst_GB_s": 7.033693668562543,
+     "healthy_GB_s": 6.69875587482147,
+     "worst_loss": 0,
+     "worst_owner": 24,
+     "disk_fits": false,
+     "break_even_MB": 3.0565264253759583,
+     "binding": {
+      "loss": 0,
+      "owner": 24
+     },
+     "cpu_max": 0.6490219465822479,
+     "cpu_fits": true,
+     "upper_rate": 91.0
+    },
+    "joint": {
+     "worst_GB_s": 8.193093723820104,
+     "healthy_GB_s": 7.802946403638195,
+     "worst_loss": 0,
+     "worst_owner": 24,
+     "disk_fits": false,
+     "break_even_MB": 1.938372342262307,
+     "binding": {
+      "loss": 0,
+      "owner": 24
+     },
+     "cpu_max": 0.7560035861287724,
+     "cpu_fits": true,
+     "upper_rate": 106.0
+    }
+   },
+   "e56_largest_MB": {
+    "healthy": 3.2890625,
+    "lost 0": 3.125
+   },
+   "e56_at_inputs_excluding_seeds": {
+    "center": {
+     "C0 healthy": 5,
+     "C0 lost 0": 5,
+     "C0 lost 10": 5,
+     "C0 lost 23": 5
+    },
+    "upper": {
+     "C0 healthy": 5,
+     "C0 lost 0": 5,
+     "C0 lost 10": 5,
+     "C0 lost 23": 5
+    }
+   },
+   "target_MB": 3.097842607919506,
+   "target_binding": "static",
+   "reduction_needed": 0.13887678995095476,
+   "static_pass": false
+  },
+  "primary": {
+   "q": 100,
+   "fleet": "50+12",
+   "bill": 29670.75,
+   "per_million": 114.47048611111111,
+   "qps_per_1000": 3.370322624133195,
+   "peak_misses_s": 121.0,
+   "stress": {
+    "nominal": {
+     "worst_GB_s": 9.027364362382631,
+     "healthy_GB_s": 8.587006773847653,
+     "worst_loss": 26,
+     "worst_owner": 1,
+     "disk_fits": false,
+     "break_even_MB": 2.3769787211229074,
+     "binding": {
+      "loss": 26,
+      "owner": 1
+     },
+     "cpu_max": 0.8424379583973134,
+     "cpu_fits": true,
+     "upper_rate": 121.0
+    },
+    "cache_30": {
+     "worst_GB_s": 10.51949070327232,
+     "healthy_GB_s": 10.0063467364671,
+     "worst_loss": 26,
+     "worst_owner": 1,
+     "disk_fits": false,
+     "break_even_MB": 2.0338769957501057,
+     "binding": {
+      "loss": 26,
+      "owner": 1
+     },
+     "cpu_max": 0.9816839019340594,
+     "cpu_fits": true,
+     "upper_rate": 141.0
+    },
+    "disk_4.5": {
+     "worst_GB_s": 9.027364362382631,
+     "healthy_GB_s": 8.587006773847653,
+     "worst_loss": 26,
+     "worst_owner": 1,
+     "disk_fits": false,
+     "break_even_MB": 1.7722619301533447,
+     "binding": {
+      "loss": 26,
+      "owner": 1
+     },
+     "cpu_max": 0.8424379583973134,
+     "cpu_fits": true,
+     "upper_rate": 121.0
+    },
+    "repair_x2": {
+     "worst_GB_s": 9.129849153181896,
+     "healthy_GB_s": 8.684492306559152,
+     "worst_loss": 26,
+     "worst_owner": 1,
+     "disk_fits": false,
+     "break_even_MB": 2.3356625385793603,
+     "binding": {
+      "loss": 26,
+      "owner": 1
+     },
+     "cpu_max": 0.8424379583973134,
+     "cpu_fits": true,
+     "upper_rate": 121.0
+    },
+    "joint": {
+     "worst_GB_s": 10.63891512891444,
+     "healthy_GB_s": 10.119945580370583,
+     "worst_loss": 26,
+     "worst_owner": 1,
+     "disk_fits": false,
+     "break_even_MB": 1.4736194535801965,
+     "binding": {
+      "loss": 26,
+      "owner": 1
+     },
+     "cpu_max": 0.9816839019340594,
+     "cpu_fits": true,
+     "upper_rate": 141.0
+    }
+   },
+   "e56_largest_MB": {
+    "healthy": 2.5546875,
+    "lost 26": 2.421875
+   },
+   "e56_at_inputs_excluding_seeds": {
+    "center": {
+     "C0 healthy": 5,
+     "C0 lost 0": 5,
+     "C0 lost 10": 5,
+     "C0 lost 23": 5,
+     "C0 lost 26": 5
+    },
+    "upper": {
+     "C0 healthy": 5,
+     "C0 lost 0": 5,
+     "C0 lost 10": 5,
+     "C0 lost 23": 5,
+     "C0 lost 26": 5
+    }
+   },
+   "target_MB": 2.3769787211229074,
+   "target_binding": "static",
+   "reduction_needed": 0.33925902454860346,
+   "static_pass": false
+  }
+ },
+ "ladder": {
+  "48+10": {
+   "60": {
+    "bill": 28334.43,
+    "per_million": 182.19155092592592,
+    "worst_GB_s": 5.579075894414211,
+    "break_even_MB": 3.8720195073410237,
+    "cpu_max": 0.5206439791264186,
+    "static_pass": true
+   },
+   "65": {
+    "bill": 28334.43,
+    "per_million": 168.17681623931622,
+    "worst_GB_s": 6.037630077516749,
+    "break_even_MB": 3.574761710516728,
+    "cpu_max": 0.5634366349450284,
+    "static_pass": false
+   },
+   "70": {
+    "bill": 28334.43,
+    "per_million": 156.1641865079365,
+    "worst_GB_s": 6.4961842606192866,
+    "break_even_MB": 3.319469720302921,
+    "cpu_max": 0.6062292907636382,
+    "static_pass": false
+   },
+   "75": {
+    "bill": 28334.43,
+    "per_million": 145.75324074074075,
+    "worst_GB_s": 6.9547384437218245,
+    "break_even_MB": 3.097842607919506,
+    "cpu_max": 0.6490219465822479,
+    "static_pass": false
+   },
+   "80": {
+    "bill": 28334.43,
+    "per_million": 136.64366319444443,
+    "worst_GB_s": 7.413292626824362,
+    "break_even_MB": 2.90363328263507,
+    "cpu_max": 0.6918146024008577,
+    "static_pass": false
+   },
+   "85": {
+    "bill": 28334.43,
+    "per_million": 128.60580065359477,
+    "worst_GB_s": 7.8718468099269,
+    "break_even_MB": 2.7320502865099865,
+    "cpu_max": 0.7346072582194674,
+    "static_pass": false
+   },
+   "90": {
+    "bill": 28334.43,
+    "per_million": 121.46103395061728,
+    "worst_GB_s": 8.330400993029437,
+    "break_even_MB": 2.579357161517939,
+    "cpu_max": 0.7773999140380772,
+    "static_pass": false
+   },
+   "95": {
+    "bill": 28334.43,
+    "per_million": 115.06834795321637,
+    "worst_GB_s": 8.788955176131976,
+    "break_even_MB": 2.442597232177236,
+    "cpu_max": 0.820192569856687,
+    "static_pass": false
+   }
+  },
+  "50+12": {
+   "60": {
+    "bill": 29670.75,
+    "per_million": 190.7841435185185,
+    "worst_GB_s": 5.446261144247372,
+    "break_even_MB": 3.9674667192894275,
+    "cpu_max": 0.508247693909123,
+    "static_pass": true
+   },
+   "65": {
+    "bill": 29670.75,
+    "per_million": 176.10844017094016,
+    "worst_GB_s": 5.893899046514279,
+    "break_even_MB": 3.6629587322986863,
+    "cpu_max": 0.5500214769701468,
+    "static_pass": true
+   },
+   "70": {
+    "bill": 29670.75,
+    "per_million": 163.52926587301587,
+    "worst_GB_s": 6.341536948781186,
+    "break_even_MB": 3.401440108177225,
+    "cpu_max": 0.5917952600311707,
+    "static_pass": false
+   },
+   "75": {
+    "bill": 29670.75,
+    "per_million": 152.6273148148148,
+    "worst_GB_s": 6.789174851048093,
+    "break_even_MB": 3.1744074564673848,
+    "cpu_max": 0.6335690430921944,
+    "static_pass": false
+   },
+   "80": {
+    "bill": 29670.75,
+    "per_million": 143.08810763888889,
+    "worst_GB_s": 7.236812753315001,
+    "break_even_MB": 2.9754613183711345,
+    "cpu_max": 0.6753428261532182,
+    "static_pass": false
+   },
+   "85": {
+    "bill": 29670.75,
+    "per_million": 134.67116013071896,
+    "worst_GB_s": 7.684450655581908,
+    "break_even_MB": 2.7996933711210485,
+    "cpu_max": 0.7171166092142419,
+    "static_pass": false
+   },
+   "90": {
+    "bill": 29670.75,
+    "per_million": 127.18942901234568,
+    "worst_GB_s": 8.132088557848816,
+    "break_even_MB": 2.643276023568219,
+    "cpu_max": 0.7588903922752658,
+    "static_pass": false
+   },
+   "95": {
+    "bill": 29670.75,
+    "per_million": 120.4952485380117,
+    "worst_GB_s": 8.579726460115722,
+    "break_even_MB": 2.503180486194816,
+    "cpu_max": 0.8006641753362896,
+    "static_pass": false
+   }
+  }
+ }
+}

@@ -36,6 +36,12 @@
    "issue": "the cell loop read its rows from stdin, which the cell commands inherit",
    "fix": "rows moved to fd 3; checked locally with a stdin-reading child (6 blocks x 3 cells per cohort)",
    "outcome_seen": false
+  },
+  {
+   "what": "job 3 (run 52690020082, source 1aa6d31)",
+   "issue": "runner Intel Xeon 6975P-C with a device-mapper copy-on-write root (/dev/mapper/cow-root); jobs 1-2 ran on AMD EPYC with /dev/root. Absolute physical reads per request are about 2.0x (B 7.84 vs 3.86 MB on job 1); read_ahead_kb was not recorded",
+   "fix": "ratios are within-job and replicate; the registered frontier input stays the maximum over jobs 1-2 (3.597 MB); job 3's absolute D bytes (7.22 MB) are reported as a storage-stack sensitivity, under which 58 q/s fails static disk",
+   "outcome_seen": true
   }
  ]
 }

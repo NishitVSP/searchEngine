@@ -94,33 +94,45 @@
   },
   "N09": {
    "path": "screen.lazy.measure.read_over_parent",
-   "status": "pending",
-   "reason": "job 3 not yet ingested"
+   "value": 0.9585172114816061,
+   "lo": 0.8,
+   "hi": 1.01,
+   "status": "held",
+   "source": "job3/e65.json"
   },
   "N10": {
    "path": "screen.lazy.load.p99_over_parent",
-   "status": "pending",
-   "reason": "job 3 not yet ingested"
+   "value": 0.9609563011430147,
+   "lo": 0.85,
+   "hi": 1.35,
+   "status": "held",
+   "source": "job3/e65.json"
   },
   "N11": {
    "path": "screen.lazy.load.paid_over_parent",
-   "status": "pending",
-   "reason": "job 3 not yet ingested"
+   "value": 0.9942444281814915,
+   "lo": 0.85,
+   "hi": 1.15,
+   "status": "held",
+   "source": "job3/e65.json"
   },
   "N12": {
    "path": "screen.max_reply_mismatches",
-   "status": "pending",
-   "reason": "job 3 not yet ingested"
+   "value": 0,
+   "lo": 0,
+   "hi": 0,
+   "status": "held",
+   "source": "job3/e65.json"
   },
   "N13": {
    "path": "confirmation.winner_worst_MB",
-   "status": "pending",
-   "reason": "job 4 runs only for a qualifying job-3 winner"
+   "status": "not_triggered",
+   "reason": "job 4 conserved: Ld fails the mechanism gate: Ld/D reads .9585 (measure) and .9634 (load) > .95; Ld's inputs fail 75 static: 6.925 MB on job 3's runner; 3.466 MB even if scaled to jobs 1-2 storage (> 3.098)"
   },
   "N14": {
    "path": "confirmation.winner_read_ratio_drift",
-   "status": "pending",
-   "reason": "job 4 runs only for a qualifying job-3 winner"
+   "status": "not_triggered",
+   "reason": "job 4 conserved: Ld fails the mechanism gate: Ld/D reads .9585 (measure) and .9634 (load) > .95; Ld's inputs fail 75 static: 6.925 MB on job 3's runner; 3.466 MB even if scaled to jobs 1-2 storage (> 3.098)"
   },
   "N15": {
    "path": "confirmed_D.band58.worst_total_s",
@@ -143,12 +155,30 @@
  },
  "sources_sha256": {
   "pilot.json": "721107294212f9a3283923a40c0cb174de329c6b42c1a47906519ee68b4141f0",
+  "job3/e65.json": "a8fd0ac5c56bd935939363e0a1ccf11e7e33501751722195239fd800707920aa",
+  "job4-decision.json": "aead0df5bea7e67df4905936145e135d8539a9ac5bf9d9f8a2892ac08b87c018",
   "../phase28d/e67-t11.json": "2f7736001fff20795370d27c088619ad8a318ba89b48cafc6035af873a70e2b6"
  },
+ "job3": {
+  "source": "job3/e65.json",
+  "sha256": "a8fd0ac5c56bd935939363e0a1ccf11e7e33501751722195239fd800707920aa"
+ },
+ "burst": {
+  "source": "burst.json",
+  "sha256": "e43dbf705405ea2c25d94e8abf1801be2728d8492463eb294932970a986886d4"
+ },
+ "fleet": {
+  "source": "fleet.json",
+  "sha256": "09344b540c04e8a47a4bf66bedac2a56d8326182d74853f2ee9d4d38c42849d4"
+ },
+ "job4-decision": {
+  "source": "job4-decision.json",
+  "sha256": "aead0df5bea7e67df4905936145e135d8539a9ac5bf9d9f8a2892ac08b87c018"
+ },
  "forecast_tally": {
-  "held": 3,
+  "held": 7,
   "missed": 2,
-  "not_triggered": 3,
-  "pending": 8
+  "not_triggered": 5,
+  "pending": 2
  }
 }
