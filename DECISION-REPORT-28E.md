@@ -1,0 +1,104 @@
+# DECISION REPORT 28E · replicate D, finish Tall, reduce disk traffic
+
+- **Campaign clock.** T0 2026-12-29 17:47:58 UTC; experiments end 2027-01-02 17:47:58 UTC; hard stop 2027-01-03 17:47:58 UTC.
+- **Registration.** baf95da (coverage extension, burst budget, E68 pilot and branch rule, job designs, ladder, N02–N16;
+  E67 amendment A2 / T11 before any Tall statistic). Job-3 registration 2759f1c. Earlier: 28D 1271586, E67 34cff13.
+- **Jobs.** Job 1 (E65) 52583073108; job 2 (A1) [52684038337](https://github.com/NishitVSP/searchEngine/actions/runs/52684038337);
+  job 3 (E68 screen) [52690020082](https://github.com/NishitVSP/searchEngine/actions/runs/52690020082). Cap four.
+- **Spend.** $0: free standard runners and the laptop.
+- Labels: **measured** (timed on a runner), **simulated** (queue replay of frozen traces), **analytical** (static
+  arithmetic), **projected** (100B pages). R3's replies are unchanged on every audited request; the fleet is a projection.
+
+## A1 · D replicated (measured, job 2)
+
+Fresh standard runner (AMD EPYC 9V45, job 1 ran on a 9V74), source 03fb4cb, BD DB BD DB BD measure and BD DB load,
+14 timed cells, 18,000 timed responses: 0 capture, audit or retry mismatches, no invalid cell.
+
+| Within-block median D/B | Paid CPU | Process CPU | Physical reads | Client p99 | Blocks with lower paid CPU |
+|---|---:|---:|---:|---:|---:|
+| Job 1 measure (10 blocks) | .80476 | .79724 | .91810 | .95188 | 10/10 |
+| Job 1 load (10 blocks) | .81592 | .80991 | .90436 | .79570 | 10/10 |
+| **Job 2 measure (5 blocks)** | **.84208** | .83719 | .90773 | .94318 | **5/5** (≥ 3 required) |
+| **Job 2 load (2 blocks)** | **.81221** | .80722 | .90203 | .92121 | **2/2** (≥ 2 required) |
+
+Gates (paid ≤ .85, reads ≤ 1.00, p99 ≤ 1.10, both cohorts of both jobs) all pass; the separate replication predicate
+(`python/e28e_a1.py`, keyed by each job's arm manifest) passes. The job-2 measure paid ratio .842 is the closest margin
+(.008 below the gate). Two load pairs are limited evidence. D remains a CPU-only survivor (no systems survivor: reads
+are .90–.92 of B, not ≤ .90 with the block rule).
+
+**Conservative frontier inputs** (used for every new fleet row): first-wave reads **3.597444096 MB** per shard request
+(the larger of the four absolute cohort medians: job 1 load; job 2 measure/load 3.441/3.589) and process ratio
+**.83719** (job 2 measure; the others .797/.810/.807). The ratio multiplies only the first-wave U search term.
+
+## Coverage of the A2 band (audit)
+
+All 2,870 archived A2 cells have billed = 8 and no explicit active count, so `e34_replay.cell` ran them with **7 active
+judges**: C0 and spread, healthy and lost 0/10/23, both CPU views. No cell had 8 active judges; none tested the static
+worst loss (host 13 of 46). A2 stands as recorded with that literal coverage; spread earns no deployment credit.
+
+*(Coverage extension, burst budget, job 3, the fleet table and the ladder are added below as they complete.)*
+
+## E67 Tall · the attainable gain of moving ranges (training 1,600, offline oracle, no speed credit)
+
+Tall = every balanced action vector that moves at most one range in or out of each shard (up to 616,227 vectors per
+query; 985,518,750 in all). Sealed at 03fb4cb before any score or label; labels opened after the seal.
+
+| Family | Oracle − B (MRR@10) | Uniform − B | Queries improved | New positive-bearing |
+|---|---:|---:|---:|---:|
+| X (2^14 masks) | +.00586 | −.00277 | | 9 |
+| T1 (one pair) | +.00609 | −.00027 | | 13 |
+| **Tall** | **+.00794** (p2.5–p97.5 .00526–.01096) | **−.00137** | **49** | 18 |
+
+**T11 (registered at baf95da):** with R_m the best RR@10 using at most m moved receivers, the mean gain over B is
+.00609, .00696, .00774, .00792, .00794 for m = 1…5 and flat after. One moved range captures **share .767** of the Tall
+gain (whole-query bootstrap p5 .601, 0 undefined resamples). The registered claim rule (share ≥ .80 and p5 ≥ .75)
+**fails**: we do not say one move captures most of the opportunity. 1,551 of 1,600 queries gain nothing from any move;
+35 need exactly one.
+
+**Validation.** The dense DP (`python/e67_dp.py`) equals brute force on 300 synthetic cases (edit-capped too); on the real
+queries the T1 subset of Tall equals direct T1 enumeration on all 1,600 queries, and full enumeration of all 616,227
+vectors equals the DP histogram on two queries. Runtime 7 m 50 s on two laptop threads. `python/test_e67.py` refuses a dropped pivot-owner check, a reversed tie and an admitted unbalanced vector;
+`python/test_e28e.py` checks the brute-force mass at m ≤ 2 against an independent combinatorial T1 count on 200
+cases and refuses a false T1 sum.
+
+**Interpretation.** An oracle that knew the labels could gain at most +.0079 MRR@10 by moving ranges at fixed budget; a
+blind uniform mixture loses .0014. A learned mover would have to recover a large share of a small, label-dependent
+gain. This is an upper bound on a training set, not a policy.
+
+## E68 · lazy opening (pilot measured locally; screen on job 3)
+
+**Pilot** (14 v1 shards × 1,600 training queries = 22,400 requests, untimed trace): of 1,053,168 multi-block range
+cursor starts, **.1789 were initially nonessential and never reached by a completion probe** (first pass .179, retry
+.132) → lazy opening **eligible** (≥ .15, 0 reply mismatches). F made **no non-initial refill** on these shards (its 8 KiB
+range-clamped head covers every visited span), so the near-boundary fraction is undefined and early refill is
+**ineligible** (registered rule: a zero denominator fails). Branch "lazy only": job 3 runs **B, D, Ld**. W (code
+present, mode `W`) is not run; N06–N08 are not triggered.
+
+**Ld** = D plus: a multi-block stream that is nonessential at its range's entry threshold is created metadata-only (its
+maximum and block maxima answer exactly as the eager cursor would) and decodes its first block only at its first
+completion probe; a stream nonessential at the pass's initial floor gets no speculative head hint. Exactness before
+dispatch: Ld equals B on all 22,400 requests (traced and untraced); a skipped-seek mutant gives 17,039 mismatches and an
+off-by-one mutant 14,262; 555,119 cursors were deferred, 188,402 never materialized, 29,271 head hints skipped; a seeded
+op-trace test (≥ 600 cases, three codecs) checks deferred = eager cursor under every probe sequence.
+
+*(Job-3 results follow when the run is ingested.)*
+
+## Related work and what is new here
+
+- **Inherited.** MaxScore's essential/nonessential split (Turtle and Flood, *Information Processing & Management* 1995)
+  and block-max bounds (Ding and Suel, SIGIR 2011; Mallia et al., SIGIR 2017) are the basis of the scorer. Range
+  routing over a document-ordered index is close to anytime ranking on document-ordered indexes (Mackenzie, Petri and
+  Moffat, arXiv:2104.08976, TOIS 2022), which orders topical segments by a score estimate; block-range filtering and
+  sorting in BMP (Mallia, Suel and Tonellotto, arXiv:2405.01117) and superblock pruning (Carlson et al.,
+  arXiv:2504.17045) are related range-level bounds. Shard and resource selection follows selective search (Kulkarni and
+  Callan, TOIS 2015); tail-tolerant replication trade-offs are studied by Kraus, Carmel and Keidar (arXiv:1707.07426).
+- **Lazy opening is not a new idea in itself.** Not advancing nonessential lists until a candidate needs them is what
+  MaxScore already does for scoring; deferring the *decode and the readahead* of those lists is an implementation
+  choice. Our contribution is the measurement: how many multi-block starts are avoidable on a production-size shard
+  (.179), whether deferring them changes physical reads, CPU and the tail on the served path with byte-identical replies,
+  and an exactness proof by equivalence tests and mutants.
+- **The E67 counter** (an exact histogram of the first-positive rank over all balanced move vectors, by a pivot/target
+  DP) is a standard dynamic program over a product of per-shard choices; the result we add is the measured attainable
+  gain and its concentration (T11) on a real routed system, not the algorithm.
+- Classic venue papers above are cited from the published record; the arXiv items were checked in the research index
+  this round.

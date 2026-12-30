@@ -1,0 +1,154 @@
+{
+ "round": "28E",
+ "registration": "baf95da",
+ "a1": {
+  "run": 52684038337,
+  "replicated": true,
+  "frontier_inputs": {
+   "first_wave_MB": 3.5974440960000003,
+   "MB_source": "job1 load",
+   "process_ratio": 0.8371938116641807,
+   "ratio_source": "job2 measure",
+   "all_MB": {
+    "job1 measure": 3.590090752,
+    "job1 load": 3.5974440960000003,
+    "job2 measure": 3.441487872,
+    "job2 load": 3.5887769599999997
+   },
+   "all_process_ratios": {
+    "job1 measure": 0.7972363380890661,
+    "job1 load": 0.8099095776932721,
+    "job2 measure": 0.8371938116641807,
+    "job2 load": 0.8072230864962673
+   },
+   "note": "process ratio applies to the U first-wave arm term only (not policy, analysis, judge or repairs)"
+  }
+ },
+ "pilot": {
+  "requests": 22400,
+  "branch": {
+   "lazy_eligible": true,
+   "early_eligible": false,
+   "early_reason": "zero denominator fails eligibility (registered rule)",
+   "arms": [
+    "B",
+    "D",
+    "Ld"
+   ]
+  },
+  "semantic_mismatches": {
+   "D-plain": 0,
+   "D-trace": 0,
+   "F-trace": 0
+  },
+  "unproven": 0
+ },
+ "forecasts": {
+  "N02": {
+   "path": "pilot.avoidable_fraction",
+   "value": 0.1789040305060541,
+   "lo": 0.05,
+   "hi": 0.4,
+   "status": "held",
+   "source": "pilot.json"
+  },
+  "N03": {
+   "path": "pilot.near_fraction",
+   "value": null,
+   "status": "missed",
+   "direction": "below",
+   "note": "undefined (zero denominator)",
+   "source": "pilot.json"
+  },
+  "N04": {
+   "path": "pilot.requests_with_near",
+   "value": 0.0,
+   "lo": 0.1,
+   "hi": 0.85,
+   "status": "missed",
+   "source": "pilot.json",
+   "direction": "below"
+  },
+  "N05": {
+   "path": "pilot.semantic_mismatches",
+   "value": 0,
+   "lo": 0,
+   "hi": 0,
+   "status": "held",
+   "source": "pilot.json"
+  },
+  "N06": {
+   "path": "screen.W.measure.read_over_B",
+   "status": "not_triggered",
+   "reason": "not triggered: early refill ineligible (pilot: no non-initial F refill, zero denominator); job 3 ran B, D, Ld"
+  },
+  "N07": {
+   "path": "screen.W.load.p99_over_F",
+   "status": "not_triggered",
+   "reason": "not triggered: early refill ineligible; W not in job 3"
+  },
+  "N08": {
+   "path": "screen.W.load.paid_over_B",
+   "status": "not_triggered",
+   "reason": "not triggered: early refill ineligible; W not in job 3"
+  },
+  "N09": {
+   "path": "screen.lazy.measure.read_over_parent",
+   "status": "pending",
+   "reason": "job 3 not yet ingested"
+  },
+  "N10": {
+   "path": "screen.lazy.load.p99_over_parent",
+   "status": "pending",
+   "reason": "job 3 not yet ingested"
+  },
+  "N11": {
+   "path": "screen.lazy.load.paid_over_parent",
+   "status": "pending",
+   "reason": "job 3 not yet ingested"
+  },
+  "N12": {
+   "path": "screen.max_reply_mismatches",
+   "status": "pending",
+   "reason": "job 3 not yet ingested"
+  },
+  "N13": {
+   "path": "confirmation.winner_worst_MB",
+   "status": "pending",
+   "reason": "job 4 runs only for a qualifying job-3 winner"
+  },
+  "N14": {
+   "path": "confirmation.winner_read_ratio_drift",
+   "status": "pending",
+   "reason": "job 4 runs only for a qualifying job-3 winner"
+  },
+  "N15": {
+   "path": "confirmed_D.band58.worst_total_s",
+   "status": "pending",
+   "reason": "coverage extension not yet run"
+  },
+  "N16": {
+   "path": "confirmed_D.band58.worst_judge_s",
+   "status": "pending",
+   "reason": "coverage extension not yet run"
+  },
+  "T11": {
+   "path": "tall.share_one",
+   "value": 0.7672508043607283,
+   "lo": 0.25,
+   "hi": 1.0,
+   "status": "held",
+   "source": "../phase28d/e67-t11.json"
+  }
+ },
+ "sources_sha256": {
+  "pilot.json": "721107294212f9a3283923a40c0cb174de329c6b42c1a47906519ee68b4141f0",
+  "../phase28d/e67-t11.json": "2f7736001fff20795370d27c088619ad8a318ba89b48cafc6035af873a70e2b6"
+ },
+ "forecast_tally": {
+  "held": 3,
+  "missed": 2,
+  "not_triggered": 3,
+  "pending": 8
+ }
+}

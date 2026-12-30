@@ -1,0 +1,26 @@
+{
+ "cap": 4,
+ "jobs": [
+  {
+   "job": 1,
+   "run": 52583073108,
+   "purpose": "28D E65 (B, C, R, D, F)",
+   "source": "210dee1",
+   "conclusion": "success"
+  },
+  {
+   "job": 2,
+   "run": 52684038337,
+   "purpose": "28E A1 replication of D (B, D)",
+   "source": "03fb4cb",
+   "conclusion": "success"
+  },
+  {
+   "job": 3,
+   "run": 52690020082,
+   "purpose": "28E E68 screen (B, D, Ld)",
+   "source": "1aa6d31",
+   "conclusion": "in_progress"
+  }
+ ]
+}

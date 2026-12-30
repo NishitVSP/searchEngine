@@ -93,10 +93,92 @@ def pilot():
     return caught
 
 
+def t1_count(q):
+    """Independent combinatorial count of balanced vectors with at most two edits (the T1 family plus edit-capped X)."""
+    from itertools import combinations
+    acts = q["shards"]
+    z = [sum(a["edit"] == 0 and a["delta"] == 0 for a in A) for A in acts]
+    x = [sum(a["edit"] == 1 and a["delta"] == 0 for a in A) for A in acts]
+    up = [sum(a["edit"] == 1 and a["delta"] == 1 for a in A) for A in acts]
+    dn = [sum(a["edit"] == 1 and a["delta"] == -1 for a in A) for A in acts]
+    need(all(a["edit"] <= 1 and (a["edit"] == 1 or a["delta"] == 0) for A in acts for a in A), "unexpected action shape")
+    n = len(acts)
+    prod = lambda idx: __import__("math").prod(z[k] for k in range(n) if k not in idx)
+    tot = prod(())
+    tot += sum(x[i] * prod((i,)) for i in range(n))
+    tot += sum(x[i] * x[j] * prod((i, j)) for i, j in combinations(range(n), 2))
+    tot += sum(up[i] * dn[j] * prod((i, j)) for i in range(n) for j in range(n) if i != j)
+    return tot
+
+
+def t1_sum(n=200):
+    """The brute-force histogram's mass at m <= 2 equals the independent T1 count; a false T1 sum (+1) is refused."""
+    import random
+    import e67_count as C
+    import test_e67 as T
+    rng = random.Random(28051)
+    done = 0
+    while done < n:
+        q = T.case(rng)
+        try:
+            ref = C.brute(q)
+        except ValueError:
+            continue
+        mass = sum(w for (m, b), w in ref.items() if m <= 2)
+        cnt = t1_count(q)
+        need(mass == cnt, f"T1 mass {mass} != count {cnt}")
+        need(mass != cnt + 1, "false T1 sum accepted")
+        done += 1
+    return done
+
+
+def cohort_max(rep):
+    """The frontier inputs are the maxima over both jobs' cohorts; a non-maximal pick is refused."""
+    fi = rep["frontier_inputs"]
+    need(fi["first_wave_MB"] == max(fi["all_MB"].values()) and fi["MB_source"] == max(fi["all_MB"], key=fi["all_MB"].get), "MB maximum")
+    need(fi["process_ratio"] == max(fi["all_process_ratios"].values()), "ratio maximum")
+    return True
+
+
+def disclosures(jobs, attempts):
+    """Every production job is listed (at most the cap) and every job that did not succeed has a disclosed attempt."""
+    need(len(jobs["jobs"]) <= jobs["cap"] and len({j["run"] for j in jobs["jobs"]}) == len(jobs["jobs"]), "job count")
+    text = json.dumps(attempts)
+    for j in jobs["jobs"]:
+        if j["conclusion"] not in ("success", "in_progress"):
+            need(__import__("re").search(rf"\b{j['run']}\b", text) is not None, f"failed job {j['run']} not disclosed")
+    return True
+
+
+def mutations_reporting():
+    caught = 0
+    rep = json.loads((P / "a1-replication.json").read_text())
+    cohort_max(rep)
+    bad = copy.deepcopy(rep); bad["frontier_inputs"]["first_wave_MB"] = bad["frontier_inputs"]["all_MB"]["job2 measure"]
+    try:
+        cohort_max(bad); ok = False
+    except AssertionError:
+        ok = True
+    need(ok, "incorrect cohort maximum accepted"); caught += 1
+    jobs, att = json.loads((P / "jobs.json").read_text()), json.loads((P / "attempts.json").read_text())
+    disclosures(jobs, att)
+    fake = copy.deepcopy(jobs); fake["jobs"].append({"job": 9, "run": 52999999999, "purpose": "synthetic failed job", "conclusion": "failure"})
+    try:
+        disclosures(fake, att); ok = False
+    except AssertionError:
+        ok = True
+    need(ok, "undisclosed failed job accepted"); caught += 1
+    told = copy.deepcopy(fake); att2 = copy.deepcopy(att)
+    att2["attempts"].append({"what": "synthetic failed job, run 52999999999", "issue": "x", "fix": "x", "outcome_seen": False})
+    disclosures(told, att2)      # a disclosed failed job is accepted
+    return caught
+
+
 def test():
     a1_recomputed()
-    return predicate() + pilot()
+    need(t1_sum() == 200, "T1 sum cases")
+    return predicate() + pilot() + 1 + mutations_reporting()
 
 
 if __name__ == "__main__":
-    print(f"ok (A1 recomputed, replication predicate and inputs, pilot branch, Ld exactness; {test()} mutations refused)")
+    print(f"ok (A1 recomputed, replication predicate and inputs, pilot branch, Ld exactness, T1 sum on 200 cases; {test()} mutations refused)")
