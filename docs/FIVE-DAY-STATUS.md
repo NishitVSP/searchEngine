@@ -19,3 +19,18 @@
   registered D replication, job 2 of 4), then the E67 T family: register its replay inputs, run two extra exact v1 replays per shard (budgets b-1 and b+1 on the
   I-ordered training routes), enumerate T1 directly, and count Tall with a compiled DP helper (pure Python is too slow
   for 616,227 vectors x 1,600 queries); validate Tall by full enumeration on the first two queries.
+
+## 28E progress (2026-12-30, UTC)
+
+- 05:06 A1 replication dispatched (run 52684038337, job 2 of 4). 28E registration baf95da; job-3 registration and code 2759f1c (CI green).
+- E67 Tall done (905591f): oracle +.00794, uniform -.00137 vs B, 49 queries improved; validated (T1 subset = direct on all
+  1,600 queries; full 616,227-vector enumeration = DP on two queries). T11 (02003f8): one moved range captures .767
+  (p5 .601): the "most" claim rule fails. E67 new judged pairs: 2,839 + 1,068 + 1,085 = 4,992.
+- A2 coverage audit: all 2,870 cells ran with 7 active judges (billed - 1); no all-8-active cell, no static worst loss (13).
+- E68 pilot (a959297): avoidable fraction .1789 (lazy eligible); F refills 0 on the v1 shards (early refill ineligible:
+  zero denominator). Job 3 arms: B, D, Ld (36 cells). Ld exact on 22,400 local requests; mutants caught.
+- Running: A1 on the runner; burst-budget analysis locally (runs/phase28e/burst-D1.json).
+- Next exact steps: when A1 ends, `gh run download 52684038337 -n e65-final -D <scratch>/a1`, account with
+  `E65_REG=docs/registry-28d-a1.json python3 python/e65_account.py summarize <root>`, apply the A1 predicate; then
+  dispatch job 3: `gh workflow run e68-served.yml --ref main -f registry=docs/registry-28e-job3.json`; then the coverage
+  extension at 58 on the conservative replicated inputs.
