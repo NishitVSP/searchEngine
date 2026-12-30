@@ -1,0 +1,249 @@
+{
+ "inputs": {
+  "first_wave_MB": 3.5974440960000003,
+  "process_ratio": 0.8371938116641807,
+  "source": "runs/phase28e/a1-replication.json"
+ },
+ "points": {
+  "60 48+10": {
+   "q": 60,
+   "fleet": "48+10",
+   "static_worst_loss": 0,
+   "e56_pass": true,
+   "e56": {
+    "center": {
+     "C0 healthy": {
+      "excluding": 0,
+      "late_lower_bounds": [
+       0,
+       0,
+       0,
+       3,
+       1
+      ],
+      "p99_limit": 1284
+     },
+     "C0 lost 0": {
+      "excluding": 0,
+      "late_lower_bounds": [
+       20,
+       9,
+       49,
+       40,
+       111
+      ],
+      "p99_limit": 1284
+     },
+     "C0 lost 10": {
+      "excluding": 0,
+      "late_lower_bounds": [
+       21,
+       9,
+       49,
+       40,
+       111
+      ],
+      "p99_limit": 1284
+     },
+     "C0 lost 23": {
+      "excluding": 0,
+      "late_lower_bounds": [
+       20,
+       9,
+       49,
+       40,
+       111
+      ],
+      "p99_limit": 1284
+     }
+    },
+    "upper": {
+     "C0 healthy": {
+      "excluding": 0,
+      "late_lower_bounds": [
+       0,
+       0,
+       0,
+       8,
+       13
+      ],
+      "p99_limit": 1302
+     },
+     "C0 lost 0": {
+      "excluding": 0,
+      "late_lower_bounds": [
+       36,
+       30,
+       117,
+       65,
+       171
+      ],
+      "p99_limit": 1302
+     },
+     "C0 lost 10": {
+      "excluding": 0,
+      "late_lower_bounds": [
+       36,
+       30,
+       116,
+       66,
+       169
+      ],
+      "p99_limit": 1302
+     },
+     "C0 lost 23": {
+      "excluding": 0,
+      "late_lower_bounds": [
+       36,
+       30,
+       117,
+       65,
+       170
+      ],
+      "p99_limit": 1302
+     }
+    }
+   },
+   "judge_guard": {
+    "center": 72.0,
+    "billed": 10,
+    "passes": true,
+    "first_fail": null,
+    "cells": 235,
+    "max_p99_ms": 120.67118722232155
+   },
+   "screen_pass": true
+  },
+  "65 50+12": {
+   "q": 65,
+   "fleet": "50+12",
+   "static_worst_loss": 26,
+   "e56_pass": true,
+   "e56": {
+    "center": {
+     "C0 healthy": {
+      "excluding": 0,
+      "late_lower_bounds": [
+       2,
+       13,
+       48,
+       40,
+       107
+      ],
+      "p99_limit": 1389
+     },
+     "C0 lost 0": {
+      "excluding": 0,
+      "late_lower_bounds": [
+       277,
+       215,
+       547,
+       405,
+       526
+      ],
+      "p99_limit": 1389
+     },
+     "C0 lost 10": {
+      "excluding": 0,
+      "late_lower_bounds": [
+       282,
+       217,
+       552,
+       411,
+       533
+      ],
+      "p99_limit": 1389
+     },
+     "C0 lost 23": {
+      "excluding": 0,
+      "late_lower_bounds": [
+       78,
+       66,
+       223,
+       137,
+       270
+      ],
+      "p99_limit": 1389
+     },
+     "C0 lost 26": {
+      "excluding": 0,
+      "late_lower_bounds": [
+       280,
+       220,
+       548,
+       414,
+       534
+      ],
+      "p99_limit": 1389
+     }
+    },
+    "upper": {
+     "C0 healthy": {
+      "excluding": 0,
+      "late_lower_bounds": [
+       20,
+       24,
+       92,
+       48,
+       183
+      ],
+      "p99_limit": 1406
+     },
+     "C0 lost 0": {
+      "excluding": 0,
+      "late_lower_bounds": [
+       471,
+       381,
+       785,
+       599,
+       831
+      ],
+      "p99_limit": 1406
+     },
+     "C0 lost 10": {
+      "excluding": 0,
+      "late_lower_bounds": [
+       479,
+       383,
+       789,
+       610,
+       838
+      ],
+      "p99_limit": 1406
+     },
+     "C0 lost 23": {
+      "excluding": 0,
+      "late_lower_bounds": [
+       173,
+       129,
+       368,
+       221,
+       394
+      ],
+      "p99_limit": 1406
+     },
+     "C0 lost 26": {
+      "excluding": 0,
+      "late_lower_bounds": [
+       471,
+       381,
+       783,
+       605,
+       834
+      ],
+      "p99_limit": 1406
+     }
+    }
+   },
+   "judge_guard": {
+    "center": 78.0,
+    "billed": 12,
+    "passes": true,
+    "first_fail": null,
+    "cells": 235,
+    "max_p99_ms": 98.87602983726197
+   },
+   "screen_pass": true
+  }
+ }
+}
