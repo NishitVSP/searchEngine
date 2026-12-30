@@ -22,6 +22,9 @@ pub enum Mode {
     F,
     /// 28E E68: F with an early low-water refill (refill when <= 4 KiB of requested bytes remain; target off + 8 KiB).
     W,
+    /// 28E E68 Ld: D with lazy opening: multi-block streams nonessential at range entry stay metadata-only until their
+    /// first completion probe, and streams nonessential from the pass's floor get no speculative head hint.
+    Ld,
 }
 
 impl Mode {
@@ -34,6 +37,7 @@ impl Mode {
             Some("D") => Ok(Mode::D),
             Some("F") => Ok(Mode::F),
             Some("W") => Ok(Mode::W),
+            Some("Ld") => Ok(Mode::Ld),
             Some(x) => Err(format!("unknown SE_E65_MODE {x:?}")),
         }
     }
@@ -43,7 +47,11 @@ impl Mode {
     }
     /// Hints stop at the routed range's last possible block; ranged cursors start at their first block.
     pub fn ranged(self) -> bool {
-        matches!(self, Mode::D | Mode::F | Mode::W)
+        matches!(self, Mode::D | Mode::F | Mode::W | Mode::Ld)
+    }
+    /// E68 Ld: deferred opening of initially nonessential multi-block streams.
+    pub fn lazy(self) -> bool {
+        self == Mode::Ld
     }
     /// E68 W: refill early, when at most this many requested bytes remain ahead of the decode offset.
     pub fn low_water(self) -> Option<usize> {
@@ -203,6 +211,23 @@ pub fn e68_range(multi: &[bool], ne0: usize, probed: &[bool]) {
 
 /// A non-initial positive-length refill hint: near-boundary when the decode offset lies in [old_ahead - 255, old_ahead]
 /// after a nonempty earlier span.
+/// E68 Ld trace: deferred cursors created, later materialized by a completion probe, and head hints skipped.
+pub static LAZY: [AtomicU64; 3] = [AtomicU64::new(0), AtomicU64::new(0), AtomicU64::new(0)];
+
+pub fn e68_lazy(kind: usize) {
+    LAZY[kind].fetch_add(1, Relaxed);
+}
+
+/// Test-only mutants for the Ld exactness checks (SE_E68_MUTANT=skip | offbyone); never set in a timed or audited run.
+pub fn mutant() -> u8 {
+    static M: OnceLock<u8> = OnceLock::new();
+    *M.get_or_init(|| match std::env::var("SE_E68_MUTANT").as_deref() {
+        Ok("skip") => 1,
+        Ok("offbyone") => 2,
+        _ => 0,
+    })
+}
+
 pub fn e68_refill(off: usize, old_ahead: usize) {
     E68T.refills.fetch_add(1, Relaxed);
     if old_ahead > 0 && off <= old_ahead && off + 255 >= old_ahead {
@@ -216,7 +241,8 @@ fn e68_json() -> serde_json::Value {
     let a = |x: &[AtomicU64; 2]| [x[0].load(Relaxed), x[1].load(Relaxed)];
     serde_json::json!({"inits_multi": a(&t.inits_multi), "noness_multi": a(&t.noness_multi), "avoidable": a(&t.avoidable),
         "demanded": a(&t.demanded), "refills": t.refills.load(Relaxed), "near": t.near.load(Relaxed),
-        "requests": t.requests.load(Relaxed), "requests_near": t.requests_near.load(Relaxed)})
+        "requests": t.requests.load(Relaxed), "requests_near": t.requests_near.load(Relaxed),
+        "lazy_deferred": LAZY[0].load(Relaxed), "lazy_materialized": LAZY[1].load(Relaxed), "lazy_heads_skipped": LAZY[2].load(Relaxed)})
 }
 
 /// The resolved plan, logged in the server summary (checked against the requested mode by the accounting).
@@ -420,8 +446,87 @@ mod tests {
         assert_eq!(super::Mode::W.window(32768), 8192);
         assert_eq!(super::Mode::W.low_water(), Some(4096));
         assert_eq!(super::Mode::F.low_water(), None);
+        assert_eq!(super::Mode::parse(Some("Ld")).unwrap(), super::Mode::Ld);
+        assert!(super::Mode::Ld.lazy() && super::Mode::Ld.ranged() && !super::Mode::D.lazy());
+        assert_eq!(super::Mode::Ld.window(32768), 32768);
         assert!(super::Mode::parse(Some("lookahead")).is_err());
         assert_eq!(super::Mode::F.window(32768), 8192);
         assert_eq!(super::Mode::D.window(32768), 32768);
+    }
+}
+
+#[cfg(test)]
+mod lazy_tests {
+    use crate::build::Encoder;
+    use crate::format::{Bytes, DocCodec};
+    use crate::postings::{Cursor, PostingList, END};
+
+    /// E68 Ld: a deferred cursor equals the eager range cursor under every probe sequence the scoring loop issues
+    /// (block-max lookups before the first completion seek, then seeks, nexts and lookups), on lists of every length.
+    #[test]
+    fn deferred_equals_eager_cursor() {
+        let mut x = 68017u64;
+        let mut rnd = |n: u64| {
+            x ^= x << 13;
+            x ^= x >> 7;
+            x ^= x << 17;
+            x % n.max(1)
+        };
+        let mut checked = 0;
+        for codec in [DocCodec::Bp128, DocCodec::EliasFano, DocCodec::Hybrid] {
+            for &n in &[129usize, 255, 256, 257, 400, 900, 1500] {
+                let mut d = rnd(30) as u32;
+                let (mut docs, mut imps) = (Vec::new(), Vec::new());
+                for _ in 0..n {
+                    docs.push(d);
+                    imps.push(1 + rnd(200) as u32);
+                    d += 1 + if rnd(5) == 0 { rnd(5000) } else { rnd(4) } as u32;
+                }
+                let mut out = Vec::new();
+                Encoder::new(codec).encode(&docs, &imps, &mut out, &mut Bytes::default());
+                out.extend(std::iter::repeat_n(0u8, 64));
+                let l = PostingList::parse(&out, 0, codec);
+                let last = *docs.last().unwrap();
+                for _ in 0..60 {
+                    let lo = rnd(last as u64 + 2) as u32;
+                    let hi = lo + 1 + rnd(20_000) as u32;
+                    let Some(mut b) = Cursor::deferred(l, 2, lo, hi) else {
+                        continue;
+                    };
+                    let mut a = Cursor::new_at(l, 2, lo, hi, true);
+                    assert_eq!(a.max_score(), b.max_score());
+                    for _ in 0..rnd(4) {
+                        let t = lo + rnd(30_000) as u32;
+                        assert_eq!(a.block_max_geq(t), b.block_max_geq(t));
+                    }
+                    let first = lo + rnd(25_000) as u32;
+                    a.next_geq(first);
+                    b.next_geq(first);
+                    for step in 0..50 {
+                        assert_eq!(a.doc, b.doc, "lo {lo} step {step}");
+                        if a.doc != END {
+                            assert_eq!(a.score(), b.score());
+                        }
+                        match rnd(3) {
+                            0 if a.doc != END => {
+                                a.next();
+                                b.next();
+                            }
+                            1 => {
+                                let t = a.doc.saturating_add(rnd(3000) as u32);
+                                a.next_geq(t);
+                                b.next_geq(t);
+                            }
+                            _ => {
+                                let t = lo + rnd(40_000) as u32;
+                                assert_eq!(a.block_max_geq(t), b.block_max_geq(t));
+                            }
+                        }
+                    }
+                    checked += 1;
+                }
+            }
+        }
+        assert!(checked >= 600, "{checked}");
     }
 }

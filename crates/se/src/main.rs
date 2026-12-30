@@ -2795,17 +2795,38 @@ fn main() -> Result<()> {
             let mut ix = Index::open(&index)?;
             ix.opts.floor = true;
             let reqs = e31_reqs(&ix, &queries, &route, 4, Some(&budgets), ranges, false)?;
-            let o = Opts { m, k, nranges: ranges };
+            let o = Opts {
+                m,
+                k,
+                nranges: ranges,
+            };
             let mut w = BufWriter::new(File::create(&out)?);
             let mut retried = 0u64;
             for (i, r) in reqs.iter().enumerate() {
                 let mut ph = Phases::default();
-                let rep = ix.e31_request(&r.q, Arm::U, &r.route, r.budget, o, false, None, false, &mut ph)?;
+                let rep = ix.e31_request(
+                    &r.q,
+                    Arm::U,
+                    &r.route,
+                    r.budget,
+                    o,
+                    false,
+                    None,
+                    false,
+                    &mut ph,
+                )?;
                 retried += rep.retried as u64;
-                writeln!(w, "{}\t{:016x}\t{}\t{}", i, rep.digest, rep.retried as u8, rep.proof_ok as u8)?;
+                writeln!(
+                    w,
+                    "{}\t{:016x}\t{}\t{}",
+                    i, rep.digest, rep.retried as u8, rep.proof_ok as u8
+                )?;
             }
             w.flush()?;
-            println!("{}", serde_json::json!({"requests": reqs.len(), "retried": retried, "plan": se::e65::plan_json()}));
+            println!(
+                "{}",
+                serde_json::json!({"requests": reqs.len(), "retried": retried, "plan": se::e65::plan_json()})
+            );
         }
         Cmd::E65Lists { index } => {
             let ix = Index::open(&index)?;

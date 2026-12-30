@@ -383,6 +383,9 @@ pub struct Cursor<'a> {
     win: usize,
     /// E68 trace: a block was already decoded (later hints are refills).
     decoded: bool,
+    /// E68 Ld: metadata-only until the first completion `next_geq` (block = shallow = first block whose last doc >= plo).
+    pending: bool,
+    plo: u32,
 }
 
 impl<'a> Cursor<'a> {
@@ -403,6 +406,8 @@ impl<'a> Cursor<'a> {
             lim: list.hint_lim(),
             win: crate::e65::mode().window(lookahead_bytes()),
             decoded: false,
+            pending: false,
+            plo: 0,
         };
         c.decode(0);
         c.doc = c.docs[0];
@@ -452,6 +457,8 @@ impl<'a> Cursor<'a> {
             lim,
             win,
             decoded: false,
+            pending: false,
+            plo: 0,
         };
         c.decode(a);
         while c.docs[c.pos] < lo {
@@ -471,6 +478,74 @@ impl<'a> Cursor<'a> {
     /// E68 trace: a multi-block list (single-block lists keep their eager decoder).
     pub fn is_multi(&self) -> bool {
         !self.list.single()
+    }
+
+    /// E68 Ld: a metadata-only cursor for range [lo, hi) of a multi-block list with a block whose last doc is >= lo
+    /// (None otherwise: the caller builds the eager cursor). Its maximum score and block-max answers equal the eager
+    /// cursor's; the first `next_geq` decodes the first block that can hold the target, exactly as the eager cursor
+    /// would reach it. No payload byte is read or hinted before that.
+    pub fn deferred(list: PostingList<'a>, weight: u32, lo: u32, hi: u32) -> Option<Self> {
+        if list.single() || list.df == 0 {
+            return None;
+        }
+        let nblocks = list.blocks();
+        let a = list.first_block_geq(lo);
+        if a >= nblocks {
+            return None;
+        }
+        if crate::e65::tracing() {
+            crate::e65::e68_lazy(0);
+        }
+        Some(Self {
+            list,
+            simd: Simd::default(),
+            nblocks,
+            block: a,
+            shallow: a,
+            len: 0,
+            pos: 0,
+            doc: END,
+            weight,
+            docs: [0; BLOCK],
+            imps: [0; BLOCK],
+            ahead: 0,
+            lim: list.range_end(hi.max(lo + 1)),
+            win: crate::e65::mode().window(lookahead_bytes()),
+            decoded: false,
+            pending: true,
+            plo: lo,
+        })
+    }
+
+    /// E68 Ld: first completion probe of a deferred cursor (target is a candidate in [lo, hi)).
+    fn materialize(&mut self, target: u32) {
+        self.pending = false;
+        if crate::e65::tracing() {
+            crate::e65::e68_lazy(1);
+        }
+        let mut t = target.max(self.plo);
+        if crate::e65::mutant() == 2 {
+            t = t.saturating_add(1); // mutant: off by one
+        }
+        let a = self.block;
+        let b = self.list.first_block_geq(t).max(a);
+        if b >= self.nblocks {
+            // the eager cursor had decoded block `a` at range entry and then ran off the end
+            self.decode(a);
+            self.pos = self.len - 1;
+            self.doc = END;
+            return;
+        }
+        self.decode(if crate::e65::mutant() == 1 { a } else { b }); // mutant 1: skip the seek
+        while self.pos < self.len && self.docs[self.pos] < t {
+            self.pos += 1;
+        }
+        if self.pos == self.len {
+            self.pos = self.len - 1;
+            self.doc = END;
+            return;
+        }
+        self.doc = self.docs[self.pos];
     }
 
     #[inline]
@@ -603,6 +678,10 @@ impl<'a> Cursor<'a> {
 
     /// Moves to the first posting with doc id >= `target`.
     pub fn next_geq(&mut self, target: u32) {
+        if self.pending {
+            self.materialize(target);
+            return;
+        }
         if target <= self.doc {
             return;
         }

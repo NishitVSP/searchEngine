@@ -1,1 +1,29 @@
-{"round": "28E", "attempts": []}
+{
+ "round": "28E",
+ "attempts": [
+  {
+   "what": "E68 Ld exactness (local, before job 3)",
+   "issue": "none",
+   "fix": "Ld equals B on all 22,400 shard requests (traced and untraced); mutants caught (skipped seek 17,039 mismatches, off-by-one 14,262); 555,119 deferred cursors, 188,402 never materialized, 29,271 head hints skipped; deferred cursor equals eager cursor in >= 600 seeded op-trace fixtures; fmt, Clippy, debug and release tests pass",
+   "outcome_seen": false
+  },
+  {
+   "what": "shared timed code",
+   "issue": "the E68 trace adds a tracing() check and an empty Vec per visited range in maxscore_cert_into, a mode check per decode, and a pending flag per cursor; present in every arm of job 3 including B",
+   "fix": "disclosed; A1 (03fb4cb) predates it",
+   "outcome_seen": false
+  },
+  {
+   "what": "E67 counter",
+   "issue": "the Tall histograms use a dense numpy DP (python/e67_dp.py) instead of the suggested Rust helper",
+   "fix": "validated against brute force (300 synthetic cases), against direct enumeration of every T1 vector on all 1,600 queries and of all 616,227 vectors on two queries; runtime 7 m 50 s",
+   "outcome_seen": true
+  },
+  {
+   "what": "Tall seal vs code",
+   "issue": "after the Tall seal (03fb4cb) only the reference enumerator in e67_tall.py was vectorized (the counted path and e67_dp.py are unchanged)",
+   "fix": "disclosed",
+   "outcome_seen": false
+  }
+ ]
+}

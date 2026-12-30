@@ -449,8 +449,15 @@ impl Index {
             crate::e65::e68_request_begin();
             crate::e65::e68_pass(0);
         }
-        self.prefetch_heads(&lists, nr, &domain);
+        // 28E E68 Ld plans its heads from the pass's floor, so the floor comes first in that mode only
+        let lazy = crate::e65::mode().lazy();
+        if !lazy {
+            self.prefetch_heads(&lists, nr, &domain);
+        }
         let floor = self.floor_of(m, offs.into_iter());
+        if lazy {
+            self.prefetch_heads_at(&lists, nr, &domain, Some(floor));
+        }
         let pass = |fl: u32, st: &mut QueryStats| match &ub {
             None => query::certified_shallow(&lists, ndocs, nr, &domain, m, k, fl, st),
             Some(u) => {

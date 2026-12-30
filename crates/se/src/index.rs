@@ -444,6 +444,18 @@ impl Index {
         nranges: u32,
         domain: &[usize],
     ) {
+        self.prefetch_heads_at(lists, nranges, domain, None)
+    }
+
+    /// E68 Ld: `floor` given = skip the speculative heads of multi-block lists in the nonessential prefix at the pass's
+    /// initial threshold (TopK::with_floor(m, floor).threshold() = floor); they cannot drive that pass.
+    pub(crate) fn prefetch_heads_at(
+        &self,
+        lists: &[(PostingList<'_>, u32)],
+        nranges: u32,
+        domain: &[usize],
+        floor: Option<u32>,
+    ) {
         static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
         if !*ON
             .get_or_init(|| std::env::var("SE_POSTINGS_ADVICE").as_deref() == Ok("lookahead-heads"))
@@ -456,7 +468,17 @@ impl Index {
         let rl = ndocs.div_ceil(nranges.max(1));
         if mode.ranged() {
             // E65 D/F: each range's head stops at its last possible block; a single-block list is asked for once
-            for (l, _) in lists {
+            let skip = match floor {
+                Some(f) if mode.lazy() => crate::query::nonessential_prefix(lists, f),
+                _ => vec![false; lists.len()],
+            };
+            for (i, (l, _)) in lists.iter().enumerate() {
+                if skip[i] && !l.is_single() {
+                    if crate::e65::tracing() {
+                        crate::e65::e68_lazy(2);
+                    }
+                    continue;
+                }
                 if l.is_single() {
                     if !domain.is_empty() {
                         l.prefetch_range(0, ndocs.max(1), bytes);

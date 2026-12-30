@@ -35,4 +35,4 @@ jobs:
       - run: pip install numpy && python -B python/test_e53.py && python -B python/test_e55.py && python -B python/e56_disk.py test && python -B python/test_e27c.py   # 27C (numpy)
       - run: python -B python/e61_results.py --bootstrap
       - run: python -B -O python/test_e63.py && python -B scripts/reproduce_28c.py --bootstrap   # 28C exact merge, DP, published results
-      - run: python -B -O python/test_e65.py && python -B -O python/test_e66.py && python -B -O python/test_e67.py   # 28D E65 accounting, E66 rows, E67 counter
+      - run: python -B -O python/test_e65.py && python -B -O python/test_e66.py && python -B -O python/test_e67.py && python -B -O python/test_e68.py   # 28D/28E accounting, E66 rows, E67 counters

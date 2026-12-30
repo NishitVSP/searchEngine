@@ -434,6 +434,50 @@ pub fn frozen_domain(ub: &[u32], route: &[u32], budget: u32) -> Vec<usize> {
 }
 
 fn range_cursors<'a>(lists: &[(PostingList<'a>, u32)], lo: u32, hi: u32) -> Vec<Cursor<'a>> {
+    range_cursors_at(lists, lo, hi, None)
+}
+
+/// E68 Ld: the initially nonessential stable prefix at `theta` (the same stable ascending sort and prefix sums as
+/// `maxscore_cert_into`), as a per-list flag.
+pub(crate) fn nonessential_prefix(lists: &[(PostingList<'_>, u32)], theta: u32) -> Vec<bool> {
+    let mut order: Vec<usize> = (0..lists.len()).collect();
+    order.sort_by_key(|&i| lists[i].0.max * lists[i].1);
+    let mut flag = vec![false; lists.len()];
+    let mut acc = 0u32;
+    for &i in &order {
+        acc += lists[i].0.max * lists[i].1;
+        if acc > theta {
+            break;
+        }
+        flag[i] = true;
+    }
+    flag
+}
+
+fn range_cursors_at<'a>(
+    lists: &[(PostingList<'a>, u32)],
+    lo: u32,
+    hi: u32,
+    theta: Option<u32>,
+) -> Vec<Cursor<'a>> {
+    if let (true, Some(th)) = (crate::e65::mode().lazy(), theta) {
+        // 28E E68 Ld: streams nonessential at this range's entry start metadata-only; the rest exactly as D
+        static HEADS: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+        let heads = *HEADS.get_or_init(crate::index::Index::heads_on);
+        let lazy = nonessential_prefix(lists, th);
+        return lists
+            .iter()
+            .zip(lazy)
+            .map(|((l, w), z)| {
+                if z {
+                    if let Some(c) = Cursor::deferred(*l, *w, lo, hi) {
+                        return c;
+                    }
+                }
+                Cursor::new_at(*l, *w, lo, hi, heads)
+            })
+            .collect();
+    }
     if crate::e65::mode().ranged() {
         // 28D E65 D/F: start at the first possible block (identical cursor state)
         static HEADS: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
@@ -538,7 +582,8 @@ pub fn certified_shallow_with_bounds(
         }
         st.ranges += 1;
         let lo = r as u32 * rl;
-        let mut cursors = range_cursors(lists, lo, (lo + rl).min(ndocs));
+        let mut cursors =
+            range_cursors_at(lists, lo, (lo + rl).min(ndocs), Some(shallow.threshold()));
         maxscore_cert_into(
             &mut cursors,
             &mut shallow,

@@ -72,7 +72,7 @@ def cell(root, private, tag, mode):
     require(out["wire_sha256"] == hashlib.sha256((private / (tag + ".wire")).read_bytes()).hexdigest(), "capture")
     # the server's resolved plan must be the requested one; a mismatch invalidates the cell (recorded, not fatal)
     out["plan_ok"] = (plan.get("mode") == mode and plan.get("random_applied") is (mode == "R")
-                      and plan.get("window_bytes") == (8192 if mode == "F" else 32768) and plan.get("advice") == "lookahead-heads")
+                      and plan.get("window_bytes") == (8192 if mode in ("F", "W") else 32768) and plan.get("advice") == "lookahead-heads")
     dump(root / "e65" / (tag + ".json"), out)
     print(tag, out["cpu_ns"] / n / 1e6, out["read_bytes"] / n / 1e6, out["p99_ms"], flush=True)
 

@@ -1,0 +1,107 @@
+{
+ "job": 3,
+ "registered": "2026-12-30, before dispatch",
+ "branch": "lazy only (pilot a959297): arms B, D, Ld",
+ "E65": {
+  "arms": [
+   "B",
+   "D",
+   "Ld"
+  ],
+  "design": {
+   "pattern": [
+    0,
+    1,
+    2
+   ],
+   "measure": [
+    [
+     "B",
+     "D",
+     "Ld"
+    ],
+    [
+     "D",
+     "Ld",
+     "B"
+    ],
+    [
+     "Ld",
+     "B",
+     "D"
+    ],
+    [
+     "Ld",
+     "D",
+     "B"
+    ],
+    [
+     "B",
+     "Ld",
+     "D"
+    ],
+    [
+     "D",
+     "B",
+     "Ld"
+    ]
+   ],
+   "load": [
+    [
+     "Ld",
+     "B",
+     "D"
+    ],
+    [
+     "D",
+     "Ld",
+     "B"
+    ],
+    [
+     "B",
+     "D",
+     "Ld"
+    ],
+    [
+     "D",
+     "B",
+     "Ld"
+    ],
+    [
+     "B",
+     "Ld",
+     "D"
+    ],
+    [
+     "Ld",
+     "D",
+     "B"
+    ]
+   ],
+   "cells": 36,
+   "blocks_per_cohort": 6,
+   "requests": {
+    "measure": 1000,
+    "load": 2000
+   }
+  }
+ },
+ "source": "the commit that adds this file; binary built on the runner from it",
+ "reference_audit": "e58-audit with no SE_E65_MODE (original R3)",
+ "gates": {
+  "systems": {
+   "read_max": 0.9,
+   "paid_max": 1.03,
+   "p99_max": 1.1,
+   "blocks_min": 4,
+   "faults": 0
+  },
+  "lazy": {
+   "Ld_over_D_read_max": 0.95,
+   "Ld_over_D_paid_max": 1.05,
+   "Ld_over_D_p99_max": 1.1
+  }
+ },
+ "time_bound_minutes": 255,
+ "expected": "prep ~55 min (E65 history), 36 cells ~25 min, 6 audits ~6 min"
+}
