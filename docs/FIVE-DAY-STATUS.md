@@ -37,3 +37,13 @@
 - 05:50 A1 complete: D replicated. Job 2 paid .842/.812, reads .908/.902, p99 .943/.921 (measure/load); lower paid CPU
   in 5/5 and 2/2 blocks; 0 violations over 18,000 responses. Conservative inputs over both jobs: 3.5974 MB (job 1 load),
   process ratio .8372 (job 2 measure). runs/phase28e/a1-replication.json.
+- 06:25 Burst budget done (runs/phase28e/burst.json): A2 and the 27C control reproduce; largest permitted MB at the
+  upper tick 3.80 (58, loss 13), 3.125 (75, loss 0), 2.42 (100, loss 26); static targets 3.098 / 2.377 bind.
+- 06:25 Coverage extension started locally (4,100 cells, 58 q/s on 46+8; Python e34 path, two workers).
+- 06:43 Job 3 complete (run 52690020082, 1aa6d31, Intel Xeon 6975P-C, /dev/mapper/cow-root): 54,000 responses, 0
+  mismatches. Ld systems survivor vs B (reads .876/.882), mechanism gate vs D fails (.959/.963 > .95): job 4 conserved
+  (jobs used 3 of 4). Absolute bytes ~2.07x jobs 1-2 on this storage stack (disclosed sensitivity).
+- Next: ingest coverage (N15/N16); ladder screen then bands for 60 on 48+10 and 65 on 50+12
+  (`python3 python/e28e_ladder.py screen runs/phase28e/ladder-screen.json`); window fractions
+  (`python3 python/e28e_windows.py runs/phase28e/windows.json`); T11 per-m bands for figure 2; morning note.
+

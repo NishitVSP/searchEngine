@@ -142,3 +142,30 @@ like jobs 1–2's; that is the largest unverified assumption in the projection.*
   gain and its concentration (T11) on a real routed system, not the algorithm.
 - Classic venue papers above are cited from the published record; the arXiv items were checked in the research index
   this round.
+
+## Appendix A · the E67 exact counter (methods)
+
+**Object.** For one query, each of the shards chooses one action (keep its rows, move one range in, move one out; Tall
+allows at most one ±1 per shard), subject to a conserved budget (the deltas sum to zero). A vector's head is the K
+documents with the smallest lexical keys L in the union of the chosen rows; the fixed reranker orders the head by its
+key V; the outcome is the reranked rank of the first judged positive (1..J, below J, or none). We need the exact
+histogram of that outcome, by number of edits m, over all legal vectors (up to 616,227 per query).
+
+**Unique pivot and winner.** Keys are distinct, so every legal vector has exactly one *pivot* p, the K-th document of
+its head: the chosen rows hold exactly K documents with L ≤ L_p, and p's own shard chose an action that contains p.
+Given p, the vector has at most one *target* t, the head positive with the smallest V: t is in the head (L_t ≤ L_p and
+its shard's action holds it), and no head positive has a smaller V. Then the rank of t is 1 + the number of head
+documents with V < V_t. Fixing (p, t) turns every per-shard choice into an independent option carrying (delta, edit,
+documents at or below the pivot, documents better than the target), so a dynamic program over shards on the state
+(balance, edits, count, better) counts every vector with that pivot and target exactly once. Summing over p and t (and a
+separate no-positive pass per pivot) gives the histogram; the totals are checked against the number of balanced vectors.
+
+**Implementations and checks.** `python/e67_count.py` is the pure-Python dict DP; `python/e67_dp.py` is the dense numpy
+version (int64, exact: a query has at most 3^14 vectors). Both equal brute-force enumeration on seeded synthetic cases
+(500 and 300, including edit caps). On the real training panel, an independent vectorized enumerator
+(`e67_tall.enumerate_all`) reproduces the DP histogram over all 616,227 vectors of two queries, and the T1 subset of
+Tall equals direct T1 enumeration on all 1,600 queries. Mutants refused: a dropped pivot-owner filter, a reversed tie
+inside V, an admitted unbalanced vector (`python/test_e67.py`), and a false T1 sum against an independent combinatorial
+count (`python/test_e28e.py`). Runtime: the full Tall count took 7 m 50 s on two laptop threads under a 5 GB memory cap;
+the T1 seal held 292,761 vectors and Tall 985,518,750. Labels were opened only after the score-safe unions were sealed
+(03fb4cb, 278,599 documents).

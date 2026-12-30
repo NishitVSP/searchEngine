@@ -267,6 +267,14 @@ def t11(a):
            "forecast": {"T11": share}}
     Path(a.out).write_text(json.dumps(out, indent=1) + "\n", newline="\n")
     print(json.dumps(out, indent=1))
+    if getattr(a, "bands", None):          # 28E figure 2 (descriptive): per-m mean gain with whole-query 95% bands
+        G = R - R[:, :1]
+        boot = G[idx].mean(1)              # draws x m
+        tall = json.loads((Path(__file__).resolve().parents[1] / "runs/phase28d/e67-tall.json").read_text())
+        bands = {"queries": len(qs), "gain": [float(x) for x in G.mean(0)], "band95": [[E.pct(boot[:, m])[0], E.pct(boot[:, m])[3]] for m in range(G.shape[1])],
+                 "share_one": share, "uniform_minus_B": tall["Tall_uniform_minus_B"]["mean"], "uniform_pct": tall["Tall_uniform_minus_B"]["pct"],
+                 "bootstrap": "sorted ids, xorshift32 48051, 20,000 whole-query draws (the T11 draws)"}
+        Path(a.bands).write_text(json.dumps(bands, indent=1) + "\n", newline="\n")
 
 
 if __name__ == "__main__":
@@ -276,5 +284,6 @@ if __name__ == "__main__":
     ap.add_argument("--work", required=True)
     ap.add_argument("--x-work", dest="x_work")
     ap.add_argument("--out")
+    ap.add_argument("--bands")
     a = ap.parse_args()
     {"seal": seal, "score": score, "count": count, "t11": t11}[a.phase](a)
