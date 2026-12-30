@@ -1,4 +1,4 @@
-# Prediction ledger: E10-E62 and their tests (as of 29 Dec 2026)
+# Prediction ledger: E10-E68 and their tests (as of 30 Dec 2026)
 
 Every numeric prediction made before a run in the E10 series and after, with its outcome.
 - **Predictions are not gates.** A method can beat its prediction interval and miss its gate, and the other way round. Gates are listed separately below.
@@ -514,10 +514,20 @@ Key to the "Category" column: **E10** = the original matched-substitution method
 | 522 | E67 | E67-F03 X.uniform_minus_B_mrr | -0.012 to 0.002 | -0.00277 |  | held | Review | 34cff13 / 28D |
 | 523 | E67 | E67-F07 X.share_of_oracle_gain_from_B_positive | 0.2 to 1.0 | 0.50326 |  | held | Review | 34cff13 / 28D |
 | 524 | E67 | E67-F04 T1.additional_positive_bearing | 3 to 60 | 13 |  | held | Review | 34cff13 / 28D |
+| 525 | E67 | E67-F05 Tall.best_minus_B_mrr | 0.002 to 0.065 | 0.00794 |  | held | Review | 34cff13 / 905591f |
+| 526 | E67 | E67-F06 Tall.uniform_minus_B_mrr | -0.012 to 0.004 | -0.00137 |  | held | Review | 34cff13 / 905591f |
+| 527 | E67 | E67-F08 Tall.queries_oracle_beats_B | 10 to 350 | 49 |  | held | Review | 34cff13 / 905591f |
+| 528 | E67 | E67-F09 new_judged_pairs (both families) | 0 to 60,000 | 4,992 |  | held | Review | 34cff13 / 905591f |
+| 529 | E67 | E67-F10 Tall.reference_histogram_differences | 0 to 0 | 0 |  | held | Review | 34cff13 / 905591f |
+| 530 | E67 | T11 tall.share_one | 0.25 to 1.0 | 0.767 |  | held | Review | baf95da / 02003f8 |
+| 531 | E68 pilot | N02 avoidable_fraction | 0.05 to 0.40 | 0.1789 |  | held | Review | baf95da / a959297 |
+| 532 | E68 pilot | N03 near_fraction (F non-initial refills) | 0.30 to 0.98 | undefined (0 refills) | below | missed | Review | baf95da / a959297 |
+| 533 | E68 pilot | N04 requests_with_near | 0.10 to 0.85 | 0 | below | missed | Review | baf95da / a959297 |
+| 534 | E68 pilot | N05 semantic_mismatches | 0 to 0 | 0 |  | held | Review | baf95da / a959297 |
 
 \* The review set the size intervals before the sizes were measured; the sizes were measured before E13.md was committed, in the same commit.
 
-**Totals of evaluated predictions: 524, of which 406 held and 118 missed.** Rows 509–524 are 28D day 1 (D01–D08, D16–D18 registered at 1271586 and E67-F01–F03, F07 at 34cff13, all before their measurements, category Review): all 16 held (row 524, E67-F04, is the T1 panel run under amendment E67-A1). D09–D15 (the P arm) were blocked at registration; E67-F05, F06 and F08–F10 (Tall) were not triggered on day 1. Rows 499–508 are 28C (F01–F10 quoted from the 28C directive, registered at 4c65cb8 before any 28C measurement, category Review): all 10 held. F11–F17 were not triggered (Decision B failed on M − B +.00053 < +.0010, so the 400 and E64 stayed closed) and are not counted. Rows 489–493 resolve the two blocked 28A transfer predictions once and add three 28B repair predictions. Four held. DL21 missed below its interval. Rows 494–498 cover the separate E62 score reuse test. All five forecasts held, including the predicted changes to top-ten order that disqualify reuse. [28B decisions](DECISION-REPORT-28B.md).
+**Totals of evaluated predictions: 534, of which 414 held and 120 missed.** Rows 525–534 are 28E day 1: the five remaining E67 Tall forecasts (registered at 34cff13) and T11 (registered at baf95da before any Tall statistic), all held (T11's separate claim rule failed: share .767, bootstrap p5 .601 < .75); and the E68 pilot (N02–N05, registered at baf95da before the pilot): N02 and N05 held, N03 and N04 missed below (F made no non-initial refill on the v1 shards, so the near fraction is undefined and is counted as a miss). N06–N08 (the W screen) were not triggered (early refill ineligible). Rows 509–524 are 28D day 1 (D01–D08, D16–D18 registered at 1271586 and E67-F01–F03, F07 at 34cff13, all before their measurements, category Review): all 16 held (row 524, E67-F04, is the T1 panel run under amendment E67-A1). D09–D15 (the P arm) were blocked at registration; E67-F05, F06 and F08–F10 (Tall) were not triggered on day 1. Rows 499–508 are 28C (F01–F10 quoted from the 28C directive, registered at 4c65cb8 before any 28C measurement, category Review): all 10 held. F11–F17 were not triggered (Decision B failed on M − B +.00053 < +.0010, so the 400 and E64 stayed closed) and are not counted. Rows 489–493 resolve the two blocked 28A transfer predictions once and add three 28B repair predictions. Four held. DL21 missed below its interval. Rows 494–498 cover the separate E62 score reuse test. All five forecasts held, including the predicted changes to top-ten order that disqualify reuse. [28B decisions](DECISION-REPORT-28B.md).
 
 Rows 468–488 cover 28A at 3b91c8f. 21 held and 0 missed. F22 and F23 were blocked at the 28A close and excluded from that subtotal. The owner extended the local replay and reporting window after an interruption. The original gates and intervals stand.
 
@@ -556,6 +566,7 @@ By category (rows 1-115):
 
 | Experiment | Predictions | Why |
 |---|---|---|
+| 28E E68 W screen | N06–N08 (W read, load p99 and paid ratios) | not triggered: the pilot found no non-initial F refill (early refill ineligible); job 3 ran B, D, Ld |
 | 28C E63 validation and E64 | F11–F17 (validation M − B, M − R3, mixed-head mismatches; native CPU, p99, action mismatches) | not triggered: Decision B failed on the training screen |
 | E10 stages 1-5 (the exchange itself: D2 slopes, pool sizes, exchange gains, costs) | all of E10.md's later predictions | stopped at stage 0a by its own gate |
 | E11 C and D | ΔnDCG@10 vs W (DL21, DL22), relative first-stage CPU, recall slope, persistent bytes | retired at gate B |

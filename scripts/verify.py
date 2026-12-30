@@ -856,6 +856,18 @@ def checks_28d():
     return ok
 
 
+def checks_28e():
+    """28E (REGISTRY-28E.md): the A1 comparison recomputed from its cell files, the registered replication predicate and
+    conservative frontier inputs, the E68 pilot branch rule and Ld exactness (python/test_e28e.py); the job-3 accounting
+    fixtures (python/test_e68.py). Each runs in its own process (they select different design registries)."""
+    ok = True
+    for t, label in (("python/test_e28e.py", "28E: A1 recomputed, replication predicate and inputs, pilot branch rule, Ld exactness, mutations refused"),
+                     ("python/test_e68.py", "28E: job-3 design (B, D, Ld), within-block ratios, strict block rule, lazy gate, mutations refused")):
+        r = subprocess.run([sys.executable, "-B", "-O", str(ROOT / t)], capture_output=True, text=True)
+        ok &= check(label, r.returncode == 0 and r.stdout.startswith("ok"), output=(r.stdout + r.stderr).strip()[-200:])
+    return ok
+
+
 def checks_28c():
     """28C (REGISTRY-28C.md): python/test_e63.py, stdlib only: exact merge, opportunity bound and survival DP against
     every mask of 500 seeded fixtures plus adversarial cases; every published 28C predicate, aggregate and forecast
@@ -925,6 +937,7 @@ def main():
     ok &= checks_28b()
     ok &= checks_28c()
     ok &= checks_28d()
+    ok &= checks_28e()
     timings = {}
     if not a.claims_only:
         r = local(keep=a.keep_serving)
