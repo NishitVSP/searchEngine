@@ -1,0 +1,285 @@
+{
+ "f_MB": 3.5974440960000003,
+ "rows": {
+  "75": {
+   "hosts": 48,
+   "lost": 0,
+   "upper_tick": 91.0,
+   "seeds": [
+    {
+     "seed": 49101,
+     "overloaded_windows": 10870,
+     "windows": 25070,
+     "fraction": 0.433585959313921,
+     "late_lower_bound": 9253,
+     "p99_limit": 1623,
+     "picked": 58,
+     "picked_hosts": {
+      "24": 33,
+      "25": 7,
+      "27": 2,
+      "29": 2,
+      "26": 8,
+      "31": 1,
+      "30": 1,
+      "28": 4
+     },
+     "mean_demand_GB_s_hottest": 6.89175908593042
+    },
+    {
+     "seed": 49102,
+     "overloaded_windows": 11049,
+     "windows": 25070,
+     "fraction": 0.4407259672915836,
+     "late_lower_bound": 9565,
+     "p99_limit": 1630,
+     "picked": 56,
+     "picked_hosts": {
+      "24": 27,
+      "25": 10,
+      "26": 6,
+      "29": 4,
+      "30": 1,
+      "28": 3,
+      "27": 4,
+      "31": 1
+     },
+     "mean_demand_GB_s_hottest": 6.92163851808115
+    },
+    {
+     "seed": 49103,
+     "overloaded_windows": 11389,
+     "windows": 25070,
+     "fraction": 0.45428799361787,
+     "late_lower_bound": 10388,
+     "p99_limit": 1644,
+     "picked": 60,
+     "picked_hosts": {
+      "26": 3,
+      "24": 35,
+      "28": 1,
+      "27": 5,
+      "39": 2,
+      "25": 5,
+      "30": 3,
+      "31": 2,
+      "29": 4
+     },
+     "mean_demand_GB_s_hottest": 6.982946471933239
+    },
+    {
+     "seed": 49104,
+     "overloaded_windows": 11195,
+     "windows": 25070,
+     "fraction": 0.44654966094934184,
+     "late_lower_bound": 9824,
+     "p99_limit": 1637,
+     "picked": 58,
+     "picked_hosts": {
+      "24": 36,
+      "28": 2,
+      "25": 9,
+      "30": 1,
+      "26": 3,
+      "27": 4,
+      "29": 1,
+      "39": 2
+     },
+     "mean_demand_GB_s_hottest": 6.951622439678385
+    },
+    {
+     "seed": 49105,
+     "overloaded_windows": 10961,
+     "windows": 25070,
+     "fraction": 0.43721579577183883,
+     "late_lower_bound": 9660,
+     "p99_limit": 1631,
+     "picked": 58,
+     "picked_hosts": {
+      "25": 6,
+      "26": 6,
+      "27": 6,
+      "24": 33,
+      "29": 4,
+      "28": 3
+     },
+     "mean_demand_GB_s_hottest": 6.9288482763402275
+    }
+   ],
+   "fraction_range": [
+    0.433585959313921,
+    0.45428799361787
+   ]
+  },
+  "100": {
+   "hosts": 50,
+   "lost": 26,
+   "upper_tick": 121.0,
+   "seeds": [
+    {
+     "seed": 49101,
+     "overloaded_windows": 16139,
+     "windows": 25070,
+     "fraction": 0.6437574790586358,
+     "late_lower_bound": 35006,
+     "p99_limit": 2166,
+     "picked": 60,
+     "picked_hosts": {
+      "0": 53,
+      "1": 7
+     },
+     "mean_demand_GB_s_hottest": 8.97877385936185
+    },
+    {
+     "seed": 49102,
+     "overloaded_windows": 16197,
+     "windows": 25070,
+     "fraction": 0.6460710011966494,
+     "late_lower_bound": 35064,
+     "p99_limit": 2167,
+     "picked": 60,
+     "picked_hosts": {
+      "0": 51,
+      "1": 9
+     },
+     "mean_demand_GB_s_hottest": 8.98223722045722
+    },
+    {
+     "seed": 49103,
+     "overloaded_windows": 16283,
+     "windows": 25070,
+     "fraction": 0.6495013960909454,
+     "late_lower_bound": 36081,
+     "p99_limit": 2186,
+     "picked": 60,
+     "picked_hosts": {
+      "0": 52,
+      "1": 8
+     },
+     "mean_demand_GB_s_hottest": 9.06394729227181
+    },
+    {
+     "seed": 49104,
+     "overloaded_windows": 16202,
+     "windows": 25070,
+     "fraction": 0.6462704427602712,
+     "late_lower_bound": 35488,
+     "p99_limit": 2175,
+     "picked": 60,
+     "picked_hosts": {
+      "0": 48,
+      "1": 12
+     },
+     "mean_demand_GB_s_hottest": 9.018090500238845
+    },
+    {
+     "seed": 49105,
+     "overloaded_windows": 16161,
+     "windows": 25070,
+     "fraction": 0.644635021938572,
+     "late_lower_bound": 35209,
+     "p99_limit": 2170,
+     "picked": 60,
+     "picked_hosts": {
+      "0": 55,
+      "1": 5
+     },
+     "mean_demand_GB_s_hottest": 8.994435035568502
+    }
+   ],
+   "fraction_range": [
+    0.6437574790586358,
+    0.6495013960909454
+   ]
+  },
+  "58": {
+   "hosts": 46,
+   "lost": 13,
+   "upper_tick": 70.6,
+   "seeds": [
+    {
+     "seed": 49101,
+     "overloaded_windows": 77,
+     "windows": 25070,
+     "fraction": 0.0030714000797766256,
+     "late_lower_bound": 112,
+     "p99_limit": 1259,
+     "picked": 12,
+     "picked_hosts": {
+      "23": 11,
+      "24": 1
+     },
+     "mean_demand_GB_s_hottest": 5.600545030695224
+    },
+    {
+     "seed": 49102,
+     "overloaded_windows": 41,
+     "windows": 25070,
+     "fraction": 0.0016354208216992421,
+     "late_lower_bound": 81,
+     "p99_limit": 1263,
+     "picked": 10,
+     "picked_hosts": {
+      "23": 6,
+      "42": 1,
+      "24": 1,
+      "45": 1,
+      "25": 1
+     },
+     "mean_demand_GB_s_hottest": 5.622554457767116
+    },
+    {
+     "seed": 49103,
+     "overloaded_windows": 206,
+     "windows": 25070,
+     "fraction": 0.008216992421220582,
+     "late_lower_bound": 237,
+     "p99_limit": 1278,
+     "picked": 17,
+     "picked_hosts": {
+      "24": 2,
+      "23": 12,
+      "45": 1,
+      "26": 1,
+      "27": 1
+     },
+     "mean_demand_GB_s_hottest": 5.688809686265653
+    },
+    {
+     "seed": 49104,
+     "overloaded_windows": 95,
+     "windows": 25070,
+     "fraction": 0.003789389708815317,
+     "late_lower_bound": 140,
+     "p99_limit": 1266,
+     "picked": 12,
+     "picked_hosts": {
+      "23": 9,
+      "26": 1,
+      "27": 1,
+      "25": 1
+     },
+     "mean_demand_GB_s_hottest": 5.631639614702863
+    },
+    {
+     "seed": 49105,
+     "overloaded_windows": 340,
+     "windows": 25070,
+     "fraction": 0.013562026326286399,
+     "late_lower_bound": 253,
+     "p99_limit": 1267,
+     "picked": 12,
+     "picked_hosts": {
+      "23": 11,
+      "27": 1
+     },
+     "mean_demand_GB_s_hottest": 5.639681464547526
+    }
+   ],
+   "fraction_range": [
+    0.0016354208216992421,
+    0.013562026326286399
+   ]
+  }
+ }
+}

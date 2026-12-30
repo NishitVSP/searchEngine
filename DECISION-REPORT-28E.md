@@ -95,6 +95,14 @@ the 25A J1 guard at 75; 12 at 100). At 75 the binding state is index host 0 lost
 must read 13.9% fewer bytes per shard request (3.597 → 3.098 MB). At 100 it is host 26 lost, owner 1: 33.9% fewer
 (→ 2.377 MB). Ld's job-3 ratio (−4.1% vs D) covers neither. On job 3's storage stack every row fails, 50 included.
 
+Window diagnostic (`runs/phase28e/windows.json`; E56 extension, upper tick, worst loss, seeds 49101–05, 0.5–30 s
+windows): the share of windows in which some host demands more than 6 GB/s is **.434–.454 at 75** (picked windows mostly
+on host 24, then 25–31) and **.644–.650 at 100** (hosts 0 and 1), against .002–.014 at 58, where the late-parent lower
+bounds (81–253) stay far below the p99 limits (≈ 1,260). The 75 and 100 misses are sustained overloads of a few owners,
+not rare bursts. Adding hosts helps slowly: at D's bytes the static disk check first passes at **58 index hosts for 75
+q/s ($32,005.23 with 10 judges)** and **74 for 100 q/s ($38,480.67 with 12)**, both over $30,000 and neither verified
+beyond static disk and CPU (`runs/phase28e/fleet-static-larger.json`). Within budget, the bytes per request must fall.
+
 ## E67 Tall · the attainable gain of moving ranges (training 1,600, offline oracle, no speed credit)
 
 Tall = every balanced action vector that moves at most one range in or out of each shard (up to 616,227 vectors per
