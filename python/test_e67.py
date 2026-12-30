@@ -111,6 +111,31 @@ def _owner_bug_detected(q, ref):
     return bad != ref
 
 
+def test_dense_dp(n=300):
+    """The dense numpy DP (e67_dp) equals brute force and the dict DP on seeded synthetic cases with balance moves."""
+    import e67_dp as Dn
+    rng = random.Random(67029)
+    done = 0
+    while done < n:
+        q = case(rng)
+        try:
+            ref = C.brute(q)
+        except ValueError:
+            continue
+        need(Dn.histogram(q) == ref, f"dense DP mismatch on case {done}")
+        cap = {}
+        for (m, b), w in ref.items():
+            cap[(min(m, 2), b)] = cap.get((min(m, 2), b), 0) + w
+        need(Dn.histogram(q, edit_cap=2) == cap, f"capped dense DP mismatch on case {done}")
+        done += 1
+    return done
+
+
 if __name__ == "__main__":
     n = test_random()
-    print(f"ok ({n} synthetic cases equal to brute force, witnesses replay; bug detection {test_detects_bugs()})")
+    try:
+        import numpy  # noqa: F401
+        dn = test_dense_dp()
+    except ImportError:
+        dn = 0
+    print(f"ok ({n} synthetic cases equal to brute force, witnesses replay; dense DP {dn} cases; bug detection {test_detects_bugs()})")
