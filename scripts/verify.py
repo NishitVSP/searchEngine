@@ -206,6 +206,20 @@ def claim_list():
         ("e65-violations", "runs/phase28d/e65/e65.json", ["correctness", "violations"], "replies", 0, "28D: reply differences against B and the original R3 audit"),
         ("e66-primary-break-even", "runs/phase28d/e66.json", ["forecasts", "D16"], "MB per shard-query", 0, "28D: 100 q/s on 50 hosts, 121 misses/s"),
         ("e67-x-best", "runs/phase28d/e67-x.json", ["X_best_minus_B", "mean"], "MRR@10", 0, "28D E67: oracle over all 2^14 X masks minus B (training)"),
+        ("a1-replicated", "runs/phase28e/a1-replication.json", ["replicated"], "bool", 0, "28E A1: the registered replication predicate for D"),
+        ("a1-D-measure-paid", "runs/phase28e/a1/e65.json", ["cohorts", "measure", "D", "ratio", "paid"], "ratio", 0, "28E A1: D/B paid CPU, measure, job 2 (gate .85)"),
+        ("a1-first-wave-MB", "runs/phase28e/a1-replication.json", ["frontier_inputs", "first_wave_MB"], "MB per shard request", 0, "28E: conservative first-wave reads over jobs 1-2"),
+        ("a1-process-ratio", "runs/phase28e/a1-replication.json", ["frontier_inputs", "process_ratio"], "ratio", 0, "28E: conservative D/B process CPU over jobs 1-2"),
+        ("job3-Ld-measure-read", "runs/phase28e/job3/e65.json", ["cohorts", "measure", "Ld", "ratio", "read"], "ratio", 0, "28E job 3: Ld/B physical reads, measure"),
+        ("job3-Ld-systems", "runs/phase28e/job3/e65.json", ["gates", "Ld", "systems_survivor"], "bool", 0, "28E job 3: Ld systems survivor vs B"),
+        ("job3-lazy-gate", "runs/phase28e/job3/e65.json", ["lazy_gate", "pass"], "bool", 0, "28E job 3: Ld mechanism gate vs D (false = failed)"),
+        ("job3-violations", "runs/phase28e/job3/e65.json", ["correctness", "violations"], "replies", 0, "28E job 3: reply differences vs B and the original R3 audit"),
+        ("cov58-pass", "runs/phase28e/coverage58.json", ["pass_all"], "bool", 0, "28E: 4,100-cell coverage band at 58 q/s on 46+8"),
+        ("cov58-worst", "runs/phase28e/coverage58.json", ["worst_total_s"], "s", 0, "28E: worst integrated p99 over the 20 states"),
+        ("burst-75-largest", "runs/phase28e/burst.json", ["largest_f", "75", "lost 0", "largest_f_MB"], "MB per shard request", 0, "28E: largest MB the E56 test permits at 75 q/s, host 0 lost"),
+        ("fleet-75-break-even", "runs/phase28e/fleet.json", ["rows", "milestone", "stress", "nominal", "break_even_MB"], "MB per shard request", 0, "28E: static break-even at 75 q/s on 48+10"),
+        ("fleet-100-break-even", "runs/phase28e/fleet.json", ["rows", "primary", "stress", "nominal", "break_even_MB"], "MB per shard request", 0, "28E: static break-even at 100 q/s on 50+12"),
+        ("t11-share-one", "runs/phase28e/e67-t11-bands.json", ["share_one"], "share", 0, "28E T11: share of the Tall gain from one moved range"),
     ]
 
 

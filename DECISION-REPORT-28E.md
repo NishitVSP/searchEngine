@@ -9,6 +9,25 @@
 - Labels: **measured** (timed on a runner), **simulated** (queue replay of frozen traces), **analytical** (static
   arithmetic), **projected** (100B pages). R3's replies are unchanged on every audited request; the fleet is a projection.
 
+## Best verified result and the binding inequality
+
+**R3 with D (exact list-end hints, range clipping, direct-start cursors) serves 58 q/s on 46+8 for $26,998.11 per 30
+days ($179.59 per million searches)**, with byte-identical R3 replies:
+- D's CPU and read ratios to B replicated on three standard runners (paid CPU .74–.84, reads .90–.92; 0 reply
+  differences in 222,000 timed responses across the three jobs);
+- the queue replay passes all 4,100 cells of the mandatory 20-state grid at 58 (worst p99 .494 s, judge .218 s);
+- static disk (5.65 GB/s at the worst loss), static CPU (.53) and the E56 one-second test pass at 58.
+
+It is a projection to 100B pages: measured engine ratios, simulated queue, analytical disk. It assumes storage that
+reads like jobs 1–2's; on job 3's storage stack the same engine reads 2.07× the bytes and no row passes.
+
+**Not met:** 100 q/s under $30,000 (50+12 at $29,670.75 needs ≤ 2.377 MB first-wave reads per shard request; D reads
+3.597, a 33.9% gap) and the 75 q/s / $28,500 milestone (48+10 at $28,334.43 needs ≤ 3.098 MB; 13.9% gap). The binding
+resource at both is the hottest index host's disk, in sustained windows. Lazy opening (Ld) cut D's reads by ~4%; it
+passes the systems gates against B on one job but not its own registered mechanism gate, and was not confirmed.
+
+LADDER_SUMMARY
+
 ## A1 · D replicated (measured, job 2)
 
 Fresh standard runner (AMD EPYC 9V45, job 1 ran on a 9V74), source 03fb4cb, BD DB BD DB BD measure and BD DB load,
