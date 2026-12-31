@@ -1,0 +1,19 @@
+{
+ "round": "28H",
+ "attempts": [
+  {
+   "utc": "2026-12-31T02:41Z",
+   "what": "first-hour inventory",
+   "result": "HEAD c25ea82 = upstream, tree clean, CI success; D: 6.68 GB free; VHDX 133.638 GB; C: scratch 2,055 MB of 3,072 (1,779 MB rebuildable Rust target)"
+  },
+  {
+   "utc": "2026-12-31",
+   "what": "E71 analytic regression arithmetic before registration",
+   "result": "W 2839.063 MB, lambda W 343.527 GB/s, H_min 59/60/58, f_max(50,100) 2.508, G_min(100) 9, relaxed cheapest 58+9 $31,704.15",
+   "file": "runs/phase28h/e71-analytic.json"
+  }
+ ],
+ "source_sha256_before_endpoints": {
+  "python/e71_grid.py": "237b4c84fcec55e09bc1af1b38884f95c3095cc464a7fecdc6edc5158d82996a"
+ }
+}

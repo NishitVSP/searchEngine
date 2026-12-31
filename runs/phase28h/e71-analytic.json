@@ -1,0 +1,129 @@
+{
+ "inputs": {
+  "f_MB": "2.937204736",
+  "r_MB": "0.9843580491",
+  "z_MB": "0.0033273695320745866",
+  "cache": "0.4",
+  "B_MB_s": 6000
+ },
+ "bill_checks": 63,
+ "routers": {
+  "50": 3,
+  "58": 3,
+  "60": 3,
+  "65": 3,
+  "75": 3,
+  "80": 3,
+  "85": 3,
+  "90": 3,
+  "95": 3,
+  "100": 3
+ },
+ "q100": {
+  "W_MB": 2839.062814497132,
+  "lambda": 121.0,
+  "lambdaW_GB_s": 343.526600554153,
+  "H_min_one_loss": 59,
+  "H_min_two_equal_banks": 60,
+  "first_wave_only_GB_s": 338.697889722368,
+  "H_min_first_only": 58,
+  "f_max_50": 2.507707623322739,
+  "bill_60_2": 30330.75,
+  "bill_58_4": 30198.75,
+  "relaxed_cheapest": {
+   "H": 58,
+   "G": 9,
+   "bill": 31704.15,
+   "under_30k": false
+  }
+ },
+ "gpu_mean_s": {
+  "trace": 0.06347306440621726,
+  "trace_n": 980,
+  "cohort": 0.06347306440621726,
+  "cohort_n": 980
+ },
+ "g_min": {
+  "50": {
+   "trace": 5,
+   "cohort": 5,
+   "lambda_E_trace": 3.8718569287792532,
+   "lambda_E_cohort": 3.8718569287792532
+  },
+  "58": {
+   "trace": 6,
+   "cohort": 6,
+   "lambda_E_trace": 4.481198347078939,
+   "lambda_E_cohort": 4.481198347078939
+  },
+  "60": {
+   "trace": 6,
+   "cohort": 6,
+   "lambda_E_trace": 4.63353370165386,
+   "lambda_E_cohort": 4.63353370165386
+  },
+  "65": {
+   "trace": 7,
+   "cohort": 7,
+   "lambda_E_trace": 5.0143720880911635,
+   "lambda_E_cohort": 5.0143720880911635
+  },
+  "75": {
+   "trace": 7,
+   "cohort": 7,
+   "lambda_E_trace": 5.776048860965771,
+   "lambda_E_cohort": 5.776048860965771
+  },
+  "80": {
+   "trace": 8,
+   "cohort": 8,
+   "lambda_E_trace": 6.156887247403074,
+   "lambda_E_cohort": 6.156887247403074
+  },
+  "85": {
+   "trace": 8,
+   "cohort": 8,
+   "lambda_E_trace": 6.537725633840378,
+   "lambda_E_cohort": 6.537725633840378
+  },
+  "90": {
+   "trace": 8,
+   "cohort": 8,
+   "lambda_E_trace": 6.918564020277682,
+   "lambda_E_cohort": 6.918564020277682
+  },
+  "95": {
+   "trace": 9,
+   "cohort": 9,
+   "lambda_E_trace": 7.299402406714985,
+   "lambda_E_cohort": 7.299402406714985
+  },
+  "100": {
+   "trace": 9,
+   "cohort": 9,
+   "lambda_E_trace": 7.680240793152289,
+   "lambda_E_cohort": 7.680240793152289
+  }
+ },
+ "q100_50_12_one_at_a_time": {
+  "f_needed_MB_perfect_balance": 2.507707623322739,
+  "byte_reduction_first_wave": 0.14622648105292335,
+  "bandwidth_needed_MB_s_perfect": 7010.746950084755,
+  "hosts_needed_perfect": 59,
+  "cache_needed": 0.4872235025960941,
+  "identical_fraction_removable_needed": 0.14622648105292335,
+  "contact_equivalent_note": "fraction of identical first-wave shard requests that would have to be removed under perfect balancing; no routing method is claimed to achieve it"
+ },
+ "envelope": {
+  "pairs": 227,
+  "best": {
+   "H": 54,
+   "G": 8,
+   "bill": 29934.75,
+   "q_disk_bound": 92.50732776328915,
+   "q_gpu_bound": 91.06916716673629,
+   "q_bound": 91.06916716673629
+  },
+  "note": "relaxed: perfect balancing, strict mean stability; not a feasibility claim"
+ }
+}
