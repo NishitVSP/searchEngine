@@ -36,3 +36,4 @@ jobs:
       - run: python -B python/e61_results.py --bootstrap
       - run: python -B -O python/test_e63.py && python -B scripts/reproduce_28c.py --bootstrap   # 28C exact merge, DP, published results
       - run: python -B -O python/test_e65.py && python -B -O python/test_e66.py && python -B -O python/test_e67.py && python -B -O python/test_e68.py && python -B -O python/test_e69.py && python -B -O python/test_e28f.py && python -B python/e70_admit.py test   # 28D-28F accounting, E66 rows, E67 counters, E69 storage, E70 counts
+      - run: python -B python/test_e28h.py && python -B python/test_e72.py /tmp/e72b && rustc --edition 2021 -O scripts/e73_kernel.rs -o /tmp/e73k && python -B python/e73_replay.py test /tmp/e73k /tmp/t73.json && python -B python/e28h_audit.py --check && python -B docs/reviewer/e72_example.py   # 28H validators, E72 oracle suite (Rust debug and release), E73 kernel suite, band audit

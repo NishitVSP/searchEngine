@@ -2,9 +2,9 @@
 
 **A Rust web search engine, measured on 104.9 million pages.**
 
-**Reviewers, start here: [docs/REVIEWER-100B.md](docs/REVIEWER-100B.md)** — the one-command check, the verified points (58 q/s on 46+8 at $26,998.11 and 65 q/s on 50+12 at $29,670.75 per 30 days, projected), the storage limits that bind them, and what failed.
+**Reviewers, start here: [docs/REVIEWER-100B.md](docs/REVIEWER-100B.md)**: the one-command check, what was measured, and what the model implies under each named storage input. The original goal, 50 q/s on 46+8 at $26,998.11 per 30 days (projected), passes the legacy checks (CPU queue replay, static disk at 6 GB/s, burst test) but **fails a stricter 28H test** that queues each host's disk reads at 6 GB/s (p99 1.03–1.74 s). So do 65 q/s on 50+12 ($29,670.75) and 75–80 q/s on the one-VM 32 KiB-readahead input. 100 q/s is excluded below $30,000 by a conservation bound (≥ 58 hosts and 9 judges, $31,704). The technical write-up is [docs/MANUSCRIPT-28H.md](docs/MANUSCRIPT-28H.md).
 
-I built the index, query processor and retrieval experiments. I measured one 104.9M-page web shard, and evaluated relevance separately on up to 138.4M benchmark passages (judged subsets, not every passage). At 100 billion pages, my model projects **$26,697/month at 50 average queries/s, about $206 per million requests**. It assumes two replicas, 40% cache hits and projected production hardware. The 100B fleet has not been deployed.
+I built the index, query processor and retrieval experiments. I measured one 104.9M-page web shard, and evaluated relevance separately on up to 138.4M benchmark passages (judged subsets, not every passage). At 100 billion pages, the cost model's quote is **$26,697/month at 50 average queries/s, about $206 per million requests** (two replicas, 40% cache hits, projected production hardware). The fleet replay bills 46+8 at $26,998.11. Whether a real host's disk sustains that load under bursts is the open question; the 100B fleet has not been deployed.
 
 Run the local check below. It searches a small generated corpus, traces each result to its source offsets, applies an update and rolls it back, and reproduces the cost calculation from saved measurements:
 

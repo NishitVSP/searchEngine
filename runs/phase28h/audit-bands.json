@@ -1,0 +1,135 @@
+{
+ "50 on 46+8": {
+  "q": 50,
+  "hosts": 46,
+  "billed": 8,
+  "cells": 4100,
+  "pass": 4100,
+  "states": 20,
+  "cells_per_state": [
+   205
+  ],
+  "active_values": [
+   7,
+   8
+  ],
+  "active_from_label_matches_gpu_ratio": true,
+  "unique_keys": true,
+  "workers_fixed_all_centre": true,
+  "workers_centre": 45,
+  "bill": 26998.11,
+  "bill_formula": 26998.11,
+  "recorded_pass_all": true,
+  "recorded_cells": 4100,
+  "ok": true
+ },
+ "58 on 46+8": {
+  "q": 58,
+  "hosts": 46,
+  "billed": 8,
+  "cells": 4100,
+  "pass": 4100,
+  "states": 20,
+  "cells_per_state": [
+   205
+  ],
+  "active_values": [
+   7,
+   8
+  ],
+  "active_from_label_matches_gpu_ratio": true,
+  "unique_keys": true,
+  "workers_fixed_all_centre": true,
+  "workers_centre": 45,
+  "bill": 26998.11,
+  "bill_formula": 26998.11,
+  "recorded_pass_all": true,
+  "recorded_cells": 4100,
+  "ok": true
+ },
+ "60 on 48+10": {
+  "q": 60,
+  "hosts": 48,
+  "billed": 10,
+  "cells": 3280,
+  "pass": 3280,
+  "states": 16,
+  "cells_per_state": [
+   205
+  ],
+  "active_values": [
+   9,
+   10
+  ],
+  "active_from_label_matches_gpu_ratio": true,
+  "unique_keys": true,
+  "workers_fixed_all_centre": true,
+  "workers_centre": 45,
+  "bill": 28334.43,
+  "bill_formula": 28334.43,
+  "recorded_pass_all": true,
+  "recorded_cells": 3280,
+  "ok": true
+ },
+ "65 on 50+12": {
+  "q": 65,
+  "hosts": 50,
+  "billed": 12,
+  "cells": 4100,
+  "pass": 4100,
+  "states": 20,
+  "cells_per_state": [
+   205
+  ],
+  "active_values": [
+   11,
+   12
+  ],
+  "active_from_label_matches_gpu_ratio": true,
+  "unique_keys": true,
+  "workers_fixed_all_centre": true,
+  "workers_centre": 45,
+  "bill": 29670.75,
+  "bill_formula": 29670.75,
+  "recorded_pass_all": true,
+  "recorded_cells": 4100,
+  "ok": true
+ },
+ "75 on 48+10 (32 KiB)": {
+  "q": 75,
+  "hosts": 48,
+  "billed": 10,
+  "cells": 3280,
+  "pass": 3280,
+  "states": 16,
+  "cells_per_state": [
+   205
+  ],
+  "active_values": [
+   9,
+   10
+  ],
+  "active_from_label_matches_gpu_ratio": true,
+  "unique_keys": true,
+  "workers_fixed_all_centre": true,
+  "workers_centre": 44,
+  "bill": 28334.43,
+  "bill_formula": 28334.43,
+  "recorded_pass_all": true,
+  "recorded_cells": 3280,
+  "ok": true
+ },
+ "routers": {
+  "50": 3,
+  "58": 3,
+  "60": 3,
+  "65": 3,
+  "75": 3,
+  "80": 3,
+  "85": 3,
+  "90": 3,
+  "95": 3,
+  "100": 3
+ },
+ "all_ok": true
+}

@@ -1,0 +1,571 @@
+{
+ "round": "28H",
+ "values": {
+  "grid.static_highest_q": 85,
+  "grid.q80_50_12.worst_gbps": 5.923926785955001,
+  "grid.screen_highest_q": 80,
+  "grid.q80_52_10.judge_pass": 1,
+  "bound.ref_errors": 0,
+  "bound.primary.max_levels": 14,
+  "bound.primary.median_gain_parents": 153,
+  "bound.primary.excluding_seeds": 0,
+  "bound.primary.longest_s": 41.01225716688873,
+  "bound.control100.excluding_seeds": 5,
+  "coupled.regression_errors": 0,
+  "coupled.primary.median_p99_s": 4.601678985912258,
+  "coupled.primary.median_delta_s": 3.9104596809995655,
+  "coupled.primary.max_judge_s": 0.5423202819220023,
+  "coupled.primary.failed_seeds": 5,
+  "coupled.primary.positive_corr_delta_s": 0.13487565724312844,
+  "coupled.primary.random_ev_delta_s": -0.0009992456735972155,
+  "coupled.primary.at4500_failed": 5,
+  "coupled.orig50.screen_worst_s": 1.742806640048343,
+  "coupled.orig50.screen_pass": 0
+ },
+ "forecasts": [
+  {
+   "id": "H01",
+   "path": "grid.static_highest_q",
+   "lo": 80,
+   "hi": 85,
+   "unit": "q/s",
+   "def": "highest q on the fixed grid with price, placement, CPU and static disk only (treatment_d32)",
+   "value": 85,
+   "status": "held"
+  },
+  {
+   "id": "H02",
+   "path": "grid.screen_highest_q",
+   "lo": 75,
+   "hi": 80,
+   "unit": "q/s",
+   "def": "highest q passing all new E71 screens incl. the 75 control; 0 only if the evaluation completed with none",
+   "value": 80,
+   "status": "held"
+  },
+  {
+   "id": "H03",
+   "path": "grid.q80_50_12.worst_gbps",
+   "lo": 5.7,
+   "hi": 6.1,
+   "unit": "GB/s",
+   "def": "80, 50+12, treatment_d32, upper tick, maximum static C0 owner GB/s over healthy and every single loss",
+   "value": 5.923926785955001,
+   "status": "held"
+  },
+  {
+   "id": "H04",
+   "path": "grid.q80_52_10.judge_pass",
+   "lo": 0,
+   "hi": 0,
+   "unit": "flag",
+   "def": "standalone guard at 80 with 10 billed; untriggered if 52+10 at 80 fails the cheap or static checks",
+   "value": 1,
+   "status": "missed"
+  },
+  {
+   "id": "H05",
+   "path": "bound.ref_errors",
+   "lo": 0,
+   "hi": 0,
+   "unit": "count",
+   "def": "integer differences over the complete toy suite",
+   "value": 0,
+   "status": "held"
+  },
+  {
+   "id": "H06",
+   "path": "bound.primary.max_levels",
+   "lo": 3,
+   "hi": 28,
+   "unit": "count",
+   "def": "max distinct positive work levels of one host in any primary seed",
+   "value": 14,
+   "status": "held"
+  },
+  {
+   "id": "H07",
+   "path": "bound.primary.median_gain_parents",
+   "lo": 1,
+   "hi": 350,
+   "unit": "parents",
+   "def": "median over primary seeds of E72 - matched E56 certified late counts",
+   "value": 153,
+   "status": "held"
+  },
+  {
+   "id": "H08",
+   "path": "bound.primary.excluding_seeds",
+   "lo": 0,
+   "hi": 1,
+   "unit": "seeds",
+   "def": "primary seeds with E72 > allowed (75 treatment_d32 upper, C0 lost 0 = worst, scored suffix)",
+   "value": 0,
+   "status": "held"
+  },
+  {
+   "id": "H09",
+   "path": "bound.primary.longest_s",
+   "lo": 1,
+   "hi": 300,
+   "unit": "s",
+   "def": "longest selected interval, first to last release, in any recorded primary witness; 0 when none",
+   "value": 41.01225716688873,
+   "status": "held"
+  },
+  {
+   "id": "H10",
+   "path": "bound.control100.excluding_seeds",
+   "lo": 5,
+   "hi": 5,
+   "unit": "seeds",
+   "def": "100 treatment_d32 on 50+12 upper, worst loss, scored suffix",
+   "value": 5,
+   "status": "held"
+  },
+  {
+   "id": "H11",
+   "path": "coupled.regression_errors",
+   "lo": 0,
+   "hi": 0,
+   "unit": "count",
+   "def": "zero-disk regression differences above tolerance",
+   "value": 0,
+   "status": "held"
+  },
+  {
+   "id": "H12",
+   "path": "coupled.primary.median_p99_s",
+   "lo": 0.55,
+   "hi": 2.5,
+   "unit": "s",
+   "def": "median of five primary coupled total p99",
+   "value": 4.601678985912258,
+   "status": "missed"
+  },
+  {
+   "id": "H13",
+   "path": "coupled.primary.median_delta_s",
+   "lo": 0.03,
+   "hi": 1.5,
+   "unit": "s",
+   "def": "median paired coupled - CPU-only total p99",
+   "value": 3.9104596809995655,
+   "status": "missed"
+  },
+  {
+   "id": "H14",
+   "path": "coupled.primary.max_judge_s",
+   "lo": 0.12,
+   "hi": 0.4,
+   "unit": "s",
+   "def": "max judge-stage p99 over the five primary coupled cells",
+   "value": 0.5423202819220023,
+   "status": "missed"
+  },
+  {
+   "id": "H15",
+   "path": "coupled.primary.failed_seeds",
+   "lo": 0,
+   "hi": 3,
+   "unit": "seeds",
+   "def": "primary seeds failing any coupled gate",
+   "value": 5,
+   "status": "missed"
+  },
+  {
+   "id": "H16",
+   "path": "coupled.orig50.screen_worst_s",
+   "lo": 0.25,
+   "hi": 0.9,
+   "unit": "s",
+   "def": "max total p99 over the 120 mandatory 50 historical_jobs12 coupled screen cells",
+   "value": 1.742806640048343,
+   "status": "missed"
+  },
+  {
+   "id": "H17",
+   "path": "coupled.orig50.screen_pass",
+   "lo": 1,
+   "hi": 1,
+   "unit": "flag",
+   "def": "all 120 mandatory 50 historical_jobs12 coupled screen cells pass",
+   "value": 0,
+   "status": "missed"
+  },
+  {
+   "id": "H18",
+   "path": "coupled.primary.positive_corr_delta_s",
+   "lo": -0.05,
+   "hi": 0.55,
+   "unit": "s",
+   "def": "median paired total p99 change, correlated f minus constant f",
+   "value": 0.13487565724312844,
+   "status": "held"
+  },
+  {
+   "id": "H19",
+   "path": "coupled.primary.random_ev_delta_s",
+   "lo": -0.15,
+   "hi": 0.15,
+   "unit": "s",
+   "def": "median paired total p99 change, sampled minus fractional evidence",
+   "value": -0.0009992456735972155,
+   "status": "held"
+  },
+  {
+   "id": "H20",
+   "path": "coupled.primary.at4500_failed",
+   "lo": 5,
+   "hi": 5,
+   "unit": "seeds",
+   "def": "primary seeds failing under 4500 MB/s",
+   "value": 5,
+   "status": "held"
+  }
+ ],
+ "tally": {
+  "evaluated": 20,
+  "held": 13,
+  "missed": 7,
+  "untriggered": 0,
+  "blocked": 0
+ },
+ "e72": {
+  "verification": true,
+  "dominance_violations": 0,
+  "tightening": true,
+  "new_exclusions": 0,
+  "archived_vs_matched_all_differences": 0,
+  "primary": [
+   {
+    "seed": 49101,
+    "N": 146079,
+    "allowed": 1460,
+    "e56_matched": 115,
+    "e72": 215,
+    "witnesses": 15,
+    "longest_s": 25.724302229240152,
+    "kernel_ms": 612.044,
+    "e56_ms": 237.41865158081055,
+    "e72_all": 227,
+    "e72_first_only": 124,
+    "e72_aggregate": 95
+   },
+   {
+    "seed": 49102,
+    "N": 146711,
+    "allowed": 1467,
+    "e56_matched": 76,
+    "e72": 191,
+    "witnesses": 11,
+    "longest_s": 41.01225716688873,
+    "kernel_ms": 560.651,
+    "e56_ms": 248.35896492004395,
+    "e72_all": 219,
+    "e72_first_only": 87,
+    "e72_aggregate": 64
+   },
+   {
+    "seed": 49103,
+    "N": 148012,
+    "allowed": 1480,
+    "e56_matched": 121,
+    "e72": 316,
+    "witnesses": 16,
+    "longest_s": 30.510920645716624,
+    "kernel_ms": 585.406,
+    "e56_ms": 290.7443046569824,
+    "e72_all": 366,
+    "e72_first_only": 161,
+    "e72_aggregate": 94
+   },
+   {
+    "seed": 49104,
+    "N": 147350,
+    "allowed": 1473,
+    "e56_matched": 47,
+    "e72": 200,
+    "witnesses": 15,
+    "longest_s": 33.66726975592326,
+    "kernel_ms": 613.544,
+    "e56_ms": 254.50539588928223,
+    "e72_all": 230,
+    "e72_first_only": 99,
+    "e72_aggregate": 73
+   },
+   {
+    "seed": 49105,
+    "N": 146863,
+    "allowed": 1468,
+    "e56_matched": 219,
+    "e72": 406,
+    "witnesses": 14,
+    "longest_s": 25.010579045924942,
+    "kernel_ms": 604.356,
+    "e56_ms": 270.60699462890625,
+    "e72_all": 418,
+    "e72_first_only": 274,
+    "e72_aggregate": 248
+   }
+  ],
+  "bound_le_coupled_late": true,
+  "screen_new_exclusions": [
+   {
+    "H_q": "52 85",
+    "tick": "upper",
+    "lost": 10,
+    "seed": 49105,
+    "e72": 1673,
+    "allowed": 1664,
+    "e56_matched": 1121,
+    "archived_e56": 1170,
+    "archived_limit": 1849
+   },
+   {
+    "H_q": "46 75",
+    "tick": "upper",
+    "lost": 0,
+    "seed": 49105,
+    "e72": 1494,
+    "allowed": 1468,
+    "e56_matched": 978,
+    "archived_e56": 1019,
+    "archived_limit": 1631
+   }
+  ]
+ },
+ "e73_bandwidth": {
+  "bw4500": 0,
+  "coupled": 0,
+  "bw7500": 0,
+  "bw9000": 5
+ },
+ "e73_bandwidth_smallest_passing_MB_s": 9000,
+ "e71": {
+  "frozen": [
+   80,
+   50,
+   10
+  ],
+  "alternate": [
+   75,
+   48,
+   10
+  ],
+  "h04": {
+   "triggered": true,
+   "pass": true,
+   "first_fail": null,
+   "cells": 235,
+   "max_p99_ms": 201.88343214430012
+  },
+  "unscreened": [
+   [
+    85,
+    54,
+    8
+   ],
+   [
+    80,
+    52,
+    8
+   ],
+   [
+    80,
+    50,
+    11
+   ],
+   [
+    80,
+    52,
+    9
+   ],
+   [
+    80,
+    50,
+    12
+   ],
+   [
+    80,
+    52,
+    10
+   ],
+   [
+    80,
+    54,
+    8
+   ],
+   [
+    80,
+    50,
+    13
+   ]
+  ],
+  "pairs": {
+   "85 52+8": {
+    "bill": 29200.59,
+    "pass": false,
+    "failed_at": "bounds"
+   },
+   "85 52+9": {
+    "bill": 29501.67,
+    "pass": false,
+    "failed_at": "bounds"
+   },
+   "85 52+10": {
+    "bill": 29802.75,
+    "pass": false,
+    "failed_at": "bounds"
+   },
+   "80 50+8": {
+    "bill": 28466.43,
+    "pass": false,
+    "failed_at": "guard"
+   },
+   "80 50+9": {
+    "bill": 28767.51,
+    "pass": false,
+    "failed_at": "guard"
+   },
+   "80 50+10": {
+    "bill": 29068.59,
+    "pass": true,
+    "failed_at": null
+   },
+   "75 46+8": {
+    "bill": 26998.11,
+    "pass": false,
+    "failed_at": "bounds"
+   },
+   "75 46+9": {
+    "bill": 27299.19,
+    "pass": false,
+    "failed_at": "bounds"
+   },
+   "75 46+10": {
+    "bill": 27600.27,
+    "pass": false,
+    "failed_at": "bounds"
+   },
+   "75 48+10": {
+    "bill": 28334.43,
+    "pass": true,
+    "failed_at": null
+   }
+  },
+  "confirm": {
+   "pass_all": true,
+   "cells": 4100,
+   "states": 20,
+   "worst_total_s": 0.8076983458161635,
+   "worst_judge_s": 0.21251781882847354,
+   "max_util": 0.7976438834567422,
+   "complete": true
+  }
+ },
+ "e73": {
+  "screens": {
+   "orig50_hist coupled": {
+    "cells": 120,
+    "pass": 0,
+    "worst_p99_s": 1.742806640048343,
+    "worst_judge_s": 0.4161632152947732,
+    "max_disk_util": 0.8170348457774215,
+    "max_cpu_util": 0.5383226634098156
+   },
+   "orig50_hist cpu": {
+    "cells": 120,
+    "pass": 120,
+    "worst_p99_s": 0.38434388670316366,
+    "worst_judge_s": 0.16474825841555685,
+    "max_disk_util": 0.0,
+    "max_cpu_util": 0.5383226634098156
+   },
+   "orig50_hist new_disk_failures": 120,
+   "orig50_d128 coupled": {
+    "cells": 120,
+    "pass": 0,
+    "worst_p99_s": 2.9719117533853137,
+    "worst_judge_s": 0.4807037331609081,
+    "max_disk_util": 0.870216288179839,
+    "max_cpu_util": 0.5383226634098156
+   },
+   "orig50_d128 cpu": {
+    "cells": 120,
+    "pass": 120,
+    "worst_p99_s": 0.38434388670316366,
+    "worst_judge_s": 0.16474825841555685,
+    "max_disk_util": 0.0,
+    "max_cpu_util": 0.5383226634098156
+   },
+   "orig50_d128 new_disk_failures": 120,
+   "q65_hist coupled": {
+    "cells": 120,
+    "pass": 0,
+    "worst_p99_s": 11.430640286581138,
+    "worst_judge_s": 0.3264292658050181,
+    "max_disk_util": 0.9877269186989672,
+    "max_cpu_util": 0.6495800547525032
+   },
+   "q65_hist cpu": {
+    "cells": 120,
+    "pass": 120,
+    "worst_p99_s": 0.4528742735990363,
+    "worst_judge_s": 0.11156652560384828,
+    "max_disk_util": 0.0,
+    "max_cpu_util": 0.649580054752502
+   },
+   "q65_hist new_disk_failures": 120,
+   "q75_d32 coupled": {
+    "cells": 120,
+    "pass": 0,
+    "worst_p99_s": 5.962509998759742,
+    "worst_judge_s": 0.5447071047370855,
+    "max_disk_util": 0.9526958815775082,
+    "max_cpu_util": 0.7664009080257549
+   },
+   "q75_d32 cpu": {
+    "cells": 120,
+    "pass": 120,
+    "worst_p99_s": 0.7334603000387006,
+    "worst_judge_s": 0.19184063859802336,
+    "max_disk_util": 0.0,
+    "max_cpu_util": 0.7664009080257548
+   },
+   "q75_d32 new_disk_failures": 120,
+   "winner_80_50_10 coupled": {
+    "cells": 120,
+    "pass": 0,
+    "worst_p99_s": 12.188592322455179,
+    "worst_judge_s": 0.6331072090670204,
+    "max_disk_util": 0.9921345184512598,
+    "max_cpu_util": 0.7979380105356974
+   },
+   "winner_80_50_10 cpu": {
+    "cells": 120,
+    "pass": 120,
+    "worst_p99_s": 0.8346081441367232,
+    "worst_judge_s": 0.21966004863878652,
+    "max_disk_util": 0.0,
+    "max_cpu_util": 0.797938010535697
+   },
+   "winner_80_50_10 new_disk_failures": 120
+  },
+  "bands": "untriggered: no point passed its 120 mandatory coupled screen cells (the registered band condition)",
+  "evidence_omitted_p99_s": {
+   "49101": 3.320702467445699,
+   "49102": 2.7490833542581186,
+   "49103": 3.044932491699342,
+   "49104": 2.5653678906970185,
+   "49105": 3.952555970930689
+  },
+  "evidence_omitted_judge_s": {
+   "49101": 0.2032002263213144,
+   "49102": 0.20548161127646836,
+   "49103": 0.2030400552092999,
+   "49104": 0.19839533657057018,
+   "49105": 0.20099229757784087
+  }
+ }
+}

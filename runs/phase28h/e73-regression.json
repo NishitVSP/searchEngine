@@ -1,0 +1,830 @@
+{
+ "cells": 48,
+ "regression_errors": 0,
+ "rows": [
+  {
+   "label": "50 46+8 historical 59.0 lost None",
+   "active": 8,
+   "diff": {
+    "p99_s": 0.0,
+    "judge_s": 0.0,
+    "util": 0.0,
+    "rho_c": 0.0,
+    "rho_g": 0.0
+   },
+   "done_max_s": 0.0,
+   "order_equal": true,
+   "busy_max": 0.0,
+   "p99_ms": 308.61464348299705,
+   "passes": true,
+   "errors": []
+  },
+  {
+   "label": "50 46+8 historical 59.0 lost None",
+   "active": 7,
+   "diff": {
+    "p99_s": 0.0,
+    "judge_s": 0.0,
+    "util": 0.0,
+    "rho_c": 0.0,
+    "rho_g": 0.0
+   },
+   "done_max_s": 0.0,
+   "order_equal": true,
+   "busy_max": 0.0,
+   "p99_ms": 318.3477974995981,
+   "passes": true,
+   "errors": []
+  },
+  {
+   "label": "50 46+8 historical 59.0 lost 0",
+   "active": 8,
+   "diff": {
+    "p99_s": 0.0,
+    "judge_s": 0.0,
+    "util": 0.0,
+    "rho_c": 0.0,
+    "rho_g": 0.0
+   },
+   "done_max_s": 0.0,
+   "order_equal": true,
+   "busy_max": 0.0,
+   "p99_ms": 327.49259878517023,
+   "passes": true,
+   "errors": []
+  },
+  {
+   "label": "50 46+8 historical 59.0 lost 0",
+   "active": 7,
+   "diff": {
+    "p99_s": 0.0,
+    "judge_s": 0.0,
+    "util": 0.0,
+    "rho_c": 0.0,
+    "rho_g": 0.0
+   },
+   "done_max_s": 0.0,
+   "order_equal": true,
+   "busy_max": 0.0,
+   "p99_ms": 339.10829172566537,
+   "passes": true,
+   "errors": []
+  },
+  {
+   "label": "50 46+8 matched 59.0 lost None",
+   "active": 8,
+   "diff": {
+    "p99_s": 0.0,
+    "judge_s": 0.0,
+    "util": 0.0,
+    "rho_c": 0.0,
+    "rho_g": 0.0
+   },
+   "done_max_s": 0.0,
+   "order_equal": true,
+   "busy_max": 0.0,
+   "p99_ms": 252.63614966092973,
+   "passes": true,
+   "errors": []
+  },
+  {
+   "label": "50 46+8 matched 59.0 lost None",
+   "active": 7,
+   "diff": {
+    "p99_s": 0.0,
+    "judge_s": 0.0,
+    "util": 0.0,
+    "rho_c": 0.0,
+    "rho_g": 0.0
+   },
+   "done_max_s": 0.0,
+   "order_equal": true,
+   "busy_max": 0.0,
+   "p99_ms": 261.60995910515794,
+   "passes": true,
+   "errors": []
+  },
+  {
+   "label": "50 46+8 matched 59.0 lost 0",
+   "active": 8,
+   "diff": {
+    "p99_s": 0.0,
+    "judge_s": 0.0,
+    "util": 0.0,
+    "rho_c": 0.0,
+    "rho_g": 0.0
+   },
+   "done_max_s": 0.0,
+   "order_equal": true,
+   "busy_max": 0.0,
+   "p99_ms": 267.2057440699973,
+   "passes": true,
+   "errors": []
+  },
+  {
+   "label": "50 46+8 matched 59.0 lost 0",
+   "active": 7,
+   "diff": {
+    "p99_s": 0.0,
+    "judge_s": 0.0,
+    "util": 0.0,
+    "rho_c": 0.0,
+    "rho_g": 0.0
+   },
+   "done_max_s": 0.0,
+   "order_equal": true,
+   "busy_max": 0.0,
+   "p99_ms": 278.8345568683326,
+   "passes": true,
+   "errors": []
+  },
+  {
+   "label": "50 46+8 historical 60.0 lost None",
+   "active": 8,
+   "diff": {
+    "p99_s": 0.0,
+    "judge_s": 0.0,
+    "util": 0.0,
+    "rho_c": 0.0,
+    "rho_g": 0.0
+   },
+   "done_max_s": 0.0,
+   "order_equal": true,
+   "busy_max": 0.0,
+   "p99_ms": 314.5078544673652,
+   "passes": true,
+   "errors": []
+  },
+  {
+   "label": "50 46+8 historical 60.0 lost None",
+   "active": 7,
+   "diff": {
+    "p99_s": 0.0,
+    "judge_s": 0.0,
+    "util": 0.0,
+    "rho_c": 0.0,
+    "rho_g": 0.0
+   },
+   "done_max_s": 0.0,
+   "order_equal": true,
+   "busy_max": 0.0,
+   "p99_ms": 325.10878853759095,
+   "passes": true,
+   "errors": []
+  },
+  {
+   "label": "50 46+8 historical 60.0 lost 0",
+   "active": 8,
+   "diff": {
+    "p99_s": 0.0,
+    "judge_s": 0.0,
+    "util": 0.0,
+    "rho_c": 0.0,
+    "rho_g": 0.0
+   },
+   "done_max_s": 0.0,
+   "order_equal": true,
+   "busy_max": 0.0,
+   "p99_ms": 334.1773247012725,
+   "passes": true,
+   "errors": []
+  },
+  {
+   "label": "50 46+8 historical 60.0 lost 0",
+   "active": 7,
+   "diff": {
+    "p99_s": 0.0,
+    "judge_s": 0.0,
+    "util": 0.0,
+    "rho_c": 0.0,
+    "rho_g": 0.0
+   },
+   "done_max_s": 0.0,
+   "order_equal": true,
+   "busy_max": 0.0,
+   "p99_ms": 346.0716863853577,
+   "passes": true,
+   "errors": []
+  },
+  {
+   "label": "50 46+8 matched 60.0 lost None",
+   "active": 8,
+   "diff": {
+    "p99_s": 0.0,
+    "judge_s": 0.0,
+    "util": 0.0,
+    "rho_c": 0.0,
+    "rho_g": 0.0
+   },
+   "done_max_s": 0.0,
+   "order_equal": true,
+   "busy_max": 0.0,
+   "p99_ms": 256.48976257025424,
+   "passes": true,
+   "errors": []
+  },
+  {
+   "label": "50 46+8 matched 60.0 lost None",
+   "active": 7,
+   "diff": {
+    "p99_s": 0.0,
+    "judge_s": 0.0,
+    "util": 0.0,
+    "rho_c": 0.0,
+    "rho_g": 0.0
+   },
+   "done_max_s": 0.0,
+   "order_equal": true,
+   "busy_max": 0.0,
+   "p99_ms": 266.81286734287823,
+   "passes": true,
+   "errors": []
+  },
+  {
+   "label": "50 46+8 matched 60.0 lost 0",
+   "active": 8,
+   "diff": {
+    "p99_s": 0.0,
+    "judge_s": 0.0,
+    "util": 0.0,
+    "rho_c": 0.0,
+    "rho_g": 0.0
+   },
+   "done_max_s": 0.0,
+   "order_equal": true,
+   "busy_max": 0.0,
+   "p99_ms": 271.72404933929784,
+   "passes": true,
+   "errors": []
+  },
+  {
+   "label": "50 46+8 matched 60.0 lost 0",
+   "active": 7,
+   "diff": {
+    "p99_s": 0.0,
+    "judge_s": 0.0,
+    "util": 0.0,
+    "rho_c": 0.0,
+    "rho_g": 0.0
+   },
+   "done_max_s": 0.0,
+   "order_equal": true,
+   "busy_max": 0.0,
+   "p99_ms": 285.2798799077618,
+   "passes": true,
+   "errors": []
+  },
+  {
+   "label": "50 46+8 historical 61.0 lost None",
+   "active": 8,
+   "diff": {
+    "p99_s": 0.0,
+    "judge_s": 0.0,
+    "util": 0.0,
+    "rho_c": 0.0,
+    "rho_g": 0.0
+   },
+   "done_max_s": 0.0,
+   "order_equal": true,
+   "busy_max": 0.0,
+   "p99_ms": 322.5690912379946,
+   "passes": true,
+   "errors": []
+  },
+  {
+   "label": "50 46+8 historical 61.0 lost None",
+   "active": 7,
+   "diff": {
+    "p99_s": 0.0,
+    "judge_s": 0.0,
+    "util": 0.0,
+    "rho_c": 0.0,
+    "rho_g": 0.0
+   },
+   "done_max_s": 0.0,
+   "order_equal": true,
+   "busy_max": 0.0,
+   "p99_ms": 334.4404745753309,
+   "passes": true,
+   "errors": []
+  },
+  {
+   "label": "50 46+8 historical 61.0 lost 0",
+   "active": 8,
+   "diff": {
+    "p99_s": 0.0,
+    "judge_s": 0.0,
+    "util": 0.0,
+    "rho_c": 0.0,
+    "rho_g": 0.0
+   },
+   "done_max_s": 0.0,
+   "order_equal": true,
+   "busy_max": 0.0,
+   "p99_ms": 343.19085102060853,
+   "passes": true,
+   "errors": []
+  },
+  {
+   "label": "50 46+8 historical 61.0 lost 0",
+   "active": 7,
+   "diff": {
+    "p99_s": 0.0,
+    "judge_s": 0.0,
+    "util": 0.0,
+    "rho_c": 0.0,
+    "rho_g": 0.0
+   },
+   "done_max_s": 0.0,
+   "order_equal": true,
+   "busy_max": 0.0,
+   "p99_ms": 355.0549585685303,
+   "passes": true,
+   "errors": []
+  },
+  {
+   "label": "50 46+8 matched 61.0 lost None",
+   "active": 8,
+   "diff": {
+    "p99_s": 0.0,
+    "judge_s": 0.0,
+    "util": 0.0,
+    "rho_c": 0.0,
+    "rho_g": 0.0
+   },
+   "done_max_s": 0.0,
+   "order_equal": true,
+   "busy_max": 0.0,
+   "p99_ms": 261.8615067290193,
+   "passes": true,
+   "errors": []
+  },
+  {
+   "label": "50 46+8 matched 61.0 lost None",
+   "active": 7,
+   "diff": {
+    "p99_s": 0.0,
+    "judge_s": 0.0,
+    "util": 0.0,
+    "rho_c": 0.0,
+    "rho_g": 0.0
+   },
+   "done_max_s": 0.0,
+   "order_equal": true,
+   "busy_max": 0.0,
+   "p99_ms": 273.2053249239925,
+   "passes": true,
+   "errors": []
+  },
+  {
+   "label": "50 46+8 matched 61.0 lost 0",
+   "active": 8,
+   "diff": {
+    "p99_s": 0.0,
+    "judge_s": 0.0,
+    "util": 0.0,
+    "rho_c": 0.0,
+    "rho_g": 0.0
+   },
+   "done_max_s": 0.0,
+   "order_equal": true,
+   "busy_max": 0.0,
+   "p99_ms": 276.8899207109712,
+   "passes": true,
+   "errors": []
+  },
+  {
+   "label": "50 46+8 matched 61.0 lost 0",
+   "active": 7,
+   "diff": {
+    "p99_s": 0.0,
+    "judge_s": 0.0,
+    "util": 0.0,
+    "rho_c": 0.0,
+    "rho_g": 0.0
+   },
+   "done_max_s": 0.0,
+   "order_equal": true,
+   "busy_max": 0.0,
+   "p99_ms": 292.0468009625665,
+   "passes": true,
+   "errors": []
+  },
+  {
+   "label": "75 48+10 historical 89.0 lost None",
+   "active": 10,
+   "diff": {
+    "p99_s": 0.0,
+    "judge_s": 0.0,
+    "util": 0.0,
+    "rho_c": 0.0,
+    "rho_g": 0.0
+   },
+   "done_max_s": 0.0,
+   "order_equal": true,
+   "busy_max": 0.0,
+   "p99_ms": 597.623320583125,
+   "passes": true,
+   "errors": []
+  },
+  {
+   "label": "75 48+10 historical 89.0 lost None",
+   "active": 9,
+   "diff": {
+    "p99_s": 0.0,
+    "judge_s": 0.0,
+    "util": 0.0,
+    "rho_c": 0.0,
+    "rho_g": 0.0
+   },
+   "done_max_s": 0.0,
+   "order_equal": true,
+   "busy_max": 0.0,
+   "p99_ms": 610.4796770151779,
+   "passes": true,
+   "errors": []
+  },
+  {
+   "label": "75 48+10 historical 89.0 lost 0",
+   "active": 10,
+   "diff": {
+    "p99_s": 0.0,
+    "judge_s": 0.0,
+    "util": 0.0,
+    "rho_c": 0.0,
+    "rho_g": 0.0
+   },
+   "done_max_s": 0.0,
+   "order_equal": true,
+   "busy_max": 0.0,
+   "p99_ms": 677.9592836958273,
+   "passes": true,
+   "errors": []
+  },
+  {
+   "label": "75 48+10 historical 89.0 lost 0",
+   "active": 9,
+   "diff": {
+    "p99_s": 0.0,
+    "judge_s": 0.0,
+    "util": 0.0,
+    "rho_c": 0.0,
+    "rho_g": 0.0
+   },
+   "done_max_s": 0.0,
+   "order_equal": true,
+   "busy_max": 0.0,
+   "p99_ms": 690.0631827709276,
+   "passes": true,
+   "errors": []
+  },
+  {
+   "label": "75 48+10 matched 89.0 lost None",
+   "active": 10,
+   "diff": {
+    "p99_s": 0.0,
+    "judge_s": 0.0,
+    "util": 0.0,
+    "rho_c": 0.0,
+    "rho_g": 0.0
+   },
+   "done_max_s": 0.0,
+   "order_equal": true,
+   "busy_max": 0.0,
+   "p99_ms": 401.1550036821063,
+   "passes": true,
+   "errors": []
+  },
+  {
+   "label": "75 48+10 matched 89.0 lost None",
+   "active": 9,
+   "diff": {
+    "p99_s": 0.0,
+    "judge_s": 0.0,
+    "util": 0.0,
+    "rho_c": 0.0,
+    "rho_g": 0.0
+   },
+   "done_max_s": 0.0,
+   "order_equal": true,
+   "busy_max": 0.0,
+   "p99_ms": 411.5819912047982,
+   "passes": true,
+   "errors": []
+  },
+  {
+   "label": "75 48+10 matched 89.0 lost 0",
+   "active": 10,
+   "diff": {
+    "p99_s": 0.0,
+    "judge_s": 0.0,
+    "util": 0.0,
+    "rho_c": 0.0,
+    "rho_g": 0.0
+   },
+   "done_max_s": 0.0,
+   "order_equal": true,
+   "busy_max": 0.0,
+   "p99_ms": 440.55795726831093,
+   "passes": true,
+   "errors": []
+  },
+  {
+   "label": "75 48+10 matched 89.0 lost 0",
+   "active": 9,
+   "diff": {
+    "p99_s": 0.0,
+    "judge_s": 0.0,
+    "util": 0.0,
+    "rho_c": 0.0,
+    "rho_g": 0.0
+   },
+   "done_max_s": 0.0,
+   "order_equal": true,
+   "busy_max": 0.0,
+   "p99_ms": 454.3279375101008,
+   "passes": true,
+   "errors": []
+  },
+  {
+   "label": "75 48+10 historical 90.0 lost None",
+   "active": 10,
+   "diff": {
+    "p99_s": 0.0,
+    "judge_s": 0.0,
+    "util": 0.0,
+    "rho_c": 0.0,
+    "rho_g": 0.0
+   },
+   "done_max_s": 0.0,
+   "order_equal": true,
+   "busy_max": 0.0,
+   "p99_ms": 614.0743965167417,
+   "passes": true,
+   "errors": []
+  },
+  {
+   "label": "75 48+10 historical 90.0 lost None",
+   "active": 9,
+   "diff": {
+    "p99_s": 0.0,
+    "judge_s": 0.0,
+    "util": 0.0,
+    "rho_c": 0.0,
+    "rho_g": 0.0
+   },
+   "done_max_s": 0.0,
+   "order_equal": true,
+   "busy_max": 0.0,
+   "p99_ms": 629.3400281731465,
+   "passes": true,
+   "errors": []
+  },
+  {
+   "label": "75 48+10 historical 90.0 lost 0",
+   "active": 10,
+   "diff": {
+    "p99_s": 0.0,
+    "judge_s": 0.0,
+    "util": 0.0,
+    "rho_c": 0.0,
+    "rho_g": 0.0
+   },
+   "done_max_s": 0.0,
+   "order_equal": true,
+   "busy_max": 0.0,
+   "p99_ms": 699.9634393116594,
+   "passes": true,
+   "errors": []
+  },
+  {
+   "label": "75 48+10 historical 90.0 lost 0",
+   "active": 9,
+   "diff": {
+    "p99_s": 0.0,
+    "judge_s": 0.0,
+    "util": 0.0,
+    "rho_c": 0.0,
+    "rho_g": 0.0
+   },
+   "done_max_s": 0.0,
+   "order_equal": true,
+   "busy_max": 0.0,
+   "p99_ms": 711.8842241309267,
+   "passes": true,
+   "errors": []
+  },
+  {
+   "label": "75 48+10 matched 90.0 lost None",
+   "active": 10,
+   "diff": {
+    "p99_s": 0.0,
+    "judge_s": 0.0,
+    "util": 0.0,
+    "rho_c": 0.0,
+    "rho_g": 0.0
+   },
+   "done_max_s": 0.0,
+   "order_equal": true,
+   "busy_max": 0.0,
+   "p99_ms": 411.1855922237737,
+   "passes": true,
+   "errors": []
+  },
+  {
+   "label": "75 48+10 matched 90.0 lost None",
+   "active": 9,
+   "diff": {
+    "p99_s": 0.0,
+    "judge_s": 0.0,
+    "util": 0.0,
+    "rho_c": 0.0,
+    "rho_g": 0.0
+   },
+   "done_max_s": 0.0,
+   "order_equal": true,
+   "busy_max": 0.0,
+   "p99_ms": 422.8625432846229,
+   "passes": true,
+   "errors": []
+  },
+  {
+   "label": "75 48+10 matched 90.0 lost 0",
+   "active": 10,
+   "diff": {
+    "p99_s": 0.0,
+    "judge_s": 0.0,
+    "util": 0.0,
+    "rho_c": 0.0,
+    "rho_g": 0.0
+   },
+   "done_max_s": 0.0,
+   "order_equal": true,
+   "busy_max": 0.0,
+   "p99_ms": 453.4893165082394,
+   "passes": true,
+   "errors": []
+  },
+  {
+   "label": "75 48+10 matched 90.0 lost 0",
+   "active": 9,
+   "diff": {
+    "p99_s": 0.0,
+    "judge_s": 0.0,
+    "util": 0.0,
+    "rho_c": 0.0,
+    "rho_g": 0.0
+   },
+   "done_max_s": 0.0,
+   "order_equal": true,
+   "busy_max": 0.0,
+   "p99_ms": 468.062655226845,
+   "passes": true,
+   "errors": []
+  },
+  {
+   "label": "75 48+10 historical 91.0 lost None",
+   "active": 10,
+   "diff": {
+    "p99_s": 0.0,
+    "judge_s": 0.0,
+    "util": 0.0,
+    "rho_c": 0.0,
+    "rho_g": 0.0
+   },
+   "done_max_s": 0.0,
+   "order_equal": true,
+   "busy_max": 0.0,
+   "p99_ms": 632.3695523778952,
+   "passes": true,
+   "errors": []
+  },
+  {
+   "label": "75 48+10 historical 91.0 lost None",
+   "active": 9,
+   "diff": {
+    "p99_s": 0.0,
+    "judge_s": 0.0,
+    "util": 0.0,
+    "rho_c": 0.0,
+    "rho_g": 0.0
+   },
+   "done_max_s": 0.0,
+   "order_equal": true,
+   "busy_max": 0.0,
+   "p99_ms": 648.1617022810156,
+   "passes": true,
+   "errors": []
+  },
+  {
+   "label": "75 48+10 historical 91.0 lost 0",
+   "active": 10,
+   "diff": {
+    "p99_s": 0.0,
+    "judge_s": 0.0,
+    "util": 0.0,
+    "rho_c": 0.0,
+    "rho_g": 0.0
+   },
+   "done_max_s": 0.0,
+   "order_equal": true,
+   "busy_max": 0.0,
+   "p99_ms": 721.3613957303551,
+   "passes": true,
+   "errors": []
+  },
+  {
+   "label": "75 48+10 historical 91.0 lost 0",
+   "active": 9,
+   "diff": {
+    "p99_s": 0.0,
+    "judge_s": 0.0,
+    "util": 0.0,
+    "rho_c": 0.0,
+    "rho_g": 0.0
+   },
+   "done_max_s": 0.0,
+   "order_equal": true,
+   "busy_max": 0.0,
+   "p99_ms": 733.4603000387006,
+   "passes": true,
+   "errors": []
+  },
+  {
+   "label": "75 48+10 matched 91.0 lost None",
+   "active": 10,
+   "diff": {
+    "p99_s": 0.0,
+    "judge_s": 0.0,
+    "util": 0.0,
+    "rho_c": 0.0,
+    "rho_g": 0.0
+   },
+   "done_max_s": 0.0,
+   "order_equal": true,
+   "busy_max": 0.0,
+   "p99_ms": 421.7958752390132,
+   "passes": true,
+   "errors": []
+  },
+  {
+   "label": "75 48+10 matched 91.0 lost None",
+   "active": 9,
+   "diff": {
+    "p99_s": 0.0,
+    "judge_s": 0.0,
+    "util": 0.0,
+    "rho_c": 0.0,
+    "rho_g": 0.0
+   },
+   "done_max_s": 0.0,
+   "order_equal": true,
+   "busy_max": 0.0,
+   "p99_ms": 433.2602211795802,
+   "passes": true,
+   "errors": []
+  },
+  {
+   "label": "75 48+10 matched 91.0 lost 0",
+   "active": 10,
+   "diff": {
+    "p99_s": 0.0,
+    "judge_s": 0.0,
+    "util": 0.0,
+    "rho_c": 0.0,
+    "rho_g": 0.0
+   },
+   "done_max_s": 0.0,
+   "order_equal": true,
+   "busy_max": 0.0,
+   "p99_ms": 466.2899203526649,
+   "passes": true,
+   "errors": []
+  },
+  {
+   "label": "75 48+10 matched 91.0 lost 0",
+   "active": 9,
+   "diff": {
+    "p99_s": 0.0,
+    "judge_s": 0.0,
+    "util": 0.0,
+    "rho_c": 0.0,
+    "rho_g": 0.0
+   },
+   "done_max_s": 0.0,
+   "order_equal": true,
+   "busy_max": 0.0,
+   "p99_ms": 481.8869325819435,
+   "passes": true,
+   "errors": []
+  }
+ ],
+ "max_diff": {
+  "p99_s": 0.0,
+  "judge_s": 0.0,
+  "util": 0.0,
+  "rho_c": 0.0,
+  "rho_g": 0.0
+ },
+ "max_done_s": 0.0
+}

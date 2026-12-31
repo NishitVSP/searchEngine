@@ -1,5 +1,5 @@
 {
- "generated_at_commit": "cb99cb919e13e4e18842aadafb46c233683c2d26",
+ "generated_at_commit": "0edf3f9f6333526ae5410aa07954248f2c7644bb",
  "note": "expected = the value at generation time; sha256 of the source file",
  "claims": [
   {
@@ -1933,6 +1933,357 @@
    "units": "s",
    "tolerance": 0,
    "description": "28F: worst integrated p99 at 75 q/s on the 32 KiB scenario"
+  },
+  {
+   "id": "e71-hmin100",
+   "file": "runs/phase28h/e71-analytic.json",
+   "sha256": "bd1e1f426d4e5f90bb56298cf46f34a98a7a842fada23949c811dc0d347dbf63",
+   "path": [
+    "q100",
+    "H_min_one_loss"
+   ],
+   "expected": 59,
+   "units": "hosts",
+   "tolerance": 0,
+   "description": "28H E71: perfect-balance index hosts needed at 100 q/s (one loss)"
+  },
+  {
+   "id": "e71-hmin100-first",
+   "file": "runs/phase28h/e71-analytic.json",
+   "sha256": "bd1e1f426d4e5f90bb56298cf46f34a98a7a842fada23949c811dc0d347dbf63",
+   "path": [
+    "q100",
+    "H_min_first_only"
+   ],
+   "expected": 58,
+   "units": "hosts",
+   "tolerance": 0,
+   "description": "28H E71: the same, first-wave reads only"
+  },
+  {
+   "id": "e71-gmin100",
+   "file": "runs/phase28h/e71-analytic.json",
+   "sha256": "bd1e1f426d4e5f90bb56298cf46f34a98a7a842fada23949c811dc0d347dbf63",
+   "path": [
+    "g_min",
+    "100",
+    "trace"
+   ],
+   "expected": 9,
+   "units": "judges",
+   "tolerance": 0,
+   "description": "28H E71: billed judges needed at 100 q/s (strict, one unavailable)"
+  },
+  {
+   "id": "e71-relaxed-bill100",
+   "file": "runs/phase28h/e71-analytic.json",
+   "sha256": "bd1e1f426d4e5f90bb56298cf46f34a98a7a842fada23949c811dc0d347dbf63",
+   "path": [
+    "q100",
+    "relaxed_cheapest",
+    "bill"
+   ],
+   "expected": 31704.15,
+   "units": "USD per 30 days",
+   "tolerance": 0,
+   "description": "28H E71: cheapest relaxed 100 q/s fleet (58+9)"
+  },
+  {
+   "id": "e71-static-highest",
+   "file": "runs/phase28h/e71-static.json",
+   "sha256": "4cb8254b20bd409aa6e2ca93b95b1b653f0c40fcdf29a6fa9b7417ce459da45c",
+   "path": [
+    "static_highest_q"
+   ],
+   "expected": 85,
+   "units": "q/s",
+   "tolerance": 0,
+   "description": "28H E71: highest q with price, placement, CPU and static disk"
+  },
+  {
+   "id": "e71-q80-50-12",
+   "file": "runs/phase28h/e71-static.json",
+   "sha256": "4cb8254b20bd409aa6e2ca93b95b1b653f0c40fcdf29a6fa9b7417ce459da45c",
+   "path": [
+    "q80_50_12_worst_GB_s"
+   ],
+   "expected": 5.923926785955001,
+   "units": "GB/s",
+   "tolerance": 1e-09,
+   "description": "28H E71: 80 q/s on 50+12, hottest owner at the upper tick"
+  },
+  {
+   "id": "e71-screen-highest",
+   "file": "runs/phase28h/e71-screen.json",
+   "sha256": "fa92e99d9e4c4d8b7839877ed0fc1f39dd34b8cebec01c277338dbd3cb1fac32",
+   "path": [
+    "screen_highest_q"
+   ],
+   "expected": 80,
+   "units": "q/s",
+   "tolerance": 0,
+   "description": "28H E71: highest q passing every screen (E56, E72, guard, E34 endpoints)"
+  },
+  {
+   "id": "e71-frozen",
+   "file": "runs/phase28h/e71-screen.json",
+   "sha256": "fa92e99d9e4c4d8b7839877ed0fc1f39dd34b8cebec01c277338dbd3cb1fac32",
+   "path": [
+    "frozen"
+   ],
+   "expected": [
+    80,
+    50,
+    10
+   ],
+   "units": "q, H, G",
+   "tolerance": 0,
+   "description": "28H E71: frozen pair"
+  },
+  {
+   "id": "e71-80-50-10-e34",
+   "file": "runs/phase28h/e71-screen.json",
+   "sha256": "fa92e99d9e4c4d8b7839877ed0fc1f39dd34b8cebec01c277338dbd3cb1fac32",
+   "path": [
+    "pairs",
+    "80 50+10",
+    "stages",
+    "e34",
+    "worst_p99_ms"
+   ],
+   "expected": 834.6081441367232,
+   "units": "ms",
+   "tolerance": 1e-09,
+   "description": "28H E71: worst p99 of the 300 E34 endpoint cells at 80 on 50+10"
+  },
+  {
+   "id": "e71-h04",
+   "file": "runs/phase28h/e71-screen.json",
+   "sha256": "fa92e99d9e4c4d8b7839877ed0fc1f39dd34b8cebec01c277338dbd3cb1fac32",
+   "path": [
+    "h04",
+    "pass"
+   ],
+   "expected": true,
+   "units": "bool",
+   "tolerance": 0,
+   "description": "28H E71: standalone judge guard at 80 q/s with 10 billed"
+  },
+  {
+   "id": "e72-ref-errors",
+   "file": "runs/phase28h/e72-tests.json",
+   "sha256": "52c86cff1b3556e993ee55530d1c789a59edfeaff4ff8ac5cd09fecccef323f5",
+   "path": [
+    "ref_errors"
+   ],
+   "expected": 0,
+   "units": "differences",
+   "tolerance": 0,
+   "description": "28H E72: toy suite differences (Python, numpy, Rust debug and release vs oracle)"
+  },
+  {
+   "id": "e72-relax",
+   "file": "runs/phase28h/e72-tests.json",
+   "sha256": "52c86cff1b3556e993ee55530d1c789a59edfeaff4ff8ac5cd09fecccef323f5",
+   "path": [
+    "toys",
+    "relaxation_violations"
+   ],
+   "expected": 0,
+   "units": "fixtures",
+   "tolerance": 0,
+   "description": "28H E72: bound above the preemptive-relaxation minimum"
+  },
+  {
+   "id": "e72-gain",
+   "file": "runs/phase28h/summary.json",
+   "sha256": "a15a046c57557021f1435d8fa0846c910832d6571c9a226c0dc26c46da124660",
+   "path": [
+    "values",
+    "bound.primary.median_gain_parents"
+   ],
+   "expected": 153,
+   "units": "parents",
+   "tolerance": 0,
+   "description": "28H E72: primary median gain over the matched E56"
+  },
+  {
+   "id": "e72-dominance",
+   "file": "runs/phase28h/summary.json",
+   "sha256": "a15a046c57557021f1435d8fa0846c910832d6571c9a226c0dc26c46da124660",
+   "path": [
+    "e72",
+    "dominance_violations"
+   ],
+   "expected": 0,
+   "units": "states",
+   "tolerance": 0,
+   "description": "28H E72: states where E72 < matched E56"
+  },
+  {
+   "id": "e72-screen-exclusions",
+   "file": "runs/phase28h/summary.json",
+   "sha256": "a15a046c57557021f1435d8fa0846c910832d6571c9a226c0dc26c46da124660",
+   "path": [
+    "e72",
+    "screen_new_exclusions"
+   ],
+   "expected": [
+    {
+     "H_q": "52 85",
+     "tick": "upper",
+     "lost": 10,
+     "seed": 49105,
+     "e72": 1673,
+     "allowed": 1664,
+     "e56_matched": 1121,
+     "archived_e56": 1170,
+     "archived_limit": 1849
+    },
+    {
+     "H_q": "46 75",
+     "tick": "upper",
+     "lost": 0,
+     "seed": 49105,
+     "e72": 1494,
+     "allowed": 1468,
+     "e56_matched": 978,
+     "archived_e56": 1019,
+     "archived_limit": 1631
+    }
+   ],
+   "units": "states",
+   "tolerance": 0,
+   "description": "28H E72: screen states excluded by E72 and not by E56"
+  },
+  {
+   "id": "e73-regression",
+   "file": "runs/phase28h/e73-regression.json",
+   "sha256": "bb28f9c9d0e1edb0e1f2c20e248c480a4a2897370df18fc3ebc9c4ec50f385fd",
+   "path": [
+    "regression_errors"
+   ],
+   "expected": 0,
+   "units": "cells",
+   "tolerance": 0,
+   "description": "28H E73: zero-disk differences against e34_replay.cell"
+  },
+  {
+   "id": "e73-primary-p99",
+   "file": "runs/phase28h/summary.json",
+   "sha256": "a15a046c57557021f1435d8fa0846c910832d6571c9a226c0dc26c46da124660",
+   "path": [
+    "values",
+    "coupled.primary.median_p99_s"
+   ],
+   "expected": 4.601678985912258,
+   "units": "s",
+   "tolerance": 1e-12,
+   "description": "28H E73: primary median coupled p99 (75 on 48+10)"
+  },
+  {
+   "id": "e73-orig50-worst",
+   "file": "runs/phase28h/summary.json",
+   "sha256": "a15a046c57557021f1435d8fa0846c910832d6571c9a226c0dc26c46da124660",
+   "path": [
+    "values",
+    "coupled.orig50.screen_worst_s"
+   ],
+   "expected": 1.742806640048343,
+   "units": "s",
+   "tolerance": 1e-12,
+   "description": "28H E73: worst coupled p99 over the 120 mandatory 50 q/s cells"
+  },
+  {
+   "id": "e73-orig50-pass",
+   "file": "runs/phase28h/summary.json",
+   "sha256": "a15a046c57557021f1435d8fa0846c910832d6571c9a226c0dc26c46da124660",
+   "path": [
+    "values",
+    "coupled.orig50.screen_pass"
+   ],
+   "expected": 0,
+   "units": "flag",
+   "tolerance": 0,
+   "description": "28H E73: all 120 mandatory 50 q/s coupled cells pass"
+  },
+  {
+   "id": "e73-bandwidth",
+   "file": "runs/phase28h/summary.json",
+   "sha256": "a15a046c57557021f1435d8fa0846c910832d6571c9a226c0dc26c46da124660",
+   "path": [
+    "e73_bandwidth_smallest_passing_MB_s"
+   ],
+   "expected": 9000,
+   "units": "MB/s",
+   "tolerance": 0,
+   "description": "28H E73: smallest tested per-host bandwidth passing the primary panel"
+  },
+  {
+   "id": "h-tally",
+   "file": "runs/phase28h/summary.json",
+   "sha256": "a15a046c57557021f1435d8fa0846c910832d6571c9a226c0dc26c46da124660",
+   "path": [
+    "tally"
+   ],
+   "expected": {
+    "evaluated": 20,
+    "held": 13,
+    "missed": 7,
+    "untriggered": 0,
+    "blocked": 0
+   },
+   "units": "forecasts",
+   "tolerance": 0,
+   "description": "28H: forecast tally"
+  },
+  {
+   "id": "e71-confirm-pass",
+   "file": "runs/phase28h/e71-confirm-80-50-10.json",
+   "sha256": "c64b71c7e865562ad9dcc418e6231e3dab1cb7bb1104bb1695bea30357a047cc",
+   "path": [
+    "pass_all"
+   ],
+   "expected": true,
+   "units": "bool",
+   "tolerance": 0,
+   "description": "28I E71: 80 q/s on 50+10 full legacy band (4,100 cells, 32 KiB input)"
+  },
+  {
+   "id": "e71-confirm-worst",
+   "file": "runs/phase28h/e71-confirm-80-50-10.json",
+   "sha256": "c64b71c7e865562ad9dcc418e6231e3dab1cb7bb1104bb1695bea30357a047cc",
+   "path": [
+    "worst_total_s"
+   ],
+   "expected": 0.8076983458161635,
+   "units": "s",
+   "tolerance": 1e-12,
+   "description": "28I E71: worst integrated p99 of the 80 q/s band"
+  },
+  {
+   "id": "e71-confirm-judge",
+   "file": "runs/phase28h/e71-confirm-80-50-10.json",
+   "sha256": "c64b71c7e865562ad9dcc418e6231e3dab1cb7bb1104bb1695bea30357a047cc",
+   "path": [
+    "worst_judge_s"
+   ],
+   "expected": 0.21251781882847354,
+   "units": "s",
+   "tolerance": 1e-12,
+   "description": "28I E71: worst judge p99 of the 80 q/s band"
+  },
+  {
+   "id": "audit-bands",
+   "file": "runs/phase28h/audit-bands.json",
+   "sha256": "41d521901db794249d1c0f8055e1492bc30140f20d0f7350f3a6847cd4c7e89b",
+   "path": [
+    "all_ok"
+   ],
+   "expected": true,
+   "units": "bool",
+   "tolerance": 0,
+   "description": "28I: the 50/58/60/65/75 bands recounted from committed cells; prices, workers, routers, active fields"
   }
  ]
 }

@@ -234,6 +234,31 @@ def claim_list():
         ("band50-worst", "runs/phase28f/band50.json", ["worst_total_s"], "s", 0, "28F: worst integrated p99 at 50 q/s on 46+8"),
         ("band75-d32-pass", "runs/phase28f/band75-d32.json", ["pass_all"], "bool", 0, "28F: 75 q/s on 48+10 full band on the 32 KiB scenario (conditional)"),
         ("band75-d32-worst", "runs/phase28f/band75-d32.json", ["worst_total_s"], "s", 0, "28F: worst integrated p99 at 75 q/s on the 32 KiB scenario"),
+        ("e71-hmin100", "runs/phase28h/e71-analytic.json", ["q100", "H_min_one_loss"], "hosts", 0, "28H E71: perfect-balance index hosts needed at 100 q/s (one loss)"),
+        ("e71-hmin100-first", "runs/phase28h/e71-analytic.json", ["q100", "H_min_first_only"], "hosts", 0, "28H E71: the same, first-wave reads only"),
+        ("e71-gmin100", "runs/phase28h/e71-analytic.json", ["g_min", "100", "trace"], "judges", 0, "28H E71: billed judges needed at 100 q/s (strict, one unavailable)"),
+        ("e71-relaxed-bill100", "runs/phase28h/e71-analytic.json", ["q100", "relaxed_cheapest", "bill"], "USD per 30 days", 0, "28H E71: cheapest relaxed 100 q/s fleet (58+9)"),
+        ("e71-static-highest", "runs/phase28h/e71-static.json", ["static_highest_q"], "q/s", 0, "28H E71: highest q with price, placement, CPU and static disk"),
+        ("e71-q80-50-12", "runs/phase28h/e71-static.json", ["q80_50_12_worst_GB_s"], "GB/s", 1e-9, "28H E71: 80 q/s on 50+12, hottest owner at the upper tick"),
+        ("e71-screen-highest", "runs/phase28h/e71-screen.json", ["screen_highest_q"], "q/s", 0, "28H E71: highest q passing every screen (E56, E72, guard, E34 endpoints)"),
+        ("e71-frozen", "runs/phase28h/e71-screen.json", ["frozen"], "q, H, G", 0, "28H E71: frozen pair"),
+        ("e71-80-50-10-e34", "runs/phase28h/e71-screen.json", ["pairs", "80 50+10", "stages", "e34", "worst_p99_ms"], "ms", 1e-9, "28H E71: worst p99 of the 300 E34 endpoint cells at 80 on 50+10"),
+        ("e71-h04", "runs/phase28h/e71-screen.json", ["h04", "pass"], "bool", 0, "28H E71: standalone judge guard at 80 q/s with 10 billed"),
+        ("e72-ref-errors", "runs/phase28h/e72-tests.json", ["ref_errors"], "differences", 0, "28H E72: toy suite differences (Python, numpy, Rust debug and release vs oracle)"),
+        ("e72-relax", "runs/phase28h/e72-tests.json", ["toys", "relaxation_violations"], "fixtures", 0, "28H E72: bound above the preemptive-relaxation minimum"),
+        ("e72-gain", "runs/phase28h/summary.json", ["values", "bound.primary.median_gain_parents"], "parents", 0, "28H E72: primary median gain over the matched E56"),
+        ("e72-dominance", "runs/phase28h/summary.json", ["e72", "dominance_violations"], "states", 0, "28H E72: states where E72 < matched E56"),
+        ("e72-screen-exclusions", "runs/phase28h/summary.json", ["e72", "screen_new_exclusions"], "states", 0, "28H E72: screen states excluded by E72 and not by E56"),
+        ("e73-regression", "runs/phase28h/e73-regression.json", ["regression_errors"], "cells", 0, "28H E73: zero-disk differences against e34_replay.cell"),
+        ("e73-primary-p99", "runs/phase28h/summary.json", ["values", "coupled.primary.median_p99_s"], "s", 1e-12, "28H E73: primary median coupled p99 (75 on 48+10)"),
+        ("e73-orig50-worst", "runs/phase28h/summary.json", ["values", "coupled.orig50.screen_worst_s"], "s", 1e-12, "28H E73: worst coupled p99 over the 120 mandatory 50 q/s cells"),
+        ("e73-orig50-pass", "runs/phase28h/summary.json", ["values", "coupled.orig50.screen_pass"], "flag", 0, "28H E73: all 120 mandatory 50 q/s coupled cells pass"),
+        ("e73-bandwidth", "runs/phase28h/summary.json", ["e73_bandwidth_smallest_passing_MB_s"], "MB/s", 0, "28H E73: smallest tested per-host bandwidth passing the primary panel"),
+        ("h-tally", "runs/phase28h/summary.json", ["tally"], "forecasts", 0, "28H: forecast tally"),
+        ("e71-confirm-pass", "runs/phase28h/e71-confirm-80-50-10.json", ["pass_all"], "bool", 0, "28I E71: 80 q/s on 50+10 full legacy band (4,100 cells, 32 KiB input)"),
+        ("e71-confirm-worst", "runs/phase28h/e71-confirm-80-50-10.json", ["worst_total_s"], "s", 1e-12, "28I E71: worst integrated p99 of the 80 q/s band"),
+        ("e71-confirm-judge", "runs/phase28h/e71-confirm-80-50-10.json", ["worst_judge_s"], "s", 1e-12, "28I E71: worst judge p99 of the 80 q/s band"),
+        ("audit-bands", "runs/phase28h/audit-bands.json", ["all_ok"], "bool", 0, "28I: the 50/58/60/65/75 bands recounted from committed cells; prices, workers, routers, active fields"),
     ]
 
 
@@ -919,6 +944,37 @@ def checks_28f():
     return ok
 
 
+def checks_28h():
+    """28H (REGISTRY-28H.md): validators with nine negative mutations and the summary recomputed (stdlib); with numpy
+    and rustc, the E72 suite (1,000 toy fixtures against the quadratic oracle in Python, numpy and the Rust kernel in
+    debug and release, the preemptive relaxation, six mutants, the real-trace reconstruction) and the E73 synthetic
+    suite (300 cases against the slow reference, two mutants)."""
+    import shutil
+    import tempfile
+    ok = True
+    r = subprocess.run([sys.executable, "-B", str(ROOT / "python/test_e28h.py")], capture_output=True, text=True)
+    ok &= check("28H: price anchors, outages, population, work totals, units, band completeness, typed active field, denominators; 9 mutations refused; summary recomputed",
+                r.returncode == 0 and "ok 28H" in r.stdout, output=(r.stdout + r.stderr).strip()[-240:])
+    try:
+        import numpy  # noqa: F401
+        have_np = True
+    except ImportError:
+        have_np = False
+    if not (have_np and shutil.which("rustc")):
+        check("28H: E72 and E73 kernel suites skipped here (need numpy and rustc; CI runs them)", True)
+        return ok
+    d = tempfile.mkdtemp(prefix="v28h-")
+    r = subprocess.run([sys.executable, "-B", str(ROOT / "python/test_e72.py"), d], capture_output=True, text=True, cwd=ROOT)
+    ok &= check("28H: E72 recurrence = all-interval oracle on 1,000 fixtures (Python, numpy, Rust debug and release); relaxation; 6 mutants caught",
+                r.returncode == 0 and '"ref_errors": 0' in r.stdout, output=r.stdout.strip()[-240:])
+    b = str(Path(d) / "e73k")
+    c = subprocess.run(["rustc", "--edition", "2021", "-O", str(ROOT / "scripts/e73_kernel.rs"), "-o", b], capture_output=True, text=True)
+    r = subprocess.run([sys.executable, "-B", str(ROOT / "python/e73_replay.py"), "test", b, str(Path(d) / "t73.json")], capture_output=True, text=True)
+    ok &= check("28H: E73 kernel = slow event reference on 300 synthetic cases; serialized and no-barrier mutants caught; hand cases",
+                c.returncode == 0 and r.returncode == 0 and '"errors": 0' in r.stdout, output=(c.stderr + r.stdout).strip()[-240:])
+    return ok
+
+
 def checks_28c():
     """28C (REGISTRY-28C.md): python/test_e63.py, stdlib only: exact merge, opportunity bound and survival DP against
     every mask of 500 seeded fixtures plus adversarial cases; every published 28C predicate, aggregate and forecast
@@ -990,6 +1046,7 @@ def main():
     ok &= checks_28d()
     ok &= checks_28e()
     ok &= checks_28f()
+    ok &= checks_28h()
     timings = {}
     if not a.claims_only:
         r = local(keep=a.keep_serving)

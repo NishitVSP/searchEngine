@@ -70,3 +70,27 @@
 - 21:10 Close-out (T0 + 27 h 22 min): verifier 181 checks, manifest 137 claims (28E manifest kept as
   docs/evidence-28e.json); ledger 562 / 440 / 122. Nothing running. No production jobs remain; no fifth job.
 
+
+## 28H/28I progress (2026-12-31, UTC; final round, local only)
+
+- 02:41 Inventory: HEAD c25ea82 = upstream, CI green; D: 6.68 GiB free; scratch 2,055 MB; VHDX 133.638 GB.
+- 28H registration pushed at 0edf3f9 (REGISTRY-28H.md, docs/registry-28h.json; forecasts H01–H20) before any grid,
+  E72 or E73 real-trace output.
+- 02:55 E72 suite: 1,000 fixtures, 0 differences (Python, numpy, Rust debug and release); 370 relaxation fixtures, 0
+  violations; six mutants caught.
+- 03:10 E72 panel, 60 states: primary median gain +153 over matched E56; no primary exclusion; 0 dominance violations.
+- 03:11 E71 static grid: highest static q 85; 80/50+12 worst 5.924 GB/s.
+- 03:14 E73 regression: 48 cells, 0 differences (bit-identical index completions). Primary 75/48+10: CPU-only passes,
+  coupled fails on all five seeds (p99 3.8–6.0 s); 9 GB/s is the smallest tested passing bandwidth.
+- 03:18–04:05 E71 screen: 85 excluded by E72; 80/50+10 passes every screen; 75 on 46 hosts excluded by E72; the 75
+  anchor passes. Frozen 80/50+10, alternate 75/48+10 (already confirmed). Manifest sha256 fa92e99d….
+- 04:06–04:27 E73 mandatory screens: every coupled screen fails (600/600 cells), every CPU-only twin passes. No coupled
+  band triggered.
+- 04:32 Confirmation band for 80/50+10 started (4,100 cells, e28e_coverage protocol, typed active fields).
+- 10:28 Confirmation band complete: 80 q/s on 50+10 passes 4,100/4,100 (worst p99 .808 s, judge .213 s), the highest
+  rate passing every legacy gate on the 32 KiB input; it fails the stricter E73 screen like every row.
+- 10:30 Band audit: the 50, 58, 60, 65 and 75 bands recount exactly from committed cells; bills, workers, routers and
+  active fields check. Ledger 582 / 453 / 129. D: free minimum 7.171 GB; scratch at most about 2.08 GB; VHDX unchanged.
+- **Final status (2026-12-31):** the five-day campaign is closed. No experiment, band or job is running; all four
+  production slots were used before 28H; no fifth job. The next useful external action is the unexecuted, separately
+  authorized protocol in docs/TARGET-HOST-REPLICATION.md.

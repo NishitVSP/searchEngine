@@ -3,7 +3,8 @@ price envelope, the minimum stable judge count, and the registered (q, H, G) gri
 
   e71_grid.py analytic OUT.json        bounds, envelope, one-assumption sensitivities (regression arithmetic, no endpoint)
   e71_grid.py static OUT.json          the fixed grid: price, aggregate bound, judge minimum, placement, E66 disk, CPU
-  e71_grid.py screen STATIC.json OUT   the deterministic screen tree (bounds, standalone guard, E34 endpoints)
+  e71_grid.py screen STATIC.json OUT BIN   the deterministic screen tree (bounds, standalone guard, E34 endpoints)
+  e71_grid.py confirm Q H G OUTDIR         the complete 28E band for the frozen pair
   e71_grid.py test
 
 Conditional capacity model: the unchanged all-shards architecture (every cache miss reaches all 953 logical shards),
@@ -180,6 +181,178 @@ def static(out, scenario="treatment_d32"):
     return res
 
 
+# ----------------------------------------------------------------------------- the screen tree (WSL)
+def bound_screen(H, q, f, binpath, scratch, worst):
+    """Archived float E56 (all arrivals) and E72 (scored suffix), centre and upper tick, healthy and named losses."""
+    import e72_bound as X
+    states = [None] + sorted({0, 10, 23, worst})
+    rows, ok = [], True
+    for up in (False, True):
+        for lost in states:
+            for sd in X.SEEDS:
+                r = X.state(q, H, lost, sd, f, up, binpath, scratch, f"e71 {q} {H} lost {lost} {up}", variants=("suffix",), first_only=False)
+                s = r["suffix"]
+                rec = {"tick": "upper" if up else "center", "lost": lost, "seed": sd, "e72": s["e72"], "allowed": s["allowed"],
+                       "e72_excludes": s["excludes"], "e56_matched": s["e56_matched"], "archived_e56": r["archived_e56"]["bound"],
+                       "archived_limit": r["archived_e56"]["limit"], "archived_excludes": r["archived_e56"]["excludes"], "witness_ok": s["witness_ok"]}
+                rows.append(rec)
+                if rec["e72_excludes"] or rec["archived_excludes"] or not rec["witness_ok"]:
+                    ok = False
+                    return {"pass": False, "rows": rows, "first_fail": rec}
+    return {"pass": ok, "rows": rows}
+
+
+def e34_endpoints(q, H, G, worst, traces):
+    import e49_replay as R
+    lam = round(2 * q * .6, 4)
+    cells = []
+    for active in (G, G - 1):
+        for view in ("historical", "matched"):
+            b = R.base(traces, "Q3", q, .40, G, view) | {"hosts": H, "arm_ratio": 0.8371938116641807, "active": active}
+            for lost in [None] + sorted({0, 10, 23, worst}):
+                bb = b | ({"lost": lost, "schedule": "C0"} if lost is not None else {})
+                for i in (-1, 0, 1):
+                    for sd in (49101, 49102, 49103, 49104, 49105):
+                        cells.append(bb | {"seed": sd, "rate": round(lam + i, 4), "label": f"e71 {q} {H}+{G} {view} active {active} lost {lost}"})
+    res = R.run_cells(cells)
+    for c, sp in zip(res, cells):
+        c["active"] = sp["active"]
+        if not isinstance(c["active"], int) or c["active"] not in (G, G - 1):
+            raise ValueError("active judge field")
+    fails = [c for c in res if not c["passes"]]
+    return {"pass": not fails, "cells": len(res), "fails": len(fails), "worst_p99_ms": max(c["p99"] for c in res),
+            "worst_judge_ms": max(c["judge_p99"] for c in res), "max_util": max(c["max_host_util"] for c in res),
+            "first_fail": ({k: fails[0].get(k) for k in ("label", "seed", "rate", "active", "p99", "judge_p99", "max_host_util", "rho_gpu")} if fails else None)}
+
+
+def screen(static_json, out, binpath):
+    import gzip
+    import hashlib
+    import os
+    from multiprocessing import Pool
+    import queue25a as QA
+    scratch = os.environ.get("E72_SCRATCH", "/tmp")
+    tr = Path(scratch) / "traces.json"
+    if not tr.exists():
+        tr.write_bytes(gzip.open(ROOT / "runs/phase25b/replay/traces.json.gz").read())
+    st = json.loads(Path(static_json).read_text())
+    f = st["f_MB"]
+    rows = st["rows"]
+    p = Path(out)
+    res = json.loads(p.read_text()) if p.exists() else {"static": static_json, "pairs": {}, "bound_memo": {}, "guard_memo": {}, "unscreened": []}
+
+    def save():
+        tmp = p.with_suffix(".tmp")
+        tmp.write_text(json.dumps(res, indent=1) + "\n", newline="\n")
+        tmp.replace(p)
+
+    plan = []
+    for q in (100, 95, 90, 85, 80):
+        el = order([r for r in rows if r["q"] == q and r["eligible"]])
+        plan += [(q, r) for r in el[:3]]
+        res["unscreened"] += [[q, r["H"], r["G"]] for r in el[3:] if [q, r["H"], r["G"]] not in res["unscreened"]]
+    anchor = next(r for r in rows if (r["q"], r["H"], r["G"]) == (75, 48, 10))
+    cheaper = [r for r in order([r for r in rows if r["q"] == 75 and r["eligible"]]) if r["bill_cents"] < anchor["bill_cents"]][:3]
+    plan += [(75, r) for r in cheaper] + [(75, anchor)]
+    r5210 = next(r for r in rows if (r["q"], r["H"], r["G"]) == (80, 52, 10))
+    with Pool(2) as pool:
+        memo = QA.Memo(pool)
+
+        def guard(q, G):
+            k = f"{q} {G}"
+            if k not in res["guard_memo"]:
+                ok, fail, cells = QA.guard(memo, 160, "full", round(2 * q * .6, 4), G, 0.40)
+                res["guard_memo"][k] = {"pass": ok, "first_fail": fail, "cells": len(cells), "max_p99_ms": max(c[2] for c in cells)}
+                save()
+            return res["guard_memo"][k]
+
+        if r5210["cheap_ok"] and r5210["static_ok"]:
+            res["h04"] = {"triggered": True} | guard(80, 10)
+        else:
+            res["h04"] = {"triggered": False, "cheap_ok": r5210["cheap_ok"], "static_ok": r5210["static_ok"]}
+        save()
+        for q, r in plan:
+            key = f"{q} {r['H']}+{r['G']}"
+            if key in res["pairs"] and res["pairs"][key].get("done"):
+                continue
+            pr = {"q": q, "H": r["H"], "G": r["G"], "bill": r["bill_cents"] / 100, "eligible": r["eligible"], "stages": {}}
+            if not r["eligible"]:
+                pr |= {"pass": False, "failed_at": "static", "done": True}
+                res["pairs"][key] = pr
+                save()
+                continue
+            bk = f"{r['H']} {q}"
+            if bk not in res["bound_memo"]:
+                res["bound_memo"][bk] = bound_screen(r["H"], q, f, binpath, scratch, r["worst_loss"])
+                save()
+            b = res["bound_memo"][bk]
+            pr["stages"]["bounds"] = {"pass": b["pass"], "first_fail": b.get("first_fail")}
+            if not b["pass"]:
+                pr |= {"pass": False, "failed_at": "bounds", "done": True}
+            else:
+                g = guard(q, r["G"])
+                pr["stages"]["guard"] = g
+                if not g["pass"]:
+                    pr |= {"pass": False, "failed_at": "guard", "done": True}
+                else:
+                    e = e34_endpoints(q, r["H"], r["G"], r["worst_loss"], str(tr))
+                    pr["stages"]["e34"] = e
+                    pr |= {"pass": e["pass"], "failed_at": None if e["pass"] else "e34", "done": True}
+            res["pairs"][key] = pr
+            save()
+            print(key, pr["pass"], pr.get("failed_at"), flush=True)
+    passing = [v for v in res["pairs"].values() if v.get("pass")]
+    res["screen_highest_q"] = max((v["q"] for v in passing), default=0)
+    if passing:
+        top = res["screen_highest_q"]
+        at_top = sorted([v for v in passing if v["q"] == top], key=lambda v: (v["bill"], v["H"]))
+        res["frozen"] = [at_top[0]["q"], at_top[0]["H"], at_top[0]["G"]]
+        alt = at_top[1:2]
+        if not alt:
+            lower = sorted({v["q"] for v in passing if v["q"] < top}, reverse=True)
+            if lower:
+                alt = sorted([v for v in passing if v["q"] == lower[0]], key=lambda v: (v["bill"], v["H"]))[:1]
+        res["alternate"] = [alt[0]["q"], alt[0]["H"], alt[0]["G"]] if alt else None
+    res["complete"] = all(v.get("done") for v in res["pairs"].values())
+    save()
+    man = p.with_name(p.stem + "-manifest.sha256")
+    if man.exists():
+        raise SystemExit("screen manifest already written (write-once)")
+    man.write_text(hashlib.sha256(p.read_bytes()).hexdigest() + "  " + p.name + "\n", newline="\n")
+    print(json.dumps({k: res.get(k) for k in ("screen_highest_q", "frozen", "alternate", "h04", "complete")}))
+
+
+def confirm(q, H, G, outdir):
+    """The complete 28E band on treatment_d32 with typed active fields (e28e_coverage protocol)."""
+    import hashlib
+    import gzip
+    import e28e_coverage as V
+    import e49_replay as R
+    q, H, G = int(q), int(H), int(G)
+    Path(outdir).mkdir(parents=True, exist_ok=True)
+    tr = Path(outdir) / "traces.json"
+    if not tr.exists():
+        tr.write_bytes(gzip.open(ROOT / "runs/phase25b/replay/traces.json.gz").read())
+    inp = json.loads((ROOT / "runs/phase28f/scenario-d32.json").read_text())["frontier_inputs"]
+    cells, losses, worst = V.cells_for(inp["process_ratio"], inp["first_wave_MB"], q, H, G, str(tr))
+    states = 2 * 2 * (1 + len(losses))
+    assert len(cells) == 205 * states
+    cfg = hashlib.sha256(json.dumps([{k: v for k, v in c.items() if k != "traces"} for c in cells], sort_keys=True).encode()).hexdigest()
+    res = R.run_cells(cells)
+    for c, sp in zip(res, cells):
+        c["active"] = sp["active"]
+        c["requested_rate"] = sp["rate"]
+        if not isinstance(c["active"], int) or c["active"] not in (G, G - 1) or c["seed"] != sp["seed"] or c["rate"] != sp["rate"]:
+            raise ValueError("cell identity")
+    uniq = len({(c["label"], c["seed"], c["rate"]) for c in res}) == len(res)
+    s = R.save(outdir, f"e71-{q}-{H}-{G}", res, {"q": q, "hosts": H, "billed": G, "losses": losses, "static_worst_loss": worst, "config_sha256": cfg,
+                                                 "traces_sha256": hashlib.sha256(tr.read_bytes()).hexdigest(), "inputs": inp, "seed_tick_unique": uniq})
+    ok = all(v["pass"] == v["cells"] for v in s.values()) and uniq and len(res) == 205 * states
+    print(json.dumps({"pass_all": ok, "states": len(s), "cells": len(res), "worst_total_s": max(v["worst_p99"] for v in s.values()) / 1e3,
+                      "worst_judge_s": max(v["worst_judge_p99"] for v in s.values()) / 1e3}))
+    return ok
+
+
 def order(rows):
     """Deterministic screening order at one q: lower bill, then smaller worst owner load, then smaller H."""
     return sorted(rows, key=lambda r: (r["bill_cents"], r.get("disk_worst_GB_s", 9e9), r["H"]))
@@ -202,4 +375,4 @@ def test():
 
 
 if __name__ == "__main__":
-    {"analytic": analytic, "static": static, "test": test}[sys.argv[1]](*sys.argv[2:])
+    {"analytic": analytic, "static": static, "test": test, "screen": screen, "confirm": confirm}[sys.argv[1]](*sys.argv[2:])

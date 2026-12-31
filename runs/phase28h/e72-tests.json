@@ -1,0 +1,118 @@
+{
+ "mutants": {
+  "current": {
+   "oracle": 1,
+   "mutant": 2,
+   "caught": true
+  },
+  "sum_hosts": {
+   "oracle": 1,
+   "mutant": 2,
+   "caught": true
+  },
+  "order": {
+   "oracle": 1,
+   "mutant": 0,
+   "caught": true
+  },
+  "floor": {
+   "oracle": 1,
+   "mutant": 0,
+   "caught": true
+  },
+  "toplevel": {
+   "oracle": 3,
+   "mutant": 2,
+   "caught": true
+  },
+  "equality": {
+   "allowed": 3,
+   "D": 3,
+   "excludes": false,
+   "mutant_excludes": true,
+   "caught": true
+  }
+ },
+ "hand": {
+  "begin": [
+   0,
+   0,
+   5,
+   10,
+   10
+  ],
+  "finish": [
+   10,
+   10,
+   15,
+   20,
+   20
+  ],
+  "w": [
+   [
+    8,
+    2
+   ],
+   [
+    6,
+    2
+   ],
+   [
+    1,
+    9
+   ],
+   [
+    9,
+    6
+   ],
+   [
+    3,
+    6
+   ]
+  ],
+  "D": 2,
+  "oracle": 2,
+  "chain": [
+   [
+    1,
+    2,
+    0,
+    6,
+    1
+   ],
+   [
+    4,
+    5,
+    0,
+    8,
+    1
+   ]
+  ],
+  "relaxation_min_omissions": 2
+ },
+ "mutants_all_caught": true,
+ "toys": {
+  "fixtures": 1000,
+  "seed": 72031,
+  "oracle_errors": 0,
+  "numpy_errors": 0,
+  "rust_errors": {
+   "debug": 0,
+   "release": 0
+  },
+  "relaxation_fixtures": 370,
+  "relaxation_violations": 0,
+  "examples": []
+ },
+ "real": {
+  "n": 162310,
+  "cut": 16231,
+  "times_equal": true,
+  "max_abs_byte_dev_sampled": 0.9707418382167816,
+  "within_one_byte": true,
+  "restarted_stream_detected": true,
+  "first_rows_equal": true
+ },
+ "ref_errors": 0,
+ "pass": true
+}

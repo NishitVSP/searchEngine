@@ -1,0 +1,19 @@
+{
+ "cases": 300,
+ "seed": 73030,
+ "errors": 0,
+ "examples": [],
+ "mutant_mismatches": {
+  "1": 299,
+  "2": 225
+ },
+ "hand": {
+  "fifo": true,
+  "late_repair": true,
+  "late_repair_mutant_refuted": true,
+  "overlap": true,
+  "overlap_mutant_refuted": true,
+  "sampler_range": true
+ },
+ "pass": true
+}

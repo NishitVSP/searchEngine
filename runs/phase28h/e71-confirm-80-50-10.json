@@ -1,0 +1,237 @@
+{
+ "q": 80,
+ "hosts": 50,
+ "billed": 10,
+ "losses": [
+  0,
+  10,
+  23,
+  26
+ ],
+ "static_worst_loss": 26,
+ "config_sha256": "4325179a2daf5fa8db15c1c33737e1e67194ccbcffe00d559edff2777df3cc73",
+ "traces_sha256": "43b7fa680059cf7e9290b0691cf30d2801b4fc68849e28aae8b27479eb8a59c8",
+ "inputs": {
+  "first_wave_MB": 2.937204736,
+  "process_ratio": 0.8371938116641807,
+  "MB_2906_only": 2.730660864,
+  "source": "job 4 (run 52797239322): worst of the four absolute median leaf MB for D at 32 KiB (D1, F1 x measure, load); process ratio = max(matched worst vs A, .8371938116641807)",
+  "status": "single VM, unreplicated, readahead 32 KiB is a deployment parameter not yet measured on target hardware"
+ },
+ "seed_tick_unique": true,
+ "summary": {
+  "cov D historical 80 50+10 active 10 healthy C0": {
+   "pass": 205,
+   "cells": 205,
+   "mean_p99": 598.4515336097458,
+   "worst_p99": 650.6296403326814,
+   "worst_judge_p99": 147.76108160390322,
+   "max_util": 0.7593149423695231,
+   "mean_first_contacts": 25.0,
+   "any_growing": false
+  },
+  "cov D historical 80 50+10 active 10 lost 0 C0": {
+   "pass": 205,
+   "cells": 205,
+   "mean_p99": 694.6037360808734,
+   "worst_p99": 776.0262448866229,
+   "worst_judge_p99": 161.15237742656063,
+   "max_util": 0.7966627302561741,
+   "mean_first_contacts": 37.00003320257798,
+   "any_growing": false
+  },
+  "cov D historical 80 50+10 active 10 lost 10 C0": {
+   "pass": 205,
+   "cells": 205,
+   "mean_p99": 706.3463012679855,
+   "worst_p99": 789.3856231534073,
+   "worst_judge_p99": 158.9580798525958,
+   "max_util": 0.7976438834567422,
+   "mean_first_contacts": 37.00003320257798,
+   "any_growing": false
+  },
+  "cov D historical 80 50+10 active 10 lost 23 C0": {
+   "pass": 205,
+   "cells": 205,
+   "mean_p99": 681.3353530294912,
+   "worst_p99": 755.1496621565548,
+   "worst_judge_p99": 161.9190787230309,
+   "max_util": 0.7785166551236742,
+   "mean_first_contacts": 37.00003320257798,
+   "any_growing": false
+  },
+  "cov D historical 80 50+10 active 10 lost 26 C0": {
+   "pass": 205,
+   "cells": 205,
+   "mean_p99": 700.8450760153369,
+   "worst_p99": 786.9580260737621,
+   "worst_judge_p99": 165.50658200867474,
+   "max_util": 0.7976272634346241,
+   "mean_first_contacts": 36.99996679742202,
+   "any_growing": false
+  },
+  "cov D matched 80 50+10 active 10 healthy C0": {
+   "pass": 205,
+   "cells": 205,
+   "mean_p99": 408.27050595431007,
+   "worst_p99": 423.04262933430437,
+   "worst_judge_p99": 143.447669467605,
+   "max_util": 0.671739582857787,
+   "mean_first_contacts": 25.0,
+   "any_growing": false
+  },
+  "cov D matched 80 50+10 active 10 lost 0 C0": {
+   "pass": 205,
+   "cells": 205,
+   "mean_p99": 457.6830934833463,
+   "worst_p99": 480.3312441686671,
+   "worst_judge_p99": 161.45272879020922,
+   "max_util": 0.7048733491335893,
+   "mean_first_contacts": 37.00003320257798,
+   "any_growing": false
+  },
+  "cov D matched 80 50+10 active 10 lost 10 C0": {
+   "pass": 205,
+   "cells": 205,
+   "mean_p99": 463.25865805945614,
+   "worst_p99": 487.78761866776676,
+   "worst_judge_p99": 160.43778707035017,
+   "max_util": 0.7056585319833656,
+   "mean_first_contacts": 37.00003320257798,
+   "any_growing": false
+  },
+  "cov D matched 80 50+10 active 10 lost 23 C0": {
+   "pass": 205,
+   "cells": 205,
+   "mean_p99": 453.7627216976909,
+   "worst_p99": 476.21840304736907,
+   "worst_judge_p99": 162.38704627608058,
+   "max_util": 0.6887094866702596,
+   "mean_first_contacts": 37.00003320257798,
+   "any_growing": false
+  },
+  "cov D matched 80 50+10 active 10 lost 26 C0": {
+   "pass": 205,
+   "cells": 205,
+   "mean_p99": 461.09484088907357,
+   "worst_p99": 489.95622868812916,
+   "worst_judge_p99": 162.0233741531365,
+   "max_util": 0.7056839803540548,
+   "mean_first_contacts": 36.99996679742202,
+   "any_growing": false
+  },
+  "cov D historical 80 50+10 active 9 healthy C0": {
+   "pass": 205,
+   "cells": 205,
+   "mean_p99": 611.714365478775,
+   "worst_p99": 664.7055801281567,
+   "worst_judge_p99": 187.3233710923614,
+   "max_util": 0.7593149423695231,
+   "mean_first_contacts": 25.0,
+   "any_growing": false
+  },
+  "cov D historical 80 50+10 active 9 lost 0 C0": {
+   "pass": 205,
+   "cells": 205,
+   "mean_p99": 707.645889698515,
+   "worst_p99": 791.1283106645897,
+   "worst_judge_p99": 207.09593462242992,
+   "max_util": 0.7966627302561741,
+   "mean_first_contacts": 37.00003320257798,
+   "any_growing": false
+  },
+  "cov D historical 80 50+10 active 9 lost 10 C0": {
+   "pass": 205,
+   "cells": 205,
+   "mean_p99": 719.7435772122083,
+   "worst_p99": 807.6983458161635,
+   "worst_judge_p99": 202.48327847298242,
+   "max_util": 0.7976438834567422,
+   "mean_first_contacts": 37.00003320257798,
+   "any_growing": false
+  },
+  "cov D historical 80 50+10 active 9 lost 23 C0": {
+   "pass": 205,
+   "cells": 205,
+   "mean_p99": 695.2476052496447,
+   "worst_p99": 768.8589533615868,
+   "worst_judge_p99": 207.04074123307237,
+   "max_util": 0.7785166551236742,
+   "mean_first_contacts": 37.00003320257798,
+   "any_growing": false
+  },
+  "cov D historical 80 50+10 active 9 lost 26 C0": {
+   "pass": 205,
+   "cells": 205,
+   "mean_p99": 716.0408347451065,
+   "worst_p99": 799.774387884554,
+   "worst_judge_p99": 212.51781882847354,
+   "max_util": 0.7976272634346241,
+   "mean_first_contacts": 36.99996679742202,
+   "any_growing": false
+  },
+  "cov D matched 80 50+10 active 9 healthy C0": {
+   "pass": 205,
+   "cells": 205,
+   "mean_p99": 423.0951696188791,
+   "worst_p99": 439.1108701723283,
+   "worst_judge_p99": 185.39449516629247,
+   "max_util": 0.671739582857787,
+   "mean_first_contacts": 25.0,
+   "any_growing": false
+  },
+  "cov D matched 80 50+10 active 9 lost 0 C0": {
+   "pass": 205,
+   "cells": 205,
+   "mean_p99": 473.1536267646111,
+   "worst_p99": 496.0594122006796,
+   "worst_judge_p99": 209.44530091355773,
+   "max_util": 0.7048733491335893,
+   "mean_first_contacts": 37.00003320257798,
+   "any_growing": false
+  },
+  "cov D matched 80 50+10 active 9 lost 10 C0": {
+   "pass": 205,
+   "cells": 205,
+   "mean_p99": 478.56095845837433,
+   "worst_p99": 501.6047404208166,
+   "worst_judge_p99": 206.60719205193345,
+   "max_util": 0.7056585319833656,
+   "mean_first_contacts": 37.00003320257798,
+   "any_growing": false
+  },
+  "cov D matched 80 50+10 active 9 lost 23 C0": {
+   "pass": 205,
+   "cells": 205,
+   "mean_p99": 469.43847131087443,
+   "worst_p99": 490.71741870602636,
+   "worst_judge_p99": 211.04310746295596,
+   "max_util": 0.6887094866702596,
+   "mean_first_contacts": 37.00003320257798,
+   "any_growing": false
+  },
+  "cov D matched 80 50+10 active 9 lost 26 C0": {
+   "pass": 205,
+   "cells": 205,
+   "mean_p99": 476.3898365331304,
+   "worst_p99": 507.3334645284149,
+   "worst_judge_p99": 208.38292460928187,
+   "max_util": 0.7056839803540548,
+   "mean_first_contacts": 36.99996679742202,
+   "any_growing": false
+  }
+ },
+ "cells": 4100,
+ "states": 20,
+ "complete": true,
+ "pass_all": true,
+ "worst_total_s": 0.8076983458161635,
+ "worst_judge_s": 0.21251781882847354,
+ "max_util": 0.7976438834567422,
+ "active_values": [
+  9,
+  10
+ ],
+ "active_typed": true,
+ "note": "28I E71 confirmation (registered at 0edf3f9): 80 q/s on 50+10, treatment_d32 (one VM, unreplicated), CPU-only legacy E34 band; fails the stricter E73 screen"
+}

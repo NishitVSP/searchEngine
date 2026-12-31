@@ -1,0 +1,30 @@
+{
+ "seed": 72099,
+ "note": "pure Python on the Windows host; quadratic oracle vs prefix recurrence",
+ "rows": [
+  {
+   "N": 25,
+   "H": 4,
+   "oracle_s": 0.002289700001711026,
+   "fast_python_s": 0.00014680001186206937,
+   "equal": true,
+   "D": 2
+  },
+  {
+   "N": 50,
+   "H": 4,
+   "oracle_s": 0.010590199992293492,
+   "fast_python_s": 0.000530699995579198,
+   "equal": true,
+   "D": 6
+  },
+  {
+   "N": 100,
+   "H": 4,
+   "oracle_s": 0.07663160000811331,
+   "fast_python_s": 0.0007784999907016754,
+   "equal": true,
+   "D": 17
+  }
+ ]
+}

@@ -11,9 +11,92 @@
    "what": "E71 analytic regression arithmetic before registration",
    "result": "W 2839.063 MB, lambda W 343.527 GB/s, H_min 59/60/58, f_max(50,100) 2.508, G_min(100) 9, relaxed cheapest 58+9 $31,704.15",
    "file": "runs/phase28h/e71-analytic.json"
+  },
+  {
+   "utc": "2026-12-31T02:55Z",
+   "what": "E72 toy suite (H05) first complete run",
+   "result": "ref_errors 0, relaxation 370 fixtures 0 violations, 6 mutants caught, hand fixture D 2; real reconstruction within one byte",
+   "deviation": "the suite was run once before its source hashes were appended; the hashes above were taken immediately after, of the same files (e72_bound.py then gained only the check_np switch for the primary panel, hashed here after that edit; test file and kernel unchanged)"
+  },
+  {
+   "utc": "2026-12-31T03:00Z",
+   "what": "E73 synthetic suite (300 cases seed 73030, debug and release kernels)",
+   "result": "0 errors; serialized mutant 299 mismatches, no-barrier mutant 225; hand cases pass",
+   "file": "runs/phase28h/e73-tests.json"
+  },
+  {
+   "utc": "2026-12-31T03:10Z",
+   "what": "E72 panel (60 states)",
+   "result": "complete; no witness, checksum or dominance failure",
+   "file": "runs/phase28h/e72-panel.json"
+  },
+  {
+   "utc": "2026-12-31T03:11Z",
+   "what": "E71 static grid",
+   "result": "static highest q 85; 80/50+12 worst 5.924 GB/s; 28 disk evaluations",
+   "file": "runs/phase28h/e71-static.json"
+  },
+  {
+   "utc": "2026-12-31T03:14Z",
+   "what": "E73 zero-disk regression (48 cells) and primary panel",
+   "result": "0 differences; primary coupled fails on 5/5 seeds",
+   "file": "runs/phase28h/e73-regression.json, e73-primary.json"
+  },
+  {
+   "utc": "2026-12-31T03:17Z",
+   "what": "E73 bandwidth tree (7,500 and 9,000 MB/s added to the primary panel)",
+   "result": "7,500: judge p99 fails on 5/5; 9,000: 5/5 pass",
+   "file": "runs/phase28h/e73-primary-bw.json"
+  },
+  {
+   "utc": "2026-12-31T03:18Z-04:05Z",
+   "what": "E71 screen tree",
+   "result": "85 excluded by E72; 80/50+8, 50+9 fail the guard; 80/50+10 passes; 75/46+x excluded by E72; anchor 75/48+10 passes; frozen 80/50+10, alternate 75/48+10; manifest written once",
+   "file": "runs/phase28h/e71-screen.json"
+  },
+  {
+   "utc": "2026-12-31T04:05Z",
+   "what": "E73 evidence-omitted primary (registered third case)",
+   "result": "p99 2.57-3.95 s, still failing; judge p99 about .20 s",
+   "file": "runs/phase28h/e73-primary-evomit.json"
+  },
+  {
+   "utc": "2026-12-31T04:06Z-04:27Z",
+   "what": "E73 mandatory screens, 5 points x 120 coupled + 120 CPU-only cells",
+   "result": "coupled 0/600 pass, CPU-only 600/600; no coupled band triggered",
+   "file": "runs/phase28h/e73-screens.json"
+  },
+  {
+   "utc": "2026-12-31T04:32Z-10:28Z",
+   "what": "E71 confirmation band 80/50+10 (4,100 cells; laptop asleep about 3.5 h in between, the process resumed)",
+   "result": "4,100/4,100 pass, worst p99 .808 s, judge .213 s; alternate not needed",
+   "file": "runs/phase28h/e71-confirm-80-50-10.json (+ cells .gz)"
+  },
+  {
+   "utc": "2026-12-31",
+   "what": "test_e72.py output-path switch (E72_WRITE) and build-dir creation",
+   "result": "test logic unchanged; committed e72-tests.json is from the first complete run"
+  },
+  {
+   "utc": "2026-12-31T10:30Z",
+   "what": "band audit (e28h_audit.py), figures, summary",
+   "result": "audit all_ok; summary 20 / 13 / 7"
+  },
+  {
+   "utc": "2026-12-31",
+   "what": "e28h_audit.py print fix (an all_ok key was summarized as a band)",
+   "result": "audit output unchanged; reran with --check ok"
   }
  ],
  "source_sha256_before_endpoints": {
-  "python/e71_grid.py": "237b4c84fcec55e09bc1af1b38884f95c3095cc464a7fecdc6edc5158d82996a"
+  "python/e71_grid.py": "237b4c84fcec55e09bc1af1b38884f95c3095cc464a7fecdc6edc5158d82996a",
+  "python/e72_bound.py": "9171ec8db0dce2c36782c8baf3134f6965a4bdebc9a52a22fd0a82dd62393c7a",
+  "scripts/e72_bound.rs": "573f46874597378c6b79f81d74c3eee836e7b66563af3423bdf697bd7fc0d347",
+  "python/test_e72.py": "a89d8df2922b03cbb1dad07d744f61f1ed53f12005384c04888b43cefb3f98bd",
+  "python/e71_grid.py (before E71 screen and E73 regression)": "bc54735642b1b5250ec879684f8d0315d8ed814d8fe85ee15b44bac4379fadc4",
+  "python/e73_replay.py (before E71 screen and E73 regression)": "f2c7849a92b338185f66fa531f874c206719351f24665752a510eb074446fdca",
+  "scripts/e73_kernel.rs (before E71 screen and E73 regression)": "3aaa20e92b70192cb1b0d7f5037b55ecc9e25160f0d57689001d284488fe0ec7",
+  "python/e72_bound.py (before E71 screen and E73 regression)": "9171ec8db0dce2c36782c8baf3134f6965a4bdebc9a52a22fd0a82dd62393c7a",
+  "python/e28h_summary.py (before first summary)": "fa48c3cef404e78676c43c935c3852bec6d9524d98a09cddd30ad415b0c3340e"
  }
 }

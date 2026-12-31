@@ -1,68 +1,79 @@
 # Reviewer guide: a 100-billion-page search engine on a $0 research budget
 
-I built a Rust search engine and measured it on a 104.9-million-page web shard. With the lower observed storage-demand
-profile, a model of 100 billion pages supports 65 average queries per second at a projected $29,671 per 30 days. A
-different runner reported roughly twice the read traffic. Under that input, even the 50-query target fails the disk
-budget. The storage measurement and its limits are central to the estimate.
+I built a Rust search engine with a cross-encoder judge and measured it on a 104.9-million-page web shard, on free
+cloud runners. Every optimization returned byte-identical replies (330,000 timed responses). A model of 953 such shards
+(100 billion pages) meets the original goal, **50 queries per second on 46 index hosts and 8 judges at a projected
+$26,998.11 per 30 days**, under the legacy checks: a CPU queue replay, a static disk check at 6 GB/s per host, and a
+burst test. **A stricter test added in 28H fails it.** The test puts each host's disk reads in an explicit 6 GB/s queue
+on the same request stream, and then p99 rises to 1.03–1.74 s (all 120 screen cells fail; all 120 CPU-only twins
+pass). Every higher rate fails that test too. On the input another runner reported (twice the bytes), even 50 fails the
+static check. 100 q/s is excluded below $30,000 by a conservation bound before any queue is modelled.
 
-A fourth, controlled measurement (job 4, one runner with a plain disk) found that the old per-request byte count equals
-the bottom disk layer there, so it is not double-counted on that machine; what doubled the bytes on the other runner
-remains unknown. On the same machine, lowering the filesystem's automatic readahead from 128 KiB to 32 KiB cut
-bottom-layer reads by 24% with identical results, a lower tail and 32% more throughput. On that single, unreplicated
-input, 75 queries per second on 48 index hosts and 10 judges ($28,334 per 30 days) passes the static disk check
-and the burst test, judge guard and full queue band (worst p99 .75 s); 100 queries per second still needs 19% fewer bytes.
+> **What would disprove this estimate.** (1) A fully occupied target host (42 distinct shard copies on one NVMe
+> server) that reads more than 4.43 MB per shard request at the bottom layer (the 50 q/s row's static break-even;
+> job 3's 7.22 MB would exceed it). (2) A device whose service under bursts is no better than a fluid FIFO at 6 GB/s: then no advertised rate
+> holds, as the stricter test shows. (3) A judge GPU slower than the measured .0635 s per parent, a cache hit rate below
+> 40%, or correlated host failures. Conversely, about 9 GB/s of sustained per-host reads would make 75 q/s pass the
+> stricter test. None of these was measured on the priced hardware. The protocol is
+> [TARGET-HOST-REPLICATION.md](TARGET-HOST-REPLICATION.md).
 
-Nothing here was deployed at 100B pages. The fleet numbers are an analytical disk model plus a queue replay of
-measured per-request costs; 6 GB/s per host, 40% cache hits, the CPU transfer to target servers, judge throughput on
-the target GPU and failure independence are assumptions, not measurements on rented hardware.
+Nothing here was deployed at 100B pages. The fleet numbers are an analytical disk model plus queue replays of measured
+per-request costs. 6 GB/s per host, 40% cache hits, the CPU transfer to target servers, judge throughput on the target
+GPU and failure independence are assumptions, not measurements.
 
-## 1. Check it yourself (one command)
+## 1. Check it yourself
 
 ```bash
-python3 scripts/verify.py --claims-only     # 181 checks: the evidence manifest (each claimed number
-                                            # re-read from its committed file and hash), the cost replay, and the
-                                            # accounting, band, forecast and mutation tests for 28D-28F
-python3 docs/reviewer/e69_accounting_example.py   # the storage-accounting ambiguity in 32 lines (below)
+python3 scripts/verify.py --claims-only     # every claimed number re-read from its committed file and hash, the cost
+                                            # replay, and the accounting, band, forecast and mutation tests (28D-28H)
+python3 docs/reviewer/e72_example.py        # the all-interval late-parent bound on 5 parents, no dependencies
+python3 docs/reviewer/e69_accounting_example.py   # the storage-accounting ambiguity (a constructed illustration)
+python3 scripts/reproduce_28h.py --check    # 28H validators, nine mutations refused, summary recomputed
 ```
 
-Needs Python 3 and the repository; no account, corpus, GPU or network. The full `python3 scripts/verify.py` also
-builds the Rust engine and serves a small generated corpus. What needs a GitHub runner or private data: the timed
-shard measurements (workflows `e65-served`, `e68-served`, `e69-storage`, which rebuild the 104.9M-page generation from
-release artifacts), and anything that opens relevance labels (MS MARCO / TREC judgments are not redistributed).
+Needs Python 3 and the repository; no account, corpus, GPU or network. With numpy and rustc, the verifier also runs the
+E72 suite (1,000 fixtures against a quadratic oracle in three implementations) and the E73 kernel suite. The timed
+shard measurements need a GitHub runner (workflows `e65-served`, `e68-served`, `e69-storage`). Relevance labels are not
+redistributed.
 
-**The accounting ambiguity, in one example** (`docs/reviewer/e69_accounting_example.py`, code `python/e69_io.py`,
-tests `python/test_e69.py`): the old metric summed reads over every device in the cell's cgroup. On a stacked device
-(device-mapper over a disk) one 1 MiB read is reported at both layers, so the sum says 2 MiB; on a plain disk, two real
-1 MiB reads also say 2 MiB. Only the bottom layer (and the guest disk counter) separates them:
+**The accounting ambiguity, as a constructed example** (`docs/reviewer/e69_accounting_example.py`): the old metric
+summed reads over every device in the cell's cgroup. On a stacked device one 1 MiB read could be reported at both
+layers. On a plain disk two real reads give the same 2 MiB. Measured on job 4 (a plain VM): legacy/leaf = 1.00, single
+layer. Job 3's doubled bytes cannot be attributed from its data and are never halved. Calibrated counters are
+guest-visible backing-device reads.
 
-```
-stacked, one real read   legacy 2.0 MiB  top 1.0  leaf 1.0  guest 1.0  legacy/leaf 2.00
-plain, two real reads    legacy 2.0 MiB  top 2.0  leaf 2.0  guest 2.0  legacy/leaf 1.00
-```
-
-## 2. What a query does
+## 2. What a query does, and where it is exact
 
 ```mermaid
 flowchart LR
   Q[query] --> R[router: per-shard range budget\nfrozen E21-Q+3]
-  R --> S1[shard 1: safe top-k over\nits routed ranges]
+  R --> S1[shard 1: shallow certified top-k\nand a retained list over its routed ranges]
   R --> S2[shard ...]
   R --> S3[shard 953]
-  S1 & S2 & S3 --> C[coordinator: merge,\n40 keyed repair contacts,\nevidence for 160 documents]
+  S1 & S2 & S3 --> C[coordinator: merge;\nmay require 40 keyed repairs;\nevidence for 160 documents]
+  C -. repair requests .-> S1
   C --> J[MiniLM cross-encoder\njudge, depth 160]
   J --> A[top 10]
 ```
 
-- **Exact within the routed domain.** Each shard's top-k over the ranges it is asked to search is certified (a
-  bound proves no unvisited document in those ranges can enter), and every optimization in 28D–28F returned
-  byte-identical replies to the unoptimized path: 0 differences in 222,000 timed responses (30,000 independently
-  rescored by `e58-audit`, the rest by full reply digests).
-- **Not exact against the whole index.** Routing skips ranges. Quality of the deployed default R3 (routed BM25 +
-  MiniLM at depth 160, `DECISION-REPORT-24E.md`): v1 (14 shards, 8.8M passages) dev MRR@10 .3520, DL19 nDCG@10 .7129,
-  DL20 .6660; v2 (138.4M passages) DL21 .6318, DL22 .4669. Searching every range at the same judge depth (H): .3739,
-  .7435, .6968, .6615, .5027. The routing gap is .022 dev MRR@10 and about .03 nDCG@10.
-- **The single-shard test** times one 104.9M-page shard (the per-shard search, repairs and evidence reads charged in
-  bytes); it does not time the coordinator, network, or the judge GPU, which come from separate measurements.
+- **Exact within the routed domain.** Each shard's result over the ranges it is asked to search is certified (a bound
+  proves no unvisited document in those ranges can enter). Every optimization returned byte-identical replies to the
+  unoptimized path. Jobs 1–3 gave 222,000 timed responses (57,000 of arm D) and job 4 gave 108,000 (90,000 of D arms):
+  330,000 in all, repetitions of a fixed request population. Of these, 48,000 were independently rescored and 282,000
+  were compared through normalized reply digests. The digest covers routed ranges, hit ids and scores, and
+  certificates; only the two elapsed clocks are dropped.
+- **Not exact against the whole index.** Routing skips ranges, so "exactly equal to the exhaustive whole corpus" is
+  false. Deployed default R3 against searching every range at the same judge depth (H):
+
+| Set | R3 | H | H − R3 |
+|---|---:|---:|---:|
+| MS MARCO v1 dev MRR@10 | .3520 | .3739 | .0219 |
+| DL19 nDCG@10 | .7129 | .7435 | .0306 |
+| DL20 nDCG@10 | .6660 | .6968 | .0308 |
+| DL21 nDCG@10 (v2) | .6318 | .6615 | .0297 |
+| DL22 nDCG@10 (v2) | .4669 | .5027 | .0358 |
+
+  Readahead and queueing change bytes and time, never replies, so no quality was gained or lost from them.
 
 ## 3. Scaling: what was fitted, where, and where it failed
 
@@ -74,47 +85,65 @@ flowchart LR
 | Ranges searched (16 of 64) | 5M–40M pages | latency, overlap with exhaustive top 10 | 2.3× faster at 40M; overlap .77 → .71 as n grows | falls with shard size: routing costs quality on bigger shards |
 | Corpus size (v1 0.3M–8.8M, v2 3M–138M) | MS MARCO / TREC | reranked gain over BM25 | slopes per 10× (E10) | pre-registered scale gate **failed** on 3 of 8 sets; 6 of 8 slope predictions held |
 
-These are per-shard laws. The 100B estimate does not extend one exponent to 100B pages: it uses 953 shards of the
-measured 104.9M-page size, and the fleet (placement, repairs, two replicas, losses, queues) is modelled separately.
+These are per-shard laws. The 100B estimate uses 953 shards of the measured 104.9M-page size and models the fleet
+(placement, repairs, two replicas, losses, queues) separately.
 
-## 4. Cost and throughput frontier (projected bill, 30 days; analytical disk, simulated queue)
+## 4. Cost and throughput (projected bill per 30 days; analytical disk, simulated queues)
 
-$ per million searches = monthly $ / (2.592 × average q/s). Peak = twice the average; cache misses at the upper tick =
-2q(1 − .4) + 1 per second. Inputs: first-wave reads 3.597 MB per shard request (jobs 1–2), process CPU ratio .837.
+$ per million searches = monthly $ / (2.592 × average q/s). Peak is twice the average. Cache misses at the upper tick
+are 2q(1 − .4) + 1 per second. Two input scenarios, never averaged: **jobs 1–2** (3.597 MB per shard request, sum of
+reported cgroup reads) and **job 4 at 32 KiB readahead** (2.937 MB, calibrated, one VM, unreplicated).
 
-| Average q/s | Fleet (index + judge) | Bill | $/M | Status |
-|---:|---|---:|---:|---|
-| 50 | 46 + 8 | $26,998.11 | 208.32 | **original goal met (projected):** static, burst test, judge guard and full 4,100-cell band pass (worst p99 .386 s) |
-| 58 | 46 + 8 | $26,998.11 | 179.59 | static, burst test and full 4,100-cell band pass (worst p99 .494 s) |
-| 60 | 48 + 10 | $28,334.43 | 182.19 | static, burst test and full 3,280-cell band pass (worst p99 .426 s) |
-| 65 | 50 + 12 | $29,670.75 | 176.11 | **highest verified point:** static, burst test and full 4,100-cell band pass (worst p99 .439 s) |
-| 75 | 48 + 10 | $28,334.43 | 145.75 | **fails** on the 3.597 MB input (6.95 GB/s; needs ≤ 3.098 MB). **Passes** static, burst test, judge guard and the full 3,280-cell band on job 4's 32 KiB-readahead input (2.937 MB; worst p99 .746 s): conditional on one unreplicated VM |
-| 100 | 50 + 12 | $29,670.75 | 114.47 | **fails**: 9.03 GB/s on 3.597 MB, 7.39 GB/s on 2.937 MB (needs ≤ 2.377 MB) |
+| Average q/s | Fleet | Bill | Input | Legacy gates (CPU-only replay, static disk, burst test) | Stricter: per-host disk queue at 6 GB/s (E73) |
+|---:|---|---:|---|---|---|
+| 50 | 46 + 8 | $26,998.11 | jobs 1–2 | **pass** (full 4,100-cell band, worst p99 .386 s) | **fails**: 0/120 screen cells, p99 1.03–1.74 s |
+| 58 | 46 + 8 | $26,998.11 | jobs 1–2 | pass (4,100 cells, .494 s) | not run (50 already fails on the same fleet and input) |
+| 60 | 48 + 10 | $28,334.43 | jobs 1–2 | pass (3,280 cells, .426 s) | not run |
+| 65 | 50 + 12 | $29,670.75 | jobs 1–2 | pass (4,100 cells, .439 s): the highest completed 28E grid point on this input | fails: p99 to 11.4 s |
+| 75 | 48 + 10 | $28,334.43 | job 4, 32 KiB | pass (3,280 cells, .746 s), conditional on one VM | fails: p99 3.8–6.0 s; passes only at 9 GB/s per host |
+| 80 | 50 + 10 | $29,068.59 | job 4, 32 KiB | full 4,100-cell band passes (worst p99 .808 s) | fails: p99 to 12.2 s |
+| 85 | 52 + 8 to 10 | from $29,200.59 | job 4, 32 KiB | **excluded** by the all-interval bound (E72) | — |
+| 100 | ≥ 58 + 9 | ≥ $31,704.15 | job 4, 32 KiB | **excluded** analytically: perfect balancing needs 58 hosts and 9 judges | — |
 
-On job 3's reported bytes (7.22 MB) every row fails, 50 included. ![owner load](../runs/phase28f/fig3-owner-load.png)
+The least costly supported point is 50 q/s on 46+8; the highest tested passing rate is 65 q/s on the jobs-1–2 input and
+80 q/s on the 32 KiB input, under the legacy gates only. With a 10% RAM reserve per shard copy (128 KiB readahead,
+3.834 MB), 58 and 65 lose their static disk margin. On job 3's reported bytes (7.22 MB), every row fails, 50 included.
+The 32 KiB throughput gain (1.33×) is for the four-outstanding served-shard benchmark on job 4, not fleet throughput.
 
-![job 4 ratios](../runs/phase28f/fig4-job4-ratios.png)
+![disk limits](../runs/phase28h/fig5-disk-limits.png)
+
+![coupled p99](../runs/phase28h/fig6-coupled-p99.png)
 
 The $0 is the research budget (free GitHub runners and a laptop). The dollar figures are the projected service bill.
 
 ## 5. What I changed and tested
 
+- **A stricter test that overturned the headline (E73).** The legacy replay queued CPU and checked disk statically,
+  which admits a busiest disk at up to 100% utilization. Putting disk reads in a per-host 6 GB/s queue on the same
+  parents (validated: zero-disk runs reproduce the old replay bit for bit on 48 cells) makes every advertised rate fail.
+  The arrivals are bursty and each parent waits for the slowest disk it touches.
+- **A sharper deadline certificate (E72).** The old test counted unavoidable late requests in half-second bins. The new
+  one scans every contiguous interval of arrivals with clipped per-request demand, in O(N × levels) time. It equals a
+  quadratic oracle on 1,000 fixtures (Python, numpy, Rust debug and release) and doubles the certified late count
+  (median +153 on the primary panel). It excluded 85 q/s on 52 hosts and 75 q/s on 46 hosts, which the old test passed.
+  This is a necessary bound, not a scheduler, and I claim no priority for it.
 - **An exactness test that caught a real bug:** CI failed on a debug-build overflow in single-block posting lists
-  (6baeb33); fixed in d1108ad, and the corrective CI run passed. The lazy-opening change was checked against two injected
-  mutants (a skipped seek: 17,039 reply mismatches; an off-by-one: 14,262) before any timing.
+  (6baeb33); fixed in d1108ad. Lazy opening was checked against two injected mutants (17,039 and 14,262 reply
+  mismatches) before any timing.
 - **A repeated CPU win:** D (range-clipped read hints, direct-start cursors) paid .74–.84 of the baseline CPU with
-  identical replies on three runners (two vendors).
-- **A missed threshold, reported as missed:** lazy opening cut reads ~4% beyond D (all 12 blocks), short of the
-  pre-registered 5%; it was not confirmed and not adopted.
-- **A bound on routing gains:** an exact counter over 985,518,750 balanced range moves shows a label oracle could gain
-  at most +.0079 MRR@10 at fixed budget; a blind mixture loses .0014.
-- **A tempting quality idea that failed:** an exact count of how often each candidate survives the global top-160
-  cut under every balanced range move did not reorder results better than simpler controls on training queries
-  (+.0002 MRR@10 over the reranker alone, paired 5th percentile −.0010; a plain lexical-rank tiebreak did better). The
-  feature is retired (DECISION-REPORT-28F.md).
-- **Prediction ledger:** 562 pre-registered forecasts scored, 440 held and 122 missed; every miss stays in
+  identical replies on three runners.
+- **Missed thresholds, reported as missed:** lazy opening cut reads ~4% beyond D, short of its registered 5%. The exact
+  admission feature (E70) did not beat simpler controls and is retired. In 28H, seven forecasts missed, six of them
+  because the disk queue was much worse than predicted.
+- **Prediction ledger:** 582 pre-registered forecasts scored, 453 held and 129 missed, every miss in
   [LEDGER.md](../LEDGER.md).
 
-**The next measurement that would decide it:** a fully occupied target host (42 shard copies on one NVMe server, its
-real page cache and readahead), measuring bottom-layer reads, IOPS and throughput per request. It decides whether the
-binding input is 3.6 MB, 7.2 MB, or something else, and therefore whether 65 q/s fits under $30,000.
+**Correction (2026-12-31).** The 28F report cited an unverified "UMass CIIR report 1452"; the fetch had failed. The
+verified paper is Zamani, Bendersky, Metzler, Zhuang and Wang, *Stochastic Retrieval-Conditioned Reranking*, ICTIR '22,
+pp. 81–91, doi:10.1145/3539813.3545141. It analyzes expected reranking effectiveness conditional on first-stage
+retrieval. E67's balanced actions and E70's admission counter are not drawn from it.
+
+**The next measurement that would decide it:** a fully occupied target host (42 distinct shard copies on one NVMe
+server, its real page cache and readahead), measuring bottom-layer bytes, IOPS and the service curve under bursts at
+80–95% load. See [TARGET-HOST-REPLICATION.md](TARGET-HOST-REPLICATION.md) and the manuscript
+[MANUSCRIPT-28H.md](MANUSCRIPT-28H.md).
