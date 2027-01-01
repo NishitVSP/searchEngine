@@ -1,0 +1,640 @@
+{
+ "round": "28J",
+ "registered_utc": "2027-01-01T12:23:22Z",
+ "start_commit": "de331d030594fc76fdcfd79767699236266789fb",
+ "registered_before": "any E74-E77 endpoint, any G or delta value, any paced replay output",
+ "J0_utc": "2027-01-01T12:17:02Z",
+ "clock": {
+  "work_budget_end_utc": "2027-01-02T03:17:02Z",
+  "measurement_end_utc": "2027-01-02T01:32:02Z",
+  "protected_closeout_min": 105,
+  "experiment_cutoff_utc": "2027-01-02T17:47:58Z",
+  "hard_stop_utc": "2027-01-03T17:47:58Z",
+  "rule": "measurements end at the earlier of J0+15h-105min and the experiment cutoff; all work stops by the earlier of J0+15h and the hard stop"
+ },
+ "scope": "local follow-up to the closed five-day campaign (28A-28I); $0; no measurement workflow dispatch or rerun (all four production jobs spent); no rental, Colab, corpus or model fetch; R3 stays the deployment default; E70 retired; no new retrieval model, no change of judge, depth, domain, route, ties or cache",
+ "ids": {
+  "E74": "missing FIFO controls, historical reproduction, parent-level tail diagnostic",
+  "E75": "two-gap first-wave regulator (Rust core crates/se/src/admission.rs, proof, oracle)",
+  "E76": "paced coupled replay (E73 kernel with release times, latency origin = offered arrival), native kernel parity, M0-M4 panel, grid, bands, sensitivities",
+  "E77": "opt-in live request dispatcher against a real se e38-serve process on a generated fixture, fault tests, microbenchmark"
+ },
+ "machine": "owner laptop, WSL2 7.7 GB, one heavy group under systemd-run --user --scope -p MemoryMax=5G, <= 2 compute threads, BLAS/OMP single-threaded, E31_POOL=2, offline rustc 1.101.0 standalone builds, C: scratch <= 3 GiB combined, D: >= 6.0 GB free, no VHDX growth",
+ "inputs_sha256": {
+  "runs/phase25b/replay/traces.json.gz": "15cfbb7485680c4114b57146ce4acffed9a23aadf35987ea7b63ad47f0fcc02b",
+  "scripts/e73_kernel.rs": "3aaa20e92b70192cb1b0d7f5037b55ecc9e25160f0d57689001d284488fe0ec7",
+  "python/e73_replay.py": "f2c7849a92b338185f66fa531f874c206719351f24665752a510eb074446fdca",
+  "python/queue25a.py": "dc0138533ea6bad771789207c5d3bf609d03e02f75005437e40d82e46e49fd27",
+  "python/e31_replay.py": "7b8dfe981330a7e5c2fa9c10b3d53ffbb5f47d7b7ab171fceee89854c4f0160b",
+  "python/e34_replay.py": "9ccf215a2006baeb3da037071f27fb6e6224199f49614881325514e2061d617c",
+  "python/e34_plan.py": "e86de93bfbc1c6732ee9982c977247de63c79dd597887dbdca7731a65363f734",
+  "python/e24_place.py": "c67ac6fc6753abd78552e8136de8592f3c38fdf78f95bbfc8edc62bb28e1701b",
+  "python/e49_capacity.py": "49a1088d2f2771894b970fb39dbcb517afc404363d1c9957dbb91406c4ee91d2",
+  "python/e49_replay.py": "ab2db6ddf2363d2b2af5a50c539db92256182919d229b7c8f4c392d4ec417ff7",
+  "python/e29_fleet.py": "eb70bbb02ea88465632285977a5b45b6fd0395a5aebcae78a7ad7c97b8d7f916",
+  "python/e20_queue.py": "3dfd27790ccd0949a106b11e59ecd46198a6709570eff5358de8cbdf73c06a20",
+  "python/e26_queue.py": "48d74f6a857d9b7195ea14f5284eb7c0915a99b84ba287287dd9c44baa5fce5a",
+  "python/e66_capacity.py": "399eb86736859cdcd3ff50939adec5d9a0a76349287e2cfb760322c6462d6ac6",
+  "python/e71_grid.py": "bc54735642b1b5250ec879684f8d0315d8ed814d8fe85ee15b44bac4379fadc4",
+  "python/e72_bound.py": "9171ec8db0dce2c36782c8baf3134f6965a4bdebc9a52a22fd0a82dd62393c7a",
+  "scripts/e72_bound.rs": "573f46874597378c6b79f81d74c3eee836e7b66563af3423bdf697bd7fc0d347",
+  "runs/phase28h/e73-screens.json": "3fdeda08c7d00bf5307d1531fa7a46fd41c6cd614d61935229978606bd80ef45",
+  "runs/phase28h/e73-primary.json": "5a6c781348091b3ee5ac38630f3880679a119411ac38fbfebd0072d365f54915",
+  "runs/phase28h/summary.json": "a15a046c57557021f1435d8fa0846c910832d6571c9a226c0dc26c46da124660",
+  "runs/phase28f/scenario-d32.json": "43ad2adfa14d8ca6ed23ed9f662adfd17fdfdf48589bb1521d9a105170c21639",
+  "runs/phase28f/fleet.json": "412a8a9bfb10315d36e0f8504fad3ccea8c7a249c7a63dd82341912ef43ed42e",
+  "crates/se/src/admission.rs": "ac26b12e9ed32048878750fec59cf844a034a86a13707bebc2a874fd7e67779a",
+  "crates/se/src/e38.rs": "600f0d568974bfd265afb94dce95359e90293c2d5ae8d050f1ec72c2715389e9",
+  "python/e38_load.py": "e700b3b26ee2593011ec83d58e4129de983f6ad7a213923dc3b971d1145b33c2",
+  "scripts/verify.py": "da9a29ccd99e646f299b95bbc58eb8e55c19477fce3d3bf45a027fc7fc932af3",
+  "docs/evidence-25a.json": "35a5973ba466da825cb4106ae85c23336233c7d340690c3c142409dfa19c96ab"
+ },
+ "scenarios_MB": {
+  "A1": 3.597444096,
+  "D128": 3.834343424,
+  "D32": 2.937204736,
+  "J3": 7.219605504,
+  "names": {
+   "A1": "historical_jobs12",
+   "D128": "calibrated_d128",
+   "D32": "treatment_d32",
+   "J3": "adverse_job3 (static stress only)"
+  }
+ },
+ "constants": {
+  "shards": 953,
+  "repairs": 40,
+  "r_MB": "0.9843580491",
+  "evidence_docs": 160,
+  "z_MB": "0.0033273695320745866",
+  "cache": 0.4,
+  "bw_MBps": 6000,
+  "d_cpu_ratio": 0.8371938116641807,
+  "bill_cents": "770379 + 36708 H + 30108 G",
+  "price_cap_cents": 3000000,
+  "price_cap_75_milestone_cents": 2850000,
+  "center_rate": "2q(1-.40)",
+  "ticks": "center, center +/- 1; bands 41 ticks of .05 from -1 to +1",
+  "warmup": "first 10% of parents by original arrival order",
+  "duration_s": 1800,
+  "arrivals": "queue25a.common_parents, hyperexponential SCV 4, master max_rate 170"
+ },
+ "E74": {
+  "reproduction": {
+   "cells": 24,
+   "source": "runs/phase28h/e73-screens.json cells",
+   "selection": "strata = sorted distinct (point, coupled, view, healthy|lost, active); round-robin over sorted strata, first unused cell of each stratum in sorted (seed, rate) order, until 24; 50/A1 first, 75/D32 second in the report",
+   "tolerance_s": 1e-08,
+   "decisions": "exact"
+  },
+  "fifo_50_d32": {
+   "row": [
+    50,
+    46,
+    8,
+    "D32"
+   ],
+   "cells": 120,
+   "shape": "ticks 59,60,61 x {healthy, static worst loss} x {historical, matched} x seeds 49101-49105 x active {8,7}",
+   "kernel": "unchanged E73 binary, base_spec/inputs/index_run/finish, a new wrapper; POINTS and e73-screens.json untouched",
+   "report": "per key: integrated p99, judge p99, growth, CPU and disk utilization; per seed p50/p95/p99 of first, repair, evidence and post-index delays of the same parents"
+  },
+  "direct_controls": {
+   "a1_58": [
+    58,
+    46,
+    8,
+    "A1"
+   ],
+   "a1_60": [
+    60,
+    48,
+    10,
+    "A1"
+   ],
+   "cells": "upper tick, static worst loss, historical, one judge down, seeds 49101-49105",
+   "if_all_five_pass": "complete the 120-cell screen before calling it passed",
+   "never_infer": true
+  },
+  "diagnostic": {
+   "decomposition": "e-a = (u-a)+(b-u)+(c-b)+(d-c)+(e-d), dt = 0; a offered, u dispatch, b first wave done, c repairs done, d index/evidence done, e final",
+   "tail": "exact worst 1% by e-a among scored parents, ties by ordinal; mean of each term and their sum; late counts per barrier",
+   "overtaken": "a parent counts at a stage (repair, evidence) if on the last-finishing owner of that stage the most recent first-wave grant has a later ordinal and is unfinished at the stage release; once per parent, per-stage counts kept; association only",
+   "bursts": "inter-completion gaps and 10 ms / 50 ms burst counts at arrival, dispatch, index completion, GPU submission",
+   "publish": "summaries and 20-bin histograms only"
+  }
+ },
+ "E75": {
+  "plan": "c_ht from e34_replay.schedules(H, lost)['C0']; e_h from e73_replay.evidence_maps(H, lost); w_ht = c_ht (f + 40 r/953) + e_h exact rationals; x_ht = ceil(1e9 * 1.02 * w_ht / 6000) ns once per owner-turn; pair_ns = max over (state, live h) of x_h0 + x_h1; adjacent_ns = max over (state, live h) of min(x_h0, x_h1); states = healthy and every single index-owner loss; frozen per (H, scenario)",
+  "checks": "sum_h c_ht = 953 per turn, owners live and legal, sum_h w_ht = 953 f + 40 r + 160 z before rounding, 0 <= 2 delta <= G",
+  "arms": {
+   "F": "u = a (E73 times, no ns conversion)",
+   "O": "issuer overhead only, no gaps",
+   "S": "u_j = max(e_j, u_(j-1) + ceil(G/2))",
+   "K": "u_j = max(e_j, u_(j-1), u_(j-2) + G)",
+   "T": "u_j = max(e_j, u_(j-1) + delta, u_(j-2) + G)"
+  },
+  "issuer": "paced arms and O: p_j = max(a_j, p_(j-1)) + 50 us; e_j = p_j + 0.5 ms; arrivals rounded up to ns; latency origin stays the binary64 offered arrival",
+  "stability": "S: lambda_upper * ceil(G/2) < 1e9; K, T: lambda_upper * max(G/2, delta) < 1e9 (integer comparison on exact rationals); issuer lambda * 50 us < 1; failing arm rejected for that row, margin never reduced",
+  "proof": "phase-independent all-interval envelope: every block i..j, every live owner, either starting turn: sum of nominal x <= b_h + u_j - u_i with b_h = max(x_h0, x_h1); necessity, sufficiency and earliest-release induction in docs/MANUSCRIPT-28J.md",
+  "tests": {
+   "synthetic": ">= 2,000 cases, seed 75011, n 1-35, owners 1-7, exact agreement with the all-interval oracle",
+   "brute_force": ">= 100 tiny cases (n <= 6, bounded horizon)",
+   "builds": "Rust debug and release vs Python",
+   "mutants": [
+    "no delta",
+    "no G",
+    "mean across states",
+    "min(max x0, max x1) for delta",
+    "single starting phase",
+    "reset at trim"
+   ],
+   "causality": "changing future arrivals and properties leaves the issued prefix identical",
+   "worked_fixture": {
+    "owners": [
+     [
+      9,
+      1
+     ],
+     [
+      4,
+      4
+     ]
+    ],
+    "G": 10,
+    "delta": 4,
+    "T": [
+     0,
+     4,
+     10,
+     14,
+     20,
+     24
+    ],
+    "S": [
+     0,
+     5,
+     10,
+     15,
+     20,
+     25
+    ],
+    "K": [
+     0,
+     0,
+     10,
+     10,
+     20,
+     20
+    ]
+   }
+  }
+ },
+ "E76": {
+  "replay": "paced release times replace only the kernel arrival times; all other arrays, seeds, evidence mode, multipliers and charges fixed; e73.finish with ORIGINAL offered times; every offered request admitted, drain after the window; utilization denominator 1,800 s",
+  "cell_pass": "E73 passes (finite, CPU util < 1, rho_coord < 1, rho_gpu < 1, no growth, judge p99 < 250 ms, p99 <= 1000 ms, disk util < 1) AND admission wait not growing (last third vs middle third, E73 rule) AND gate bound < 1",
+  "native": "scripts/e76_kernel.rs: E73 event semantics plus stage instrumentation and the coordinator/GPU FIFO join; parity vs Python + unchanged E73 kernel on >= 300 synthetic cases (seed 76021) and >= 24 real 50/75 cells; p99/completions <= 1e-8 s, utilization <= 1e-8, integer grants bitwise; if parity fails the Python path is the authority",
+  "work_accounting": "executed first contacts, repairs, evidence MB, CPU and disk busy per host recomputed from events; identical for F, O, S, K, T within relative 1e-8",
+  "panel": {
+   "rows": {
+    "M0": [
+     50,
+     46,
+     8,
+     "A1"
+    ],
+    "M1": [
+     50,
+     46,
+     8,
+     "D32"
+    ],
+    "M2": [
+     50,
+     46,
+     8,
+     "D128"
+    ],
+    "M3": [
+     60,
+     48,
+     10,
+     "D32"
+    ],
+    "M4": [
+     75,
+     48,
+     10,
+     "D32"
+    ]
+   },
+   "cells": "historical CPU, static worst loss, one judge down, upper tick, seeds 49101-49105; arms F, S, K, T on every row, O on M0 and M1; same parent stream for every arm",
+   "operational_gate": "one paced arm: median paired p99 ratio vs F <= .80 on M0, wins >= 4 of 5 seeds, median paired p50 increase <= 75 ms, zero correctness changes, total p99 <= 1 s and judge p99 < 250 ms on all five seeds",
+   "t_gate": "T meets the operational gate and T/S <= .95 and T/K <= .95 (median paired total p99), wins >= 4/5 against each, median judge p99 <= 1.02 x each; S and K valid",
+   "challenger": "T if t_gate; else S if operational; else K if operational; else S as a labeled diagnostic challenger"
+  },
+  "grid": {
+   "anchors_50": {
+    "scenarios": [
+     "D32",
+     "A1"
+    ],
+    "order": [
+     "46+8",
+     "46+9",
+     "48+8",
+     "48+9",
+     "48+10",
+     "50+9",
+     "50+10",
+     "52+10"
+    ],
+    "d128": "46+8 pilot and the chosen D32 fleet as sensitivity"
+   },
+   "throughput_D32": {
+    "q": [
+     55,
+     58,
+     60,
+     65,
+     70,
+     75,
+     80
+    ],
+    "H": [
+     46,
+     48,
+     50,
+     52,
+     54
+    ],
+    "G": [
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "price": "< 3,000,000 cents; 75 milestone separately < 2,850,000"
+   },
+   "prescreen": "F and the frozen challenger on the five upper-tick historical worst-loss one-down seeds; prune a pair at its first real gate failure; no interpolation",
+   "extended": "seeds 49101-49105 x center and +/-1 x healthy, losses 0, 10, 23 and static worst if distinct x historical and matched x all and one-down judges (240 or 300 cells)",
+   "order": "anchors: lowest bill first; throughput: highest surviving q first then lowest bill; at equal price F first then the challenger; at most six extended screens on the higher-rate branch",
+   "fresh": "seeds 74101-74105, center and upper tick, worst loss and healthy, both views, one judge down; reported separately, never used to select",
+   "selection_manifest": "write-once JSON with sha256 and UTC before any 49201-49205 confirmation cell",
+   "bands": "41 ticks (-1..+1 step .05) x seeds 49201-49205 x each state x both views x both judge counts = 205 cells per state (3,280 or 4,100); pass only on 100% completeness and every cell passing; stop at the first failing cell",
+   "band_priority": [
+    "cheapest surviving 50 D32 row (F if it passes at that price)",
+    "strongest surviving 50 A1 row at the lowest screened price",
+    "highest surviving D32 rate above 50",
+    "sealed backup if a band failed, else a matched policy control at the best winning row or the 50 D128 sensitivity"
+   ],
+   "max_new_bands": 4,
+   "fallback": "if no 50 row completes a passing band: 45 then 40 q/s on 46+8 D32, F and challenger, same screens; one band slot reserved when both 50 scenarios are eliminated"
+  },
+  "sensitivities": [
+   "timing: +2 ms hop, work-conserving measured issuer CPU (floor 50 us), one fewer coordinator worker, +1 ms oversleep every tenth grant, one 100 ms pause at t = 900 s",
+   "spatial: sampled evidence, CPU-correlated and permuted f, +10% realized f with nominal calibration",
+   "demand: 30% cache, 4.5 GB/s service with 6 GB/s gaps, doubled repair bytes, no judge speed transfer, combined",
+   "burstiness: SCV 1, 4 (must equal the original stream), 7 with the registered generator",
+   "counterfactual (M0, M4, unpriced): repair disk work zero; evidence disk omitted",
+   "rate floor: 45 then 40 q/s on 46+8 D32 if no 50 band passes"
+  ]
+ },
+ "E77": {
+  "core": "crates/se/src/admission.rs (shared with the replay via #[path])",
+  "dispatcher": "scripts/e77_dispatch.rs standalone (rustc), one ordered issuer, newline protocol HELLO/READY/ENQUEUE/GRANT/ACK/DRAIN/DRAINED, bounded 4,096 tickets, frames <= 1,024 bytes, one in-flight unacknowledged grant, commit at the ACK receipt",
+  "client": "python/e77_live.py, one monotonic clock per process, no query text leaves the client",
+  "fixture": "generated synthetic corpus (.invalid URLs), two disjoint 8,192-row shards built with the existing release se binary (index, kth 10/200, range-stats 64/4096, e31-manifest, e38-verify, e38-serve --floor --engine u --workers 1), SE_POSTINGS_ADVICE=lookahead-heads SE_LOOKAHEAD_KB=32 for every arm",
+  "positive": "gap plan of 50/46+8 D32; three streams seeds 77101-77103 at 61/s, 2,000 timed parents + 100 warmups each; arms F, S, K, T, same streams, leading arm rotated by seed; 24,000 timed parents, 48,000 shard replies; normalized reply equality (us and cpu_ns normalized) by original ordinal",
+  "faults": [
+   "stale generation",
+   "duplicate ordinal",
+   "out-of-order submit",
+   "incorrect ACK",
+   "invalid profile",
+   "issuer EOF",
+   "backpressure",
+   "stalled or terminated fixture child",
+   "DRAIN with work pending",
+   "shutdown with a full channel"
+  ],
+  "virtual": "100,000 tickets per policy: four ingress sources into one sequencer, repeated timestamps, C0 alternation, oversleep, 100 ms stall without expired-grant flood, lost owner epoch, cancelled ticket",
+  "microbench": ">= 1,000,000 deterministic tickets x nine interleaved runs, checksummed, empty-loop reference, raw and incremental ns/decision"
+ },
+ "forecasts": [
+  {
+   "id": "J01",
+   "path": "fifo.d32_50.pass_cells",
+   "def": "Coupled cells passing out of the first 120 (50 q/s, 46+8, D32, FIFO)",
+   "lo": 60,
+   "hi": 120,
+   "unit": "cells",
+   "comparator": "lo <= value <= hi (inclusive, raw value)",
+   "kind": "capacity/mechanism"
+  },
+  {
+   "id": "J02",
+   "path": "fifo.d32_50.worst_total_s",
+   "def": "Maximum total p99 across those 120",
+   "lo": 0.48,
+   "hi": 1.4,
+   "unit": "s",
+   "comparator": "lo <= value <= hi (inclusive, raw value)",
+   "kind": "capacity/mechanism"
+  },
+  {
+   "id": "J03",
+   "path": "fifo.d32_50.worst_judge_s",
+   "def": "Maximum judge p99 across those 120",
+   "lo": 0.16,
+   "hi": 0.36,
+   "unit": "s",
+   "comparator": "lo <= value <= hi (inclusive, raw value)",
+   "kind": "capacity/mechanism"
+  },
+  {
+   "id": "J04",
+   "path": "fifo.a1_58.upper_fail_count",
+   "def": "58 q/s 46+8 A1 rejected upper cells out of five",
+   "lo": 4,
+   "hi": 5,
+   "unit": "cells",
+   "comparator": "lo <= value <= hi (inclusive, raw value)",
+   "kind": "capacity/mechanism"
+  },
+  {
+   "id": "J05",
+   "path": "fifo.a1_60.upper_fail_count",
+   "def": "60 q/s 48+10 A1 rejected upper cells out of five",
+   "lo": 4,
+   "hi": 5,
+   "unit": "cells",
+   "comparator": "lo <= value <= hi (inclusive, raw value)",
+   "kind": "capacity/mechanism"
+  },
+  {
+   "id": "J06",
+   "path": "m0.f_overtaken_fraction",
+   "def": "Median over five seeds of the F top-1% fraction whose repair or evidence stage waited behind a later first wave on its critical owner",
+   "lo": 0.35,
+   "hi": 1,
+   "unit": "fraction",
+   "comparator": "lo <= value <= hi (inclusive, raw value)",
+   "kind": "capacity/mechanism"
+  },
+  {
+   "id": "J07",
+   "path": "gate.a1_46.pair_ms",
+   "def": "G (pair_ns) for M0",
+   "lo": 24,
+   "hi": 32,
+   "unit": "ms",
+   "comparator": "lo <= value <= hi (inclusive, raw value)",
+   "kind": "capacity/mechanism"
+  },
+  {
+   "id": "J08",
+   "path": "gate.a1_46.adjacent_ms",
+   "def": "delta (adjacent_ns) for M0",
+   "lo": 0.05,
+   "hi": 4,
+   "unit": "ms",
+   "comparator": "lo <= value <= hi (inclusive, raw value)",
+   "kind": "capacity/mechanism"
+  },
+  {
+   "id": "J09",
+   "path": "gate.oracle_disagreements",
+   "def": "T vs independent all-interval oracle",
+   "lo": 0,
+   "hi": 0,
+   "unit": "count",
+   "comparator": "lo <= value <= hi (inclusive, raw value)",
+   "kind": "validation"
+  },
+  {
+   "id": "J10",
+   "path": "gate.prefix_causality_errors",
+   "def": "Future-suffix changes affecting the issued prefix",
+   "lo": 0,
+   "hi": 0,
+   "unit": "count",
+   "comparator": "lo <= value <= hi (inclusive, raw value)",
+   "kind": "validation"
+  },
+  {
+   "id": "J11",
+   "path": "replay.native_max_abs_s",
+   "def": "Largest absolute clock error on the registered native comparisons",
+   "lo": 0,
+   "hi": 1e-08,
+   "unit": "s",
+   "comparator": "lo <= value <= hi (inclusive, raw value)",
+   "kind": "validation"
+  },
+  {
+   "id": "J12",
+   "path": "m0.s_over_f",
+   "def": "S/F median paired total p99 ratio",
+   "lo": 0.23,
+   "hi": 0.78,
+   "unit": "ratio",
+   "comparator": "lo <= value <= hi (inclusive, raw value)",
+   "kind": "capacity/mechanism"
+  },
+  {
+   "id": "J13",
+   "path": "m0.t_over_s",
+   "def": "T/S median paired total p99 ratio",
+   "lo": 0.9,
+   "hi": 1.16,
+   "unit": "ratio",
+   "comparator": "lo <= value <= hi (inclusive, raw value)",
+   "kind": "capacity/mechanism"
+  },
+  {
+   "id": "J14",
+   "path": "m0.t_over_k",
+   "def": "T/K median paired total p99 ratio",
+   "lo": 0.9,
+   "hi": 1.14,
+   "unit": "ratio",
+   "comparator": "lo <= value <= hi (inclusive, raw value)",
+   "kind": "capacity/mechanism"
+  },
+  {
+   "id": "J15",
+   "path": "m0.t_total_s",
+   "def": "T median total p99",
+   "lo": 0.3,
+   "hi": 1.1,
+   "unit": "s",
+   "comparator": "lo <= value <= hi (inclusive, raw value)",
+   "kind": "capacity/mechanism"
+  },
+  {
+   "id": "J16",
+   "path": "m0.t_judge_s",
+   "def": "T median judge p99",
+   "lo": 0.12,
+   "hi": 0.29,
+   "unit": "s",
+   "comparator": "lo <= value <= hi (inclusive, raw value)",
+   "kind": "capacity/mechanism"
+  },
+  {
+   "id": "J17",
+   "path": "m0.t_specific_pass",
+   "def": "T clears the full mechanism gate (1 pass, 0 completed failure)",
+   "lo": 0,
+   "hi": 0,
+   "unit": "indicator",
+   "comparator": "lo <= value <= hi (inclusive, raw value)",
+   "kind": "capacity/mechanism"
+  },
+  {
+   "id": "J18",
+   "path": "m1.t_over_f",
+   "def": "T/F median paired total p99 ratio, D32 at 50",
+   "lo": 0.32,
+   "hi": 1.05,
+   "unit": "ratio",
+   "comparator": "lo <= value <= hi (inclusive, raw value)",
+   "kind": "capacity/mechanism"
+  },
+  {
+   "id": "J19",
+   "path": "m3.t_over_f",
+   "def": "T/F median paired total p99 ratio, D32 at 60",
+   "lo": 0.25,
+   "hi": 0.95,
+   "unit": "ratio",
+   "comparator": "lo <= value <= hi (inclusive, raw value)",
+   "kind": "capacity/mechanism"
+  },
+  {
+   "id": "J20",
+   "path": "m4.t_over_f",
+   "def": "T/F median paired total p99 ratio, D32 at 75",
+   "lo": 0.18,
+   "hi": 0.9,
+   "unit": "ratio",
+   "comparator": "lo <= value <= hi (inclusive, raw value)",
+   "kind": "capacity/mechanism"
+  },
+  {
+   "id": "J21",
+   "path": "screen.d32_50_46_8.any_pass",
+   "def": "F or the preselected challenger passes the complete extended screen at 50, 46+8, D32",
+   "lo": 1,
+   "hi": 1,
+   "unit": "indicator",
+   "comparator": "lo <= value <= hi (inclusive, raw value)",
+   "kind": "capacity/mechanism"
+  },
+  {
+   "id": "J22",
+   "path": "confirm.d32_50.first_sealed_pass",
+   "def": "First sealed D32 50 band passes every cell",
+   "lo": 1,
+   "hi": 1,
+   "unit": "indicator",
+   "comparator": "lo <= value <= hi (inclusive, raw value)",
+   "kind": "capacity/mechanism"
+  },
+  {
+   "id": "J23",
+   "path": "confirm.a1_50.first_sealed_pass",
+   "def": "First sealed A1 50 band passes every cell",
+   "lo": 1,
+   "hi": 1,
+   "unit": "indicator",
+   "comparator": "lo <= value <= hi (inclusive, raw value)",
+   "kind": "capacity/mechanism"
+  },
+  {
+   "id": "J24",
+   "path": "confirm.d32_above50.first_sealed_pass",
+   "def": "First sealed above-50 D32 band passes every cell",
+   "lo": 0,
+   "hi": 0,
+   "unit": "indicator",
+   "comparator": "lo <= value <= hi (inclusive, raw value)",
+   "kind": "capacity/mechanism"
+  },
+  {
+   "id": "J25",
+   "path": "live.reply_errors",
+   "def": "Incorrect, missing or duplicate normalized fixture replies in the positive test",
+   "lo": 0,
+   "hi": 0,
+   "unit": "count",
+   "comparator": "lo <= value <= hi (inclusive, raw value)",
+   "kind": "validation"
+  },
+  {
+   "id": "J26",
+   "path": "live.dispatch_early_count",
+   "def": "Actual committed grant violations, paced positive tests",
+   "lo": 0,
+   "hi": 0,
+   "unit": "count",
+   "comparator": "lo <= value <= hi (inclusive, raw value)",
+   "kind": "validation"
+  },
+  {
+   "id": "J27",
+   "path": "live.t_overshoot_p99_ms",
+   "def": "Pooled grant overshoot p99 for 6,000 timed T parents",
+   "lo": 0.01,
+   "hi": 8,
+   "unit": "ms",
+   "comparator": "lo <= value <= hi (inclusive, raw value)",
+   "kind": "validation"
+  },
+  {
+   "id": "J28",
+   "path": "live.core_raw_ns",
+   "def": "Median of nine Rust raw batch ns/decision estimates",
+   "lo": 1,
+   "hi": 250,
+   "unit": "ns",
+   "comparator": "lo <= value <= hi (inclusive, raw value)",
+   "kind": "validation"
+  },
+  {
+   "id": "J29",
+   "path": "live.silent_fault_successes",
+   "def": "Fault tests returning successful partial responses",
+   "lo": 0,
+   "hi": 0,
+   "unit": "count",
+   "comparator": "lo <= value <= hi (inclusive, raw value)",
+   "kind": "validation"
+  },
+  {
+   "id": "J30",
+   "path": "stress.m0_scv7_over4",
+   "def": "Median paired S total p99 ratio under SCV 7 vs 4, M0, same five seeds",
+   "lo": 1.08,
+   "hi": 4.5,
+   "unit": "ratio",
+   "comparator": "lo <= value <= hi (inclusive, raw value)",
+   "kind": "capacity/mechanism"
+  }
+ ],
+ "scoring": "ledger rows from 583; one value per seed for panel statistics, median of five within-seed ratios; indicator 1 pass, 0 completed failure, null unknown; a count is evaluated only on its full denominator; untriggered bands unscored; interrupted bands incomplete; validation rows reported separately",
+ "cut_order": [
+  "historical equivalence, 120 baseline cells, tested Rust core, matched M0/M1",
+  "strongest 50 D32 and 50 A1 answer (full band first)",
+  "two-shard E77 demo, equality checks, fault tests, verifier, ledger, report",
+  "further bands, fresh checks, full live timing, sensitivities in registered order",
+  "optional 14-shard semantics, interactive polish"
+ ],
+ "commands": {
+  "tests": "python3 -B python/test_e28j.py; rustc --edition 2021 --test crates/se/src/admission.rs",
+  "reproduce": "python3 scripts/reproduce_28j.py --check [--cell KEY | --panel M0 | --band ID]"
+ },
+ "public_data": "aggregates only: no labels, raw queries, passage text, per-query document ids, ranks, tokens, secrets or host metadata"
+}

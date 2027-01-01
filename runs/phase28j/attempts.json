@@ -1,0 +1,10 @@
+{
+ "round": "28J",
+ "attempts": [
+  {
+   "utc": "2027-01-01T12:17:02Z",
+   "what": "J0 inventory: clean main at de331d0, D: 6.682 GB free, C: scratch 2.0 GB (cargo target 1.78 GB, retained), VHDX 133.638 GB",
+   "status": "ok"
+  }
+ ]
+}
