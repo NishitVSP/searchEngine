@@ -94,3 +94,17 @@
 - **Final status (2026-12-31):** the five-day campaign is closed. No experiment, band or job is running; all four
   production slots were used before 28H; no fifth job. The next useful external action is the unexecuted, separately
   authorized protocol in docs/TARGET-HOST-REPLICATION.md.
+
+## Follow-up 28J/28K (2027-01-01, owner-requested after the close; separate registry, the record above unchanged)
+
+- 12:17 J0. 12:26 registration `3b01843` pushed (`[skip ci]`) before any endpoint.
+- 12:29 E74: unchanged FIFO 50/46+8 D32 screen 94/120; 58 and 60 q/s A1 controls 5/5 rejected each.
+- 12:34–12:37 E75 suite passes (oracle, exhaustive minimum, Rust bitwise, mutants); M0–M4 panel: S/F .459 on M0,
+  T/S .994, T/K 1.000; challenger frozen as S.
+- 12:40–13:26 50 q/s anchors: S passes the extended screen at 46+8 on D32 and A1; FIFO first passes at 46+9 (D32) and
+  52+10 (A1).
+- 14:27 D32 50 band 4,100/4,100 (S). 15:27 A1 50 band 4,100/4,100 (S). 15:51 throughput winner 70 q/s on 52+9.
+- 16:01 E77 live: 24,000 timed parents, 0 reply errors, identical replies; faults all explicit.
+- 17:01 70 q/s band 4,100/4,100 (S). 17:14 sensitivities and counterfactuals. 17:19 matched FIFO control band rejected.
+- No measurement workflow, $0, D: free minimum 7.17 GB, scratch peak 2.02 GiB, VHDX unchanged. Nothing left running
+  after the 28K commit.

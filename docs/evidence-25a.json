@@ -1,5 +1,5 @@
 {
- "generated_at_commit": "0edf3f9f6333526ae5410aa07954248f2c7644bb",
+ "generated_at_commit": "3b018431311cb06b29d6c534ac0582345ed2ea28",
  "note": "expected = the value at generation time; sha256 of the source file",
  "claims": [
   {
@@ -2284,6 +2284,400 @@
    "units": "bool",
    "tolerance": 0,
    "description": "28I: the 50/58/60/65/75 bands recounted from committed cells; prices, workers, routers, active fields"
+  },
+  {
+   "id": "j74-fifo50-pass",
+   "file": "runs/phase28j/summary.json",
+   "sha256": "ee059839881a5e80f3d01861a3a23d878b63bfebee9467db150f5ad7e9a9c475",
+   "path": [
+    "values",
+    "fifo",
+    "d32_50",
+    "pass_cells"
+   ],
+   "expected": 94,
+   "units": "cells",
+   "tolerance": 0,
+   "description": "28K E74: unchanged FIFO 50 q/s 46+8 D32, coupled cells passing out of 120"
+  },
+  {
+   "id": "j74-fifo50-worst",
+   "file": "runs/phase28j/summary.json",
+   "sha256": "ee059839881a5e80f3d01861a3a23d878b63bfebee9467db150f5ad7e9a9c475",
+   "path": [
+    "values",
+    "fifo",
+    "d32_50",
+    "worst_total_s"
+   ],
+   "expected": 0.6775594176941695,
+   "units": "s",
+   "tolerance": 1e-12,
+   "description": "28K E74: worst total p99 of those 120 cells"
+  },
+  {
+   "id": "j74-fifo50-judge",
+   "file": "runs/phase28j/summary.json",
+   "sha256": "ee059839881a5e80f3d01861a3a23d878b63bfebee9467db150f5ad7e9a9c475",
+   "path": [
+    "values",
+    "fifo",
+    "d32_50",
+    "worst_judge_s"
+   ],
+   "expected": 0.2684193404513735,
+   "units": "s",
+   "tolerance": 1e-12,
+   "description": "28K E74: worst judge p99 of those 120 cells"
+  },
+  {
+   "id": "j74-a1-58",
+   "file": "runs/phase28j/summary.json",
+   "sha256": "ee059839881a5e80f3d01861a3a23d878b63bfebee9467db150f5ad7e9a9c475",
+   "path": [
+    "values",
+    "fifo",
+    "a1_58",
+    "upper_fail_count"
+   ],
+   "expected": 5,
+   "units": "cells",
+   "tolerance": 0,
+   "description": "28K E74: 58 q/s 46+8 A1 upper cells rejected of five"
+  },
+  {
+   "id": "j74-a1-60",
+   "file": "runs/phase28j/summary.json",
+   "sha256": "ee059839881a5e80f3d01861a3a23d878b63bfebee9467db150f5ad7e9a9c475",
+   "path": [
+    "values",
+    "fifo",
+    "a1_60",
+    "upper_fail_count"
+   ],
+   "expected": 5,
+   "units": "cells",
+   "tolerance": 0,
+   "description": "28K E74: 60 q/s 48+10 A1 upper cells rejected of five"
+  },
+  {
+   "id": "j75-pair-46-a1",
+   "file": "runs/phase28j/summary.json",
+   "sha256": "ee059839881a5e80f3d01861a3a23d878b63bfebee9467db150f5ad7e9a9c475",
+   "path": [
+    "values",
+    "gate",
+    "a1_46",
+    "pair_ms"
+   ],
+   "expected": 27.222106,
+   "units": "ms",
+   "tolerance": 1e-12,
+   "description": "28K E75: G for 46 hosts, A1"
+  },
+  {
+   "id": "j75-adj-46-a1",
+   "file": "runs/phase28j/summary.json",
+   "sha256": "ee059839881a5e80f3d01861a3a23d878b63bfebee9467db150f5ad7e9a9c475",
+   "path": [
+    "values",
+    "gate",
+    "a1_46",
+    "adjacent_ms"
+   ],
+   "expected": 1.239268,
+   "units": "ms",
+   "tolerance": 1e-12,
+   "description": "28K E75: delta for 46 hosts, A1"
+  },
+  {
+   "id": "j75-oracle",
+   "file": "runs/phase28j/summary.json",
+   "sha256": "ee059839881a5e80f3d01861a3a23d878b63bfebee9467db150f5ad7e9a9c475",
+   "path": [
+    "values",
+    "gate",
+    "oracle_disagreements"
+   ],
+   "expected": 0,
+   "units": "cases",
+   "tolerance": 0,
+   "description": "28K E75: T against the all-interval oracle, 2,000 cases"
+  },
+  {
+   "id": "j76-native",
+   "file": "runs/phase28j/summary.json",
+   "sha256": "ee059839881a5e80f3d01861a3a23d878b63bfebee9467db150f5ad7e9a9c475",
+   "path": [
+    "values",
+    "replay",
+    "native_max_abs_s"
+   ],
+   "expected": 0.0,
+   "units": "s",
+   "tolerance": 0,
+   "description": "28K E76: native kernel and join against the Python path, largest clock error"
+  },
+  {
+   "id": "j76-m0-s",
+   "file": "runs/phase28j/summary.json",
+   "sha256": "ee059839881a5e80f3d01861a3a23d878b63bfebee9467db150f5ad7e9a9c475",
+   "path": [
+    "values",
+    "m0",
+    "s_over_f"
+   ],
+   "expected": 0.4588408270955526,
+   "units": "ratio",
+   "tolerance": 1e-12,
+   "description": "28K E76: M0 (50 q/s 46+8 A1) median paired p99 ratio S/F"
+  },
+  {
+   "id": "j76-m0-ts",
+   "file": "runs/phase28j/summary.json",
+   "sha256": "ee059839881a5e80f3d01861a3a23d878b63bfebee9467db150f5ad7e9a9c475",
+   "path": [
+    "values",
+    "m0",
+    "t_over_s"
+   ],
+   "expected": 0.9943995816606476,
+   "units": "ratio",
+   "tolerance": 1e-12,
+   "description": "28K E76: M0 T/S"
+  },
+  {
+   "id": "j76-m0-tk",
+   "file": "runs/phase28j/summary.json",
+   "sha256": "ee059839881a5e80f3d01861a3a23d878b63bfebee9467db150f5ad7e9a9c475",
+   "path": [
+    "values",
+    "m0",
+    "t_over_k"
+   ],
+   "expected": 1.0,
+   "units": "ratio",
+   "tolerance": 1e-12,
+   "description": "28K E76: M0 T/K"
+  },
+  {
+   "id": "j76-m4-s",
+   "file": "runs/phase28j/summary.json",
+   "sha256": "ee059839881a5e80f3d01861a3a23d878b63bfebee9467db150f5ad7e9a9c475",
+   "path": [
+    "values",
+    "m4",
+    "s_over_f"
+   ],
+   "expected": 0.506554222417576,
+   "units": "ratio",
+   "tolerance": 1e-12,
+   "description": "28K E76: M4 (75 q/s 48+10 D32) S/F"
+  },
+  {
+   "id": "j76-challenger",
+   "file": "runs/phase28j/summary.json",
+   "sha256": "ee059839881a5e80f3d01861a3a23d878b63bfebee9467db150f5ad7e9a9c475",
+   "path": [
+    "values",
+    "challenger"
+   ],
+   "expected": "S",
+   "units": "arm",
+   "tolerance": 0,
+   "description": "28K E76: frozen challenger by the registered rule"
+  },
+  {
+   "id": "j76-band-d32",
+   "file": "runs/phase28j/summary.json",
+   "sha256": "ee059839881a5e80f3d01861a3a23d878b63bfebee9467db150f5ad7e9a9c475",
+   "path": [
+    "values",
+    "bands",
+    "d32_50-46-8-S",
+    "pass_all"
+   ],
+   "expected": true,
+   "units": "bool",
+   "tolerance": 0,
+   "description": "28K E76: 50 q/s 46+8 D32 S, full band (4,100 cells)"
+  },
+  {
+   "id": "j76-band-d32-worst",
+   "file": "runs/phase28j/summary.json",
+   "sha256": "ee059839881a5e80f3d01861a3a23d878b63bfebee9467db150f5ad7e9a9c475",
+   "path": [
+    "values",
+    "bands",
+    "d32_50-46-8-S",
+    "worst_p99_s"
+   ],
+   "expected": 0.3992281500552508,
+   "units": "s",
+   "tolerance": 1e-12,
+   "description": "28K E76: worst p99 of that band"
+  },
+  {
+   "id": "j-tally",
+   "file": "runs/phase28j/summary.json",
+   "sha256": "ee059839881a5e80f3d01861a3a23d878b63bfebee9467db150f5ad7e9a9c475",
+   "path": [
+    "tally"
+   ],
+   "expected": {
+    "held": 28,
+    "missed": 2,
+    "unscored": 0
+   },
+   "units": "forecasts",
+   "tolerance": 0,
+   "description": "28K: forecast tally J01-J30"
+  },
+  {
+   "id": "j76-band-a1",
+   "file": "runs/phase28j/summary.json",
+   "sha256": "ee059839881a5e80f3d01861a3a23d878b63bfebee9467db150f5ad7e9a9c475",
+   "path": [
+    "values",
+    "bands",
+    "a1_50-46-8-S",
+    "pass_all"
+   ],
+   "expected": true,
+   "units": "bool",
+   "tolerance": 0,
+   "description": "28K E76: 50 q/s 46+8 A1 S, full band (4,100 cells)"
+  },
+  {
+   "id": "j76-band-a1-worst",
+   "file": "runs/phase28j/summary.json",
+   "sha256": "ee059839881a5e80f3d01861a3a23d878b63bfebee9467db150f5ad7e9a9c475",
+   "path": [
+    "values",
+    "bands",
+    "a1_50-46-8-S",
+    "worst_p99_s"
+   ],
+   "expected": 0.8684460283006956,
+   "units": "s",
+   "tolerance": 1e-12,
+   "description": "28K E76: worst p99 of the A1 50 q/s band"
+  },
+  {
+   "id": "j76-band-70",
+   "file": "runs/phase28j/summary.json",
+   "sha256": "ee059839881a5e80f3d01861a3a23d878b63bfebee9467db150f5ad7e9a9c475",
+   "path": [
+    "values",
+    "bands",
+    "d32_above50-70-52-9-D32-S",
+    "pass_all"
+   ],
+   "expected": true,
+   "units": "bool",
+   "tolerance": 0,
+   "description": "28K E76: 70 q/s 52+9 D32 S, full band (4,100 cells)"
+  },
+  {
+   "id": "j76-band-70-worst",
+   "file": "runs/phase28j/summary.json",
+   "sha256": "ee059839881a5e80f3d01861a3a23d878b63bfebee9467db150f5ad7e9a9c475",
+   "path": [
+    "values",
+    "bands",
+    "d32_above50-70-52-9-D32-S",
+    "worst_p99_s"
+   ],
+   "expected": 0.7037434535352531,
+   "units": "s",
+   "tolerance": 1e-12,
+   "description": "28K E76: worst p99 of the 70 q/s band"
+  },
+  {
+   "id": "j76-band-control",
+   "file": "runs/phase28j/summary.json",
+   "sha256": "ee059839881a5e80f3d01861a3a23d878b63bfebee9467db150f5ad7e9a9c475",
+   "path": [
+    "values",
+    "bands",
+    "control-50-46-8-D32-F",
+    "pass_all"
+   ],
+   "expected": false,
+   "units": "bool",
+   "tolerance": 0,
+   "description": "28K E76: matched FIFO control band at 50/46+8 D32 (rejected)"
+  },
+  {
+   "id": "j76-throughput",
+   "file": "runs/phase28j/summary.json",
+   "sha256": "ee059839881a5e80f3d01861a3a23d878b63bfebee9467db150f5ad7e9a9c475",
+   "path": [
+    "values",
+    "throughput",
+    "winner",
+    "row"
+   ],
+   "expected": "70 52+9 D32",
+   "units": "row",
+   "tolerance": 0,
+   "description": "28K E76: highest passing throughput row on the registered grid"
+  },
+  {
+   "id": "j77-reply-errors",
+   "file": "runs/phase28j/summary.json",
+   "sha256": "ee059839881a5e80f3d01861a3a23d878b63bfebee9467db150f5ad7e9a9c475",
+   "path": [
+    "values",
+    "live",
+    "reply_errors"
+   ],
+   "expected": 0,
+   "units": "replies",
+   "tolerance": 0,
+   "description": "28K E77: missing, invalid, duplicate or unequal replies (24,000 timed parents)"
+  },
+  {
+   "id": "j77-overshoot",
+   "file": "runs/phase28j/summary.json",
+   "sha256": "ee059839881a5e80f3d01861a3a23d878b63bfebee9467db150f5ad7e9a9c475",
+   "path": [
+    "values",
+    "live",
+    "t_overshoot_p99_ms"
+   ],
+   "expected": 2.446959,
+   "units": "ms",
+   "tolerance": 1e-12,
+   "description": "28K E77: T grant overshoot p99 (measured, local fixture)"
+  },
+  {
+   "id": "j77-silent",
+   "file": "runs/phase28j/summary.json",
+   "sha256": "ee059839881a5e80f3d01861a3a23d878b63bfebee9467db150f5ad7e9a9c475",
+   "path": [
+    "values",
+    "live",
+    "silent_fault_successes"
+   ],
+   "expected": 0,
+   "units": "faults",
+   "tolerance": 0,
+   "description": "28K E77: injected faults that returned a successful partial reply"
+  },
+  {
+   "id": "j77-core-ns",
+   "file": "runs/phase28j/summary.json",
+   "sha256": "ee059839881a5e80f3d01861a3a23d878b63bfebee9467db150f5ad7e9a9c475",
+   "path": [
+    "values",
+    "live",
+    "core_raw_ns"
+   ],
+   "expected": 3.4579,
+   "units": "ns",
+   "tolerance": 1e-12,
+   "description": "28K E77: median raw gate decision time (measured, laptop)"
   }
  ]
 }

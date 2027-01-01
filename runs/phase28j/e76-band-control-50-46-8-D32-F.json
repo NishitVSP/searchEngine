@@ -1,0 +1,107 @@
+{
+ "row": "50 46+8 D32",
+ "arm": "F",
+ "static": {
+  "q": 50,
+  "H": 46,
+  "G": 8,
+  "scn": "D32",
+  "bill_cents": 2699811,
+  "price_ok": true,
+  "milestone75_ok": null,
+  "aggregate_GB_s": 3.848507370762779,
+  "g_min": 5,
+  "aggregate_ok": true,
+  "gpu_ok": true,
+  "placement_ok": true,
+  "disk_worst_GB_s": 3.9979247608133806,
+  "worst_loss": 13,
+  "disk_ok": true,
+  "cpu_max": 0.45577574689344674,
+  "cpu_ok": true,
+  "gate": {
+   "pair_ns": 22283516,
+   "adjacent_ns": 1014787,
+   "S_util_upper": 0.679647238
+  },
+  "stable": {
+   "F": true,
+   "S": true,
+   "K": true,
+   "T": true
+  },
+  "eligible": true
+ },
+ "states": [
+  null,
+  0,
+  10,
+  13,
+  23
+ ],
+ "required": 4100,
+ "cells_run": 400,
+ "unique": true,
+ "complete": false,
+ "pass_all": false,
+ "summary": {
+  "cells": 400,
+  "pass": 397,
+  "worst_p99_s": 0.5731819845542532,
+  "worst_judge_s": 0.25108583443693533,
+  "worst_p999_s": 0.7991890684244254,
+  "worst_max_s": 1.1231503445822,
+  "max_disk_util": 0.6399185473338705,
+  "max_cpu_util": 0.5150927178199675,
+  "max_admit_p99_ms": 0.0,
+  "first_fail": {
+   "view": "historical",
+   "lost": null,
+   "tick": 0.9,
+   "rate": 60.9,
+   "seed": 49203,
+   "active": 7,
+   "p99": 571.1311207140852,
+   "judge_p99": 250.92242749110483,
+   "admit_p99_ms": 0.0
+  }
+ },
+ "by_state": {
+  "historical healthy active 8": {
+   "cells": 200,
+   "pass": 200,
+   "worst_p99_s": 0.5519952056833972,
+   "worst_judge_s": 0.20561331759290624,
+   "worst_p999_s": 0.7777033893603402,
+   "worst_max_s": 1.0589148180665688,
+   "max_disk_util": 0.6399185473338705,
+   "max_cpu_util": 0.5150927178199675,
+   "max_admit_p99_ms": 0.0,
+   "first_fail": null
+  },
+  "historical healthy active 7": {
+   "cells": 200,
+   "pass": 197,
+   "worst_p99_s": 0.5731819845542532,
+   "worst_judge_s": 0.25108583443693533,
+   "worst_p999_s": 0.7991890684244254,
+   "worst_max_s": 1.1231503445822,
+   "max_disk_util": 0.6399185473338705,
+   "max_cpu_util": 0.5150927178199675,
+   "max_admit_p99_ms": 0.0,
+   "first_fail": {
+    "view": "historical",
+    "lost": null,
+    "tick": 0.9,
+    "rate": 60.9,
+    "seed": 49203,
+    "active": 7,
+    "p99": 571.1311207140852,
+    "judge_p99": 250.92242749110483,
+    "admit_p99_ms": 0.0
+   }
+  }
+ },
+ "elapsed_s": 317.86512541770935,
+ "utc": "2027-01-01T17:19:29Z"
+}

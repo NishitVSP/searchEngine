@@ -1,0 +1,2289 @@
+{
+ "generated_at_commit": "0edf3f9f6333526ae5410aa07954248f2c7644bb",
+ "note": "expected = the value at generation time; sha256 of the source file",
+ "claims": [
+  {
+   "id": "pages",
+   "file": "runs/phase10-e10/stage5/index.json",
+   "sha256": "de6890bfff436cdfeadfee9dbe9155ae5616b000b5a9be083d7fec9924b51c96",
+   "path": [
+    "docs"
+   ],
+   "expected": 104938071,
+   "units": "pages",
+   "tolerance": 0,
+   "description": "pages in the measured web shard"
+  },
+  {
+   "id": "v1-dev-Q3-160",
+   "file": "runs/phase24e/v1/eval-dev.json",
+   "sha256": "6bb927874f5b3f7f36ced3a93f66d3a7caf65b641b99c2c5e5374df1b170066e",
+   "path": [
+    "cohorts",
+    "all",
+    "means",
+    "Q3/160"
+   ],
+   "expected": 0.35198850457088277,
+   "units": "MRR@10",
+   "tolerance": 0,
+   "description": "14-shard v1 dev"
+  },
+  {
+   "id": "v1-dl19-Q3-160",
+   "file": "runs/phase24e/v1/eval-dl19.json",
+   "sha256": "e050748f20a913ef1df924d9c6e72e96b248e5a20d851a0eb98ffddd42d982a1",
+   "path": [
+    "cohorts",
+    "all",
+    "means",
+    "Q3/160"
+   ],
+   "expected": 0.7128520609880172,
+   "units": "nDCG@10",
+   "tolerance": 0,
+   "description": "DL19 passages"
+  },
+  {
+   "id": "v1-dl20-Q3-160",
+   "file": "runs/phase24e/v1/eval-dl20.json",
+   "sha256": "483c9bc96b1c249e2493b12b810af0f65cf58fd01a0835963253f1db8353f215",
+   "path": [
+    "cohorts",
+    "all",
+    "means",
+    "Q3/160"
+   ],
+   "expected": 0.6659577087455505,
+   "units": "nDCG@10",
+   "tolerance": 0,
+   "description": "DL20 passages"
+  },
+  {
+   "id": "v2-dl21-Q3-160",
+   "file": "runs/phase24e/v2/eval-dl21.json",
+   "sha256": "42d414aff5cc7cbc2922b21a06505c4688ff15fdc79d2c73446bb6f7570cc9ec",
+   "path": [
+    "cohorts",
+    "all",
+    "means",
+    "Q3/160"
+   ],
+   "expected": 0.6318438446048271,
+   "units": "nDCG@10",
+   "tolerance": 0,
+   "description": "DL21, 138M passages"
+  },
+  {
+   "id": "v2-dl22-Q3-160",
+   "file": "runs/phase24e/v2/eval-dl22.json",
+   "sha256": "91ad77d1d058b68a7fc5481402463bb9fab10a61c6d2da9924d8fbd81a8e6e32",
+   "path": [
+    "cohorts",
+    "all",
+    "means",
+    "Q3/160"
+   ],
+   "expected": 0.4668740945899084,
+   "units": "nDCG@10",
+   "tolerance": 0,
+   "description": "DL22, 138M passages"
+  },
+  {
+   "id": "bill-Q3-160-50",
+   "file": "runs/phase24e/audit/frontier/frontier-24f.json",
+   "sha256": "b5ed1f6fc5c8e4a28d34fb4333e3e46cf7de96d307e07b0a1c5d9828de3d64de",
+   "path": [
+    "rows",
+    {
+     "arm": "Q+3/160",
+     "scenario": "nominal"
+    },
+    "50",
+    "both"
+   ],
+   "expected": [
+    26697.03,
+    46,
+    7
+   ],
+   "units": "[$/month, hosts, GPUs]",
+   "tolerance": 0.01,
+   "description": "50 q/s nominal"
+  },
+  {
+   "id": "permillion-Q3-160-50",
+   "file": "runs/phase24e/audit/frontier/frontier-24f.json",
+   "sha256": "b5ed1f6fc5c8e4a28d34fb4333e3e46cf7de96d307e07b0a1c5d9828de3d64de",
+   "path": [
+    "rows",
+    {
+     "arm": "Q+3/160",
+     "scenario": "nominal"
+    },
+    "50",
+    "per_million"
+   ],
+   "expected": 205.99560185185186,
+   "units": "$ per million requests",
+   "tolerance": 0.01,
+   "description": ""
+  },
+  {
+   "id": "bill-Q-160-75",
+   "file": "runs/phase24e/audit/frontier/frontier-24f.json",
+   "sha256": "b5ed1f6fc5c8e4a28d34fb4333e3e46cf7de96d307e07b0a1c5d9828de3d64de",
+   "path": [
+    "rows",
+    {
+     "arm": "Q/160",
+     "scenario": "nominal"
+    },
+    "75",
+    "both"
+   ],
+   "expected": [
+    29501.670000000002,
+    52,
+    9
+   ],
+   "units": "[$/month, hosts, GPUs]",
+   "tolerance": 0.01,
+   "description": "75 q/s nominal"
+  },
+  {
+   "id": "bill-Q-160-100",
+   "file": "runs/phase24e/audit/frontier/frontier-24f.json",
+   "sha256": "b5ed1f6fc5c8e4a28d34fb4333e3e46cf7de96d307e07b0a1c5d9828de3d64de",
+   "path": [
+    "rows",
+    {
+     "arm": "Q/160",
+     "scenario": "nominal"
+    },
+    "100",
+    "both"
+   ],
+   "expected": [
+    36711.270000000004,
+    70,
+    11
+   ],
+   "units": "[$/month, hosts, GPUs]",
+   "tolerance": 0.01,
+   "description": "100 q/s, exact point rule"
+  },
+  {
+   "id": "bill-Q1-160-50-stress",
+   "file": "runs/phase24e/audit/frontier/frontier-24f.json",
+   "sha256": "b5ed1f6fc5c8e4a28d34fb4333e3e46cf7de96d307e07b0a1c5d9828de3d64de",
+   "path": [
+    "rows",
+    {
+     "arm": "Q+1/160",
+     "scenario": "combined (cache 30%, SMT 1.15, 90% RAM, judge 2,143)"
+    },
+    "50",
+    "both"
+   ],
+   "expected": [
+    28767.51,
+    50,
+    9
+   ],
+   "units": "[$/month, hosts, GPUs]",
+   "tolerance": 0.01,
+   "description": "combined stress"
+  },
+  {
+   "id": "bill-Q3-320-50",
+   "file": "runs/phase24e/audit/frontier/frontier-24f.json",
+   "sha256": "b5ed1f6fc5c8e4a28d34fb4333e3e46cf7de96d307e07b0a1c5d9828de3d64de",
+   "path": [
+    "rows",
+    {
+     "arm": "Q+3/320",
+     "scenario": "nominal"
+    },
+    "50",
+    "both"
+   ],
+   "expected": [
+    29538.75,
+    48,
+    14
+   ],
+   "units": "[$/month, hosts, GPUs]",
+   "tolerance": 0.01,
+   "description": "quality option"
+  },
+  {
+   "id": "guard-J1",
+   "file": "runs/phase25a/e29/guard/guard.json",
+   "sha256": "b354881d11a127214ae7f5138d81666e371df8c0d7aa617071d0bb6367b1ce03",
+   "path": [
+    "J1",
+    "smallest_verified"
+   ],
+   "expected": 12,
+   "units": "billed GPUs",
+   "tolerance": 0,
+   "description": "25A guard at 100 q/s"
+  },
+  {
+   "id": "live-fp16-5-within1s",
+   "file": "runs/phase25a/live160/summary.json",
+   "sha256": "5f9a209c0ee826ee6ebe057526dfd2b031ee5e0d451e315d27bad99b9715baf6",
+   "path": [
+    "cells",
+    {
+     "arm": "fp16opt",
+     "rate": 5.0,
+     "seed": 9
+    },
+    "within_1s"
+   ],
+   "expected": 1.0,
+   "units": "share",
+   "tolerance": 0,
+   "description": "live 160 path, priced fp16 judge, 5 misses/s, seed 9"
+  },
+  {
+   "id": "live-fp32-5-within1s",
+   "file": "runs/phase25a/live160/summary.json",
+   "sha256": "5f9a209c0ee826ee6ebe057526dfd2b031ee5e0d451e315d27bad99b9715baf6",
+   "path": [
+    "cells",
+    {
+     "arm": "fp32",
+     "rate": 5.0,
+     "seed": 7
+    },
+    "within_1s"
+   ],
+   "expected": 0.0,
+   "units": "share",
+   "tolerance": 0,
+   "description": "live 160 path, fp32 reference judge, 5 misses/s (L2 missed)"
+  },
+  {
+   "id": "live-head-mismatch",
+   "file": "runs/phase25a/live160/summary.json",
+   "sha256": "5f9a209c0ee826ee6ebe057526dfd2b031ee5e0d451e315d27bad99b9715baf6",
+   "path": [
+    "cells",
+    {
+     "arm": "fp16opt",
+     "rate": 5.0,
+     "seed": 9
+    },
+    "head_mismatch"
+   ],
+   "expected": 0,
+   "units": "requests",
+   "tolerance": 0,
+   "description": "live certified heads that differ from the offline exact top 160"
+  },
+  {
+   "id": "gated-feature-ms",
+   "file": "runs/phase25a/e27/gated/select.json",
+   "sha256": "e4b7e71a5479eff533e08b133db34fe7c7aa3dad8c3e59e715e4bb2d1e141f47",
+   "path": [
+    "feature_inference_cpu_ms",
+    "p50"
+   ],
+   "expected": 126.37841750000689,
+   "units": "ms",
+   "tolerance": 0.01,
+   "description": "Gate D: Python feature + LightGBM time per request"
+  },
+  {
+   "id": "e28-locked-net",
+   "file": "runs/phase25a/e28/extend-t2kval.json",
+   "sha256": "6035fb4801fe47fb990b2dde7dd6a6fcf995ffb369688193970a44b58fe94efe",
+   "path": [
+    "R2_net_solved_vs_plain"
+   ],
+   "expected": 0,
+   "units": "queries",
+   "tolerance": 0,
+   "description": "E28 on the locked 400: net solved vs plain BM25/160"
+  },
+  {
+   "id": "e31-U-over-R-primary",
+   "file": "runs/phase25b/summary.json",
+   "sha256": "9d16b7d16b0a2778a2b5e314def98dd0a089829d55a2dcb95fe13143c0edd6d2",
+   "path": [
+    "e31",
+    "primary",
+    "B06"
+   ],
+   "expected": 0.7123086059597189,
+   "units": "ratio",
+   "tolerance": 0,
+   "description": "25B: shard CPU with the router's stored bounds over the current path, primary runner"
+  },
+  {
+   "id": "e31-U-over-R-replication",
+   "file": "runs/phase25b/summary.json",
+   "sha256": "9d16b7d16b0a2778a2b5e314def98dd0a089829d55a2dcb95fe13143c0edd6d2",
+   "path": [
+    "e31",
+    "replication",
+    "B06"
+   ],
+   "expected": 0.7054880631830581,
+   "units": "ratio",
+   "tolerance": 0,
+   "description": "25B: the same on the independent runner"
+  },
+  {
+   "id": "e31-exactness-mismatches",
+   "file": "runs/phase25b/summary.json",
+   "sha256": "9d16b7d16b0a2778a2b5e314def98dd0a089829d55a2dcb95fe13143c0edd6d2",
+   "path": [
+    "e31",
+    "exactness_mismatches"
+   ],
+   "expected": 0,
+   "units": "requests",
+   "tolerance": 0,
+   "description": "25B: V/R/S/U, stored-vs-direct bounds and single-shard plan+repair mismatches, both runners, all cohorts"
+  },
+  {
+   "id": "e31-joined-U",
+   "file": "runs/phase25b/summary.json",
+   "sha256": "9d16b7d16b0a2778a2b5e314def98dd0a089829d55a2dcb95fe13143c0edd6d2",
+   "path": [
+    "e31",
+    "primary",
+    "B12"
+   ],
+   "expected": 9.223488678113666,
+   "units": "core-s per miss",
+   "tolerance": 0,
+   "description": "25B: U joined work at g = 1 (953 first-wave shards + policy + 40 repairs)"
+  },
+  {
+   "id": "e31-band-U-46-C",
+   "file": "runs/phase25b/summary.json",
+   "sha256": "9d16b7d16b0a2778a2b5e314def98dd0a089829d55a2dcb95fe13143c0edd6d2",
+   "path": [
+    "bands",
+    "U-46-C",
+    "pass"
+   ],
+   "expected": 205,
+   "units": "cells of 205",
+   "tolerance": 0,
+   "description": "25B: U on 46+7 at 59-61 misses/s, five confirmation seeds, runner CPU"
+  },
+  {
+   "id": "e31-g-U-46",
+   "file": "runs/phase25b/summary.json",
+   "sha256": "9d16b7d16b0a2778a2b5e314def98dd0a089829d55a2dcb95fe13143c0edd6d2",
+   "path": [
+    "g",
+    "U-46",
+    "highest_pass"
+   ],
+   "expected": 1.24,
+   "units": "g",
+   "tolerance": 0,
+   "description": "25B: highest transfer factor at which 46 hosts keep the 1 s p99 (center)"
+  },
+  {
+   "id": "e33-native-p50",
+   "file": "runs/phase25b/summary.json",
+   "sha256": "9d16b7d16b0a2778a2b5e314def98dd0a089829d55a2dcb95fe13143c0edd6d2",
+   "path": [
+    "e33",
+    "B21"
+   ],
+   "expected": 2.7667029999999997,
+   "units": "ms",
+   "tolerance": 0,
+   "description": "25B: native selector features + one-thread LightGBM + choose, p50 elapsed"
+  },
+  {
+   "id": "e34-geometry-valid",
+   "file": "runs/phase25c/summary.json",
+   "sha256": "2637ef001aaa122b3de0fd89998937684968aca4193db13bfbb6288326d8ca56",
+   "path": [
+    "geometry",
+    "all_feasible_and_valid"
+   ],
+   "expected": true,
+   "units": "bool",
+   "tolerance": 0,
+   "description": "25C: every fleet size 46-100, healthy and each one-host loss, both packers feasible and valid"
+  },
+  {
+   "id": "e34-pack-vs-spread",
+   "file": "runs/phase25c/summary.json",
+   "sha256": "2637ef001aaa122b3de0fd89998937684968aca4193db13bfbb6288326d8ca56",
+   "path": [
+    "forecasts",
+    "G02"
+   ],
+   "expected": 0.9900377877018206,
+   "units": "ratio",
+   "tolerance": 0,
+   "description": "25C: 70-host healthy first-wave contacts, flow-pack / spread (packing retired: needed <= .90)"
+  },
+  {
+   "id": "e38-p99-ratio-085",
+   "file": "runs/phase26a/e38-runner.json",
+   "sha256": "478f1c19c0f457bdab2d8fcea8f5d29d6008a97fe9d40960ac7c15f5905d04fc",
+   "path": [
+    "open",
+    "0.85",
+    "median_p99_ratio"
+   ],
+   "expected": 0.9507519176161963,
+   "units": "ratio",
+   "tolerance": 0,
+   "description": "26A: live handler / direct bench, p99 at .85 offered load, median of three seeds (A01)"
+  },
+  {
+   "id": "e38-cpu-ratio-085",
+   "file": "runs/phase26a/e38-runner.json",
+   "sha256": "478f1c19c0f457bdab2d8fcea8f5d29d6008a97fe9d40960ac7c15f5905d04fc",
+   "path": [
+    "open",
+    "0.85",
+    "median_cpu_ratio"
+   ],
+   "expected": 1.0382434316929379,
+   "units": "ratio",
+   "tolerance": 0,
+   "description": "26A: the same, CPU per request (A02)"
+  },
+  {
+   "id": "e38-digest-mismatches",
+   "file": "runs/phase26a/e38-runner.json",
+   "sha256": "478f1c19c0f457bdab2d8fcea8f5d29d6008a97fe9d40960ac7c15f5905d04fc",
+   "path": [
+    "pass_rule",
+    "digest_mismatches"
+   ],
+   "expected": 0,
+   "units": "replies",
+   "tolerance": 0,
+   "description": "26A: served replies whose digest differs from the direct bench (18,000 served)"
+  },
+  {
+   "id": "e38-guard-46-8-lost0",
+   "file": "runs/phase26a/laptop.json",
+   "sha256": "3a888f68ef2bb907965b6a1de6f18faa2101034b4e1a603cb7a7f354cb12759f",
+   "path": [
+    "e38_replay",
+    "guard-46+8-lost0",
+    "guard 46+8-lost0",
+    "pass"
+   ],
+   "expected": 205,
+   "units": "cells of 205",
+   "tolerance": 0,
+   "description": "26A: C0 46+8 with the hottest first-bank owner lost, 59-61 misses/s, five confirmation seeds"
+  },
+  {
+   "id": "e40-dev-N-R",
+   "file": "runs/phase26a/e40-dev.json",
+   "sha256": "1a35c0cfea62615bb6e28e5249081002b55cfcb821c13d64e695c6d2c84fe3c9",
+   "path": [
+    "N-R",
+    "mean"
+   ],
+   "expected": 0.008487060535771137,
+   "units": "MRR@10",
+   "tolerance": 0,
+   "description": "26A: range champions vs Q+3/160, full dev (A15)"
+  },
+  {
+   "id": "e40-dl19-N-R",
+   "file": "runs/phase26a/e40-dl19.json",
+   "sha256": "6f1399953f60fb60f658e540ba20fdaf3ad1af174dd15704b4b3b8e6a1209bf0",
+   "path": [
+    "N-R",
+    "mean"
+   ],
+   "expected": 0.017066300597268276,
+   "units": "nDCG@10",
+   "tolerance": 0,
+   "description": "26A: the same, DL19 (A16)"
+  },
+  {
+   "id": "e40-dl20-N-R",
+   "file": "runs/phase26a/e40-dl20.json",
+   "sha256": "546d1747d0dbef7b16031f543f8e24f2597dcd3e4c5ac5c439eae9b473d7628d",
+   "path": [
+    "N-R",
+    "mean"
+   ],
+   "expected": 0.012073747605112452,
+   "units": "nDCG@10",
+   "tolerance": 0,
+   "description": "26A: the same, DL20 (A17)"
+  },
+  {
+   "id": "e40-dev-N-C",
+   "file": "runs/phase26a/e40-dev.json",
+   "sha256": "1a35c0cfea62615bb6e28e5249081002b55cfcb821c13d64e695c6d2c84fe3c9",
+   "path": [
+    "N-C",
+    "mean"
+   ],
+   "expected": 8.357211079274116e-05,
+   "units": "MRR@10",
+   "tolerance": 0,
+   "description": "26A: need vs lower-bound ordering, dev (A18; claim retired)"
+  },
+  {
+   "id": "e39-pilot-L-R",
+   "file": "runs/phase26a/e39-pilot.json",
+   "sha256": "60bd519260e3dc06e66faf6a8b803ef5ab153f866ef1745ff44fd5695bfaeb24",
+   "path": [
+    "L-R",
+    "mean"
+   ],
+   "expected": -0.0027668650793650795,
+   "units": "MRR@10",
+   "tolerance": 0,
+   "description": "26A: local neighbour pilot vs split R, 400 train (A09)"
+  },
+  {
+   "id": "e42-rule5",
+   "file": "runs/phase27a/e42-summary.json",
+   "sha256": "fc09a5d2947d2a81ad3d346df2b9d05a1ad77de1962b54affaea183d6437a1a4",
+   "path": [
+    "rule5_all_groups"
+   ],
+   "expected": true,
+   "units": "bool",
+   "tolerance": 0,
+   "description": "27A: stream-random C nomination passes Rule 5 on all four groups"
+  },
+  {
+   "id": "e42-q3-cpu",
+   "file": "runs/phase27a/e42-summary.json",
+   "sha256": "fc09a5d2947d2a81ad3d346df2b9d05a1ad77de1962b54affaea183d6437a1a4",
+   "path": [
+    "groups",
+    "Q3-2906-700",
+    "cpu_ratio"
+   ],
+   "expected": 0.9976476471097938,
+   "units": "ratio",
+   "tolerance": 0,
+   "description": "27A: Q+3 700, median of five CPU ratios (F06)"
+  },
+  {
+   "id": "e42-q3-reads",
+   "file": "runs/phase27a/e42-summary.json",
+   "sha256": "fc09a5d2947d2a81ad3d346df2b9d05a1ad77de1962b54affaea183d6437a1a4",
+   "path": [
+    "groups",
+    "Q3-2906-700",
+    "read_ratio"
+   ],
+   "expected": 1.0039838798761962,
+   "units": "ratio",
+   "tolerance": 0,
+   "description": "27A: Q+3 700, median of five read ratios (F07)"
+  },
+  {
+   "id": "e41-dev-cert-full",
+   "file": "runs/phase27a/e41-audit.json",
+   "sha256": "8b6ea43762ac43d7b6f1eca725179747213129ec0250eb432bd72b3dc4ac8bb3",
+   "path": [
+    "dev",
+    "corrected_cert_full_N"
+   ],
+   "expected": 551,
+   "units": "lists",
+   "tolerance": 0,
+   "description": "27A: corrected fully certified dev N lists (552 -> 551)"
+  },
+  {
+   "id": "e43-branch",
+   "file": "runs/phase27a/e43-waterfall.json",
+   "sha256": "1bd1eb80144422dc5d2d4532bcea08ecf4f824328a6eb8cf271cd49d3ac97454",
+   "path": [
+    "chosen_branch"
+   ],
+   "expected": "S",
+   "units": "branch",
+   "tolerance": 0,
+   "description": "27A: registered branch from the 107-query waterfall"
+  },
+  {
+   "id": "e43-t7",
+   "file": "runs/phase27a/e43-t7.json",
+   "sha256": "c032055b566a4e0fe79607457489c66005148c14a2ca262875cfba07b580a7b0",
+   "path": [
+    "F21_overlap_recovered"
+   ],
+   "expected": 0.938246000169305,
+   "units": "fraction",
+   "tolerance": 0,
+   "description": "27A: H-oracle range choice, missing H overlap recovered (F21)"
+  },
+  {
+   "id": "e44-probe-q3",
+   "file": "runs/phase27a/e44-summary.json",
+   "sha256": "954d94f3df6700fb9d87d6d888c50ca1a3f4310eb91f58ef2ff515c3f1a48619",
+   "path": [
+    "forecasts",
+    "F17"
+   ],
+   "expected": 0.9843580490620497,
+   "units": "MB per contact",
+   "tolerance": 0,
+   "description": "27A: keyed probe incremental reads, Q+3 (F17)"
+  },
+  {
+   "id": "e44-h2",
+   "file": "runs/phase27a/e44-summary.json",
+   "sha256": "954d94f3df6700fb9d87d6d888c50ca1a3f4310eb91f58ef2ff515c3f1a48619",
+   "path": [
+    "forecasts",
+    "F19"
+   ],
+   "expected": 1.2922198069399453,
+   "units": "ratio",
+   "tolerance": 0,
+   "description": "27A: runner B hot four/spread throughput (F19)"
+  },
+  {
+   "id": "e45-bill-46-8",
+   "file": "runs/phase27a/e45-price.json",
+   "sha256": "cfdf7b8a14c2da9698952ee0140b1d1cebf5f9ce3393dec35c3e99ab31715cf9",
+   "path": [
+    "bills",
+    "50 Q+3 46+8"
+   ],
+   "expected": 26998.11,
+   "units": "$/month",
+   "tolerance": 0,
+   "description": "27A: 46+8 from unrounded components"
+  },
+  {
+   "id": "e46-r128-dev",
+   "file": "runs/phase27a/e46.json",
+   "sha256": "8c05795b6498319754ef9d1b04283ea0c66fdc91429710b57194c8f5c63a2f27",
+   "path": [
+    "dev",
+    "deltas",
+    "R128-R160",
+    "mean"
+   ],
+   "expected": -0.004505616955473689,
+   "units": "MRR@10",
+   "tolerance": 0,
+   "description": "27A: R at depth 128 vs 160, dev"
+  },
+  {
+   "id": "e47-75q-worst-noC",
+   "file": "runs/phase27b/e47-audit.json",
+   "sha256": "68e5a9481fd48f17d9fec29a2b4b8b28b07d6e58a398d3299411bdfec31d06f3",
+   "path": [
+    "capacity",
+    "quoted_values",
+    "75 Q 46+9 | worst single loss",
+    "no_C"
+   ],
+   "expected": 6.027717000125919,
+   "units": "GB/s",
+   "tolerance": 0,
+   "description": "27B: the no-C hottest owner at 75 Q with one host lost (27A quoted the C 8x8 row)"
+  },
+  {
+   "id": "e48-G-I",
+   "file": "runs/phase27b/e48-oof.json",
+   "sha256": "4af61e370b582b507d1462b246c405ab635d3ca71700f94337a263631f7077fc",
+   "path": [
+    "G",
+    "I"
+   ],
+   "expected": 0.4737788876661305,
+   "units": "fraction of 47,252",
+   "tolerance": 0,
+   "description": "27B: out-of-fold missing-H recovery of the interval router (F03)"
+  },
+  {
+   "id": "e48-G-W",
+   "file": "runs/phase27b/e48-oof.json",
+   "sha256": "4af61e370b582b507d1462b246c405ab635d3ca71700f94337a263631f7077fc",
+   "path": [
+    "G",
+    "W"
+   ],
+   "expected": 0.45060526538559215,
+   "units": "fraction of 47,252",
+   "tolerance": 0,
+   "description": "27B: the witness control (F02)"
+  },
+  {
+   "id": "e48-G-C",
+   "file": "runs/phase27b/e48-oof.json",
+   "sha256": "4af61e370b582b507d1462b246c405ab635d3ca71700f94337a263631f7077fc",
+   "path": [
+    "G",
+    "C"
+   ],
+   "expected": 0.24820113434351984,
+   "units": "fraction of 47,252",
+   "tolerance": 0,
+   "description": "27B: C, archived (27A: 11,728 hits)"
+  },
+  {
+   "id": "e48-gate3-net",
+   "file": "runs/phase27b/e48-gate3.json",
+   "sha256": "0d57e804921d7fc78aa6caa5ba693705fc57a17ad978f69a4a9ab38823eef27f",
+   "path": [
+    "net_vs_R"
+   ],
+   "expected": 55,
+   "units": "queries",
+   "tolerance": 0,
+   "description": "27B: I - R net positive-bearing queries after Rust retrieval (F08)"
+  },
+  {
+   "id": "e48-mrr-I-R",
+   "file": "runs/phase27b/e48-gate4.json",
+   "sha256": "e9123d5fdef93e21c34c468e51e27490393309603f9f7dfd932b3c431793d040",
+   "path": [
+    "I-R",
+    "mean"
+   ],
+   "expected": 0.01235689484126984,
+   "units": "MRR@10",
+   "tolerance": 0,
+   "description": "27B: out-of-fold I - R, training 1,600 (F09)"
+  },
+  {
+   "id": "e48-prod-served-mismatch",
+   "file": "runs/phase27b/e50-served.json",
+   "sha256": "d25ff831af20d8c74519fb011cd36903401d258a12a76bfc79aee30a63ab3465",
+   "path": [
+    "e48_check_Q3_1000",
+    "served_vs_exact_mismatch"
+   ],
+   "expected": 0,
+   "units": "requests",
+   "tolerance": 0,
+   "description": "27B: production shard, served U-with-router replies differing from exhaustive retrieval on their own domain"
+  },
+  {
+   "id": "e48-prod-route-ms",
+   "file": "runs/phase27b/e50-served.json",
+   "sha256": "d25ff831af20d8c74519fb011cd36903401d258a12a76bfc79aee30a63ab3465",
+   "path": [
+    "e48_check_Q3_1000",
+    "route_model_ms_mean"
+   ],
+   "expected": 0.433959887,
+   "units": "ms",
+   "tolerance": 0,
+   "description": "27B: production shard, features + model + sort per request, one thread (flag above 0.164)"
+  },
+  {
+   "id": "e49-75q-lost0-guard",
+   "file": "runs/phase27b/e49-confirm-all.json",
+   "sha256": "d2458bb611a81b497b44af3d0dccb5882f15faba3cbf49dbbe8e4873731f7955",
+   "path": [
+    "summary",
+    "confirm 75Q 46+9 lost 0 spread",
+    "pass"
+   ],
+   "expected": 205,
+   "units": "cells of 205",
+   "tolerance": 0,
+   "description": "27B: 75 Q 46+9, spread during the loss of host 0, confirmation band (F15)"
+  },
+  {
+   "id": "e49-75q-contacts",
+   "file": "runs/phase27b/e49-screen75.json",
+   "sha256": "e3387ab4b82fe0041cc60aab03c57297913cdcfd28edcc9a1a2195ae064eeb1e",
+   "path": [
+    "extra_first_contacts_spread_vs_C0",
+    "lost 0"
+   ],
+   "expected": 0.21176319087412954,
+   "units": "ratio - 1",
+   "tolerance": 0,
+   "description": "27B: extra distinct first-wave contacts of spread vs C0 (remedy limit .15)"
+  },
+  {
+   "id": "e49-q3-58-lost0",
+   "file": "runs/phase27b/e49-confirm-q3amend.json",
+   "sha256": "886e917673e93218c43a61277775a0d647dbdae6230107fd88c99670fa4a52cb",
+   "path": [
+    "summary",
+    "confirm Q3 58 46+8 lost 0 spread",
+    "pass"
+   ],
+   "expected": 205,
+   "units": "cells of 205",
+   "tolerance": 0,
+   "description": "27B: same-quality Q+3 at 58 q/s on 46+8, spread during the loss of host 0 (amended confirmation)"
+  },
+  {
+   "id": "e49-stress-cheapest",
+   "file": "runs/phase27b/e49-stress.json",
+   "sha256": "1a421e3beb635a6f396847b0324841061230fdacc4555530a4e9c6919f5916e8",
+   "path": [
+    "cheapest_passing_spread_incident"
+   ],
+   "expected": "50+10",
+   "units": "fleet",
+   "tolerance": 0,
+   "description": "27B: cheapest combined-stress row passing every state (50 q/s Q+3, 30% cache, SMT 1.15, no transfer)"
+  },
+  {
+   "id": "e51-kb-per-page",
+   "file": "runs/phase27b/e51-reads.json",
+   "sha256": "96f342b5a9bdf5f642d937b09c3e166d993297a9f607aee240edf0ddb98c7598",
+   "path": [
+    "shapes",
+    "B1",
+    "median_kB_per_page"
+   ],
+   "expected": 3.3273695320745866,
+   "units": "kB per fetched page",
+   "tolerance": 0,
+   "description": "27B: evidence-only physical reads, singletons, 2,906 MiB (F25)"
+  },
+  {
+   "id": "e52-slope",
+   "file": "runs/phase27b/e52-scale.json",
+   "sha256": "a9c9a6d0dc56d4a62aa440544c57324b451bb616a004559c01cccbff6ab2cf90",
+   "path": [
+    "slope_delta_per_decade"
+   ],
+   "expected": 0.016269594710009442,
+   "units": "coverage per decade",
+   "tolerance": 0,
+   "description": "27B: I - R coverage slope over 1-14 shard groups (F27)"
+  },
+  {
+   "id": "e54-I3-load-paid",
+   "file": "runs/phase27c/e54-A.json",
+   "sha256": "7bdb7490a53224c0ab5671b9914fd17116c34aaaf16b13e17ef66eea69c49f9c",
+   "path": [
+    "aggregate",
+    "load",
+    "paid"
+   ],
+   "expected": 1.0229456251802844,
+   "units": "ratio",
+   "tolerance": 0,
+   "description": "27C: I3/R3 paid CPU, load cohort (limit 1.020: fails)"
+  },
+  {
+   "id": "e54-I0-measure-paid",
+   "file": "runs/phase27c/e54-B.json",
+   "sha256": "0683bcd98fce5a178a7104a2aeb9fa0d16ca37347c6a6ca89d4a75a6650b98ac",
+   "path": [
+    "aggregate",
+    "measure",
+    "paid"
+   ],
+   "expected": 0.7228070624096609,
+   "units": "ratio",
+   "tolerance": 0,
+   "description": "27C: I0/R3 paid CPU, median of five measure pairs (F12)"
+  },
+  {
+   "id": "e54-I0-measure-reads",
+   "file": "runs/phase27c/e54-B.json",
+   "sha256": "0683bcd98fce5a178a7104a2aeb9fa0d16ca37347c6a6ca89d4a75a6650b98ac",
+   "path": [
+    "aggregate",
+    "measure",
+    "io"
+   ],
+   "expected": 0.7717615242458723,
+   "units": "ratio",
+   "tolerance": 0,
+   "description": "27C: I0/R3 physical reads, median of five (F13)"
+  },
+  {
+   "id": "e55-eligible",
+   "file": "runs/phase27c/eligibility.json",
+   "sha256": "7aae032a4e25209d1197d064ad5f40ed341ce51a86c309adabdadad368a1a50a",
+   "path": [
+    "eligible"
+   ],
+   "expected": [
+    "I0"
+   ],
+   "units": "arms",
+   "tolerance": 0,
+   "description": "27C: arms eligible for E55, committed before t2kval"
+  },
+  {
+   "id": "e55-I0-qualifies",
+   "file": "runs/phase27c/e55-heldout.json",
+   "sha256": "be6ed25087fd435874744a33dcdfed62adb8d8418f71bb1df0be4e73ffa23c9c",
+   "path": [
+    "qualification_I0",
+    "pass"
+   ],
+   "expected": true,
+   "units": "bool",
+   "tolerance": 0,
+   "description": "27C: I0 economy qualification (eight inequalities)"
+  },
+  {
+   "id": "e55-dev-I0-R3",
+   "file": "runs/phase27c/e55-heldout.json",
+   "sha256": "be6ed25087fd435874744a33dcdfed62adb8d8418f71bb1df0be4e73ffa23c9c",
+   "path": [
+    "sets",
+    "dev",
+    "diffs",
+    "I0-R3",
+    "mean"
+   ],
+   "expected": 0.01138883203711284,
+   "units": "MRR@10",
+   "tolerance": 0,
+   "description": "27C: dev I0 - R3 (F25)"
+  },
+  {
+   "id": "e55-dev-I0-R3-L",
+   "file": "runs/phase27c/e55-heldout.json",
+   "sha256": "be6ed25087fd435874744a33dcdfed62adb8d8418f71bb1df0be4e73ffa23c9c",
+   "path": [
+    "sets",
+    "dev",
+    "diffs",
+    "I0-R3",
+    "pct"
+   ],
+   "expected": [
+    0.007272877154682313,
+    0.00789415336335107,
+    0.014861167962887162,
+    0.01553651021057898
+   ],
+   "units": "MRR@10 [p2.5, p5, p95, p97.5]",
+   "tolerance": 0,
+   "description": "27C: dev bootstrap, PCG64 55002"
+  },
+  {
+   "id": "e55-dl19-I0-R3",
+   "file": "runs/phase27c/e55-heldout.json",
+   "sha256": "be6ed25087fd435874744a33dcdfed62adb8d8418f71bb1df0be4e73ffa23c9c",
+   "path": [
+    "sets",
+    "dl19",
+    "diffs",
+    "I0-R3",
+    "mean"
+   ],
+   "expected": 0.020270167702757663,
+   "units": "nDCG@10",
+   "tolerance": 0,
+   "description": "27C: DL19 I0 - R3 (F26)"
+  },
+  {
+   "id": "e55-dl20-I0-R3",
+   "file": "runs/phase27c/e55-heldout.json",
+   "sha256": "be6ed25087fd435874744a33dcdfed62adb8d8418f71bb1df0be4e73ffa23c9c",
+   "path": [
+    "sets",
+    "dl20",
+    "diffs",
+    "I0-R3",
+    "mean"
+   ],
+   "expected": 0.02748755716554606,
+   "units": "nDCG@10",
+   "tolerance": 0,
+   "description": "27C: DL20 I0 - R3 (F27)"
+  },
+  {
+   "id": "e55-dev-I0-H",
+   "file": "runs/phase27c/e55-heldout.json",
+   "sha256": "be6ed25087fd435874744a33dcdfed62adb8d8418f71bb1df0be4e73ffa23c9c",
+   "path": [
+    "sets",
+    "dev",
+    "diffs",
+    "I0-H",
+    "mean"
+   ],
+   "expected": -0.01056703961431755,
+   "units": "MRR@10",
+   "tolerance": 0,
+   "description": "27C: dev I0 - whole-domain H (parity limit .010)"
+  },
+  {
+   "id": "e56-75q-c0-lost0",
+   "file": "runs/phase27c/e56-disk.json",
+   "sha256": "1c355455bf39cf5758e51616337584fc10d53f5bb95de78600b5ce9698d1b19b",
+   "path": [
+    "rows",
+    "75 Q | C0 lost 0",
+    "seeds_ruling_out"
+   ],
+   "expected": 3,
+   "units": "seeds of 5",
+   "tolerance": 0,
+   "description": "27C: certificate rules out a 1 s p99"
+  },
+  {
+   "id": "e57-58-I0-disk",
+   "file": "runs/phase27c/e57-frontier.json",
+   "sha256": "6ed547848fd57ebf4e64337a2f4906545eed4e8515c06da5ccd49471272b43e4",
+   "path": [
+    "disk_static",
+    "I0 worse estimate | 58 q/s 40%",
+    "repair x1",
+    "C0 | worst",
+    "need_GB_s_upper"
+   ],
+   "expected": 4.797570962502657,
+   "units": "GB/s",
+   "tolerance": 0,
+   "description": "27C: hottest owner, C0 worst loss, lambda + 1, I0 worse read estimate (analytical)"
+  },
+  {
+   "id": "e57-screen-F36",
+   "file": "runs/phase27c/e57-screen.json",
+   "sha256": "a3b9f3c88201b14830214bebda0a26a5df2477b19bd0b964e1ea8f91a5c96edc",
+   "path": [
+    "forecast_27C-F36"
+   ],
+   "expected": 5,
+   "units": "center seeds of 5",
+   "tolerance": 0,
+   "description": "27C: I0 58 q/s 46+8 lost 0, simulated"
+  },
+  {
+   "id": "e57-band-lost0",
+   "file": "runs/phase27c/e57-band.json",
+   "sha256": "6429f1e19eb7f62f6e30801027e840666a8cddba686e2e3c2810a61e79ad5d66",
+   "path": [
+    "summary",
+    "band historical I0 58 46+8 lost 0 C0",
+    "pass"
+   ],
+   "expected": 205,
+   "units": "cells of 205",
+   "tolerance": 0,
+   "description": "27C: I0 58 q/s 46+8, C0 during the loss of host 0, full band, simulated"
+  },
+  {
+   "id": "28a-served",
+   "file": "runs/phase28a/summary.json",
+   "sha256": "adb443d75d9510b6fdb27c440213b86b9129c72a46ae93c040aa7e645f39dd4f",
+   "path": [
+    "e58",
+    "pass"
+   ],
+   "expected": true,
+   "units": "bool",
+   "tolerance": 0,
+   "description": "Paired served I0 gate"
+  },
+  {
+   "id": "28a-correct",
+   "file": "runs/phase28a/summary.json",
+   "sha256": "adb443d75d9510b6fdb27c440213b86b9129c72a46ae93c040aa7e645f39dd4f",
+   "path": [
+    "e58",
+    "correctness",
+    "mismatches"
+   ],
+   "expected": 0,
+   "units": "replies",
+   "tolerance": 0,
+   "description": "Live E38 vs exact and reference checks"
+  },
+  {
+   "id": "28a-paid",
+   "file": "runs/phase28a/summary.json",
+   "sha256": "adb443d75d9510b6fdb27c440213b86b9129c72a46ae93c040aa7e645f39dd4f",
+   "path": [
+    "e58",
+    "measure",
+    "paid"
+   ],
+   "expected": 0.7253053184640049,
+   "units": "ratio",
+   "tolerance": 0,
+   "description": "Served I0/R3 paid CPU"
+  },
+  {
+   "id": "28a-load",
+   "file": "runs/phase28a/summary.json",
+   "sha256": "adb443d75d9510b6fdb27c440213b86b9129c72a46ae93c040aa7e645f39dd4f",
+   "path": [
+    "e58",
+    "load",
+    "p99"
+   ],
+   "expected": 0.8484573074123134,
+   "units": "ratio",
+   "tolerance": 0,
+   "description": "Client p99 on 2,000 load requests"
+  },
+  {
+   "id": "28a-bytes",
+   "file": "runs/phase28a/summary.json",
+   "sha256": "adb443d75d9510b6fdb27c440213b86b9129c72a46ae93c040aa7e645f39dd4f",
+   "path": [
+    "e58",
+    "measure",
+    "I0_MB"
+   ],
+   "expected": 3.0835671039999997,
+   "units": "MB",
+   "tolerance": 0,
+   "description": "Physical read per served I0 shard request"
+  },
+  {
+   "id": "28a-repair",
+   "file": "runs/phase28a/summary.json",
+   "sha256": "adb443d75d9510b6fdb27c440213b86b9129c72a46ae93c040aa7e645f39dd4f",
+   "path": [
+    "e59",
+    "measure",
+    "probe_delta"
+   ],
+   "expected": -0.0050000000000000044,
+   "units": "fraction",
+   "tolerance": 0,
+   "description": "Counterfactual E44 contacts I0 minus R3"
+  },
+  {
+   "id": "28a-disk50",
+   "file": "runs/phase28a/summary.json",
+   "sha256": "adb443d75d9510b6fdb27c440213b86b9129c72a46ae93c040aa7e645f39dd4f",
+   "path": [
+    "e60",
+    "disk",
+    "50",
+    "I0",
+    "worst"
+   ],
+   "expected": 4.178487775114617,
+   "units": "GB/s",
+   "tolerance": 0,
+   "description": "C0 upper tick, worst single loss, analytical"
+  },
+  {
+   "id": "28a-disk58",
+   "file": "runs/phase28a/summary.json",
+   "sha256": "adb443d75d9510b6fdb27c440213b86b9129c72a46ae93c040aa7e645f39dd4f",
+   "path": [
+    "e60",
+    "disk",
+    "58",
+    "I0",
+    "worst"
+   ],
+   "expected": 4.83608585119823,
+   "units": "GB/s",
+   "tolerance": 0,
+   "description": "C0 upper tick, worst single loss, analytical"
+  },
+  {
+   "id": "28a-band50",
+   "file": "runs/phase28a/summary.json",
+   "sha256": "adb443d75d9510b6fdb27c440213b86b9129c72a46ae93c040aa7e645f39dd4f",
+   "path": [
+    "e60",
+    "qualification",
+    "50",
+    "all_band_states"
+   ],
+   "expected": true,
+   "units": "bool",
+   "tolerance": 0,
+   "description": "Simulated 50 q/s grid"
+  },
+  {
+   "id": "28a-band58",
+   "file": "runs/phase28a/summary.json",
+   "sha256": "adb443d75d9510b6fdb27c440213b86b9129c72a46ae93c040aa7e645f39dd4f",
+   "path": [
+    "e60",
+    "qualification",
+    "58",
+    "all_band_states"
+   ],
+   "expected": true,
+   "units": "bool",
+   "tolerance": 0,
+   "description": "Simulated 58 q/s grid"
+  },
+  {
+   "id": "28a-v2",
+   "file": "runs/phase28a/summary.json",
+   "sha256": "adb443d75d9510b6fdb27c440213b86b9129c72a46ae93c040aa7e645f39dd4f",
+   "path": [
+    "e61",
+    "status"
+   ],
+   "expected": "blocked: missing inputs",
+   "units": "status",
+   "tolerance": 0,
+   "description": "Transfer input inventory"
+  },
+  {
+   "id": "28b-pages",
+   "file": "runs/phase28b/summary.json",
+   "sha256": "689835bc2d92729eab02180ddaa9dd6892759753bb094daca27307cf2cec210e",
+   "path": [
+    "pages"
+   ],
+   "expected": 138364198,
+   "units": "passages",
+   "tolerance": 0,
+   "description": "E61 rebuilt corpus across 14 v2 shards"
+  },
+  {
+   "id": "28b-pairs",
+   "file": "runs/phase28b/summary.json",
+   "sha256": "689835bc2d92729eab02180ddaa9dd6892759753bb094daca27307cf2cec210e",
+   "path": [
+    "pairs"
+   ],
+   "expected": 25304,
+   "units": "pairs",
+   "tolerance": 0,
+   "description": "Unique set/query/document combinations scored jointly"
+  },
+  {
+   "id": "28b-dl21",
+   "file": "runs/phase28b/summary.json",
+   "sha256": "689835bc2d92729eab02180ddaa9dd6892759753bb094daca27307cf2cec210e",
+   "path": [
+    "e61",
+    "dl21",
+    "I0_R3"
+   ],
+   "expected": -0.0141458587885557,
+   "units": "nDCG@10",
+   "tolerance": 0,
+   "description": "I0 minus R3 on 53 DL21 queries"
+  },
+  {
+   "id": "28b-dl22",
+   "file": "runs/phase28b/summary.json",
+   "sha256": "689835bc2d92729eab02180ddaa9dd6892759753bb094daca27307cf2cec210e",
+   "path": [
+    "e61",
+    "dl22",
+    "I0_R3"
+   ],
+   "expected": 0.01372596709409217,
+   "units": "nDCG@10",
+   "tolerance": 0,
+   "description": "I0 minus R3 on 76 DL22 queries"
+  },
+  {
+   "id": "28b-mean",
+   "file": "runs/phase28b/summary.json",
+   "sha256": "689835bc2d92729eab02180ddaa9dd6892759753bb094daca27307cf2cec210e",
+   "path": [
+    "e61",
+    "gate",
+    "mean"
+   ],
+   "expected": -0.00020994584723176522,
+   "units": "nDCG@10",
+   "tolerance": 0,
+   "description": "Unweighted mean of the two transfer differences"
+  },
+  {
+   "id": "28b-transfer",
+   "file": "runs/phase28b/summary.json",
+   "sha256": "689835bc2d92729eab02180ddaa9dd6892759753bb094daca27307cf2cec210e",
+   "path": [
+    "e61",
+    "gate",
+    "pass"
+   ],
+   "expected": false,
+   "units": "bool",
+   "tolerance": 0,
+   "description": "Frozen E61 transfer decision"
+  },
+  {
+   "id": "28b-contacts",
+   "file": "runs/phase28b/summary.json",
+   "sha256": "689835bc2d92729eab02180ddaa9dd6892759753bb094daca27307cf2cec210e",
+   "path": [
+    "repair",
+    "I0",
+    "contacts_mean"
+   ],
+   "expected": 12.883720930232558,
+   "units": "shards",
+   "tolerance": 0,
+   "description": "I0 keyed contacts per parent at 14 shards"
+  },
+  {
+   "id": "28b-repair",
+   "file": "runs/phase28b/summary.json",
+   "sha256": "689835bc2d92729eab02180ddaa9dd6892759753bb094daca27307cf2cec210e",
+   "path": [
+    "repair",
+    "reconstruction_mismatches"
+   ],
+   "expected": 0,
+   "units": "heads",
+   "tolerance": 0,
+   "description": "Keyed repair replay vs exact top 160"
+  },
+  {
+   "id": "e62-saved",
+   "file": "runs/phase28b/reuse.json",
+   "sha256": "9948f3dbf09d397c5a4b02c05d990f0032ac60579048cdefe72614a5140aa7fb",
+   "path": [
+    "R3",
+    "saved"
+   ],
+   "expected": 2262,
+   "units": "rows",
+   "tolerance": 0,
+   "description": "R3 repeated judge inputs in the saved logits"
+  },
+  {
+   "id": "e62-order",
+   "file": "runs/phase28b/reuse.json",
+   "sha256": "9948f3dbf09d397c5a4b02c05d990f0032ac60579048cdefe72614a5140aa7fb",
+   "path": [
+    "R3",
+    "order_changes"
+   ],
+   "expected": 14,
+   "units": "queries",
+   "tolerance": 0,
+   "description": "R3 order changes under first-slot score reuse"
+  },
+  {
+   "id": "e62-membership",
+   "file": "runs/phase28b/reuse.json",
+   "sha256": "9948f3dbf09d397c5a4b02c05d990f0032ac60579048cdefe72614a5140aa7fb",
+   "path": [
+    "R3",
+    "membership_changes"
+   ],
+   "expected": 3,
+   "units": "queries",
+   "tolerance": 0,
+   "description": "R3 membership changes at ten"
+  },
+  {
+   "id": "e62-swaps",
+   "file": "runs/phase28b/reuse.json",
+   "sha256": "9948f3dbf09d397c5a4b02c05d990f0032ac60579048cdefe72614a5140aa7fb",
+   "path": [
+    "R3",
+    "identical_input_swaps"
+   ],
+   "expected": 84,
+   "units": "positions",
+   "tolerance": 0,
+   "description": "R3 cross-run slot changes with identical judge input"
+  },
+  {
+   "id": "e62-gate",
+   "file": "runs/phase28b/reuse.json",
+   "sha256": "9948f3dbf09d397c5a4b02c05d990f0032ac60579048cdefe72614a5140aa7fb",
+   "path": [
+    "R3",
+    "pass"
+   ],
+   "expected": false,
+   "units": "bool",
+   "tolerance": 0,
+   "description": "R3 score reuse engineering gate"
+  },
+  {
+   "id": "e62-i0",
+   "file": "runs/phase28b/reuse.json",
+   "sha256": "9948f3dbf09d397c5a4b02c05d990f0032ac60579048cdefe72614a5140aa7fb",
+   "path": [
+    "I0",
+    "order_changes"
+   ],
+   "expected": 12,
+   "units": "queries",
+   "tolerance": 0,
+   "description": "I0 order changes under first-slot score reuse"
+  },
+  {
+   "id": "e63-new-reachable",
+   "file": "runs/phase28c/e63a.json",
+   "sha256": "69470e87ddd0c62a573003ef6858f0449dbe286b8ca711cc5af3e82a3da2331b",
+   "path": [
+    "new_reachable"
+   ],
+   "expected": 9,
+   "units": "queries",
+   "tolerance": 0,
+   "description": "28C: extra training queries with a reachable positive under the one-swap family (Gate A >= 8)"
+  },
+  {
+   "id": "e63-M-B-mrr",
+   "file": "runs/phase28c/summary.json",
+   "sha256": "430832e44c2b0aa2c2de0c9f8fd98ade08f2806abb1144d8dee086be2c0c1931",
+   "path": [
+    "diffs",
+    "M-B",
+    "mean"
+   ],
+   "expected": 0.0005285218253968254,
+   "units": "MRR@10",
+   "tolerance": 0,
+   "description": "28C: training M - B (Decision B needs >= +.0010)"
+  },
+  {
+   "id": "e63-M-L-mrr",
+   "file": "runs/phase28c/summary.json",
+   "sha256": "430832e44c2b0aa2c2de0c9f8fd98ade08f2806abb1144d8dee086be2c0c1931",
+   "path": [
+    "diffs",
+    "M-L",
+    "mean"
+   ],
+   "expected": 0.0011684027777777778,
+   "units": "MRR@10",
+   "tolerance": 0,
+   "description": "28C: training M - L (merge-aware vs local-only labels)"
+  },
+  {
+   "id": "e63-decision-B",
+   "file": "runs/phase28c/summary.json",
+   "sha256": "430832e44c2b0aa2c2de0c9f8fd98ade08f2806abb1144d8dee086be2c0c1931",
+   "path": [
+    "decision_B",
+    "pass"
+   ],
+   "expected": false,
+   "units": "bool",
+   "tolerance": 0,
+   "description": "28C: Decision B (opens the 400); false = closed"
+  },
+  {
+   "id": "e65-D-measure-cpu",
+   "file": "runs/phase28d/e65/e65.json",
+   "sha256": "245cde409208b1bc1176f0e936ba804d5e1284ad46dfa97550b77d21512fe92c",
+   "path": [
+    "cohorts",
+    "measure",
+    "D",
+    "ratio",
+    "paid"
+   ],
+   "expected": 0.8047640008525717,
+   "units": "ratio",
+   "tolerance": 0,
+   "description": "28D: D/B paid CPU, measure, median of 10 blocks"
+  },
+  {
+   "id": "e65-D-load-cpu",
+   "file": "runs/phase28d/e65/e65.json",
+   "sha256": "245cde409208b1bc1176f0e936ba804d5e1284ad46dfa97550b77d21512fe92c",
+   "path": [
+    "cohorts",
+    "load",
+    "D",
+    "ratio",
+    "paid"
+   ],
+   "expected": 0.8159177980851513,
+   "units": "ratio",
+   "tolerance": 0,
+   "description": "28D: D/B paid CPU, load"
+  },
+  {
+   "id": "e65-F-load-p99",
+   "file": "runs/phase28d/e65/e65.json",
+   "sha256": "245cde409208b1bc1176f0e936ba804d5e1284ad46dfa97550b77d21512fe92c",
+   "path": [
+    "cohorts",
+    "load",
+    "F",
+    "ratio",
+    "p99"
+   ],
+   "expected": 1.3671882599608662,
+   "units": "ratio",
+   "tolerance": 0,
+   "description": "28D: F/B client p99, load (fails 1.10)"
+  },
+  {
+   "id": "e65-violations",
+   "file": "runs/phase28d/e65/e65.json",
+   "sha256": "245cde409208b1bc1176f0e936ba804d5e1284ad46dfa97550b77d21512fe92c",
+   "path": [
+    "correctness",
+    "violations"
+   ],
+   "expected": 0,
+   "units": "replies",
+   "tolerance": 0,
+   "description": "28D: reply differences against B and the original R3 audit"
+  },
+  {
+   "id": "e66-primary-break-even",
+   "file": "runs/phase28d/e66.json",
+   "sha256": "aae44e7826ac59008e9b370b4f914b073371766979321d37169511f9da61a037",
+   "path": [
+    "forecasts",
+    "D16"
+   ],
+   "expected": 2.3769787211229074,
+   "units": "MB per shard-query",
+   "tolerance": 0,
+   "description": "28D: 100 q/s on 50 hosts, 121 misses/s"
+  },
+  {
+   "id": "e67-x-best",
+   "file": "runs/phase28d/e67-x.json",
+   "sha256": "51313aeae085aaf930a04bf98f3ad012a921c9fe4d2002a157be9b0417e51aef",
+   "path": [
+    "X_best_minus_B",
+    "mean"
+   ],
+   "expected": 0.0058556547619047624,
+   "units": "MRR@10",
+   "tolerance": 0,
+   "description": "28D E67: oracle over all 2^14 X masks minus B (training)"
+  },
+  {
+   "id": "a1-replicated",
+   "file": "runs/phase28e/a1-replication.json",
+   "sha256": "c24c8e38365ecc10de9d01d0dcb7daecd97edead1f472dbc1a8996ed0dc827ef",
+   "path": [
+    "replicated"
+   ],
+   "expected": true,
+   "units": "bool",
+   "tolerance": 0,
+   "description": "28E A1: the registered replication predicate for D"
+  },
+  {
+   "id": "a1-D-measure-paid",
+   "file": "runs/phase28e/a1/e65.json",
+   "sha256": "83a4dc7d3806daebccb508b7d161e818fb363f1caa2ed848a46e738e52d93fd5",
+   "path": [
+    "cohorts",
+    "measure",
+    "D",
+    "ratio",
+    "paid"
+   ],
+   "expected": 0.842080285924743,
+   "units": "ratio",
+   "tolerance": 0,
+   "description": "28E A1: D/B paid CPU, measure, job 2 (gate .85)"
+  },
+  {
+   "id": "a1-first-wave-MB",
+   "file": "runs/phase28e/a1-replication.json",
+   "sha256": "c24c8e38365ecc10de9d01d0dcb7daecd97edead1f472dbc1a8996ed0dc827ef",
+   "path": [
+    "frontier_inputs",
+    "first_wave_MB"
+   ],
+   "expected": 3.5974440960000003,
+   "units": "MB per shard request",
+   "tolerance": 0,
+   "description": "28E: conservative first-wave reads over jobs 1-2"
+  },
+  {
+   "id": "a1-process-ratio",
+   "file": "runs/phase28e/a1-replication.json",
+   "sha256": "c24c8e38365ecc10de9d01d0dcb7daecd97edead1f472dbc1a8996ed0dc827ef",
+   "path": [
+    "frontier_inputs",
+    "process_ratio"
+   ],
+   "expected": 0.8371938116641807,
+   "units": "ratio",
+   "tolerance": 0,
+   "description": "28E: conservative D/B process CPU over jobs 1-2"
+  },
+  {
+   "id": "job3-Ld-measure-read",
+   "file": "runs/phase28e/job3/e65.json",
+   "sha256": "a8fd0ac5c56bd935939363e0a1ccf11e7e33501751722195239fd800707920aa",
+   "path": [
+    "cohorts",
+    "measure",
+    "Ld",
+    "ratio",
+    "read"
+   ],
+   "expected": 0.8759801248046124,
+   "units": "ratio",
+   "tolerance": 0,
+   "description": "28E job 3: Ld/B physical reads, measure"
+  },
+  {
+   "id": "job3-Ld-systems",
+   "file": "runs/phase28e/job3/e65.json",
+   "sha256": "a8fd0ac5c56bd935939363e0a1ccf11e7e33501751722195239fd800707920aa",
+   "path": [
+    "gates",
+    "Ld",
+    "systems_survivor"
+   ],
+   "expected": true,
+   "units": "bool",
+   "tolerance": 0,
+   "description": "28E job 3: Ld systems survivor vs B"
+  },
+  {
+   "id": "job3-lazy-gate",
+   "file": "runs/phase28e/job3/e65.json",
+   "sha256": "a8fd0ac5c56bd935939363e0a1ccf11e7e33501751722195239fd800707920aa",
+   "path": [
+    "lazy_gate",
+    "pass"
+   ],
+   "expected": false,
+   "units": "bool",
+   "tolerance": 0,
+   "description": "28E job 3: Ld mechanism gate vs D (false = failed)"
+  },
+  {
+   "id": "job3-violations",
+   "file": "runs/phase28e/job3/e65.json",
+   "sha256": "a8fd0ac5c56bd935939363e0a1ccf11e7e33501751722195239fd800707920aa",
+   "path": [
+    "correctness",
+    "violations"
+   ],
+   "expected": 0,
+   "units": "replies",
+   "tolerance": 0,
+   "description": "28E job 3: reply differences vs B and the original R3 audit"
+  },
+  {
+   "id": "cov58-pass",
+   "file": "runs/phase28e/coverage58.json",
+   "sha256": "30581970f9703bcfabfc28db4dc16fb25f54d280500afb7b8fe7c22f7f7b7d1e",
+   "path": [
+    "pass_all"
+   ],
+   "expected": true,
+   "units": "bool",
+   "tolerance": 0,
+   "description": "28E: 4,100-cell coverage band at 58 q/s on 46+8"
+  },
+  {
+   "id": "cov58-worst",
+   "file": "runs/phase28e/coverage58.json",
+   "sha256": "30581970f9703bcfabfc28db4dc16fb25f54d280500afb7b8fe7c22f7f7b7d1e",
+   "path": [
+    "worst_total_s"
+   ],
+   "expected": 0.4936112584819057,
+   "units": "s",
+   "tolerance": 0,
+   "description": "28E: worst integrated p99 over the 20 states"
+  },
+  {
+   "id": "burst-75-largest",
+   "file": "runs/phase28e/burst.json",
+   "sha256": "e43dbf705405ea2c25d94e8abf1801be2728d8492463eb294932970a986886d4",
+   "path": [
+    "largest_f",
+    "75",
+    "lost 0",
+    "largest_f_MB"
+   ],
+   "expected": 3.125,
+   "units": "MB per shard request",
+   "tolerance": 0,
+   "description": "28E: largest MB the E56 test permits at 75 q/s, host 0 lost"
+  },
+  {
+   "id": "fleet-75-break-even",
+   "file": "runs/phase28e/fleet.json",
+   "sha256": "09344b540c04e8a47a4bf66bedac2a56d8326182d74853f2ee9d4d38c42849d4",
+   "path": [
+    "rows",
+    "milestone",
+    "stress",
+    "nominal",
+    "break_even_MB"
+   ],
+   "expected": 3.097842607919506,
+   "units": "MB per shard request",
+   "tolerance": 0,
+   "description": "28E: static break-even at 75 q/s on 48+10"
+  },
+  {
+   "id": "fleet-100-break-even",
+   "file": "runs/phase28e/fleet.json",
+   "sha256": "09344b540c04e8a47a4bf66bedac2a56d8326182d74853f2ee9d4d38c42849d4",
+   "path": [
+    "rows",
+    "primary",
+    "stress",
+    "nominal",
+    "break_even_MB"
+   ],
+   "expected": 2.3769787211229074,
+   "units": "MB per shard request",
+   "tolerance": 0,
+   "description": "28E: static break-even at 100 q/s on 50+12"
+  },
+  {
+   "id": "t11-share-one",
+   "file": "runs/phase28e/e67-t11-bands.json",
+   "sha256": "f8b4c74c36586fb8a75ae26647593b34f2b577c97ea12f8cf7703d3c4ad266c5",
+   "path": [
+    "share_one"
+   ],
+   "expected": 0.7672508043607283,
+   "units": "share",
+   "tolerance": 0,
+   "description": "28E T11: share of the Tall gain from one moved range"
+  },
+  {
+   "id": "ladder60-pass",
+   "file": "runs/phase28e/ladder60.json",
+   "sha256": "528949f4e7bc0d1684ff55f9b1c8e41a2c7ab59435be929a9d20b953ebe11c69",
+   "path": [
+    "pass_all"
+   ],
+   "expected": true,
+   "units": "bool",
+   "tolerance": 0,
+   "description": "28E ladder: 60 q/s on 48+10, 3,280-cell band"
+  },
+  {
+   "id": "job4-branch",
+   "file": "runs/phase28f/e69/branch.json",
+   "sha256": "211ab0aaa279a5893f0c92007e6bb22f65da1023f641eff9ec09d279ec772e29",
+   "path": [
+    "branch"
+   ],
+   "expected": "controlled",
+   "units": "label",
+   "tolerance": 0,
+   "description": "28F job 4: the automatic branch (controlled = readahead control verified)"
+  },
+  {
+   "id": "job4-direct-error",
+   "file": "runs/phase28f/e69/calibration.json",
+   "sha256": "7a27146e72fe5ca375df817876696dd986543a5c5e5893444c54446f3cc782c1",
+   "path": [
+    "max_direct_leaf_rel_error"
+   ],
+   "expected": 0.002471923828125,
+   "units": "fraction",
+   "tolerance": 0,
+   "description": "28F: worst direct-read calibration error at the leaf"
+  },
+  {
+   "id": "job4-d32-read",
+   "file": "runs/phase28f/summary.json",
+   "sha256": "dad9e789f43a731237b0e9b57c8fc93da0f07f96e59c1f7f5cdcb3783dba9ce3",
+   "path": [
+    "forecasts",
+    "S08",
+    "value"
+   ],
+   "expected": 0.7662924476132349,
+   "units": "ratio",
+   "tolerance": 0,
+   "description": "28F: worst 32 KiB / 128 KiB leaf-read ratio (both caps, both cohorts)"
+  },
+  {
+   "id": "job4-d32-worst-MB",
+   "file": "runs/phase28f/summary.json",
+   "sha256": "dad9e789f43a731237b0e9b57c8fc93da0f07f96e59c1f7f5cdcb3783dba9ce3",
+   "path": [
+    "forecasts",
+    "S14",
+    "value"
+   ],
+   "expected": 2.937204736,
+   "units": "MB per shard request",
+   "tolerance": 0,
+   "description": "28F: worst 32 KiB absolute leaf reads"
+  },
+  {
+   "id": "job4-d128-worst-MB",
+   "file": "runs/phase28f/summary.json",
+   "sha256": "dad9e789f43a731237b0e9b57c8fc93da0f07f96e59c1f7f5cdcb3783dba9ce3",
+   "path": [
+    "forecasts",
+    "S06",
+    "value"
+   ],
+   "expected": 3.599558656,
+   "units": "MB per shard request",
+   "tolerance": 0,
+   "description": "28F: worst 128 KiB leaf reads at 2,906 MiB"
+  },
+  {
+   "id": "job4-primary",
+   "file": "runs/phase28f/summary.json",
+   "sha256": "dad9e789f43a731237b0e9b57c8fc93da0f07f96e59c1f7f5cdcb3783dba9ce3",
+   "path": [
+    "e69",
+    "gates",
+    "primary",
+    "pass"
+   ],
+   "expected": true,
+   "units": "bool",
+   "tolerance": 0,
+   "description": "28F: joint primary gate (D1/B1, F1/E)"
+  },
+  {
+   "id": "job4-violations",
+   "file": "runs/phase28f/summary.json",
+   "sha256": "dad9e789f43a731237b0e9b57c8fc93da0f07f96e59c1f7f5cdcb3783dba9ce3",
+   "path": [
+    "e69",
+    "correctness",
+    "violations"
+   ],
+   "expected": 0,
+   "units": "replies",
+   "tolerance": 0,
+   "description": "28F: reply differences in 108,000 timed responses"
+  },
+  {
+   "id": "e70-global-minus-j",
+   "file": "runs/phase28f/e70.json",
+   "sha256": "54669416a8e09db80061089a5d1a5dd7657cd1596e29a7b4a7f6cecb29581d1d",
+   "path": [
+    "diffs",
+    "Global-J",
+    "mean"
+   ],
+   "expected": 0.00017708333333333332,
+   "units": "MRR@10",
+   "tolerance": 0,
+   "description": "28F E70: Global minus J (training; continue rule fails)"
+  },
+  {
+   "id": "e70-continue",
+   "file": "runs/phase28f/e70.json",
+   "sha256": "54669416a8e09db80061089a5d1a5dd7657cd1596e29a7b4a7f6cecb29581d1d",
+   "path": [
+    "continue"
+   ],
+   "expected": false,
+   "units": "bool",
+   "tolerance": 0,
+   "description": "28F E70: registered continue rule"
+  },
+  {
+   "id": "band50-pass",
+   "file": "runs/phase28f/band50.json",
+   "sha256": "e0a3300954a797299ef7c76547efc13c09798b4210a27a394f157465209c65da",
+   "path": [
+    "pass_all"
+   ],
+   "expected": true,
+   "units": "bool",
+   "tolerance": 0,
+   "description": "28F: 50 q/s on 46+8 full band (original-goal check)"
+  },
+  {
+   "id": "band50-worst",
+   "file": "runs/phase28f/band50.json",
+   "sha256": "e0a3300954a797299ef7c76547efc13c09798b4210a27a394f157465209c65da",
+   "path": [
+    "worst_total_s"
+   ],
+   "expected": 0.3859510376964863,
+   "units": "s",
+   "tolerance": 0,
+   "description": "28F: worst integrated p99 at 50 q/s on 46+8"
+  },
+  {
+   "id": "band75-d32-pass",
+   "file": "runs/phase28f/band75-d32.json",
+   "sha256": "49a73639eeb4c0394c14882623ee0b9dec22bb0821d0ff7997610bed4486dcdc",
+   "path": [
+    "pass_all"
+   ],
+   "expected": true,
+   "units": "bool",
+   "tolerance": 0,
+   "description": "28F: 75 q/s on 48+10 full band on the 32 KiB scenario (conditional)"
+  },
+  {
+   "id": "band75-d32-worst",
+   "file": "runs/phase28f/band75-d32.json",
+   "sha256": "49a73639eeb4c0394c14882623ee0b9dec22bb0821d0ff7997610bed4486dcdc",
+   "path": [
+    "worst_total_s"
+   ],
+   "expected": 0.746000304660356,
+   "units": "s",
+   "tolerance": 0,
+   "description": "28F: worst integrated p99 at 75 q/s on the 32 KiB scenario"
+  },
+  {
+   "id": "e71-hmin100",
+   "file": "runs/phase28h/e71-analytic.json",
+   "sha256": "bd1e1f426d4e5f90bb56298cf46f34a98a7a842fada23949c811dc0d347dbf63",
+   "path": [
+    "q100",
+    "H_min_one_loss"
+   ],
+   "expected": 59,
+   "units": "hosts",
+   "tolerance": 0,
+   "description": "28H E71: perfect-balance index hosts needed at 100 q/s (one loss)"
+  },
+  {
+   "id": "e71-hmin100-first",
+   "file": "runs/phase28h/e71-analytic.json",
+   "sha256": "bd1e1f426d4e5f90bb56298cf46f34a98a7a842fada23949c811dc0d347dbf63",
+   "path": [
+    "q100",
+    "H_min_first_only"
+   ],
+   "expected": 58,
+   "units": "hosts",
+   "tolerance": 0,
+   "description": "28H E71: the same, first-wave reads only"
+  },
+  {
+   "id": "e71-gmin100",
+   "file": "runs/phase28h/e71-analytic.json",
+   "sha256": "bd1e1f426d4e5f90bb56298cf46f34a98a7a842fada23949c811dc0d347dbf63",
+   "path": [
+    "g_min",
+    "100",
+    "trace"
+   ],
+   "expected": 9,
+   "units": "judges",
+   "tolerance": 0,
+   "description": "28H E71: billed judges needed at 100 q/s (strict, one unavailable)"
+  },
+  {
+   "id": "e71-relaxed-bill100",
+   "file": "runs/phase28h/e71-analytic.json",
+   "sha256": "bd1e1f426d4e5f90bb56298cf46f34a98a7a842fada23949c811dc0d347dbf63",
+   "path": [
+    "q100",
+    "relaxed_cheapest",
+    "bill"
+   ],
+   "expected": 31704.15,
+   "units": "USD per 30 days",
+   "tolerance": 0,
+   "description": "28H E71: cheapest relaxed 100 q/s fleet (58+9)"
+  },
+  {
+   "id": "e71-static-highest",
+   "file": "runs/phase28h/e71-static.json",
+   "sha256": "4cb8254b20bd409aa6e2ca93b95b1b653f0c40fcdf29a6fa9b7417ce459da45c",
+   "path": [
+    "static_highest_q"
+   ],
+   "expected": 85,
+   "units": "q/s",
+   "tolerance": 0,
+   "description": "28H E71: highest q with price, placement, CPU and static disk"
+  },
+  {
+   "id": "e71-q80-50-12",
+   "file": "runs/phase28h/e71-static.json",
+   "sha256": "4cb8254b20bd409aa6e2ca93b95b1b653f0c40fcdf29a6fa9b7417ce459da45c",
+   "path": [
+    "q80_50_12_worst_GB_s"
+   ],
+   "expected": 5.923926785955001,
+   "units": "GB/s",
+   "tolerance": 1e-09,
+   "description": "28H E71: 80 q/s on 50+12, hottest owner at the upper tick"
+  },
+  {
+   "id": "e71-screen-highest",
+   "file": "runs/phase28h/e71-screen.json",
+   "sha256": "fa92e99d9e4c4d8b7839877ed0fc1f39dd34b8cebec01c277338dbd3cb1fac32",
+   "path": [
+    "screen_highest_q"
+   ],
+   "expected": 80,
+   "units": "q/s",
+   "tolerance": 0,
+   "description": "28H E71: highest q passing every screen (E56, E72, guard, E34 endpoints)"
+  },
+  {
+   "id": "e71-frozen",
+   "file": "runs/phase28h/e71-screen.json",
+   "sha256": "fa92e99d9e4c4d8b7839877ed0fc1f39dd34b8cebec01c277338dbd3cb1fac32",
+   "path": [
+    "frozen"
+   ],
+   "expected": [
+    80,
+    50,
+    10
+   ],
+   "units": "q, H, G",
+   "tolerance": 0,
+   "description": "28H E71: frozen pair"
+  },
+  {
+   "id": "e71-80-50-10-e34",
+   "file": "runs/phase28h/e71-screen.json",
+   "sha256": "fa92e99d9e4c4d8b7839877ed0fc1f39dd34b8cebec01c277338dbd3cb1fac32",
+   "path": [
+    "pairs",
+    "80 50+10",
+    "stages",
+    "e34",
+    "worst_p99_ms"
+   ],
+   "expected": 834.6081441367232,
+   "units": "ms",
+   "tolerance": 1e-09,
+   "description": "28H E71: worst p99 of the 300 E34 endpoint cells at 80 on 50+10"
+  },
+  {
+   "id": "e71-h04",
+   "file": "runs/phase28h/e71-screen.json",
+   "sha256": "fa92e99d9e4c4d8b7839877ed0fc1f39dd34b8cebec01c277338dbd3cb1fac32",
+   "path": [
+    "h04",
+    "pass"
+   ],
+   "expected": true,
+   "units": "bool",
+   "tolerance": 0,
+   "description": "28H E71: standalone judge guard at 80 q/s with 10 billed"
+  },
+  {
+   "id": "e72-ref-errors",
+   "file": "runs/phase28h/e72-tests.json",
+   "sha256": "52c86cff1b3556e993ee55530d1c789a59edfeaff4ff8ac5cd09fecccef323f5",
+   "path": [
+    "ref_errors"
+   ],
+   "expected": 0,
+   "units": "differences",
+   "tolerance": 0,
+   "description": "28H E72: toy suite differences (Python, numpy, Rust debug and release vs oracle)"
+  },
+  {
+   "id": "e72-relax",
+   "file": "runs/phase28h/e72-tests.json",
+   "sha256": "52c86cff1b3556e993ee55530d1c789a59edfeaff4ff8ac5cd09fecccef323f5",
+   "path": [
+    "toys",
+    "relaxation_violations"
+   ],
+   "expected": 0,
+   "units": "fixtures",
+   "tolerance": 0,
+   "description": "28H E72: bound above the preemptive-relaxation minimum"
+  },
+  {
+   "id": "e72-gain",
+   "file": "runs/phase28h/summary.json",
+   "sha256": "a15a046c57557021f1435d8fa0846c910832d6571c9a226c0dc26c46da124660",
+   "path": [
+    "values",
+    "bound.primary.median_gain_parents"
+   ],
+   "expected": 153,
+   "units": "parents",
+   "tolerance": 0,
+   "description": "28H E72: primary median gain over the matched E56"
+  },
+  {
+   "id": "e72-dominance",
+   "file": "runs/phase28h/summary.json",
+   "sha256": "a15a046c57557021f1435d8fa0846c910832d6571c9a226c0dc26c46da124660",
+   "path": [
+    "e72",
+    "dominance_violations"
+   ],
+   "expected": 0,
+   "units": "states",
+   "tolerance": 0,
+   "description": "28H E72: states where E72 < matched E56"
+  },
+  {
+   "id": "e72-screen-exclusions",
+   "file": "runs/phase28h/summary.json",
+   "sha256": "a15a046c57557021f1435d8fa0846c910832d6571c9a226c0dc26c46da124660",
+   "path": [
+    "e72",
+    "screen_new_exclusions"
+   ],
+   "expected": [
+    {
+     "H_q": "52 85",
+     "tick": "upper",
+     "lost": 10,
+     "seed": 49105,
+     "e72": 1673,
+     "allowed": 1664,
+     "e56_matched": 1121,
+     "archived_e56": 1170,
+     "archived_limit": 1849
+    },
+    {
+     "H_q": "46 75",
+     "tick": "upper",
+     "lost": 0,
+     "seed": 49105,
+     "e72": 1494,
+     "allowed": 1468,
+     "e56_matched": 978,
+     "archived_e56": 1019,
+     "archived_limit": 1631
+    }
+   ],
+   "units": "states",
+   "tolerance": 0,
+   "description": "28H E72: screen states excluded by E72 and not by E56"
+  },
+  {
+   "id": "e73-regression",
+   "file": "runs/phase28h/e73-regression.json",
+   "sha256": "bb28f9c9d0e1edb0e1f2c20e248c480a4a2897370df18fc3ebc9c4ec50f385fd",
+   "path": [
+    "regression_errors"
+   ],
+   "expected": 0,
+   "units": "cells",
+   "tolerance": 0,
+   "description": "28H E73: zero-disk differences against e34_replay.cell"
+  },
+  {
+   "id": "e73-primary-p99",
+   "file": "runs/phase28h/summary.json",
+   "sha256": "a15a046c57557021f1435d8fa0846c910832d6571c9a226c0dc26c46da124660",
+   "path": [
+    "values",
+    "coupled.primary.median_p99_s"
+   ],
+   "expected": 4.601678985912258,
+   "units": "s",
+   "tolerance": 1e-12,
+   "description": "28H E73: primary median coupled p99 (75 on 48+10)"
+  },
+  {
+   "id": "e73-orig50-worst",
+   "file": "runs/phase28h/summary.json",
+   "sha256": "a15a046c57557021f1435d8fa0846c910832d6571c9a226c0dc26c46da124660",
+   "path": [
+    "values",
+    "coupled.orig50.screen_worst_s"
+   ],
+   "expected": 1.742806640048343,
+   "units": "s",
+   "tolerance": 1e-12,
+   "description": "28H E73: worst coupled p99 over the 120 mandatory 50 q/s cells"
+  },
+  {
+   "id": "e73-orig50-pass",
+   "file": "runs/phase28h/summary.json",
+   "sha256": "a15a046c57557021f1435d8fa0846c910832d6571c9a226c0dc26c46da124660",
+   "path": [
+    "values",
+    "coupled.orig50.screen_pass"
+   ],
+   "expected": 0,
+   "units": "flag",
+   "tolerance": 0,
+   "description": "28H E73: all 120 mandatory 50 q/s coupled cells pass"
+  },
+  {
+   "id": "e73-bandwidth",
+   "file": "runs/phase28h/summary.json",
+   "sha256": "a15a046c57557021f1435d8fa0846c910832d6571c9a226c0dc26c46da124660",
+   "path": [
+    "e73_bandwidth_smallest_passing_MB_s"
+   ],
+   "expected": 9000,
+   "units": "MB/s",
+   "tolerance": 0,
+   "description": "28H E73: smallest tested per-host bandwidth passing the primary panel"
+  },
+  {
+   "id": "h-tally",
+   "file": "runs/phase28h/summary.json",
+   "sha256": "a15a046c57557021f1435d8fa0846c910832d6571c9a226c0dc26c46da124660",
+   "path": [
+    "tally"
+   ],
+   "expected": {
+    "evaluated": 20,
+    "held": 13,
+    "missed": 7,
+    "untriggered": 0,
+    "blocked": 0
+   },
+   "units": "forecasts",
+   "tolerance": 0,
+   "description": "28H: forecast tally"
+  },
+  {
+   "id": "e71-confirm-pass",
+   "file": "runs/phase28h/e71-confirm-80-50-10.json",
+   "sha256": "c64b71c7e865562ad9dcc418e6231e3dab1cb7bb1104bb1695bea30357a047cc",
+   "path": [
+    "pass_all"
+   ],
+   "expected": true,
+   "units": "bool",
+   "tolerance": 0,
+   "description": "28I E71: 80 q/s on 50+10 full legacy band (4,100 cells, 32 KiB input)"
+  },
+  {
+   "id": "e71-confirm-worst",
+   "file": "runs/phase28h/e71-confirm-80-50-10.json",
+   "sha256": "c64b71c7e865562ad9dcc418e6231e3dab1cb7bb1104bb1695bea30357a047cc",
+   "path": [
+    "worst_total_s"
+   ],
+   "expected": 0.8076983458161635,
+   "units": "s",
+   "tolerance": 1e-12,
+   "description": "28I E71: worst integrated p99 of the 80 q/s band"
+  },
+  {
+   "id": "e71-confirm-judge",
+   "file": "runs/phase28h/e71-confirm-80-50-10.json",
+   "sha256": "c64b71c7e865562ad9dcc418e6231e3dab1cb7bb1104bb1695bea30357a047cc",
+   "path": [
+    "worst_judge_s"
+   ],
+   "expected": 0.21251781882847354,
+   "units": "s",
+   "tolerance": 1e-12,
+   "description": "28I E71: worst judge p99 of the 80 q/s band"
+  },
+  {
+   "id": "audit-bands",
+   "file": "runs/phase28h/audit-bands.json",
+   "sha256": "41d521901db794249d1c0f8055e1492bc30140f20d0f7350f3a6847cd4c7e89b",
+   "path": [
+    "all_ok"
+   ],
+   "expected": true,
+   "units": "bool",
+   "tolerance": 0,
+   "description": "28I: the 50/58/60/65/75 bands recounted from committed cells; prices, workers, routers, active fields"
+  }
+ ]
+}

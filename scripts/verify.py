@@ -259,6 +259,33 @@ def claim_list():
         ("e71-confirm-worst", "runs/phase28h/e71-confirm-80-50-10.json", ["worst_total_s"], "s", 1e-12, "28I E71: worst integrated p99 of the 80 q/s band"),
         ("e71-confirm-judge", "runs/phase28h/e71-confirm-80-50-10.json", ["worst_judge_s"], "s", 1e-12, "28I E71: worst judge p99 of the 80 q/s band"),
         ("audit-bands", "runs/phase28h/audit-bands.json", ["all_ok"], "bool", 0, "28I: the 50/58/60/65/75 bands recounted from committed cells; prices, workers, routers, active fields"),
+        ("j74-fifo50-pass", "runs/phase28j/summary.json", ["values", "fifo", "d32_50", "pass_cells"], "cells", 0, "28K E74: unchanged FIFO 50 q/s 46+8 D32, coupled cells passing out of 120"),
+        ("j74-fifo50-worst", "runs/phase28j/summary.json", ["values", "fifo", "d32_50", "worst_total_s"], "s", 1e-12, "28K E74: worst total p99 of those 120 cells"),
+        ("j74-fifo50-judge", "runs/phase28j/summary.json", ["values", "fifo", "d32_50", "worst_judge_s"], "s", 1e-12, "28K E74: worst judge p99 of those 120 cells"),
+        ("j74-a1-58", "runs/phase28j/summary.json", ["values", "fifo", "a1_58", "upper_fail_count"], "cells", 0, "28K E74: 58 q/s 46+8 A1 upper cells rejected of five"),
+        ("j74-a1-60", "runs/phase28j/summary.json", ["values", "fifo", "a1_60", "upper_fail_count"], "cells", 0, "28K E74: 60 q/s 48+10 A1 upper cells rejected of five"),
+        ("j75-pair-46-a1", "runs/phase28j/summary.json", ["values", "gate", "a1_46", "pair_ms"], "ms", 1e-12, "28K E75: G for 46 hosts, A1"),
+        ("j75-adj-46-a1", "runs/phase28j/summary.json", ["values", "gate", "a1_46", "adjacent_ms"], "ms", 1e-12, "28K E75: delta for 46 hosts, A1"),
+        ("j75-oracle", "runs/phase28j/summary.json", ["values", "gate", "oracle_disagreements"], "cases", 0, "28K E75: T against the all-interval oracle, 2,000 cases"),
+        ("j76-native", "runs/phase28j/summary.json", ["values", "replay", "native_max_abs_s"], "s", 0, "28K E76: native kernel and join against the Python path, largest clock error"),
+        ("j76-m0-s", "runs/phase28j/summary.json", ["values", "m0", "s_over_f"], "ratio", 1e-12, "28K E76: M0 (50 q/s 46+8 A1) median paired p99 ratio S/F"),
+        ("j76-m0-ts", "runs/phase28j/summary.json", ["values", "m0", "t_over_s"], "ratio", 1e-12, "28K E76: M0 T/S"),
+        ("j76-m0-tk", "runs/phase28j/summary.json", ["values", "m0", "t_over_k"], "ratio", 1e-12, "28K E76: M0 T/K"),
+        ("j76-m4-s", "runs/phase28j/summary.json", ["values", "m4", "s_over_f"], "ratio", 1e-12, "28K E76: M4 (75 q/s 48+10 D32) S/F"),
+        ("j76-challenger", "runs/phase28j/summary.json", ["values", "challenger"], "arm", 0, "28K E76: frozen challenger by the registered rule"),
+        ("j76-band-d32", "runs/phase28j/summary.json", ["values", "bands", "d32_50-46-8-S", "pass_all"], "bool", 0, "28K E76: 50 q/s 46+8 D32 S, full band (4,100 cells)"),
+        ("j76-band-d32-worst", "runs/phase28j/summary.json", ["values", "bands", "d32_50-46-8-S", "worst_p99_s"], "s", 1e-12, "28K E76: worst p99 of that band"),
+        ("j-tally", "runs/phase28j/summary.json", ["tally"], "forecasts", 0, "28K: forecast tally J01-J30"),
+        ("j76-band-a1", "runs/phase28j/summary.json", ["values", "bands", "a1_50-46-8-S", "pass_all"], "bool", 0, "28K E76: 50 q/s 46+8 A1 S, full band (4,100 cells)"),
+        ("j76-band-a1-worst", "runs/phase28j/summary.json", ["values", "bands", "a1_50-46-8-S", "worst_p99_s"], "s", 1e-12, "28K E76: worst p99 of the A1 50 q/s band"),
+        ("j76-band-70", "runs/phase28j/summary.json", ["values", "bands", "d32_above50-70-52-9-D32-S", "pass_all"], "bool", 0, "28K E76: 70 q/s 52+9 D32 S, full band (4,100 cells)"),
+        ("j76-band-70-worst", "runs/phase28j/summary.json", ["values", "bands", "d32_above50-70-52-9-D32-S", "worst_p99_s"], "s", 1e-12, "28K E76: worst p99 of the 70 q/s band"),
+        ("j76-band-control", "runs/phase28j/summary.json", ["values", "bands", "control-50-46-8-D32-F", "pass_all"], "bool", 0, "28K E76: matched FIFO control band at 50/46+8 D32 (rejected)"),
+        ("j76-throughput", "runs/phase28j/summary.json", ["values", "throughput", "winner", "row"], "row", 0, "28K E76: highest passing throughput row on the registered grid"),
+        ("j77-reply-errors", "runs/phase28j/summary.json", ["values", "live", "reply_errors"], "replies", 0, "28K E77: missing, invalid, duplicate or unequal replies (24,000 timed parents)"),
+        ("j77-overshoot", "runs/phase28j/summary.json", ["values", "live", "t_overshoot_p99_ms"], "ms", 1e-12, "28K E77: T grant overshoot p99 (measured, local fixture)"),
+        ("j77-silent", "runs/phase28j/summary.json", ["values", "live", "silent_fault_successes"], "faults", 0, "28K E77: injected faults that returned a successful partial reply"),
+        ("j77-core-ns", "runs/phase28j/summary.json", ["values", "live", "core_raw_ns"], "ns", 1e-12, "28K E77: median raw gate decision time (measured, laptop)"),
     ]
 
 
@@ -975,6 +1002,54 @@ def checks_28h():
     return ok
 
 
+def checks_28j():
+    """28J/28K (REGISTRY-28J.md): validators with 16 negative mutations and the summary recomputed (stdlib); the
+    reviewer page's visible values and status rule; with rustc, the gate core's unit tests, the E75 suite (2,000
+    synthetic cases against the all-interval oracle, 120 exhaustive tiny cases, seven mutants, the Rust core bitwise)
+    and the issuer's virtual-time checks; with numpy too, the hand queue fixtures in both kernels."""
+    import shutil
+    import tempfile
+    ok = True
+    r = subprocess.run([sys.executable, "-B", str(ROOT / "python/test_e28j.py")], capture_output=True, text=True)
+    ok &= check("28J: bands recounted from cells, paired panel ratios, work equality, inputs, constants, plans, labels, bills; 16 mutations refused; summary recomputed",
+                r.returncode == 0 and "ok 28J" in r.stdout, output=(r.stdout + r.stderr).strip()[-240:])
+    r = subprocess.run([sys.executable, "-B", str(ROOT / "python/e28j_page.py"), "--check"], capture_output=True, text=True)
+    ok &= check("28J: reviewer page equals its generator; visible anchor values match summary.json; a partial band cannot be green",
+                r.returncode == 0 and "page check ok" in r.stdout, output=r.stdout.strip()[-200:])
+    if not shutil.which("rustc"):
+        check("28J: Rust suites skipped here (need rustc; CI runs them)", True)
+        return ok
+    d = tempfile.mkdtemp(prefix="v28j-")
+    t = str(Path(d) / "adm")
+    c = subprocess.run(["rustc", "--edition", "2021", "--test", str(ROOT / "crates/se/src/admission.rs"), "-o", t], capture_output=True, text=True)
+    r = subprocess.run([t], capture_output=True, text=True) if c.returncode == 0 else c
+    ok &= check("28J: admission.rs unit tests (worked fixture, refusals leave state, late commit, issuer)", r.returncode == 0 and "4 passed" in r.stdout,
+                output=(r.stdout + r.stderr).strip()[-200:])
+    g = str(Path(d) / "e75g")
+    c = subprocess.run(["rustc", "--edition", "2021", "-O", str(ROOT / "scripts/e75_gate.rs"), "-o", g], capture_output=True, text=True)
+    r = subprocess.run([sys.executable, "-B", str(ROOT / "python/e75_gate.py"), "test", g, g, str(Path(d) / "t75.json")], capture_output=True, text=True, cwd=ROOT)
+    ok &= check("28J: E75 T = all-interval oracle on 2,000 cases; exhaustive minimum on 120; Rust bitwise on 8,000 schedules; 7 mutants caught; causality",
+                c.returncode == 0 and r.returncode == 0 and '"oracle_disagreements": 0' in r.stdout, output=(c.stderr + r.stdout).strip()[-240:])
+    v = str(Path(d) / "e77d")
+    c = subprocess.run(["rustc", "--edition", "2021", "-O", str(ROOT / "scripts/e77_dispatch.rs"), "-o", v], capture_output=True, text=True)
+    r = subprocess.run([v, "virtual", str(Path(d) / "v.json")], capture_output=True, text=True) if c.returncode == 0 else c
+    vv = json.loads((Path(d) / "v.json").read_text()) if (Path(d) / "v.json").exists() else {"rows": []}
+    ok &= check("28J: issuer virtual time, 100,000 tickets per policy: no envelope violation, no burst after a 100 ms stall, fence and cancel",
+                c.returncode == 0 and len(vv["rows"]) == 3 and all(x["violations"] == 0 and x["stall_burst"] == 0 and x["cancel_ok"] and x["fence_ok"] for x in vv["rows"]),
+                output=(r.stdout or "").strip()[-200:])
+    try:
+        import numpy  # noqa: F401
+        k73, k76 = str(Path(d) / "e73k"), str(Path(d) / "e76k")
+        subprocess.run(["rustc", "--edition", "2021", "-O", str(ROOT / "scripts/e73_kernel.rs"), "-o", k73], check=True, capture_output=True)
+        subprocess.run(["rustc", "--edition", "2021", "-O", str(ROOT / "scripts/e76_kernel.rs"), "-o", k76], check=True, capture_output=True)
+        r = subprocess.run([sys.executable, "-B", str(ROOT / "python/e28j_fixtures.py"), k73, k76], capture_output=True, text=True, cwd=ROOT)
+        ok &= check("28J: hand queue fixtures (six simultaneous arrivals, one GPU, an older repair behind later first waves) in E73 and E76 kernels",
+                    r.returncode == 0, output=r.stdout.strip()[-200:])
+    except ImportError:
+        check("28J: hand queue fixtures skipped (numpy)", True)
+    return ok
+
+
 def checks_28c():
     """28C (REGISTRY-28C.md): python/test_e63.py, stdlib only: exact merge, opportunity bound and survival DP against
     every mask of 500 seeded fixtures plus adversarial cases; every published 28C predicate, aggregate and forecast
@@ -1047,6 +1122,7 @@ def main():
     ok &= checks_28e()
     ok &= checks_28f()
     ok &= checks_28h()
+    ok &= checks_28j()
     timings = {}
     if not a.claims_only:
         r = local(keep=a.keep_serving)

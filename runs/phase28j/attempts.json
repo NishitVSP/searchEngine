@@ -5,6 +5,61 @@
    "utc": "2027-01-01T12:17:02Z",
    "what": "J0 inventory: clean main at de331d0, D: 6.682 GB free, C: scratch 2.0 GB (cargo target 1.78 GB, retained), VHDX 133.638 GB",
    "status": "ok"
+  },
+  {
+   "utc": "2027-01-01T13:06:00Z",
+   "what": "kernel input/output temp files moved from the C: share (/mnt/c, 9P, slow) to RAM-backed /dev/shm (E76_TMP) for jobs after the anchors; never on D:, no VHDX growth; inputs and results unchanged (same bytes)",
+   "status": "deviation disclosed"
+  },
+  {
+   "utc": "2027-01-01T12:53:00Z",
+   "what": "grid row screen reordered for the throughput branch (pre-screen before the judge guard and the E72/E56 bound); both remain necessary conditions for every arm, so only cost changes; anchors ran with bounds first",
+   "status": "ok"
+  },
+  {
+   "utc": "2027-01-01T12:26:40Z",
+   "what": "E74 repro: the registered 24-cell rule (sorted strata, round-robin) covers only orig50_d128 and orig50_hist; a disclosed 8-cell supplement (coupled, historical lost one-down and matched healthy all-up, first cell of each remaining point) covers all five old points; 32 cells, 0 differences",
+   "status": "deviation disclosed"
+  },
+  {
+   "utc": "2027-01-01T16:05:00Z",
+   "what": "E77 issuer process CPU per grant (spin-waits and wake-ups included) 257-300 us exceeds the 50 us serialized-service assumption; the work-conserving issuer sensitivity is run at the measured maximum 300 us (floor 50 us), and the +2 ms hop sensitivity covers the measured grant overshoot p99 2.45 ms; the primary replay keeps the registered 50 us + 0.5 ms",
+   "status": "overrun reported"
+  },
+  {
+   "utc": "2027-01-01T14:29:53Z",
+   "what": "E77 fixture build failed: se index needs numeric document ids; corpus ids changed to shard * 8192 + row; rebuilt at 14:33",
+   "status": "failed attempt, fixed"
+  },
+  {
+   "utc": "2027-01-01T14:34:00Z",
+   "what": "E77 smoke test failed: the two shards are distinct index generations; requests now carry each shard's own generation and the issuer uses an integer epoch",
+   "status": "failed attempt, fixed"
+  },
+  {
+   "utc": "2027-01-01T15:55:20Z",
+   "what": "E77 faults: 12 injected faults explicit, 0 silent successes; live run 16:01 complete",
+   "status": "ok"
+  },
+  {
+   "utc": "2027-01-01T16:01:49Z",
+   "what": "J27 pooled over all 6,300 T grants including 300 warm-up grants (registered: 6,000 timed parents); the timed-only subset was not kept separately",
+   "status": "deviation disclosed"
+  },
+  {
+   "utc": "2027-01-01T17:19:29Z",
+   "what": "fourth band = registered 'matched policy control at the best winning row' (F on 50/46+8 D32) because no earlier band failed; rejected at the first failing chunk (3 of 400 cells)",
+   "status": "ok"
+  },
+  {
+   "utc": "2027-01-01T17:21:12Z",
+   "what": "clean-scratch reproduction: one saved cell of each band (d32_50:2049, a1_50:1234, d32_above50:3001, control:7) and the failed arm M0 F 49101 reproduced exactly; the 14-shard optional semantics check not run (14 resident servers exceed the one-group, two-thread bound)",
+   "status": "ok"
+  },
+  {
+   "utc": "2027-01-01T17:22:00Z",
+   "what": "native acceleration: scripts/e76_kernel.rs (E73 semantics + instrumentation + coordinator/GPU join) matches bitwise and to 0.0 s on 300 synthetic and 48 real cells; the Python path with the unchanged E73 kernel stayed the authority for every screen and band (fast enough: about 50-70 min per 4,100-cell band)",
+   "status": "ok"
   }
  ]
 }

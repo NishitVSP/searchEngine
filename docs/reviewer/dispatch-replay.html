@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>28K dispatch replay: delayed fan-out at 100B pages</title>
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#191919;max-width:980px;margin:24px auto;padding:0 16px;line-height:1.45}
+h1{font-size:1.35rem;margin:.2em 0} h2{font-size:1.05rem;margin-top:1.6em} .sub{color:#666666}
+table{border-collapse:collapse;width:100%;font-size:.9rem;margin:.6em 0} th,td{border-bottom:1px solid #e6e6e6;padding:5px 6px;text-align:left;vertical-align:top}
+td.na{color:#666666;font-style:italic} .badge{color:#fff;border-radius:4px;padding:2px 8px;font-size:.85rem;white-space:nowrap}
+.hero{display:flex;flex-wrap:wrap;gap:18px;align-items:baseline;border:1px solid #e6e6e6;border-radius:8px;padding:12px 14px}
+.hero div b{font-size:1.15rem} code{background:#f4f4f4;padding:1px 4px;border-radius:3px} .note{color:#666666;font-size:.88rem} .wrap{overflow-x:auto;max-width:100%} svg{max-width:100%}
+</style></head><body>
+<h1>Delayed fan-out for a replicated search index</h1>
+<p class="sub">28J/28K follow-up. Every capacity number is a <b>simulation</b> of the coupled CPU, disk and judge replay; 6,000 MB/s per surviving host is an assumption, not a measurement.</p>
+<div class="hero" id="selected" data-row="50 46+8 D32" data-status="full simulated pass">
+<div>fleet<br><b>46 index hosts + 8 judge GPUs</b></div>
+<div>bill per 30 days<br><b id="bill">$26,998.11</b></div>
+<div>offered searches<br><b>50 average / 100 peak q/s</b></div>
+<div>schedule<br><b>S (uniform spacing)</b></div>
+<div>status<br><span class="badge" style="background:#1e8e3e" id="status">full simulated pass</span></div>
+</div>
+<p class="note">Storage input D32: 2.937204736 MB per shard-query (job 4, 32 KiB readahead, one VM, unreplicated). Cache 40%. Failure states: healthy, losses 0, 10, 23 and the static worst. Judges: 8 paid; one unavailable in half of the cells (7 active).</p>
+
+<h2>1. The rule on six parents (explanation, not a measurement)</h2>
+<p>Owner A reserves (9, 1) and owner B (4, 4) time units on the two replica turns, so G = 10 and δ = 4. All six parents are eligible at 0.</p>
+<svg viewBox="0 0 560 150" role="img" aria-label="six-parent release timeline" style="max-width:100%;height:auto">
+<text x="4" y="26" font-size="11" fill="#191919">T (two-gap)</text>
+<line x1="110" y1="22" x2="552" y2="22" stroke="#e6e6e6"/>
+<circle cx="110" cy="22" r="5" fill="#257de0" stroke="#fff" stroke-width="2"><title>parent 0: release 0</title></circle>
+<circle cx="178" cy="22" r="5" fill="#257de0" stroke="#fff" stroke-width="2"><title>parent 1: release 4</title></circle>
+<circle cx="280" cy="22" r="5" fill="#257de0" stroke="#fff" stroke-width="2"><title>parent 2: release 10</title></circle>
+<circle cx="348" cy="22" r="5" fill="#257de0" stroke="#fff" stroke-width="2"><title>parent 3: release 14</title></circle>
+<circle cx="450" cy="22" r="5" fill="#257de0" stroke="#fff" stroke-width="2"><title>parent 4: release 20</title></circle>
+<circle cx="518" cy="22" r="5" fill="#257de0" stroke="#fff" stroke-width="2"><title>parent 5: release 24</title></circle>
+<text x="4" y="56" font-size="11" fill="#191919">S (uniform)</text>
+<line x1="110" y1="52" x2="552" y2="52" stroke="#e6e6e6"/>
+<circle cx="110" cy="52" r="5" fill="#257de0" stroke="#fff" stroke-width="2"><title>parent 0: release 0</title></circle>
+<circle cx="195" cy="52" r="5" fill="#257de0" stroke="#fff" stroke-width="2"><title>parent 1: release 5</title></circle>
+<circle cx="280" cy="52" r="5" fill="#257de0" stroke="#fff" stroke-width="2"><title>parent 2: release 10</title></circle>
+<circle cx="365" cy="52" r="5" fill="#257de0" stroke="#fff" stroke-width="2"><title>parent 3: release 15</title></circle>
+<circle cx="450" cy="52" r="5" fill="#257de0" stroke="#fff" stroke-width="2"><title>parent 4: release 20</title></circle>
+<circle cx="535" cy="52" r="5" fill="#257de0" stroke="#fff" stroke-width="2"><title>parent 5: release 25</title></circle>
+<text x="4" y="86" font-size="11" fill="#191919">K (two credits)</text>
+<line x1="110" y1="82" x2="552" y2="82" stroke="#e6e6e6"/>
+<circle cx="110" cy="82" r="5" fill="#257de0" stroke="#fff" stroke-width="2"><title>parent 0: release 0</title></circle>
+<circle cx="110" cy="82" r="5" fill="#f47230" stroke="#fff" stroke-width="2"><title>parent 1: release 0</title></circle>
+<circle cx="280" cy="82" r="5" fill="#257de0" stroke="#fff" stroke-width="2"><title>parent 2: release 10</title></circle>
+<circle cx="280" cy="82" r="5" fill="#257de0" stroke="#fff" stroke-width="2"><title>parent 3: release 10</title></circle>
+<circle cx="450" cy="82" r="5" fill="#257de0" stroke="#fff" stroke-width="2"><title>parent 4: release 20</title></circle>
+<circle cx="450" cy="82" r="5" fill="#257de0" stroke="#fff" stroke-width="2"><title>parent 5: release 20</title></circle>
+<text x="4" y="116" font-size="11" fill="#191919">F (immediate)</text>
+<line x1="110" y1="112" x2="552" y2="112" stroke="#e6e6e6"/>
+<circle cx="110" cy="112" r="5" fill="#257de0" stroke="#fff" stroke-width="2"><title>parent 0: release 0</title></circle>
+<circle cx="113" cy="112" r="5" fill="#f47230" stroke="#fff" stroke-width="2"><title>parent 1: release 0</title></circle>
+<circle cx="116" cy="112" r="5" fill="#f47230" stroke="#fff" stroke-width="2"><title>parent 2: release 0</title></circle>
+<circle cx="119" cy="112" r="5" fill="#f47230" stroke="#fff" stroke-width="2"><title>parent 3: release 0</title></circle>
+<circle cx="122" cy="112" r="5" fill="#f47230" stroke="#fff" stroke-width="2"><title>parent 4: release 0</title></circle>
+<circle cx="125" cy="112" r="5" fill="#f47230" stroke="#fff" stroke-width="2"><title>parent 5: release 0</title></circle>
+<text x="110" y="146" font-size="10" fill="#666666">time units 0 … 26 (orange: a release that breaks the two-owner envelope)</text></svg>
+<p class="note">K releases two parents at 0: 4 + 4 = 8 units on owner B against an allowance of 4. T is the earliest schedule that never does this; S spaces every grant by ⌈G/2⌉ = 5.</p>
+
+<h2>2. Paired mechanism panel (simulated; upper tick, static worst loss, one judge down, five seeds)</h2>
+<div class="wrap"><table id="panel"><thead><tr><th>ID</th><th>row</th><th colspan="2">F p99 s · pass</th><th colspan="2">O</th><th colspan="2">S</th><th colspan="2">K</th><th colspan="2">T</th><th>S/F</th></tr></thead>
+<tbody><tr data-row="M0"><th>M0</th><td>50 q/s, 46+8, A1</td><td>1.672</td><td>0/5</td><td>1.673</td><td>0/5</td><td>0.771</td><td>5/5</td><td>0.765</td><td>5/5</td><td>0.765</td><td>5/5</td><td>0.459</td></tr><tr data-row="M1"><th>M1</th><td>50 q/s, 46+8, D32</td><td>0.639</td><td>0/5</td><td>0.639</td><td>0/5</td><td>0.402</td><td>5/5</td><td>0.399</td><td>5/5</td><td>0.399</td><td>5/5</td><td>0.621</td></tr><tr data-row="M2"><th>M2</th><td>50 q/s, 46+8, D128</td><td>2.487</td><td>0/5</td><td colspan="2" class="na">not run (overtaken only on M0, M1)</td><td>1.126</td><td>1/5</td><td>1.122</td><td>1/5</td><td>1.122</td><td>1/5</td><td>0.453</td></tr><tr data-row="M3"><th>M3</th><td>60 q/s, 48+10, D32</td><td>0.932</td><td>0/5</td><td colspan="2" class="na">not run (overtaken only on M0, M1)</td><td>0.498</td><td>5/5</td><td>0.495</td><td>5/5</td><td>0.495</td><td>5/5</td><td>0.534</td></tr><tr data-row="M4"><th>M4</th><td>75 q/s, 48+10, D32</td><td>4.602</td><td>0/5</td><td colspan="2" class="na">not run (overtaken only on M0, M1)</td><td>2.430</td><td>0/5</td><td>2.423</td><td>0/5</td><td>2.423</td><td>0/5</td><td>0.507</td></tr></tbody></table></div>
+<p class="note">Median of five within-seed p99 values; pass counts use the registered E76 rule. T/S on M0 = 0.9944, T/K = 1.0000: the two-gap rule is no better than the simple controls, so its extra-performance claim is retired.</p>
+
+<h2>3. Full bands (simulated)</h2>
+<div class="wrap"><table id="bands"><thead><tr><th>row</th><th>arm</th><th>cells</th><th>worst p99 s</th><th>worst judge p99 s</th><th>status</th></tr></thead><tbody><tr><td>50 46+8 A1</td><td>S</td><td>4100/4100</td><td>0.868</td><td>0.102</td><td><span class="badge" style="background:#1e8e3e">full simulated pass</span></td></tr><tr><td>50 46+8 D32</td><td>F</td><td>400/4100</td><td>0.573</td><td>0.251</td><td><span class="badge" style="background:#c5221f">band rejected</span></td></tr><tr><td>50 46+8 D32</td><td>S</td><td>4100/4100</td><td>0.399</td><td>0.125</td><td><span class="badge" style="background:#1e8e3e">full simulated pass</span></td></tr><tr><td>70 52+9 D32</td><td>S</td><td>4100/4100</td><td>0.704</td><td>0.128</td><td><span class="badge" style="background:#1e8e3e">full simulated pass</span></td></tr></tbody></table></div>
+
+<h2>4. What is measured, simulated and assumed</h2>
+<table><tbody>
+<tr><th>measured</th><td>first-wave bytes (jobs 1–4, one VM each), the trace's CPU and judge service times, the E77 local dispatcher on a generated 2 × 8,192-row fixture</td></tr>
+<tr><th>simulated</th><td>every queue, p99, band and fleet row on this page</td></tr>
+<tr><th>assumed</th><td>6,000 MB/s per host, 40% cache, the price quote, 50 µs issuer service and 0.5 ms hop per miss</td></tr>
+</tbody></table>
+<p>Evidence: <code>runs/phase28j/</code>, registry <code>REGISTRY-28J.md</code>, reproduction <code>python3 scripts/reproduce_28j.py --check</code>, target-host protocol <code>docs/TARGET-HOST-REPLICATION.md</code>.</p>
+<script>
+document.querySelectorAll('#panel tbody tr').forEach(function(r){r.addEventListener('click',function(){document.querySelectorAll('#panel tbody tr').forEach(function(x){x.style.background=''});r.style.background='#eef4fd'})});
+</script>
+</body></html>

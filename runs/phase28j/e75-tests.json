@@ -1,0 +1,109 @@
+{
+ "synthetic": 2000,
+ "seed": 75011,
+ "owners": "1-7",
+ "n": "1-35",
+ "oracle_disagreements": 0,
+ "prefix_causality_errors": 0,
+ "rust_mismatches": {
+  "release": 0,
+  "debug": 0
+ },
+ "rust_cases": 8000,
+ "brute_force": {
+  "cases": 120,
+  "feasible_vectors": 8929531,
+  "violations": 0
+ },
+ "mutants": {
+  "no_delta": {
+   "differs": 1768,
+   "unsafe": 1768,
+   "too_slow": 0,
+   "caught": true
+  },
+  "no_G": {
+   "differs": 1525,
+   "unsafe": 1525,
+   "too_slow": 0,
+   "caught": true
+  },
+  "mean_across_states": {
+   "differs": 1650,
+   "unsafe": 1647,
+   "too_slow": 3,
+   "caught": true
+  },
+  "delta_min_of_max": {
+   "differs": 721,
+   "unsafe": 0,
+   "too_slow": 721,
+   "caught": true
+  },
+  "single_phase": {
+   "differs": 1259,
+   "unsafe": 0,
+   "too_slow": 1259,
+   "caught": true
+  },
+  "reset_at_trim": {
+   "differs": 1620,
+   "unsafe": 1620,
+   "too_slow": 0,
+   "caught": true
+  },
+  "delta_max_of_max": {
+   "differs": 1749,
+   "unsafe": 0,
+   "too_slow": 1749,
+   "caught": true
+  }
+ },
+ "worked": {
+  "G": 10,
+  "delta": 4,
+  "T": [
+   0,
+   4,
+   10,
+   14,
+   20,
+   24
+  ],
+  "S": [
+   0,
+   5,
+   10,
+   15,
+   20,
+   25
+  ],
+  "K": [
+   0,
+   0,
+   10,
+   10,
+   20,
+   20
+  ],
+  "K_feasible": false,
+  "T_feasible": true,
+  "oracle": [
+   0,
+   4,
+   10,
+   14,
+   20,
+   24
+  ],
+  "ok": true
+ },
+ "hand": {
+  "delta_zero_K_equals_T": true,
+  "long_idle": true,
+  "exact_boundary": true,
+  "issuer": true,
+  "to_ns_ceil": true
+ },
+ "pass": true
+}

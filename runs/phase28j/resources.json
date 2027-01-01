@@ -1,0 +1,12 @@
+{
+ "samples": 468,
+ "first_utc": "2027-01-01T12:26:31Z",
+ "last_utc": "2027-01-01T17:26:25Z",
+ "d_free_min_GB": 7.170445312,
+ "scratch_max_GB": 2.164401291,
+ "scratch_max_GiB": 2.0157557828351855,
+ "vhdx_bytes_min": 143492382720,
+ "vhdx_bytes_max": 143492382720,
+ "vhdx_changed": false,
+ "sampler": "every 30 s, stopped before the 28K commit"
+}

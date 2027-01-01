@@ -1,0 +1,110 @@
+{
+ "stale_generation": {
+  "rc": 3,
+  "err": "ERR generation ENQUEUE 8 0",
+  "rejects": 0,
+  "drained": false,
+  "explicit_failure": true,
+  "silent_success": false
+ },
+ "duplicate_ordinal": {
+  "rc": 3,
+  "err": "ERR duplicate_or_decreasing_ordinal ENQUEUE 7 0",
+  "rejects": 0,
+  "drained": false,
+  "explicit_failure": true,
+  "silent_success": false
+ },
+ "out_of_order_submit": {
+  "rc": 3,
+  "err": "ERR ordinal_gap ENQUEUE 7 2",
+  "rejects": 0,
+  "drained": false,
+  "explicit_failure": true,
+  "silent_success": false
+ },
+ "incorrect_ack": {
+  "rc": 3,
+  "err": "ERR wrong_ack ACK 7 5",
+  "rejects": 0,
+  "drained": false,
+  "explicit_failure": true,
+  "silent_success": false
+ },
+ "invalid_profile_policy": {
+  "rc": 3,
+  "err": "ERR unknown_policy X",
+  "rejects": 0,
+  "drained": false,
+  "explicit_failure": true,
+  "silent_success": false
+ },
+ "invalid_profile_gaps": {
+  "rc": 3,
+  "err": "ERR impossible_gaps impossible gap pair",
+  "rejects": 0,
+  "drained": false,
+  "explicit_failure": true,
+  "silent_success": false
+ },
+ "frame_too_long": {
+  "rc": 3,
+  "err": "ERR frame_too_long ",
+  "rejects": 0,
+  "drained": false,
+  "explicit_failure": true,
+  "silent_success": false
+ },
+ "issuer_eof_before_drain": {
+  "rc": 3,
+  "err": "ERR eof_before_drain pending 0 inflight true",
+  "rejects": 0,
+  "drained": false,
+  "explicit_failure": true,
+  "silent_success": false
+ },
+ "backpressure": {
+  "rc": 3,
+  "err": "ERR eof_before_drain pending 4 inflight true",
+  "rejects": 5,
+  "drained": false,
+  "explicit_failure": true,
+  "silent_success": false
+ },
+ "shutdown_full_channel": {
+  "rc": 3,
+  "err": "ERR eof_before_drain pending 2 inflight true",
+  "rejects": 0,
+  "drained": false,
+  "explicit_failure": true,
+  "silent_success": false
+ },
+ "drain_with_pending": {
+  "grants": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "drained": [
+   "DRAINED",
+   "7",
+   "5",
+   "5",
+   "0"
+  ],
+  "ok": true
+ },
+ "terminated_child": {
+  "completed": 10,
+  "incomplete": 50,
+  "partial_successes": 0,
+  "errors": [
+   "shard 1 closed"
+  ],
+  "explicit_failure": true
+ },
+ "silent_fault_successes": 0,
+ "all_explicit": true
+}

@@ -9,6 +9,17 @@ on the same request stream, and then p99 rises to 1.03–1.74 s (all 120 screen 
 pass). Every higher rate fails that test too. On the input another runner reported (twice the bytes), even 50 fails the
 static check. 100 q/s is excluded below $30,000 by a conservation bound before any queue is modelled.
 
+> **28K update (2027-01-01, simulated, [DECISION-REPORT-28J.md](../DECISION-REPORT-28J.md)).** The stricter test above
+> assumed every query fans out the moment it arrives. With one ordered issuer that spaces first-wave fan-outs by half the
+> placement's pair gap (13.6 ms on 46 hosts; an ordinary uniform pacer, experimental and opt-in), **50 q/s on 46+8 at
+> $26,998.11 passes all 4,100 cells of the same coupled band on the original input (worst p99 .868 s, judge .102 s) and on
+> the 32 KiB input (.399 s)**; without pacing it needs 52+10 ($29,802.75) on the original input. 70 q/s on 52+9
+> ($29,501.67) also passes; 75 q/s has no passing row under $30,000. A two-gap rule derived from the replica banks is
+> provably the earliest schedule in its envelope but no faster than the plain pacer. The margin on the original input is
+> thin: +10% first-wave bytes, 30% cache or 4.5 GB/s per host break it. The live dispatcher ran against real
+> `se e38-serve` processes on a generated fixture with identical replies; that is a correctness check, not a speed
+> claim. Check: `python3 scripts/reproduce_28j.py --check`; page: [reviewer/dispatch-replay.html](reviewer/dispatch-replay.html).
+
 > **What would disprove this estimate.** (1) A fully occupied target host (42 distinct shard copies on one NVMe
 > server) that reads more than 4.43 MB per shard request at the bottom layer (the 50 q/s row's static break-even;
 > job 3's 7.22 MB would exceed it). (2) A device whose service under bursts is no better than a fluid FIFO at 6 GB/s: then no advertised rate

@@ -1,0 +1,332 @@
+{
+ "46 A1": {
+  "H": 46,
+  "scenario": "A1",
+  "f_MB": "3.597444096",
+  "pair_ns": 27222106,
+  "adjacent_ns": 1239268,
+  "uniform_ns": 13611053,
+  "states": 47,
+  "pair_argmax": {
+   "lost": 13,
+   "owner": 23,
+   "x0_ns": 1239268,
+   "x1_ns": 25982838
+  },
+  "adjacent_argmax": {
+   "lost": 13,
+   "owner": 23,
+   "x0_ns": 1239268,
+   "x1_ns": 25982838
+  },
+  "checks": "C0 owners live and legal; turn counts 953; sum w = 953f + 40r + 160z exactly; 0 <= 2 delta <= G"
+ },
+ "46 D128": {
+  "H": 46,
+  "scenario": "D128",
+  "f_MB": "3.834343424",
+  "pair_ns": 28994113,
+  "adjacent_ns": 1319814,
+  "uniform_ns": 14497057,
+  "states": 47,
+  "pair_argmax": {
+   "lost": 13,
+   "owner": 23,
+   "x0_ns": 1319814,
+   "x1_ns": 27674299
+  },
+  "adjacent_argmax": {
+   "lost": 13,
+   "owner": 23,
+   "x0_ns": 1319814,
+   "x1_ns": 27674299
+  },
+  "checks": "C0 owners live and legal; turn counts 953; sum w = 953f + 40r + 160z exactly; 0 <= 2 delta <= G"
+ },
+ "46 D32": {
+  "H": 46,
+  "scenario": "D32",
+  "f_MB": "2.937204736",
+  "pair_ns": 22283516,
+  "adjacent_ns": 1014787,
+  "uniform_ns": 11141758,
+  "states": 47,
+  "pair_argmax": {
+   "lost": 13,
+   "owner": 23,
+   "x0_ns": 1014787,
+   "x1_ns": 21268729
+  },
+  "adjacent_argmax": {
+   "lost": 13,
+   "owner": 23,
+   "x0_ns": 1014787,
+   "x1_ns": 21268729
+  },
+  "checks": "C0 owners live and legal; turn counts 953; sum w = 953f + 40r + 160z exactly; 0 <= 2 delta <= G"
+ },
+ "48 A1": {
+  "H": 48,
+  "scenario": "A1",
+  "f_MB": "3.597444096",
+  "pair_ns": 25984738,
+  "adjacent_ns": 1239173,
+  "uniform_ns": 12992369,
+  "states": 49,
+  "pair_argmax": {
+   "lost": 0,
+   "owner": 24,
+   "x0_ns": 1239173,
+   "x1_ns": 24745565
+  },
+  "adjacent_argmax": {
+   "lost": 0,
+   "owner": 24,
+   "x0_ns": 1239173,
+   "x1_ns": 24745565
+  },
+  "checks": "C0 owners live and legal; turn counts 953; sum w = 953f + 40r + 160z exactly; 0 <= 2 delta <= G"
+ },
+ "48 D128": {
+  "H": 48,
+  "scenario": "D128",
+  "f_MB": "3.834343424",
+  "pair_ns": 27676199,
+  "adjacent_ns": 1319719,
+  "uniform_ns": 13838100,
+  "states": 49,
+  "pair_argmax": {
+   "lost": 0,
+   "owner": 24,
+   "x0_ns": 1319719,
+   "x1_ns": 26356480
+  },
+  "adjacent_argmax": {
+   "lost": 0,
+   "owner": 24,
+   "x0_ns": 1319719,
+   "x1_ns": 26356480
+  },
+  "checks": "C0 owners live and legal; turn counts 953; sum w = 953f + 40r + 160z exactly; 0 <= 2 delta <= G"
+ },
+ "48 D32": {
+  "H": 48,
+  "scenario": "D32",
+  "f_MB": "2.937204736",
+  "pair_ns": 21270629,
+  "adjacent_ns": 1014692,
+  "uniform_ns": 10635315,
+  "states": 49,
+  "pair_argmax": {
+   "lost": 0,
+   "owner": 24,
+   "x0_ns": 1014692,
+   "x1_ns": 20255937
+  },
+  "adjacent_argmax": {
+   "lost": 0,
+   "owner": 24,
+   "x0_ns": 1014692,
+   "x1_ns": 20255937
+  },
+  "checks": "C0 owners live and legal; turn counts 953; sum w = 953f + 40r + 160z exactly; 0 <= 2 delta <= G"
+ },
+ "50 A1": {
+  "H": 50,
+  "scenario": "A1",
+  "f_MB": "3.597444096",
+  "pair_ns": 25366148,
+  "adjacent_ns": 1239173,
+  "uniform_ns": 12683074,
+  "states": 51,
+  "pair_argmax": {
+   "lost": 26,
+   "owner": 1,
+   "x0_ns": 24126975,
+   "x1_ns": 1239173
+  },
+  "adjacent_argmax": {
+   "lost": 26,
+   "owner": 1,
+   "x0_ns": 24126975,
+   "x1_ns": 1239173
+  },
+  "checks": "C0 owners live and legal; turn counts 953; sum w = 953f + 40r + 160z exactly; 0 <= 2 delta <= G"
+ },
+ "50 D128": {
+  "H": 50,
+  "scenario": "D128",
+  "f_MB": "3.834343424",
+  "pair_ns": 27017337,
+  "adjacent_ns": 1319719,
+  "uniform_ns": 13508669,
+  "states": 51,
+  "pair_argmax": {
+   "lost": 26,
+   "owner": 1,
+   "x0_ns": 25697618,
+   "x1_ns": 1319719
+  },
+  "adjacent_argmax": {
+   "lost": 26,
+   "owner": 1,
+   "x0_ns": 25697618,
+   "x1_ns": 1319719
+  },
+  "checks": "C0 owners live and legal; turn counts 953; sum w = 953f + 40r + 160z exactly; 0 <= 2 delta <= G"
+ },
+ "50 D32": {
+  "H": 50,
+  "scenario": "D32",
+  "f_MB": "2.937204736",
+  "pair_ns": 20764281,
+  "adjacent_ns": 1014692,
+  "uniform_ns": 10382141,
+  "states": 51,
+  "pair_argmax": {
+   "lost": 26,
+   "owner": 1,
+   "x0_ns": 19749589,
+   "x1_ns": 1014692
+  },
+  "adjacent_argmax": {
+   "lost": 26,
+   "owner": 1,
+   "x0_ns": 19749589,
+   "x1_ns": 1014692
+  },
+  "checks": "C0 owners live and legal; turn counts 953; sum w = 953f + 40r + 160z exactly; 0 <= 2 delta <= G"
+ },
+ "52 A1": {
+  "H": 52,
+  "scenario": "A1",
+  "f_MB": "3.597444096",
+  "pair_ns": 24128780,
+  "adjacent_ns": 1239078,
+  "uniform_ns": 12064390,
+  "states": 53,
+  "pair_argmax": {
+   "lost": 26,
+   "owner": 16,
+   "x0_ns": 22889702,
+   "x1_ns": 1239078
+  },
+  "adjacent_argmax": {
+   "lost": 26,
+   "owner": 16,
+   "x0_ns": 22889702,
+   "x1_ns": 1239078
+  },
+  "checks": "C0 owners live and legal; turn counts 953; sum w = 953f + 40r + 160z exactly; 0 <= 2 delta <= G"
+ },
+ "52 D128": {
+  "H": 52,
+  "scenario": "D128",
+  "f_MB": "3.834343424",
+  "pair_ns": 25699423,
+  "adjacent_ns": 1319624,
+  "uniform_ns": 12849712,
+  "states": 53,
+  "pair_argmax": {
+   "lost": 26,
+   "owner": 16,
+   "x0_ns": 24379799,
+   "x1_ns": 1319624
+  },
+  "adjacent_argmax": {
+   "lost": 26,
+   "owner": 16,
+   "x0_ns": 24379799,
+   "x1_ns": 1319624
+  },
+  "checks": "C0 owners live and legal; turn counts 953; sum w = 953f + 40r + 160z exactly; 0 <= 2 delta <= G"
+ },
+ "52 D32": {
+  "H": 52,
+  "scenario": "D32",
+  "f_MB": "2.937204736",
+  "pair_ns": 19751393,
+  "adjacent_ns": 1014597,
+  "uniform_ns": 9875697,
+  "states": 53,
+  "pair_argmax": {
+   "lost": 26,
+   "owner": 16,
+   "x0_ns": 18736796,
+   "x1_ns": 1014597
+  },
+  "adjacent_argmax": {
+   "lost": 26,
+   "owner": 16,
+   "x0_ns": 18736796,
+   "x1_ns": 1014597
+  },
+  "checks": "C0 owners live and legal; turn counts 953; sum w = 953f + 40r + 160z exactly; 0 <= 2 delta <= G"
+ },
+ "54 A1": {
+  "H": 54,
+  "scenario": "A1",
+  "f_MB": "3.597444096",
+  "pair_ns": 23510001,
+  "adjacent_ns": 1238983,
+  "uniform_ns": 11755001,
+  "states": 55,
+  "pair_argmax": {
+   "lost": 5,
+   "owner": 40,
+   "x0_ns": 1238983,
+   "x1_ns": 22271018
+  },
+  "adjacent_argmax": {
+   "lost": 5,
+   "owner": 40,
+   "x0_ns": 1238983,
+   "x1_ns": 22271018
+  },
+  "checks": "C0 owners live and legal; turn counts 953; sum w = 953f + 40r + 160z exactly; 0 <= 2 delta <= G"
+ },
+ "54 D128": {
+  "H": 54,
+  "scenario": "D128",
+  "f_MB": "3.834343424",
+  "pair_ns": 25040371,
+  "adjacent_ns": 1319529,
+  "uniform_ns": 12520186,
+  "states": 55,
+  "pair_argmax": {
+   "lost": 5,
+   "owner": 40,
+   "x0_ns": 1319529,
+   "x1_ns": 23720842
+  },
+  "adjacent_argmax": {
+   "lost": 5,
+   "owner": 40,
+   "x0_ns": 1319529,
+   "x1_ns": 23720842
+  },
+  "checks": "C0 owners live and legal; turn counts 953; sum w = 953f + 40r + 160z exactly; 0 <= 2 delta <= G"
+ },
+ "54 D32": {
+  "H": 54,
+  "scenario": "D32",
+  "f_MB": "2.937204736",
+  "pair_ns": 19244855,
+  "adjacent_ns": 1014502,
+  "uniform_ns": 9622428,
+  "states": 55,
+  "pair_argmax": {
+   "lost": 5,
+   "owner": 40,
+   "x0_ns": 1014502,
+   "x1_ns": 18230353
+  },
+  "adjacent_argmax": {
+   "lost": 5,
+   "owner": 40,
+   "x0_ns": 1014502,
+   "x1_ns": 18230353
+  },
+  "checks": "C0 owners live and legal; turn counts 953; sum w = 953f + 40r + 160z exactly; 0 <= 2 delta <= G"
+ }
+}

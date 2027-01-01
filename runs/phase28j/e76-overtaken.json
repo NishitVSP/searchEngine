@@ -1,0 +1,560 @@
+{
+ "M0": {
+  "per_seed": [
+   {
+    "tail_n": 978,
+    "fraction_any": 1.0,
+    "repair": 1.0,
+    "evidence": 1.0,
+    "all_scored_any": 0.9545905478793582,
+    "arm": "F",
+    "seed": 49101,
+    "tail_disk_wait_ms": {
+     "repair": 583.3399766694131,
+     "evidence": 502.7087558341321
+    },
+    "tail_disk_service_ms": {
+     "repair": 0.29255631179795494,
+     "evidence": 0.0019553175905394
+    },
+    "tail_cpu_wait_ms_repair": 19.95983103200095
+   },
+   {
+    "tail_n": 978,
+    "fraction_any": 1.0,
+    "repair": 0.9314928425357873,
+    "evidence": 1.0,
+    "all_scored_any": 0.9652985876024014,
+    "arm": "S",
+    "seed": 49101,
+    "tail_disk_wait_ms": {
+     "repair": 9.452863653529363,
+     "evidence": 18.04174840347587
+    },
+    "tail_disk_service_ms": {
+     "repair": 0.49586952848323107,
+     "evidence": 0.0020257657631378295
+    },
+    "tail_cpu_wait_ms_repair": 15.86109925622986
+   },
+   {
+    "tail_n": 984,
+    "fraction_any": 1.0,
+    "repair": 1.0,
+    "evidence": 0.9928861788617886,
+    "all_scored_any": 0.9548887465820958,
+    "arm": "F",
+    "seed": 49102,
+    "tail_disk_wait_ms": {
+     "repair": 506.1078212779928,
+     "evidence": 433.7754780360154
+    },
+    "tail_disk_service_ms": {
+     "repair": 0.2949406146439532,
+     "evidence": 0.001983419074022343
+    },
+    "tail_cpu_wait_ms_repair": 24.709353820415675
+   },
+   {
+    "tail_n": 984,
+    "fraction_any": 1.0,
+    "repair": 0.9227642276422764,
+    "evidence": 0.9989837398373984,
+    "all_scored_any": 0.9658971935067443,
+    "arm": "S",
+    "seed": 49102,
+    "tail_disk_wait_ms": {
+     "repair": 9.592340670026482,
+     "evidence": 18.446709033364673
+    },
+    "tail_disk_service_ms": {
+     "repair": 0.5026828451958839,
+     "evidence": 0.0020207938729078887
+    },
+    "tail_cpu_wait_ms_repair": 17.91866574390625
+   },
+   {
+    "tail_n": 992,
+    "fraction_any": 1.0,
+    "repair": 1.0,
+    "evidence": 1.0,
+    "all_scored_any": 0.957513308598161,
+    "arm": "F",
+    "seed": 49103,
+    "tail_disk_wait_ms": {
+     "repair": 637.7962387251803,
+     "evidence": 583.7686374106132
+    },
+    "tail_disk_service_ms": {
+     "repair": 0.2854506036200604,
+     "evidence": 0.001970521029400816
+    },
+    "tail_cpu_wait_ms_repair": 14.029670315722402
+   },
+   {
+    "tail_n": 992,
+    "fraction_any": 1.0,
+    "repair": 0.936491935483871,
+    "evidence": 1.0,
+    "all_scored_any": 0.9677165671882562,
+    "arm": "S",
+    "seed": 49103,
+    "tail_disk_wait_ms": {
+     "repair": 9.973735807777599,
+     "evidence": 18.2819335930396
+    },
+    "tail_disk_service_ms": {
+     "repair": 0.4981328030727822,
+     "evidence": 0.0020228930577125873
+    },
+    "tail_cpu_wait_ms_repair": 16.882643911400688
+   },
+   {
+    "tail_n": 988,
+    "fraction_any": 1.0,
+    "repair": 1.0,
+    "evidence": 1.0,
+    "all_scored_any": 0.9558752025931929,
+    "arm": "F",
+    "seed": 49104,
+    "tail_disk_wait_ms": {
+     "repair": 627.2899855685055,
+     "evidence": 601.7749383739327
+    },
+    "tail_disk_service_ms": {
+     "repair": 0.28976126782717604,
+     "evidence": 0.0019742581972678826
+    },
+    "tail_cpu_wait_ms_repair": 24.108150498961155
+   },
+   {
+    "tail_n": 988,
+    "fraction_any": 1.0,
+    "repair": 0.9210526315789473,
+    "evidence": 1.0,
+    "all_scored_any": 0.9663087520259319,
+    "arm": "S",
+    "seed": 49104,
+    "tail_disk_wait_ms": {
+     "repair": 9.268329053099416,
+     "evidence": 17.98352220908005
+    },
+    "tail_disk_service_ms": {
+     "repair": 0.49998348276654847,
+     "evidence": 0.002027030731419195
+    },
+    "tail_cpu_wait_ms_repair": 10.336548836696135
+   },
+   {
+    "tail_n": 984,
+    "fraction_any": 1.0,
+    "repair": 1.0,
+    "evidence": 1.0,
+    "all_scored_any": 0.9552476978431891,
+    "arm": "F",
+    "seed": 49105,
+    "tail_disk_wait_ms": {
+     "repair": 576.4679353686072,
+     "evidence": 512.288081610139
+    },
+    "tail_disk_service_ms": {
+     "repair": 0.2859373398046239,
+     "evidence": 0.001972727042948756
+    },
+    "tail_cpu_wait_ms_repair": 23.976324762117667
+   },
+   {
+    "tail_n": 984,
+    "fraction_any": 1.0,
+    "repair": 0.9227642276422764,
+    "evidence": 1.0,
+    "all_scored_any": 0.9661638851056045,
+    "arm": "S",
+    "seed": 49105,
+    "tail_disk_wait_ms": {
+     "repair": 8.754698755448063,
+     "evidence": 18.064047256725182
+    },
+    "tail_disk_service_ms": {
+     "repair": 0.514687211648323,
+     "evidence": 0.0020253356206205624
+    },
+    "tail_cpu_wait_ms_repair": 12.132982220040716
+   }
+  ],
+  "F_median_fraction": 1.0,
+  "S_median_fraction": 1.0
+ },
+ "M1": {
+  "per_seed": [
+   {
+    "tail_n": 978,
+    "fraction_any": 1.0,
+    "repair": 0.9979550102249489,
+    "evidence": 0.9775051124744376,
+    "all_scored_any": 0.9158084212033505,
+    "arm": "F",
+    "seed": 49101,
+    "tail_disk_wait_ms": {
+     "repair": 200.45749145171786,
+     "evidence": 160.42949042710825
+    },
+    "tail_disk_service_ms": {
+     "repair": 0.30899582931871156,
+     "evidence": 0.001964456812930547
+    },
+    "tail_cpu_wait_ms_repair": 39.560075995066065
+   },
+   {
+    "tail_n": 978,
+    "fraction_any": 0.9979550102249489,
+    "repair": 0.9775051124744376,
+    "evidence": 0.9529652351738241,
+    "all_scored_any": 0.9302289904578787,
+    "arm": "S",
+    "seed": 49101,
+    "tail_disk_wait_ms": {
+     "repair": 9.297029245279987,
+     "evidence": 14.234163047763111
+    },
+    "tail_disk_service_ms": {
+     "repair": 0.4140074412370143,
+     "evidence": 0.0020134849330497246
+    },
+    "tail_cpu_wait_ms_repair": 64.57691572594683
+   },
+   {
+    "tail_n": 984,
+    "fraction_any": 0.9959349593495935,
+    "repair": 0.9949186991869918,
+    "evidence": 0.9552845528455285,
+    "all_scored_any": 0.9158661909553868,
+    "arm": "F",
+    "seed": 49102,
+    "tail_disk_wait_ms": {
+     "repair": 192.48197463474875,
+     "evidence": 148.93526947415185
+    },
+    "tail_disk_service_ms": {
+     "repair": 0.31094643658053855,
+     "evidence": 0.001970456169092419
+    },
+    "tail_cpu_wait_ms_repair": 57.317837027376385
+   },
+   {
+    "tail_n": 984,
+    "fraction_any": 0.9949186991869918,
+    "repair": 0.9857723577235772,
+    "evidence": 0.926829268292683,
+    "all_scored_any": 0.9299748930157858,
+    "arm": "S",
+    "seed": 49102,
+    "tail_disk_wait_ms": {
+     "repair": 9.428085655141041,
+     "evidence": 13.61399959449421
+    },
+    "tail_disk_service_ms": {
+     "repair": 0.40731482282372955,
+     "evidence": 0.0020122780959466254
+    },
+    "tail_cpu_wait_ms_repair": 68.1074360328594
+   },
+   {
+    "tail_n": 992,
+    "fraction_any": 1.0,
+    "repair": 1.0,
+    "evidence": 0.9868951612903226,
+    "all_scored_any": 0.9183537667365704,
+    "arm": "F",
+    "seed": 49103,
+    "tail_disk_wait_ms": {
+     "repair": 219.8394085872711,
+     "evidence": 189.77599728509344
+    },
+    "tail_disk_service_ms": {
+     "repair": 0.30794265581723784,
+     "evidence": 0.001976715570383929
+    },
+    "tail_cpu_wait_ms_repair": 46.6685766846912
+   },
+   {
+    "tail_n": 992,
+    "fraction_any": 1.0,
+    "repair": 0.9798387096774194,
+    "evidence": 0.9233870967741935,
+    "all_scored_any": 0.9320051621229231,
+    "arm": "S",
+    "seed": 49103,
+    "tail_disk_wait_ms": {
+     "repair": 9.072976624754864,
+     "evidence": 13.636239748968102
+    },
+    "tail_disk_service_ms": {
+     "repair": 0.42172597869707645,
+     "evidence": 0.0020154783798691646
+    },
+    "tail_cpu_wait_ms_repair": 65.92333007701781
+   },
+   {
+    "tail_n": 988,
+    "fraction_any": 0.9979757085020243,
+    "repair": 0.9979757085020243,
+    "evidence": 0.9635627530364372,
+    "all_scored_any": 0.9159744732576985,
+    "arm": "F",
+    "seed": 49104,
+    "tail_disk_wait_ms": {
+     "repair": 181.11426155566497,
+     "evidence": 130.1820408712118
+    },
+    "tail_disk_service_ms": {
+     "repair": 0.3126764855693825,
+     "evidence": 0.0019625728504200917
+    },
+    "tail_cpu_wait_ms_repair": 79.93751916938788
+   },
+   {
+    "tail_n": 988,
+    "fraction_any": 0.9979757085020243,
+    "repair": 0.9939271255060729,
+    "evidence": 0.9463562753036437,
+    "all_scored_any": 0.9297710696920584,
+    "arm": "S",
+    "seed": 49104,
+    "tail_disk_wait_ms": {
+     "repair": 9.937648995557016,
+     "evidence": 14.071304109043966
+    },
+    "tail_disk_service_ms": {
+     "repair": 0.3839129233331983,
+     "evidence": 0.002006958321108071
+    },
+    "tail_cpu_wait_ms_repair": 75.61062060908948
+   },
+   {
+    "tail_n": 984,
+    "fraction_any": 0.9959349593495935,
+    "repair": 0.991869918699187,
+    "evidence": 0.9502032520325203,
+    "all_scored_any": 0.917091862663387,
+    "arm": "F",
+    "seed": 49105,
+    "tail_disk_wait_ms": {
+     "repair": 194.76223661147165,
+     "evidence": 145.91567553552574
+    },
+    "tail_disk_service_ms": {
+     "repair": 0.30994607270950203,
+     "evidence": 0.0019803912422138937
+    },
+    "tail_cpu_wait_ms_repair": 65.87518279353154
+   },
+   {
+    "tail_n": 984,
+    "fraction_any": 0.9959349593495935,
+    "repair": 0.9817073170731707,
+    "evidence": 0.9369918699186992,
+    "all_scored_any": 0.9309251316244181,
+    "arm": "S",
+    "seed": 49105,
+    "tail_disk_wait_ms": {
+     "repair": 9.653352308310529,
+     "evidence": 14.155274675758163
+    },
+    "tail_disk_service_ms": {
+     "repair": 0.4134837333617885,
+     "evidence": 0.0020118049972265547
+    },
+    "tail_cpu_wait_ms_repair": 68.68457165925456
+   }
+  ],
+  "F_median_fraction": 0.9979757085020243,
+  "S_median_fraction": 0.9979550102249489
+ },
+ "M4": {
+  "per_seed": [
+   {
+    "tail_n": 1461,
+    "fraction_any": 1.0,
+    "repair": 1.0,
+    "evidence": 1.0,
+    "all_scored_any": 0.9868290445580816,
+    "arm": "F",
+    "seed": 49101,
+    "tail_disk_wait_ms": {
+     "repair": 1962.587191320724,
+     "evidence": 2047.428896735167
+    },
+    "tail_disk_service_ms": {
+     "repair": 0.27365737687162894,
+     "evidence": 0.0019552223903061584
+    },
+    "tail_cpu_wait_ms_repair": 71.10221199509711
+   },
+   {
+    "tail_n": 1461,
+    "fraction_any": 1.0,
+    "repair": 0.9575633127994524,
+    "evidence": 1.0,
+    "all_scored_any": 0.9924766735807337,
+    "arm": "S",
+    "seed": 49101,
+    "tail_disk_wait_ms": {
+     "repair": 8.456617173088787,
+     "evidence": 14.470530729035026
+    },
+    "tail_disk_service_ms": {
+     "repair": 0.4772440917950033,
+     "evidence": 0.0019454720879784361
+    },
+    "tail_cpu_wait_ms_repair": 20.957676199103737
+   },
+   {
+    "tail_n": 1468,
+    "fraction_any": 1.0,
+    "repair": 1.0,
+    "evidence": 1.0,
+    "all_scored_any": 0.9875537621582567,
+    "arm": "F",
+    "seed": 49102,
+    "tail_disk_wait_ms": {
+     "repair": 1470.9887125951498,
+     "evidence": 1455.5314795140148
+    },
+    "tail_disk_service_ms": {
+     "repair": 0.27291125748208445,
+     "evidence": 0.0019552223903061584
+    },
+    "tail_cpu_wait_ms_repair": 44.51319303860225
+   },
+   {
+    "tail_n": 1468,
+    "fraction_any": 1.0,
+    "repair": 0.9475476839237057,
+    "evidence": 1.0,
+    "all_scored_any": 0.9933338331822427,
+    "arm": "S",
+    "seed": 49102,
+    "tail_disk_wait_ms": {
+     "repair": 8.688582441651416,
+     "evidence": 14.563268974013257
+    },
+    "tail_disk_service_ms": {
+     "repair": 0.48267965645582417,
+     "evidence": 0.0019466602058410185
+    },
+    "tail_cpu_wait_ms_repair": 24.188905607070055
+   },
+   {
+    "tail_n": 1481,
+    "fraction_any": 1.0,
+    "repair": 1.0,
+    "evidence": 1.0,
+    "all_scored_any": 0.9898656865659541,
+    "arm": "F",
+    "seed": 49103,
+    "tail_disk_wait_ms": {
+     "repair": 1830.968202164209,
+     "evidence": 1898.6495181403454
+    },
+    "tail_disk_service_ms": {
+     "repair": 0.27483595766566504,
+     "evidence": 0.0019552223903061584
+    },
+    "tail_cpu_wait_ms_repair": 56.08891471813565
+   },
+   {
+    "tail_n": 1481,
+    "fraction_any": 1.0,
+    "repair": 0.9594868332207968,
+    "evidence": 1.0,
+    "all_scored_any": 0.994926087074021,
+    "arm": "S",
+    "seed": 49103,
+    "tail_disk_wait_ms": {
+     "repair": 8.456166027424752,
+     "evidence": 14.336671084892469
+    },
+    "tail_disk_service_ms": {
+     "repair": 0.4592784685537474,
+     "evidence": 0.0019457294935846306
+    },
+    "tail_cpu_wait_ms_repair": 29.93992925817447
+   },
+   {
+    "tail_n": 1474,
+    "fraction_any": 1.0,
+    "repair": 1.0,
+    "evidence": 1.0,
+    "all_scored_any": 0.9879267051238547,
+    "arm": "F",
+    "seed": 49104,
+    "tail_disk_wait_ms": {
+     "repair": 1319.8691134040596,
+     "evidence": 1266.3605505143476
+    },
+    "tail_disk_service_ms": {
+     "repair": 0.2813723595799185,
+     "evidence": 0.0019552223903061584
+    },
+    "tail_cpu_wait_ms_repair": 79.30525362472396
+   },
+   {
+    "tail_n": 1474,
+    "fraction_any": 1.0,
+    "repair": 0.9436906377204884,
+    "evidence": 1.0,
+    "all_scored_any": 0.993559552086868,
+    "arm": "S",
+    "seed": 49104,
+    "tail_disk_wait_ms": {
+     "repair": 8.09525939433458,
+     "evidence": 14.31845499545356
+    },
+    "tail_disk_service_ms": {
+     "repair": 0.4922903269074287,
+     "evidence": 0.0019473267128884328
+    },
+    "tail_cpu_wait_ms_repair": 21.28111163946898
+   },
+   {
+    "tail_n": 1469,
+    "fraction_any": 1.0,
+    "repair": 1.0,
+    "evidence": 1.0,
+    "all_scored_any": 0.9881317962999531,
+    "arm": "F",
+    "seed": 49105,
+    "tail_disk_wait_ms": {
+     "repair": 2054.137309759081,
+     "evidence": 2034.729408315743
+    },
+    "tail_disk_service_ms": {
+     "repair": 0.2828884658917971,
+     "evidence": 0.0019552223903061584
+    },
+    "tail_cpu_wait_ms_repair": 56.46565051472906
+   },
+   {
+    "tail_n": 1469,
+    "fraction_any": 1.0,
+    "repair": 0.9584751531654186,
+    "evidence": 1.0,
+    "all_scored_any": 0.9938105581392181,
+    "arm": "S",
+    "seed": 49105,
+    "tail_disk_wait_ms": {
+     "repair": 8.360082839912307,
+     "evidence": 14.457401810078219
+    },
+    "tail_disk_service_ms": {
+     "repair": 0.45900970975731786,
+     "evidence": 0.0019451449044862394
+    },
+    "tail_cpu_wait_ms_repair": 31.631075346315665
+   }
+  ],
+  "F_median_fraction": 1.0,
+  "S_median_fraction": 1.0
+ }
+}
