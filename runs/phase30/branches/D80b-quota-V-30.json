@@ -1,0 +1,21 @@
+{
+ "timing_row": "D75",
+ "policy": "V",
+ "S": 9463668,
+ "source": "e82:V",
+ "G": 10,
+ "worst": 26,
+ "cand_worst": 4,
+ "grids": [
+  "pilot5",
+  "anchor80",
+  "extended",
+  "allloss",
+  "replication"
+ ],
+ "name": "D80b-quota-V-30",
+ "row": "D80b",
+ "plan": "quota",
+ "role": "conditional",
+ "condition": "only if D77b-quota-V-30 clears every inherited gate through its full 4,920-cell band"
+}

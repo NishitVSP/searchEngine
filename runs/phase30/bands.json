@@ -1,0 +1,9 @@
+{
+ "carried_forward": {
+  "file": "runs/phase29/bands.json",
+  "sha256": "cd6fe00d706676e59eaa1ad64433f775d21284e845ec7355142e18bf8d745ce6",
+  "attempts": 5
+ },
+ "ceiling_new": 3,
+ "attempts": []
+}

@@ -1,0 +1,25 @@
+{
+ "timing_row": "D75",
+ "policy": "V",
+ "S": 9463668,
+ "source": "e82:V",
+ "G": 10,
+ "worst": 26,
+ "cand_worst": 4,
+ "grids": [
+  "pilot5",
+  "anchor80",
+  "extended",
+  "allloss",
+  "replication"
+ ],
+ "name": "D75b-spread-V-charged",
+ "row": "D75b",
+ "plan": "spread",
+ "role": "credibility",
+ "charges": [
+  "receipt_residual",
+  "coordinator_all_additive"
+ ],
+ "note": "E85 item 9: the passing 75 Spread row with the E82 last-owner receipt residual and the additive coordinator CPU charge in the same cell"
+}

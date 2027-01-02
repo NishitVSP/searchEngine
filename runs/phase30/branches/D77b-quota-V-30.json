@@ -1,0 +1,21 @@
+{
+ "timing_row": "D75",
+ "policy": "V",
+ "S": 9463668,
+ "source": "e82:V",
+ "G": 10,
+ "worst": 26,
+ "cand_worst": 4,
+ "grids": [
+  "pilot5",
+  "anchor80",
+  "extended",
+  "allloss",
+  "replication"
+ ],
+ "name": "D77b-quota-V-30",
+ "row": "D77b",
+ "plan": "quota",
+ "role": "primary",
+ "note": "E85: Quota on the confirmed 52+10 fleet at 77.5 avg / 155 peak; motivated by the known Spread near miss (79/80) and the D75 Quota/Spread paired ratio .911"
+}

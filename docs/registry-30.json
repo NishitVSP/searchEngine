@@ -1,0 +1,717 @@
+{
+ "round": 30,
+ "T30_utc": "2027-01-02T19:42:51Z",
+ "T30_ist": "2027-01-03T01:12:51+05:30",
+ "T29_utc": "2027-01-02T05:14:45Z",
+ "outer_stop_utc": "2027-01-04T05:14:45Z",
+ "deadline_utc": "2027-01-03T05:42:51Z",
+ "heavy_end_utc": "2027-01-03T04:27:51Z",
+ "anchor": {
+  "head": "9f12c40",
+  "registry29": "ef52ddd",
+  "ci_run": 53316659740,
+  "ci": "success",
+  "clean": true,
+  "other_writer": false
+ },
+ "directive_sha256": "2a36f14d09d43a062d8145f6db8a1a5ec2feb0b91adc4bbd8145b4c834b42a56",
+ "limits": {
+  "dollars": 0,
+  "threads": 2,
+  "memory_scope": "systemd-run --user --scope -p MemoryMax=5G",
+  "d_free_min_bytes": 6000000000,
+  "d_free_target_bytes": 6500000000,
+  "c_scratch_cap_bytes": 3221225472,
+  "c_scratch_spare_bytes": 67108864,
+  "c_scratch_at_T30_bytes": 3044194823,
+  "c_scratch_definition": "bytes of se-28d-c757aea (retained 28J/28L incl. target) + se-29-ea815dc + se-30-9f12c40, as round 29 counted; older round folders se-27c/28a/28b/28c predate the rule and are not counted (disclosed)",
+  "vhdx_bytes": 143492382720,
+  "band_ceiling_new": 3,
+  "bands_carried_forward": 5,
+  "bands_manifest": "runs/phase30/bands.json",
+  "rust": "no linkable dependency rlibs exist in either retained target (deps folders absent); E87 builds std-only rustc programs plus the fst 0.4.7, bitpacking 0.9.3 and crunchy 0.2.4 sources already in the local cargo registry, compiled by rustc into /dev/shm (no cargo, no download); fallback: Python adapter, labelled"
+ },
+ "reconciliation": {
+  "D77b": {
+   "q": 77.5,
+   "peak": 155,
+   "center_miss": 93,
+   "upper_miss": 94,
+   "H": 52,
+   "G_paid": 10,
+   "actives": [
+    10,
+    9
+   ],
+   "S_ns": 9463668,
+   "B_ns": 3154556,
+   "worst_c0": 26,
+   "cand_worst": 4,
+   "row_source": "python/e83_grid.py EXTRA_ROWS['D77b'] and _spec_extra",
+   "timing": "e82:V busy captures of D75 quota at S 9463668 (states h, 4, 26; seeds 82101-82103)",
+   "transfer": "losses 0, 10, 23 borrow the captured loss stream with the greatest mean excess only if owners/parent AND serialized bytes/parent do not exceed the captured loss envelope (51 owners, 83,176 bytes = 136 x owners + 80 x 953)"
+  },
+  "D80b": {
+   "q": 80,
+   "peak": 160,
+   "center_miss": 96,
+   "upper_miss": 97,
+   "H": 52,
+   "G_paid": 10
+  },
+  "D75b": {
+   "q": 75,
+   "center_miss": 90,
+   "upper_miss": 91
+  },
+  "tick": "tick t means rate 2q(1 - .40) + t misses/s; grid ticks are integers -1, 0, +1 (screens) and -1..+1 at .05 (band)",
+  "grid_sizes": {
+   "pilot5": 5,
+   "anchor80": 80,
+   "extended": 360,
+   "allloss": 52,
+   "replication": 40,
+   "band": 4920
+  },
+  "historical_checks": {
+   "spread_fail_cell": {
+    "screen": "runs/phase29/e83-screen-D77b-spread-V.json",
+    "grid": "pilot5",
+    "key": [
+     "historical",
+     26,
+     1,
+     49105,
+     9
+    ],
+    "p99_ms": 1002.2616231617576
+   },
+   "quota_pass_cell": {
+    "screen": "runs/phase29/e83-screen-D75b-quota-V.json",
+    "grid": "pilot5",
+    "key": [
+     "historical",
+     26,
+     1,
+     49101,
+     9
+    ]
+   },
+   "band_cell": {
+    "band": "runs/phase29/e83-band-D50_467-C0-V.json",
+    "index": 1234
+   },
+   "tolerance_s": 1e-08
+  },
+  "budgets_q3": "budgets-q3.tsv = budgets-E21-Q.tsv + 3 for all 22,400 (shard, query) pairs (verified; max 27, no clamp reached)",
+  "routes": "t2ktrain q.route for shards 0-13 equal the hashes frozen in docs/registry-28c.json"
+ },
+ "branches": {
+  "D77b-quota-V-30": "c322eca07746ca6a2456d09664395e7248d06ac8a538a691410b6924c220dfa6",
+  "D75b-spread-V-charged": "d5735220bfe490e72813fb1ca65a4ce9ed66cd4793a21f3a8051591428141f6c",
+  "D80b-quota-V-30": "e578a684aae959f353749fd8e3facb5a4022df5f92953b64f39483ca7dec3b12"
+ },
+ "e85": {
+  "order": [
+   "reproductions",
+   "D77b prerequisites (static, guard reuse, Quota bound, envelope)",
+   "D77b screen",
+   "D77b seal + band if eligible",
+   "D75b charged screen (+ band if eligible and a slot and time remain)",
+   "D80b only if D77b band passes"
+  ],
+  "priority": [
+   "D77b band",
+   "D75b charged band",
+   "D80b band"
+  ],
+  "cut_order_if_late": [
+   "D80b",
+   "D75b charged band",
+   "optional long timing"
+  ],
+  "cell_pass": "exact tick; end-to-end p99 <= 1,000 ms; judge p99 < 250 ms; all CPU, disk, gate and judge utilizations < 1; no growth; no dropped work; no deadline or certificate violation; all scored parents incl. those finishing after 1,800 s",
+  "eligibility": "static (price, GPU minimum, aggregate, disk, CPU) + standalone guard (77.5/10 reused only if key and inputs match, with a replayed sample) + independent E72/E56 bound for the Quota tables + envelope (owners and bytes) + every screen cell passing (pilot5 5/5, anchor80 80/80, extended 360/360, allloss 52/52, replication 40/40)",
+  "band": "seal write-once under runs/phase30 before any confirmation output; attempt counted atomically before dispatch; 41 ticks x seeds 49201-49205 x views historical/matched x actives 10/9 x states h/0/4/10/23/26 = 4,920 keys built independently; 100% required; stop at the first failing cell if time is tight"
+ },
+ "e86": {
+  "seeds": [
+   86001,
+   86064
+  ],
+  "seed_check": "no use of 86001-86064 found in python/, scripts/, docs/registry-*.json or REGISTRY-*.md (only unrelated digits inside other numbers in old data files)",
+  "rows": {
+   "D50_467": {
+    "branch": "runs/phase29/branches/D50_467-C0-V.json",
+    "rate": 61,
+    "lost": [
+     13
+    ],
+    "active": 6
+   },
+   "D50": {
+    "branch": "runs/phase29/branches/D50-C0-V.json",
+    "rate": 61,
+    "lost": [
+     13
+    ],
+    "active": 7
+   },
+   "A50": {
+    "branch": "runs/phase29/branches/A50-C0-V.json",
+    "rate": 61,
+    "lost": [
+     13
+    ],
+    "active": 7
+   },
+   "D75b_spread": {
+    "branch": "runs/phase29/branches/D75b-spread-V.json",
+    "rate": 91,
+    "lost": [
+     4,
+     26
+    ],
+    "active": 9
+   },
+   "D77b_quota": {
+    "branch": "runs/phase30/branches/D77b-quota-V-30.json",
+    "rate": 94,
+    "lost": [
+     4,
+     26
+    ],
+    "active": 9
+   },
+   "D80b_quota": {
+    "branch": "runs/phase30/branches/D80b-quota-V-30.json",
+    "rate": 97,
+    "lost": [
+     4,
+     26
+    ],
+    "active": 9,
+    "condition": "only if D80b became eligible"
+   }
+  },
+  "view": "historical",
+  "tick": 1,
+  "offset_rule": "(7919 seed + 97) mod len(pairs)",
+  "seed_failure": "a seed fails a row if any of its listed loss states fails the cell rule",
+  "bootstrap": {
+   "draws": 10000,
+   "seed": 86991,
+   "unit": "whole seeds, paired",
+   "pairs": [
+    "D50_467 - D50 p99",
+    "D50_467 - D50 judge p99"
+   ]
+  },
+  "upper_bound": "one-sided exact (Clopper-Pearson) 95% upper bound on the per-stream failure probability; 0/64 -> 1 - .05^(1/64) = .04573",
+  "labels": [
+   "passed the original band",
+   "passed the new-seed check (0/64 in every named state)",
+   "supported under both"
+  ],
+  "open_after": "all E85 candidate definitions, branch rules and the conditional 80 arm are sealed in this registry",
+  "stress": {
+   "fleets": [
+    "D50_467",
+    "D50"
+   ],
+   "seeds": [
+    49101,
+    49102,
+    49103,
+    49104,
+    49105
+   ],
+   "cell": "historical, tick +1, loss 13, one judge unavailable",
+   "variants": [
+    "disk_5250",
+    "f_x1.1",
+    "cache_30",
+    "service_no_judge_transfer",
+    "timing_plus_3ms",
+    "service_overlap_loss_25pct",
+    "combined"
+   ],
+   "variant_source": "python/e84_margin.py variants() unchanged (combined = cache .35, f x1.05, 5,500 MB/s, +.25 ms)",
+   "guards": {
+    "cache_30": "queue25a.guard(160, full, 70, G, .30)",
+    "combined": "queue25a.guard(160, full, 65, G, .35)",
+    "service_no_judge_transfer": "queue25a.guard(160, none, 60, G, .40)",
+    "others": "queue25a.guard(160, full, 60, G, .40)"
+   },
+   "D50_replay_check": "the D50 panels must equal runs/phase29/e84-D50.json to 1e-8 s"
+  },
+  "decision": "46+7 stays the nominal price if its band is sound; 46+8 is recommended as the higher-margin point only if it clears a named stress or new-seed case where 46+7 fails with no regression on the matched checks; otherwise report them as indistinguishable"
+ },
+ "e87": {
+  "substrate": "v1 shards ~/se-runs/e23b-v1/p{0..13}/idx (hybrid doc codec, 8-bit impacts), read-only",
+  "queries": "~/se-runs/e27/t2ktrain.tsv (1,600 distinct), no qrels",
+  "split_rule": "sort IDs by (sha256('30e87:' + id), id): first 128 pilot, next 512 confirmation, remaining 960 untouched",
+  "splits": {
+   "pilot": {
+    "n": 128,
+    "sha256": "ef0c5e836bfb1654be1d5b1a67495bacdfcd7da951a13b9d1ef841696b4c22b4"
+   },
+   "confirm": {
+    "n": 512,
+    "sha256": "8bd024a19bc014c4831f0e8896ad21ec34941d1d4a7f37d02cf9412600fba2ef"
+   },
+   "untouched": {
+    "n": 960,
+    "sha256": "97dc2aa610f12802d804450443495ec91af96c22212a2cb38be546bf828dc231"
+   }
+  },
+  "route": "t2ktrain/w/{s}/q.route, budgets-q3.tsv, 64 ranges, frozen domain = first budget route ranges with a positive scalar bound",
+  "reference": "se e17-shard (the 28J/round-29 release binary) --ranges 64 --budgets budgets-q3.tsv --m 4 --k 160 --reps 1 (domain, exact b0, retained, certs)",
+  "arms": [
+   "M",
+   "L",
+   "Q4",
+   "Q8",
+   "X",
+   "A64 (diagnostic, larger)",
+   "O (oracle diagnostic)"
+  ],
+  "gates": {
+   "validity": "complete 128 x 14, checked profile on every evaluated multi-block entry, all keys joined",
+   "safety": "0 understated bounds, 0 corrupt decodes, 0 invalid witnesses, 0 unproven omissions, 0 wrong repairs, 0 mismatched final ordered heads and scores",
+   "real_work": "X/M distinct nonanchor multi-block payload block touches <= .90 AND first-wave logical page union <= .98",
+   "distinctive": "X first-wave pages <= .99 x min(L, Q4, Q8) (ties fail)",
+   "cost": "(first-wave + charged repair pages) X/M <= .99 with no X-attributable fallback"
+  },
+  "e88": "only if every E87 gate passes: the 512 confirmation queries once, same gates, paired query-block bootstrap 10,000 draws seed 880031: one-sided 95% upper limit of X/M first-wave page ratio <= 1, strict improvement vs each of L, Q4, Q8 in >= 95% of draws",
+  "oracle_fixture": "synthetic cases 984 entry bytes 12 fixture 070000100000000064080007 (check, not a forecast)"
+ },
+ "e89": {
+  "cents": "770379 + 36708 H + 30108 G",
+  "asserts": {
+   "46+7": 2669703,
+   "52+10": 2980275,
+   "50+12": 2967075,
+   "52+12": 3040491
+  },
+  "guard": "queue25a.guard(160, full, 120, G, .40) for G = 7, 8, ... in increasing order until the first pass; 25A J1 (11 fails, 12 passes) reused only after replaying a sample numerically",
+  "cuts_pct": [
+   0,
+   10,
+   15,
+   20,
+   25,
+   30,
+   35,
+   40
+  ],
+  "misses_upper": 121,
+  "cache30_upper": 141
+ },
+ "inputs": {
+  "repo": {
+   "python/e83_replay.py": "84cdc0e377d2f4055085e955297e0a55e282709f2ed20f913f0425000bea5b9c",
+   "python/e83_grid.py": "d6a91d157067ad3be98dabecec475f3220356ff0a13c45213b46fbe9fc4a4fde",
+   "python/e83_capacity.py": "f434736992c407bed918d004eca188b089d8cddf3713cc5be2c83210478b5b92",
+   "python/e84_margin.py": "0597089c0bc99b2955d9cceb5735a66de7eb8df6541c41232de54697b2dc8464",
+   "python/e82_cost.py": "c67fbd3a58cfa8ab6838db13efa45821fa84a431ae64707079cbf48b91c12a1f",
+   "python/e81_quota.py": "153a79015507cd9d2e80df4c8f16c924b01e03ad600b5084545182df6a093fdf",
+   "python/e81_check.py": "8d4d252af59143d0e24db896189e5795d227e867823406a39b105ee378540ff1",
+   "python/e79_gate.py": "77614381e50eae9bf049b91a3200c8a34cb26c74e38b00af9c5cf0e74f5a7bd7",
+   "python/e73_replay.py": "f2c7849a92b338185f66fa531f874c206719351f24665752a510eb074446fdca",
+   "python/e76_replay.py": "8a6b21cd52413456433110b9e49d85a33a70bbc6c2f120fd356fc6ee44c76963",
+   "python/e78_ack.py": "4cae8e84babcebcab525904973ce88ab9dd3d70da318918d4771fd44cf0a49ba",
+   "python/queue25a.py": "dc0138533ea6bad771789207c5d3bf609d03e02f75005437e40d82e46e49fd27",
+   "python/e72_bound.py": "9171ec8db0dce2c36782c8baf3134f6965a4bdebc9a52a22fd0a82dd62393c7a",
+   "python/live160.py": "007db1f22a725dbbc8825c6b91a3afa78bbda684227615ee8c06e13a9152e3ef",
+   "python/e63_routes.py": "e2527e33cac6cf8d8686d360239ad433bf54befb1335141d965099ab4701865e",
+   "scripts/e73_kernel.rs": "3aaa20e92b70192cb1b0d7f5037b55ecc9e25160f0d57689001d284488fe0ec7",
+   "scripts/run_29.py": "2e214cea7f322c0c81893577f7634ea3f797aac4506fdddfae106c233eae7cb1",
+   "scripts/reproduce_29.py": "67bb4180ecfa261a795731e6001b1ed3ba5047dc908b91c90a9151076fe90a14",
+   "crates/se/src/format.rs": "2693b06634d3222487d6d6eb307036d8eab197c079afc39ebd9a95bd467d4185",
+   "crates/se/src/codec.rs": "30ecafe469f5852798819b856d125e63597d98e575583fb9505b7f0ee1502b7a",
+   "crates/se/src/postings.rs": "f6a2dab19778b59f5e79bac84a83ff851ad254311b02714ad1aa6c4a30dad354",
+   "crates/se/src/index.rs": "4cab6aafaa3abf352e5da152421055ba6a4310094338369bb481f5eada5a4520",
+   "crates/se/src/query.rs": "415ccff9dc93bd4e8cb0a515b083ee4bb38c15f3355b12877874fc6f7dc84a9e",
+   "crates/se/src/e65.rs": "cf170187898b328461b59bcb789ed5e372f4fdc3a6bff61bafe3c75f8ba8a0e7",
+   "docs/registry-29.json": "33573deb3083baed02aed0581435b7e573a7b4eed22692c181e443680203783c",
+   "runs/phase29/bands.json": "cd6fe00d706676e59eaa1ad64433f775d21284e845ec7355142e18bf8d745ce6",
+   "runs/phase29/static.json": "5f4e2c8d4ecc7c886e91a6822f12bdec7b27056f29b92c9146e667871781e5a5",
+   "runs/phase29/summary.json": "b2fea84a20e599e9713a2c8f3a3e572028e6b38ab5242be3054e57e0af6b19ab",
+   "runs/phase29/e82-deltas.json.gz": "0d83b9bf77994ee12868adf8df3564507f20ae82de2979945e8e81e8d7c07aaa",
+   "runs/phase29/e82-transport.json": "c592152dd1805f335352a84655e535b7e6274b6118f21a8ac336e943564c2bab",
+   "runs/phase29/e82-cost.json": "33cf56ed09e74224aa4b8c5168b3e6a84454cdffa50411db3830a34c0a0169fd",
+   "runs/phase29/e84-D50.json": "5467bf105b987a49949a04ec54e1aaa172d032cbd39b0668661bd633d599e60d",
+   "runs/phase29/e84-q100.json": "55422ccc742ed06da0967d42de165f2e2c73ae1d845b86ff5da7b16f23ab6d11",
+   "runs/phase29/e83-screen-D77b-spread-V.json": "3c0c7910780937a6f7d5e5fdb3984a9562904aa3fc8615b83129ddd864938caa",
+   "runs/phase29/e83-screen-D75b-quota-V-ext.json": "c1f8075c9cc2a58cc744882591d720186d49716c5cad2127ef578a6ae4b27e33",
+   "runs/phase29/e83-screen-D75b-quota-V.json": "27999a1d78b7fbf63660d2ea7d5b4d084958f5e4251f0c305bd9945a208482a2",
+   "runs/phase29/e83-band-D50_467-C0-V.cells.json.gz": "5e07ee3c56567ed1dc2a955faf2e257fedf4921994901d7db509375b8be2f5ee",
+   "runs/phase29/e83-screen-D77b-spread-V.pilot5.cells.json.gz": "93bf20aa996683d83a0face0131e7336519d0638f2f2517da06596ac228db7be",
+   "runs/phase29/e83-screen-D75b-quota-V.pilot5.cells.json.gz": "222a64d1fbc6f07393963d532335ab17feb7c29932a76c30e510953036abd27d",
+   "runs/phase25a/e29/guard/guard.json": "b354881d11a127214ae7f5138d81666e371df8c0d7aa617071d0bb6367b1ce03",
+   "runs/phase28j/e76-grid.json": "d64d38d489522dda08f469cc823f86c2d3ce789b523cbddc9678b500d1167609",
+   "runs/phase25b/replay/traces.json.gz": "15cfbb7485680c4114b57146ce4acffed9a23aadf35987ea7b63ad47f0fcc02b",
+   "LEDGER.md": "2e40b360ffbd7c9e08f49a7bcf9169432c89d4355f819ca7a11ef3b320c38cfc",
+   "runs\\phase30\\branches\\D77b-quota-V-30.json": "c322eca07746ca6a2456d09664395e7248d06ac8a538a691410b6924c220dfa6",
+   "runs\\phase30\\branches\\D75b-spread-V-charged.json": "d5735220bfe490e72813fb1ca65a4ce9ed66cd4793a21f3a8051591428141f6c",
+   "runs\\phase30\\branches\\D80b-quota-V-30.json": "e578a684aae959f353749fd8e3facb5a4022df5f92953b64f39483ca7dec3b12"
+  },
+  "external": {
+   "~/se-runs/e27/t2ktrain.tsv": "ef965ad622676b196f42cba41e32bf191375124c3b079c78a4163ed4c2fb85bd",
+   "~/se-runs/e27/t2ktrain/w/0/q.route": "89a80cf910d7e6abfc90b8af9bd2b90c177e5c1106279c20a34dee5f5ca2306f",
+   "~/se-runs/e27/t2ktrain/w/0/budgets-q3.tsv": "0976c346a07e4e88d37bc56a013ea56b77cda705cfcb124754deed8a2c0e0cf7",
+   "~/se-runs/e27/t2ktrain/w/0/q.tsv": "ef965ad622676b196f42cba41e32bf191375124c3b079c78a4163ed4c2fb85bd",
+   "~/se-runs/e27/t2ktrain/w/0/q.qt.jsonl": "a01049e322cf8236b9ade51aafe8f0ea6b5e519782b6dda7ddb159635bfd3aca",
+   "~/se-runs/e23b-v1/p0/idx/postings.bin": "ef632608652a4d77279093c608257acfe049f4effaea3009124b056d3f7235d7",
+   "~/se-runs/e23b-v1/p0/idx/terms.fst": "7d08d847332e5a96ba05f37f47dac1d3d194eee7fefbc32873ae7823bbceece1",
+   "~/se-runs/e23b-v1/p0/idx/meta.json": "cc3bf0c342bb8e86745641bfc8f70537e1f50d0f18ef77a273b1746f9f0447d5",
+   "~/se-runs/e23b-v1/p0/idx/docs.bin": "7e30a09811d4497e69d3904b19b8c3d91c587b41cf359ac0d87b730c67ce30f5",
+   "~/se-runs/e27/t2ktrain/w/1/q.route": "b3903764e586c982a0d39e0c3eee449b00ca01bd833c781c6c9d671f2ad424b4",
+   "~/se-runs/e27/t2ktrain/w/1/budgets-q3.tsv": "0ee18b24a74654b101a28bdc78096144ed699f4cf20ae5cb5b8028a7439a0621",
+   "~/se-runs/e27/t2ktrain/w/1/q.tsv": "ef965ad622676b196f42cba41e32bf191375124c3b079c78a4163ed4c2fb85bd",
+   "~/se-runs/e27/t2ktrain/w/1/q.qt.jsonl": "6ed42671cb8003925d4d3bcae0cc63b9d17ad5d54c7b7d5d717a056087c9c60d",
+   "~/se-runs/e23b-v1/p1/idx/postings.bin": "1cd83379d2b717c10ab06996eada86e05817e02ced57247ee41d3d885967ee13",
+   "~/se-runs/e23b-v1/p1/idx/terms.fst": "49b79157246631a988e0dda03936c84eb9f4d704cca174ee716c4ea71ec72c5f",
+   "~/se-runs/e23b-v1/p1/idx/meta.json": "fdff990dc2f95be11eefc2b3d4b2e85228ab4cfe45faff8dca21628606d8db22",
+   "~/se-runs/e23b-v1/p1/idx/docs.bin": "ccdfe37c7aa9fe20b92858e2d92663d147aa124b674d0a11270d7a8d7b99b558",
+   "~/se-runs/e27/t2ktrain/w/2/q.route": "83ec719ee0e5cea28d0f41cf462332821a3457d441b73db4c9ebe7ea27882df4",
+   "~/se-runs/e27/t2ktrain/w/2/budgets-q3.tsv": "87adf7fc1f6a4ca26337a991fb7290de54ec553764e20b9d63d2d100a859fd49",
+   "~/se-runs/e27/t2ktrain/w/2/q.tsv": "ef965ad622676b196f42cba41e32bf191375124c3b079c78a4163ed4c2fb85bd",
+   "~/se-runs/e27/t2ktrain/w/2/q.qt.jsonl": "edbbf6ae77a7a4c1309a5b16c2f03a39a5600e63fb06d953e687d97cc1fe0c89",
+   "~/se-runs/e23b-v1/p2/idx/postings.bin": "0501c0d469eb431995dadea2a223665d5f8851c17eb6050e7ae7a878f99f821c",
+   "~/se-runs/e23b-v1/p2/idx/terms.fst": "052776eb8993d3b82f7d3cb5f90e35700dbf46783cdab1b6db538ad7666cc806",
+   "~/se-runs/e23b-v1/p2/idx/meta.json": "e94f538ebef86e80734b9451101dd300d9c794207e805f5047814736a75028dd",
+   "~/se-runs/e23b-v1/p2/idx/docs.bin": "d21aeab25cf828e335e47d4faea81af427b8d5edd4d40587e506930a88b93be4",
+   "~/se-runs/e27/t2ktrain/w/3/q.route": "2a479a45c83d8dd8f4bbd3b06428e107e18030b0e2ed34f3f13540273d5b0243",
+   "~/se-runs/e27/t2ktrain/w/3/budgets-q3.tsv": "6ed505e543362659d355c6f7c6475fa57d3d31987c2f417973b813763e751de8",
+   "~/se-runs/e27/t2ktrain/w/3/q.tsv": "ef965ad622676b196f42cba41e32bf191375124c3b079c78a4163ed4c2fb85bd",
+   "~/se-runs/e27/t2ktrain/w/3/q.qt.jsonl": "31a8ef1144860ed52186c07f98a1f54cd2c0576a44732a7b99abccbef31affb8",
+   "~/se-runs/e23b-v1/p3/idx/postings.bin": "5da06dceb4f8b363ac5868827cd5ad8868fb6666b85e94aee12dd76c050d4d02",
+   "~/se-runs/e23b-v1/p3/idx/terms.fst": "40bbe83aee86c31cbd110751376943881a2f27d649accc97a2c312a9b39293f9",
+   "~/se-runs/e23b-v1/p3/idx/meta.json": "9e5603764d67cc8f650e5d7cbfd42b9da965f29bb453b55fb22ac9b619b77acf",
+   "~/se-runs/e23b-v1/p3/idx/docs.bin": "755bf0d1bd7f7eeed540246f9e9458df48c9a3aedd78f8067a074b5b5ce8f774",
+   "~/se-runs/e27/t2ktrain/w/4/q.route": "75fcbaa10c0b0c8f208642918f713443790b166dcf85dccb5bd69404d2529965",
+   "~/se-runs/e27/t2ktrain/w/4/budgets-q3.tsv": "1645fb1a309f7e19663519c758ffbaed85f98e77564c5a0a3d4e12a96b06ec3f",
+   "~/se-runs/e27/t2ktrain/w/4/q.tsv": "ef965ad622676b196f42cba41e32bf191375124c3b079c78a4163ed4c2fb85bd",
+   "~/se-runs/e27/t2ktrain/w/4/q.qt.jsonl": "2014cbb37e19d5b7b48c408b5a90aea0716d1d78031c703f32ca68d441b22312",
+   "~/se-runs/e23b-v1/p4/idx/postings.bin": "1a47af5cb5adaf94be6ce04c84df485f7444704b3e754a33c4bb351168013354",
+   "~/se-runs/e23b-v1/p4/idx/terms.fst": "193406dbf8d1bcd6803470b7a889fb7edbd058cf7b6ec7c1bf1d68b15fa03d59",
+   "~/se-runs/e23b-v1/p4/idx/meta.json": "03e32902ddfbf662ac7261d864d5b2c74e1743b266676bd26b6bc6f164c29da8",
+   "~/se-runs/e23b-v1/p4/idx/docs.bin": "e7f423c0e01ef9a09cddb16e396b923153cd88274d6d40c8f30e3270356fc0f3",
+   "~/se-runs/e27/t2ktrain/w/5/q.route": "a4211b0ca2e42ea32a41609534fb72026720267ee96ac940a941bcff65a123bc",
+   "~/se-runs/e27/t2ktrain/w/5/budgets-q3.tsv": "b2a37866812e329a8cbc77a33cb2ea199571b89e6f265e037840f53356e7d9e4",
+   "~/se-runs/e27/t2ktrain/w/5/q.tsv": "ef965ad622676b196f42cba41e32bf191375124c3b079c78a4163ed4c2fb85bd",
+   "~/se-runs/e27/t2ktrain/w/5/q.qt.jsonl": "2de53ace44998b952c0640459d177910c53586c37a56e8d29a9595d552eda29a",
+   "~/se-runs/e23b-v1/p5/idx/postings.bin": "97ce2c22d82afb346c17f3616c598b59043f51a774fec2ce67a0569a2ee46dba",
+   "~/se-runs/e23b-v1/p5/idx/terms.fst": "166e1f26bdb4e6ea16e78bf9ba0bcb84e43525dd73e2d930c7aea0bd8806feab",
+   "~/se-runs/e23b-v1/p5/idx/meta.json": "a71bb033ec7d75a65e922dd88ec22eeb0dcd1c991f1a78e8dd32be4cdb91d8ae",
+   "~/se-runs/e23b-v1/p5/idx/docs.bin": "8a646a6df9aefbcfa0cfd492d4b680a2da22a0d8dfa950ecc9490165617163f1",
+   "~/se-runs/e27/t2ktrain/w/6/q.route": "0e0e82b9f4b99211cfcea4dfbc36df14996dadcf6de0ccbd23fc304ba0f6daff",
+   "~/se-runs/e27/t2ktrain/w/6/budgets-q3.tsv": "fbd62856f9d2d9b0acdbc813c166bcde1a167f78071f68da434b6fee15393818",
+   "~/se-runs/e27/t2ktrain/w/6/q.tsv": "ef965ad622676b196f42cba41e32bf191375124c3b079c78a4163ed4c2fb85bd",
+   "~/se-runs/e27/t2ktrain/w/6/q.qt.jsonl": "77bf5c0446f5fb011c3bd4ac20c42d78e3c6205b83b0645650b72be35cc7391c",
+   "~/se-runs/e23b-v1/p6/idx/postings.bin": "cb8f817d76d75a7ea7014b499d92a33df17c54288ba5ca2c3c1bea734a4f0da8",
+   "~/se-runs/e23b-v1/p6/idx/terms.fst": "be3696d40ee1ec925021640a7989711b3570d5940f3a2cd609d789feea95ad6e",
+   "~/se-runs/e23b-v1/p6/idx/meta.json": "1bab24bcf75299d224828c704d2011a9b1faf59e9cae8725ebc6eca569da34a4",
+   "~/se-runs/e23b-v1/p6/idx/docs.bin": "1e87feb500947ca1c72f65f0ed12b2105836cf30ba4d553e82780bd530f6f313",
+   "~/se-runs/e27/t2ktrain/w/7/q.route": "04ff1c9dad316782e2bb9d44b5fcfae0c3cbf6098d4eee86743b092c869e7835",
+   "~/se-runs/e27/t2ktrain/w/7/budgets-q3.tsv": "cf38b97310113080037bedee8704345282e31727c1c0939e0b4a60dbfed80a08",
+   "~/se-runs/e27/t2ktrain/w/7/q.tsv": "ef965ad622676b196f42cba41e32bf191375124c3b079c78a4163ed4c2fb85bd",
+   "~/se-runs/e27/t2ktrain/w/7/q.qt.jsonl": "a8736455da7765266c97698acc1c4077974c627b9a73c3db5f0be7e6c8cfe2c5",
+   "~/se-runs/e23b-v1/p7/idx/postings.bin": "51e5f40fdcfea15a3c4bfded7e6d27162512e02fa65ed063a4f418c112416fc7",
+   "~/se-runs/e23b-v1/p7/idx/terms.fst": "0dd6380f7bb8432478c6fdf33424637411a54ce73e2b41f7564c16c0faccc853",
+   "~/se-runs/e23b-v1/p7/idx/meta.json": "fd4ae4f2be4b506a30b0b5ea8f243f288addc3e57c3eaadec6d27f0cb50c3086",
+   "~/se-runs/e23b-v1/p7/idx/docs.bin": "a63ed75250d62270820262f9381a01019334f62c7cb2c73e1dcf08929c1dc811",
+   "~/se-runs/e27/t2ktrain/w/8/q.route": "f433f8efa657c9baa55997b43c9edbb2acd8316b5ff6485fe6a98c5bc0898321",
+   "~/se-runs/e27/t2ktrain/w/8/budgets-q3.tsv": "1349512a633e0441f7a9b4ab5395bcb98e106b3999c2866f6819e085d392617c",
+   "~/se-runs/e27/t2ktrain/w/8/q.tsv": "ef965ad622676b196f42cba41e32bf191375124c3b079c78a4163ed4c2fb85bd",
+   "~/se-runs/e27/t2ktrain/w/8/q.qt.jsonl": "9195e7ec3e28d66f5ab6db7225d453eb9e1ca63aace7293af4500c218727e47e",
+   "~/se-runs/e23b-v1/p8/idx/postings.bin": "e0d0aee58be88eb08b3e17d0d3ef9a0a658e12774945ada7420b66799e9dfcfa",
+   "~/se-runs/e23b-v1/p8/idx/terms.fst": "a055d1c9ff83c4b698c7cab02689564a30dbaf20cda76b87ff0e1355f30bbc14",
+   "~/se-runs/e23b-v1/p8/idx/meta.json": "1d2888ada196847e360d24fd9784bbd9fd549f5213daed859c624268a760b9be",
+   "~/se-runs/e23b-v1/p8/idx/docs.bin": "86e13003646cc446a75bbf0db6d52920661c8f5ff23070abb321d05413973df4",
+   "~/se-runs/e27/t2ktrain/w/9/q.route": "e9bc6c5a9bfe0f403e1953d0e55b4f715f4ed2fb13ff41f02cd9ff92795aae83",
+   "~/se-runs/e27/t2ktrain/w/9/budgets-q3.tsv": "ba625a657229f58eb29646303152f09fd150654dfa73c2f9064ce2963afb60d8",
+   "~/se-runs/e27/t2ktrain/w/9/q.tsv": "ef965ad622676b196f42cba41e32bf191375124c3b079c78a4163ed4c2fb85bd",
+   "~/se-runs/e27/t2ktrain/w/9/q.qt.jsonl": "6793073b18911e0d2d5e9d8a725d0dd3381f10f0a67fd17d604b06264d5e7684",
+   "~/se-runs/e23b-v1/p9/idx/postings.bin": "aec7bf601c443b863a8a4719d9bd492d4a78d20176405f5f8a918ba283f26488",
+   "~/se-runs/e23b-v1/p9/idx/terms.fst": "b834ba505c1baba9ca516c17e4a94278427ea347ce3d628bd3ad03c5dfffcd33",
+   "~/se-runs/e23b-v1/p9/idx/meta.json": "57d5252010155fdd1254f2fb8f3cea66cfcc6c21cec703c5cfeff0d93cc9ce57",
+   "~/se-runs/e23b-v1/p9/idx/docs.bin": "a5b67480a13f05cc2d87361664b4044fe6328acc610472b00fc569197b00b5e1",
+   "~/se-runs/e27/t2ktrain/w/10/q.route": "f8e125f3dc24e3ce061407ff361c0316c2a697dabe017a86193208ea7d797616",
+   "~/se-runs/e27/t2ktrain/w/10/budgets-q3.tsv": "69451dc7e361c7a9be1a05b5420529bcda6e4749ba9bbd3b3a3389dc86ff4105",
+   "~/se-runs/e27/t2ktrain/w/10/q.tsv": "ef965ad622676b196f42cba41e32bf191375124c3b079c78a4163ed4c2fb85bd",
+   "~/se-runs/e27/t2ktrain/w/10/q.qt.jsonl": "dd2ea9f0fbd3bc484b4a8872de1b8912cbfa59f789600cd66981c8ba8d4d2673",
+   "~/se-runs/e23b-v1/p10/idx/postings.bin": "c1996fb20d1ce913247e5d79dfdb2e1dbab41e8aae1f41f1dfbd5b4161dbb686",
+   "~/se-runs/e23b-v1/p10/idx/terms.fst": "fe54749ed67ce8adeeb26da9e9a99bcaa2beedf6d26fa5d0037b220171be5d77",
+   "~/se-runs/e23b-v1/p10/idx/meta.json": "14fea0e1dd0a82331bcb2b524b05b1d109edad75b975a82f136df9d1fd647be5",
+   "~/se-runs/e23b-v1/p10/idx/docs.bin": "ad61205218f299aba66e6cd1febb8f64d5034988201de0dd8eb7643786b6951b",
+   "~/se-runs/e27/t2ktrain/w/11/q.route": "e529bc0304c21c392c50c37eda2fc5490270e106e5af1ee91a376335ee12265e",
+   "~/se-runs/e27/t2ktrain/w/11/budgets-q3.tsv": "30b35f3bb21b62b62292aade891b36669b65016bddc22c1c7bac500797e5d5d7",
+   "~/se-runs/e27/t2ktrain/w/11/q.tsv": "ef965ad622676b196f42cba41e32bf191375124c3b079c78a4163ed4c2fb85bd",
+   "~/se-runs/e27/t2ktrain/w/11/q.qt.jsonl": "838bdd030e9224ca55e35fc84946b32ebe25c1113f1de78c1faebe254dfc7830",
+   "~/se-runs/e23b-v1/p11/idx/postings.bin": "89d693a1e3dcb56c6e19c8d77c1465df61905bedaac43eb47132cab73e27cea4",
+   "~/se-runs/e23b-v1/p11/idx/terms.fst": "f8b680e274cf5e400f119c1dc218d39ae3cf75e98867b14e0a25ebd60178a5b4",
+   "~/se-runs/e23b-v1/p11/idx/meta.json": "2d23a97aacf3562ffff4a4f1a2fa6f2530a6be5faa7076d2f29c73e68eb8e5c4",
+   "~/se-runs/e23b-v1/p11/idx/docs.bin": "a27d62a883c39f5e59129a698b194a527c76fe6e777dd0e6741ad4d3667c7bc6",
+   "~/se-runs/e27/t2ktrain/w/12/q.route": "a3335e38016ef72fd1d84eb3e239ce61d2c3a02eb549af237826ca9fc4325dc8",
+   "~/se-runs/e27/t2ktrain/w/12/budgets-q3.tsv": "a210a9948b53e728e27946b6f9d1cf28c514a38f064419167a8bbb8899267711",
+   "~/se-runs/e27/t2ktrain/w/12/q.tsv": "ef965ad622676b196f42cba41e32bf191375124c3b079c78a4163ed4c2fb85bd",
+   "~/se-runs/e27/t2ktrain/w/12/q.qt.jsonl": "66d4af13ce072d42b0b3f4409d25f893aaf9f9a2515d89b59899a2e151369e18",
+   "~/se-runs/e23b-v1/p12/idx/postings.bin": "13bf62c9603e98c42a916981750a9d5988f1f8f961ee41f6275c1c5d9921bfab",
+   "~/se-runs/e23b-v1/p12/idx/terms.fst": "ce5d2b35abd8fab45987fed4a04d8bc40b091eb825c08cf2279dd437de7538f2",
+   "~/se-runs/e23b-v1/p12/idx/meta.json": "dcc5e06d7c72f2bc2ca9506a1246530197066b8f62cf03d67de29848ad937246",
+   "~/se-runs/e23b-v1/p12/idx/docs.bin": "2689f6641170244e365d18cc6def3042344b6ec8086c35710642d63224738b4e",
+   "~/se-runs/e27/t2ktrain/w/13/q.route": "6ef60c28025a29f288235cfcec878729665da343f12bc65fcda846e3603beab4",
+   "~/se-runs/e27/t2ktrain/w/13/budgets-q3.tsv": "b841efe73e945f090f08331fd2be021e22d980e83dc3fa1c553aef6e43e7b146",
+   "~/se-runs/e27/t2ktrain/w/13/q.tsv": "ef965ad622676b196f42cba41e32bf191375124c3b079c78a4163ed4c2fb85bd",
+   "~/se-runs/e27/t2ktrain/w/13/q.qt.jsonl": "348b1b523309818157aa73555af04c266900131035a22f276a0d4a69ef630d2c",
+   "~/se-runs/e23b-v1/p13/idx/postings.bin": "3d77221447b4dfc13447bca0f39eb8258e84b5cbb6fe81b588f5d75880930c36",
+   "~/se-runs/e23b-v1/p13/idx/terms.fst": "52e23ae6a17a957adab1f5e4f87043013bb7d08e3e81a33b259d7b6a6bea81f9",
+   "~/se-runs/e23b-v1/p13/idx/meta.json": "93f65091a8dac44fd4ee6176c892bcf3aeda63d234b97f8cf961443379cae08c",
+   "~/se-runs/e23b-v1/p13/idx/docs.bin": "8401ac54614571c683f9a085c1b8342cd2d353b8f6bb40c98b57fa323e5a3fc9",
+   "~/se-target/release/se": "93f457564509422d8af79b9c0230addfd30979d5879dee2af4f6128555333515"
+  },
+  "binaries": {
+   "e73_kernel (28J, read-only)": "bfec1c571255ed928a066e800e0d495df474bd18354ce28ce05ff47881ec1cbe",
+   "e72_bound_release (28J, read-only)": "7133979163efe5f93c2ffb47fc8e5edea0633efe1adb2a50e7aed7b8b94faf14",
+   "e84_kernel (round 29)": "0148521b173b2744fdde269966e62374b70fde4e4d94c8fefa50aae691993184"
+  }
+ },
+ "forecasts": [
+  {
+   "id": "P01",
+   "selector": "e85.q775.anchor_pass",
+   "lo": 72,
+   "hi": 80,
+   "eligibility": "full anchor grid"
+  },
+  {
+   "id": "P02",
+   "selector": "e85.q775.anchor_max_s",
+   "lo": 0.84,
+   "hi": 1.24,
+   "eligibility": "full anchor grid"
+  },
+  {
+   "id": "P03",
+   "selector": "e85.q775.extended_pass",
+   "lo": 320,
+   "hi": 360,
+   "eligibility": "full extended grid"
+  },
+  {
+   "id": "P04",
+   "selector": "e85.q775.replication_pass",
+   "lo": 33,
+   "hi": 40,
+   "eligibility": "full replication grid"
+  },
+  {
+   "id": "P05",
+   "selector": "e85.q775.band_max_s",
+   "lo": 0.8,
+   "hi": 1.22,
+   "eligibility": "completed 4,920 cells"
+  },
+  {
+   "id": "P06",
+   "selector": "e85.q800.anchor_pass",
+   "lo": 35,
+   "hi": 79,
+   "eligibility": "80 activated and anchor complete"
+  },
+  {
+   "id": "P07",
+   "selector": "e85.q750_charged.anchor_max_s",
+   "lo": 0.7,
+   "hi": 1.1,
+   "eligibility": "complete new joint-charge screen"
+  },
+  {
+   "id": "P08",
+   "selector": "e85.q750_charged.band_max_s",
+   "lo": 0.78,
+   "hi": 1.13,
+   "eligibility": "complete joint-charge band"
+  },
+  {
+   "id": "P09",
+   "selector": "e86.d50_467.fail_seeds",
+   "lo": 0,
+   "hi": 4,
+   "eligibility": "new streams complete"
+  },
+  {
+   "id": "P10",
+   "selector": "e86.d50_468.fail_seeds",
+   "lo": 0,
+   "hi": 1,
+   "eligibility": "new streams complete"
+  },
+  {
+   "id": "P11",
+   "selector": "e86.a50_468.fail_seeds",
+   "lo": 0,
+   "hi": 15,
+   "eligibility": "new streams complete"
+  },
+  {
+   "id": "P12",
+   "selector": "e86.d75_spread.fail_seeds",
+   "lo": 0,
+   "hi": 12,
+   "eligibility": "both losses complete"
+  },
+  {
+   "id": "P13",
+   "selector": "e86.d775_quota.fail_seeds",
+   "lo": 1,
+   "hi": 35,
+   "eligibility": "both losses complete, even on screen rejection"
+  },
+  {
+   "id": "P14",
+   "selector": "e86.d50_467.max_judge_s",
+   "lo": 0.19,
+   "hi": 0.33,
+   "eligibility": "new streams complete"
+  },
+  {
+   "id": "P15",
+   "selector": "e86.d50_468.max_judge_s",
+   "lo": 0.15,
+   "hi": 0.27,
+   "eligibility": "new streams complete"
+  },
+  {
+   "id": "P16",
+   "selector": "e86.stress.d50_467.cache30.guard_pass",
+   "lo": 0,
+   "hi": 0,
+   "eligibility": "complete matching guard, Boolean as 0/1"
+  },
+  {
+   "id": "P17",
+   "selector": "e86.stress.d50_467.disk525.passed",
+   "lo": 4,
+   "hi": 5,
+   "eligibility": "all five coupled diagnostic seeds"
+  },
+  {
+   "id": "P18",
+   "selector": "e86.stress.d50_467.plus10.passed",
+   "lo": 4,
+   "hi": 5,
+   "eligibility": "all five coupled diagnostic seeds"
+  },
+  {
+   "id": "P19",
+   "selector": "e87.pilot.wrong_global_heads",
+   "lo": 0,
+   "hi": 0,
+   "eligibility": "128 complete queries, X vs independent truth"
+  },
+  {
+   "id": "P20",
+   "selector": "e87.pilot.x_to_m_bound_mass",
+   "lo": 0.42,
+   "hi": 0.92,
+   "eligibility": "sum of L for X / sum of M x span over distinct evaluated multi-block entries"
+  },
+  {
+   "id": "P21",
+   "selector": "e87.pilot.x_to_m_nonanchor_blocks",
+   "lo": 0.73,
+   "hi": 0.99,
+   "eligibility": "distinct blocks, full pilot"
+  },
+  {
+   "id": "P22",
+   "selector": "e87.pilot.x_to_m_pages",
+   "lo": 0.94,
+   "hi": 1.0,
+   "eligibility": "complete pilot"
+  },
+  {
+   "id": "P23",
+   "selector": "e87.pilot.x_to_best_control_pages",
+   "lo": 0.975,
+   "hi": 1.025,
+   "eligibility": "complete L/Q4/Q8/X pilot"
+  },
+  {
+   "id": "P24",
+   "selector": "e87.pilot.x_to_m_total_pages",
+   "lo": 0.94,
+   "hi": 1.01,
+   "eligibility": "includes charged repairs"
+  },
+  {
+   "id": "P25",
+   "selector": "e87.pilot.compulsory_to_m_pages",
+   "lo": 0.7,
+   "hi": 0.995,
+   "eligibility": "complete fixed-schedule floor"
+  },
+  {
+   "id": "P26",
+   "selector": "e88.confirm.x_to_m_pages",
+   "lo": 0.92,
+   "hi": 0.989,
+   "eligibility": "E88 triggered and complete"
+  },
+  {
+   "id": "P27",
+   "selector": "e88.confirm.x_to_best_control_pages",
+   "lo": 0.96,
+   "hi": 1.005,
+   "eligibility": "E88 triggered and complete"
+  },
+  {
+   "id": "P28",
+   "selector": "e88.confirm.wrong_global_heads",
+   "lo": 0,
+   "hi": 0,
+   "eligibility": "E88 triggered and complete"
+  },
+  {
+   "id": "P29",
+   "selector": "e89.guard_min_paid_100",
+   "lo": 12,
+   "hi": 13,
+   "eligibility": "only if guard evidence actually new"
+  },
+  {
+   "id": "P30",
+   "selector": "e89.strongest_owner_cut",
+   "lo": 0.15,
+   "hi": 0.31,
+   "eligibility": "all loss maps have complete demands"
+  },
+  {
+   "id": "P31",
+   "selector": "e89.first_static_screen_cut_pct",
+   "lo": 20,
+   "hi": 35,
+   "eligibility": "all grid points tested; none = 101 (miss)"
+  }
+ ],
+ "forecast_notes": {
+  "P29": "25A J1 already published 11 fails / 12 passes at 100 q/s (runs/phase25a/e29/guard/guard.json). If the new run of G = 7-10 and the replayed 11/12 sample leave the minimum at 12, P29 is a previously known check and is excluded from the totals; it is scored only if a lower count passes.",
+  "P10_P15_D50": "the D50 (46+8) stress panels already exist in runs/phase29/e84-D50.json and are replays, not forecasts; the fresh-seed rows are new.",
+  "status_words": [
+   "held",
+   "missed",
+   "blocked",
+   "untriggered",
+   "previously known"
+  ],
+  "ledger_start": {
+   "evaluated": 659,
+   "held": 527,
+   "missed": 132
+  }
+ }
+}
