@@ -1,0 +1,262 @@
+{
+ "round": "28L",
+ "experiment": "E78",
+ "registered_utc": "2027-01-02T03:10Z",
+ "anchor": {
+  "results": "a94b06a",
+  "registration": "3b01843",
+  "head_at_start": "a94b06a"
+ },
+ "clock": {
+  "received_utc": "2027-01-02T02:58:36Z",
+  "budget_end_utc": "2027-01-02T08:58:36Z",
+  "experiment_cutoff_utc": "2027-01-02T17:47:58Z",
+  "absolute_stop_utc": "2027-01-03T17:47:58Z",
+  "band_start_rule": "a band starts only if now + 65 min <= 08:25Z (28J bands took 55-59 min each)"
+ },
+ "limits": "$0; no measurement workflow; offline rustc/Python; <= 2 compute threads; one heavy group under systemd-run --user --scope -p MemoryMax=5G; C: scratch <= 3 GiB incl. retained 2.0 GiB; D: >= 6.0 GB free; no VHDX growth; 30 s disk monitor; raw vectors in private scratch only",
+ "rows": {
+  "D32_50": {
+   "q": 50,
+   "fleet": "46+8",
+   "input": "D32 2.937204736 MB (one VM)",
+   "pair_ns": 22283516,
+   "S_ns": 11141758,
+   "upper_miss_rate": 61,
+   "slack_ms": 5.251685,
+   "worst_loss": 13,
+   "bill_usd": 26998.11
+  },
+  "A1_50": {
+   "q": 50,
+   "fleet": "46+8",
+   "input": "A1 3.597444096 MB",
+   "pair_ns": 27222106,
+   "S_ns": 13611053,
+   "upper_miss_rate": 61,
+   "slack_ms": 2.78239,
+   "worst_loss": 13,
+   "bill_usd": 26998.11
+  },
+  "D32_70": {
+   "q": 70,
+   "fleet": "52+9",
+   "input": "D32",
+   "pair_ns": 19751393,
+   "S_ns": 9875697,
+   "upper_miss_rate": 85,
+   "slack_ms": 1.889009,
+   "worst_loss": 26,
+   "bill_usd": 29501.67
+  }
+ },
+ "live": {
+  "harness": "python/e78_ack.py live, one isolated process per (row, seed); e77_live.run_arm unchanged with PLAN, RATE and EPOCH overridden inside the process; HELLO and the issuer's returned plan verified; fresh generation per launch (780000 + 1000*row + 10*seed_index + arm)",
+  "issuer": "scripts/e77_dispatch.rs unchanged (rustc 1.101.0 -O), S policy, commit at ACK receipt",
+  "fixture": "E77 generator unchanged, rebuilt (28J scratch was deleted): corpus sha256 c77c634b... / 65af79ef... equal to e77-live.json; 16 index files, combined sha256 5ba0ef29...",
+  "seeds": [
+   78101,
+   78102,
+   78103
+  ],
+  "row_order": {
+   "78101": [
+    "D32_50",
+    "A1_50",
+    "D32_70"
+   ],
+   "78102": [
+    "A1_50",
+    "D32_70",
+    "D32_50"
+   ],
+   "78103": [
+    "D32_70",
+    "D32_50",
+    "A1_50"
+   ]
+  },
+  "arms": "open-loop S and F on the identical SCV-4 stream at the row's upper tick (S,F for 78101 and 78103; F,S for 78102), then the backlogged S loop",
+  "stream": "queue25a.common_parents(seed, 100) (prefix-identical to max_rate 70) at 61 or 85 /s, 100 warm-ups + 2,000 timed",
+  "backlog": "32 ENQUEUE up front, one more after each GRANT's ACK until 2,100; no sleeps; reject the timing trace if > 1% (20) timed tickets had queued > previous ACK + S",
+  "records": "issuer rows [ordinal, queued, earliest, write, ack] ns: unique consecutive ordinals, queued <= earliest <= write <= ack, earliest = max(queued, previous ACK + S); any fault, missing ACK, backpressure, early grant, protocol error, unequal reply (vs F by original ordinal) or no full drain disqualifies that trace; no replacement seeds",
+  "deltas": "o = write - earliest, h = ack - write, b = o + h on the issuer clock; client-clock enqueue->dispatch, dispatch->done, intended->dispatch kept separate; never subtract across processes",
+  "export": "sanitized busy (o, h) pairs only (no ids, epochs, messages, paths) as runs/phase28l/e78-busy-deltas.json.gz; raw vectors private with sha256 in the capture record"
+ },
+ "replay": {
+  "source": "e76_replay.index_with/metrics/work, e75_gate.issuer (50 us, 0.5 ms unchanged), E73 kernel binary bfec1c57... (e72bin, as 28J)",
+  "recurrence": "earliest = max(e, prev_ack + S); write = earliest + o; ack = write + h; history advances at ACK; boundary ack (primary) or write (alternate)",
+  "trace": "three valid busy captures concatenated in seed order (6,000 pairs), cycled from (7919*s + 97) mod 6000 for replay seed s; same offset across views, losses, judge counts and ticks",
+  "gate_util": "rate * (S + mean b over the combined sequence) / 1e9 < 1, inside passes_e76",
+  "parity": "zero deltas = 28J S schedule bitwise; 12 archived band cells (4 per band: both views x both judge counts, tick .5, first lost state in file order) with p99 error <= 1e-8 s and equal decisions",
+  "screen": "per row: historical+matched x healthy+worst loss x G and G-1 judges x ticks 0,+1 x seeds 49101-49105 = 80 cells per boundary; ideal S computed on the same cells",
+  "sensitivity": "upper tick, historical, worst loss, one GPU down: each single busy stream alone (offset mod 2000) and 300 us upstream issuer service",
+  "band": "if the ACK screen passes 80/80 and no utilization >= 1: 41 ticks x 49201-49205 x {healthy, 0, 10, 23, worst} x 2 views x 2 judge counts = 4,100 cells, order D32_50, A1_50, D32_70, stop at the first failing cell (chunks of 40 as 28J)",
+  "claim": "a positive band needs all 4,100 cells, no growth flag, every gate_util < 1, p99 <= 1.000 s from offered arrival, judge p99 < .250 s, unchanged work and the original external gates"
+ },
+ "rules": [
+  "Reject a row if any of its three valid busy captures has upper-tick rate * (S + mean b) >= 1.",
+  "A row with fewer than three valid busy captures is blocked; no substitute (no T overshoot, no invented jitter).",
+  "Both boundaries are proxy scenarios, not bounds on total p99; agreement across both needs every cell passing on both.",
+  "If the projected end passes the smaller of the budget and the cutoff, keep completed work, withhold any incomplete band verdict, document and stop."
+ ],
+ "forecasts": [
+  {
+   "id": "L01",
+   "path": "busy.D32_50.worst_mean_ms",
+   "def": "largest of the three per-seed mean b = o + h (ms), backlogged S, 50 q/s D32 plan",
+   "lo": 0.03,
+   "hi": 1.6,
+   "unit": "ms",
+   "comparator": "lo <= value <= hi (inclusive, raw value)",
+   "kind": "forecast"
+  },
+  {
+   "id": "L02",
+   "path": "busy.A1_50.worst_mean_ms",
+   "def": "same, 50 q/s A1 plan",
+   "lo": 0.03,
+   "hi": 1.6,
+   "unit": "ms",
+   "comparator": "lo <= value <= hi (inclusive, raw value)",
+   "kind": "forecast"
+  },
+  {
+   "id": "L03",
+   "path": "busy.D32_70.worst_mean_ms",
+   "def": "same, 70 q/s 52+9 D32 plan",
+   "lo": 0.03,
+   "hi": 1.6,
+   "unit": "ms",
+   "comparator": "lo <= value <= hi (inclusive, raw value)",
+   "kind": "forecast"
+  },
+  {
+   "id": "L04",
+   "path": "panel.D32_50.total_ratio",
+   "def": "ACK-boundary p99 / ideal-S p99, median of five paired upper-tick historical worst-loss one-GPU-down seeds",
+   "lo": 1.0,
+   "hi": 1.65,
+   "unit": "ratio",
+   "comparator": "lo <= value <= hi (inclusive, raw value)",
+   "kind": "forecast"
+  },
+  {
+   "id": "L05",
+   "path": "panel.A1_50.total_ratio",
+   "def": "same, A1",
+   "lo": 1.0,
+   "hi": 2.3,
+   "unit": "ratio",
+   "comparator": "lo <= value <= hi (inclusive, raw value)",
+   "kind": "forecast"
+  },
+  {
+   "id": "L06",
+   "path": "panel.D32_70.total_ratio",
+   "def": "same, 70 q/s",
+   "lo": 1.0,
+   "hi": 2.6,
+   "unit": "ratio",
+   "comparator": "lo <= value <= hi (inclusive, raw value)",
+   "kind": "forecast"
+  },
+  {
+   "id": "L07",
+   "path": "panel.D32_50.ack_pass_cells",
+   "def": "ACK-boundary screen cells passing, of 80",
+   "lo": 76,
+   "hi": 80,
+   "unit": "cells",
+   "comparator": "lo <= value <= hi (inclusive, raw value)",
+   "kind": "forecast"
+  },
+  {
+   "id": "L08",
+   "path": "panel.A1_50.ack_pass_cells",
+   "def": "same, A1",
+   "lo": 35,
+   "hi": 80,
+   "unit": "cells",
+   "comparator": "lo <= value <= hi (inclusive, raw value)",
+   "kind": "forecast"
+  },
+  {
+   "id": "L09",
+   "path": "panel.D32_70.ack_pass_cells",
+   "def": "same, 70 q/s",
+   "lo": 30,
+   "hi": 80,
+   "unit": "cells",
+   "comparator": "lo <= value <= hi (inclusive, raw value)",
+   "kind": "forecast"
+  },
+  {
+   "id": "L10",
+   "path": "band.D32_50.pass",
+   "def": "full primary ACK band: 1 complete pass, 0 decisive rejection, null if never run or unfinished",
+   "lo": 1,
+   "hi": 1,
+   "unit": "code",
+   "comparator": "lo <= value <= hi (inclusive, raw value)",
+   "kind": "forecast"
+  },
+  {
+   "id": "L11",
+   "path": "band.A1_50.pass",
+   "def": "same, A1",
+   "lo": 0,
+   "hi": 0,
+   "unit": "code",
+   "comparator": "lo <= value <= hi (inclusive, raw value)",
+   "kind": "forecast"
+  },
+  {
+   "id": "L12",
+   "path": "band.D32_70.pass",
+   "def": "same, 70 q/s",
+   "lo": 0,
+   "hi": 0,
+   "unit": "code",
+   "comparator": "lo <= value <= hi (inclusive, raw value)",
+   "kind": "forecast"
+  }
+ ],
+ "scoring": "busy means: largest of three per-seed means; p99 ratios: median of five paired cells over the same recomputed 28J ideal-S cells; band 1/0, null if untriggered or unfinished (labelled); a screen rejection never counts as a fulfilled band forecast; misses counted in either direction",
+ "inputs_sha256": {
+  "runs/phase28j/e75-plans.json": "14eb39d269491269613542de294f0f52815b0dcf6c0b291b82e4885b7334dff9",
+  "runs/phase28j/e76-grid.json": "d64d38d489522dda08f469cc823f86c2d3ce789b523cbddc9678b500d1167609",
+  "runs/phase28j/e77-live.json": "b37c01431dd1ebf73d4302126b5b1cbe9695eb10657db25d910026f14622c223",
+  "docs/registry-28j.json": "f2aa2e9c17a6f3eee28fa0fa13d64b017f75a51e08fba826aad8ccb59952cef1",
+  "runs/phase28j/e76-band-d32_50-46-8-S.json": "dabb3939a1f817f180d5ef9f951777d699a0b3cdb631486b7dd896bfec46ac7c",
+  "runs/phase28j/e76-band-d32_50-46-8-S.cells.json.gz": "2cd490a6ed61715f451327523201d28beaa95d8f00fa5e8b7a2cc49bbb6de8a7",
+  "runs/phase28j/e76-band-a1_50-46-8-S.json": "5c46a1ef3fb262984601e8c076f37cedc8ef76e92c5ba6a5e4ee66f5382a2fc3",
+  "runs/phase28j/e76-band-a1_50-46-8-S.cells.json.gz": "9f1370d74b84960bac3f3bfa6c00fcb770d4074a406f6f0f760e792eba681735",
+  "runs/phase28j/e76-band-d32_above50-70-52-9-D32-S.json": "e19927f2b27d7dea2ec92d00b7ff441f939e3f194d18f7622d6d6b163e4e3310",
+  "runs/phase28j/e76-band-d32_above50-70-52-9-D32-S.cells.json.gz": "562e72aef45dec1a205cb29533633ae366a79c75ea98fd326d8f63c0a9a42d2b",
+  "python/e78_ack.py": "4cae8e84babcebcab525904973ce88ab9dd3d70da318918d4771fd44cf0a49ba",
+  "python/test_e28l.py": "1020729e655ca9c666538b7e9fb61cc487544b130751ecd5a9da44566bd4dc22",
+  "python/e77_live.py": "473fe3fb352c6f79632f27cf679604feb7b1edfba9e6b24dc561ef7e801cba2e",
+  "python/e76_replay.py": "8a6b21cd52413456433110b9e49d85a33a70bbc6c2f120fd356fc6ee44c76963",
+  "python/e76_grid.py": "baf41264a0461216c45736a6699350909c27f2aa3d455eb53033bbebc6dcbba7",
+  "python/e75_gate.py": "45d8103727e33e1b1f0350135606f5e4ff2a6ab066cdc1d78354e0afff9276a2",
+  "python/e73_replay.py": "f2c7849a92b338185f66fa531f874c206719351f24665752a510eb074446fdca",
+  "python/queue25a.py": "dc0138533ea6bad771789207c5d3bf609d03e02f75005437e40d82e46e49fd27",
+  "scripts/e77_dispatch.rs": "528978a695f8c35c0ac280e40e6eb7eaee49971857b295512f233dad90f98963",
+  "scripts/e73_kernel.rs": "3aaa20e92b70192cb1b0d7f5037b55ecc9e25160f0d57689001d284488fe0ec7",
+  "scripts/e75_gate.rs": "ffcebb7ec97be78b2a8a2964254d413667273a4bb1d51d3f88d5322985d73b11",
+  "crates/se/src/admission.rs": "ac26b12e9ed32048878750fec59cf844a034a86a13707bebc2a874fd7e67779a"
+ },
+ "binaries_sha256": {
+  "se": "2cf2a151ac9412cbce5680f1e72dbb343f2344842db39cea4ce2403092bea32c",
+  "e77_dispatch": "206d339a1c044861f6cce11de6801583882216972a0c07ea095f975474a3daa4",
+  "e75_gate": "3793b622cdea9aaca6db14636c02e7d4b428f491cb3c4df2eff0cf9a3904b67a",
+  "e73_kernel": "bfec1c571255ed928a066e800e0d495df474bd18354ce28ce05ff47881ec1cbe"
+ },
+ "deviations_at_registration": [
+  "28J fixture indexes were deleted as regenerable scratch; rebuilt with the unchanged generator (corpus hashes equal)",
+  "one unregistered smoke capture (seed 78199, 10 + 60 parents, D32_70 plan) before freezing, to exercise the code path; discarded, listed in attempts.json",
+  "record corrections (section 1) are written during the live runs, not before them"
+ ],
+ "tests": "python3 -B python/test_e28l.py"
+}

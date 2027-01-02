@@ -1,0 +1,10 @@
+{
+ "attempts": [
+  {
+   "utc": "2027-01-02T03:04Z",
+   "what": "smoke capture, seed 78199, D32_70 plan, 10 warm + 60 timed per arm",
+   "use": "code-path check only; not a registered measurement; discarded",
+   "result": "0 faults, exact reconstruction, b mean .78 ms open / .98 ms busy"
+  }
+ ]
+}
