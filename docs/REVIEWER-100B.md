@@ -20,6 +20,15 @@ static check. 100 q/s is excluded below $30,000 by a conservation bound before a
 > `se e38-serve` processes on a generated fixture with identical replies; that is a correctness check, not a speed
 > claim. Check: `python3 scripts/reproduce_28j.py --check`; page: [reviewer/dispatch-replay.html](reviewer/dispatch-replay.html).
 
+> **28L review (2027-01-02, $0, [DECISION-REPORT-28L.md](../DECISION-REPORT-28L.md)).** The 28K replay advanced the
+> pacer at its ideal release. The real issuer commits at the ACK, so each backlogged grant also pays the measured
+> grant-to-ACK loop (.71–.77 ms mean on the laptop fixture; issuer CPU under 3%). Charged in the same replay, **50 q/s on
+> 46+8 still passes all 4,100 cells on the 32 KiB input (worst p99 .454 s)**. The original-input 50 q/s row (48/80 screen
+> cells, 1.29 s) and 70 q/s on 52+9 (56/80, 1.21 s) no longer pass; their 28K bands stand as ideal-dispatch simulations.
+> The FIFO fleets 52+10 and 46+9 were screen survivors, not confirmed minima; the live test counts 48,000 timed shard
+> responses. Corrections: [CORRECTIONS-28L.md](CORRECTIONS-28L.md); host readiness: [TARGET-HOST-READINESS-28L.md](TARGET-HOST-READINESS-28L.md).
+> Check: `python3 -B python/test_e28l.py && python3 -B python/e28l_summary.py --check`.
+
 > **What would disprove this estimate.** (1) A fully occupied target host (42 distinct shard copies on one NVMe
 > server) that reads more than 4.43 MB per shard request at the bottom layer (the 50 q/s row's static break-even;
 > job 3's 7.22 MB would exceed it). (2) A device whose service under bursts is no better than a fluid FIFO at 6 GB/s: then no advertised rate

@@ -1,0 +1,1275 @@
+{
+ "rows": {
+  "D32_50": {
+   "S_ns": 11141758,
+   "rate": 61.0,
+   "seeds": {
+    "78101": {
+     "raw_sha256_ok": true,
+     "open": {
+      "faults": {
+       "count": 0,
+       "ordinals": 0,
+       "order": 0,
+       "recurrence": 0,
+       "identity": 0
+      },
+      "reconstruct_mismatch": 0,
+      "correctness": {
+       "missing": 0,
+       "bad_or_duplicate": 0,
+       "errors": 0,
+       "rejected": 0,
+       "issuer_error": null,
+       "plan_ok": true,
+       "granted": 2100,
+       "unequal": 0
+      },
+      "valid": true,
+      "backlogged": 1756,
+      "timed": 2000,
+      "n": 2000,
+      "mean_ms": 0.6711248055,
+      "p50_ms": 0.585692,
+      "p95_ms": 1.446203,
+      "p99_ms": 1.887663,
+      "p999_ms": 2.455287,
+      "max_ms": 3.184324,
+      "longest_run_over_1ms": 7,
+      "o_mean_ms": 0.14918009650000003,
+      "h_mean_ms": 0.521944709,
+      "o_p99_ms": 0.66665,
+      "h_p99_ms": 1.473875,
+      "client": {
+       "enqueue_to_dispatch": {
+        "n": 2000,
+        "mean": 59.720573398,
+        "p50": 35.450767,
+        "p99": 329.929116,
+        "max": 380.771048
+       },
+       "dispatch_to_done": {
+        "n": 2000,
+        "mean": 0.846052549,
+        "p50": 0.805684,
+        "p99": 2.130957,
+        "max": 3.569454
+       },
+       "intended_to_dispatch": {
+        "n": 2000,
+        "mean": 60.588793117,
+        "p50": 36.462587,
+        "p99": 330.768567,
+        "max": 382.09096
+       },
+       "intended_to_done": {
+        "n": 2000,
+        "mean": 61.434845666,
+        "p50": 37.441402,
+        "p99": 332.087122,
+        "max": 383.612862
+       }
+      },
+      "cpu_fraction": 0.0192223692067553
+     },
+     "busy": {
+      "faults": {
+       "count": 0,
+       "ordinals": 0,
+       "order": 0,
+       "recurrence": 0,
+       "identity": 0
+      },
+      "reconstruct_mismatch": 0,
+      "correctness": {
+       "missing": 0,
+       "bad_or_duplicate": 0,
+       "errors": 0,
+       "rejected": 0,
+       "issuer_error": null,
+       "plan_ok": true,
+       "granted": 2100,
+       "unequal": 0
+      },
+      "valid": true,
+      "backlogged": 2000,
+      "timed": 2000,
+      "n": 2000,
+      "mean_ms": 0.8134238930000001,
+      "p50_ms": 0.735209,
+      "p95_ms": 1.724047,
+      "p99_ms": 2.234724,
+      "p999_ms": 2.790826,
+      "max_ms": 3.642367,
+      "longest_run_over_1ms": 29,
+      "o_mean_ms": 0.250014427,
+      "h_mean_ms": 0.563409466,
+      "o_p99_ms": 0.877548,
+      "h_p99_ms": 1.509776,
+      "ineligible_empty_queue": 0,
+      "backlog_ok": true,
+      "valid_timing_trace": true,
+      "util_upper": 0.7292660954729999,
+      "cpu_fraction": 0.0223068524000342,
+      "client": {
+       "grant_to_ack_write": {
+        "n": 2000,
+        "mean": 0.199812656,
+        "p50": 0.17845,
+        "p99": 0.611403,
+        "max": 2.90558
+       },
+       "dispatch_to_done": {
+        "n": 2000,
+        "mean": 0.827475956,
+        "p50": 0.787927,
+        "p99": 2.000566,
+        "max": 4.003054
+       },
+       "enqueue_to_dispatch": {
+        "n": 2000,
+        "mean": 382.28169573699995,
+        "p50": 383.415673,
+        "p99": 405.628518,
+        "max": 409.779149
+       }
+      }
+     }
+    },
+    "78102": {
+     "raw_sha256_ok": true,
+     "open": {
+      "faults": {
+       "count": 0,
+       "ordinals": 0,
+       "order": 0,
+       "recurrence": 0,
+       "identity": 0
+      },
+      "reconstruct_mismatch": 0,
+      "correctness": {
+       "missing": 0,
+       "bad_or_duplicate": 0,
+       "errors": 0,
+       "rejected": 0,
+       "issuer_error": null,
+       "plan_ok": true,
+       "granted": 2100,
+       "unequal": 0
+      },
+      "valid": true,
+      "backlogged": 1786,
+      "timed": 2000,
+      "n": 2000,
+      "mean_ms": 0.646333044,
+      "p50_ms": 0.585763,
+      "p95_ms": 1.421531,
+      "p99_ms": 1.791379,
+      "p999_ms": 2.303325,
+      "max_ms": 2.495813,
+      "longest_run_over_1ms": 7,
+      "o_mean_ms": 0.153148988,
+      "h_mean_ms": 0.493184056,
+      "o_p99_ms": 0.60154,
+      "h_p99_ms": 1.386138,
+      "client": {
+       "enqueue_to_dispatch": {
+        "n": 2000,
+        "mean": 50.682128109,
+        "p50": 36.883279,
+        "p99": 225.090956,
+        "max": 363.164165
+       },
+       "dispatch_to_done": {
+        "n": 2000,
+        "mean": 0.777313002,
+        "p50": 0.735782,
+        "p99": 1.907937,
+        "max": 2.877629
+       },
+       "intended_to_dispatch": {
+        "n": 2000,
+        "mean": 51.5272086375,
+        "p50": 37.932395,
+        "p99": 225.490849,
+        "max": 363.882071
+       },
+       "intended_to_done": {
+        "n": 2000,
+        "mean": 52.3045216395,
+        "p50": 38.863862,
+        "p99": 225.833185,
+        "max": 364.281383
+       }
+      },
+      "cpu_fraction": 0.017959985381973784
+     },
+     "busy": {
+      "faults": {
+       "count": 0,
+       "ordinals": 0,
+       "order": 0,
+       "recurrence": 0,
+       "identity": 0
+      },
+      "reconstruct_mismatch": 0,
+      "correctness": {
+       "missing": 0,
+       "bad_or_duplicate": 0,
+       "errors": 0,
+       "rejected": 0,
+       "issuer_error": null,
+       "plan_ok": true,
+       "granted": 2100,
+       "unequal": 0
+      },
+      "valid": true,
+      "backlogged": 2000,
+      "timed": 2000,
+      "n": 2000,
+      "mean_ms": 0.7403877845,
+      "p50_ms": 0.537799,
+      "p95_ms": 1.870201,
+      "p99_ms": 2.301125,
+      "p999_ms": 2.539799,
+      "max_ms": 5.742549,
+      "longest_run_over_1ms": 12,
+      "o_mean_ms": 0.15489039699999999,
+      "h_mean_ms": 0.5854973874999999,
+      "o_p99_ms": 0.74914,
+      "h_p99_ms": 1.736489,
+      "ineligible_empty_queue": 0,
+      "backlog_ok": true,
+      "valid_timing_trace": true,
+      "util_upper": 0.7248108928545,
+      "cpu_fraction": 0.022383041992139995,
+      "client": {
+       "grant_to_ack_write": {
+        "n": 2000,
+        "mean": 0.2065881695,
+        "p50": 0.127105,
+        "p99": 0.730527,
+        "max": 1.190244
+       },
+       "dispatch_to_done": {
+        "n": 2000,
+        "mean": 0.786947009,
+        "p50": 0.58893,
+        "p99": 2.163469,
+        "max": 3.4224
+       },
+       "enqueue_to_dispatch": {
+        "n": 2000,
+        "mean": 379.9662248445,
+        "p50": 379.995003,
+        "p99": 400.088101,
+        "max": 403.402497
+       }
+      }
+     }
+    },
+    "78103": {
+     "raw_sha256_ok": true,
+     "open": {
+      "faults": {
+       "count": 0,
+       "ordinals": 0,
+       "order": 0,
+       "recurrence": 0,
+       "identity": 0
+      },
+      "reconstruct_mismatch": 0,
+      "correctness": {
+       "missing": 0,
+       "bad_or_duplicate": 0,
+       "errors": 0,
+       "rejected": 0,
+       "issuer_error": null,
+       "plan_ok": true,
+       "granted": 2100,
+       "unequal": 0
+      },
+      "valid": true,
+      "backlogged": 1742,
+      "timed": 2000,
+      "n": 2000,
+      "mean_ms": 0.8080941930000001,
+      "p50_ms": 0.724086,
+      "p95_ms": 1.764969,
+      "p99_ms": 2.149947,
+      "p999_ms": 2.428791,
+      "max_ms": 3.317397,
+      "longest_run_over_1ms": 13,
+      "o_mean_ms": 0.219462764,
+      "h_mean_ms": 0.588631429,
+      "o_p99_ms": 0.811193,
+      "h_p99_ms": 1.517051,
+      "client": {
+       "enqueue_to_dispatch": {
+        "n": 2000,
+        "mean": 41.430817592,
+        "p50": 28.900872,
+        "p99": 190.116008,
+        "max": 249.125398
+       },
+       "dispatch_to_done": {
+        "n": 2000,
+        "mean": 0.879755769,
+        "p50": 0.860963,
+        "p99": 2.049965,
+        "max": 2.757799
+       },
+       "intended_to_dispatch": {
+        "n": 2000,
+        "mean": 42.3530808155,
+        "p50": 29.934746,
+        "p99": 191.420892,
+        "max": 249.989115
+       },
+       "intended_to_done": {
+        "n": 2000,
+        "mean": 43.2328365845,
+        "p50": 30.766646,
+        "p99": 193.031382,
+        "max": 250.976045
+       }
+      },
+      "cpu_fraction": 0.020254504628584268
+     },
+     "busy": {
+      "faults": {
+       "count": 0,
+       "ordinals": 0,
+       "order": 0,
+       "recurrence": 0,
+       "identity": 0
+      },
+      "reconstruct_mismatch": 0,
+      "correctness": {
+       "missing": 0,
+       "bad_or_duplicate": 0,
+       "errors": 0,
+       "rejected": 0,
+       "issuer_error": null,
+       "plan_ok": true,
+       "granted": 2100,
+       "unequal": 0
+      },
+      "valid": true,
+      "backlogged": 2000,
+      "timed": 2000,
+      "n": 2000,
+      "mean_ms": 0.767578937,
+      "p50_ms": 0.641806,
+      "p95_ms": 1.720942,
+      "p99_ms": 2.229528,
+      "p999_ms": 2.836209,
+      "max_ms": 3.161504,
+      "longest_run_over_1ms": 9,
+      "o_mean_ms": 0.1370826175,
+      "h_mean_ms": 0.6304963195,
+      "o_p99_ms": 0.831895,
+      "h_p99_ms": 1.685708,
+      "ineligible_empty_queue": 0,
+      "backlog_ok": true,
+      "valid_timing_trace": true,
+      "util_upper": 0.726469553157,
+      "cpu_fraction": 0.024284985980673746,
+      "client": {
+       "grant_to_ack_write": {
+        "n": 2000,
+        "mean": 0.223717412,
+        "p50": 0.158988,
+        "p99": 0.786676,
+        "max": 1.393022
+       },
+       "dispatch_to_done": {
+        "n": 2000,
+        "mean": 0.838954011,
+        "p50": 0.726384,
+        "p99": 2.208334,
+        "max": 3.029822
+       },
+       "enqueue_to_dispatch": {
+        "n": 2000,
+        "mean": 380.82343703550004,
+        "p50": 380.443175,
+        "p99": 397.755973,
+        "max": 399.516657
+       }
+      }
+     }
+    }
+   },
+   "open": {},
+   "valid_busy_captures": 3,
+   "blocked": false,
+   "worst_mean_ms": 0.8134238930000001,
+   "util_upper_max": 0.7292660954729999,
+   "row_rejected_util": false,
+   "combined": {
+    "n": 6000,
+    "mean_ms": 0.7737968715,
+    "p50_ms": 0.654014,
+    "p95_ms": 1.772266,
+    "p99_ms": 2.26651,
+    "p999_ms": 2.790826,
+    "max_ms": 5.742549,
+    "longest_run_over_1ms": 29,
+    "o_mean_ms": 0.1806624805,
+    "h_mean_ms": 0.593134391,
+    "o_p99_ms": 0.83651,
+    "h_p99_ms": 1.671105
+   },
+   "combined_mean_ns": 773796.8715
+  },
+  "A1_50": {
+   "S_ns": 13611053,
+   "rate": 61.0,
+   "seeds": {
+    "78101": {
+     "raw_sha256_ok": true,
+     "open": {
+      "faults": {
+       "count": 0,
+       "ordinals": 0,
+       "order": 0,
+       "recurrence": 0,
+       "identity": 0
+      },
+      "reconstruct_mismatch": 0,
+      "correctness": {
+       "missing": 0,
+       "bad_or_duplicate": 0,
+       "errors": 0,
+       "rejected": 0,
+       "issuer_error": null,
+       "plan_ok": true,
+       "granted": 2100,
+       "unequal": 0
+      },
+      "valid": true,
+      "backlogged": 1888,
+      "timed": 2000,
+      "n": 2000,
+      "mean_ms": 0.6700386575,
+      "p50_ms": 0.630599,
+      "p95_ms": 1.295969,
+      "p99_ms": 1.85395,
+      "p999_ms": 2.649514,
+      "max_ms": 2.831297,
+      "longest_run_over_1ms": 15,
+      "o_mean_ms": 0.171444065,
+      "h_mean_ms": 0.49859459250000004,
+      "o_p99_ms": 0.786745,
+      "h_p99_ms": 1.324944,
+      "client": {
+       "enqueue_to_dispatch": {
+        "n": 2000,
+        "mean": 173.112641336,
+        "p50": 102.127542,
+        "p99": 809.435198,
+        "max": 890.109664
+       },
+       "dispatch_to_done": {
+        "n": 2000,
+        "mean": 0.815333556,
+        "p50": 0.80561,
+        "p99": 1.951879,
+        "max": 3.039414
+       },
+       "intended_to_dispatch": {
+        "n": 2000,
+        "mean": 173.96059915299998,
+        "p50": 103.207353,
+        "p99": 810.37537,
+        "max": 891.109049
+       },
+       "intended_to_done": {
+        "n": 2000,
+        "mean": 174.775932709,
+        "p50": 104.148002,
+        "p99": 810.71756,
+        "max": 891.4206
+       }
+      },
+      "cpu_fraction": 0.017206863367215105
+     },
+     "busy": {
+      "faults": {
+       "count": 0,
+       "ordinals": 0,
+       "order": 0,
+       "recurrence": 0,
+       "identity": 0
+      },
+      "reconstruct_mismatch": 0,
+      "correctness": {
+       "missing": 0,
+       "bad_or_duplicate": 0,
+       "errors": 0,
+       "rejected": 0,
+       "issuer_error": null,
+       "plan_ok": true,
+       "granted": 2100,
+       "unequal": 0
+      },
+      "valid": true,
+      "backlogged": 2000,
+      "timed": 2000,
+      "n": 2000,
+      "mean_ms": 0.6436506595,
+      "p50_ms": 0.633237,
+      "p95_ms": 1.106712,
+      "p99_ms": 1.429647,
+      "p999_ms": 1.616405,
+      "max_ms": 1.778743,
+      "longest_run_over_1ms": 5,
+      "o_mean_ms": 0.174581847,
+      "h_mean_ms": 0.4690688125,
+      "o_p99_ms": 0.558827,
+      "h_p99_ms": 1.110147,
+      "ineligible_empty_queue": 0,
+      "backlog_ok": true,
+      "valid_timing_trace": true,
+      "util_upper": 0.8695369232295,
+      "cpu_fraction": 0.014698400388105983,
+      "client": {
+       "grant_to_ack_write": {
+        "n": 2000,
+        "mean": 0.1750735325,
+        "p50": 0.169574,
+        "p99": 0.529757,
+        "max": 0.886722
+       },
+       "dispatch_to_done": {
+        "n": 2000,
+        "mean": 0.7374206830000001,
+        "p50": 0.729147,
+        "p99": 1.471107,
+        "max": 2.038017
+       },
+       "enqueue_to_dispatch": {
+        "n": 2000,
+        "mean": 456.02821175900004,
+        "p50": 457.537891,
+        "p99": 463.798548,
+        "max": 464.830221
+       }
+      }
+     }
+    },
+    "78102": {
+     "raw_sha256_ok": true,
+     "open": {
+      "faults": {
+       "count": 0,
+       "ordinals": 0,
+       "order": 0,
+       "recurrence": 0,
+       "identity": 0
+      },
+      "reconstruct_mismatch": 0,
+      "correctness": {
+       "missing": 0,
+       "bad_or_duplicate": 0,
+       "errors": 0,
+       "rejected": 0,
+       "issuer_error": null,
+       "plan_ok": true,
+       "granted": 2100,
+       "unequal": 0
+      },
+      "valid": true,
+      "backlogged": 1916,
+      "timed": 2000,
+      "n": 2000,
+      "mean_ms": 0.708943785,
+      "p50_ms": 0.717691,
+      "p95_ms": 1.305238,
+      "p99_ms": 1.615286,
+      "p999_ms": 1.974467,
+      "max_ms": 2.539662,
+      "longest_run_over_1ms": 18,
+      "o_mean_ms": 0.1894741855,
+      "h_mean_ms": 0.5194695995,
+      "o_p99_ms": 0.659446,
+      "h_p99_ms": 1.135898,
+      "client": {
+       "enqueue_to_dispatch": {
+        "n": 2000,
+        "mean": 138.600388101,
+        "p50": 102.613829,
+        "p99": 614.483882,
+        "max": 726.962087
+       },
+       "dispatch_to_done": {
+        "n": 2000,
+        "mean": 0.851720915,
+        "p50": 0.915559,
+        "p99": 1.626387,
+        "max": 2.179752
+       },
+       "intended_to_dispatch": {
+        "n": 2000,
+        "mean": 139.445104387,
+        "p50": 103.471302,
+        "p99": 615.250516,
+        "max": 727.312024
+       },
+       "intended_to_done": {
+        "n": 2000,
+        "mean": 140.296825302,
+        "p50": 104.212991,
+        "p99": 616.441033,
+        "max": 728.50073
+       }
+      },
+      "cpu_fraction": 0.018052526860271055
+     },
+     "busy": {
+      "faults": {
+       "count": 0,
+       "ordinals": 0,
+       "order": 0,
+       "recurrence": 0,
+       "identity": 0
+      },
+      "reconstruct_mismatch": 0,
+      "correctness": {
+       "missing": 0,
+       "bad_or_duplicate": 0,
+       "errors": 0,
+       "rejected": 0,
+       "issuer_error": null,
+       "plan_ok": true,
+       "granted": 2100,
+       "unequal": 0
+      },
+      "valid": true,
+      "backlogged": 2000,
+      "timed": 2000,
+      "n": 2000,
+      "mean_ms": 0.8184635299999999,
+      "p50_ms": 0.831531,
+      "p95_ms": 1.497996,
+      "p99_ms": 1.747796,
+      "p999_ms": 1.965699,
+      "max_ms": 3.308316,
+      "longest_run_over_1ms": 30,
+      "o_mean_ms": 0.203441481,
+      "h_mean_ms": 0.615022049,
+      "o_p99_ms": 0.591213,
+      "h_p99_ms": 1.300832,
+      "ineligible_empty_queue": 0,
+      "backlog_ok": true,
+      "valid_timing_trace": true,
+      "util_upper": 0.8802005083300001,
+      "cpu_fraction": 0.01648885494735546,
+      "client": {
+       "grant_to_ack_write": {
+        "n": 2000,
+        "mean": 0.2066827485,
+        "p50": 0.212426,
+        "p99": 0.466567,
+        "max": 0.966669
+       },
+       "dispatch_to_done": {
+        "n": 2000,
+        "mean": 0.9404230375,
+        "p50": 0.996965,
+        "p99": 1.844604,
+        "max": 2.444018
+       },
+       "enqueue_to_dispatch": {
+        "n": 2000,
+        "mean": 461.4276683875,
+        "p50": 464.344258,
+        "p99": 478.894548,
+        "max": 480.480177
+       }
+      }
+     }
+    },
+    "78103": {
+     "raw_sha256_ok": true,
+     "open": {
+      "faults": {
+       "count": 0,
+       "ordinals": 0,
+       "order": 0,
+       "recurrence": 0,
+       "identity": 0
+      },
+      "reconstruct_mismatch": 0,
+      "correctness": {
+       "missing": 0,
+       "bad_or_duplicate": 0,
+       "errors": 0,
+       "rejected": 0,
+       "issuer_error": null,
+       "plan_ok": true,
+       "granted": 2100,
+       "unequal": 0
+      },
+      "valid": true,
+      "backlogged": 1908,
+      "timed": 2000,
+      "n": 2000,
+      "mean_ms": 0.8894440065,
+      "p50_ms": 0.721852,
+      "p95_ms": 2.004322,
+      "p99_ms": 2.386286,
+      "p999_ms": 2.868265,
+      "max_ms": 3.151949,
+      "longest_run_over_1ms": 9,
+      "o_mean_ms": 0.2223212785,
+      "h_mean_ms": 0.667122728,
+      "o_p99_ms": 0.84557,
+      "h_p99_ms": 1.797954,
+      "client": {
+       "enqueue_to_dispatch": {
+        "n": 2000,
+        "mean": 155.2364983065,
+        "p50": 111.905133,
+        "p99": 573.364881,
+        "max": 664.772682
+       },
+       "dispatch_to_done": {
+        "n": 2000,
+        "mean": 0.9718196255,
+        "p50": 0.87358,
+        "p99": 2.324482,
+        "max": 3.1399
+       },
+       "intended_to_dispatch": {
+        "n": 2000,
+        "mean": 156.1673238245,
+        "p50": 112.772364,
+        "p99": 574.030731,
+        "max": 664.91914
+       },
+       "intended_to_done": {
+        "n": 2000,
+        "mean": 157.13914345,
+        "p50": 113.752963,
+        "p99": 575.59957,
+        "max": 665.334173
+       }
+      },
+      "cpu_fraction": 0.025016682745193787
+     },
+     "busy": {
+      "faults": {
+       "count": 0,
+       "ordinals": 0,
+       "order": 0,
+       "recurrence": 0,
+       "identity": 0
+      },
+      "reconstruct_mismatch": 0,
+      "correctness": {
+       "missing": 0,
+       "bad_or_duplicate": 0,
+       "errors": 0,
+       "rejected": 0,
+       "issuer_error": null,
+       "plan_ok": true,
+       "granted": 2100,
+       "unequal": 0
+      },
+      "valid": true,
+      "backlogged": 2000,
+      "timed": 2000,
+      "n": 2000,
+      "mean_ms": 0.6771587960000001,
+      "p50_ms": 0.639094,
+      "p95_ms": 1.332866,
+      "p99_ms": 1.739279,
+      "p999_ms": 2.268133,
+      "max_ms": 2.496675,
+      "longest_run_over_1ms": 12,
+      "o_mean_ms": 0.1991085115,
+      "h_mean_ms": 0.47805028450000003,
+      "o_p99_ms": 0.604037,
+      "h_p99_ms": 1.236505,
+      "ineligible_empty_queue": 0,
+      "backlog_ok": true,
+      "valid_timing_trace": true,
+      "util_upper": 0.871580919556,
+      "cpu_fraction": 0.015304407399681355,
+      "client": {
+       "grant_to_ack_write": {
+        "n": 2000,
+        "mean": 0.1751450585,
+        "p50": 0.170455,
+        "p99": 0.567167,
+        "max": 0.982164
+       },
+       "dispatch_to_done": {
+        "n": 2000,
+        "mean": 0.7406266535,
+        "p50": 0.710493,
+        "p99": 1.7532,
+        "max": 2.527947
+       },
+       "enqueue_to_dispatch": {
+        "n": 2000,
+        "mean": 457.1946419395,
+        "p50": 459.909451,
+        "p99": 473.061857,
+        "max": 474.852204
+       }
+      }
+     }
+    }
+   },
+   "open": {},
+   "valid_busy_captures": 3,
+   "blocked": false,
+   "worst_mean_ms": 0.8184635299999999,
+   "util_upper_max": 0.8802005083300001,
+   "row_rejected_util": false,
+   "combined": {
+    "n": 6000,
+    "mean_ms": 0.7130909951666666,
+    "p50_ms": 0.698181,
+    "p95_ms": 1.375478,
+    "p99_ms": 1.692534,
+    "p999_ms": 2.208367,
+    "max_ms": 3.308316,
+    "longest_run_over_1ms": 30,
+    "o_mean_ms": 0.19237727983333333,
+    "h_mean_ms": 0.5207137153333333,
+    "o_p99_ms": 0.591213,
+    "h_p99_ms": 1.235424
+   },
+   "combined_mean_ns": 713090.9951666667
+  },
+  "D32_70": {
+   "S_ns": 9875697,
+   "rate": 85.0,
+   "seeds": {
+    "78101": {
+     "raw_sha256_ok": true,
+     "open": {
+      "faults": {
+       "count": 0,
+       "ordinals": 0,
+       "order": 0,
+       "recurrence": 0,
+       "identity": 0
+      },
+      "reconstruct_mismatch": 0,
+      "correctness": {
+       "missing": 0,
+       "bad_or_duplicate": 0,
+       "errors": 0,
+       "rejected": 0,
+       "issuer_error": null,
+       "plan_ok": true,
+       "granted": 2100,
+       "unequal": 0
+      },
+      "valid": true,
+      "backlogged": 1900,
+      "timed": 2000,
+      "n": 2000,
+      "mean_ms": 0.5799732335,
+      "p50_ms": 0.566967,
+      "p95_ms": 1.004284,
+      "p99_ms": 1.293377,
+      "p999_ms": 1.770179,
+      "max_ms": 1.892445,
+      "longest_run_over_1ms": 3,
+      "o_mean_ms": 0.1481980255,
+      "h_mean_ms": 0.43177520799999997,
+      "o_p99_ms": 0.618184,
+      "h_p99_ms": 0.964413,
+      "client": {
+       "enqueue_to_dispatch": {
+        "n": 2000,
+        "mean": 130.3271995425,
+        "p50": 81.480055,
+        "p99": 606.44882,
+        "max": 686.05509
+       },
+       "dispatch_to_done": {
+        "n": 2000,
+        "mean": 0.722696834,
+        "p50": 0.710747,
+        "p99": 1.443538,
+        "max": 2.167941
+       },
+       "intended_to_dispatch": {
+        "n": 2000,
+        "mean": 131.104822685,
+        "p50": 81.807077,
+        "p99": 607.127532,
+        "max": 686.255949
+       },
+       "intended_to_done": {
+        "n": 2000,
+        "mean": 131.827519519,
+        "p50": 82.629511,
+        "p99": 607.749205,
+        "max": 686.894914
+       }
+      },
+      "cpu_fraction": 0.021471070213808514
+     },
+     "busy": {
+      "faults": {
+       "count": 0,
+       "ordinals": 0,
+       "order": 0,
+       "recurrence": 0,
+       "identity": 0
+      },
+      "reconstruct_mismatch": 0,
+      "correctness": {
+       "missing": 0,
+       "bad_or_duplicate": 0,
+       "errors": 0,
+       "rejected": 0,
+       "issuer_error": null,
+       "plan_ok": true,
+       "granted": 2100,
+       "unequal": 0
+      },
+      "valid": true,
+      "backlogged": 2000,
+      "timed": 2000,
+      "n": 2000,
+      "mean_ms": 0.6806066685,
+      "p50_ms": 0.644905,
+      "p95_ms": 1.153014,
+      "p99_ms": 1.432642,
+      "p999_ms": 1.663627,
+      "max_ms": 1.736643,
+      "longest_run_over_1ms": 8,
+      "o_mean_ms": 0.2312615705,
+      "h_mean_ms": 0.449345098,
+      "o_p99_ms": 0.619053,
+      "h_p99_ms": 1.077187,
+      "ineligible_empty_queue": 0,
+      "backlog_ok": true,
+      "valid_timing_trace": true,
+      "util_upper": 0.8972858118225,
+      "cpu_fraction": 0.018017404199617382,
+      "client": {
+       "grant_to_ack_write": {
+        "n": 2000,
+        "mean": 0.16740320449999999,
+        "p50": 0.151693,
+        "p99": 0.664584,
+        "max": 0.882619
+       },
+       "dispatch_to_done": {
+        "n": 2000,
+        "mean": 0.7054867325,
+        "p50": 0.662557,
+        "p99": 1.440749,
+        "max": 1.848553
+       },
+       "enqueue_to_dispatch": {
+        "n": 2000,
+        "mean": 337.73984868549996,
+        "p50": 338.078645,
+        "p99": 345.940128,
+        "max": 346.499113
+       }
+      }
+     }
+    },
+    "78102": {
+     "raw_sha256_ok": true,
+     "open": {
+      "faults": {
+       "count": 0,
+       "ordinals": 0,
+       "order": 0,
+       "recurrence": 0,
+       "identity": 0
+      },
+      "reconstruct_mismatch": 0,
+      "correctness": {
+       "missing": 0,
+       "bad_or_duplicate": 0,
+       "errors": 0,
+       "rejected": 0,
+       "issuer_error": null,
+       "plan_ok": true,
+       "granted": 2100,
+       "unequal": 0
+      },
+      "valid": true,
+      "backlogged": 1913,
+      "timed": 2000,
+      "n": 2000,
+      "mean_ms": 0.4967193835,
+      "p50_ms": 0.463079,
+      "p95_ms": 0.898721,
+      "p99_ms": 1.132036,
+      "p999_ms": 1.447583,
+      "max_ms": 1.642164,
+      "longest_run_over_1ms": 2,
+      "o_mean_ms": 0.1535667825,
+      "h_mean_ms": 0.343152601,
+      "o_p99_ms": 0.630811,
+      "h_p99_ms": 0.801354,
+      "client": {
+       "enqueue_to_dispatch": {
+        "n": 2000,
+        "mean": 103.82815035,
+        "p50": 77.129176,
+        "p99": 483.972039,
+        "max": 566.543198
+       },
+       "dispatch_to_done": {
+        "n": 2000,
+        "mean": 0.534027227,
+        "p50": 0.461412,
+        "p99": 1.184968,
+        "max": 1.524199
+       },
+       "intended_to_dispatch": {
+        "n": 2000,
+        "mean": 104.57186605300001,
+        "p50": 77.844178,
+        "p99": 484.054815,
+        "max": 567.14954
+       },
+       "intended_to_done": {
+        "n": 2000,
+        "mean": 105.10589328,
+        "p50": 78.457217,
+        "p99": 484.904495,
+        "max": 568.38957
+       }
+      },
+      "cpu_fraction": 0.018134892374577286
+     },
+     "busy": {
+      "faults": {
+       "count": 0,
+       "ordinals": 0,
+       "order": 0,
+       "recurrence": 0,
+       "identity": 0
+      },
+      "reconstruct_mismatch": 0,
+      "correctness": {
+       "missing": 0,
+       "bad_or_duplicate": 0,
+       "errors": 0,
+       "rejected": 0,
+       "issuer_error": null,
+       "plan_ok": true,
+       "granted": 2100,
+       "unequal": 0
+      },
+      "valid": true,
+      "backlogged": 2000,
+      "timed": 2000,
+      "n": 2000,
+      "mean_ms": 0.6821738245,
+      "p50_ms": 0.565747,
+      "p95_ms": 1.535235,
+      "p99_ms": 1.886691,
+      "p999_ms": 2.182459,
+      "max_ms": 2.450862,
+      "longest_run_over_1ms": 5,
+      "o_mean_ms": 0.088533095,
+      "h_mean_ms": 0.5936407295,
+      "o_p99_ms": 0.44356,
+      "h_p99_ms": 1.591592,
+      "ineligible_empty_queue": 0,
+      "backlog_ok": true,
+      "valid_timing_trace": true,
+      "util_upper": 0.8974190200825,
+      "cpu_fraction": 0.025667229822219285,
+      "client": {
+       "grant_to_ack_write": {
+        "n": 2000,
+        "mean": 0.2187142865,
+        "p50": 0.164749,
+        "p99": 0.652311,
+        "max": 1.38461
+       },
+       "dispatch_to_done": {
+        "n": 2000,
+        "mean": 0.880685767,
+        "p50": 0.786606,
+        "p99": 2.22602,
+        "max": 2.723327
+       },
+       "enqueue_to_dispatch": {
+        "n": 2000,
+        "mean": 337.58642108649997,
+        "p50": 337.070094,
+        "p99": 347.489893,
+        "max": 348.830007
+       }
+      }
+     }
+    },
+    "78103": {
+     "raw_sha256_ok": true,
+     "open": {
+      "faults": {
+       "count": 0,
+       "ordinals": 0,
+       "order": 0,
+       "recurrence": 0,
+       "identity": 0
+      },
+      "reconstruct_mismatch": 0,
+      "correctness": {
+       "missing": 0,
+       "bad_or_duplicate": 0,
+       "errors": 0,
+       "rejected": 0,
+       "issuer_error": null,
+       "plan_ok": true,
+       "granted": 2100,
+       "unequal": 0
+      },
+      "valid": true,
+      "backlogged": 1928,
+      "timed": 2000,
+      "n": 2000,
+      "mean_ms": 0.8520742095,
+      "p50_ms": 0.726096,
+      "p95_ms": 1.897137,
+      "p99_ms": 2.271244,
+      "p999_ms": 2.529775,
+      "max_ms": 2.973522,
+      "longest_run_over_1ms": 6,
+      "o_mean_ms": 0.23243976149999998,
+      "h_mean_ms": 0.619634448,
+      "o_p99_ms": 0.876601,
+      "h_p99_ms": 1.606777,
+      "client": {
+       "enqueue_to_dispatch": {
+        "n": 2000,
+        "mean": 150.0509651,
+        "p50": 97.168185,
+        "p99": 574.530392,
+        "max": 633.095534
+       },
+       "dispatch_to_done": {
+        "n": 2000,
+        "mean": 0.897729685,
+        "p50": 0.848451,
+        "p99": 2.105801,
+        "max": 3.196993
+       },
+       "intended_to_dispatch": {
+        "n": 2000,
+        "mean": 150.92522133199998,
+        "p50": 98.130098,
+        "p99": 575.668048,
+        "max": 634.363413
+       },
+       "intended_to_done": {
+        "n": 2000,
+        "mean": 151.822951017,
+        "p50": 99.142835,
+        "p99": 576.850664,
+        "max": 635.101736
+       }
+      },
+      "cpu_fraction": 0.030423087509220924
+     },
+     "busy": {
+      "faults": {
+       "count": 0,
+       "ordinals": 0,
+       "order": 0,
+       "recurrence": 0,
+       "identity": 0
+      },
+      "reconstruct_mismatch": 0,
+      "correctness": {
+       "missing": 0,
+       "bad_or_duplicate": 0,
+       "errors": 0,
+       "rejected": 0,
+       "issuer_error": null,
+       "plan_ok": true,
+       "granted": 2100,
+       "unequal": 0
+      },
+      "valid": true,
+      "backlogged": 2000,
+      "timed": 2000,
+      "n": 2000,
+      "mean_ms": 0.780031211,
+      "p50_ms": 0.725953,
+      "p95_ms": 1.661266,
+      "p99_ms": 2.096083,
+      "p999_ms": 2.722066,
+      "max_ms": 3.28521,
+      "longest_run_over_1ms": 8,
+      "o_mean_ms": 0.196936668,
+      "h_mean_ms": 0.583094543,
+      "o_p99_ms": 0.723466,
+      "h_p99_ms": 1.527231,
+      "ineligible_empty_queue": 0,
+      "backlog_ok": true,
+      "valid_timing_trace": true,
+      "util_upper": 0.9057368979349999,
+      "cpu_fraction": 0.024086960988345032,
+      "client": {
+       "grant_to_ack_write": {
+        "n": 2000,
+        "mean": 0.20104349999999999,
+        "p50": 0.192561,
+        "p99": 0.589629,
+        "max": 1.067954
+       },
+       "dispatch_to_done": {
+        "n": 2000,
+        "mean": 0.860262078,
+        "p50": 0.878137,
+        "p99": 1.959373,
+        "max": 2.997657
+       },
+       "enqueue_to_dispatch": {
+        "n": 2000,
+        "mean": 340.730255361,
+        "p50": 342.268985,
+        "p99": 351.231421,
+        "max": 353.161556
+       }
+      }
+     }
+    }
+   },
+   "open": {},
+   "valid_busy_captures": 3,
+   "blocked": false,
+   "worst_mean_ms": 0.780031211,
+   "util_upper_max": 0.9057368979349999,
+   "row_rejected_util": false,
+   "combined": {
+    "n": 6000,
+    "mean_ms": 0.7142705680000001,
+    "p50_ms": 0.645942,
+    "p95_ms": 1.484846,
+    "p99_ms": 1.90989,
+    "p999_ms": 2.387966,
+    "max_ms": 3.28521,
+    "longest_run_over_1ms": 8,
+    "o_mean_ms": 0.17224377783333333,
+    "h_mean_ms": 0.5420267901666667,
+    "o_p99_ms": 0.634153,
+    "h_p99_ms": 1.517584
+   },
+   "combined_mean_ns": 714270.568
+  }
+ },
+ "invalid_captures": 0,
+ "deltas_sha256": "550c26fde4fc9c3c90075a91d7e1f1d9c84e5bc4a4c30d5e5fbc9fd956d43b5a"
+}

@@ -1,0 +1,326 @@
+{
+ "note": "sanitized copy of the private append-only run log: each run's start and end UTC and the sha256 of the sources it ran with, hashed before its first output; commands and private paths removed",
+ "binaries": {
+  "e73_kernel": "bfec1c571255ed928a066e800e0d495df474bd18354ce28ce05ff47881ec1cbe",
+  "e77_dispatch": "206d339a1c044861f6cce11de6801583882216972a0c07ea095f975474a3daa4",
+  "e75_gate": "3793b622cdea9aaca6db14636c02e7d4b428f491cb3c4df2eff0cf9a3904b67a",
+  "se": "2cf2a151ac9412cbce5680f1e72dbb343f2344842db39cea4ce2403092bea32c"
+ },
+ "runs": [
+  {
+   "utc": "2027-01-02T03:08:34Z",
+   "name": "live-D32_50-78101",
+   "sources": {
+    "crates/se/src/admission.rs": "ac26b12e9ed32048878750fec59cf844a034a86a13707bebc2a874fd7e67779a",
+    "python/e73_replay.py": "f2c7849a92b338185f66fa531f874c206719351f24665752a510eb074446fdca",
+    "python/e74_fifo.py": "9cc4ee3cd76b83487f55f87c241bc805a799fa7f390e42c5bd32c455456f1d1b",
+    "python/e75_gate.py": "45d8103727e33e1b1f0350135606f5e4ff2a6ab066cdc1d78354e0afff9276a2",
+    "python/e76_grid.py": "baf41264a0461216c45736a6699350909c27f2aa3d455eb53033bbebc6dcbba7",
+    "python/e76_replay.py": "8a6b21cd52413456433110b9e49d85a33a70bbc6c2f120fd356fc6ee44c76963",
+    "python/e76_sens.py": "87b8d24b68f4a9f7ddac8e93ec303cbe45fc778163f0f271d7ae75df73bcc2f5",
+    "python/e77_live.py": "473fe3fb352c6f79632f27cf679604feb7b1edfba9e6b24dc561ef7e801cba2e",
+    "python/e78_ack.py": "4cae8e84babcebcab525904973ce88ab9dd3d70da318918d4771fd44cf0a49ba",
+    "python/test_e28l.py": "1020729e655ca9c666538b7e9fb61cc487544b130751ecd5a9da44566bd4dc22",
+    "scripts/e73_kernel.rs": "3aaa20e92b70192cb1b0d7f5037b55ecc9e25160f0d57689001d284488fe0ec7",
+    "scripts/e75_gate.rs": "ffcebb7ec97be78b2a8a2964254d413667273a4bb1d51d3f88d5322985d73b11",
+    "scripts/e76_kernel.rs": "e56a15f55c0c9dc0064b453465d4346baac4300b18792b83edfd00af03c3cd10",
+    "scripts/e77_dispatch.rs": "528978a695f8c35c0ac280e40e6eb7eaee49971857b295512f233dad90f98963"
+   },
+   "end_utc": "2027-01-02T03:10:10Z"
+  },
+  {
+   "utc": "2027-01-02T03:10:10Z",
+   "name": "live-A1_50-78101",
+   "sources": {
+    "crates/se/src/admission.rs": "ac26b12e9ed32048878750fec59cf844a034a86a13707bebc2a874fd7e67779a",
+    "python/e73_replay.py": "f2c7849a92b338185f66fa531f874c206719351f24665752a510eb074446fdca",
+    "python/e74_fifo.py": "9cc4ee3cd76b83487f55f87c241bc805a799fa7f390e42c5bd32c455456f1d1b",
+    "python/e75_gate.py": "45d8103727e33e1b1f0350135606f5e4ff2a6ab066cdc1d78354e0afff9276a2",
+    "python/e76_grid.py": "baf41264a0461216c45736a6699350909c27f2aa3d455eb53033bbebc6dcbba7",
+    "python/e76_replay.py": "8a6b21cd52413456433110b9e49d85a33a70bbc6c2f120fd356fc6ee44c76963",
+    "python/e76_sens.py": "87b8d24b68f4a9f7ddac8e93ec303cbe45fc778163f0f271d7ae75df73bcc2f5",
+    "python/e77_live.py": "473fe3fb352c6f79632f27cf679604feb7b1edfba9e6b24dc561ef7e801cba2e",
+    "python/e78_ack.py": "4cae8e84babcebcab525904973ce88ab9dd3d70da318918d4771fd44cf0a49ba",
+    "python/test_e28l.py": "1020729e655ca9c666538b7e9fb61cc487544b130751ecd5a9da44566bd4dc22",
+    "scripts/e73_kernel.rs": "3aaa20e92b70192cb1b0d7f5037b55ecc9e25160f0d57689001d284488fe0ec7",
+    "scripts/e75_gate.rs": "ffcebb7ec97be78b2a8a2964254d413667273a4bb1d51d3f88d5322985d73b11",
+    "scripts/e76_kernel.rs": "e56a15f55c0c9dc0064b453465d4346baac4300b18792b83edfd00af03c3cd10",
+    "scripts/e77_dispatch.rs": "528978a695f8c35c0ac280e40e6eb7eaee49971857b295512f233dad90f98963"
+   },
+   "end_utc": "2027-01-02T03:11:51Z"
+  },
+  {
+   "utc": "2027-01-02T03:11:51Z",
+   "name": "live-D32_70-78101",
+   "sources": {
+    "crates/se/src/admission.rs": "ac26b12e9ed32048878750fec59cf844a034a86a13707bebc2a874fd7e67779a",
+    "python/e73_replay.py": "f2c7849a92b338185f66fa531f874c206719351f24665752a510eb074446fdca",
+    "python/e74_fifo.py": "9cc4ee3cd76b83487f55f87c241bc805a799fa7f390e42c5bd32c455456f1d1b",
+    "python/e75_gate.py": "45d8103727e33e1b1f0350135606f5e4ff2a6ab066cdc1d78354e0afff9276a2",
+    "python/e76_grid.py": "baf41264a0461216c45736a6699350909c27f2aa3d455eb53033bbebc6dcbba7",
+    "python/e76_replay.py": "8a6b21cd52413456433110b9e49d85a33a70bbc6c2f120fd356fc6ee44c76963",
+    "python/e76_sens.py": "87b8d24b68f4a9f7ddac8e93ec303cbe45fc778163f0f271d7ae75df73bcc2f5",
+    "python/e77_live.py": "473fe3fb352c6f79632f27cf679604feb7b1edfba9e6b24dc561ef7e801cba2e",
+    "python/e78_ack.py": "4cae8e84babcebcab525904973ce88ab9dd3d70da318918d4771fd44cf0a49ba",
+    "python/test_e28l.py": "1020729e655ca9c666538b7e9fb61cc487544b130751ecd5a9da44566bd4dc22",
+    "scripts/e73_kernel.rs": "3aaa20e92b70192cb1b0d7f5037b55ecc9e25160f0d57689001d284488fe0ec7",
+    "scripts/e75_gate.rs": "ffcebb7ec97be78b2a8a2964254d413667273a4bb1d51d3f88d5322985d73b11",
+    "scripts/e76_kernel.rs": "e56a15f55c0c9dc0064b453465d4346baac4300b18792b83edfd00af03c3cd10",
+    "scripts/e77_dispatch.rs": "528978a695f8c35c0ac280e40e6eb7eaee49971857b295512f233dad90f98963"
+   },
+   "end_utc": "2027-01-02T03:13:05Z"
+  },
+  {
+   "utc": "2027-01-02T03:13:05Z",
+   "name": "live-A1_50-78102",
+   "sources": {
+    "crates/se/src/admission.rs": "ac26b12e9ed32048878750fec59cf844a034a86a13707bebc2a874fd7e67779a",
+    "python/e73_replay.py": "f2c7849a92b338185f66fa531f874c206719351f24665752a510eb074446fdca",
+    "python/e74_fifo.py": "9cc4ee3cd76b83487f55f87c241bc805a799fa7f390e42c5bd32c455456f1d1b",
+    "python/e75_gate.py": "45d8103727e33e1b1f0350135606f5e4ff2a6ab066cdc1d78354e0afff9276a2",
+    "python/e76_grid.py": "baf41264a0461216c45736a6699350909c27f2aa3d455eb53033bbebc6dcbba7",
+    "python/e76_replay.py": "8a6b21cd52413456433110b9e49d85a33a70bbc6c2f120fd356fc6ee44c76963",
+    "python/e76_sens.py": "87b8d24b68f4a9f7ddac8e93ec303cbe45fc778163f0f271d7ae75df73bcc2f5",
+    "python/e77_live.py": "473fe3fb352c6f79632f27cf679604feb7b1edfba9e6b24dc561ef7e801cba2e",
+    "python/e78_ack.py": "4cae8e84babcebcab525904973ce88ab9dd3d70da318918d4771fd44cf0a49ba",
+    "python/test_e28l.py": "1020729e655ca9c666538b7e9fb61cc487544b130751ecd5a9da44566bd4dc22",
+    "scripts/e73_kernel.rs": "3aaa20e92b70192cb1b0d7f5037b55ecc9e25160f0d57689001d284488fe0ec7",
+    "scripts/e75_gate.rs": "ffcebb7ec97be78b2a8a2964254d413667273a4bb1d51d3f88d5322985d73b11",
+    "scripts/e76_kernel.rs": "e56a15f55c0c9dc0064b453465d4346baac4300b18792b83edfd00af03c3cd10",
+    "scripts/e77_dispatch.rs": "528978a695f8c35c0ac280e40e6eb7eaee49971857b295512f233dad90f98963"
+   },
+   "end_utc": "2027-01-02T03:14:44Z"
+  },
+  {
+   "utc": "2027-01-02T03:14:44Z",
+   "name": "live-D32_70-78102",
+   "sources": {
+    "crates/se/src/admission.rs": "ac26b12e9ed32048878750fec59cf844a034a86a13707bebc2a874fd7e67779a",
+    "python/e73_replay.py": "f2c7849a92b338185f66fa531f874c206719351f24665752a510eb074446fdca",
+    "python/e74_fifo.py": "9cc4ee3cd76b83487f55f87c241bc805a799fa7f390e42c5bd32c455456f1d1b",
+    "python/e75_gate.py": "45d8103727e33e1b1f0350135606f5e4ff2a6ab066cdc1d78354e0afff9276a2",
+    "python/e76_grid.py": "baf41264a0461216c45736a6699350909c27f2aa3d455eb53033bbebc6dcbba7",
+    "python/e76_replay.py": "8a6b21cd52413456433110b9e49d85a33a70bbc6c2f120fd356fc6ee44c76963",
+    "python/e76_sens.py": "87b8d24b68f4a9f7ddac8e93ec303cbe45fc778163f0f271d7ae75df73bcc2f5",
+    "python/e77_live.py": "473fe3fb352c6f79632f27cf679604feb7b1edfba9e6b24dc561ef7e801cba2e",
+    "python/e78_ack.py": "4cae8e84babcebcab525904973ce88ab9dd3d70da318918d4771fd44cf0a49ba",
+    "python/test_e28l.py": "1020729e655ca9c666538b7e9fb61cc487544b130751ecd5a9da44566bd4dc22",
+    "scripts/e73_kernel.rs": "3aaa20e92b70192cb1b0d7f5037b55ecc9e25160f0d57689001d284488fe0ec7",
+    "scripts/e75_gate.rs": "ffcebb7ec97be78b2a8a2964254d413667273a4bb1d51d3f88d5322985d73b11",
+    "scripts/e76_kernel.rs": "e56a15f55c0c9dc0064b453465d4346baac4300b18792b83edfd00af03c3cd10",
+    "scripts/e77_dispatch.rs": "528978a695f8c35c0ac280e40e6eb7eaee49971857b295512f233dad90f98963"
+   },
+   "end_utc": "2027-01-02T03:15:56Z"
+  },
+  {
+   "utc": "2027-01-02T03:15:56Z",
+   "name": "live-D32_50-78102",
+   "sources": {
+    "crates/se/src/admission.rs": "ac26b12e9ed32048878750fec59cf844a034a86a13707bebc2a874fd7e67779a",
+    "python/e73_replay.py": "f2c7849a92b338185f66fa531f874c206719351f24665752a510eb074446fdca",
+    "python/e74_fifo.py": "9cc4ee3cd76b83487f55f87c241bc805a799fa7f390e42c5bd32c455456f1d1b",
+    "python/e75_gate.py": "45d8103727e33e1b1f0350135606f5e4ff2a6ab066cdc1d78354e0afff9276a2",
+    "python/e76_grid.py": "baf41264a0461216c45736a6699350909c27f2aa3d455eb53033bbebc6dcbba7",
+    "python/e76_replay.py": "8a6b21cd52413456433110b9e49d85a33a70bbc6c2f120fd356fc6ee44c76963",
+    "python/e76_sens.py": "87b8d24b68f4a9f7ddac8e93ec303cbe45fc778163f0f271d7ae75df73bcc2f5",
+    "python/e77_live.py": "473fe3fb352c6f79632f27cf679604feb7b1edfba9e6b24dc561ef7e801cba2e",
+    "python/e78_ack.py": "4cae8e84babcebcab525904973ce88ab9dd3d70da318918d4771fd44cf0a49ba",
+    "python/test_e28l.py": "1020729e655ca9c666538b7e9fb61cc487544b130751ecd5a9da44566bd4dc22",
+    "scripts/e73_kernel.rs": "3aaa20e92b70192cb1b0d7f5037b55ecc9e25160f0d57689001d284488fe0ec7",
+    "scripts/e75_gate.rs": "ffcebb7ec97be78b2a8a2964254d413667273a4bb1d51d3f88d5322985d73b11",
+    "scripts/e76_kernel.rs": "e56a15f55c0c9dc0064b453465d4346baac4300b18792b83edfd00af03c3cd10",
+    "scripts/e77_dispatch.rs": "528978a695f8c35c0ac280e40e6eb7eaee49971857b295512f233dad90f98963"
+   },
+   "end_utc": "2027-01-02T03:17:30Z"
+  },
+  {
+   "utc": "2027-01-02T03:17:30Z",
+   "name": "live-D32_70-78103",
+   "sources": {
+    "crates/se/src/admission.rs": "ac26b12e9ed32048878750fec59cf844a034a86a13707bebc2a874fd7e67779a",
+    "python/e73_replay.py": "f2c7849a92b338185f66fa531f874c206719351f24665752a510eb074446fdca",
+    "python/e74_fifo.py": "9cc4ee3cd76b83487f55f87c241bc805a799fa7f390e42c5bd32c455456f1d1b",
+    "python/e75_gate.py": "45d8103727e33e1b1f0350135606f5e4ff2a6ab066cdc1d78354e0afff9276a2",
+    "python/e76_grid.py": "baf41264a0461216c45736a6699350909c27f2aa3d455eb53033bbebc6dcbba7",
+    "python/e76_replay.py": "8a6b21cd52413456433110b9e49d85a33a70bbc6c2f120fd356fc6ee44c76963",
+    "python/e76_sens.py": "87b8d24b68f4a9f7ddac8e93ec303cbe45fc778163f0f271d7ae75df73bcc2f5",
+    "python/e77_live.py": "473fe3fb352c6f79632f27cf679604feb7b1edfba9e6b24dc561ef7e801cba2e",
+    "python/e78_ack.py": "4cae8e84babcebcab525904973ce88ab9dd3d70da318918d4771fd44cf0a49ba",
+    "python/test_e28l.py": "1020729e655ca9c666538b7e9fb61cc487544b130751ecd5a9da44566bd4dc22",
+    "scripts/e73_kernel.rs": "3aaa20e92b70192cb1b0d7f5037b55ecc9e25160f0d57689001d284488fe0ec7",
+    "scripts/e75_gate.rs": "ffcebb7ec97be78b2a8a2964254d413667273a4bb1d51d3f88d5322985d73b11",
+    "scripts/e76_kernel.rs": "e56a15f55c0c9dc0064b453465d4346baac4300b18792b83edfd00af03c3cd10",
+    "scripts/e77_dispatch.rs": "528978a695f8c35c0ac280e40e6eb7eaee49971857b295512f233dad90f98963"
+   },
+   "end_utc": "2027-01-02T03:18:44Z"
+  },
+  {
+   "utc": "2027-01-02T03:18:44Z",
+   "name": "live-D32_50-78103",
+   "sources": {
+    "crates/se/src/admission.rs": "ac26b12e9ed32048878750fec59cf844a034a86a13707bebc2a874fd7e67779a",
+    "python/e73_replay.py": "f2c7849a92b338185f66fa531f874c206719351f24665752a510eb074446fdca",
+    "python/e74_fifo.py": "9cc4ee3cd76b83487f55f87c241bc805a799fa7f390e42c5bd32c455456f1d1b",
+    "python/e75_gate.py": "45d8103727e33e1b1f0350135606f5e4ff2a6ab066cdc1d78354e0afff9276a2",
+    "python/e76_grid.py": "baf41264a0461216c45736a6699350909c27f2aa3d455eb53033bbebc6dcbba7",
+    "python/e76_replay.py": "8a6b21cd52413456433110b9e49d85a33a70bbc6c2f120fd356fc6ee44c76963",
+    "python/e76_sens.py": "87b8d24b68f4a9f7ddac8e93ec303cbe45fc778163f0f271d7ae75df73bcc2f5",
+    "python/e77_live.py": "473fe3fb352c6f79632f27cf679604feb7b1edfba9e6b24dc561ef7e801cba2e",
+    "python/e78_ack.py": "4cae8e84babcebcab525904973ce88ab9dd3d70da318918d4771fd44cf0a49ba",
+    "python/test_e28l.py": "1020729e655ca9c666538b7e9fb61cc487544b130751ecd5a9da44566bd4dc22",
+    "scripts/e73_kernel.rs": "3aaa20e92b70192cb1b0d7f5037b55ecc9e25160f0d57689001d284488fe0ec7",
+    "scripts/e75_gate.rs": "ffcebb7ec97be78b2a8a2964254d413667273a4bb1d51d3f88d5322985d73b11",
+    "scripts/e76_kernel.rs": "e56a15f55c0c9dc0064b453465d4346baac4300b18792b83edfd00af03c3cd10",
+    "scripts/e77_dispatch.rs": "528978a695f8c35c0ac280e40e6eb7eaee49971857b295512f233dad90f98963"
+   },
+   "end_utc": "2027-01-02T03:20:21Z"
+  },
+  {
+   "utc": "2027-01-02T03:20:21Z",
+   "name": "live-A1_50-78103",
+   "sources": {
+    "crates/se/src/admission.rs": "ac26b12e9ed32048878750fec59cf844a034a86a13707bebc2a874fd7e67779a",
+    "python/e73_replay.py": "f2c7849a92b338185f66fa531f874c206719351f24665752a510eb074446fdca",
+    "python/e74_fifo.py": "9cc4ee3cd76b83487f55f87c241bc805a799fa7f390e42c5bd32c455456f1d1b",
+    "python/e75_gate.py": "45d8103727e33e1b1f0350135606f5e4ff2a6ab066cdc1d78354e0afff9276a2",
+    "python/e76_grid.py": "baf41264a0461216c45736a6699350909c27f2aa3d455eb53033bbebc6dcbba7",
+    "python/e76_replay.py": "8a6b21cd52413456433110b9e49d85a33a70bbc6c2f120fd356fc6ee44c76963",
+    "python/e76_sens.py": "87b8d24b68f4a9f7ddac8e93ec303cbe45fc778163f0f271d7ae75df73bcc2f5",
+    "python/e77_live.py": "473fe3fb352c6f79632f27cf679604feb7b1edfba9e6b24dc561ef7e801cba2e",
+    "python/e78_ack.py": "4cae8e84babcebcab525904973ce88ab9dd3d70da318918d4771fd44cf0a49ba",
+    "python/test_e28l.py": "1020729e655ca9c666538b7e9fb61cc487544b130751ecd5a9da44566bd4dc22",
+    "scripts/e73_kernel.rs": "3aaa20e92b70192cb1b0d7f5037b55ecc9e25160f0d57689001d284488fe0ec7",
+    "scripts/e75_gate.rs": "ffcebb7ec97be78b2a8a2964254d413667273a4bb1d51d3f88d5322985d73b11",
+    "scripts/e76_kernel.rs": "e56a15f55c0c9dc0064b453465d4346baac4300b18792b83edfd00af03c3cd10",
+    "scripts/e77_dispatch.rs": "528978a695f8c35c0ac280e40e6eb7eaee49971857b295512f233dad90f98963"
+   },
+   "end_utc": "2027-01-02T03:22:03Z"
+  },
+  {
+   "utc": "2027-01-02T03:22:13Z",
+   "name": "busy",
+   "sources": {
+    "crates/se/src/admission.rs": "ac26b12e9ed32048878750fec59cf844a034a86a13707bebc2a874fd7e67779a",
+    "python/e73_replay.py": "f2c7849a92b338185f66fa531f874c206719351f24665752a510eb074446fdca",
+    "python/e74_fifo.py": "9cc4ee3cd76b83487f55f87c241bc805a799fa7f390e42c5bd32c455456f1d1b",
+    "python/e75_gate.py": "45d8103727e33e1b1f0350135606f5e4ff2a6ab066cdc1d78354e0afff9276a2",
+    "python/e76_grid.py": "baf41264a0461216c45736a6699350909c27f2aa3d455eb53033bbebc6dcbba7",
+    "python/e76_replay.py": "8a6b21cd52413456433110b9e49d85a33a70bbc6c2f120fd356fc6ee44c76963",
+    "python/e76_sens.py": "87b8d24b68f4a9f7ddac8e93ec303cbe45fc778163f0f271d7ae75df73bcc2f5",
+    "python/e77_live.py": "473fe3fb352c6f79632f27cf679604feb7b1edfba9e6b24dc561ef7e801cba2e",
+    "python/e78_ack.py": "4cae8e84babcebcab525904973ce88ab9dd3d70da318918d4771fd44cf0a49ba",
+    "python/test_e28l.py": "1020729e655ca9c666538b7e9fb61cc487544b130751ecd5a9da44566bd4dc22",
+    "scripts/e73_kernel.rs": "3aaa20e92b70192cb1b0d7f5037b55ecc9e25160f0d57689001d284488fe0ec7",
+    "scripts/e75_gate.rs": "ffcebb7ec97be78b2a8a2964254d413667273a4bb1d51d3f88d5322985d73b11",
+    "scripts/e76_kernel.rs": "e56a15f55c0c9dc0064b453465d4346baac4300b18792b83edfd00af03c3cd10",
+    "scripts/e77_dispatch.rs": "528978a695f8c35c0ac280e40e6eb7eaee49971857b295512f233dad90f98963"
+   },
+   "end_utc": "2027-01-02T03:22:14Z"
+  },
+  {
+   "utc": "2027-01-02T03:22:14Z",
+   "name": "screen-D32_50",
+   "sources": {
+    "crates/se/src/admission.rs": "ac26b12e9ed32048878750fec59cf844a034a86a13707bebc2a874fd7e67779a",
+    "python/e73_replay.py": "f2c7849a92b338185f66fa531f874c206719351f24665752a510eb074446fdca",
+    "python/e74_fifo.py": "9cc4ee3cd76b83487f55f87c241bc805a799fa7f390e42c5bd32c455456f1d1b",
+    "python/e75_gate.py": "45d8103727e33e1b1f0350135606f5e4ff2a6ab066cdc1d78354e0afff9276a2",
+    "python/e76_grid.py": "baf41264a0461216c45736a6699350909c27f2aa3d455eb53033bbebc6dcbba7",
+    "python/e76_replay.py": "8a6b21cd52413456433110b9e49d85a33a70bbc6c2f120fd356fc6ee44c76963",
+    "python/e76_sens.py": "87b8d24b68f4a9f7ddac8e93ec303cbe45fc778163f0f271d7ae75df73bcc2f5",
+    "python/e77_live.py": "473fe3fb352c6f79632f27cf679604feb7b1edfba9e6b24dc561ef7e801cba2e",
+    "python/e78_ack.py": "4cae8e84babcebcab525904973ce88ab9dd3d70da318918d4771fd44cf0a49ba",
+    "python/test_e28l.py": "1020729e655ca9c666538b7e9fb61cc487544b130751ecd5a9da44566bd4dc22",
+    "scripts/e73_kernel.rs": "3aaa20e92b70192cb1b0d7f5037b55ecc9e25160f0d57689001d284488fe0ec7",
+    "scripts/e75_gate.rs": "ffcebb7ec97be78b2a8a2964254d413667273a4bb1d51d3f88d5322985d73b11",
+    "scripts/e76_kernel.rs": "e56a15f55c0c9dc0064b453465d4346baac4300b18792b83edfd00af03c3cd10",
+    "scripts/e77_dispatch.rs": "528978a695f8c35c0ac280e40e6eb7eaee49971857b295512f233dad90f98963"
+   },
+   "end_utc": "2027-01-02T03:26:46Z"
+  },
+  {
+   "utc": "2027-01-02T03:26:46Z",
+   "name": "screen-A1_50",
+   "sources": {
+    "crates/se/src/admission.rs": "ac26b12e9ed32048878750fec59cf844a034a86a13707bebc2a874fd7e67779a",
+    "python/e73_replay.py": "f2c7849a92b338185f66fa531f874c206719351f24665752a510eb074446fdca",
+    "python/e74_fifo.py": "9cc4ee3cd76b83487f55f87c241bc805a799fa7f390e42c5bd32c455456f1d1b",
+    "python/e75_gate.py": "45d8103727e33e1b1f0350135606f5e4ff2a6ab066cdc1d78354e0afff9276a2",
+    "python/e76_grid.py": "baf41264a0461216c45736a6699350909c27f2aa3d455eb53033bbebc6dcbba7",
+    "python/e76_replay.py": "8a6b21cd52413456433110b9e49d85a33a70bbc6c2f120fd356fc6ee44c76963",
+    "python/e76_sens.py": "87b8d24b68f4a9f7ddac8e93ec303cbe45fc778163f0f271d7ae75df73bcc2f5",
+    "python/e77_live.py": "473fe3fb352c6f79632f27cf679604feb7b1edfba9e6b24dc561ef7e801cba2e",
+    "python/e78_ack.py": "4cae8e84babcebcab525904973ce88ab9dd3d70da318918d4771fd44cf0a49ba",
+    "python/test_e28l.py": "1020729e655ca9c666538b7e9fb61cc487544b130751ecd5a9da44566bd4dc22",
+    "scripts/e73_kernel.rs": "3aaa20e92b70192cb1b0d7f5037b55ecc9e25160f0d57689001d284488fe0ec7",
+    "scripts/e75_gate.rs": "ffcebb7ec97be78b2a8a2964254d413667273a4bb1d51d3f88d5322985d73b11",
+    "scripts/e76_kernel.rs": "e56a15f55c0c9dc0064b453465d4346baac4300b18792b83edfd00af03c3cd10",
+    "scripts/e77_dispatch.rs": "528978a695f8c35c0ac280e40e6eb7eaee49971857b295512f233dad90f98963"
+   },
+   "end_utc": "2027-01-02T03:30:37Z"
+  },
+  {
+   "utc": "2027-01-02T03:30:37Z",
+   "name": "screen-D32_70",
+   "sources": {
+    "crates/se/src/admission.rs": "ac26b12e9ed32048878750fec59cf844a034a86a13707bebc2a874fd7e67779a",
+    "python/e73_replay.py": "f2c7849a92b338185f66fa531f874c206719351f24665752a510eb074446fdca",
+    "python/e74_fifo.py": "9cc4ee3cd76b83487f55f87c241bc805a799fa7f390e42c5bd32c455456f1d1b",
+    "python/e75_gate.py": "45d8103727e33e1b1f0350135606f5e4ff2a6ab066cdc1d78354e0afff9276a2",
+    "python/e76_grid.py": "baf41264a0461216c45736a6699350909c27f2aa3d455eb53033bbebc6dcbba7",
+    "python/e76_replay.py": "8a6b21cd52413456433110b9e49d85a33a70bbc6c2f120fd356fc6ee44c76963",
+    "python/e76_sens.py": "87b8d24b68f4a9f7ddac8e93ec303cbe45fc778163f0f271d7ae75df73bcc2f5",
+    "python/e77_live.py": "473fe3fb352c6f79632f27cf679604feb7b1edfba9e6b24dc561ef7e801cba2e",
+    "python/e78_ack.py": "4cae8e84babcebcab525904973ce88ab9dd3d70da318918d4771fd44cf0a49ba",
+    "python/test_e28l.py": "1020729e655ca9c666538b7e9fb61cc487544b130751ecd5a9da44566bd4dc22",
+    "scripts/e73_kernel.rs": "3aaa20e92b70192cb1b0d7f5037b55ecc9e25160f0d57689001d284488fe0ec7",
+    "scripts/e75_gate.rs": "ffcebb7ec97be78b2a8a2964254d413667273a4bb1d51d3f88d5322985d73b11",
+    "scripts/e76_kernel.rs": "e56a15f55c0c9dc0064b453465d4346baac4300b18792b83edfd00af03c3cd10",
+    "scripts/e77_dispatch.rs": "528978a695f8c35c0ac280e40e6eb7eaee49971857b295512f233dad90f98963"
+   },
+   "end_utc": "2027-01-02T03:34:36Z"
+  },
+  {
+   "utc": "2027-01-02T03:34:36Z",
+   "name": "band-D32_50",
+   "sources": {
+    "crates/se/src/admission.rs": "ac26b12e9ed32048878750fec59cf844a034a86a13707bebc2a874fd7e67779a",
+    "python/e73_replay.py": "f2c7849a92b338185f66fa531f874c206719351f24665752a510eb074446fdca",
+    "python/e74_fifo.py": "9cc4ee3cd76b83487f55f87c241bc805a799fa7f390e42c5bd32c455456f1d1b",
+    "python/e75_gate.py": "45d8103727e33e1b1f0350135606f5e4ff2a6ab066cdc1d78354e0afff9276a2",
+    "python/e76_grid.py": "baf41264a0461216c45736a6699350909c27f2aa3d455eb53033bbebc6dcbba7",
+    "python/e76_replay.py": "8a6b21cd52413456433110b9e49d85a33a70bbc6c2f120fd356fc6ee44c76963",
+    "python/e76_sens.py": "87b8d24b68f4a9f7ddac8e93ec303cbe45fc778163f0f271d7ae75df73bcc2f5",
+    "python/e77_live.py": "473fe3fb352c6f79632f27cf679604feb7b1edfba9e6b24dc561ef7e801cba2e",
+    "python/e78_ack.py": "4cae8e84babcebcab525904973ce88ab9dd3d70da318918d4771fd44cf0a49ba",
+    "python/test_e28l.py": "1020729e655ca9c666538b7e9fb61cc487544b130751ecd5a9da44566bd4dc22",
+    "scripts/e73_kernel.rs": "3aaa20e92b70192cb1b0d7f5037b55ecc9e25160f0d57689001d284488fe0ec7",
+    "scripts/e75_gate.rs": "ffcebb7ec97be78b2a8a2964254d413667273a4bb1d51d3f88d5322985d73b11",
+    "scripts/e76_kernel.rs": "e56a15f55c0c9dc0064b453465d4346baac4300b18792b83edfd00af03c3cd10",
+    "scripts/e77_dispatch.rs": "528978a695f8c35c0ac280e40e6eb7eaee49971857b295512f233dad90f98963"
+   },
+   "end_utc": "2027-01-02T04:30:12Z"
+  },
+  {
+   "utc": "2027-01-02T04:30:40Z",
+   "name": "perhost",
+   "sources": {
+    "crates/se/src/admission.rs": "ac26b12e9ed32048878750fec59cf844a034a86a13707bebc2a874fd7e67779a",
+    "python/e73_replay.py": "f2c7849a92b338185f66fa531f874c206719351f24665752a510eb074446fdca",
+    "python/e74_fifo.py": "9cc4ee3cd76b83487f55f87c241bc805a799fa7f390e42c5bd32c455456f1d1b",
+    "python/e75_gate.py": "45d8103727e33e1b1f0350135606f5e4ff2a6ab066cdc1d78354e0afff9276a2",
+    "python/e76_grid.py": "baf41264a0461216c45736a6699350909c27f2aa3d455eb53033bbebc6dcbba7",
+    "python/e76_replay.py": "8a6b21cd52413456433110b9e49d85a33a70bbc6c2f120fd356fc6ee44c76963",
+    "python/e76_sens.py": "87b8d24b68f4a9f7ddac8e93ec303cbe45fc778163f0f271d7ae75df73bcc2f5",
+    "python/e77_live.py": "473fe3fb352c6f79632f27cf679604feb7b1edfba9e6b24dc561ef7e801cba2e",
+    "python/e78_ack.py": "4cae8e84babcebcab525904973ce88ab9dd3d70da318918d4771fd44cf0a49ba",
+    "python/test_e28l.py": "1020729e655ca9c666538b7e9fb61cc487544b130751ecd5a9da44566bd4dc22",
+    "scripts/e73_kernel.rs": "3aaa20e92b70192cb1b0d7f5037b55ecc9e25160f0d57689001d284488fe0ec7",
+    "scripts/e75_gate.rs": "ffcebb7ec97be78b2a8a2964254d413667273a4bb1d51d3f88d5322985d73b11",
+    "scripts/e76_kernel.rs": "e56a15f55c0c9dc0064b453465d4346baac4300b18792b83edfd00af03c3cd10",
+    "scripts/e77_dispatch.rs": "528978a695f8c35c0ac280e40e6eb7eaee49971857b295512f233dad90f98963"
+   },
+   "end_utc": "2027-01-02T04:31:09Z"
+  }
+ ]
+}

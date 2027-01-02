@@ -286,6 +286,19 @@ def claim_list():
         ("j77-overshoot", "runs/phase28j/summary.json", ["values", "live", "t_overshoot_p99_ms"], "ms", 1e-12, "28K E77: T grant overshoot p99 (measured, local fixture)"),
         ("j77-silent", "runs/phase28j/summary.json", ["values", "live", "silent_fault_successes"], "faults", 0, "28K E77: injected faults that returned a successful partial reply"),
         ("j77-core-ns", "runs/phase28j/summary.json", ["values", "live", "core_raw_ns"], "ns", 1e-12, "28K E77: median raw gate decision time (measured, laptop)"),
+        ("l78-busy-d32-50", "runs/phase28l/summary.json", ["flat", "busy", "D32_50", "worst_mean_ms"], "ms", 1e-12, "28L E78: largest per-seed mean grant-to-ACK service b, backlogged S, 50/46+8 D32 plan (laptop fixture)"),
+        ("l78-busy-a1-50", "runs/phase28l/summary.json", ["flat", "busy", "A1_50", "worst_mean_ms"], "ms", 1e-12, "28L E78: same, 50/46+8 A1 plan"),
+        ("l78-busy-d32-70", "runs/phase28l/summary.json", ["flat", "busy", "D32_70", "worst_mean_ms"], "ms", 1e-12, "28L E78: same, 70/52+9 D32 plan"),
+        ("l78-ratio-d32-50", "runs/phase28l/summary.json", ["flat", "panel", "D32_50", "total_ratio"], "ratio", 1e-12, "28L E78: ACK / ideal-S median paired p99, 50/46+8 D32"),
+        ("l78-ratio-a1-50", "runs/phase28l/summary.json", ["flat", "panel", "A1_50", "total_ratio"], "ratio", 1e-12, "28L E78: ACK / ideal-S median paired p99, 50/46+8 A1"),
+        ("l78-ratio-d32-70", "runs/phase28l/summary.json", ["flat", "panel", "D32_70", "total_ratio"], "ratio", 1e-12, "28L E78: ACK / ideal-S median paired p99, 70/52+9 D32"),
+        ("l78-screen-d32-50", "runs/phase28l/summary.json", ["flat", "panel", "D32_50", "ack_pass_cells"], "cells", 0, "28L E78: ACK-boundary screen cells passing of 80, 50/46+8 D32"),
+        ("l78-screen-a1-50", "runs/phase28l/summary.json", ["flat", "panel", "A1_50", "ack_pass_cells"], "cells", 0, "28L E78: ACK-boundary screen cells passing of 80, 50/46+8 A1"),
+        ("l78-screen-d32-70", "runs/phase28l/summary.json", ["flat", "panel", "D32_70", "ack_pass_cells"], "cells", 0, "28L E78: ACK-boundary screen cells passing of 80, 70/52+9 D32"),
+        ("l78-band-d32-50", "runs/phase28l/summary.json", ["flat", "band", "D32_50", "pass"], "code", 0, "28L E78: full ACK band 50/46+8 D32 (1 pass, 0 rejected, null not run)"),
+        ("l78-band-a1-50", "runs/phase28l/summary.json", ["flat", "band", "A1_50", "pass"], "code", 0, "28L E78: full ACK band 50/46+8 A1 (1 pass, 0 rejected, null not run)"),
+        ("l78-band-d32-70", "runs/phase28l/summary.json", ["flat", "band", "D32_70", "pass"], "code", 0, "28L E78: full ACK band 70/52+9 D32 (1 pass, 0 rejected, null not run)"),
+        ("l27-interval", "runs/phase28l/j27-interval.json", ["interval_ms"], "ms", 1e-12, "28L: J27 timed-only p99 interval from the pooled order statistics (classification only)"),
     ]
 
 
@@ -1050,6 +1063,24 @@ def checks_28j():
     return ok
 
 
+def checks_28l():
+    """28L (REGISTRY-28L.md): the J27 removal bound exhaustively with ties, the ACK recurrence and its independent
+    checker with 600 deliberate mutations, the zero-delta identity and admission kept in total latency (numpy), and
+    the summary recomputed from the saved busy deltas, screens and bands."""
+    ok = True
+    try:
+        import numpy  # noqa: F401
+        r = subprocess.run([sys.executable, "-B", str(ROOT / "python/test_e28l.py")], capture_output=True, text=True)
+        ok &= check("28L: J27 removal bound (exhaustive, ties), ACK recurrence checker and 600 mutations, zero-delta = 28J S schedule, admission kept",
+                    r.returncode == 0 and "ok 28L" in r.stdout, output=(r.stdout + r.stderr).strip()[-240:])
+        r = subprocess.run([sys.executable, "-B", str(ROOT / "python/e28l_summary.py"), "--check"], capture_output=True, text=True)
+        ok &= check("28L: summary recomputed from busy deltas, screens and bands; forecasts rescored", r.returncode == 0 and "summary check ok" in r.stdout,
+                    output=(r.stdout + r.stderr).strip()[-240:])
+    except ImportError:
+        check("28L: checks skipped (numpy)", True)
+    return ok
+
+
 def checks_28c():
     """28C (REGISTRY-28C.md): python/test_e63.py, stdlib only: exact merge, opportunity bound and survival DP against
     every mask of 500 seeded fixtures plus adversarial cases; every published 28C predicate, aggregate and forecast
@@ -1123,6 +1154,7 @@ def main():
     ok &= checks_28f()
     ok &= checks_28h()
     ok &= checks_28j()
+    ok &= checks_28l()
     timings = {}
     if not a.claims_only:
         r = local(keep=a.keep_serving)

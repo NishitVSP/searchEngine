@@ -1,0 +1,46 @@
+{
+ "registered": {
+  "id": "J27",
+  "path": "live.t_overshoot_p99_ms",
+  "def": "Pooled grant overshoot p99 for 6,000 timed T parents",
+  "lo": 0.01,
+  "hi": 8
+ },
+ "saved_pooled": {
+  "n": 6300,
+  "p50": 0.329997,
+  "p95": 2.151153,
+  "p99": 2.446959,
+  "max": 2.74616
+ },
+ "ranks_in_pooled": {
+  "p50": 3150,
+  "p95": 5985,
+  "p99": 6237,
+  "max": 6300
+ },
+ "timed_n": 6000,
+ "removed": 300,
+ "timed_p99_rank": 5940,
+ "enclosing_pooled_ranks": [
+  5940,
+  6240
+ ],
+ "preconditions": {
+  "pooled_n": true,
+  "per_seed_n": true,
+  "granted": true,
+  "missing_zero": true,
+  "seeds": true,
+  "removed_exactly_warmups": true,
+  "pct_rule_nearest_rank": true
+ },
+ "interval_ms": [
+  0.329997,
+  2.74616
+ ],
+ "argument": "X[3150] <= X[5940] <= Y[5940] <= X[6240] <= X[6300]",
+ "classification": "held (interval-certified)",
+ "exact_timed_value": null,
+ "note": "2.446959 ms is the pooled p99 over 6,300 grants including 300 warm-ups; the timed-only p99 was never retained"
+}

@@ -1,0 +1,172 @@
+{
+ "cells": [
+  {
+   "row": "D32_50",
+   "seed": 49101,
+   "hosts": 46,
+   "parents_equal": true,
+   "max_rel_io": 2.0072631917791844e-16,
+   "max_rel_cpu": 1.2753113394368245e-16,
+   "zero_hosts_equal": true,
+   "rel_disk_MB": 0.0,
+   "rel_f_mb": 0.0
+  },
+  {
+   "row": "D32_50",
+   "seed": 49102,
+   "hosts": 46,
+   "parents_equal": true,
+   "max_rel_io": 1.9949743623649217e-16,
+   "max_rel_cpu": 1.2415618685064286e-16,
+   "zero_hosts_equal": true,
+   "rel_disk_MB": 0.0,
+   "rel_f_mb": 0.0
+  },
+  {
+   "row": "D32_50",
+   "seed": 49103,
+   "hosts": 46,
+   "parents_equal": true,
+   "max_rel_io": 2.0270116923103048e-16,
+   "max_rel_cpu": 1.2567131412931638e-16,
+   "zero_hosts_equal": true,
+   "rel_disk_MB": 0.0,
+   "rel_f_mb": 0.0
+  },
+  {
+   "row": "D32_50",
+   "seed": 49104,
+   "hosts": 46,
+   "parents_equal": true,
+   "max_rel_io": 2.0364310914434977e-16,
+   "max_rel_cpu": 1.2442512910109822e-16,
+   "zero_hosts_equal": true,
+   "rel_disk_MB": 0.0,
+   "rel_f_mb": 0.0
+  },
+  {
+   "row": "D32_50",
+   "seed": 49105,
+   "hosts": 46,
+   "parents_equal": true,
+   "max_rel_io": 1.994723972817317e-16,
+   "max_rel_cpu": 0.0,
+   "zero_hosts_equal": true,
+   "rel_disk_MB": 0.0,
+   "rel_f_mb": 0.0
+  },
+  {
+   "row": "A1_50",
+   "seed": 49101,
+   "hosts": 46,
+   "parents_equal": true,
+   "max_rel_io": 1.683244872587028e-16,
+   "max_rel_cpu": 1.2753113394368245e-16,
+   "zero_hosts_equal": true,
+   "rel_disk_MB": 0.0,
+   "rel_f_mb": 0.0
+  },
+  {
+   "row": "A1_50",
+   "seed": 49102,
+   "hosts": 46,
+   "parents_equal": true,
+   "max_rel_io": 1.6330209645342857e-16,
+   "max_rel_cpu": 1.1889928752975492e-16,
+   "zero_hosts_equal": true,
+   "rel_disk_MB": 0.0,
+   "rel_f_mb": 0.0
+  },
+  {
+   "row": "A1_50",
+   "seed": 49103,
+   "hosts": 46,
+   "parents_equal": true,
+   "max_rel_io": 1.659230103618313e-16,
+   "max_rel_cpu": 1.2316557929849636e-16,
+   "zero_hosts_equal": true,
+   "rel_disk_MB": 0.0,
+   "rel_f_mb": 0.0
+  },
+  {
+   "row": "A1_50",
+   "seed": 49104,
+   "hosts": 46,
+   "parents_equal": true,
+   "max_rel_io": 1.6671528399880161e-16,
+   "max_rel_cpu": 1.2414317607949708e-16,
+   "zero_hosts_equal": true,
+   "rel_disk_MB": 0.0,
+   "rel_f_mb": 0.0
+  },
+  {
+   "row": "A1_50",
+   "seed": 49105,
+   "hosts": 46,
+   "parents_equal": true,
+   "max_rel_io": 1.6726577957711245e-16,
+   "max_rel_cpu": 1.219953605273951e-16,
+   "zero_hosts_equal": true,
+   "rel_disk_MB": 0.0,
+   "rel_f_mb": 0.0
+  },
+  {
+   "row": "D32_70",
+   "seed": 49101,
+   "hosts": 52,
+   "parents_equal": true,
+   "max_rel_io": 3.1835069815847596e-16,
+   "max_rel_cpu": 3.956634511863637e-16,
+   "zero_hosts_equal": true,
+   "rel_disk_MB": 0.0,
+   "rel_f_mb": 0.0
+  },
+  {
+   "row": "D32_70",
+   "seed": 49102,
+   "hosts": 52,
+   "parents_equal": true,
+   "max_rel_io": 3.347063122422895e-16,
+   "max_rel_cpu": 4.0634913117055835e-16,
+   "zero_hosts_equal": true,
+   "rel_disk_MB": 0.0,
+   "rel_f_mb": 0.0
+  },
+  {
+   "row": "D32_70",
+   "seed": 49103,
+   "hosts": 52,
+   "parents_equal": true,
+   "max_rel_io": 3.3097450129116154e-16,
+   "max_rel_cpu": 4.0099384522552476e-16,
+   "zero_hosts_equal": true,
+   "rel_disk_MB": 0.0,
+   "rel_f_mb": 0.0
+  },
+  {
+   "row": "D32_70",
+   "seed": 49104,
+   "hosts": 52,
+   "parents_equal": true,
+   "max_rel_io": 1.6648070457840245e-16,
+   "max_rel_cpu": 4.0421175357551067e-16,
+   "zero_hosts_equal": true,
+   "rel_disk_MB": 0.0,
+   "rel_f_mb": 0.0
+  },
+  {
+   "row": "D32_70",
+   "seed": 49105,
+   "hosts": 52,
+   "parents_equal": true,
+   "max_rel_io": 1.6699035204215e-16,
+   "max_rel_cpu": 2.0911230690590702e-16,
+   "zero_hosts_equal": true,
+   "rel_disk_MB": 0.0,
+   "rel_f_mb": 0.0
+  }
+ ],
+ "n": 15,
+ "worst_rel": 4.0634913117055835e-16,
+ "pass": true
+}

@@ -5,6 +5,27 @@
    "what": "smoke capture, seed 78199, D32_70 plan, 10 warm + 60 timed per arm",
    "use": "code-path check only; not a registered measurement; discarded",
    "result": "0 faults, exact reconstruction, b mean .78 ms open / .98 ms busy"
+  },
+  {
+   "utc": "2027-01-02T03:08Z",
+   "what": "first live launcher call used a Windows-side path inside WSL",
+   "use": "failed before any process started; no capture, nothing measured",
+   "result": "relaunched with the WSL path at 03:08:34Z"
+  },
+  {
+   "utc": "2027-01-02T03:08:34Z-03:22:03Z",
+   "what": "nine registered live captures (3 rows x 3 seeds)",
+   "use": "registered",
+   "result": "all valid; none replaced"
+  },
+  {
+   "utc": "2027-01-02T03:22Z-04:30Z",
+   "what": "busy validation, three screens, D32_50 band",
+   "use": "registered",
+   "result": "A1_50 and D32_70 bands not started (screens failed), per the rule"
   }
+ ],
+ "errors": [
+  "screen work_sig (exact hash of per-host float arrays) differs in 236/240 paired comparisons from summation order; registered relative-1e-8 totals test passes (<= 2.8e-16); per-host recheck on 15 cells passes (<= 4.1e-16)"
  ]
 }

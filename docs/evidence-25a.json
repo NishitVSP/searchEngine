@@ -1,5 +1,5 @@
 {
- "generated_at_commit": "3b018431311cb06b29d6c534ac0582345ed2ea28",
+ "generated_at_commit": "fec725190907ae25e5246ca5385260d6354d9ee6",
  "note": "expected = the value at generation time; sha256 of the source file",
  "claims": [
   {
@@ -2678,6 +2678,201 @@
    "units": "ns",
    "tolerance": 1e-12,
    "description": "28K E77: median raw gate decision time (measured, laptop)"
+  },
+  {
+   "id": "l78-busy-d32-50",
+   "file": "runs/phase28l/summary.json",
+   "sha256": "f61a45ac213ee609ac80f9cf19be4cb6da85650dbfdf124c4d60dfe872ab2f1a",
+   "path": [
+    "flat",
+    "busy",
+    "D32_50",
+    "worst_mean_ms"
+   ],
+   "expected": 0.8134238930000001,
+   "units": "ms",
+   "tolerance": 1e-12,
+   "description": "28L E78: largest per-seed mean grant-to-ACK service b, backlogged S, 50/46+8 D32 plan (laptop fixture)"
+  },
+  {
+   "id": "l78-busy-a1-50",
+   "file": "runs/phase28l/summary.json",
+   "sha256": "f61a45ac213ee609ac80f9cf19be4cb6da85650dbfdf124c4d60dfe872ab2f1a",
+   "path": [
+    "flat",
+    "busy",
+    "A1_50",
+    "worst_mean_ms"
+   ],
+   "expected": 0.8184635299999999,
+   "units": "ms",
+   "tolerance": 1e-12,
+   "description": "28L E78: same, 50/46+8 A1 plan"
+  },
+  {
+   "id": "l78-busy-d32-70",
+   "file": "runs/phase28l/summary.json",
+   "sha256": "f61a45ac213ee609ac80f9cf19be4cb6da85650dbfdf124c4d60dfe872ab2f1a",
+   "path": [
+    "flat",
+    "busy",
+    "D32_70",
+    "worst_mean_ms"
+   ],
+   "expected": 0.780031211,
+   "units": "ms",
+   "tolerance": 1e-12,
+   "description": "28L E78: same, 70/52+9 D32 plan"
+  },
+  {
+   "id": "l78-ratio-d32-50",
+   "file": "runs/phase28l/summary.json",
+   "sha256": "f61a45ac213ee609ac80f9cf19be4cb6da85650dbfdf124c4d60dfe872ab2f1a",
+   "path": [
+    "flat",
+    "panel",
+    "D32_50",
+    "total_ratio"
+   ],
+   "expected": 1.1285031308031972,
+   "units": "ratio",
+   "tolerance": 1e-12,
+   "description": "28L E78: ACK / ideal-S median paired p99, 50/46+8 D32"
+  },
+  {
+   "id": "l78-ratio-a1-50",
+   "file": "runs/phase28l/summary.json",
+   "sha256": "f61a45ac213ee609ac80f9cf19be4cb6da85650dbfdf124c4d60dfe872ab2f1a",
+   "path": [
+    "flat",
+    "panel",
+    "A1_50",
+    "total_ratio"
+   ],
+   "expected": 1.3906991555587456,
+   "units": "ratio",
+   "tolerance": 1e-12,
+   "description": "28L E78: ACK / ideal-S median paired p99, 50/46+8 A1"
+  },
+  {
+   "id": "l78-ratio-d32-70",
+   "file": "runs/phase28l/summary.json",
+   "sha256": "f61a45ac213ee609ac80f9cf19be4cb6da85650dbfdf124c4d60dfe872ab2f1a",
+   "path": [
+    "flat",
+    "panel",
+    "D32_70",
+    "total_ratio"
+   ],
+   "expected": 1.4572997944987802,
+   "units": "ratio",
+   "tolerance": 1e-12,
+   "description": "28L E78: ACK / ideal-S median paired p99, 70/52+9 D32"
+  },
+  {
+   "id": "l78-screen-d32-50",
+   "file": "runs/phase28l/summary.json",
+   "sha256": "f61a45ac213ee609ac80f9cf19be4cb6da85650dbfdf124c4d60dfe872ab2f1a",
+   "path": [
+    "flat",
+    "panel",
+    "D32_50",
+    "ack_pass_cells"
+   ],
+   "expected": 80,
+   "units": "cells",
+   "tolerance": 0,
+   "description": "28L E78: ACK-boundary screen cells passing of 80, 50/46+8 D32"
+  },
+  {
+   "id": "l78-screen-a1-50",
+   "file": "runs/phase28l/summary.json",
+   "sha256": "f61a45ac213ee609ac80f9cf19be4cb6da85650dbfdf124c4d60dfe872ab2f1a",
+   "path": [
+    "flat",
+    "panel",
+    "A1_50",
+    "ack_pass_cells"
+   ],
+   "expected": 48,
+   "units": "cells",
+   "tolerance": 0,
+   "description": "28L E78: ACK-boundary screen cells passing of 80, 50/46+8 A1"
+  },
+  {
+   "id": "l78-screen-d32-70",
+   "file": "runs/phase28l/summary.json",
+   "sha256": "f61a45ac213ee609ac80f9cf19be4cb6da85650dbfdf124c4d60dfe872ab2f1a",
+   "path": [
+    "flat",
+    "panel",
+    "D32_70",
+    "ack_pass_cells"
+   ],
+   "expected": 56,
+   "units": "cells",
+   "tolerance": 0,
+   "description": "28L E78: ACK-boundary screen cells passing of 80, 70/52+9 D32"
+  },
+  {
+   "id": "l78-band-d32-50",
+   "file": "runs/phase28l/summary.json",
+   "sha256": "f61a45ac213ee609ac80f9cf19be4cb6da85650dbfdf124c4d60dfe872ab2f1a",
+   "path": [
+    "flat",
+    "band",
+    "D32_50",
+    "pass"
+   ],
+   "expected": 1,
+   "units": "code",
+   "tolerance": 0,
+   "description": "28L E78: full ACK band 50/46+8 D32 (1 pass, 0 rejected, null not run)"
+  },
+  {
+   "id": "l78-band-a1-50",
+   "file": "runs/phase28l/summary.json",
+   "sha256": "f61a45ac213ee609ac80f9cf19be4cb6da85650dbfdf124c4d60dfe872ab2f1a",
+   "path": [
+    "flat",
+    "band",
+    "A1_50",
+    "pass"
+   ],
+   "expected": null,
+   "units": "code",
+   "tolerance": 0,
+   "description": "28L E78: full ACK band 50/46+8 A1 (1 pass, 0 rejected, null not run)"
+  },
+  {
+   "id": "l78-band-d32-70",
+   "file": "runs/phase28l/summary.json",
+   "sha256": "f61a45ac213ee609ac80f9cf19be4cb6da85650dbfdf124c4d60dfe872ab2f1a",
+   "path": [
+    "flat",
+    "band",
+    "D32_70",
+    "pass"
+   ],
+   "expected": null,
+   "units": "code",
+   "tolerance": 0,
+   "description": "28L E78: full ACK band 70/52+9 D32 (1 pass, 0 rejected, null not run)"
+  },
+  {
+   "id": "l27-interval",
+   "file": "runs/phase28l/j27-interval.json",
+   "sha256": "c8bdd0123b6f981145d6dedef6d74c6c60c22935be3d4e2af31c77c225e94076",
+   "path": [
+    "interval_ms"
+   ],
+   "expected": [
+    0.329997,
+    2.74616
+   ],
+   "units": "ms",
+   "tolerance": 1e-12,
+   "description": "28L: J27 timed-only p99 interval from the pooled order statistics (classification only)"
   }
  ]
 }

@@ -1,0 +1,33 @@
+{
+ "monitor": {
+  "samples": 147,
+  "first_utc": "2027-01-02T03:02:06Z",
+  "last_utc": "2027-01-02T04:34:19Z",
+  "interval_s": 30,
+  "gap": "03:09:40Z-03:10:09Z (WSL idled; sampler restarted before the first screen)"
+ },
+ "d_free_min_GB": 7.166328832,
+ "scratch_peak_GiB_incl_retained": 1.988515442237258,
+ "vhdx_bytes": [
+  143492382720
+ ],
+ "vhdx_changed": false,
+ "c_free_min_GB": 63.660941312,
+ "private_scratch_28L_bytes_end": 14786654,
+ "limits": {
+  "d_free_min_GB": 6.0,
+  "scratch_max_GiB": 3.0
+ },
+ "spend_usd": 0,
+ "measurement_workflows": 0,
+ "compute": "one heavy group at a time under systemd-run --user --scope -p MemoryMax=5G; E31_POOL=2; OMP/OPENBLAS/MKL/NUMEXPR = 1",
+ "timeline_utc": {
+  "registration_commit": "03:08:04",
+  "live": "03:08:34-03:22:03",
+  "busy_validation": "03:22:14",
+  "screens": "03:22:14-03:34:36",
+  "band_D32_50": "03:34:36-04:30:12",
+  "perhost_check": "04:31:09",
+  "verifier": "04:35"
+ }
+}
