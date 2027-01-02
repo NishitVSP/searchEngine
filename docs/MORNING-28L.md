@@ -18,8 +18,8 @@ screens.**
 2. **Grant-to-ACK cost.** The worst per-seed mean b = o + h is .813 / .818 / .780 ms. Of that, o (timer overshoot) is
    about .18 ms and h (the GRANT → dispatch → ACK round trip) about .55 ms. It is elapsed time, not CPU: the issuer
    used 1.5–2.6% of wall. Upper-tick load λ(S + b) ≤ .906.
-   - All 9 captures were valid: 0 record faults, 0 empty-queue tickets, and exact reconstruction of 54,000 issuer
-     records.
+   - All 9 captures were valid: 0 record faults, 0 empty-queue tickets, and exact reconstruction of all 36,000 timed
+     issuer records.
    - Replies equal F on every parent; 0 missing; latency measured from intended arrival.
    - Charging b moves the paired p99 by ×1.13 (D32 50), ×1.39 (A1 50) and ×1.46 (70 q/s). The admission queue is
      what grows.

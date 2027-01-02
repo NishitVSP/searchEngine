@@ -44,7 +44,8 @@ timed tickets per row, with 0 empty-queue tickets and 0 record faults.
   write, the client reading it, the two shard writes, the ACK write and the issuer's receipt. On the client clock,
   grant receipt → ACK written averages .17–.22 ms; the rest of h is pipe and scheduler transit.
 - The recurrence identity ack_j − ack_(j−1) = S + o_j + h_j held on every backlogged ticket. An independent checker
-  rebuilt every write and ACK exactly (0 mismatches over 54,000 issuer records).
+  rebuilt every timed write and ACK exactly: 0 mismatches over 36,000 timed issuer records. All 37,800 records,
+  warm-ups included, passed the record checks.
 - Charging b against the next grant changes the conclusion. At 50 q/s A1 the paired p99 rises by a median ×1.391 (five
   seeds ×1.291–1.674). At 70 q/s D32 it rises ×1.457 (×1.346–1.817). At 50 q/s D32 it rises only ×1.129.
 - The mechanism is the admission queue. Adding ~.7 ms to an 11–14 ms service near 85–90% load lengthens the SCV-4
