@@ -1,0 +1,661 @@
+{
+ "round": "29",
+ "title": "Two days to test a faster, more defensible search service",
+ "experiments": [
+  "E79",
+  "E80",
+  "E81",
+  "E82",
+  "E83",
+  "E84"
+ ],
+ "clock": {
+  "T29_utc": "2027-01-02T05:14:45Z",
+  "T29_ist": "2027-01-02T10:44:45+05:30",
+  "start_sha": "ea815dcb0389990379673238a5289c8d2a3bb40f",
+  "compute_cutoff_utc": "2027-01-04T00:44:45Z (T29 + 43h30)",
+  "end_utc": "2027-01-04T05:14:45Z (T29 + 48h)",
+  "registered_utc": "filled by the registration commit time",
+  "note": "a new owner-requested round; the five-day campaign, 28J and 28L clocks, counters and misses stay intact"
+ },
+ "limits": [
+  "$0; no rental, procurement, paid API, hardware change, cloud, new corpus, measurement workflow or rerun; all four production jobs stay spent",
+  "deployed default unchanged; R3, E21-Q+3, U, m=4, depth 160, MiniLM, E13g evidence, scoring, ties, judge precision, queries, copies, cache, retries and repairs frozen",
+  "one heavy group at a time under systemd-run --user --scope -p MemoryMax=5G (unit names r29-*), two compute threads, BLAS/OpenMP/MKL/NumExpr/Rayon = 1, E31_POOL=2",
+  "D: free >= 6.0 GB; C: scratch <= 3 GiB total including the retained 28J/28L scratch; no VHDX growth; Windows-side monitor every 30 s with heartbeat; a stale heartbeat (> 120 s) blocks the next heavy launch",
+  "one checkout writer; no destructive Git; no raw queries, tokens, documents, labels, per-query lists, keys, personal paths or host identifiers in Git; the directive stays outside the project",
+  "a preregistration push with [skip ci] before any new measured output; one final results push with normal CI; genuine corrections as separate disclosed commits"
+ ],
+ "rows": {
+  "D50": {
+   "q": 50,
+   "H": 46,
+   "G": 8,
+   "input": "D32",
+   "f_mb": "2.937204736",
+   "S_C0_ns": 11141758,
+   "upper_miss": 61,
+   "cents": 2699811,
+   "e78": "D32_50",
+   "worst_loss_c0": 13,
+   "B_ns": 3713919,
+   "C_gap_ns": 10441758
+  },
+  "A50": {
+   "q": 50,
+   "H": 46,
+   "G": 8,
+   "input": "A1",
+   "f_mb": "3.597444096",
+   "S_C0_ns": 13611053,
+   "upper_miss": 61,
+   "cents": 2699811,
+   "e78": "A1_50",
+   "worst_loss_c0": 13,
+   "B_ns": 4537017,
+   "C_gap_ns": 12911053
+  },
+  "D70": {
+   "q": 70,
+   "H": 52,
+   "G": 9,
+   "input": "D32",
+   "f_mb": "2.937204736",
+   "S_C0_ns": 9875697,
+   "upper_miss": 85,
+   "cents": 2950167,
+   "e78": "D32_70",
+   "worst_loss_c0": 26,
+   "B_ns": 3291899,
+   "C_gap_ns": 9175697
+  },
+  "D75": {
+   "q": 75,
+   "H": 52,
+   "G": 9,
+   "input": "D32",
+   "f_mb": "2.937204736",
+   "S_C0_ns": 9875697,
+   "upper_miss": 91,
+   "cents": 2950167,
+   "worst_loss_c0": 26,
+   "B_ns": 3291899,
+   "C_gap_ns": 9175697
+  },
+  "D75b": {
+   "q": 75,
+   "H": 52,
+   "G": 10,
+   "input": "D32",
+   "f_mb": "2.937204736",
+   "S_C0_ns": 9875697,
+   "upper_miss": 91,
+   "cents": 2980275,
+   "worst_loss_c0": 26,
+   "role": "secondary fixed-price option",
+   "B_ns": 3291899,
+   "C_gap_ns": 9175697
+  }
+ },
+ "fallback_rows": {
+  "D65": "65/130 on 52+9 D32 (then 50+10 only if a full new capture, placement, guards and calibration fit)",
+  "D60": "60/120 on 52+9 D32 (then 48+10 likewise)",
+  "A50_48": "50 on 48+8 A1 with its own measured S and transport (single fallback if A50 fails all three 46-host plans)",
+  "D50_467": "50 on 46+7 D32 ($26,697.03): unchanged judge guard and price first; stop at the first failure",
+  "D77": "77.5 then 80 on the confirmed D75 fleet and plan, only if a D75 row completes a passing confirmation and time remains",
+  "D75_4810": "75 on 48+10 D32 for the historical $28,500 question, low priority, only if upper-tick stability and lower-bound checks permit"
+ },
+ "frozen_workload": "archived 1,800 s open-loop parent stream (queue25a.master/at_rate), SCV 4, cache 40%, centre miss rate 2q x .6, upper = centre + 1, scoring after the first 10% by original ordinal, drain everything, latency from intended arrival; first wave 953 logical shards; 40 keyed repairs on the original turn (parent ordinal mod L); 160 evidence reads on the placement's evidence map; D32 2.937204736 / A1 3.597444096 MB per first-wave shard request; repair .9843580491 MB/contact; evidence .0033273695320745866 MB/doc; 6,000 decimal MB/s per live index host; bill 770379 + 36708H + 30108G cents",
+ "E79": {
+  "policies": {
+   "F": "immediate original unpaced (diagnostic)",
+   "I": "ideal S, no o or h (diagnostic, not deployable)",
+   "A": "previous ACK + S (28L baseline = V with B=0)",
+   "C": "previous ACK + max(1, S - 700000 ns)",
+   "W": "max(e, previous ACK, previous GRANT write + S)",
+   "V": "r = max(e, v + S); on ACK v = max(r, a - B); B = floor(S/3) (primary)"
+  },
+  "references": "python/e79_gate.py (literal replay_v, schedule, O(n^2) history, bracket checker, mutants), crates/se/src/ack_gate.rs (Clock: due pure, issue, accept_ack, fence; checked arithmetic; refusals leave state), scripts/e79_gate.rs (stream CLI)",
+  "tests": ">= 5,000 property cases seed 79021 n=1..60 (huge idle, simultaneous arrivals, heavy stalls); exhaustive length <= 4 with S=6, B in {0,2}, eligible increments {0,3,12}, b in {0,2,9}, both o/h extremes; Rust debug and release bitwise vs Python (2,000 cases seed 79022); 8 mutants (commit target on stall, omit eligibility, grant before ACK, idle credit, double-count b, wrong inequality, omit warm-up, two unguarded issuers) each with a saved minimal counterexample; worked example S=12 B=4 b=2,3,11,2,1 -> V r [0,12,24,43,55], ACK [2,15,35,45,56], A r [0,14,29,52,66]; idle-gap burst case",
+  "saturated_interval": "A: S + mean b; C: max(1,S-700000) + mean b; V: S + mean(max(0, b - B)) per ticket (never max(0, mean b - B)); W: mean over tickets of max(S, h_prev) + o; combined trace and each seed; necessary condition upper misses/s x interval (s) < 1; verified by a saturated virtual replay over three repetitions",
+  "pilot": "frozen 28L pairs (e78_ack.load_pairs: 3 rows x 3 seeds x 2,000 timed pairs, order and offset_for(seed, L) preserved); the 28L 80-cell screen grid per row (healthy + historical worst loss x ticks 0,+1 x historical/matched x G and G-1 active x seeds 49101-49105); ACK boundary; gate load = rate x the arm's saturated interval inside passes_e76; arms A, C, W, V scored; F and I diagnostic; first reproduce all 240 28L ACK cells with policy A (equal flags, |p99 diff| <= 1e-8 s) and >= 12 archived band/screen records including failed seeds before reading any new arm",
+  "primary_five": "per row: upper tick, historical CPU, C0 worst loss, one judge down (G-1), seeds 49101-49105; ratios = median of five within-seed total p99 ratios",
+  "advance_rule": "V advances to the expensive live comparison only if proofs and differential tests are clean, D50 V passes 80/80, and either (i) A50 and D70 each win >= 4/5 paired primary cells vs A with median ratio <= .90, or (ii) A50 or D70 V passes all 80",
+  "fallback_selection": "if V does not advance: the first eligible of W, C, A (in that order) with D50 80/80, rate stability (<1), no grant before the previous ACK, and exact recurrence compliance; if none, transport work is diagnostic only; A always carried as control",
+  "attribution_gate": "a V-specific performance claim needs median V/C and V/W total p99 <= .95 with >= 4/5 paired wins against each on the A50 primary five, zero output differences, no hidden loss, and a successful full A50 confirmation; P10 scores the pilot clause only; an implementation claim needs the same checks again on fresh owner-transport captures",
+  "descriptive": "B = floor(S/6) sensitivity, descriptive only; no search over B, S or the 700 us"
+ },
+ "E80": {
+  "issuer": "scripts/e80_dispatch.rs (protocol version 2): HELLO 2 generation policy S B max_pending (rejects version mismatch, incompatible definitions, second leader); GRANT/ACK/DRAIN as E77; frames <= 1,024 bytes checked before allocation; one pending grant; bounded queue 4,096; rows [ordinal, queued, earliest, write, ack, v_after] ns; control pipes only",
+  "driver": "python/e80_live.py: GRANT -> write the whole shallow wave (partial writes handled) -> ACK; replies read independently; one terminal reply per parent; arrival clock never paused; no grant around repairs or evidence",
+  "captures": "rows D50, A50, D70 at 61, 61, 85 misses/s; seeds 80101-80103; row and policy order rotated by seed; open-loop F, A, challenger and V on one SCV-4 stream (100 warm-up + 2,000 timed); backlogged (depth 32) A, challenger and V; the challenger is the E79-selected issuer (an exact duplicate of another arm is omitted and the denominator reported)",
+  "acceptance": "zero normalized reply differences vs F; no missing, duplicate or corrupted reply; busy capture rejected if > 1% timed tickets find the queue empty; one retry only on independently recorded infrastructure corruption, both kept; issuer log reconstructed independently (bracket identity, last warm-up ACK, envelope at the client's actual send boundaries)",
+  "faults": [
+   "stale generation",
+   "stale membership/second leader",
+   "duplicate ACK",
+   "short write (truncated frame)",
+   "zero-progress timeout",
+   "out-of-order ordinal",
+   "malformed length",
+   "killed receiver (shard child)",
+   "restarted issuer without fence",
+   "queue at capacity",
+   "DRAIN with in-flight work",
+   "100 ms pause immediately before a grant",
+   "100 ms pause after the last owner write before ACK"
+  ],
+  "cpu": "issuer CPU from /proc per run and wall time; a resource sensitivity at max(300 us, observed upper per-grant CPU) upstream service"
+ },
+ "E81": {
+  "quota": "d[t,j] = ((t+1)N + j)//m - (tN + j)//m over sorted survivors, N=953, L=2m, lookup by original parent ordinal mod L; states H in {46,48,52} healthy + every single loss = 149 (47 + 49 + 53)",
+  "solver": "python/e81_quota.py: forced lost-incident edges; per turn an integral Dinic flow source->A(rem) , A->B(free pair multiplicity), B->sink(sum_a free - rem[b]); floor(mult/2) per side pre-split first, unconstrained graph on failure (recorded); source arcs rotated by t mod |A|; B neighbours by cumulative A fraction (exact fraction), then cyclic id, then id; within a pair the x slots go to shards with the fewest previous A assignments, ties by a rotation of the sorted ids; no random seed search",
+  "checker": "python/e81_check.py, independent: own decoder and digest check, membership bitmap, generation digest, legality, forced edges, per-turn quotas, every cyclic window up to L by prefix sums, ceiling attained; tiny exhaustive comparison >= 500 cases seed 81011 (<= 10 shards) with cut witnesses recomputed; mutations (reversed columns, off-by-one phase, repeat/missing shard, departing member, table changed after start, different state, different generation, C0 substituted)",
+  "table_format": "magic SE29QUOTA\\0, version 1, N, H, L, live bitmap, generation sha256, table sha256, L x 953 one-byte owner ids",
+  "fairness": "hot-copy share min/median/p99/max, never-sent-to-one-copy count, longest single-copy run (cache-transfer risk, disclosed)",
+  "controls": "C0 (28L, own S), Spread (e34_replay.schedules(H,lost)['spread']), Packed (secondary), Shuffle (Quota rows permuted once by random.Random(81029 + 1000H + (0 if lost is None else lost+1)))",
+  "calibration": "w_h = (sum_t count[t,h]/L)(f + 40r/953) + e_h with e_h the placement evidence MB per parent; S_plan = ceil(1e9 x 1.02 x max over healthy and every single loss of w_h / 6000) ns, exact fractions, outward rounding; cross-checked with e49_capacity.owner_load; C0 keeps its registered E75 S exactly (the 1-ns rounding difference disclosed); Quota and Shuffle share S; Spread's S computed and checked",
+  "acceptance": "a fleet is eligible only if every state it needs is built and independently checked"
+ },
+ "E82": {
+  "driver": "scripts/e82_fanout.rs (one process, one poll() loop multiplexing the issuer control pipes, 46-52 pre-opened UnixStream pairs and the event-driven receivers) + python/e82_capture.py; issuer = e80_dispatch in its own process; no listener, no ports",
+  "frame": "synthetic profile v1, little endian: u32 payload_len | 'SE29' | u16 version | u16 header_len | u64 epoch | u64 parent | u16 turn | u16 owner | u16 shards | u16 common_len | u16 record_len | u16 flags (40-byte header); 96 deterministic common bytes; per shard (ascending id) u16 id | u8 budget | u8 m=4 | u16 k=160 | u16 route_len=64 | 64-byte route permutation | u64 generation tag (80 bytes); permutations from seed 82001 by deterministic rotations of 15 seeded bases; no compression; 76,240 record bytes per parent; doubled-record sensitivity (160-byte records, incompressible padding); E38's JSON shallow request shares only route, budget, m and k (measured-length sensitivity reported)",
+  "receiver": "validates version, length, membership, generation, owner, turn, exact shard coverage from the plan table, duplicates, route permutation, budget; one receipt per (parent, owner); accepts fragmented reads",
+  "captures": "three seeds 82101-82103, 100 warm-up + 2,000 timed, depth-32 backlog; priorities: (1) D50, A50, D70 with C0, actual C0 gap, selected issuer, healthy + 28L worst loss, plus contemporaneous strict A captures on D32/52 and A1/46; (2) D75 Quota and Spread own gaps, healthy + loss 26 (+ analytic worst if distinct); (3) D75 C0 own gap, Quota at the old C0 gap, Shuffle own gap; (4) Quota/Spread on 50/70 rows only if a C0 anchor fails; (5) the selected fallback/extension plan; open-loop cross-check seeds 82201-82203 at 91/s (leading D75 plan) and 61/s (D50)",
+  "timing_use": "per plan and state: valid seed-ordered busy samples concatenated; an uncaptured loss state uses the captured loss stream with the greatest mean excess over B (strict A: mean b), then largest p99 b, then smallest lost id, if its contact count and size are within the tested envelope; a common-timing control on D75 uses the chosen Quota busy trace for every assignment",
+  "receiver_sensitivity": "index release at issuer ACK + the measured client last-receipt residual (ordinal prefix max), issuer history unchanged; headlines that fail it say 'ACK boundary only'",
+  "faults": [
+   "recipient reads delayed 25 ms",
+   "recipient reads delayed 100 ms",
+   "sender paused after half the destinations",
+   "epoch change while repairs remain",
+   "receiver killed mid-frame",
+   "short write and broken pipe",
+   "duplicate assignment",
+   "late receipt",
+   "wrong turn",
+   "dropped ACK",
+   "stale-generation reply"
+  ],
+  "repair_affinity": "a ring of (generation, parent, turn) until completion; 40 repair ids resent to the saved owners after newer first waves; deterministic fixture hits merged with the production tie comparator; corrupted copy must fail",
+  "cost_audit": "sender, issuer and receiver CPU per offered miss; added coordinator and busiest-owner demand at the guarded peak; bytes/s and packets/s at ingress, coordinator, sender, busiest recipient; +0.25, +1, +3 ms grant-to-ACK scenarios; all-additive sensitivity if overlap is unresolved"
+ },
+ "E83": {
+  "evidence_classes": [
+   "frozen-pair pilot (28L two-server pairs)",
+   "fresh two-server run (E80)",
+   "owner transport replay (E82 timing + the fixed search simulation): primary"
+  ],
+  "replay": "python/e83_replay.py with an explicit immutable plan object (table, L, digest, H, lost) serialized into the unchanged E73 kernel; repairs on the original parent's row; evidence map unchanged; releases from the arm's clock on the ACK boundary; gate load from the arm's saturated interval; original offered times as the latency origin",
+  "correctness": ">= 300 toy cases seed 83001 vs an independent slow FIFO simulator (periods 1,2,3,4,46,51,92,102,104; ties, empty stages, redirects, evidence modes, delayed grant, warm-up mid-period, a parent finishing beyond the window), endpoints within 1e-8 s; 24 archived records; trace discriminator (C0 vs Quota on a toy hot owner; payload table byte-for-byte; C0-substituted table rejected); work counts parents x 953 / x 40 / x 160 and per-host totals from events at 1e-8",
+  "static": "price < 3,000,000 cents; legal placement and RAM as inherited; plan-aware hottest-owner disk (owner_load on the plan's own table, every state, upper tick) and CPU (max first-wave calls per parent); E71 conservation and minimum GPUs; standalone judge guard (queue25a.guard, independent of the plan); plan-aware E72 and E56 bound on the plan's table (necessary conditions only)",
+  "gates": "end-to-end p99 <= 1.000 s from offered arrival; judge p99 < .250 s; no E76 growth; gate load < 1; every resource utilization < 1; no queue overflow, missing request or partial response; both G and G-1 active with each owner state",
+  "search_tree": [
+   "A: D50, A50, D70 with C0, the selected issuer and their own owner transport; strict A on the same pairs; full 80-cell screen each; a failing C0 anchor tries Spread then Quota as separate branches",
+   "B: D75 geometry panel (C0 own S, Quota old C0 S, Quota own S, Spread own S, Shuffle own S; C0 at the Quota S descriptive only if its static checks pass) on the primary five; 52+9 then 52+10 with the guard for each GPU count; preference C0, Spread, Quota unless Quota meets its ordering gate",
+   "C: one lower-price challenge at 50: 46+7 D32 guard and price first",
+   "D: fallbacks (65 then 60 on 52+9; A50 on 48+8; 77.5 then 80 after a D75 pass; 75 on 48+10 low priority)",
+   "E: no 100 q/s replay; analytical exclusion only"
+  ],
+  "grids": {
+   "pilot": "tick +1, seeds 49101-49105, historical, C0 worst loss, G-1",
+   "anchor80": "healthy + worst loss x ticks 0,+1 x 2 views x 2 GPU states x 5 seeds",
+   "extended": "healthy + distinct losses of {0,10,23, C0 worst, candidate worst} x ticks -1,0,+1 x 2 views x 2 GPU states x 5 seeds; plus every single loss at tick +1 historical G-1 seed 49103 for each finalist",
+   "replication": "seeds 83101-83105, ticks 0,+1, healthy + candidate worst, 2 views, G-1",
+   "confirmation": "41 ticks i/20, seeds 49201-49205, the extended state set, 2 views, 2 GPU states; 205 keys per combination; 4,100 cells for 5 states, 4,920 for 6"
+  },
+  "seal": "one selection and at most one backup per goal sealed (digest of row, bytes, S, B, plan/epoch digests, transfer/overhead paths, offsets, source hashes, exclusions) before any confirmation seed is read",
+  "budget": "at most eight full band attempts (early rejections included), order D50, A50, D70, D75, then sealed backups, one lower-cost or lower-rate option, the strongest higher-rate option; one slot kept for a D50 backup when needed; D75b only by the registered condition; a band starts only if it can finish before the compute cutoff with 25% margin"
+ },
+ "E84": {
+  "panels": "D50, the highest newly confirmed D32 rate (or the failed D70 panel), A50 if complete; primary five cells each",
+  "fixed": {
+   "disk_GB_s": [
+    4.5,
+    5.0,
+    5.25,
+    5.5,
+    5.75,
+    6.0,
+    6.25
+   ],
+   "f_scale": [
+    0.95,
+    1.0,
+    1.05,
+    1.1,
+    1.2
+   ],
+   "cache": [
+    0.3,
+    0.35,
+    0.4
+   ],
+   "correlated": [
+    "matched",
+    "permuted"
+   ],
+   "scv": [
+    1,
+    4,
+    7
+   ],
+   "timing": [
+    "each capture alone",
+    "rotated by 997",
+    "blocks of 128 sorted by descending mean",
+    "+.25 ms",
+    "+1 ms",
+    "+3 ms"
+   ],
+   "service": [
+    "sampled evidence",
+    "2x repair MB",
+    "no judge transfer",
+    "25% lost CPU/disk overlap"
+   ],
+   "combined": "35% cache, +5% f, +.25 ms, 5.5 GB/s"
+  },
+  "recalibration": "5.00, 5.50, 6.00 GB/s and +10% f: S and B recomputed by the frozen rule, transport deltas held (transfer assumption)",
+  "bootstrap": "circular moving-block bootstrap, 20 draws, seed 84021, D50 upper trace, if time permits",
+  "q100": "W(f) = 953f + 40r + 160z; lambda W <= (H-1)R; f_max = ((H-1)R/lambda - 40r - 160z)/953; integer search over H, G under $30k; gap table"
+ },
+ "forecasts": [
+  {
+   "id": "P01",
+   "path": "gate.reference_errors",
+   "def": "Python, Rust and history-oracle disagreement count",
+   "lo": 0,
+   "hi": 0,
+   "kind": "validation",
+   "comparator": "lo <= value <= hi, inclusive, raw value"
+  },
+  {
+   "id": "P02",
+   "path": "gate.bracket_errors",
+   "def": "Sender bracket violations for V on valid property cases",
+   "lo": 0,
+   "hi": 0,
+   "kind": "validation",
+   "comparator": "lo <= value <= hi, inclusive, raw value"
+  },
+  {
+   "id": "P03",
+   "path": "pilot.D50.v_pass",
+   "def": "V successes out of the frozen 80",
+   "lo": 80,
+   "hi": 80,
+   "kind": "performance",
+   "comparator": "lo <= value <= hi, inclusive, raw value"
+  },
+  {
+   "id": "P04",
+   "path": "pilot.A50.v_pass",
+   "def": "Same, A1 at 50",
+   "lo": 74,
+   "hi": 80,
+   "kind": "performance",
+   "comparator": "lo <= value <= hi, inclusive, raw value"
+  },
+  {
+   "id": "P05",
+   "path": "pilot.D70.v_pass",
+   "def": "Same, D32 at 70",
+   "lo": 72,
+   "hi": 80,
+   "kind": "performance",
+   "comparator": "lo <= value <= hi, inclusive, raw value"
+  },
+  {
+   "id": "P06",
+   "path": "pilot.A50.v_over_a",
+   "def": "V/A total p99 ratio, median of five within-seed ratios",
+   "lo": 0.53,
+   "hi": 0.86,
+   "kind": "performance",
+   "comparator": "lo <= value <= hi, inclusive, raw value"
+  },
+  {
+   "id": "P07",
+   "path": "pilot.D70.v_over_a",
+   "def": "V/A total p99 ratio",
+   "lo": 0.52,
+   "hi": 0.88,
+   "kind": "performance",
+   "comparator": "lo <= value <= hi, inclusive, raw value"
+  },
+  {
+   "id": "P08",
+   "path": "pilot.A50.v_over_c",
+   "def": "V/C total p99 ratio",
+   "lo": 0.89,
+   "hi": 1.14,
+   "kind": "performance",
+   "comparator": "lo <= value <= hi, inclusive, raw value"
+  },
+  {
+   "id": "P09",
+   "path": "pilot.A50.v_over_w",
+   "def": "V/W total p99 ratio",
+   "lo": 0.72,
+   "hi": 1.08,
+   "kind": "performance",
+   "comparator": "lo <= value <= hi, inclusive, raw value"
+  },
+  {
+   "id": "P10",
+   "path": "pilot.A50.v_specific",
+   "def": "Pilot latency clause against C and W jointly, 1 if both pass",
+   "lo": 0,
+   "hi": 0,
+   "kind": "performance",
+   "comparator": "lo <= value <= hi, inclusive, raw value"
+  },
+  {
+   "id": "P11",
+   "path": "live.real_reply_errors",
+   "def": "Two-server timed normalized differences, omissions and duplicates",
+   "lo": 0,
+   "hi": 0,
+   "kind": "validation",
+   "comparator": "lo <= value <= hi, inclusive, raw value"
+  },
+  {
+   "id": "P12",
+   "path": "live.D50.v_mean_b_ms",
+   "def": "Max of 3 busy mean o+h, two-server V, ms",
+   "lo": 0.12,
+   "hi": 1.85,
+   "kind": "performance",
+   "comparator": "lo <= value <= hi, inclusive, raw value"
+  },
+  {
+   "id": "P13",
+   "path": "live.D70.v_overshoot_p99_ms",
+   "def": "6,000 timed-only busy V tickets, pooled o p99, ms",
+   "lo": 0.01,
+   "hi": 3.5,
+   "kind": "performance",
+   "comparator": "lo <= value <= hi, inclusive, raw value"
+  },
+  {
+   "id": "P14",
+   "path": "live.silent_faults",
+   "def": "Successful partial responses across mandatory E80 faults, count",
+   "lo": 0,
+   "hi": 0,
+   "kind": "validation",
+   "comparator": "lo <= value <= hi, inclusive, raw value"
+  },
+  {
+   "id": "P15",
+   "path": "geometry.valid_states",
+   "def": "Feasible independently valid Quota states H=46,48,52 out of 149",
+   "lo": 149,
+   "hi": 149,
+   "kind": "geometry",
+   "comparator": "lo <= value <= hi, inclusive, raw value"
+  },
+  {
+   "id": "P16",
+   "path": "geometry.max_window_excess_calls",
+   "def": "Max calls above ceil(kN/m) for all eligible Quota states",
+   "lo": 0,
+   "hi": 0,
+   "kind": "validation",
+   "comparator": "lo <= value <= hi, inclusive, raw value"
+  },
+  {
+   "id": "P17",
+   "path": "geometry.H52.gap_ms",
+   "def": "D32 equalized planned S including evidence and 2% margin, ms",
+   "lo": 9.44,
+   "hi": 9.5,
+   "kind": "geometry",
+   "comparator": "lo <= value <= hi, inclusive, raw value"
+  },
+  {
+   "id": "P18",
+   "path": "geometry.H46.gap_ms",
+   "def": "A1 equalized planned S, ms",
+   "lo": 13.07,
+   "hi": 13.15,
+   "kind": "geometry",
+   "comparator": "lo <= value <= hi, inclusive, raw value"
+  },
+  {
+   "id": "P19",
+   "path": "geometry.H52.healthy_contact_ratio",
+   "def": "Mean first-wave owners Quota / C0 healthy",
+   "lo": 1.99,
+   "hi": 2.01,
+   "kind": "analytical",
+   "comparator": "lo <= value <= hi, inclusive, raw value"
+  },
+  {
+   "id": "P20",
+   "path": "wire.D50.c0.mean_b_ms",
+   "def": "Selected issuer, worst seed, C0 healthy owner transport",
+   "lo": 0.1,
+   "hi": 2.8,
+   "kind": "performance",
+   "comparator": "lo <= value <= hi, inclusive, raw value"
+  },
+  {
+   "id": "P21",
+   "path": "wire.D75.quota.mean_b_ms",
+   "def": "Same, D75 Quota, healthy",
+   "lo": 0.15,
+   "hi": 3.5,
+   "kind": "performance",
+   "comparator": "lo <= value <= hi, inclusive, raw value"
+  },
+  {
+   "id": "P22",
+   "path": "wire.D75.quota.mean_bytes",
+   "def": "Owner-frame application bytes per parent, synthetic primary profile",
+   "lo": 80000,
+   "hi": 92000,
+   "kind": "analytical",
+   "comparator": "lo <= value <= hi, inclusive, raw value"
+  },
+  {
+   "id": "P23",
+   "path": "wire.D75.quota.max_mean_excess_ms",
+   "def": "Worst busy-stream mean positive excess over V's B, all captured D75 states",
+   "lo": 0,
+   "hi": 0.45,
+   "kind": "performance",
+   "comparator": "lo <= value <= hi, inclusive, raw value"
+  },
+  {
+   "id": "P24",
+   "path": "wire.logical_errors",
+   "def": "Invalid/missing/duplicate logical assignments, positive test",
+   "lo": 0,
+   "hi": 0,
+   "kind": "validation",
+   "comparator": "lo <= value <= hi, inclusive, raw value"
+  },
+  {
+   "id": "P25",
+   "path": "order.D75.quota_over_spread",
+   "def": "Matched timing primary total p99 ratio",
+   "lo": 0.82,
+   "hi": 1.16,
+   "kind": "performance",
+   "comparator": "lo <= value <= hi, inclusive, raw value"
+  },
+  {
+   "id": "P26",
+   "path": "order.D75.quota_over_shuffle",
+   "def": "Matched timing primary total p99 ratio",
+   "lo": 0.93,
+   "hi": 1.07,
+   "kind": "performance",
+   "comparator": "lo <= value <= hi, inclusive, raw value"
+  },
+  {
+   "id": "P27",
+   "path": "order.D75.specific_pilot",
+   "def": "Ordering pilot beats both controls by the preregistered rule",
+   "lo": 0,
+   "hi": 0,
+   "kind": "performance",
+   "comparator": "lo <= value <= hi, inclusive, raw value"
+  },
+  {
+   "id": "P28",
+   "path": "screen.D50.c0_successes",
+   "def": "Fresh owner transport, original C0 80 cells",
+   "lo": 78,
+   "hi": 80,
+   "kind": "performance",
+   "comparator": "lo <= value <= hi, inclusive, raw value"
+  },
+  {
+   "id": "P29",
+   "path": "screen.A50.c0_successes",
+   "def": "Same, A1 50",
+   "lo": 60,
+   "hi": 80,
+   "kind": "performance",
+   "comparator": "lo <= value <= hi, inclusive, raw value"
+  },
+  {
+   "id": "P30",
+   "path": "screen.D70.c0_successes",
+   "def": "Same, D32 70",
+   "lo": 55,
+   "hi": 80,
+   "kind": "performance",
+   "comparator": "lo <= value <= hi, inclusive, raw value"
+  },
+  {
+   "id": "P31",
+   "path": "screen.D75.quota_upper_p99_s",
+   "def": "Median total p99, five upper-tick historical loss-26 one-down cells, own timing",
+   "lo": 0.56,
+   "hi": 1.3,
+   "kind": "performance",
+   "comparator": "lo <= value <= hi, inclusive, raw value"
+  },
+  {
+   "id": "P32",
+   "path": "band.D50.primary_pass",
+   "def": "First sealed main D50 band",
+   "lo": 1,
+   "hi": 1,
+   "kind": "band",
+   "comparator": "lo <= value <= hi, inclusive, raw value"
+  },
+  {
+   "id": "P33",
+   "path": "band.A50.primary_pass",
+   "def": "First sealed main A50 band",
+   "lo": 1,
+   "hi": 1,
+   "kind": "band",
+   "comparator": "lo <= value <= hi, inclusive, raw value"
+  },
+  {
+   "id": "P34",
+   "path": "band.D70.primary_pass",
+   "def": "First sealed main D70 band",
+   "lo": 1,
+   "hi": 1,
+   "kind": "band",
+   "comparator": "lo <= value <= hi, inclusive, raw value"
+  },
+  {
+   "id": "P35",
+   "path": "band.D75.primary_pass",
+   "def": "First sealed 52+9 D75 band",
+   "lo": 0,
+   "hi": 0,
+   "kind": "band",
+   "comparator": "lo <= value <= hi, inclusive, raw value"
+  },
+  {
+   "id": "P36",
+   "path": "stress.D50.disk45_successes",
+   "def": "Five primary upper-tick cells at 4.5 GB/s with fixed pacing",
+   "lo": 0,
+   "hi": 2,
+   "kind": "performance",
+   "comparator": "lo <= value <= hi, inclusive, raw value"
+  },
+  {
+   "id": "P37",
+   "path": "stress.D50.cache30_successes",
+   "def": "Same five at 30% cache with original BW",
+   "lo": 3,
+   "hi": 5,
+   "kind": "performance",
+   "comparator": "lo <= value <= hi, inclusive, raw value"
+  },
+  {
+   "id": "P38",
+   "path": "stress.D50.ack3_successes",
+   "def": "Same five with 3 ms added per grant after write",
+   "lo": 0,
+   "hi": 3,
+   "kind": "performance",
+   "comparator": "lo <= value <= hi, inclusive, raw value"
+  }
+ ],
+ "scoring": "path below runs/phase29/summary.json; ratios are medians of within-seed ratios; busy row means are the maximum of the three per-capture means; band booleans 1 complete pass / 0 triggered and rejected / null not run (a screen rejection never counts); validation IDs P01, P02, P11, P14, P16, P24 reported apart; P19 and P22 tagged analytical; ledger rows from 623; misses in either direction count",
+ "inputs_sha256": {
+  "runs/phase28l/e78-busy-deltas.json.gz": "c7b2a26be62c81e1eaff2ba95e78a2afbf0190c057c02c22a78a9f9dfa389518",
+  "runs/phase28l/e78-busy.json": "8b7805f586e1ae966fb884ef94231f81bdf61d343dd2c995be4acd1068b6d4fd",
+  "runs/phase28l/e78-screen-D32_50.json": "6d60c36a71fb2968a78e2a35f8ea45af9a7cae2358fa444a1e80f47fb5b3e858",
+  "runs/phase28l/e78-screen-A1_50.json": "dfd3df5d5790cb7d84476beca299d1972cf3245728a3d43dd6df40683d58715a",
+  "runs/phase28l/e78-screen-D32_70.json": "a42d30992b114a4443b9d71b7ec619a6338fe175966eafd6059bab69f137af13",
+  "runs/phase28l/e78-band-D32_50.json": "9e42670fc6c9cdb9839f15ab6991c504eafc344347496c47a7bd9bcf579939b8",
+  "runs/phase28l/e78-band-D32_50.cells.json.gz": "a0d2b97a1ebd56c23d2609f2411da78c60c17e505fecbe59d33c4d14a8dca0b8",
+  "runs/phase28l/summary.json": "f61a45ac213ee609ac80f9cf19be4cb6da85650dbfdf124c4d60dfe872ab2f1a",
+  "runs/phase28j/e75-plans.json": "14eb39d269491269613542de294f0f52815b0dcf6c0b291b82e4885b7334dff9",
+  "runs/phase28j/e76-grid.json": "d64d38d489522dda08f469cc823f86c2d3ce789b523cbddc9678b500d1167609",
+  "runs/phase28j/e77-live.json": "b37c01431dd1ebf73d4302126b5b1cbe9695eb10657db25d910026f14622c223",
+  "runs/phase28j/e76-band-a1_50-46-8-S.cells.json.gz": "9f1370d74b84960bac3f3bfa6c00fcb770d4074a406f6f0f760e792eba681735",
+  "runs/phase28j/e76-band-d32_above50-70-52-9-D32-S.cells.json.gz": "562e72aef45dec1a205cb29533633ae366a79c75ea98fd326d8f63c0a9a42d2b",
+  "runs/phase28j/e76-band-d32_50-46-8-S.cells.json.gz": "2cd490a6ed61715f451327523201d28beaa95d8f00fa5e8b7a2cc49bbb6de8a7",
+  "runs/phase28j/e76-band-control-50-46-8-D32-F.cells.json.gz": "691df807de4e73d166ab10102589a5856289a68fc3853912dd987c78c35a1909",
+  "python/e78_ack.py": "4cae8e84babcebcab525904973ce88ab9dd3d70da318918d4771fd44cf0a49ba",
+  "python/e77_live.py": "473fe3fb352c6f79632f27cf679604feb7b1edfba9e6b24dc561ef7e801cba2e",
+  "python/e76_replay.py": "8a6b21cd52413456433110b9e49d85a33a70bbc6c2f120fd356fc6ee44c76963",
+  "python/e76_grid.py": "baf41264a0461216c45736a6699350909c27f2aa3d455eb53033bbebc6dcbba7",
+  "python/e76_sens.py": "87b8d24b68f4a9f7ddac8e93ec303cbe45fc778163f0f271d7ae75df73bcc2f5",
+  "python/e75_gate.py": "45d8103727e33e1b1f0350135606f5e4ff2a6ab066cdc1d78354e0afff9276a2",
+  "python/e73_replay.py": "f2c7849a92b338185f66fa531f874c206719351f24665752a510eb074446fdca",
+  "python/e72_bound.py": "9171ec8db0dce2c36782c8baf3134f6965a4bdebc9a52a22fd0a82dd62393c7a",
+  "python/e71_grid.py": "bc54735642b1b5250ec879684f8d0315d8ed814d8fe85ee15b44bac4379fadc4",
+  "python/e66_capacity.py": "399eb86736859cdcd3ff50939adec5d9a0a76349287e2cfb760322c6462d6ac6",
+  "python/e49_capacity.py": "49a1088d2f2771894b970fb39dbcb517afc404363d1c9957dbb91406c4ee91d2",
+  "python/e34_plan.py": "e86de93bfbc1c6732ee9982c977247de63c79dd597887dbdca7731a65363f734",
+  "python/e34_replay.py": "9ccf215a2006baeb3da037071f27fb6e6224199f49614881325514e2061d617c",
+  "python/e24_place.py": "c67ac6fc6753abd78552e8136de8592f3c38fdf78f95bbfc8edc62bb28e1701b",
+  "python/queue25a.py": "dc0138533ea6bad771789207c5d3bf609d03e02f75005437e40d82e46e49fd27",
+  "python/e31_replay.py": "7b8dfe981330a7e5c2fa9c10b3d53ffbb5f47d7b7ab171fceee89854c4f0160b",
+  "scripts/e73_kernel.rs": "3aaa20e92b70192cb1b0d7f5037b55ecc9e25160f0d57689001d284488fe0ec7",
+  "scripts/e72_bound.rs": "573f46874597378c6b79f81d74c3eee836e7b66563af3423bdf697bd7fc0d347",
+  "scripts/e77_dispatch.rs": "528978a695f8c35c0ac280e40e6eb7eaee49971857b295512f233dad90f98963",
+  "crates/se/src/admission.rs": "ac26b12e9ed32048878750fec59cf844a034a86a13707bebc2a874fd7e67779a",
+  "python/e79_gate.py": "77614381e50eae9bf049b91a3200c8a34cb26c74e38b00af9c5cf0e74f5a7bd7",
+  "crates/se/src/ack_gate.rs": "645519d4aef4b0c5323995206c76fe35e45ed41a16192e2b79cf9c5e05be012f",
+  "scripts/e79_gate.rs": "0edbc7bc90ce681e3a7778bce182804d0af4c67113d6b4aeaab2dfccc2856afc",
+  "python/e81_quota.py": "153a79015507cd9d2e80df4c8f16c924b01e03ad600b5084545182df6a093fdf",
+  "python/e81_check.py": "8d4d252af59143d0e24db896189e5795d227e867823406a39b105ee378540ff1",
+  "crates/se/src/lib.rs": "5839bdc288adac6b24971d671545c1635989b6e15d7856151fcce45574529a30"
+ },
+ "binaries": {
+  "se": "2cf2a151ac9412cbce5680f1e72dbb343f2344842db39cea4ce2403092bea32c (28J scratch, reused read-only)",
+  "e73_kernel": "bfec1c571255ed928a066e800e0d495df474bd18354ce28ce05ff47881ec1cbe (28J e72bin, reused read-only)"
+ },
+ "disclosures_at_registration": [
+  "code finished before registration: python/e79_gate.py, crates/se/src/ack_gate.rs, scripts/e79_gate.rs, python/e81_quota.py, python/e81_check.py (toy tests only)",
+  "pre-registration runs: toy fixtures of E79 (worked example, 300 property cases, exhaustive, mutants, 400 Rust cross-checks) and E81 (directive toys, 120 tiny cases); the E81 mutation suite built two real 46-host tables (losses 13 and 14) as fixtures: both feasible; no other real table, capture or replay was run",
+  "code to be written after registration (disclosed in runs/phase29/code-log.json with hashes at each real run): scripts/e80_dispatch.rs, python/e80_live.py, scripts/e82_fanout.rs, python/e82_capture.py, python/e83_replay.py (capacity and grid helpers inside or beside it), python/e84_margin.py, scripts/run_29.py, scripts/reproduce_29.py, scripts/demo_29.py, python/test_e29.py, summary and page generators",
+  "the source and input digests of every real run are appended to the private run log before the run and copied sanitized to runs/phase29/runlog-sources.json"
+ ]
+}
