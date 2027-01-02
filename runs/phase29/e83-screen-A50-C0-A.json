@@ -1,0 +1,87 @@
+{
+ "branch": {
+  "name": "A50-C0-A",
+  "row": "A50",
+  "plan": "C0",
+  "policy": "A",
+  "S": 13611053,
+  "source": "e82:A",
+  "G": 8,
+  "worst": 13,
+  "cand_worst": 13,
+  "grids": [
+   "pilot5",
+   "anchor80"
+  ]
+ },
+ "grids": {
+  "pilot5": {
+   "cells": 5,
+   "pass": 0,
+   "worst_p99_s": 1.6838652009473662,
+   "worst_judge_s": 0.09500365886390227,
+   "worst_p999_s": 2.155037437656574,
+   "worst_max_s": 2.33393392303401,
+   "max_gate_util": 0.9029516900013332,
+   "max_disk_util": 0.8170348457774212,
+   "max_cpu_util": 0.5383226634098156,
+   "max_admit_p99_ms": 1553.1620807519175,
+   "work_checks": true,
+   "early_grants": 0,
+   "first_fail": {
+    "view": "historical",
+    "lost": 13,
+    "tick": 1,
+    "rate": 61.0,
+    "seed": 49101,
+    "active": 7,
+    "p99": 1192.31008712336,
+    "judge_p99": 93.34631946083505,
+    "admit_p99_ms": 1059.701401266807,
+    "gate_util": 0.9029516900013332,
+    "growing": false,
+    "admit_growing": false
+   },
+   "timing_streams": {
+    "13": "13"
+   },
+   "required": 5,
+   "complete": true
+  },
+  "anchor80": {
+   "cells": 80,
+   "pass": 8,
+   "worst_p99_s": 1.6838652009473662,
+   "worst_judge_s": 0.09503521177839502,
+   "worst_p999_s": 2.241073874066842,
+   "worst_max_s": 2.4207540753283183,
+   "max_gate_util": 0.9029516900013332,
+   "max_disk_util": 0.8170348457774212,
+   "max_cpu_util": 0.5383226634098156,
+   "max_admit_p99_ms": 1553.1620807519175,
+   "work_checks": true,
+   "early_grants": 0,
+   "first_fail": {
+    "view": "historical",
+    "lost": null,
+    "tick": 0,
+    "rate": 60.0,
+    "seed": 49101,
+    "active": 8,
+    "p99": 1050.0308732637222,
+    "judge_p99": 83.65137611349382,
+    "admit_p99_ms": 920.9628226442419,
+    "gate_util": 0.88395593614,
+    "growing": false,
+    "admit_growing": false
+   },
+   "timing_streams": {
+    "None": "h",
+    "13": "13"
+   },
+   "required": 80,
+   "complete": true
+  }
+ },
+ "elapsed_s": 89.89003920555115
+}

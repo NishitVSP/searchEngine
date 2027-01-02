@@ -1,0 +1,35 @@
+{
+ "kernel": {
+  "cases": 300,
+  "seed": 83001,
+  "periods": [
+   1,
+   2,
+   3,
+   4,
+   46,
+   51,
+   92,
+   102,
+   104
+  ],
+  "mismatches": 0,
+  "lost_host_work": 0
+ },
+ "bound": {
+  "cases": 500,
+  "seed": 83002,
+  "oracle_disagreements": 0,
+  "rust_disagreements": 0,
+  "bound_above_observed_late": 0
+ },
+ "discriminator": {
+  "first_event_differs": true,
+  "repair_owner_differs": true,
+  "C0_per_host_rel": 2.715462753989899e-12,
+  "quota_per_host_rel": 2.305480334805077e-12,
+  "c0_substitution_rejected": true,
+  "per_host_ok": true
+ },
+ "pass": true
+}

@@ -1,0 +1,29 @@
+{
+ "name": "A50-C0-V",
+ "row": "A50",
+ "plan": "C0",
+ "policy": "V",
+ "S": 13611053,
+ "source": "e82:V",
+ "G": 8,
+ "worst": 13,
+ "cand_worst": 13,
+ "grids": [
+  "pilot5",
+  "anchor80"
+ ],
+ "screens": [
+  "runs/phase29/e83-screen-A50-C0-V.json",
+  "runs/phase29/e83-screen-A50-C0-V-ext.json"
+ ],
+ "static": {
+  "source": "runs/phase28j/e76-grid.json (identical C0 fleet inputs)",
+  "bill_cents": 2699811,
+  "eligible": true,
+  "disk_worst_GB_s": 4.88396598193338,
+  "cpu_max": 0.45577574689344674,
+  "guard": true,
+  "bounds": true
+ },
+ "role": "primary"
+}

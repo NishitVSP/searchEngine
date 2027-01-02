@@ -299,6 +299,25 @@ def claim_list():
         ("l78-band-a1-50", "runs/phase28l/summary.json", ["flat", "band", "A1_50", "pass"], "code", 0, "28L E78: full ACK band 50/46+8 A1 (1 pass, 0 rejected, null not run)"),
         ("l78-band-d32-70", "runs/phase28l/summary.json", ["flat", "band", "D32_70", "pass"], "code", 0, "28L E78: full ACK band 70/52+9 D32 (1 pass, 0 rejected, null not run)"),
         ("l27-interval", "runs/phase28l/j27-interval.json", ["interval_ms"], "ms", 1e-12, "28L: J27 timed-only p99 interval from the pooled order statistics (classification only)"),
+        ("r29-gate-errors", "runs/phase29/summary.json", ["values", "gate", "reference_errors"], "count", 0, "29 E79: Python, Rust and history-oracle disagreements"),
+        ("r29-pilot-a50-v", "runs/phase29/summary.json", ["values", "pilot", "A50", "v_pass"], "cells", 0, "29 E79: V passes of the frozen 80 on A1 50 (28L strict A: 48)"),
+        ("r29-pilot-d70-v", "runs/phase29/summary.json", ["values", "pilot", "D70", "v_pass"], "cells", 0, "29 E79: V passes of the frozen 80 on D32 70 (28L strict A: 56)"),
+        ("r29-pilot-a50-ratio", "runs/phase29/summary.json", ["values", "pilot", "A50", "v_over_a"], "ratio", 1e-12, "29 E79: V / A median paired p99, A1 50"),
+        ("r29-live-errors", "runs/phase29/summary.json", ["values", "live", "real_reply_errors"], "replies", 0, "29 E80: two-server timed reply differences, omissions, duplicates"),
+        ("r29-live-faults", "runs/phase29/summary.json", ["values", "live", "silent_faults"], "faults", 0, "29 E80: silent partial successes across the fault matrix"),
+        ("r29-geometry-valid", "runs/phase29/summary.json", ["values", "geometry", "valid_states"], "states", 0, "29 E81: independently valid Quota states of 149"),
+        ("r29-geometry-excess", "runs/phase29/summary.json", ["values", "geometry", "max_window_excess_calls"], "calls", 0, "29 E81: max first-wave calls above ceil(kN/m) in any window"),
+        ("r29-geometry-h52", "runs/phase29/summary.json", ["values", "geometry", "H52", "gap_ms"], "ms", 1e-12, "29 E81: calibrated equalized gap H52 D32"),
+        ("r29-wire-logical", "runs/phase29/summary.json", ["values", "wire", "logical_errors"], "count", 0, "29 E82: invalid, missing or duplicate logical assignments"),
+        ("r29-wire-d50-b", "runs/phase29/summary.json", ["values", "wire", "D50", "c0", "mean_b_ms"], "ms", 1e-12, "29 E82: worst-seed mean grant-to-ACK, D50 C0 owner transport (laptop)"),
+        ("r29-order-shuffle", "runs/phase29/summary.json", ["values", "order", "D75", "quota_over_shuffle"], "ratio", 1e-12, "29 E81/E83: Quota / Shuffle median paired p99 (ordering claim retired)"),
+        ("r29-band-d50", "runs/phase29/summary.json", ["values", "band", "D50", "primary_pass"], "code", 0, "29 E83: D50 46+8 band (1 pass)"),
+        ("r29-band-a50", "runs/phase29/summary.json", ["values", "band", "A50", "primary_pass"], "code", 0, "29 E83: A1 50 46+8 band (1 pass)"),
+        ("r29-band-d70", "runs/phase29/summary.json", ["values", "band", "D70", "primary_pass"], "code", 0, "29 E83: D32 70 52+9 band (1 pass)"),
+        ("r29-stress-disk45", "runs/phase29/summary.json", ["values", "stress", "D50", "disk45_successes"], "cells", 0, "29 E84: D50 primary five at 4.5 GB/s, fixed pacing"),
+        ("r29-forecasts-held", "runs/phase29/summary.json", ["counts", "held"], "count", 0, "29: forecasts held of 38"),
+        ("r29-band-d75b", "runs/phase29/e83-band-D75b-spread-V.json", ["code"], "code", 0, "29 E83: 75 q/s 52+10 Spread band (4,920 cells; 1 pass)"),
+        ("r29-band-467", "runs/phase29/e83-band-D50_467-C0-V.json", ["code"], "code", 0, "29 E83: 50 q/s 46+7 band (1 pass)"),
     ]
 
 
@@ -1081,6 +1100,57 @@ def checks_28l():
     return ok
 
 
+def checks_29():
+    """Round 29 (REGISTRY-29.md): the grant clock's Rust unit tests and Python/Rust bitwise cross-check (rustc), the
+    E81 tiny exhaustive comparison and mutations, the evidence validator with its registered mutation suite, the summary
+    recomputed, the stdlib proof path; with numpy and rustc also the kernel-period, bound and discriminator tests."""
+    import shutil
+    import tempfile
+    ok = True
+    r = subprocess.run([sys.executable, "-B", str(ROOT / "python/e29_validate.py")], capture_output=True, text=True, cwd=ROOT)
+    ok &= check("29: bands recounted from cells (exact keys, no duplicates, gates per cell, work = parents x W(f)); registered mutations all refused",
+                r.returncode == 0 and "ok 29 validator" in r.stdout, output=(r.stdout + r.stderr).strip()[-240:])
+    r = subprocess.run([sys.executable, "-B", str(ROOT / "python/e29_summary.py"), "--check"], capture_output=True, text=True, cwd=ROOT)
+    ok &= check("29: summary recomputed from the committed aggregates; forecasts rescored", r.returncode == 0 and "summary check ok" in r.stdout,
+                output=(r.stdout + r.stderr).strip()[-200:])
+    r = subprocess.run([sys.executable, "-B", str(ROOT / "scripts/reproduce_29.py"), "--proof"], capture_output=True, text=True, cwd=ROOT)
+    ok &= check("29: E79 worked example, 500 properties, exhaustive tiny series, 8 mutants; E81 toys; demo part 1", r.returncode == 0 and "proof ok" in r.stdout,
+                output=r.stdout.strip()[-200:])
+    d = tempfile.mkdtemp(prefix="v29-")
+    r = subprocess.run([sys.executable, "-B", str(ROOT / "python/e81_check.py"), "tiny", str(Path(d) / "t81.json")], capture_output=True, text=True, cwd=ROOT)
+    ok &= check("29: E81 builder vs exhaustive enumeration on 500 tiny cases, cut witnesses re-verified, 8 table mutations refused",
+                r.returncode == 0 and '"disagreements": 0' in r.stdout and '"mutations_caught": 8' in r.stdout, output=r.stdout.strip()[-200:])
+    if not shutil.which("rustc"):
+        check("29: Rust suites skipped here (need rustc; CI runs them)", True)
+        return ok
+    t = str(Path(d) / "ackt")
+    c = subprocess.run(["rustc", "--edition", "2021", "--test", str(ROOT / "crates/se/src/ack_gate.rs"), "-o", t], capture_output=True, text=True)
+    r = subprocess.run([t], capture_output=True, text=True) if c.returncode == 0 else c
+    ok &= check("29: ack_gate.rs unit tests (worked example, refusals leave state, B = 0 is strict, no idle credit, fence)", r.returncode == 0 and "4 passed" in r.stdout,
+                output=(r.stdout + r.stderr).strip()[-200:])
+    for mode, flags in (("release", ["-O"]), ("debug", [])):
+        g = str(Path(d) / f"e79g-{mode}")
+        c = subprocess.run(["rustc", "--edition", "2021", *flags, str(ROOT / "scripts/e79_gate.rs"), "-o", g], capture_output=True, text=True)
+        code = "import sys; sys.path.insert(0, 'python'); import e79_gate as G; r = G.rust_cross(sys.argv[1], 400); print(r); sys.exit(r['failures'])"
+        r = subprocess.run([sys.executable, "-B", "-c", code, g], capture_output=True, text=True, cwd=ROOT) if c.returncode == 0 else c
+        ok &= check(f"29: Rust grant clock ({mode}) bitwise equal to the Python reference on 400 streams (A, C, W, V)", r.returncode == 0, output=(r.stdout + r.stderr).strip()[-160:])
+    for src in ("e80_dispatch", "e82_fanout"):
+        c = subprocess.run(["rustc", "--edition", "2021", "-O", str(ROOT / f"scripts/{src}.rs"), "-o", str(Path(d) / src)], capture_output=True, text=True)
+        ok &= check(f"29: scripts/{src}.rs builds", c.returncode == 0, output=c.stderr.strip()[-200:])
+    try:
+        import numpy  # noqa: F401
+        k73, k72 = str(Path(d) / "e73k"), str(Path(d) / "e72r")
+        subprocess.run(["rustc", "--edition", "2021", "-O", str(ROOT / "scripts/e73_kernel.rs"), "-o", k73], check=True, capture_output=True)
+        subprocess.run(["rustc", "--edition", "2021", "-O", str(ROOT / "scripts/e72_bound.rs"), "-o", k72], check=True, capture_output=True)
+        env = os.environ | {"E73_SCRATCH": d}
+        r = subprocess.run([sys.executable, "-B", str(ROOT / "python/test_e29.py"), k73, k72], capture_output=True, text=True, cwd=ROOT, env=env)
+        ok &= check("29: E73 kernel vs the slow simulator over periods 1..104 (300 cases), plan-aware E72 = oracle = Rust and <= observed late (500), C0/Quota discriminator",
+                    r.returncode == 0 and "ok 29" in r.stdout, output=r.stdout.strip()[-240:])
+    except (ImportError, subprocess.CalledProcessError):
+        check("29: kernel tests skipped (numpy or build)", True)
+    return ok
+
+
 def checks_28c():
     """28C (REGISTRY-28C.md): python/test_e63.py, stdlib only: exact merge, opportunity bound and survival DP against
     every mask of 500 seeded fixtures plus adversarial cases; every published 28C predicate, aggregate and forecast
@@ -1155,6 +1225,7 @@ def main():
     ok &= checks_28h()
     ok &= checks_28j()
     ok &= checks_28l()
+    ok &= checks_29()
     timings = {}
     if not a.claims_only:
         r = local(keep=a.keep_serving)

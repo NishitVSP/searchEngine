@@ -1,0 +1,63 @@
+{
+ "branch": {
+  "name": "D50-C0-A-Vpairs",
+  "row": "D50",
+  "plan": "C0",
+  "policy": "A",
+  "timing_policy": "V",
+  "S": 11141758,
+  "source": "e82:V",
+  "G": 8,
+  "worst": 13,
+  "cand_worst": 13,
+  "grids": [
+   "pilot5",
+   "anchor80"
+  ],
+  "note": "strict A recurrence on V's measured D50 owner-transport pairs (same pairs control)"
+ },
+ "grids": {
+  "pilot5": {
+   "cells": 5,
+   "pass": 5,
+   "worst_p99_s": 0.5017871225231829,
+   "worst_judge_s": 0.11345686922254572,
+   "worst_p999_s": 0.6925583101162829,
+   "worst_max_s": 0.9027691263086126,
+   "max_gate_util": 0.7445478262293334,
+   "max_disk_util": 0.6688179563858822,
+   "max_cpu_util": 0.5383226634098156,
+   "max_admit_p99_ms": 335.03273267240274,
+   "work_checks": true,
+   "early_grants": 0,
+   "first_fail": null,
+   "timing_streams": {
+    "13": "13"
+   },
+   "required": 5,
+   "complete": true
+  },
+  "anchor80": {
+   "cells": 80,
+   "pass": 80,
+   "worst_p99_s": 0.5017871225231829,
+   "worst_judge_s": 0.11345686922254572,
+   "worst_p999_s": 0.6925583101162829,
+   "worst_max_s": 0.909460256355942,
+   "max_gate_util": 0.7451833051668334,
+   "max_disk_util": 0.6688179563858822,
+   "max_cpu_util": 0.5383226634098156,
+   "max_admit_p99_ms": 335.32332030847556,
+   "work_checks": true,
+   "early_grants": 0,
+   "first_fail": null,
+   "timing_streams": {
+    "None": "h",
+    "13": "13"
+   },
+   "required": 80,
+   "complete": true
+  }
+ },
+ "elapsed_s": 89.32252097129822
+}

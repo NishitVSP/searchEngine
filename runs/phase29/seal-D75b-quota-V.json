@@ -1,0 +1,151 @@
+{
+ "name": "D75b-quota-V",
+ "branch": {
+  "name": "D75b-quota-V",
+  "row": "D75b",
+  "timing_row": "D75",
+  "plan": "quota",
+  "policy": "V",
+  "S": 9463668,
+  "source": "e82:V",
+  "G": 10,
+  "worst": 26,
+  "cand_worst": 4,
+  "grids": [
+   "pilot5",
+   "anchor80"
+  ],
+  "screens": [
+   "runs/phase29/e83-screen-D75b-quota-V.json",
+   "runs/phase29/e83-screen-D75b-quota-V-ext.json"
+  ],
+  "static": {
+   "bill_cents": 2980275,
+   "eligible_static": true,
+   "disk_worst_GB_s": 5.065845531698881,
+   "cpu_max": 0.5775143931772944,
+   "guard": true,
+   "bounds": true
+  },
+  "role": "backup"
+ },
+ "states": [
+  null,
+  0,
+  4,
+  10,
+  23,
+  26
+ ],
+ "plan_digests": {
+  "None": "c125163a359d861046d3cd94c52473717235a20447c84eeb0b17352e0cae3523",
+  "0": "44699b50f2a385b7c334327292e01c0e32ec4018e7fc3a410e3231052eb5667a",
+  "4": "0ee3faab7843c63f19afd44a9dd0ac2f634984a7e96a551b8437d6dba10c82c8",
+  "10": "6d1fdd23164b915844b9137c82dfa1478f696d68ef0dc3708410c9866f3d6b07",
+  "23": "380731d89dc7e593b6d2931df1511c2abfb9b68454903746e76fe38ff464aa34",
+  "26": "f28a7dabe8dee815519215de492a93b166141ac23827e5f03be2a744e7a2382b"
+ },
+ "timing": {
+  "None": {
+   "stream": "h",
+   "sha256": "345a8a241d2d0b834837043945013d328f42200d498f5f465cf366d60c89b11b",
+   "n": 6000
+  },
+  "0": {
+   "stream": "26 (transfer)",
+   "sha256": "a17f8b4e37163594cdf9ed966dc2a3237bf7df9415444c58b43d4e3b73674e01",
+   "n": 6000
+  },
+  "4": {
+   "stream": "4",
+   "sha256": "2e57f9ac817dc4b514485ba03504f84c7d64870530342fd12f0eb520f64509e5",
+   "n": 6000
+  },
+  "10": {
+   "stream": "26 (transfer)",
+   "sha256": "a17f8b4e37163594cdf9ed966dc2a3237bf7df9415444c58b43d4e3b73674e01",
+   "n": 6000
+  },
+  "23": {
+   "stream": "26 (transfer)",
+   "sha256": "a17f8b4e37163594cdf9ed966dc2a3237bf7df9415444c58b43d4e3b73674e01",
+   "n": 6000
+  },
+  "26": {
+   "stream": "26",
+   "sha256": "a17f8b4e37163594cdf9ed966dc2a3237bf7df9415444c58b43d4e3b73674e01",
+   "n": 6000
+  }
+ },
+ "B_ns": 3154556,
+ "offset_rule": "(7919 * seed + 97) mod len(pairs)",
+ "screens": {
+  "runs/phase29/e83-screen-D75b-quota-V.json": {
+   "pilot5": {
+    "cells": 5,
+    "pass": 5,
+    "complete": true,
+    "worst_p99_s": 0.730036654105902,
+    "worst_judge_s": 0.10341436843577867,
+    "first_fail": null
+   },
+   "anchor80": {
+    "cells": 80,
+    "pass": 80,
+    "complete": true,
+    "worst_p99_s": 0.730036654105902,
+    "worst_judge_s": 0.10375433296201209,
+    "first_fail": null
+   }
+  },
+  "runs/phase29/e83-screen-D75b-quota-V-ext.json": {
+   "extended": {
+    "cells": 360,
+    "pass": 360,
+    "complete": true,
+    "worst_p99_s": 0.730340247670938,
+    "worst_judge_s": 0.10375433296201209,
+    "first_fail": null
+   },
+   "allloss": {
+    "cells": 52,
+    "pass": 52,
+    "complete": true,
+    "worst_p99_s": 0.6675466629367293,
+    "worst_judge_s": 0.10354593305419257,
+    "first_fail": null
+   },
+   "replication": {
+    "cells": 40,
+    "pass": 40,
+    "complete": true,
+    "worst_p99_s": 0.6367954192110119,
+    "worst_judge_s": 0.10308733648412272,
+    "first_fail": null
+   }
+  }
+ },
+ "static": {
+  "bill_cents": 2980275,
+  "eligible_static": true,
+  "disk_worst_GB_s": 5.065845531698881,
+  "cpu_max": 0.5775143931772944,
+  "guard": true,
+  "bounds": true
+ },
+ "exclusions": [],
+ "sources": {
+  "python/e83_replay.py": "84cdc0e377d2f4055085e955297e0a55e282709f2ed20f913f0425000bea5b9c",
+  "python/e83_grid.py": "9582af6579c0f835dca94774ce23db65d19bc0957bb90e62a953c77619575abf",
+  "python/e83_capacity.py": "7730245e6021db8d9bd55ff770b6cd424287139601839413291f8c7115c9851c",
+  "python/e79_gate.py": "77614381e50eae9bf049b91a3200c8a34cb26c74e38b00af9c5cf0e74f5a7bd7",
+  "python/e73_replay.py": "f2c7849a92b338185f66fa531f874c206719351f24665752a510eb074446fdca",
+  "python/e76_replay.py": "8a6b21cd52413456433110b9e49d85a33a70bbc6c2f120fd356fc6ee44c76963",
+  "python/e81_quota.py": "153a79015507cd9d2e80df4c8f16c924b01e03ad600b5084545182df6a093fdf",
+  "python/e81_check.py": "8d4d252af59143d0e24db896189e5795d227e867823406a39b105ee378540ff1",
+  "scripts/e73_kernel.rs": "3aaa20e92b70192cb1b0d7f5037b55ecc9e25160f0d57689001d284488fe0ec7",
+  "docs/registry-29.json": "33573deb3083baed02aed0581435b7e573a7b4eed22692c181e443680203783c"
+ },
+ "sealed_utc": "2027-01-02T11:24:44Z",
+ "confirmation_seeds_read": false
+}

@@ -1,0 +1,16 @@
+{
+ "name": "D70-C0-V",
+ "row": "D70",
+ "plan": "C0",
+ "policy": "V",
+ "S": 9875697,
+ "source": "e82:V",
+ "G": 9,
+ "worst": 26,
+ "cand_worst": 26,
+ "grids": [
+  "extended",
+  "allloss",
+  "replication"
+ ]
+}

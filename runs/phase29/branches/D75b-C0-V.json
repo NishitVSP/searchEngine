@@ -1,0 +1,16 @@
+{
+ "name": "D75b-C0-V",
+ "row": "D75b",
+ "timing_row": "D75",
+ "plan": "C0",
+ "policy": "V",
+ "S": 9875697,
+ "source": "e82:V",
+ "G": 10,
+ "worst": 26,
+ "cand_worst": 26,
+ "grids": [
+  "pilot5",
+  "anchor80"
+ ]
+}

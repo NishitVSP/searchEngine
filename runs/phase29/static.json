@@ -1,0 +1,244 @@
+{
+ "75 52+9 D32 C0": {
+  "q": 75,
+  "H": 52,
+  "G": 9,
+  "scn": "D32",
+  "kind": "C0",
+  "bill_cents": 2950167,
+  "S_plan_ns": null,
+  "gpu_min": 7,
+  "aggregate_ok": true,
+  "price_ok": true,
+  "gpu_ok": true,
+  "disk": {
+   "upper_rate": 91.0,
+   "healthy_GB_s": 5.015305846228872,
+   "worst_GB_s": 5.286402085598483,
+   "worst_loss": 26,
+   "fits": true,
+   "states": 53
+  },
+  "cpu_max": 0.6026632361120873,
+  "disk_ok": true,
+  "cpu_ok": true,
+  "eligible_static": true
+ },
+ "75 52+9 D32 quota": {
+  "q": 75,
+  "H": 52,
+  "G": 9,
+  "scn": "D32",
+  "kind": "quota",
+  "bill_cents": 2950167,
+  "S_plan_ns": 9463668,
+  "gpu_min": 7,
+  "aggregate_ok": true,
+  "price_ok": true,
+  "gpu_ok": true,
+  "disk": {
+   "upper_rate": 91.0,
+   "healthy_GB_s": 4.968394141761811,
+   "worst_GB_s": 5.065845531698881,
+   "worst_loss": 4,
+   "fits": true,
+   "states": 53
+  },
+  "cpu_max": 0.5775143931772944,
+  "disk_ok": true,
+  "cpu_ok": true,
+  "eligible_static": true
+ },
+ "75 52+9 D32 spread": {
+  "q": 75,
+  "H": 52,
+  "G": 9,
+  "scn": "D32",
+  "kind": "spread",
+  "bill_cents": 2950167,
+  "S_plan_ns": 9463668,
+  "gpu_min": 7,
+  "aggregate_ok": true,
+  "price_ok": true,
+  "gpu_ok": true,
+  "disk": {
+   "upper_rate": 91.0,
+   "healthy_GB_s": 4.968394141761811,
+   "worst_GB_s": 5.065845531698881,
+   "worst_loss": 4,
+   "fits": true,
+   "states": 53
+  },
+  "cpu_max": 0.5775143931772944,
+  "disk_ok": true,
+  "cpu_ok": true,
+  "eligible_static": true
+ },
+ "guard 75 9": {
+  "pass": false,
+  "first_fail": [
+   160,
+   "full",
+   90.0,
+   9,
+   44,
+   9
+  ],
+  "cells": 8,
+  "max_p99_ms": 251.05569673800912,
+  "source": "computed (queue25a.guard)"
+ },
+ "guard 75 10": {
+  "pass": true,
+  "first_fail": null,
+  "cells": 235,
+  "max_p99_ms": 171.491663864021,
+  "source": "computed (queue25a.guard)"
+ },
+ "guard 50 7": {
+  "pass": true,
+  "first_fail": null,
+  "cells": 235,
+  "max_p99_ms": 233.45843735579814,
+  "source": "computed (queue25a.guard)"
+ },
+ "bound 75 52 D32 C0 worst 26": {
+  "pass": true,
+  "first_fail": null,
+  "states": 50,
+  "max_e72": 13,
+  "max_e56": 2,
+  "allowed_min": 1443
+ },
+ "bound 75 52 D32 quota worst 4,26": {
+  "pass": true,
+  "first_fail": null,
+  "states": 60,
+  "max_e72": 0,
+  "max_e56": 0,
+  "allowed_min": 1443
+ },
+ "bound 75 52 D32 spread worst 4,26": {
+  "pass": true,
+  "first_fail": null,
+  "states": 60,
+  "max_e72": 0,
+  "max_e56": 0,
+  "allowed_min": 1443
+ },
+ "75 52+10 D32 spread": {
+  "q": 75,
+  "H": 52,
+  "G": 10,
+  "scn": "D32",
+  "kind": "spread",
+  "bill_cents": 2980275,
+  "S_plan_ns": 9463668,
+  "gpu_min": 7,
+  "aggregate_ok": true,
+  "price_ok": true,
+  "gpu_ok": true,
+  "disk": {
+   "upper_rate": 91.0,
+   "healthy_GB_s": 4.968394141761811,
+   "worst_GB_s": 5.065845531698881,
+   "worst_loss": 4,
+   "fits": true,
+   "states": 53
+  },
+  "cpu_max": 0.5775143931772944,
+  "disk_ok": true,
+  "cpu_ok": true,
+  "eligible_static": true
+ },
+ "75 52+10 D32 quota": {
+  "q": 75,
+  "H": 52,
+  "G": 10,
+  "scn": "D32",
+  "kind": "quota",
+  "bill_cents": 2980275,
+  "S_plan_ns": 9463668,
+  "gpu_min": 7,
+  "aggregate_ok": true,
+  "price_ok": true,
+  "gpu_ok": true,
+  "disk": {
+   "upper_rate": 91.0,
+   "healthy_GB_s": 4.968394141761811,
+   "worst_GB_s": 5.065845531698881,
+   "worst_loss": 4,
+   "fits": true,
+   "states": 53
+  },
+  "cpu_max": 0.5775143931772944,
+  "disk_ok": true,
+  "cpu_ok": true,
+  "eligible_static": true
+ },
+ "50 46+7 D32 C0": {
+  "q": 50,
+  "H": 46,
+  "G": 7,
+  "scn": "D32",
+  "kind": "C0",
+  "bill_cents": 2669703,
+  "S_plan_ns": null,
+  "gpu_min": 5,
+  "aggregate_ok": true,
+  "price_ok": true,
+  "gpu_ok": true,
+  "disk": {
+   "upper_rate": 61.0,
+   "healthy_GB_s": 3.8162009080491353,
+   "worst_GB_s": 3.99792476081338,
+   "worst_loss": 13,
+   "fits": true,
+   "states": 47
+  },
+  "cpu_max": 0.45577574689344674,
+  "disk_ok": true,
+  "cpu_ok": true,
+  "eligible_static": true
+ },
+ "77.5 52+10 D32 spread": {
+  "q": 77.5,
+  "H": 52,
+  "G": 10,
+  "scn": "D32",
+  "kind": "spread",
+  "bill_cents": 2980275,
+  "S_plan_ns": 9463668,
+  "gpu_min": 7,
+  "aggregate_ok": true,
+  "price_ok": true,
+  "gpu_ok": true,
+  "disk": {
+   "upper_rate": 94.0,
+   "healthy_GB_s": 5.1321873552264865,
+   "worst_GB_s": 5.232851428348295,
+   "worst_loss": 4,
+   "fits": true,
+   "states": 53
+  },
+  "cpu_max": 0.5965533292161063,
+  "disk_ok": true,
+  "cpu_ok": true,
+  "eligible_static": true
+ },
+ "guard 77.5 10": {
+  "pass": true,
+  "first_fail": null,
+  "cells": 235,
+  "max_p99_ms": 184.565195562487,
+  "source": "computed (queue25a.guard)"
+ },
+ "bound 77.5 52 D32 spread worst 4,26": {
+  "pass": true,
+  "first_fail": null,
+  "states": 60,
+  "max_e72": 3,
+  "max_e56": 0,
+  "allowed_min": 1493
+ }
+}

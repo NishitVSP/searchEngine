@@ -1,0 +1,134 @@
+{
+ "stale_generation": {
+  "rc": 3,
+  "err": "ERR generation ENQUEUE 8 0",
+  "rejects": 0,
+  "explicit_failure": true
+ },
+ "second_leader_hello": {
+  "rc": 3,
+  "err": "ERR second_leader HELLO 2 7 V 11141758 3713919 4096",
+  "rejects": 0,
+  "explicit_failure": true
+ },
+ "duplicate_ack": {
+  "rc": 3,
+  "err": "ERR wrong_ack ACK 7 0",
+  "rejects": 0,
+  "explicit_failure": true
+ },
+ "out_of_order_ordinal": {
+  "rc": 3,
+  "err": "ERR ordinal_gap ENQUEUE 7 2",
+  "rejects": 0,
+  "explicit_failure": true
+ },
+ "malformed_length": {
+  "rc": 3,
+  "err": "ERR frame_too_long ",
+  "rejects": 0,
+  "explicit_failure": true
+ },
+ "short_write": {
+  "rc": 3,
+  "err": "ERR eof_before_drain pending 0 inflight true",
+  "rejects": 0,
+  "explicit_failure": true
+ },
+ "version_mismatch": {
+  "rc": 3,
+  "err": "ERR version 1",
+  "rejects": 0,
+  "explicit_failure": true
+ },
+ "incompatible_definition": {
+  "rc": 3,
+  "err": "ERR incompatible_definition BadGap",
+  "rejects": 0,
+  "explicit_failure": true
+ },
+ "queue_at_capacity": {
+  "rc": 3,
+  "err": "ERR eof_before_drain pending 4 inflight true",
+  "rejects": 5,
+  "explicit_failure": true
+ },
+ "restart_without_fence": {
+  "rc": 3,
+  "err": "ERR leader_exists <scratch lock>",
+  "explicit_failure": true
+ },
+ "drain_with_inflight": {
+  "grants": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "drained": [
+   "DRAINED",
+   "7",
+   "5",
+   "5",
+   "0"
+  ],
+  "ok": true
+ },
+ "live": {
+  "pause_100ms_before_writes": {
+   "completed": 120,
+   "of": 120,
+   "partial_successes": 0,
+   "errors": [],
+   "explicit": false,
+   "records_ok": true,
+   "envelope_violations": 0,
+   "ok": true
+  },
+  "pause_100ms_before_ack": {
+   "completed": 120,
+   "of": 120,
+   "partial_successes": 0,
+   "errors": [],
+   "explicit": false,
+   "records_ok": true,
+   "envelope_violations": 0,
+   "ok": true
+  },
+  "duplicate_ack_live": {
+   "completed": 31,
+   "of": 120,
+   "partial_successes": 0,
+   "errors": [
+    "issuer: ERR wrong_ack ACK 7902 30",
+    "issuer closed before DRAINED",
+    "issuer pipe closed (issuer failed closed)"
+   ],
+   "explicit": true,
+   "ok": true
+  },
+  "killed_receiver": {
+   "completed": 38,
+   "of": 120,
+   "partial_successes": 0,
+   "errors": [
+    "shard 1 closed"
+   ],
+   "explicit": true,
+   "ok": true
+  },
+  "zero_progress_timeout": {
+   "completed": 0,
+   "of": 120,
+   "partial_successes": 0,
+   "errors": [
+    "zero progress timeout"
+   ],
+   "explicit": true,
+   "ok": true
+  }
+ },
+ "silent_faults": 0,
+ "all_ok": true
+}

@@ -1,0 +1,59 @@
+{
+ "attempts": [
+  {
+   "name": "D50-C0-V",
+   "role": "primary",
+   "row": "D50",
+   "start_utc": "2027-01-02T07:54:19Z",
+   "seal_sha256": "4fab366b6783eaa0153fb7106839a6441c8dc0d8bce2272baafe310e54832b12",
+   "end_utc": "2027-01-02T08:54:02Z",
+   "code": 1,
+   "cells_run": 4100,
+   "required": 4100
+  },
+  {
+   "name": "A50-C0-V",
+   "role": "primary",
+   "row": "A50",
+   "start_utc": "2027-01-02T08:54:04Z",
+   "seal_sha256": "848b857e38d6ea554b198f7793cca21a00feeb5eebf1f12f9a6109c89c6d3ee8",
+   "end_utc": "2027-01-02T09:53:38Z",
+   "code": 1,
+   "cells_run": 4100,
+   "required": 4100
+  },
+  {
+   "name": "D70-C0-V",
+   "role": "primary",
+   "row": "D70",
+   "start_utc": "2027-01-02T09:53:40Z",
+   "seal_sha256": "b67e5b9306483790218681137f441915becc305de12c6556f2fba42f9cd5f0f7",
+   "end_utc": "2027-01-02T10:58:56Z",
+   "code": 1,
+   "cells_run": 4100,
+   "required": 4100
+  },
+  {
+   "name": "D75b-spread-V",
+   "role": "primary",
+   "row": "D75b",
+   "start_utc": "2027-01-02T11:38:39Z",
+   "seal_sha256": "fb8c6fc57212e5d589ed741aabbb8427f786912e71b51373ba65ea8427f87ff6",
+   "end_utc": "2027-01-02T13:07:19Z",
+   "code": 1,
+   "cells_run": 4920,
+   "required": 4920
+  },
+  {
+   "name": "D50_467-C0-V",
+   "role": "primary",
+   "row": "D50_467",
+   "start_utc": "2027-01-02T13:07:21Z",
+   "seal_sha256": "e06e7a0a06cc939f06e80aa64548269891246192daf35136e52cc9b571ac05bb",
+   "end_utc": "2027-01-02T14:05:18Z",
+   "code": 1,
+   "cells_run": 4100,
+   "required": 4100
+  }
+ ]
+}

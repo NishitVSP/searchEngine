@@ -1,0 +1,17 @@
+{
+ "name": "D75b-spread-V",
+ "row": "D75b",
+ "timing_row": "D75",
+ "plan": "spread",
+ "policy": "V",
+ "S": 9463668,
+ "source": "e82:V",
+ "G": 10,
+ "worst": 26,
+ "cand_worst": 4,
+ "grids": [
+  "extended",
+  "allloss",
+  "replication"
+ ]
+}

@@ -1,0 +1,93 @@
+{
+ "delay25": {
+  "rc": 0,
+  "done": 400,
+  "errors": [],
+  "expected": "complete, no error",
+  "partial_successes": 0,
+  "ok": true
+ },
+ "delay100": {
+  "rc": 0,
+  "done": 400,
+  "errors": [],
+  "expected": "complete, no error",
+  "partial_successes": 0,
+  "ok": true
+ },
+ "pause_half": {
+  "rc": 0,
+  "done": 400,
+  "errors": [],
+  "expected": "complete, no error",
+  "partial_successes": 0,
+  "ok": true
+ },
+ "kill_receiver": {
+  "rc": 3,
+  "done": 200,
+  "errors": [
+   "receiver 0 killed mid-frame",
+   "parent 201 not fully written"
+  ],
+  "expected": "explicit failure",
+  "partial_successes": 0,
+  "ok": true
+ },
+ "duplicate_assignment": {
+  "rc": 3,
+  "done": 399,
+  "errors": [
+   "owner 0 rejected frame: duplicate_or_order",
+   "owner 1 rejected frame: duplicate_or_order"
+  ],
+  "expected": "explicit failure",
+  "partial_successes": 0,
+  "ok": true
+ },
+ "wrong_turn": {
+  "rc": 3,
+  "done": 399,
+  "errors": [
+   "owner 0 rejected frame: wrong_turn",
+   "owner 1 rejected frame: wrong_turn"
+  ],
+  "expected": "explicit failure",
+  "partial_successes": 0,
+  "ok": true
+ },
+ "drop_ack": {
+  "rc": 3,
+  "done": 151,
+  "errors": [
+   "ack dropped (fault)",
+   "timeout"
+  ],
+  "expected": "explicit failure",
+  "partial_successes": 0,
+  "ok": true
+ },
+ "stale_generation": {
+  "rc": 3,
+  "done": 399,
+  "errors": [
+   "owner 0 rejected frame: generation",
+   "owner 1 rejected frame: generation"
+  ],
+  "expected": "explicit failure",
+  "partial_successes": 0,
+  "ok": true
+ },
+ "stale_reply": {
+  "rc": 3,
+  "done": 399,
+  "errors": [
+   "bad receipt parent 150 owner 0",
+   "bad receipt parent 150 owner 1"
+  ],
+  "expected": "explicit failure",
+  "partial_successes": 0,
+  "ok": true
+ },
+ "all_ok": true
+}

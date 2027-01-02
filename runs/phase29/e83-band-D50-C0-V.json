@@ -1,0 +1,62 @@
+{
+ "name": "D50-C0-V",
+ "branch": {
+  "name": "D50-C0-V",
+  "row": "D50",
+  "plan": "C0",
+  "policy": "V",
+  "S": 11141758,
+  "source": "e82:V",
+  "G": 8,
+  "worst": 13,
+  "cand_worst": 13,
+  "grids": [
+   "pilot5",
+   "anchor80"
+  ],
+  "screens": [
+   "runs/phase29/e83-screen-D50-C0-V.json",
+   "runs/phase29/e83-screen-D50-C0-V-ext.json"
+  ],
+  "static": {
+   "source": "runs/phase28j/e76-grid.json (identical C0 fleet inputs)",
+   "bill_cents": 2699811,
+   "eligible": true,
+   "disk_worst_GB_s": 3.9979247608133806,
+   "cpu_max": 0.45577574689344674,
+   "guard": true,
+   "bounds": true
+  },
+  "role": "primary"
+ },
+ "required": 4100,
+ "cells_run": 4100,
+ "unique": true,
+ "complete": true,
+ "states": [
+  null,
+  0,
+  10,
+  13,
+  23
+ ],
+ "summary": {
+  "cells": 4100,
+  "pass": 4100,
+  "worst_p99_s": 0.4008092140371673,
+  "worst_judge_s": 0.12512796657330227,
+  "worst_p999_s": 0.5277929410738125,
+  "worst_max_s": 0.6717114248336884,
+  "max_gate_util": 0.679647238,
+  "max_disk_util": 0.670832687024645,
+  "max_cpu_util": 0.5397852874118024,
+  "max_admit_p99_ms": 198.30836481094138,
+  "work_checks": true,
+  "early_grants": 0,
+  "first_fail": null
+ },
+ "elapsed_s": 3582.849549293518,
+ "seal_sha256": "4fab366b6783eaa0153fb7106839a6441c8dc0d8bce2272baafe310e54832b12",
+ "pass_all": true,
+ "code": 1
+}

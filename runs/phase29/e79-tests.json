@@ -1,0 +1,193 @@
+{
+ "worked_example": {
+  "V_r": [
+   0,
+   12,
+   24,
+   43,
+   55
+  ],
+  "V_ack": [
+   2,
+   15,
+   35,
+   45,
+   56
+  ],
+  "A_r": [
+   0,
+   14,
+   29,
+   52,
+   66
+  ],
+  "idle_burst_r": [
+   0,
+   12,
+   1000,
+   1012,
+   1024,
+   1036
+  ]
+ },
+ "worked_ok": true,
+ "properties": {
+  "cases": 5000,
+  "failures": 0,
+  "first": null
+ },
+ "exhaustive": {
+  "cases": 222300,
+  "failures": 0
+ },
+ "mutants": {
+  "commit_target_on_stall": {
+   "n": 2,
+   "e": [
+    0,
+    0
+   ],
+   "b": [
+    0,
+    11
+   ],
+   "S": 12,
+   "B": 4,
+   "fails": [
+    "order_or_residual",
+    "telescoping"
+   ]
+  },
+  "omit_eligibility": {
+   "n": 2,
+   "e": [
+    0,
+    40
+   ],
+   "b": [
+    0,
+    0
+   ],
+   "S": 12,
+   "B": 4,
+   "fails": [
+    "closed_form",
+    "order_or_residual"
+   ]
+  },
+  "grant_before_ack": {
+   "n": 2,
+   "e": [
+    0,
+    0
+   ],
+   "b": [
+    0,
+    0
+   ],
+   "S": 12,
+   "B": 4,
+   "fails": [
+    "closed_form",
+    "bracket",
+    "adjacent"
+   ]
+  },
+  "idle_credit": {
+   "n": 2,
+   "e": [
+    0,
+    40
+   ],
+   "b": [
+    0,
+    0
+   ],
+   "S": 12,
+   "B": 4,
+   "fails": [
+    "closed_form",
+    "order_or_residual"
+   ]
+  },
+  "double_count_b": {
+   "n": 2,
+   "e": [
+    0,
+    0
+   ],
+   "b": [
+    0,
+    3
+   ],
+   "S": 12,
+   "B": 4,
+   "fails": [
+    "telescoping"
+   ]
+  },
+  "wrong_inequality": {
+   "n": 2,
+   "e": [
+    0,
+    0
+   ],
+   "b": [
+    0,
+    0
+   ],
+   "S": 12,
+   "B": 4,
+   "fails": [
+    "order_or_residual",
+    "telescoping"
+   ]
+  },
+  "omit_warmup": {
+   "n": 3,
+   "e": [
+    0,
+    0,
+    0
+   ],
+   "b": [
+    0,
+    0,
+    0
+   ],
+   "S": 12,
+   "B": 4,
+   "fails": [
+    "closed_form",
+    "bracket",
+    "adjacent"
+   ]
+  },
+  "two_issuers": {
+   "n": 2,
+   "e": [
+    0,
+    0
+   ],
+   "b": [
+    0,
+    0
+   ],
+   "S": 12,
+   "B": 4,
+   "fails": [
+    "closed_form",
+    "bracket",
+    "adjacent"
+   ]
+  }
+ },
+ "mutants_caught": 8,
+ "rust": {
+  "cases": 2000,
+  "failures": 0
+ },
+ "reference_errors": 0,
+ "bracket_errors": 0,
+ "pass": true
+}

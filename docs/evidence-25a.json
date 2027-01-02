@@ -1,5 +1,5 @@
 {
- "generated_at_commit": "fec725190907ae25e5246ca5385260d6354d9ee6",
+ "generated_at_commit": "ef52ddd7c38dccc63b3337140a68a3418c33257b",
  "note": "expected = the value at generation time; sha256 of the source file",
  "claims": [
   {
@@ -2873,6 +2873,278 @@
    "units": "ms",
    "tolerance": 1e-12,
    "description": "28L: J27 timed-only p99 interval from the pooled order statistics (classification only)"
+  },
+  {
+   "id": "r29-gate-errors",
+   "file": "runs/phase29/summary.json",
+   "sha256": "b2fea84a20e599e9713a2c8f3a3e572028e6b38ab5242be3054e57e0af6b19ab",
+   "path": [
+    "values",
+    "gate",
+    "reference_errors"
+   ],
+   "expected": 0,
+   "units": "count",
+   "tolerance": 0,
+   "description": "29 E79: Python, Rust and history-oracle disagreements"
+  },
+  {
+   "id": "r29-pilot-a50-v",
+   "file": "runs/phase29/summary.json",
+   "sha256": "b2fea84a20e599e9713a2c8f3a3e572028e6b38ab5242be3054e57e0af6b19ab",
+   "path": [
+    "values",
+    "pilot",
+    "A50",
+    "v_pass"
+   ],
+   "expected": 80,
+   "units": "cells",
+   "tolerance": 0,
+   "description": "29 E79: V passes of the frozen 80 on A1 50 (28L strict A: 48)"
+  },
+  {
+   "id": "r29-pilot-d70-v",
+   "file": "runs/phase29/summary.json",
+   "sha256": "b2fea84a20e599e9713a2c8f3a3e572028e6b38ab5242be3054e57e0af6b19ab",
+   "path": [
+    "values",
+    "pilot",
+    "D70",
+    "v_pass"
+   ],
+   "expected": 80,
+   "units": "cells",
+   "tolerance": 0,
+   "description": "29 E79: V passes of the frozen 80 on D32 70 (28L strict A: 56)"
+  },
+  {
+   "id": "r29-pilot-a50-ratio",
+   "file": "runs/phase29/summary.json",
+   "sha256": "b2fea84a20e599e9713a2c8f3a3e572028e6b38ab5242be3054e57e0af6b19ab",
+   "path": [
+    "values",
+    "pilot",
+    "A50",
+    "v_over_a"
+   ],
+   "expected": 0.7197392497594463,
+   "units": "ratio",
+   "tolerance": 1e-12,
+   "description": "29 E79: V / A median paired p99, A1 50"
+  },
+  {
+   "id": "r29-live-errors",
+   "file": "runs/phase29/summary.json",
+   "sha256": "b2fea84a20e599e9713a2c8f3a3e572028e6b38ab5242be3054e57e0af6b19ab",
+   "path": [
+    "values",
+    "live",
+    "real_reply_errors"
+   ],
+   "expected": 0,
+   "units": "replies",
+   "tolerance": 0,
+   "description": "29 E80: two-server timed reply differences, omissions, duplicates"
+  },
+  {
+   "id": "r29-live-faults",
+   "file": "runs/phase29/summary.json",
+   "sha256": "b2fea84a20e599e9713a2c8f3a3e572028e6b38ab5242be3054e57e0af6b19ab",
+   "path": [
+    "values",
+    "live",
+    "silent_faults"
+   ],
+   "expected": 0,
+   "units": "faults",
+   "tolerance": 0,
+   "description": "29 E80: silent partial successes across the fault matrix"
+  },
+  {
+   "id": "r29-geometry-valid",
+   "file": "runs/phase29/summary.json",
+   "sha256": "b2fea84a20e599e9713a2c8f3a3e572028e6b38ab5242be3054e57e0af6b19ab",
+   "path": [
+    "values",
+    "geometry",
+    "valid_states"
+   ],
+   "expected": 149,
+   "units": "states",
+   "tolerance": 0,
+   "description": "29 E81: independently valid Quota states of 149"
+  },
+  {
+   "id": "r29-geometry-excess",
+   "file": "runs/phase29/summary.json",
+   "sha256": "b2fea84a20e599e9713a2c8f3a3e572028e6b38ab5242be3054e57e0af6b19ab",
+   "path": [
+    "values",
+    "geometry",
+    "max_window_excess_calls"
+   ],
+   "expected": 0,
+   "units": "calls",
+   "tolerance": 0,
+   "description": "29 E81: max first-wave calls above ceil(kN/m) in any window"
+  },
+  {
+   "id": "r29-geometry-h52",
+   "file": "runs/phase29/summary.json",
+   "sha256": "b2fea84a20e599e9713a2c8f3a3e572028e6b38ab5242be3054e57e0af6b19ab",
+   "path": [
+    "values",
+    "geometry",
+    "H52",
+    "gap_ms"
+   ],
+   "expected": 9.463668,
+   "units": "ms",
+   "tolerance": 1e-12,
+   "description": "29 E81: calibrated equalized gap H52 D32"
+  },
+  {
+   "id": "r29-wire-logical",
+   "file": "runs/phase29/summary.json",
+   "sha256": "b2fea84a20e599e9713a2c8f3a3e572028e6b38ab5242be3054e57e0af6b19ab",
+   "path": [
+    "values",
+    "wire",
+    "logical_errors"
+   ],
+   "expected": 0,
+   "units": "count",
+   "tolerance": 0,
+   "description": "29 E82: invalid, missing or duplicate logical assignments"
+  },
+  {
+   "id": "r29-wire-d50-b",
+   "file": "runs/phase29/summary.json",
+   "sha256": "b2fea84a20e599e9713a2c8f3a3e572028e6b38ab5242be3054e57e0af6b19ab",
+   "path": [
+    "values",
+    "wire",
+    "D50",
+    "c0",
+    "mean_b_ms"
+   ],
+   "expected": 1.1557018330000002,
+   "units": "ms",
+   "tolerance": 1e-12,
+   "description": "29 E82: worst-seed mean grant-to-ACK, D50 C0 owner transport (laptop)"
+  },
+  {
+   "id": "r29-order-shuffle",
+   "file": "runs/phase29/summary.json",
+   "sha256": "b2fea84a20e599e9713a2c8f3a3e572028e6b38ab5242be3054e57e0af6b19ab",
+   "path": [
+    "values",
+    "order",
+    "D75",
+    "quota_over_shuffle"
+   ],
+   "expected": 0.9987317656405738,
+   "units": "ratio",
+   "tolerance": 1e-12,
+   "description": "29 E81/E83: Quota / Shuffle median paired p99 (ordering claim retired)"
+  },
+  {
+   "id": "r29-band-d50",
+   "file": "runs/phase29/summary.json",
+   "sha256": "b2fea84a20e599e9713a2c8f3a3e572028e6b38ab5242be3054e57e0af6b19ab",
+   "path": [
+    "values",
+    "band",
+    "D50",
+    "primary_pass"
+   ],
+   "expected": 1,
+   "units": "code",
+   "tolerance": 0,
+   "description": "29 E83: D50 46+8 band (1 pass)"
+  },
+  {
+   "id": "r29-band-a50",
+   "file": "runs/phase29/summary.json",
+   "sha256": "b2fea84a20e599e9713a2c8f3a3e572028e6b38ab5242be3054e57e0af6b19ab",
+   "path": [
+    "values",
+    "band",
+    "A50",
+    "primary_pass"
+   ],
+   "expected": 1,
+   "units": "code",
+   "tolerance": 0,
+   "description": "29 E83: A1 50 46+8 band (1 pass)"
+  },
+  {
+   "id": "r29-band-d70",
+   "file": "runs/phase29/summary.json",
+   "sha256": "b2fea84a20e599e9713a2c8f3a3e572028e6b38ab5242be3054e57e0af6b19ab",
+   "path": [
+    "values",
+    "band",
+    "D70",
+    "primary_pass"
+   ],
+   "expected": 1,
+   "units": "code",
+   "tolerance": 0,
+   "description": "29 E83: D32 70 52+9 band (1 pass)"
+  },
+  {
+   "id": "r29-stress-disk45",
+   "file": "runs/phase29/summary.json",
+   "sha256": "b2fea84a20e599e9713a2c8f3a3e572028e6b38ab5242be3054e57e0af6b19ab",
+   "path": [
+    "values",
+    "stress",
+    "D50",
+    "disk45_successes"
+   ],
+   "expected": 0,
+   "units": "cells",
+   "tolerance": 0,
+   "description": "29 E84: D50 primary five at 4.5 GB/s, fixed pacing"
+  },
+  {
+   "id": "r29-forecasts-held",
+   "file": "runs/phase29/summary.json",
+   "sha256": "b2fea84a20e599e9713a2c8f3a3e572028e6b38ab5242be3054e57e0af6b19ab",
+   "path": [
+    "counts",
+    "held"
+   ],
+   "expected": 36,
+   "units": "count",
+   "tolerance": 0,
+   "description": "29: forecasts held of 38"
+  },
+  {
+   "id": "r29-band-d75b",
+   "file": "runs/phase29/e83-band-D75b-spread-V.json",
+   "sha256": "ef6e67f339052cd40e9002c7ee103a6f8e3d6ce3167719e4c260b8e978da8c59",
+   "path": [
+    "code"
+   ],
+   "expected": 1,
+   "units": "code",
+   "tolerance": 0,
+   "description": "29 E83: 75 q/s 52+10 Spread band (4,920 cells; 1 pass)"
+  },
+  {
+   "id": "r29-band-467",
+   "file": "runs/phase29/e83-band-D50_467-C0-V.json",
+   "sha256": "c202d445b26a2547d7616383d1a81b0f7d4f9ef5f14680d6d15e0ba3a8750dbc",
+   "path": [
+    "code"
+   ],
+   "expected": 1,
+   "units": "code",
+   "tolerance": 0,
+   "description": "29 E83: 50 q/s 46+7 band (1 pass)"
   }
  ]
 }

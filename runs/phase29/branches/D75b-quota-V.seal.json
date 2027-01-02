@@ -1,0 +1,29 @@
+{
+ "name": "D75b-quota-V",
+ "row": "D75b",
+ "timing_row": "D75",
+ "plan": "quota",
+ "policy": "V",
+ "S": 9463668,
+ "source": "e82:V",
+ "G": 10,
+ "worst": 26,
+ "cand_worst": 4,
+ "grids": [
+  "pilot5",
+  "anchor80"
+ ],
+ "screens": [
+  "runs/phase29/e83-screen-D75b-quota-V.json",
+  "runs/phase29/e83-screen-D75b-quota-V-ext.json"
+ ],
+ "static": {
+  "bill_cents": 2980275,
+  "eligible_static": true,
+  "disk_worst_GB_s": 5.065845531698881,
+  "cpu_max": 0.5775143931772944,
+  "guard": true,
+  "bounds": true
+ },
+ "role": "backup"
+}

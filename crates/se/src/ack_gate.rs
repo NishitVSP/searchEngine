@@ -111,7 +111,17 @@ impl Clock {
         if gap == 0 || tolerance >= gap || (policy != Policy::Virtual && tolerance != 0) {
             return Err(ClockError::BadGap);
         }
-        Ok(Clock { policy, gap, tolerance, virtual_ns: None, last_ack: None, last_write: None, last_queued: None, in_flight: None, next: 0 })
+        Ok(Clock {
+            policy,
+            gap,
+            tolerance,
+            virtual_ns: None,
+            last_ack: None,
+            last_write: None,
+            last_queued: None,
+            in_flight: None,
+            next: 0,
+        })
     }
 
     /// The registered B for V: floor(S/3).
@@ -186,7 +196,12 @@ impl Clock {
         if now < e {
             return Err(ClockError::Early);
         }
-        let p = Pending { ordinal: id, queued, earliest: e, written: now };
+        let p = Pending {
+            ordinal: id,
+            queued,
+            earliest: e,
+            written: now,
+        };
         self.in_flight = Some(p);
         self.last_write = Some(now);
         self.last_queued = Some(queued);
@@ -232,11 +247,26 @@ impl Clock {
 }
 
 /// Offline replay of one stream: eligible times and cycled (o, h) pairs -> rows (earliest, write, ack, committed).
-pub fn replay(policy: Policy, gap: u64, tolerance: u64, eligible: &[u64], pairs: &[(u64, u64)], offset: usize) -> Result<Vec<[u64; 4]>, ClockError> {
+pub fn replay(
+    policy: Policy,
+    gap: u64,
+    tolerance: u64,
+    eligible: &[u64],
+    pairs: &[(u64, u64)],
+    offset: usize,
+) -> Result<Vec<[u64; 4]>, ClockError> {
     if pairs.is_empty() {
         return Err(ClockError::BadGap);
     }
-    let mut c = Clock::new(policy, gap, if policy == Policy::Virtual { tolerance } else { 0 })?;
+    let mut c = Clock::new(
+        policy,
+        gap,
+        if policy == Policy::Virtual {
+            tolerance
+        } else {
+            0
+        },
+    )?;
     let mut out = Vec::with_capacity(eligible.len());
     for (j, &e) in eligible.iter().enumerate() {
         let (o, h) = pairs[(offset + j) % pairs.len()];
@@ -259,10 +289,19 @@ mod tests {
         let e = [0u64; 5];
         let p: Vec<(u64, u64)> = [2u64, 3, 11, 2, 1].iter().map(|&b| (0, b)).collect();
         let v = replay(Policy::Virtual, 12, 4, &e, &p, 0).unwrap();
-        assert_eq!(v.iter().map(|x| x[0]).collect::<Vec<_>>(), vec![0, 12, 24, 43, 55]);
-        assert_eq!(v.iter().map(|x| x[2]).collect::<Vec<_>>(), vec![2, 15, 35, 45, 56]);
+        assert_eq!(
+            v.iter().map(|x| x[0]).collect::<Vec<_>>(),
+            vec![0, 12, 24, 43, 55]
+        );
+        assert_eq!(
+            v.iter().map(|x| x[2]).collect::<Vec<_>>(),
+            vec![2, 15, 35, 45, 56]
+        );
         let a = replay(Policy::Strict, 12, 0, &e, &p, 0).unwrap();
-        assert_eq!(a.iter().map(|x| x[0]).collect::<Vec<_>>(), vec![0, 14, 29, 52, 66]);
+        assert_eq!(
+            a.iter().map(|x| x[0]).collect::<Vec<_>>(),
+            vec![0, 14, 29, 52, 66]
+        );
         assert!(v[3][1] - v[2][2] >= 8);
     }
 
@@ -294,7 +333,10 @@ mod tests {
         let p = [(1u64, 5u64), (0, 17), (4, 0)];
         let v = replay(Policy::Virtual, 12, 0, &e, &p, 1).unwrap();
         let a = replay(Policy::Strict, 12, 0, &e, &p, 1).unwrap();
-        assert_eq!(v.iter().map(|x| x[..3].to_vec()).collect::<Vec<_>>(), a.iter().map(|x| x[..3].to_vec()).collect::<Vec<_>>());
+        assert_eq!(
+            v.iter().map(|x| x[..3].to_vec()).collect::<Vec<_>>(),
+            a.iter().map(|x| x[..3].to_vec()).collect::<Vec<_>>()
+        );
     }
 
     #[test]

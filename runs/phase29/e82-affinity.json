@@ -1,0 +1,23 @@
+{
+ "C0": {
+  "repairs_checked": 23680,
+  "repair_owner_mismatches": 0,
+  "head_equal_across_copies": true,
+  "corruption_detected": true,
+  "corrupted_shards_found": [
+   5
+  ],
+  "ties_in_head": 158
+ },
+ "quota": {
+  "repairs_checked": 23680,
+  "repair_owner_mismatches": 0,
+  "head_equal_across_copies": true,
+  "corruption_detected": true,
+  "corrupted_shards_found": [
+   5
+  ],
+  "ties_in_head": 158
+ },
+ "ok": true
+}

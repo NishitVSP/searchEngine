@@ -1,0 +1,17 @@
+{
+ "name": "D50-C0-A-Vpairs",
+ "row": "D50",
+ "plan": "C0",
+ "policy": "A",
+ "timing_policy": "V",
+ "S": 11141758,
+ "source": "e82:V",
+ "G": 8,
+ "worst": 13,
+ "cand_worst": 13,
+ "grids": [
+  "pilot5",
+  "anchor80"
+ ],
+ "note": "strict A recurrence on V's measured D50 owner-transport pairs (same pairs control)"
+}

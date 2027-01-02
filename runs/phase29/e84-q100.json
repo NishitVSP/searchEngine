@@ -1,0 +1,449 @@
+{
+ "W_MB_per_parent": 2839.062814497132,
+ "lambda_upper": 121,
+ "gpu_min": 9,
+ "H52": {
+  "H": 52,
+  "G": 10,
+  "cents": 2980275,
+  "need_MB_s_per_survivor": 6735.815697140254,
+  "f_max_MB": 2.6117722127445737,
+  "byte_cut_needed": 0.11079667660437349,
+  "bandwidth_needed_MB_s": 6735.815697140254,
+  "conservation_ok": false
+ },
+ "largest_H_under_30k": {
+  "H": 52,
+  "G": 9,
+  "cents": 2950167,
+  "need_MB_s_per_survivor": 6735.815697140254,
+  "f_max_MB": 2.6117722127445737,
+  "byte_cut_needed": 0.11079667660437349,
+  "bandwidth_needed_MB_s": 6735.815697140254,
+  "conservation_ok": false
+ },
+ "any_feasible": false,
+ "rows": [
+  {
+   "H": 40,
+   "G": 9,
+   "cents": 2509671,
+   "need_MB_s_per_survivor": 8808.37437318341,
+   "f_max_MB": 1.987384676213567,
+   "byte_cut_needed": 0.3233755032956726,
+   "bandwidth_needed_MB_s": 8808.37437318341,
+   "conservation_ok": false
+  },
+  {
+   "H": 40,
+   "G": 10,
+   "cents": 2539779,
+   "need_MB_s_per_survivor": 8808.37437318341,
+   "f_max_MB": 1.987384676213567,
+   "byte_cut_needed": 0.3233755032956726,
+   "bandwidth_needed_MB_s": 8808.37437318341,
+   "conservation_ok": false
+  },
+  {
+   "H": 40,
+   "G": 11,
+   "cents": 2569887,
+   "need_MB_s_per_survivor": 8808.37437318341,
+   "f_max_MB": 1.987384676213567,
+   "byte_cut_needed": 0.3233755032956726,
+   "bandwidth_needed_MB_s": 8808.37437318341,
+   "conservation_ok": false
+  },
+  {
+   "H": 40,
+   "G": 12,
+   "cents": 2599995,
+   "need_MB_s_per_survivor": 8808.37437318341,
+   "f_max_MB": 1.987384676213567,
+   "byte_cut_needed": 0.3233755032956726,
+   "bandwidth_needed_MB_s": 8808.37437318341,
+   "conservation_ok": false
+  },
+  {
+   "H": 40,
+   "G": 13,
+   "cents": 2630103,
+   "need_MB_s_per_survivor": 8808.37437318341,
+   "f_max_MB": 1.987384676213567,
+   "byte_cut_needed": 0.3233755032956726,
+   "bandwidth_needed_MB_s": 8808.37437318341,
+   "conservation_ok": false
+  },
+  {
+   "H": 40,
+   "G": 14,
+   "cents": 2660211,
+   "need_MB_s_per_survivor": 8808.37437318341,
+   "f_max_MB": 1.987384676213567,
+   "byte_cut_needed": 0.3233755032956726,
+   "bandwidth_needed_MB_s": 8808.37437318341,
+   "conservation_ok": false
+  },
+  {
+   "H": 40,
+   "G": 15,
+   "cents": 2690319,
+   "need_MB_s_per_survivor": 8808.37437318341,
+   "f_max_MB": 1.987384676213567,
+   "byte_cut_needed": 0.3233755032956726,
+   "bandwidth_needed_MB_s": 8808.37437318341,
+   "conservation_ok": false
+  },
+  {
+   "H": 42,
+   "G": 9,
+   "cents": 2583087,
+   "need_MB_s_per_survivor": 8378.697574491536,
+   "f_max_MB": 2.0914492656354016,
+   "byte_cut_needed": 0.28794569884712273,
+   "bandwidth_needed_MB_s": 8378.697574491536,
+   "conservation_ok": false
+  },
+  {
+   "H": 42,
+   "G": 10,
+   "cents": 2613195,
+   "need_MB_s_per_survivor": 8378.697574491536,
+   "f_max_MB": 2.0914492656354016,
+   "byte_cut_needed": 0.28794569884712273,
+   "bandwidth_needed_MB_s": 8378.697574491536,
+   "conservation_ok": false
+  },
+  {
+   "H": 42,
+   "G": 11,
+   "cents": 2643303,
+   "need_MB_s_per_survivor": 8378.697574491536,
+   "f_max_MB": 2.0914492656354016,
+   "byte_cut_needed": 0.28794569884712273,
+   "bandwidth_needed_MB_s": 8378.697574491536,
+   "conservation_ok": false
+  },
+  {
+   "H": 42,
+   "G": 12,
+   "cents": 2673411,
+   "need_MB_s_per_survivor": 8378.697574491536,
+   "f_max_MB": 2.0914492656354016,
+   "byte_cut_needed": 0.28794569884712273,
+   "bandwidth_needed_MB_s": 8378.697574491536,
+   "conservation_ok": false
+  },
+  {
+   "H": 42,
+   "G": 13,
+   "cents": 2703519,
+   "need_MB_s_per_survivor": 8378.697574491536,
+   "f_max_MB": 2.0914492656354016,
+   "byte_cut_needed": 0.28794569884712273,
+   "bandwidth_needed_MB_s": 8378.697574491536,
+   "conservation_ok": false
+  },
+  {
+   "H": 42,
+   "G": 14,
+   "cents": 2733627,
+   "need_MB_s_per_survivor": 8378.697574491536,
+   "f_max_MB": 2.0914492656354016,
+   "byte_cut_needed": 0.28794569884712273,
+   "bandwidth_needed_MB_s": 8378.697574491536,
+   "conservation_ok": false
+  },
+  {
+   "H": 42,
+   "G": 15,
+   "cents": 2763735,
+   "need_MB_s_per_survivor": 8378.697574491536,
+   "f_max_MB": 2.0914492656354016,
+   "byte_cut_needed": 0.28794569884712273,
+   "bandwidth_needed_MB_s": 8378.697574491536,
+   "conservation_ok": false
+  },
+  {
+   "H": 44,
+   "G": 9,
+   "cents": 2656503,
+   "need_MB_s_per_survivor": 7988.990710561697,
+   "f_max_MB": 2.1955138550572357,
+   "byte_cut_needed": 0.2525158943985729,
+   "bandwidth_needed_MB_s": 7988.990710561697,
+   "conservation_ok": false
+  },
+  {
+   "H": 44,
+   "G": 10,
+   "cents": 2686611,
+   "need_MB_s_per_survivor": 7988.990710561697,
+   "f_max_MB": 2.1955138550572357,
+   "byte_cut_needed": 0.2525158943985729,
+   "bandwidth_needed_MB_s": 7988.990710561697,
+   "conservation_ok": false
+  },
+  {
+   "H": 44,
+   "G": 11,
+   "cents": 2716719,
+   "need_MB_s_per_survivor": 7988.990710561697,
+   "f_max_MB": 2.1955138550572357,
+   "byte_cut_needed": 0.2525158943985729,
+   "bandwidth_needed_MB_s": 7988.990710561697,
+   "conservation_ok": false
+  },
+  {
+   "H": 44,
+   "G": 12,
+   "cents": 2746827,
+   "need_MB_s_per_survivor": 7988.990710561697,
+   "f_max_MB": 2.1955138550572357,
+   "byte_cut_needed": 0.2525158943985729,
+   "bandwidth_needed_MB_s": 7988.990710561697,
+   "conservation_ok": false
+  },
+  {
+   "H": 44,
+   "G": 13,
+   "cents": 2776935,
+   "need_MB_s_per_survivor": 7988.990710561697,
+   "f_max_MB": 2.1955138550572357,
+   "byte_cut_needed": 0.2525158943985729,
+   "bandwidth_needed_MB_s": 7988.990710561697,
+   "conservation_ok": false
+  },
+  {
+   "H": 44,
+   "G": 14,
+   "cents": 2807043,
+   "need_MB_s_per_survivor": 7988.990710561697,
+   "f_max_MB": 2.1955138550572357,
+   "byte_cut_needed": 0.2525158943985729,
+   "bandwidth_needed_MB_s": 7988.990710561697,
+   "conservation_ok": false
+  },
+  {
+   "H": 44,
+   "G": 15,
+   "cents": 2837151,
+   "need_MB_s_per_survivor": 7988.990710561697,
+   "f_max_MB": 2.1955138550572357,
+   "byte_cut_needed": 0.2525158943985729,
+   "bandwidth_needed_MB_s": 7988.990710561697,
+   "conservation_ok": false
+  },
+  {
+   "H": 46,
+   "G": 9,
+   "cents": 2729919,
+   "need_MB_s_per_survivor": 7633.924456758955,
+   "f_max_MB": 2.2995784444790703,
+   "byte_cut_needed": 0.21708608995002304,
+   "bandwidth_needed_MB_s": 7633.924456758955,
+   "conservation_ok": false
+  },
+  {
+   "H": 46,
+   "G": 10,
+   "cents": 2760027,
+   "need_MB_s_per_survivor": 7633.924456758955,
+   "f_max_MB": 2.2995784444790703,
+   "byte_cut_needed": 0.21708608995002304,
+   "bandwidth_needed_MB_s": 7633.924456758955,
+   "conservation_ok": false
+  },
+  {
+   "H": 46,
+   "G": 11,
+   "cents": 2790135,
+   "need_MB_s_per_survivor": 7633.924456758955,
+   "f_max_MB": 2.2995784444790703,
+   "byte_cut_needed": 0.21708608995002304,
+   "bandwidth_needed_MB_s": 7633.924456758955,
+   "conservation_ok": false
+  },
+  {
+   "H": 46,
+   "G": 12,
+   "cents": 2820243,
+   "need_MB_s_per_survivor": 7633.924456758955,
+   "f_max_MB": 2.2995784444790703,
+   "byte_cut_needed": 0.21708608995002304,
+   "bandwidth_needed_MB_s": 7633.924456758955,
+   "conservation_ok": false
+  },
+  {
+   "H": 46,
+   "G": 13,
+   "cents": 2850351,
+   "need_MB_s_per_survivor": 7633.924456758955,
+   "f_max_MB": 2.2995784444790703,
+   "byte_cut_needed": 0.21708608995002304,
+   "bandwidth_needed_MB_s": 7633.924456758955,
+   "conservation_ok": false
+  },
+  {
+   "H": 46,
+   "G": 14,
+   "cents": 2880459,
+   "need_MB_s_per_survivor": 7633.924456758955,
+   "f_max_MB": 2.2995784444790703,
+   "byte_cut_needed": 0.21708608995002304,
+   "bandwidth_needed_MB_s": 7633.924456758955,
+   "conservation_ok": false
+  },
+  {
+   "H": 46,
+   "G": 15,
+   "cents": 2910567,
+   "need_MB_s_per_survivor": 7633.924456758955,
+   "f_max_MB": 2.2995784444790703,
+   "byte_cut_needed": 0.21708608995002304,
+   "bandwidth_needed_MB_s": 7633.924456758955,
+   "conservation_ok": false
+  },
+  {
+   "H": 48,
+   "G": 9,
+   "cents": 2803335,
+   "need_MB_s_per_survivor": 7309.076607535169,
+   "f_max_MB": 2.403643033900905,
+   "byte_cut_needed": 0.1816562855014732,
+   "bandwidth_needed_MB_s": 7309.076607535169,
+   "conservation_ok": false
+  },
+  {
+   "H": 48,
+   "G": 10,
+   "cents": 2833443,
+   "need_MB_s_per_survivor": 7309.076607535169,
+   "f_max_MB": 2.403643033900905,
+   "byte_cut_needed": 0.1816562855014732,
+   "bandwidth_needed_MB_s": 7309.076607535169,
+   "conservation_ok": false
+  },
+  {
+   "H": 48,
+   "G": 11,
+   "cents": 2863551,
+   "need_MB_s_per_survivor": 7309.076607535169,
+   "f_max_MB": 2.403643033900905,
+   "byte_cut_needed": 0.1816562855014732,
+   "bandwidth_needed_MB_s": 7309.076607535169,
+   "conservation_ok": false
+  },
+  {
+   "H": 48,
+   "G": 12,
+   "cents": 2893659,
+   "need_MB_s_per_survivor": 7309.076607535169,
+   "f_max_MB": 2.403643033900905,
+   "byte_cut_needed": 0.1816562855014732,
+   "bandwidth_needed_MB_s": 7309.076607535169,
+   "conservation_ok": false
+  },
+  {
+   "H": 48,
+   "G": 13,
+   "cents": 2923767,
+   "need_MB_s_per_survivor": 7309.076607535169,
+   "f_max_MB": 2.403643033900905,
+   "byte_cut_needed": 0.1816562855014732,
+   "bandwidth_needed_MB_s": 7309.076607535169,
+   "conservation_ok": false
+  },
+  {
+   "H": 48,
+   "G": 14,
+   "cents": 2953875,
+   "need_MB_s_per_survivor": 7309.076607535169,
+   "f_max_MB": 2.403643033900905,
+   "byte_cut_needed": 0.1816562855014732,
+   "bandwidth_needed_MB_s": 7309.076607535169,
+   "conservation_ok": false
+  },
+  {
+   "H": 48,
+   "G": 15,
+   "cents": 2983983,
+   "need_MB_s_per_survivor": 7309.076607535169,
+   "f_max_MB": 2.403643033900905,
+   "byte_cut_needed": 0.1816562855014732,
+   "bandwidth_needed_MB_s": 7309.076607535169,
+   "conservation_ok": false
+  },
+  {
+   "H": 50,
+   "G": 9,
+   "cents": 2876751,
+   "need_MB_s_per_survivor": 7010.746950084755,
+   "f_max_MB": 2.507707623322739,
+   "byte_cut_needed": 0.14622648105292335,
+   "bandwidth_needed_MB_s": 7010.746950084755,
+   "conservation_ok": false
+  },
+  {
+   "H": 50,
+   "G": 10,
+   "cents": 2906859,
+   "need_MB_s_per_survivor": 7010.746950084755,
+   "f_max_MB": 2.507707623322739,
+   "byte_cut_needed": 0.14622648105292335,
+   "bandwidth_needed_MB_s": 7010.746950084755,
+   "conservation_ok": false
+  },
+  {
+   "H": 50,
+   "G": 11,
+   "cents": 2936967,
+   "need_MB_s_per_survivor": 7010.746950084755,
+   "f_max_MB": 2.507707623322739,
+   "byte_cut_needed": 0.14622648105292335,
+   "bandwidth_needed_MB_s": 7010.746950084755,
+   "conservation_ok": false
+  },
+  {
+   "H": 50,
+   "G": 12,
+   "cents": 2967075,
+   "need_MB_s_per_survivor": 7010.746950084755,
+   "f_max_MB": 2.507707623322739,
+   "byte_cut_needed": 0.14622648105292335,
+   "bandwidth_needed_MB_s": 7010.746950084755,
+   "conservation_ok": false
+  },
+  {
+   "H": 50,
+   "G": 13,
+   "cents": 2997183,
+   "need_MB_s_per_survivor": 7010.746950084755,
+   "f_max_MB": 2.507707623322739,
+   "byte_cut_needed": 0.14622648105292335,
+   "bandwidth_needed_MB_s": 7010.746950084755,
+   "conservation_ok": false
+  },
+  {
+   "H": 52,
+   "G": 9,
+   "cents": 2950167,
+   "need_MB_s_per_survivor": 6735.815697140254,
+   "f_max_MB": 2.6117722127445737,
+   "byte_cut_needed": 0.11079667660437349,
+   "bandwidth_needed_MB_s": 6735.815697140254,
+   "conservation_ok": false
+  },
+  {
+   "H": 52,
+   "G": 10,
+   "cents": 2980275,
+   "need_MB_s_per_survivor": 6735.815697140254,
+   "f_max_MB": 2.6117722127445737,
+   "byte_cut_needed": 0.11079667660437349,
+   "bandwidth_needed_MB_s": 6735.815697140254,
+   "conservation_ok": false
+  }
+ ],
+ "note": "aggregate necessary condition under perfect balancing; no tail margin, guard, judge or CPU constraint included"
+}

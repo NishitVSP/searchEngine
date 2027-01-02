@@ -1,0 +1,15 @@
+{
+ "name": "A50-C0-A",
+ "row": "A50",
+ "plan": "C0",
+ "policy": "A",
+ "S": 13611053,
+ "source": "e82:A",
+ "G": 8,
+ "worst": 13,
+ "cand_worst": 13,
+ "grids": [
+  "pilot5",
+  "anchor80"
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "monitor": {
+  "samples": 1201,
+  "first_utc": "2027-01-02T05:16:30Z",
+  "last_utc": "2027-01-02T15:18:36Z",
+  "interval_s": 30,
+  "breaches": 0
+ },
+ "d_free_min_GB": 7.156912128,
+ "vhdx_bytes": [
+  143492382720
+ ],
+ "vhdx_changed": false,
+ "c_scratch_peak_GiB_incl_retained": 2.835047546774149,
+ "round29_scratch_peak_MiB": 164.48022937774658,
+ "memory_peak_max_GiB": 1.4837646484375,
+ "runs": 168,
+ "spend_usd": 0,
+ "measurement_workflows": 0,
+ "limits": {
+  "d_free_min_GB": 6.0,
+  "c_scratch_max_GiB": 3.0,
+  "memory_scope_GiB": 5,
+  "compute_threads": 2
+ },
+ "note": "the final verifier's cargo tests rebuilt the se crate inside the retained 28J target (no second target): +0.6 GB there, peak 2.84 GiB combined, under the 3 GiB cap"
+}

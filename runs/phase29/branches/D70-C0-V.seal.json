@@ -1,0 +1,29 @@
+{
+ "name": "D70-C0-V",
+ "row": "D70",
+ "plan": "C0",
+ "policy": "V",
+ "S": 9875697,
+ "source": "e82:V",
+ "G": 9,
+ "worst": 26,
+ "cand_worst": 26,
+ "grids": [
+  "pilot5",
+  "anchor80"
+ ],
+ "screens": [
+  "runs/phase29/e83-screen-D70-C0-V.json",
+  "runs/phase29/e83-screen-D70-C0-V-ext.json"
+ ],
+ "static": {
+  "source": "runs/phase28j/e76-grid.json (identical C0 fleet inputs)",
+  "bill_cents": 2950167,
+  "eligible": true,
+  "disk_worst_GB_s": 4.937848101932648,
+  "cpu_max": 0.5629271985662355,
+  "guard": true,
+  "bounds": true
+ },
+ "role": "primary"
+}

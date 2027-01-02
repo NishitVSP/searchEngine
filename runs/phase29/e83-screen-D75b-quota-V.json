@@ -1,0 +1,62 @@
+{
+ "branch": {
+  "name": "D75b-quota-V",
+  "row": "D75b",
+  "timing_row": "D75",
+  "plan": "quota",
+  "policy": "V",
+  "S": 9463668,
+  "source": "e82:V",
+  "G": 10,
+  "worst": 26,
+  "cand_worst": 4,
+  "grids": [
+   "pilot5",
+   "anchor80"
+  ]
+ },
+ "grids": {
+  "pilot5": {
+   "cells": 5,
+   "pass": 5,
+   "worst_p99_s": 0.730036654105902,
+   "worst_judge_s": 0.10341436843577867,
+   "worst_p999_s": 0.9338749955108483,
+   "worst_max_s": 1.079011843515218,
+   "max_gate_util": 0.8612337910691666,
+   "max_disk_util": 0.847730024949404,
+   "max_cpu_util": 0.6822207933278112,
+   "max_admit_p99_ms": 607.7410465366029,
+   "work_checks": true,
+   "early_grants": 0,
+   "first_fail": null,
+   "timing_streams": {
+    "26": "26"
+   },
+   "required": 5,
+   "complete": true
+  },
+  "anchor80": {
+   "cells": 80,
+   "pass": 80,
+   "worst_p99_s": 0.730036654105902,
+   "worst_judge_s": 0.10375433296201209,
+   "worst_p999_s": 0.9338749955108483,
+   "worst_max_s": 1.079011843515218,
+   "max_gate_util": 0.8612337910691666,
+   "max_disk_util": 0.847730024949404,
+   "max_cpu_util": 0.6822207933278112,
+   "max_admit_p99_ms": 607.8175315365115,
+   "work_checks": true,
+   "early_grants": 0,
+   "first_fail": null,
+   "timing_streams": {
+    "None": "h",
+    "26": "26"
+   },
+   "required": 80,
+   "complete": true
+  }
+ },
+ "elapsed_s": 100.31606030464172
+}

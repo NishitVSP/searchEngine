@@ -1,0 +1,15 @@
+{
+ "copies": 2,
+ "generations": [
+  "8f3be22bd196f519",
+  "d72aa9cc578e67da"
+ ],
+ "generations_differ": true,
+ "compared": 100,
+ "equal_answers": 100,
+ "invalid": 0,
+ "redirected": 100,
+ "redirected_answered": 100,
+ "ok": true,
+ "scale": "two copies of one generated 8,192-row shard (semantics only)"
+}

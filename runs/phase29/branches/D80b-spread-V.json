@@ -1,0 +1,21 @@
+{
+ "name": "D80b-spread-V",
+ "row": "D80b",
+ "timing_row": "D75",
+ "plan": "spread",
+ "policy": "V",
+ "S": 9463668,
+ "source": "e82:V",
+ "G": 10,
+ "worst": 26,
+ "cand_worst": 4,
+ "grids": [
+  "pilot5",
+  "anchor80",
+  "extended",
+  "allloss",
+  "replication"
+ ],
+ "role": "primary",
+ "note": "registered extension on the confirmed D75b fleet and plan; busy timing transfers from the D75 Spread captures (same H, plan, S)"
+}

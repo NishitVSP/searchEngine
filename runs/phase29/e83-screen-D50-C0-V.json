@@ -1,0 +1,61 @@
+{
+ "branch": {
+  "name": "D50-C0-V",
+  "row": "D50",
+  "plan": "C0",
+  "policy": "V",
+  "S": 11141758,
+  "source": "e82:V",
+  "G": 8,
+  "worst": 13,
+  "cand_worst": 13,
+  "grids": [
+   "pilot5",
+   "anchor80"
+  ]
+ },
+ "grids": {
+  "pilot5": {
+   "cells": 5,
+   "pass": 5,
+   "worst_p99_s": 0.4104261074871829,
+   "worst_judge_s": 0.12688786400383378,
+   "worst_p999_s": 0.5325701986841977,
+   "worst_max_s": 0.7118180794407181,
+   "max_gate_util": 0.679647238,
+   "max_disk_util": 0.6688179563858822,
+   "max_cpu_util": 0.5383226634098156,
+   "max_admit_p99_ms": 211.06972259559598,
+   "work_checks": true,
+   "early_grants": 0,
+   "first_fail": null,
+   "timing_streams": {
+    "13": "13"
+   },
+   "required": 5,
+   "complete": true
+  },
+  "anchor80": {
+   "cells": 80,
+   "pass": 80,
+   "worst_p99_s": 0.4104261074871829,
+   "worst_judge_s": 0.12688786400383378,
+   "worst_p999_s": 0.5325701986841977,
+   "worst_max_s": 0.7118180794407181,
+   "max_gate_util": 0.679647238,
+   "max_disk_util": 0.6688179563858822,
+   "max_cpu_util": 0.5383226634098156,
+   "max_admit_p99_ms": 211.06972259559598,
+   "work_checks": true,
+   "early_grants": 0,
+   "first_fail": null,
+   "timing_streams": {
+    "None": "h",
+    "13": "13"
+   },
+   "required": 80,
+   "complete": true
+  }
+ },
+ "elapsed_s": 89.23687553405762
+}

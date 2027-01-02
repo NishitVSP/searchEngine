@@ -1,0 +1,20 @@
+{
+ "T29_utc": "2027-01-02T05:14:45Z",
+ "compute_cutoff_utc": "2027-01-04T00:44:45Z",
+ "end_utc": "2027-01-04T05:14:45Z",
+ "registration": "ef52ddd",
+ "bands_used": 5,
+ "completed": [
+  "E79 tests + pilot",
+  "E80 live + faults + replica",
+  "E81 geometry 149/149",
+  "E82 87 captures + faults + affinity + cost",
+  "E83 screens, 5 bands (all pass), 77.5 screen rejected",
+  "E84 margins D50/A50/D75b, q100",
+  "optional: D50 all-loss x5 seeds 230/230, V saturated check"
+ ],
+ "not_done": [
+  "optional 8.3(3): 953 per-shard frames vs owner-batched frames (not run)"
+ ],
+ "next_command": "none (handoff)"
+}

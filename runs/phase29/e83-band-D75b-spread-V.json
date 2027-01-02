@@ -1,0 +1,63 @@
+{
+ "name": "D75b-spread-V",
+ "branch": {
+  "name": "D75b-spread-V",
+  "row": "D75b",
+  "timing_row": "D75",
+  "plan": "spread",
+  "policy": "V",
+  "S": 9463668,
+  "source": "e82:V",
+  "G": 10,
+  "worst": 26,
+  "cand_worst": 4,
+  "grids": [
+   "pilot5",
+   "anchor80"
+  ],
+  "screens": [
+   "runs/phase29/e83-screen-D75b-spread-V.json",
+   "runs/phase29/e83-screen-D75b-spread-V-ext.json"
+  ],
+  "static": {
+   "bill_cents": 2980275,
+   "eligible_static": true,
+   "disk_worst_GB_s": 5.065845531698881,
+   "cpu_max": 0.5775143931772944,
+   "guard": true,
+   "bounds": true
+  },
+  "role": "primary"
+ },
+ "required": 4920,
+ "cells_run": 4920,
+ "unique": true,
+ "complete": true,
+ "states": [
+  null,
+  0,
+  4,
+  10,
+  23,
+  26
+ ],
+ "summary": {
+  "cells": 4920,
+  "pass": 4920,
+  "worst_p99_s": 0.8227093418087179,
+  "worst_judge_s": 0.11807360128545952,
+  "worst_p999_s": 1.1184132263958872,
+  "worst_max_s": 1.34234621841847,
+  "max_gate_util": 0.8612271276851667,
+  "max_disk_util": 0.8497625079600271,
+  "max_cpu_util": 0.6823082603434912,
+  "max_admit_p99_ms": 657.7459026127599,
+  "work_checks": true,
+  "early_grants": 0,
+  "first_fail": null
+ },
+ "elapsed_s": 5319.717460393906,
+ "seal_sha256": "fb8c6fc57212e5d589ed741aabbb8427f786912e71b51373ba65ea8427f87ff6",
+ "pass_all": true,
+ "code": 1
+}

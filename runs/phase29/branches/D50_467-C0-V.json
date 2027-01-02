@@ -1,0 +1,16 @@
+{
+ "name": "D50_467-C0-V",
+ "row": "D50_467",
+ "timing_row": "D50",
+ "plan": "C0",
+ "policy": "V",
+ "S": 11141758,
+ "source": "e82:V",
+ "G": 7,
+ "worst": 13,
+ "cand_worst": 13,
+ "grids": [
+  "pilot5",
+  "anchor80"
+ ]
+}

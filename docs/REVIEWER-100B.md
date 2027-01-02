@@ -29,6 +29,23 @@ static check. 100 q/s is excluded below $30,000 by a conservation bound before a
 > responses. Corrections: [CORRECTIONS-28L.md](CORRECTIONS-28L.md); host readiness: [TARGET-HOST-READINESS-28L.md](TARGET-HOST-READINESS-28L.md).
 > Check: `python3 -B python/test_e28l.py && python3 -B python/e28l_summary.py --check`.
 
+> **Round 29 (2027-01-02, $0, [DECISION-REPORT-29.md](../DECISION-REPORT-29.md)).**
+> - **The clock.** A bounded grant clock (V: a virtual timestamp committed at the real ACK, tolerance B = S/3, proved
+>   sender envelope) replaces the strict ACK rule. It is driven by timing measured on this laptop through a real
+>   953-assignment owner fan-out (46–52 local sockets, 79–83 KB per parent).
+> - **Confirmed bands (simulated, 6 GB/s per host assumed):**
+>   - **50 q/s** on 46+7 ($26,697.03; .425 s) and on 46+8 with the D32 input (.401 s) and the A1 input (.870 s);
+>   - **70 q/s** on 52+9 (.705 s);
+>   - **75 q/s** on 52+10 with the E34 Spread schedule ($29,802.75; 4,920/4,920, .823 s).
+> - **Controls.** The strict clock fails A1 50 and 70 q/s (8/80 screen cells each), and 77.5 q/s fails its screen.
+> - **The replica table.** An all-window table is valid in all 149 states but ties its own shuffled rows: that speed
+>   claim is retired.
+> - **Margins.** Only the D32 50 q/s row has real margin: it passes down to 5.25 GB/s, at +10% bytes and at 30% cache.
+>   A1 50 and 75 q/s need the full 6 GB/s.
+> - **100 q/s** needs 11.1% fewer first-wave bytes or 6.74 GB/s per host, at any price under $30k.
+> - **Check:** `python3 scripts/reproduce_29.py --check`. Demo: `python3 scripts/demo_29.py`. Page:
+>   [reviewer/interval-schedule.html](reviewer/interval-schedule.html).
+
 > **What would disprove this estimate.** (1) A fully occupied target host (42 distinct shard copies on one NVMe
 > server) that reads more than 4.43 MB per shard request at the bottom layer (the 50 q/s row's static break-even;
 > job 3's 7.22 MB would exceed it). (2) A device whose service under bursts is no better than a fluid FIFO at 6 GB/s: then no advertised rate

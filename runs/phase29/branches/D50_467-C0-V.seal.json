@@ -1,0 +1,29 @@
+{
+ "name": "D50_467-C0-V",
+ "row": "D50_467",
+ "timing_row": "D50",
+ "plan": "C0",
+ "policy": "V",
+ "S": 11141758,
+ "source": "e82:V",
+ "G": 7,
+ "worst": 13,
+ "cand_worst": 13,
+ "grids": [
+  "pilot5",
+  "anchor80"
+ ],
+ "screens": [
+  "runs/phase29/e83-screen-D50_467-C0-V.json",
+  "runs/phase29/e83-screen-D50_467-C0-V-ext.json"
+ ],
+ "static": {
+  "bill_cents": 2669703,
+  "eligible_static": true,
+  "disk_worst_GB_s": 3.99792476081338,
+  "cpu_max": 0.45577574689344674,
+  "guard": true,
+  "bounds": true
+ },
+ "role": "primary"
+}

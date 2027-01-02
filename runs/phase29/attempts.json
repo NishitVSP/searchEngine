@@ -1,0 +1,34 @@
+{
+ "attempts": [
+  {
+   "utc": "2027-01-02T05:58Z",
+   "what": "E80 smoke seed 80199 (60 parents) before registered captures",
+   "use": "code-path check, discarded"
+  },
+  {
+   "utc": "2027-01-02T06:21Z",
+   "what": "E80 fault run 1 crashed (driver BrokenPipe after the issuer failed closed); run 2 scored queue_at_capacity against a wrong expectation (6 vs 5)",
+   "use": "harness fixes, reruns disclosed"
+  },
+  {
+   "utc": "2027-01-02T06:23Z",
+   "what": "E82 smoke seed 82199 (200 parents, 2 plans)",
+   "use": "code-path check, discarded"
+  },
+  {
+   "utc": "2027-01-02T10:58Z",
+   "what": "D75b spread extended screen blocked twice by the envelope rule (loss 10, then loss 11)",
+   "use": "captured spread losses 0/10/23 and the max-contact loss 42 (3 seeds each) as registered; re-screened"
+  },
+  {
+   "utc": "2027-01-02T14:05Z",
+   "what": "D77b prerequisites crashed: Fraction(float) in static_disk for q=77.5",
+   "use": "fixed (exact Fr(str(q))); rerun"
+  },
+  {
+   "utc": "2027-01-02T05:20Z",
+   "what": "toy tests of E79 and E81 before the freeze; E81 mutation suite built real 46-host tables for losses 13 and 14",
+   "use": "disclosed at registration"
+  }
+ ]
+}

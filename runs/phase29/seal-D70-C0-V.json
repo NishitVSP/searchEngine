@@ -1,0 +1,145 @@
+{
+ "name": "D70-C0-V",
+ "branch": {
+  "name": "D70-C0-V",
+  "row": "D70",
+  "plan": "C0",
+  "policy": "V",
+  "S": 9875697,
+  "source": "e82:V",
+  "G": 9,
+  "worst": 26,
+  "cand_worst": 26,
+  "grids": [
+   "pilot5",
+   "anchor80"
+  ],
+  "screens": [
+   "runs/phase29/e83-screen-D70-C0-V.json",
+   "runs/phase29/e83-screen-D70-C0-V-ext.json"
+  ],
+  "static": {
+   "source": "runs/phase28j/e76-grid.json (identical C0 fleet inputs)",
+   "bill_cents": 2950167,
+   "eligible": true,
+   "disk_worst_GB_s": 4.937848101932648,
+   "cpu_max": 0.5629271985662355,
+   "guard": true,
+   "bounds": true
+  },
+  "role": "primary"
+ },
+ "states": [
+  null,
+  0,
+  10,
+  23,
+  26
+ ],
+ "plan_digests": {
+  "None": "63fa963c23b5e6b91aab635c624138a02841eb784e53fcabf74b75f27ef18b61",
+  "0": "941394d9457bcde0ea115f8009ad7a2db61965f120e3b6fb9489f138afc3faa4",
+  "10": "3ce9a0d62068d2d40f46d7cafb7627f82ba4e6d130d0d9656def0706a4a85783",
+  "23": "c6322908f423d1ab76a2dfeb61b38fedac5903324b36241c6b2ae3a6828b2d79",
+  "26": "5c8ac40193a2c860be5b1c32670ff04b7d6360bbe308c5d8f4f2bc8d2f57db90"
+ },
+ "timing": {
+  "None": {
+   "stream": "h",
+   "sha256": "8eecb1f8d2831922c99b959c4bde9d39c3db56e83b3ffbbc0a51cd31ec3b937e",
+   "n": 6000
+  },
+  "0": {
+   "stream": "26 (transfer)",
+   "sha256": "812e02c28ae2a1408a05f7e4cb902c34d5cfa938ccb45db0516cefd92b2dbbfa",
+   "n": 6000
+  },
+  "10": {
+   "stream": "26 (transfer)",
+   "sha256": "812e02c28ae2a1408a05f7e4cb902c34d5cfa938ccb45db0516cefd92b2dbbfa",
+   "n": 6000
+  },
+  "23": {
+   "stream": "26 (transfer)",
+   "sha256": "812e02c28ae2a1408a05f7e4cb902c34d5cfa938ccb45db0516cefd92b2dbbfa",
+   "n": 6000
+  },
+  "26": {
+   "stream": "26",
+   "sha256": "812e02c28ae2a1408a05f7e4cb902c34d5cfa938ccb45db0516cefd92b2dbbfa",
+   "n": 6000
+  }
+ },
+ "B_ns": 3291899,
+ "offset_rule": "(7919 * seed + 97) mod len(pairs)",
+ "screens": {
+  "runs/phase29/e83-screen-D70-C0-V.json": {
+   "pilot5": {
+    "cells": 5,
+    "pass": 5,
+    "complete": true,
+    "worst_p99_s": 0.6684110161079388,
+    "worst_judge_s": 0.13163560761881854,
+    "first_fail": null
+   },
+   "anchor80": {
+    "cells": 80,
+    "pass": 80,
+    "complete": true,
+    "worst_p99_s": 0.6684110161079388,
+    "worst_judge_s": 0.13163560761881854,
+    "first_fail": null
+   }
+  },
+  "runs/phase29/e83-screen-D70-C0-V-ext.json": {
+   "extended": {
+    "cells": 300,
+    "pass": 300,
+    "complete": true,
+    "worst_p99_s": 0.6684110161079388,
+    "worst_judge_s": 0.13178237993247421,
+    "first_fail": null
+   },
+   "allloss": {
+    "cells": 52,
+    "pass": 52,
+    "complete": true,
+    "worst_p99_s": 0.6638809741630212,
+    "worst_judge_s": 0.13024373984444537,
+    "first_fail": null
+   },
+   "replication": {
+    "cells": 40,
+    "pass": 40,
+    "complete": true,
+    "worst_p99_s": 0.633154236938708,
+    "worst_judge_s": 0.1310406780030462,
+    "first_fail": null
+   }
+  }
+ },
+ "static": {
+  "source": "runs/phase28j/e76-grid.json (identical C0 fleet inputs)",
+  "bill_cents": 2950167,
+  "eligible": true,
+  "disk_worst_GB_s": 4.937848101932648,
+  "cpu_max": 0.5629271985662355,
+  "guard": true,
+  "bounds": true
+ },
+ "exclusions": [],
+ "sources": {
+  "python/e83_replay.py": "51b497c88dee4c3dfbf738a602f74b53a0ac3a05f89e566cb6e14d50d5f27ee2",
+  "python/e83_grid.py": "9582af6579c0f835dca94774ce23db65d19bc0957bb90e62a953c77619575abf",
+  "python/e83_capacity.py": "7730245e6021db8d9bd55ff770b6cd424287139601839413291f8c7115c9851c",
+  "python/e79_gate.py": "77614381e50eae9bf049b91a3200c8a34cb26c74e38b00af9c5cf0e74f5a7bd7",
+  "python/e73_replay.py": "f2c7849a92b338185f66fa531f874c206719351f24665752a510eb074446fdca",
+  "python/e76_replay.py": "8a6b21cd52413456433110b9e49d85a33a70bbc6c2f120fd356fc6ee44c76963",
+  "python/e81_quota.py": "153a79015507cd9d2e80df4c8f16c924b01e03ad600b5084545182df6a093fdf",
+  "python/e81_check.py": "8d4d252af59143d0e24db896189e5795d227e867823406a39b105ee378540ff1",
+  "scripts/e73_kernel.rs": "3aaa20e92b70192cb1b0d7f5037b55ecc9e25160f0d57689001d284488fe0ec7",
+  "docs/registry-29.json": "33573deb3083baed02aed0581435b7e573a7b4eed22692c181e443680203783c"
+ },
+ "sealed_utc": "2027-01-02T09:53:39Z",
+ "confirmation_seeds_read": false
+}

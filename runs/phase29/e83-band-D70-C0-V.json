@@ -1,0 +1,62 @@
+{
+ "name": "D70-C0-V",
+ "branch": {
+  "name": "D70-C0-V",
+  "row": "D70",
+  "plan": "C0",
+  "policy": "V",
+  "S": 9875697,
+  "source": "e82:V",
+  "G": 9,
+  "worst": 26,
+  "cand_worst": 26,
+  "grids": [
+   "pilot5",
+   "anchor80"
+  ],
+  "screens": [
+   "runs/phase29/e83-screen-D70-C0-V.json",
+   "runs/phase29/e83-screen-D70-C0-V-ext.json"
+  ],
+  "static": {
+   "source": "runs/phase28j/e76-grid.json (identical C0 fleet inputs)",
+   "bill_cents": 2950167,
+   "eligible": true,
+   "disk_worst_GB_s": 4.937848101932648,
+   "cpu_max": 0.5629271985662355,
+   "guard": true,
+   "bounds": true
+  },
+  "role": "primary"
+ },
+ "required": 4100,
+ "cells_run": 4100,
+ "unique": true,
+ "complete": true,
+ "states": [
+  null,
+  0,
+  10,
+  23,
+  26
+ ],
+ "summary": {
+  "cells": 4100,
+  "pass": 4100,
+  "worst_p99_s": 0.7050699048804745,
+  "worst_judge_s": 0.12825150308844968,
+  "worst_p999_s": 1.032948231599903,
+  "worst_max_s": 1.2971472583164996,
+  "max_gate_util": 0.839454181325,
+  "max_disk_util": 0.8279001136847012,
+  "max_cpu_util": 0.6642999977894126,
+  "max_admit_p99_ms": 548.5925907851197,
+  "work_checks": true,
+  "early_grants": 0,
+  "first_fail": null
+ },
+ "elapsed_s": 3916.1065485477448,
+ "seal_sha256": "b67e5b9306483790218681137f441915becc305de12c6556f2fba42f9cd5f0f7",
+ "pass_all": true,
+ "code": 1
+}
